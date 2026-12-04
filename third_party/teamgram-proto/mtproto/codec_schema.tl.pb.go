@@ -44008,6 +44008,12 @@ func (m *TLChatBannedRights) Encode(x *EncodeBuf, layer int32) error {
 				flags |= 1 << 28
 			}
 
+			if m.GetMentionAllKnown() == true {
+				flags |= 1 << 30
+			}
+			if m.GetMentionAll() == true {
+				flags |= 1 << 31
+			}
 			return flags
 		}
 
@@ -44032,6 +44038,12 @@ func (m *TLChatBannedRights) Decode(dBuf *DecodeBuf) error {
 	case 0x9f120418:
 		var flags = dBuf.UInt()
 		_ = flags
+		if (flags & (1 << 31)) != 0 {
+			m.SetMentionAll(true)
+		}
+		if (flags & (1 << 30)) != 0 {
+			m.SetMentionAllKnown(true)
+		}
 		if (flags & (1 << 0)) != 0 {
 			m.SetViewMessages(true)
 		}
@@ -361561,5 +361573,10 @@ func (m *TLMessagesGetTranscriptionLangs) Decode(dBuf *DecodeBuf) error {
 func (m *TLChannel) SetForumSidebar(v bool) { m.Data2.ForumSidebar = v }
 func (m *TLChannel) GetForumSidebar() bool  { return m.Data2.ForumSidebar }
 
-func (m *TLUser) SetBotForumSidebar(v bool) { m.Data2.BotForumSidebar = v }
-func (m *TLUser) GetBotForumSidebar() bool  { return m.Data2.BotForumSidebar }
+func (m *TLUser) SetBotForumSidebar(v bool)             { m.Data2.BotForumSidebar = v }
+func (m *TLUser) GetBotForumSidebar() bool              { return m.Data2.BotForumSidebar }
+func (m *TLChatBannedRights) SetMentionAllKnown(v bool) { m.Data2.MentionAllKnown = v }
+func (m *TLChatBannedRights) GetMentionAllKnown() bool  { return m.Data2.MentionAllKnown }
+
+func (m *TLChatBannedRights) SetMentionAll(v bool) { m.Data2.MentionAll = v }
+func (m *TLChatBannedRights) GetMentionAll() bool  { return m.Data2.MentionAll }

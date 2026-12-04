@@ -236,3 +236,66 @@ func TestNoNewSameTypeFieldPairs(t *testing.T) {
 		}
 	}
 }
+
+// Pluma's own fields stay on bits no layer uses: a layer that takes one fails
+// here before the generator writes a codec that reads Telegram's flag as
+// Pluma's (ADR 0076).
+func TestOverlayFitsEveryLayer(t *testing.T) {
+	text, err := os.ReadFile(filepath.Join("schema", "pluma.tl"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	overlay, err := parseSchema(string(text))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(overlay) == 0 {
+		t.Fatal("pluma.tl has no line")
+	}
+	layers, err := filepath.Glob(filepath.Join("schema", "api_*.tl"))
+	if err != nil || len(layers) == 0 {
+		t.Fatalf("no layer schemas: %v", err)
+	}
+	for _, path := range layers {
+		text, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		items, err := parseSchema(string(text))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := checkOverlay(items, overlay); err != nil {
+			t.Errorf("%s: %v", path, err)
+		}
+	}
+}
+
+func TestCheckOverlay(t *testing.T) {
+	layer, err := parseSchema("chatBannedRights#9f120418 flags:# view_messages:flags.0?true manage_linked_peers:flags.28?true until_date:int = ChatBannedRights;\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		line string
+		ok   bool
+	}{
+		{"chatBannedRights#9f120418 flags:# view_messages:flags.0?true mention_all:flags.31?true until_date:int = ChatBannedRights;", true},
+		// a layer took the bit
+		{"chatBannedRights#9f120418 flags:# mention_all:flags.28?true until_date:int = ChatBannedRights;", false},
+		// a field of the layer changed
+		{"chatBannedRights#9f120418 flags:# view_messages:flags.1?true until_date:int = ChatBannedRights;", false},
+		// not a true flag
+		{"chatBannedRights#9f120418 flags:# mention_all:flags.31?int until_date:int = ChatBannedRights;", false},
+		// another id
+		{"chatBannedRights#11111111 flags:# mention_all:flags.31?true until_date:int = ChatBannedRights;", false},
+	} {
+		overlay, err := parseSchema(c.line + "\n")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := checkOverlay(layer, overlay); (err == nil) != c.ok {
+			t.Errorf("%s: %v", c.line, err)
+		}
+	}
+}
