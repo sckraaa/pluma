@@ -34,7 +34,7 @@ func TestChannelViewUnreadReactions(t *testing.T) {
 		}).To_Update()),
 	}
 	unread := func(member int64) bool {
-		u := (&SyncCore{}).channelView(in, member, nil, nil, nil)
+		u := (&SyncCore{}).channelView(in, member, nil, nil, nil, notByAll)
 		return u.GetUpdates()[0].GetReactions_MESSAGEREACTIONS().GetRecentReactions()[0].GetUnread()
 	}
 	if !unread(2) {
@@ -55,7 +55,7 @@ func TestChannelViewSentAs(t *testing.T) {
 		}).To_Update()),
 	}
 	out := func(member int64) bool {
-		u := (&SyncCore{}).channelView(in, member, nil, nil, nil)
+		u := (&SyncCore{}).channelView(in, member, nil, nil, nil, notByAll)
 		return u.GetUpdates()[0].GetMessage_MESSAGE().GetOut()
 	}
 	if !out(1) {
@@ -78,7 +78,7 @@ func TestChannelViewSentAsChangedByAnother(t *testing.T) {
 		}).To_Update()),
 	}
 	out := func(member int64) bool {
-		u := (&SyncCore{}).channelView(in, member, nil, nil, nil)
+		u := (&SyncCore{}).channelView(in, member, nil, nil, nil, notByAll)
 		return u.GetUpdates()[0].GetMessage_MESSAGE().GetOut()
 	}
 	if !out(author) {
@@ -107,7 +107,7 @@ func TestChannelViewVoicePost(t *testing.T) {
 		}).To_Update()),
 	}
 	unread := func(member int64) bool {
-		u := (&SyncCore{}).channelView(in, member, nil, nil, nil)
+		u := (&SyncCore{}).channelView(in, member, nil, nil, nil, notByAll)
 		return u.GetUpdates()[0].GetMessage_MESSAGE().GetMediaUnread()
 	}
 	if unread(author) {
@@ -162,7 +162,7 @@ func TestChannelViewVoicePostChangedByAnother(t *testing.T) {
 		t.Fatal(err)
 	}
 	unread := func(member int64) bool {
-		u := (&SyncCore{}).channelView(in, member, contents, nil, nil)
+		u := (&SyncCore{}).channelView(in, member, contents, nil, nil, notByAll)
 		return u.GetUpdates()[0].GetMessage_MESSAGE().GetMediaUnread()
 	}
 	if unread(author) {
@@ -170,5 +170,30 @@ func TestChannelViewVoicePostChangedByAnother(t *testing.T) {
 	}
 	if !unread(admin) {
 		t.Error("the admin who changed the post sees it played")
+	}
+}
+
+func notByAll(*mtproto.Message) bool { return false }
+
+// TestChannelViewMentionAll: a message whose "@all" mentions the member is
+// mentioned and unread for it, as a mention of its own (task 119); its
+// author's own copy is not.
+func TestChannelViewMentionAll(t *testing.T) {
+	in := &sync.TLSyncPushChannelUpdates{
+		ChannelId: 5, FromId: 1, MentionAll: []int32{9},
+		Updates: mtproto.MakeUpdatesByUpdates(mtproto.MakeTLUpdateNewChannelMessage(&mtproto.Update{
+			Message_MESSAGE: mtproto.MakeTLMessage(&mtproto.Message{Id: 9, PeerId: mtproto.MakePeerChannel(5), FromId: mtproto.MakePeerUser(1), Message: "@all"}).To_Message(),
+		}).To_Update()),
+	}
+	byAll := func(m *mtproto.Message) bool { return m.GetId() == 9 }
+	m := (&SyncCore{}).channelView(in, 2, nil, nil, nil, byAll).GetUpdates()[0].GetMessage_MESSAGE()
+	if !m.GetMentioned() || !m.GetMediaUnread() {
+		t.Errorf("member: mentioned %v, media_unread %v", m.GetMentioned(), m.GetMediaUnread())
+	}
+	if m := (&SyncCore{}).channelView(in, 3, nil, nil, nil, notByAll).GetUpdates()[0].GetMessage_MESSAGE(); m.GetMentioned() {
+		t.Error("a member @all leaves out is mentioned")
+	}
+	if m := (&SyncCore{}).channelView(in, 1, nil, nil, nil, byAll).GetUpdates()[0].GetMessage_MESSAGE(); m.GetMentioned() {
+		t.Error("the author is mentioned by its own message")
 	}
 }

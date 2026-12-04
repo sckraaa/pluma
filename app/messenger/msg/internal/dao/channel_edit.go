@@ -118,6 +118,12 @@ func (d *Dao) EditChannel(b *userbox.Box, channelId int64, id int32, edit *mtpro
 		}
 	}
 	m := applyEdit(stored, edit)
+	// "@all" an edit adds mentions nobody, as an edit's mention of a user
+	// does not, but a member it is denied may not show it (task 119, ADR
+	// 0076, p. 5).
+	if _, err = mentionsEveryone(b, channelId, s, m, 0, false); err != nil {
+		return nil, err
+	}
 	var copyId int32
 	if groupId != 0 {
 		if copyId, err = postCopyId(b, channelId, id); err != nil {

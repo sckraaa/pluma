@@ -555,7 +555,7 @@ func (x *TLSyncPushRpcResult) GetRpcResult() []byte {
 }
 
 // --------------------------------------------------------------------------------------------
-// pluma: sync.pushChannelUpdates channel_id:long from_id:long from_auth_key_id:long mentioned:Vector<long> updates:Updates author_id:long = Void;
+// pluma: sync.pushChannelUpdates channel_id:long from_id:long from_auth_key_id:long mentioned:Vector<long> updates:Updates author_id:long mention_all:Vector<int> = Void;
 // New messages of a channel (task 039, ADR 0034, p. 5): sync gives each
 // member in the channel now the updates as it sees them, mentioned set for
 // the users mentioned, and pushes them to its devices; the sender's other
@@ -573,6 +573,9 @@ type TLSyncPushChannelUpdates struct {
 	Mentioned     []int64                `protobuf:"varint,6,rep,packed,name=mentioned,proto3" json:"mentioned,omitempty"`
 	Updates       *mtproto.Updates       `protobuf:"bytes,7,opt,name=updates,proto3" json:"updates,omitempty"`
 	AuthorId      int64                  `protobuf:"varint,8,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	// pluma: task 119, the messages whose "@all" mentions every member, by
+	// id (ADR 0076, p. 4); each member decides by channel.MentionedByAll.
+	MentionAll    []int32 `protobuf:"varint,9,rep,packed,name=mention_all,json=mentionAll,proto3" json:"mention_all,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -654,6 +657,13 @@ func (x *TLSyncPushChannelUpdates) GetAuthorId() int64 {
 		return x.AuthorId
 	}
 	return 0
+}
+
+func (x *TLSyncPushChannelUpdates) GetMentionAll() []int32 {
+	if x != nil {
+		return x.MentionAll
+	}
+	return nil
 }
 
 type TLSyncBroadcastUpdates struct {
@@ -774,7 +784,7 @@ const file_sync_tl_proto_rawDesc = "" +
 	"session_id\x18\a \x01(\x03R\tsessionId\x12)\n" +
 	"\x11client_req_msg_id\x18\b \x01(\x03R\x0eclientReqMsgId\x12\x1d\n" +
 	"\n" +
-	"rpc_result\x18\t \x01(\fR\trpcResult\"\x9b\x02\n" +
+	"rpc_result\x18\t \x01(\fR\trpcResult\"\xbc\x02\n" +
 	"\x1aTL_sync_pushChannelUpdates\x125\n" +
 	"\vconstructor\x18\x01 \x01(\x0e2\x13.sync.TLConstructorR\vconstructor\x12\x1d\n" +
 	"\n" +
@@ -783,7 +793,9 @@ const file_sync_tl_proto_rawDesc = "" +
 	"\x10from_auth_key_id\x18\x05 \x01(\x03R\rfromAuthKeyId\x12\x1c\n" +
 	"\tmentioned\x18\x06 \x03(\x03R\tmentioned\x12*\n" +
 	"\aupdates\x18\a \x01(\v2\x10.mtproto.UpdatesR\aupdates\x12\x1b\n" +
-	"\tauthor_id\x18\b \x01(\x03R\bauthorId\"\xe5\x01\n" +
+	"\tauthor_id\x18\b \x01(\x03R\bauthorId\x12\x1f\n" +
+	"\vmention_all\x18\t \x03(\x05R\n" +
+	"mentionAll\"\xe5\x01\n" +
 	"\x18TL_sync_broadcastUpdates\x125\n" +
 	"\vconstructor\x18\x01 \x01(\x0e2\x13.sync.TLConstructorR\vconstructor\x12%\n" +
 	"\x0ebroadcast_type\x18\x03 \x01(\x05R\rbroadcastType\x12\x17\n" +

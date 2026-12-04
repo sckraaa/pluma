@@ -27,6 +27,7 @@ import (
 	channelpb "github.com/teamgram/teamgram-server/app/service/biz/channel/channel"
 	chatpb "github.com/teamgram/teamgram-server/app/service/biz/chat/chat"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 
 	"google.golang.org/grpc/codes"
@@ -330,8 +331,14 @@ func (c *MsgCore) scheduleChat(in *msg.TLMsgSendMessageV2, date int32) (*mtproto
 	if err != nil {
 		return nil, err
 	}
-	if p, ok := chat.GetImmutableChatParticipant(in.UserId); !ok || !p.IsChatMemberStateNormal() || chat.GetChat().GetMigratedTo() != nil {
+	sender, ok := chat.GetImmutableChatParticipant(in.UserId)
+	if !ok || !sender.IsChatMemberStateNormal() || chat.GetChat().GetMigratedTo() != nil {
 		return nil, mtproto.ErrChatWriteForbidden
+	}
+	// The member's rights now; they are checked again when the messages go
+	// out (task 119).
+	if err = checkChatSend(chat, sender, in.GetMessage()); err != nil {
+		return nil, err
 	}
 	hasBot := func() bool {
 		found := false
@@ -345,6 +352,10 @@ func (c *MsgCore) scheduleChat(in *msg.TLMsgSendMessageV2, date int32) (*mtproto
 	}
 	for _, o := range in.GetMessage() {
 		o.Message = plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, o.Message, in.UserId, o.NoWebpage, hasBot)
+		mentionall.Mark(o.Message)
+	}
+	if _, err = chatMentionAll(chat, sender, in.GetMessage(), false); err != nil {
+		return nil, err
 	}
 	return c.enqueue(in, dao.ScheduledQueueOf(in.UserId, mtproto.PEER_CHAT, in.PeerId, false), date, nil, queueView{
 		peer:  mtproto.MakePeerChat(in.PeerId),
@@ -378,6 +389,9 @@ func (c *MsgCore) scheduleChannel(in *msg.TLMsgSendMessageV2, date int32) (*mtpr
 			o.Message.FromId = nil
 		}
 		o.Message.PeerId = mtproto.MakePeerChannel(in.PeerId)
+		// Its "@all" is a mention while it waits as when it goes out (task
+		// 119).
+		mentionall.Mark(o.Message)
 		h.PickByMessage(o.GetMessage())
 	}
 	users, err := c.svcCtx.Dao.UserClient.UserGetMutableUsers(c.ctx, &userpb.TLUserGetMutableUsers{Id: h.UserIdList, To: append([]int64{in.UserId}, audience...)})
@@ -635,6 +649,8 @@ func (c *MsgCore) editScheduled(in *msg.TLMsgEditMessageV2, id int32) (*mtproto.
 	}
 
 	edit := plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, in.NewMessage.Message, in.UserId, in.NewMessage.NoWebpage, func() bool { return false })
+	// The right to "@all" is the one at the time it goes out (task 119).
+	mentionall.Mark(edit)
 
 	peerType, peerId := selfPeer(in.UserId, in.PeerType, in.PeerId)
 	q, err := c.svcCtx.Dao.ScheduledQueueFor(c.ctx, in.UserId, peerType, peerId)

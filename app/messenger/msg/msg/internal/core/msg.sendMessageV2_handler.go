@@ -26,6 +26,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/biz/dialog/dialog"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"github.com/teamgram/teamgram-server/pkg/historyttl"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 	"github.com/teamgram/teamgram-server/pkg/premium"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 )
@@ -519,6 +520,13 @@ func (c *MsgCore) sendChatMessages(fromUserId, fromAuthKeyId, peerChatId int64, 
 	} else if opt.queued && !p.IsChatMemberStateNormal() {
 		return nil, mtproto.ErrChatWriteForbidden
 	}
+	sender, _ := chat.GetImmutableChatParticipant(fromUserId)
+	// The default restrictions of the members, which the creator and the
+	// admins are free of (task 119); a scheduled message is checked again
+	// when it goes out.
+	if err = checkChatSend(chat, sender, outBoxList); err != nil {
+		return nil, err
+	}
 
 	// The sender's member tag goes with the message, as post_author does
 	// (Android ChatMessageCell.java:15999, tdesktop history_item.cpp:2822).
@@ -541,7 +549,12 @@ func (c *MsgCore) sendChatMessages(fromUserId, fromAuthKeyId, peerChatId int64, 
 	if !opt.queued {
 		for _, outBox := range outBoxList {
 			outBox.Message = plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, outBox.Message, fromUserId, outBox.NoWebpage, hasBot)
+			mentionall.Mark(outBox.Message)
 		}
+	}
+	mentionAll, err := chatMentionAll(chat, sender, outBoxList, opt.queued)
+	if err != nil {
+		return nil, err
 	}
 	repeat, err := randomIds(outBoxList)
 	if err != nil {
@@ -550,6 +563,12 @@ func (c *MsgCore) sendChatMessages(fromUserId, fromAuthKeyId, peerChatId int64, 
 	msgs, err := c.outgoing(outBoxList)
 	if err != nil {
 		return nil, err
+	}
+	// The messages "@all" mentions every member with, by dialog_message_id
+	// (task 119): computed once, handed to the recipients it mentions.
+	var mentionAllIds []int64
+	for _, i := range mentionAll {
+		mentionAllIds = append(mentionAllIds, msgs[i].DialogMessageId)
 	}
 	recipients := withRemoved(chatRecipients(chat, fromUserId, true), chat, fromUserId, outBoxList)
 	outside := mentionedOutside(chat, outBoxList)
@@ -612,14 +631,19 @@ func (c *MsgCore) sendChatMessages(fromUserId, fromAuthKeyId, peerChatId int64, 
 				if slices.Contains(joined, userId) {
 					view = hiddenMemberView(chat, userId)
 				}
+				var mentioned []int64
+				if p, _ := chat.GetImmutableChatParticipant(userId); mentionedByAll(p) {
+					mentioned = mentionAllIds
+				}
 				if err = c.svcCtx.Dao.EmitInbox(b, &inbox.TLInboxSendUserMessageToInboxV2{
-					UserId:   userId,
-					FromId:   fromUserId,
-					PeerType: mtproto.PEER_CHAT,
-					PeerId:   peerChatId,
-					BoxList:  boxList,
-					Users:    users.For(userId),
-					Chats:    []*mtproto.Chat{view},
+					UserId:     userId,
+					FromId:     fromUserId,
+					PeerType:   mtproto.PEER_CHAT,
+					PeerId:     peerChatId,
+					BoxList:    boxList,
+					Users:      users.For(userId),
+					Chats:      []*mtproto.Chat{view},
+					MentionAll: mentioned,
 				}); err != nil {
 					return err
 				}

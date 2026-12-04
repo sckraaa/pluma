@@ -95,6 +95,7 @@ func (c *Consumer) Handle(ctx context.Context, m *mqconsumer.Message) (mqconsume
 			FromAuthKeyId: in.GetFromAuthKeyId(),
 			Mentioned:     in.GetMentioned(),
 			Updates:       in.GetUpdates(),
+			MentionAll:    in.GetMentionAll(),
 		})
 		return outcomeHandled, nil
 	}

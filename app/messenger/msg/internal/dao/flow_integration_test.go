@@ -215,6 +215,12 @@ type fakeChats struct {
 	members map[int64][]int64
 	states  map[[2]int64]int32
 	ttl     map[int64]int32 // auto-delete periods of the chats
+	// The default rights of the chats, and the admins, bots and hidden
+	// members by (chat, user) (task 119).
+	defaults map[int64]*mtproto.ChatBannedRights
+	admins   map[[2]int64]bool
+	bots     map[[2]int64]bool
+	hidden   map[[2]int64]bool
 }
 
 func (f *fakeChats) ChatGetMutableChat(_ context.Context, in *chatpb.TLChatGetMutableChat) (*mtproto.MutableChat, error) {
@@ -667,19 +673,27 @@ func (f *fakeChats) chat(chatId int64) (*mtproto.MutableChat, error) {
 	}
 	var ps []*mtproto.ImmutableChatParticipant
 	for _, u := range members {
-		ps = append(ps, mtproto.MakeTLImmutableChatParticipant(&mtproto.ImmutableChatParticipant{
+		k := [2]int64{chatId, u}
+		p := &mtproto.ImmutableChatParticipant{
 			ChatId: chatId,
 			UserId: u,
-			State:  f.states[[2]int64{chatId, u}],
-		}).To_ImmutableChatParticipant())
+			State:  f.states[k],
+			IsBot:  f.bots[k],
+			Hidden: f.hidden[k],
+		}
+		if f.admins[k] {
+			p.ParticipantType = mtproto.ChatMemberAdmin
+		}
+		ps = append(ps, mtproto.MakeTLImmutableChatParticipant(p).To_ImmutableChatParticipant())
 	}
 	return mtproto.MakeTLMutableChat(&mtproto.MutableChat{
 		Chat: mtproto.MakeTLImmutableChat(&mtproto.ImmutableChat{
 			Id:                chatId,
 			Creator:           members[0],
 			Title:             "chat",
-			ParticipantsCount: int32(len(members)),
-			TtlPeriod:         f.ttl[chatId],
+			ParticipantsCount:   int32(len(members)),
+			TtlPeriod:           f.ttl[chatId],
+			DefaultBannedRights: f.defaults[chatId],
 		}).To_ImmutableChat(),
 		ChatParticipants: ps,
 	}).To_MutableChat(), nil
@@ -724,7 +738,8 @@ func newWorld(t *testing.T, dsn string, maxConns int) *world {
 		t:     t,
 		check: itCheck,
 		users: &fakeUsers{blocked: map[[2]int64]bool{}, premium: map[int64]bool{}, premiumOnly: map[int64]bool{}, bots: map[int64]bool{}, missing: map[int64]bool{}},
-		chats: &fakeChats{members: map[int64][]int64{}, states: map[[2]int64]int32{}},
+		chats: &fakeChats{members: map[int64][]int64{}, states: map[[2]int64]int32{}, defaults: map[int64]*mtproto.ChatBannedRights{},
+			admins: map[[2]int64]bool{}, bots: map[[2]int64]bool{}, hidden: map[[2]int64]bool{}},
 		pub:   &worldDelivery{delivery: itDelivery, t: t},
 	}
 	w.d = &dao.Dao{

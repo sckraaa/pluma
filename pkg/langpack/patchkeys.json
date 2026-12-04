@@ -16,7 +16,10 @@
     "PlumaLoginSendAgainIn",
     "PlumaLoginSending",
     "PlumaLoginTelegramText",
-    "PlumaLoginTelegramTitle"
+    "PlumaLoginTelegramTitle",
+    "PlumaMentionAll",
+    "PlumaMentionAllForbidden",
+    "PlumaMentionAllRight"
   ],
   "ios": [
     "Pluma.Chat.EphemeralMessageInfo",
@@ -31,7 +34,10 @@
     "Pluma.Login.OpenTelegram",
     "Pluma.Login.OpenTelegramSettings",
     "Pluma.Login.SendAgain",
-    "Pluma.Login.SendAgainIn"
+    "Pluma.Login.SendAgainIn",
+    "Pluma.MentionAll.Forbidden",
+    "Pluma.MentionAll.Right",
+    "Pluma.MentionAll.Title"
   ],
   "tdesktop": [
     "lng_pluma_autostart_error",
@@ -62,6 +68,9 @@
     "lng_pluma_group_call_join_failed",
     "lng_pluma_group_call_message_failed",
     "lng_pluma_group_call_window_title",
+    "lng_pluma_mention_all",
+    "lng_pluma_mention_all_forbidden",
+    "lng_pluma_mention_all_right",
     "lng_pluma_no_authorization_bot",
     "lng_pluma_opengl_crash_text",
     "lng_pluma_opengl_keep_disabled",
@@ -89,6 +98,10 @@
     "Pluma.Code.SentTelegram",
     "Pluma.InstantView",
     "Pluma.Location.PermissionDenied",
+    "Pluma.MentionAll.Exception",
+    "Pluma.MentionAll.Forbidden",
+    "Pluma.MentionAll.Right",
+    "Pluma.MentionAll.Title",
     "Pluma.Scheduled.SendNow.Many",
     "Pluma.Scheduled.SendNow.One",
     "Pluma.Update.Required.Subtitle",

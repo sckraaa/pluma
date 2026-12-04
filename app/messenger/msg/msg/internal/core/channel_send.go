@@ -27,6 +27,7 @@ import (
 	channelpb "github.com/teamgram/teamgram-server/app/service/biz/channel/channel"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"github.com/teamgram/teamgram-server/pkg/channelcontents"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 	"google.golang.org/protobuf/proto"
 )
@@ -58,6 +59,7 @@ func (c *MsgCore) sendChannelMessages(fromUserId, fromAuthKeyId, channelId int64
 		hasBot := c.channelHasBots(channelId)
 		for _, outBox := range outBoxList {
 			outBox.Message = plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, outBox.Message, fromUserId, outBox.NoWebpage, hasBot)
+			mentionall.Mark(outBox.Message)
 		}
 	}
 	// The snowflake of each message is the id of a new poll in it.
@@ -79,23 +81,24 @@ func (c *MsgCore) sendChannelMessages(fromUserId, fromAuthKeyId, channelId int64
 			return opt.runAfter(b, channelSentIds(sent))
 		}
 		var (
-			mentioned []int64
-			disc      *dao.Discussion
+			mentioned  []int64
+			mentionAll []int32
+			disc       *dao.Discussion
 		)
-		if sent, mentioned, disc, err = c.svcCtx.Dao.SendChannel(b, channelId, outgoing, author); err != nil {
+		if sent, mentioned, mentionAll, disc, err = c.svcCtx.Dao.SendChannel(b, channelId, outgoing, author, opt.queued); err != nil {
 			return err
 		}
 		pushed := sent
 		if opt.fromScheduled {
 			pushed = flagFromScheduled(sent)
 		}
-		if err = c.svcCtx.Dao.EmitChannelPush(b, channelId, fromAuthKeyId, pushed, mentioned); err != nil {
+		if err = c.svcCtx.Dao.EmitChannelPush(b, channelId, fromAuthKeyId, pushed, mentioned, mentionAll); err != nil {
 			return err
 		}
 		if disc != nil && len(disc.Copies) > 0 {
 			// The copies in the discussion group, to its members: every
 			// device of the author too, whose answer holds the posts alone.
-			if err = c.svcCtx.Dao.EmitChannelPush(b, disc.GroupId, 0, disc.Copies, nil); err != nil {
+			if err = c.svcCtx.Dao.EmitChannelPush(b, disc.GroupId, 0, disc.Copies, nil, nil); err != nil {
 				return err
 			}
 		}
@@ -183,6 +186,7 @@ func flagFromScheduled(sent []dao.ChannelSent) []dao.ChannelSent {
 // holds updateEditChannelMessage, the channel and the users.
 func (c *MsgCore) editChannelMessage(fromUserId, fromAuthKeyId, channelId int64, editBox *msg.OutboxMessage, id int32) (*mtproto.Updates, error) {
 	edit := plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, editBox.Message, fromUserId, editBox.NoWebpage, func() bool { return false })
+	mentionall.Mark(edit)
 	var edited *dao.ChannelEdited
 	_, err := c.svcCtx.Dao.RunBox(c.ctx, fromUserId, nil, func(b *userbox.Box) error {
 		var err error

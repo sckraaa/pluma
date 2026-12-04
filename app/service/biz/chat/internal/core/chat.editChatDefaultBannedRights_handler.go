@@ -12,6 +12,7 @@ package core
 import (
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/biz/chat/chat"
+	"github.com/teamgram/teamgram-server/pkg/channelperm"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 )
 
@@ -22,15 +23,21 @@ import (
 // the chat locked (ADR 0021). Rights without an end date are for good.
 // Every member gets the rights with seq.
 func (c *ChatCore) ChatEditChatDefaultBannedRights(in *chat.TLChatEditChatDefaultBannedRights) (*mtproto.MutableChat, error) {
-	rights := in.BannedRights.ToBannedRights()
+	sent := in.BannedRights.ToBannedRights()
 	chat2, err := c.changeChat(in.OperatorId, in.ChatId, func(b *userbox.Box, t *chatTx) error {
 		me := t.member(in.OperatorId)
+		// mention_all (task 119) stays as it is when a client that does not
+		// know the flag changes the other rights (ADR 0076, p. 6); the
+		// marker is never stored.
+		stored := t.Chat.DefaultBannedRights.ToBannedRights()
+		flags := channelperm.WithMentionAll(int32(uint32(sent)), int32(uint32(stored)))
+		rights := sent&^0xffffffff | mtproto.BannedRights(uint32(flags))
 		switch {
 		case me == nil:
 			return mtproto.ErrInputUserDeactivated
 		case me.IsChatMemberNormal():
 			return mtproto.ErrChatAdminRequired
-		case t.Chat.DefaultBannedRights.ToBannedRights() == rights:
+		case stored == rights:
 			return mtproto.ErrChatNotModified
 		}
 		if _, err := c.svcCtx.Dao.ChatsDAO.UpdateDefaultBannedRightsTx(b.Tx(), int64(rights), in.ChatId); err != nil {

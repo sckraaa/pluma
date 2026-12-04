@@ -86,7 +86,7 @@ message TL_sync_pushRpcResult {
 }
 
 //--------------------------------------------------------------------------------------------
-// pluma: sync.pushChannelUpdates channel_id:long from_id:long from_auth_key_id:long mentioned:Vector<long> updates:Updates author_id:long = Void;
+// pluma: sync.pushChannelUpdates channel_id:long from_id:long from_auth_key_id:long mentioned:Vector<long> updates:Updates author_id:long mention_all:Vector<int> = Void;
 // New messages of a channel (task 039, ADR 0034, p. 5): sync gives each
 // member in the channel now the updates as it sees them, mentioned set for
 // the users mentioned, and pushes them to its devices; the sender's other
@@ -103,6 +103,9 @@ message TL_sync_pushChannelUpdates {
   repeated int64 mentioned = 6;
   mtproto.Updates updates = 7;
   int64 author_id = 8;
+  // pluma: task 119, the messages whose "@all" mentions every member, by
+  // id (ADR 0076, p. 4); each member decides by channel.MentionedByAll.
+  repeated int32 mention_all = 9;
 }
 
 message TL_sync_broadcastUpdates {

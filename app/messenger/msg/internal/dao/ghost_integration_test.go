@@ -54,7 +54,7 @@ func (w *world) mention(owner, channelId, userId int64) (dao.ChannelSent, []int6
 	)
 	_, err := w.d.RunBox(context.Background(), owner, nil, func(b *userbox.Box) error {
 		var err error
-		sent, mentioned, _, err = w.d.SendChannel(b, channelId, []dao.Outgoing{{RandomId: time.Now().UnixNano(), Message: m}}, "")
+		sent, mentioned, _, _, err = w.d.SendChannel(b, channelId, []dao.Outgoing{{RandomId: time.Now().UnixNano(), Message: m}}, "", false)
 		return err
 	})
 	if err != nil {

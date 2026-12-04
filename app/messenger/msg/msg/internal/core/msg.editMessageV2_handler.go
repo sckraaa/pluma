@@ -15,6 +15,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/messenger/msg/msg/msg"
 	"github.com/teamgram/teamgram-server/app/messenger/msg/msg/plugin"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 )
 
@@ -172,7 +173,8 @@ func (c *MsgCore) editChatMessage(fromUserId, fromAuthKeyId, peerChatId int64, e
 	if err != nil {
 		return nil, err
 	}
-	if _, ok := chat.GetImmutableChatParticipant(fromUserId); !ok {
+	editor, ok := chat.GetImmutableChatParticipant(fromUserId)
+	if !ok {
 		return nil, mtproto.ErrChatWriteForbidden
 	}
 	editBox.Message = plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, editBox.Message, fromUserId, editBox.NoWebpage, func() bool {
@@ -185,6 +187,13 @@ func (c *MsgCore) editChatMessage(fromUserId, fromAuthKeyId, peerChatId int64, e
 		})
 		return hasBot
 	})
+	// "@all" an edit adds mentions nobody, as an edit's mention of a user
+	// does not, but a member it is denied may not show it (task 119, ADR
+	// 0076, p. 5).
+	mentionall.Mark(editBox.Message)
+	if _, err = chatMentionAll(chat, editor, []*msg.OutboxMessage{editBox}, false); err != nil {
+		return nil, err
+	}
 	recipients := chatRecipients(chat, fromUserId, false)
 
 	var update *mtproto.Update

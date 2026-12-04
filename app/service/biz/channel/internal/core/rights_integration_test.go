@@ -190,7 +190,7 @@ func TestEditBanned(t *testing.T) {
 	wantErr(t, "without ban_users", err, mtproto.ErrChatAdminRequired)
 	_, err = f.editBanned(bob, id, bob, mtproto.BANNED_VIEW_MESSAGES, 0)
 	wantErr(t, "oneself", err, mtproto.ErrParticipantIdInvalid)
-	_, err = f.editBanned(bob, id, carol, 1<<30, 0)
+	_, err = f.editBanned(bob, id, carol, 1<<29, 0)
 	wantErr(t, "unknown flags", err, mtproto.ErrBannedRightsInvalid)
 
 	var kicked, banned int32
@@ -365,4 +365,70 @@ func TestEditAdminAddsBot(t *testing.T) {
 	if role, _, _, _, _ := f.row(post, nochats); role != channel.RoleAdmin {
 		t.Errorf("bot in a broadcast channel: role %d", role)
 	}
+}
+
+// TestMentionAllRights (task 119, ADR 0076): mention_all, bit 31, is kept in
+// the int columns as their sign and read back; a client that sends the
+// marker mention_all_known sets and clears it, one that does not leaves it
+// as it was, in the default rights and in a member's restriction alike; the
+// marker is never stored.
+func TestMentionAllRights(t *testing.T) {
+	f := newDiffFixture(t)
+	creator, bob := f.user("Creator"), f.user("Bob")
+	id := f.create(creator)
+	f.public(id)
+	if _, err := f.join(bob, id, ""); err != nil {
+		t.Fatal(err)
+	}
+	defaults := func(rights int32) int32 {
+		t.Helper()
+		if _, err := f.c.ChannelEditDefaultBannedRights(&channel.TLChannelEditDefaultBannedRights{SelfId: creator, PermAuthKeyId: 1, ChannelId: id, BannedRights: rights}); err != nil {
+			t.Fatalf("defaults %x: %v", uint32(rights), err)
+		}
+		var stored int32
+		if err := f.box.QueryRow("SELECT default_banned_rights FROM channels WHERE id = ?", id).Scan(&stored); err != nil {
+			t.Fatal(err)
+		}
+		return stored
+	}
+	known, all, polls := channelperm.MentionAllKnown, channelperm.MentionAllBanned, int32(mtproto.BANNED_SEND_POLLS)
+	if got := defaults(known | all); got != all {
+		t.Errorf("set with the marker: %x", uint32(got))
+	}
+	mc, err := f.c.svcCtx.Dao.GetMutableChannel(f.c.ctx, id, []int64{bob})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r := mc.ToChat(bob, int32(time.Now().Unix())).GetDefaultBannedRights(); !r.GetMentionAll() || r.GetMentionAllKnown() || r.GetUntilDate() != 0 {
+		t.Errorf("the channel's default rights as a member sees them: %v", r)
+	}
+	if got := defaults(polls); got != polls|all {
+		t.Errorf("without the marker: %x, want mention_all kept", uint32(got))
+	}
+	if got := defaults(known | polls); got != polls {
+		t.Errorf("cleared with the marker: %x", uint32(got))
+	}
+
+	ban := func(rights int32) int32 {
+		t.Helper()
+		if _, err := f.editBanned(creator, id, bob, rights, 0); err != nil {
+			t.Fatalf("restriction %x: %v", uint32(rights), err)
+		}
+		_, _, _, banned, _ := f.row(id, bob)
+		return banned
+	}
+	if got := ban(known | all); got != all {
+		t.Errorf("restricted with the marker: %x", uint32(got))
+	}
+	if got := ban(mtproto.BANNED_SEND_MEDIA); got != mtproto.BANNED_SEND_MEDIA|all {
+		t.Errorf("an old client's restriction: %x, want mention_all kept", uint32(got))
+	}
+	if got := ban(0); got != all {
+		t.Errorf("an old client lifts the restriction: %x, want mention_all kept", uint32(got))
+	}
+	if got := ban(known); got != 0 {
+		t.Errorf("lifted with the marker: %x", uint32(got))
+	}
+	_, err = f.editBanned(creator, id, bob, known|1<<29, 0)
+	wantErr(t, "an unknown flag with the marker", err, mtproto.ErrBannedRightsInvalid)
 }

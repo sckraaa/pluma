@@ -206,7 +206,7 @@ func TestChatDeliveryKeepsHistoryCopy(t *testing.T) {
 		in, err := w.d.ReceiveIncoming(bx, a, mtproto.PEER_CHAT, chat, []*mtproto.MessageBox{{
 			DialogMessageId: src[0].DialogMessageId,
 			Message:         textMessage(a, mtproto.MakePeerChat(chat), "x"),
-		}})
+		}}, nil)
 		if err == nil && len(in.Boxes) != 0 {
 			t.Errorf("delivered again: %d", len(in.Boxes))
 		}

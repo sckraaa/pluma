@@ -32,6 +32,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/inlinebots"
 	"github.com/teamgram/teamgram-server/pkg/iosupdate"
 	"github.com/teamgram/teamgram-server/pkg/ipcountry"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 
 	"github.com/zeromicro/go-zero/core/jsonx"
 	"github.com/zeromicro/go-zero/core/logx"
@@ -106,6 +107,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	if mapsPublic.Enabled() {
 		appConfig = appConfig.WithMaps(mapsPublic.URL, mapsPublic.Styles)
 	}
+	// The largest supergroup whose "@all" mentions its members, the limit
+	// msg holds the sends to (task 119).
+	appConfig = appConfig.WithMentionAllMaxMembers(mentionall.MaxMembers)
 	// The edges of the patched clients (task 109): a wrong value stops the
 	// start instead of handing the clients a pluma_edge they drop.
 	edges, err := appconfig.ParseEdges(c.Edge.WSURLs, c.Edge.Routes, c.Edge.StickyS)

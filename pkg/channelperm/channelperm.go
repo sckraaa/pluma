@@ -66,13 +66,22 @@ const CreatorRights = mtproto.ADMIN_CHANGE_INFO | mtproto.ADMIN_POST_MESSAGES | 
 // anonymous.
 const AdminMask = CreatorRights | mtproto.ADMIN_ANONYMOUS
 
+// MentionAllBanned is mention_all of chatBannedRights, bit 31 (task 119, ADR
+// 0076), as the int32 flags of a channels or channel_participants row hold it:
+// the sign bit.
+const MentionAllBanned int32 = -mtproto.BANNED_MENTION_ALL
+
+// MentionAllKnown is the marker mention_all_known, bit 30, of the rights a
+// client sends (WithMentionAll); it is never stored.
+const MentionAllKnown int32 = mtproto.BANNED_MENTION_ALL_KNOWN
+
 // BannedMask are the flags of chatBannedRights.
 const BannedMask = mtproto.BANNED_VIEW_MESSAGES | mtproto.BANNED_SEND_MESSAGES | mtproto.BANNED_SEND_MEDIA |
 	mtproto.BANNED_SEND_STICKERS | mtproto.BANNED_SEND_GIFS | mtproto.BANNED_SEND_GAMES | mtproto.BANNED_SEND_INLINE |
 	mtproto.BANNED_EMBED_LINKS | mtproto.BANNED_SEND_POLLS | mtproto.BANNED_CHANGE_INFO | mtproto.BANNED_INVITE_USERS |
 	mtproto.BANNED_PIN_MESSAGES | mtproto.BANNED_MANAGE_TOPICS | mtproto.BANNED_SEND_PHOTOS | mtproto.BANNED_SEND_VIDEOS |
 	mtproto.BANNED_SEND_ROUNDVIDEOS | mtproto.BANNED_SEND_AUDIOS | mtproto.BANNED_SEND_VOICES | mtproto.BANNED_SEND_DOCS |
-	mtproto.BANNED_SEND_PLAIN | mtproto.BANNED_EDIT_RANK | mtproto.BANNED_SEND_REACTIONS
+	mtproto.BANNED_SEND_PLAIN | mtproto.BANNED_EDIT_RANK | mtproto.BANNED_SEND_REACTIONS | MentionAllBanned
 
 // SendBanned are the restrictions of every kind of message: the flag of
 // each kind tdesktop counts as sending (AllSendRestrictionsList,
@@ -142,6 +151,10 @@ const (
 	AddAdmins
 	ManageCall
 	ManageTopics
+	// MentionAll is "@all" in a message to a group (task 119, ADR 0076): a
+	// member may unless the default rights or its own forbid mention_all;
+	// the creator and the admins always may.
+	MentionAll
 )
 
 // sendBits are the restrictions that forbid a kind of message, and the
@@ -193,6 +206,23 @@ var adminBits = map[Action]int32{
 // round videos (core.telegram.org/method/messages.sendMedia lists it, 403).
 var ErrChatSendRoundvideosForbidden = status.Error(mtproto.ErrForbidden, "CHAT_SEND_ROUNDVIDEOS_FORBIDDEN")
 
+// ErrChatSendMentionAllForbidden: the member may not mention everyone with
+// "@all" (task 119, ADR 0076). Pluma's own error, of the kind of
+// CHAT_SEND_PLAIN_FORBIDDEN and its family, which are 403
+// (mtproto.ErrChatSendPlainForbidden).
+var ErrChatSendMentionAllForbidden = status.Error(mtproto.ErrForbidden, "CHAT_SEND_MENTION_ALL_FORBIDDEN")
+
+// WithMentionAll is the flags rights a client sent, to be stored over
+// stored: mention_all of rights when they carry the marker mention_all_known,
+// else the stored one, since a client that does not know the flag sends its
+// rights without it whatever it is (ADR 0076, p. 6). The marker is dropped.
+func WithMentionAll(rights, stored int32) int32 {
+	if rights&MentionAllKnown != 0 {
+		return rights &^ MentionAllKnown
+	}
+	return rights&^MentionAllBanned | stored&MentionAllBanned
+}
+
 // Can answers whether p may do a in ch at now: nil, or the error the
 // clients expect. A participant out of the channel (left, kicked) gets
 // CHANNEL_PRIVATE; the caller has already let in whom it lets read.
@@ -228,6 +258,12 @@ func Can(ch Channel, p Participant, a Action, now int32) error {
 		}
 		return nil
 	}
+	if a == MentionAll {
+		if banned&MentionAllBanned != 0 {
+			return ErrChatSendMentionAllForbidden
+		}
+		return nil
+	}
 	if bit, ok := memberBits[a]; ok {
 		if banned&bit != 0 {
 			return mtproto.ErrChatAdminRequired
@@ -243,7 +279,7 @@ func Can(ch Channel, p Participant, a Action, now int32) error {
 // clients allow it (Android ChatObject.java:2283-2284, iOS
 // TelegramChannel.swift, Web K hasRights.ts:97-99).
 func canAdmin(ch Channel, p Participant, a Action) error {
-	if _, send := sendBits[a]; send {
+	if _, send := sendBits[a]; send || a == MentionAll {
 		if ch.Broadcast && p.AdminRights&mtproto.ADMIN_POST_MESSAGES == 0 {
 			return mtproto.ErrChatWriteForbidden
 		}

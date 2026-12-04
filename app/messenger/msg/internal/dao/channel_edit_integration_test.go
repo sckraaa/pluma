@@ -72,7 +72,7 @@ func (w *world) sendChannel(owner, channelId int64, text string, replyTo int32) 
 	)
 	if _, err := w.d.RunBox(context.Background(), owner, nil, func(b *userbox.Box) error {
 		var err error
-		sent, _, disc, err = w.d.SendChannel(b, channelId, []dao.Outgoing{{RandomId: time.Now().UnixNano(), Message: m}}, "")
+		sent, _, _, disc, err = w.d.SendChannel(b, channelId, []dao.Outgoing{{RandomId: time.Now().UnixNano(), Message: m}}, "", false)
 		return err
 	}); err != nil {
 		w.t.Fatal(err)
