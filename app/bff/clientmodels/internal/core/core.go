@@ -138,7 +138,7 @@ func (c *ClientModelsCore) allow(kind clientmodels.Kind) error {
 			ttl = l.window
 		}
 		if n > l.per {
-			return mtproto.NewErrFloodWaitX(int32(ttl)) //nolint:gosec // G115: at most the window
+			return mtproto.NewErrFloodWaitX(int32(ttl))
 		}
 	}
 	return nil

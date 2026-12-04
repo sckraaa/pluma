@@ -193,7 +193,7 @@ func importModels(ctx context.Context, files []clientmodels.File, dir string, st
 				mime = "application/gzip"
 			}
 			d, err := docs.Import(ctx, mtproto.MakeTLDocument(&mtproto.Document{
-				Date:     int32(time.Now().Unix()), //nolint:gosec // G115: a TL date
+				Date:     int32(time.Now().Unix()),
 				MimeType: mime,
 				Attributes: []*mtproto.DocumentAttribute{
 					mtproto.MakeTLDocumentAttributeFilename(&mtproto.DocumentAttribute{FileName: f.Name}).To_DocumentAttribute(),
