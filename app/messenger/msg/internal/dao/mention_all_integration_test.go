@@ -237,6 +237,9 @@ func (w *world) mentionRows(channelId int64, id int32) []int64 {
 		}
 		out = append(out, u)
 	}
+	if err = rows.Err(); err != nil {
+		w.t.Fatal(err)
+	}
 	return out
 }
 

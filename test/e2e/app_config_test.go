@@ -27,6 +27,7 @@ import (
 	"time"
 
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 )
 
 // jsonOf returns v as encoding/json would decode it.
@@ -102,6 +103,11 @@ func TestAppConfig(t *testing.T) {
 		t.Errorf("pluma_probe %v, want %v", m["pluma_probe"], wantStackProbe(""))
 	}
 	delete(got.(map[string]any), "pluma_probe")
+	// The largest supergroup "@all" mentions (task 119).
+	if m, _ := got.(map[string]any); m["pluma_mention_all_max_members"] != float64(mentionall.MaxMembers) {
+		t.Errorf("pluma_mention_all_max_members %v, want %d", m["pluma_mention_all_max_members"], mentionall.MaxMembers)
+	}
+	delete(got.(map[string]any), "pluma_mention_all_max_members")
 	if !reflect.DeepEqual(got, any(want)) {
 		t.Errorf("help.getAppConfig: %v, want app_config.json %v", got, want)
 	}
@@ -145,6 +151,7 @@ func TestAppConfig(t *testing.T) {
 		delete(oldGot.(map[string]any), "pluma_edge")
 	}
 	delete(oldGot.(map[string]any), "pluma_probe")
+	delete(oldGot.(map[string]any), "pluma_mention_all_max_members")
 	if got := oldGot; !reflect.DeepEqual(got, any(want)) {
 		t.Errorf("help.getAppConfig (JSONValue): %v, want app_config.json %v", got, want)
 	}
