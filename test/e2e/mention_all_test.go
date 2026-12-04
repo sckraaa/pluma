@@ -60,6 +60,7 @@ func newMentionAllFixture(ctx context.Context, t *testing.T, megagroup bool) *me
 		carol: login(ctx, t, phones[2], "Carol"),
 	}
 	bobPhone := signedIn(ctx, t, phones[1], "Bob")
+	getState(ctx, t, f.bob) // asks for pushed updates, as clients do
 	f.bobDev = registerDevice(ctx, t, bobPhone.c, 2)
 	f.botName = fmt.Sprintf("e2e%dbot", randomID()&0xffffff)
 	f.bot = botLoggedIn(ctx, t, phones[0], f.botName)

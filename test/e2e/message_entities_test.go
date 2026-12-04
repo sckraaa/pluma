@@ -43,28 +43,15 @@ func TestMessagePhoneEntities(t *testing.T) {
 		pred           string
 		offset, length int32
 	}
+	// Bob's copy and its edit are written after Alice's call returns.
 	received := func(text string) []entity {
 		t.Helper()
-		o, err := bob.c.Invoke(ctx, &mtproto.TLMessagesGetHistory{
-			Constructor: bob.c.Constructor(mtproto.Predicate_messages_getHistory),
-			Peer:        bobsPeer,
-			Limit:       10,
-		})
-		if err != nil {
-			t.Fatalf("messages.getHistory: %v", err)
+		m, _ := historyMessage(ctx, t, bob, bobsPeer, text)
+		out := []entity{}
+		for _, e := range m.GetEntities() {
+			out = append(out, entity{e.GetPredicateName(), e.GetOffset(), e.GetLength()})
 		}
-		for _, m := range messagesOf(t, o).GetMessages() {
-			if m.GetMessage() != text {
-				continue
-			}
-			out := []entity{}
-			for _, e := range m.GetEntities() {
-				out = append(out, entity{e.GetPredicateName(), e.GetOffset(), e.GetLength()})
-			}
-			return out
-		}
-		t.Fatalf("Bob has no message %q", text)
-		return nil
+		return out
 	}
 
 	// Alice's own number in national format, valid in her region (the
