@@ -17,14 +17,25 @@ package plugin
 
 import (
 	"context"
+	"reflect"
 	"testing"
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
 )
 
-// cards gives every link the card with its address as the title.
-type cards struct{ asked []string }
+// cards gives every link the card with its address as the title; the
+// sender's phone numbers are of region.
+type cards struct {
+	asked   []string
+	region  string
+	regions int
+}
+
+func (c *cards) UserPhoneRegion(context.Context, int64) string {
+	c.regions++
+	return c.region
+}
 
 func (c *cards) UsernameResolveUsername(context.Context, *user.TLUserResolveUsername) (*mtproto.Peer, error) {
 	return nil, nil
@@ -82,6 +93,56 @@ func TestRemakeMessageCard(t *testing.T) {
 			if got := m.GetMedia().GetWebpage().GetUrl_STRING(); got != tc.want {
 				t.Errorf("%s: card of %q, want %q", tc.name, got, tc.want)
 			}
+		}
+	}
+}
+
+// A phone number in a text is a messageEntityPhone at its UTF-16 offset,
+// as Telegram's server marks it (the owner's report of 21.11: a number
+// was plain text); a number without "+" is one of the sender's country.
+// The sender's entities keep theirs; a message remade again (a scheduled
+// one sent, an edit) gets no second copy.
+func TestRemakeMessageEntities(t *testing.T) {
+	type e struct {
+		pred           string
+		offset, length int32
+	}
+	bold := mtproto.MakeTLMessageEntityBold(&mtproto.MessageEntity{Offset: 0, Length: 30}).To_MessageEntity()
+	code := mtproto.MakeTLMessageEntityCode(&mtproto.MessageEntity{Offset: 9, Length: 16}).To_MessageEntity()
+	for _, tc := range []struct {
+		name     string
+		text     string
+		entities []*mtproto.MessageEntity
+		want     []e
+		regions  int
+	}{
+		{name: "an international number", text: "\U0001F4DE тел. +7 999 123-45-67",
+			want: []e{{mtproto.Predicate_messageEntityPhone, 8, 16}}},
+		{name: "a national number", text: "звони 8 (999) 123-45-67, жду",
+			want: []e{{mtproto.Predicate_messageEntityPhone, 6, 17}}, regions: 2},
+		{name: "a bold number", text: "call me +7 999 123-45-67", entities: []*mtproto.MessageEntity{bold},
+			want: []e{{mtproto.Predicate_messageEntityBold, 0, 30}, {mtproto.Predicate_messageEntityPhone, 8, 16}}},
+		{name: "a number in code", text: "call me +7 999 123-45-67", entities: []*mtproto.MessageEntity{code},
+			want: []e{{mtproto.Predicate_messageEntityCode, 9, 16}}},
+		{name: "e-mail, cashtag, card", text: "a@pluma.chat $USD 4556728228023269",
+			want: []e{{mtproto.Predicate_messageEntityEmail, 0, 12}, {mtproto.Predicate_messageEntityCashtag, 13, 4},
+				{mtproto.Predicate_messageEntityBankCard, 18, 16}}},
+		{name: "a mention and a hashtag with punctuation", text: "@support, #news.",
+			want: []e{{mtproto.Predicate_messageEntityMention, 0, 8}, {mtproto.Predicate_messageEntityHashtag, 10, 5}}},
+	} {
+		plugin := &cards{region: "RU"}
+		m := &mtproto.Message{Message: tc.text, Entities: tc.entities}
+		m = RemakeMessage(context.Background(), plugin, m, 1, true, func() bool { return false })
+		m = RemakeMessage(context.Background(), plugin, m, 1, true, func() bool { return false })
+		got := []e{}
+		for _, x := range m.Entities {
+			got = append(got, e{x.GetPredicateName(), x.GetOffset(), x.GetLength()})
+		}
+		if !reflect.DeepEqual(got, tc.want) {
+			t.Errorf("%s: entities %v, want %v", tc.name, got, tc.want)
+		}
+		if plugin.regions != tc.regions {
+			t.Errorf("%s: the region asked %d times, want %d", tc.name, plugin.regions, tc.regions)
 		}
 	}
 }

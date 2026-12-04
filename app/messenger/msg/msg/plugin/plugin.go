@@ -17,4 +17,8 @@ import (
 type MsgPlugin interface {
 	UsernameResolveUsername(ctx context.Context, in *user.TLUserResolveUsername) (*mtproto.Peer, error)
 	GetWebpagePreview(ctx context.Context, url string) (*mtproto.WebPage, error)
+	// UserPhoneRegion returns the region of a user's phone number, such as
+	// "RU", the one of the phone numbers without "+" of his texts; "" for
+	// none.
+	UserPhoneRegion(ctx context.Context, userId int64) string
 }
