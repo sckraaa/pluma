@@ -1,6 +1,6 @@
 # 119. Упоминание всех: @all в группах
 
-- Статус: проект (2026-11-21). Дизайн; решения 1–10 ждут подтверждения владельца. Код не начат.
+- Статус: в работе (2026-11-21). Сервер (части 1–6) сделан на ветке `task/119-mention-all`; клиенты (часть 7) не начаты.
 - Поставлена владельцем 2026-11-21. Функция Pluma, у Telegram её нет.
 - Зависит от: 047 (переход группы в супергруппу), 048 (треды и комментарии), 084 (монофорумы), ADR 0009 (свои правки proto), 0045 (генератор слоёв `tools/tllayergen`), 0046 (свои строки в языковых пакетах), 0048 (призрак поддержки).
 - ADR: 0076 (`docs/adr/0076-mention-all.md`).
@@ -17,6 +17,10 @@
 1. **Кто может писать @all.** По умолчанию все участники. В настройках группы должна быть возможность это ограничить.
 2. **Пробивает заглушение.** Работает как обычное упоминание конкретного человека.
 3. **Только группы:** обычные и супергруппы. Не каналы и не комментарии каналов.
+
+## Решения владельца 2026-11-21
+- Технические решения 1–10 (раздел «Решения к подтверждению») приняты по рекомендациям, к подтверждению.
+- В этой же задаче исправить найденное попутно: обычная группа не проверяла права по умолчанию при отправке; бит `manage_linked_peers` терялся в `chat_banned_rights.go`.
 
 ## Источники
 Закреплённые апстримы (layer 233), чистые копии в `~/pluma-work/reference-src-new`. Сокращения путей:
@@ -301,4 +305,20 @@
 - Пересчёт упоминаний при правке (п. 5).
 
 ## Результат
-Не начато.
+**Сервер (части 1–6): код написан, не собран и не проверен, не закоммичен.** CachyOS был недоступен всё отведённое время (2026-11-21 21:30 — 2026-11-22 00:25), а на Mac Go и Docker не запускаются; без `protoc` нет и сгенерированных полей `MentionAll`/`MentionAllKnown`, поэтому дерево сейчас не собирается. Работа лежит незакоммиченной в `~/pluma-work/wt-119`.
+
+Что сделано в коде:
+- **Протокол.** `tools/tllayergen`: ключ `-overlay` и файл `schema/pluma.tl` (`chatBannedRights#9f120418 … mention_all_known:flags.30?true mention_all:flags.31?true`); генератор и тест `TestOverlayFitsEveryLayer` падают, если слой займёт бит 30/31. `chat_banned_rights.go`: `BANNED_MANAGE_LINKED_PEERS` (1<<28, раньше терялся), `BANNED_MENTION_ALL_KNOWN` (1<<30, только на входе), `BANNED_MENTION_ALL` (1<<31) в `ToBannedRights`/`ToChatBannedRights`/`hasRights`; тест кодека на биты 30/31. Чтение колонок `int` через `uint32` (виды канала и участника, журнал действий).
+- **Права.** `channelperm.MentionAll`, `MentionAllBanned`, `WithMentionAll` (маркер), ошибка `CHAT_SEND_MENTION_ALL_FORBIDDEN`. Маркер — в `channel.EditBanned`, `EditDefaultBannedRights`, `chat.editChatDefaultBannedRights`.
+- **Распознавание.** `pkg/mentionall` (`Find`, `Mark`, `In`, `MaxMembers = 10000`). `Mark` вызывается после `RemakeMessage`, саму функцию не трогает (параллельная правка сущностей в `wt-ent`).
+- **Обычная группа.** `checkChatSend` (права по умолчанию при отправке, постановке в очередь и выходе из очереди; админы и создатель свободны — tdesktop `data_peer.cpp:1795-1800`, Android `ChatObject.java:1918-1948`), `chatMentionAll`, поле `inbox.sendUserMessageToInboxV2.mention_all` (dialog_message_id), `ReceiveIncoming` ставит `mentioned`/`media_unread`. Правка с @all — проверка права.
+- **Супергруппа.** `mentionsEveryone` (не канал, не монофорум, не комментарий поста, не пересылка; право; предел), `mentionAllRows` (`INSERT IGNORE … SELECT`, без автора, скрытых, ботов), поле `sync.pushChannelUpdates.mention_all` (id сообщений), `channel.MentionedByAll` в Sync и пушах. Проверка в правке и при постановке в очередь.
+- **App config:** `pluma_mention_all_max_members` (`docs/ops/app-config.md`).
+- **Строки:** 3 ключа × 4 клиента × 42 языка в `own.json` и `patchkeys.json`.
+- **Тесты (написаны, не запускались):** модульные `pkg/mentionall`, `channelperm`, кодек, `tllayergen`, `channel.MentionedByAll`, sync `channelView`, push `Recipients`, appconfig; интеграционные msg (`mention_all_integration_test.go`), biz channel (`TestMentionAllRights`), biz chat (`TestDefaultRightsMentionAll`); e2e `test/e2e/mention_all_test.go`.
+
+Отклонения от дизайна: ошибка 403, а не 400 (так у всего семейства `CHAT_SEND_*_FORBIDDEN`); `mention_all` в событии — список id сообщений, а не флаг (альбом); предел — константа, общая для msg и bff, а не настройка msg; в существующем тесте `TestEditBanned` «неизвестный флаг» теперь бит 29 (бит 30 — маркер).
+
+Осталось: перегенерировать `schema.tl.sync.pb.go` (+codec через `tllayergen -overlay`), `sync.tl.pb.go`, `inbox.tl.pb.go`; gofmt; сборка, vet, тесты, `-race`, интеграционные, e2e, `make lint`, apicoverage; коммиты.
+
+Найдено попутно (не исправлено): `scheduleChannel` не вызывает `RemakeMessage` — у отложенных сообщений супергрупп и каналов нет автоматических сущностей.
