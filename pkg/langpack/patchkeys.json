@@ -18,6 +18,7 @@
     "PlumaLoginTelegramText",
     "PlumaLoginTelegramTitle",
     "PlumaMentionAll",
+    "PlumaMentionAllException",
     "PlumaMentionAllForbidden",
     "PlumaMentionAllRight"
   ],

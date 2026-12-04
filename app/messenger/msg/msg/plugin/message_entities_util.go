@@ -10,6 +10,7 @@ import (
 	"context"
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"sort"
+	"strings"
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/pkg/textentity"
@@ -90,7 +91,8 @@ func makeEntity(ctx context.Context, plugin MsgPlugin, f textentity.Entity) *mtp
 	e := &mtproto.MessageEntity{Offset: f.Offset, Length: f.Length}
 	switch f.Kind {
 	case textentity.Mention:
-		if plugin != nil {
+		// "@all" mentions every member (pkg/mentionall) and is no username.
+		if plugin != nil && !strings.EqualFold(f.Text, "@all") {
 			if v, _ := plugin.UsernameResolveUsername(ctx, &user.TLUserResolveUsername{
 				Username: f.Text[1:],
 			}); v.GetPredicateName() == mtproto.Predicate_peerUser {
