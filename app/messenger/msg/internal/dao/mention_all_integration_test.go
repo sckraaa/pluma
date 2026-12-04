@@ -349,6 +349,36 @@ func TestMentionAllSupergroupRights(t *testing.T) {
 	}
 }
 
+// An edit may not add "@all" without the right, but a message that has it
+// already stays its author's to correct.
+func TestMentionAllEdit(t *testing.T) {
+	w := newWorld(t, boxDSN(""), 0)
+	a, b := newUser(), newUser()
+	ch := w.supergroup(a, b)
+	send := func(text string) int32 {
+		sent, _, err := w.sendChannelText(b, ch, textMessage(b, mtproto.MakePeerChannel(ch), text), false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return sent[0].Message.GetId()
+	}
+	with, without := send("at 5 @all"), send("at 5")
+	w.exec("UPDATE channels SET default_banned_rights = ? WHERE id = ?", channelperm.MentionAllBanned, ch)
+	edit := func(id int32, text string) error {
+		_, err := w.d.RunBox(t.Context(), b, nil, func(box *userbox.Box) error {
+			_, err := w.d.EditChannel(box, ch, id, textMessage(b, mtproto.MakePeerChannel(ch), text))
+			return err
+		})
+		return err
+	}
+	if err := edit(with, "at 6 @all"); err != nil {
+		t.Errorf("a correction: %v", err)
+	}
+	if err := edit(without, "at 6 @all"); fmt.Sprint(err) != fmt.Sprint(channelperm.ErrChatSendMentionAllForbidden) {
+		t.Errorf("an added @all: %v", err)
+	}
+}
+
 // A supergroup made of a basic group keeps its default rights, mention_all
 // (bit 31, the sign of the int column) with them.
 func TestMigratedChatKeepsMentionAll(t *testing.T) {

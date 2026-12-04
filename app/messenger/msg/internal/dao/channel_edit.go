@@ -21,6 +21,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/adminlog"
 	"github.com/teamgram/teamgram-server/pkg/channelbox"
 	"github.com/teamgram/teamgram-server/pkg/channelperm"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 	"github.com/teamgram/teamgram-server/pkg/sendas"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 
@@ -117,12 +118,15 @@ func (d *Dao) EditChannel(b *userbox.Box, channelId int64, id int32, edit *mtpro
 			return nil, err
 		}
 	}
+	prev := proto.Clone(stored).(*mtproto.Message)
 	m := applyEdit(stored, edit)
 	// "@all" an edit adds mentions nobody, as an edit's mention of a user
-	// does not, but a member it is denied may not show it (task 119, ADR
+	// does not, but a member it is denied may not add it (task 119, ADR
 	// 0076, p. 5).
-	if _, err = mentionsEveryone(b, channelId, s, m, 0, false); err != nil {
-		return nil, err
+	if !mentionall.In(prev) {
+		if _, err = mentionsEveryone(b, channelId, s, m, 0, false); err != nil {
+			return nil, err
+		}
 	}
 	var copyId int32
 	if groupId != 0 {
@@ -145,7 +149,7 @@ func (d *Dao) EditChannel(b *userbox.Box, channelId int64, id int32, edit *mtpro
 	// The recent actions keep an edit of another's message and of a post.
 	if !own || s.ch.Broadcast {
 		if err = adminlog.Write(b, channelId, mtproto.MakeTLChannelAdminLogEventActionEditMessage(&mtproto.ChannelAdminLogEventAction{
-			PrevMessage: stored, NewMessage: m,
+			PrevMessage: prev, NewMessage: m,
 		}).To_ChannelAdminLogEventAction(), m.GetMessage()); err != nil {
 			return nil, err
 		}

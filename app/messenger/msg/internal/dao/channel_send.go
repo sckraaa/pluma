@@ -191,8 +191,8 @@ func channelSender(b *userbox.Box, channelId int64) (*sender, error) {
 			return nil, mtproto.ErrChannelPrivate
 		}
 		return &sender{
-			ch:    channelperm.Channel{Broadcast: r.Broadcast, Gigagroup: r.Gigagroup, Default: r.DefaultBannedRights, Blocked: r.Blocked},
-			p:     channelperm.Participant{Role: channelperm.RoleMember, State: channelperm.StateIn},
+			ch:      channelperm.Channel{Broadcast: r.Broadcast, Gigagroup: r.Gigagroup, Default: r.DefaultBannedRights, Blocked: r.Blocked},
+			p:       channelperm.Participant{Role: channelperm.RoleMember, State: channelperm.StateIn},
 			guest:   true,
 			members: r.ParticipantsCount,
 

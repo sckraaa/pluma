@@ -16,6 +16,7 @@
 package textentity
 
 import (
+	"regexp"
 	"strings"
 
 	"github.com/nyaruka/phonenumbers"
@@ -31,7 +32,8 @@ import (
 // writes as a phone number and nothing else:
 //
 //   - a number is digits with separators between them (a space, a hyphen
-//     or parentheses, at most three in a row), 7 to 15 digits (E.164),
+//     or parentheses, at most three in a row; no-break ones too, which
+//     phones copy numbers with), 7 to 15 digits (E.164),
 //     optionally after a "+"; not dots, which dates are written with;
 //   - it does not follow a letter, a digit or one of + - _ . , / \ @ # $ %
 //     & = (so neither a word, a decimal fraction nor a path), nor is it
@@ -40,6 +42,8 @@ import (
 //   - libphonenumber must hold it valid: a number with "+" for its country,
 //     one without for the sender's region (Options.PhoneRegion), as the
 //     sender writes the numbers of his country;
+//   - a number without "+" is no amount of money: "9 500 000 000" and
+//     "90 000 - 95 000" are valid mobile numbers by their digits alone;
 //   - of a run of digit groups the longest valid number from its start is
 //     taken, so that two numbers apart by a space are two.
 
@@ -53,9 +57,21 @@ func isPhoneSeparator(c byte) bool {
 	return c == ' ' || c == '-' || c == '(' || c == ')'
 }
 
+// plainSeparators writes the no-break separators as plain ones of the same
+// length in bytes, so that the places found are those of the text.
+var plainSeparators = strings.NewReplacer("\u00a0", "  ", "\u202f", "   ", "\u2010", "---", "\u2011", "---")
+
+// amountRe and amountsRe are amounts of money with their thousands apart: one
+// of billions, and several joined by hyphens (a range).
+var (
+	amountRe  = regexp.MustCompile(`^\d{1,3}( +\d{3}){3,}$`)
+	amountsRe = regexp.MustCompile(`^\d{1,3}( +\d{3})+( *-+ *\d{1,3}( +\d{3})+)+$`)
+)
+
 // findPhones returns the phone numbers of text; region is asked for the
 // region of numbers without "+", nil for none.
 func findPhones(text string, region func() string) [][2]int {
+	text = plainSeparators.Replace(text)
 	var found [][2]int
 	for p := 0; p < len(text); {
 		c := text[p]
@@ -128,15 +144,11 @@ func phoneAt(text string, p int, region func() string) (int, int, bool) {
 	if last == 0 {
 		return 0, 0, false
 	}
-	if !overflow {
-		// The run's last digit must end the number cleanly; a number
-		// glued to a word is no number, nor is any part of it.
-		if !endsNumber(text, last) {
-			return 0, 0, false
-		}
-		if len(ends) == 0 || ends[len(ends)-1] != last {
-			ends = append(ends, last)
-		}
+	// The run's last digit ends a number only cleanly: a group glued to a word
+	// or to a time ("18:30") is none of the number, which may end at a space
+	// before it.
+	if !overflow && endsNumber(text, last) && (len(ends) == 0 || ends[len(ends)-1] != last) {
+		ends = append(ends, last)
 	}
 	for i := len(ends) - 1; i >= 0; i-- {
 		if start, ok := balanced(text, begin, ends[i]); ok && validPhone(text[start:ends[i]], international, region) {
@@ -198,7 +210,7 @@ func validPhone(number string, international bool, region func() string) bool {
 		n, err := phonenumbers.Parse(number, "")
 		return err == nil && phonenumbers.IsValidNumber(n)
 	}
-	if region == nil {
+	if region == nil || amountRe.MatchString(number) || amountsRe.MatchString(number) {
 		return false
 	}
 	r := region()

@@ -44,7 +44,10 @@ func checkMatcher(t *testing.T, name string, match func(string) [][2]int, text s
 }
 
 func TestMentions(t *testing.T) {
-	check := func(text string, want ...string) { t.Helper(); checkMatcher(t, "mentions", findMentions, text, want...) }
+	check := func(text string, want ...string) {
+		t.Helper()
+		checkMatcher(t, "mentions", findMentions, text, want...)
+	}
 	check("@mention", "@mention")
 	check("@mention ", "@mention")
 	check(" @mention", "@mention")
@@ -80,7 +83,10 @@ func TestBotCommands(t *testing.T) {
 }
 
 func TestHashtags(t *testing.T) {
-	check := func(text string, want ...string) { t.Helper(); checkMatcher(t, "hashtags", matchHashtags, text, want...) }
+	check := func(text string, want ...string) {
+		t.Helper()
+		checkMatcher(t, "hashtags", matchHashtags, text, want...)
+	}
 	check("")
 	check("#")
 	check("##")
@@ -121,7 +127,10 @@ func TestHashtags(t *testing.T) {
 }
 
 func TestCashtags(t *testing.T) {
-	check := func(text string, want ...string) { t.Helper(); checkMatcher(t, "cashtags", matchCashtags, text, want...) }
+	check := func(text string, want ...string) {
+		t.Helper()
+		checkMatcher(t, "cashtags", matchCashtags, text, want...)
+	}
 	for _, text := range []string{"", "$", "$$", "$$$", "$a", " $a", "$a ", " $я ", "$ab", "$abc", "$ABС", "$АBC", "$АВС",
 		"$ABCDEFGHJ", "$ABCDEFGH1", " $$XYZ ", " $XYZ$ ", " $ABC1 ", " $1ABC ", " 1$ABC ", " А$ABC ",
 		"$1INC", "$1inch", "$1INCHA", "$1INCHА", "$ABCඁ", "$ABCං", "$ABC෴", "$ABCก"} {
@@ -157,7 +166,10 @@ func TestCashtags(t *testing.T) {
 }
 
 func TestBankCards(t *testing.T) {
-	check := func(text string, want ...string) { t.Helper(); checkMatcher(t, "bank cards", findBankCards, text, want...) }
+	check := func(text string, want ...string) {
+		t.Helper()
+		checkMatcher(t, "bank cards", findBankCards, text, want...)
+	}
 	for _, text := range []string{"", "123456789015", "1234567890120", "1234567890121", "1234567890122",
 		"1234567890123", "1234567890124", "1234567890125", "1234567890126", "1234567890127", "1234567890129",
 		"12345678901500910000", " - - - - 1 - -- 2 - - -- 34 - - - 56- - 7890150000  - - - -",
@@ -264,6 +276,17 @@ func TestPhones(t *testing.T) {
 		{text: "+7 999 123 45 67 +7 999 765 43 21", want: []string{"+7 999 123 45 67", "+7 999 765 43 21"}},
 		{text: "89991234567 89997654321", region: "RU", want: []string{"89991234567", "89997654321"}},
 		{text: "№12 89991234567", region: "RU", want: []string{"89991234567"}},
+		// A number and what follows it: a time, a date, an amount.
+		{text: "+7 999 123-45-67 18:30", want: []string{"+7 999 123-45-67"}},
+		{text: "89991234567 10.12", region: "RU", want: []string{"89991234567"}},
+		{text: "+79991234567 2шт", want: []string{"+79991234567"}},
+		// No-break separators.
+		{text: "звони +7\u00a0999\u00a0123\u201145\u201167!", want: []string{"+7\u00a0999\u00a0123\u201145\u201167"}},
+		{text: "601 123 456", region: "CZ", want: []string{"601 123 456"}},
+		// Amounts.
+		{text: "90 000 - 95 000 руб", region: "RU"},
+		{text: "80 000-90 000", region: "RU"},
+		{text: "9 500 000 000", region: "RU"},
 		// No numbers.
 		{text: "+7 999 123 45 6", want: nil},
 		{text: "+1234", want: nil},

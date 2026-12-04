@@ -61,8 +61,8 @@ func RemakeMessage(ctx context.Context, plugin MsgPlugin, message *mtproto.Messa
 		}
 	}
 
-	// pluma: the entities the server adds (pkg/textentity), where the
-	// sender's own entities leave room for them. A phone number without
+	// pluma: the entities the server makes (pkg/textentity), where the
+	// sender's own formatting leaves room for them. A phone number without
 	// "+" is read as one of the sender's country.
 	found := textentity.Find(message.Message, textentity.Options{
 		BotCommands: hasBot,
@@ -73,7 +73,8 @@ func RemakeMessage(ctx context.Context, plugin MsgPlugin, message *mtproto.Messa
 			return plugin.UserPhoneRegion(ctx, fromId)
 		},
 	})
-	for _, f := range textentity.Unblocked(found, entities) {
+	found, entities = textentity.Merge(found, entities)
+	for _, f := range found {
 		entities = append(entities, makeEntity(ctx, plugin, f))
 	}
 

@@ -521,12 +521,6 @@ func (c *MsgCore) sendChatMessages(fromUserId, fromAuthKeyId, peerChatId int64, 
 		return nil, mtproto.ErrChatWriteForbidden
 	}
 	sender, _ := chat.GetImmutableChatParticipant(fromUserId)
-	// The default restrictions of the members, which the creator and the
-	// admins are free of (task 119); a scheduled message is checked again
-	// when it goes out.
-	if err = checkChatSend(chat, sender, outBoxList); err != nil {
-		return nil, err
-	}
 
 	// The sender's member tag goes with the message, as post_author does
 	// (Android ChatMessageCell.java:15999, tdesktop history_item.cpp:2822).
@@ -551,6 +545,12 @@ func (c *MsgCore) sendChatMessages(fromUserId, fromAuthKeyId, peerChatId int64, 
 			outBox.Message = plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, outBox.Message, fromUserId, outBox.NoWebpage, hasBot)
 			mentionall.Mark(outBox.Message)
 		}
+	}
+	// The default restrictions of the members, which the creator and the
+	// admins are free of (task 119); a scheduled message is checked again
+	// when it goes out. After RemakeMessage, which adds the card of a link.
+	if err = checkChatSend(chat, sender, outBoxList); err != nil {
+		return nil, err
 	}
 	mentionAll, err := chatMentionAll(chat, sender, outBoxList, opt.queued)
 	if err != nil {

@@ -335,11 +335,6 @@ func (c *MsgCore) scheduleChat(in *msg.TLMsgSendMessageV2, date int32) (*mtproto
 	if !ok || !sender.IsChatMemberStateNormal() || chat.GetChat().GetMigratedTo() != nil {
 		return nil, mtproto.ErrChatWriteForbidden
 	}
-	// The member's rights now; they are checked again when the messages go
-	// out (task 119).
-	if err = checkChatSend(chat, sender, in.GetMessage()); err != nil {
-		return nil, err
-	}
 	hasBot := func() bool {
 		found := false
 		chat.Walk(func(userId int64, participant *mtproto.ImmutableChatParticipant) error {
@@ -353,6 +348,11 @@ func (c *MsgCore) scheduleChat(in *msg.TLMsgSendMessageV2, date int32) (*mtproto
 	for _, o := range in.GetMessage() {
 		o.Message = plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, o.Message, in.UserId, o.NoWebpage, hasBot)
 		mentionall.Mark(o.Message)
+	}
+	// The member's rights now; they are checked again when the messages go
+	// out (task 119).
+	if err = checkChatSend(chat, sender, in.GetMessage()); err != nil {
+		return nil, err
 	}
 	if _, err = chatMentionAll(chat, sender, in.GetMessage(), false); err != nil {
 		return nil, err

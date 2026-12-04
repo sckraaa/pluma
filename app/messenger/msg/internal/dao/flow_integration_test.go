@@ -688,9 +688,9 @@ func (f *fakeChats) chat(chatId int64) (*mtproto.MutableChat, error) {
 	}
 	return mtproto.MakeTLMutableChat(&mtproto.MutableChat{
 		Chat: mtproto.MakeTLImmutableChat(&mtproto.ImmutableChat{
-			Id:                chatId,
-			Creator:           members[0],
-			Title:             "chat",
+			Id:                  chatId,
+			Creator:             members[0],
+			Title:               "chat",
 			ParticipantsCount:   int32(len(members)),
 			TtlPeriod:           f.ttl[chatId],
 			DefaultBannedRights: f.defaults[chatId],
@@ -740,7 +740,7 @@ func newWorld(t *testing.T, dsn string, maxConns int) *world {
 		users: &fakeUsers{blocked: map[[2]int64]bool{}, premium: map[int64]bool{}, premiumOnly: map[int64]bool{}, bots: map[int64]bool{}, missing: map[int64]bool{}},
 		chats: &fakeChats{members: map[int64][]int64{}, states: map[[2]int64]int32{}, defaults: map[int64]*mtproto.ChatBannedRights{},
 			admins: map[[2]int64]bool{}, bots: map[[2]int64]bool{}, hidden: map[[2]int64]bool{}},
-		pub:   &worldDelivery{delivery: itDelivery, t: t},
+		pub: &worldDelivery{delivery: itDelivery, t: t},
 	}
 	w.d = &dao.Dao{
 		Mysql:         dao.NewMysqlDao(db, 1),

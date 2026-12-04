@@ -37,7 +37,10 @@ func (c *cards) UserPhoneRegion(context.Context, int64) string {
 	return c.region
 }
 
-func (c *cards) UsernameResolveUsername(context.Context, *user.TLUserResolveUsername) (*mtproto.Peer, error) {
+func (c *cards) UsernameResolveUsername(_ context.Context, in *user.TLUserResolveUsername) (*mtproto.Peer, error) {
+	if in.GetUsername() == "bob123" {
+		return mtproto.MakePeerUser(7), nil
+	}
 	return nil, nil
 }
 
@@ -144,5 +147,31 @@ func TestRemakeMessageEntities(t *testing.T) {
 		if plugin.regions != tc.regions {
 			t.Errorf("%s: the region asked %d times, want %d", tc.name, plugin.regions, tc.regions)
 		}
+	}
+}
+
+// iOS sends the automatic entities it shows with the message. The server's
+// own take their place: they carry the user mentioned and the hashtag's text,
+// and an e-mail is no link. What only the client found stays.
+func TestRemakeMessageClientEntities(t *testing.T) {
+	m := &mtproto.Message{Message: "@bob123 #tag a@pluma.chat пример.рф", Entities: []*mtproto.MessageEntity{
+		mtproto.MakeTLMessageEntityMention(&mtproto.MessageEntity{Offset: 0, Length: 7}).To_MessageEntity(),
+		mtproto.MakeTLMessageEntityHashtag(&mtproto.MessageEntity{Offset: 8, Length: 4}).To_MessageEntity(),
+		mtproto.MakeTLMessageEntityUrl(&mtproto.MessageEntity{Offset: 13, Length: 12}).To_MessageEntity(),
+		mtproto.MakeTLMessageEntityUrl(&mtproto.MessageEntity{Offset: 26, Length: 9}).To_MessageEntity(),
+	}}
+	m = RemakeMessage(context.Background(), &cards{}, m, 1, true, func() bool { return false })
+	want := []string{mtproto.Predicate_messageEntityMention, mtproto.Predicate_messageEntityHashtag,
+		mtproto.Predicate_messageEntityEmail, mtproto.Predicate_messageEntityUrl}
+	if len(m.Entities) != len(want) {
+		t.Fatalf("entities %v", m.Entities)
+	}
+	for i, e := range m.Entities {
+		if e.GetPredicateName() != want[i] {
+			t.Errorf("entity %d: %v, want %s", i, e, want[i])
+		}
+	}
+	if !mtproto.CheckHasMention(m.Entities, 7) || m.Entities[1].GetUrl() != "#tag" {
+		t.Errorf("the user or the hashtag is missing: %v", m.Entities)
 	}
 }

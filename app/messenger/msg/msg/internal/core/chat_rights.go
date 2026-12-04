@@ -67,11 +67,21 @@ func checkChatSend(chat *mtproto.MutableChat, p *mtproto.ImmutableChatParticipan
 				return err
 			}
 		}
-		if m.GetMedia().GetPredicateName() == mtproto.Predicate_messageMediaWebPage && channelperm.Can(ch, part, channelperm.EmbedLinks, now) != nil {
-			m.Media = nil
-		}
+		dropCard(chat, p, m)
 	}
 	return nil
+}
+
+// dropCard drops the link preview of m where the member p of chat may not
+// embed links.
+func dropCard(chat *mtproto.MutableChat, p *mtproto.ImmutableChatParticipant, m *mtproto.Message) {
+	if m.GetMedia().GetPredicateName() != mtproto.Predicate_messageMediaWebPage {
+		return
+	}
+	ch, part := chatPerm(chat, p)
+	if channelperm.Can(ch, part, channelperm.EmbedLinks, int32(time.Now().Unix())) != nil {
+		m.Media = nil
+	}
 }
 
 // chatMentionAll tells which messages of outBoxList mention every member of
