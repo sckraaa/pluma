@@ -69,7 +69,7 @@ func (w *world) sendOutgoing(from, channelId int64, out ...dao.Outgoing) ([]dao.
 	var sent []dao.ChannelSent
 	_, err := w.d.RunBox(context.Background(), from, nil, func(b *userbox.Box) error {
 		var err error
-		sent, _, _, err = w.d.SendChannel(b, channelId, out, "Post Author")
+		sent, _, _, _, err = w.d.SendChannel(b, channelId, out, "Post Author", false)
 		return err
 	})
 	return sent, err

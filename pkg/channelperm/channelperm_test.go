@@ -28,7 +28,7 @@ func restricted(rights, until int32) Participant {
 
 var allActions = []Action{SendPlain, SendPhotos, SendVideos, SendRoundVideos, SendAudios, SendVoices, SendDocs,
 	SendStickers, SendGifs, SendGames, SendInline, SendPolls, SendMedia, EmbedLinks, EditOthers, DeleteOthers, PinMessages,
-	InviteUsers, ChangeInfo, BanUsers, AddAdmins, ManageCall, ManageTopics}
+	InviteUsers, ChangeInfo, BanUsers, AddAdmins, ManageCall, ManageTopics, MentionAll}
 
 // check compares the errors by their text: Can answers with the errors of
 // mtproto, which the clients read by text.
@@ -292,6 +292,49 @@ func TestCanViewStats(t *testing.T) {
 	} {
 		if got := CanViewStats(c.ch, c.p); got != c.want {
 			t.Errorf("%s: %v, want %v", c.name, got, c.want)
+		}
+	}
+}
+
+// "@all" (task 119, ADR 0076): every member by default; mention_all of the
+// default rights leaves it to the creator and the admins, whatever their
+// admin rights; mention_all of a member's own restriction to all but that
+// member, until its date.
+func TestMentionAll(t *testing.T) {
+	adminsOnly := Channel{Default: MentionAllBanned}
+	check(t, "member", Can(supergroup, member, MentionAll, now), nil)
+	check(t, "member, admins only", Can(adminsOnly, member, MentionAll, now), ErrChatSendMentionAllForbidden)
+	check(t, "admin, admins only", Can(adminsOnly, admin(0), MentionAll, now), nil)
+	check(t, "creator, admins only", Can(adminsOnly, creator, MentionAll, now), nil)
+	check(t, "restricted", Can(supergroup, restricted(MentionAllBanned, 0), MentionAll, now), ErrChatSendMentionAllForbidden)
+	check(t, "restriction over", Can(supergroup, restricted(MentionAllBanned, now-1), MentionAll, now), nil)
+	// The flag forbids nothing else.
+	check(t, "send, admins only", Can(adminsOnly, member, SendPlain, now), nil)
+	check(t, "send, restricted", Can(supergroup, restricted(MentionAllBanned, 0), SendPlain, now), nil)
+	if int32(MentionAllBanned) != math.MinInt32 {
+		t.Fatalf("mention_all is not bit 31: %x", int64(MentionAllBanned))
+	}
+	if BannedMask&MentionAllBanned == 0 || BannedMask&MentionAllKnown != 0 {
+		t.Fatal("BannedMask")
+	}
+}
+
+// The marker decides whose mention_all is kept: a client that knows the flag
+// sets and clears it; one that does not leaves the stored one as it was.
+func TestWithMentionAll(t *testing.T) {
+	const polls = int32(mtproto.BANNED_SEND_POLLS)
+	for _, c := range []struct {
+		name          string
+		rights, store int32
+		want          int32
+	}{
+		{"old client keeps it set", polls, MentionAllBanned, polls | MentionAllBanned},
+		{"old client keeps it clear", polls | MentionAllBanned, 0, polls},
+		{"new client sets it", polls | MentionAllKnown | MentionAllBanned, 0, polls | MentionAllBanned},
+		{"new client clears it", polls | MentionAllKnown, MentionAllBanned, polls},
+	} {
+		if got := WithMentionAll(c.rights, c.store); got != c.want {
+			t.Errorf("%s: %x, want %x", c.name, uint32(got), uint32(c.want))
 		}
 	}
 }

@@ -66,6 +66,19 @@ func MakePhoneNumberHelper(number, region string) (*phoneNumberHelper, error) {
 	}
 }
 
+// RegionOf returns the region of a stored phone number (its digits, as
+// users keep it), such as "RU"; "" if it is no valid number.
+func RegionOf(phone string) string {
+	if phone == "" {
+		return ""
+	}
+	h, err := MakePhoneNumberHelper(phone, "")
+	if err != nil {
+		return ""
+	}
+	return h.GetRegionCode()
+}
+
 func (p *phoneNumberHelper) GetNormalizeDigits() string {
 	// DB store normalize phone number
 	return phonenumbers.NormalizeDigitsOnly(phonenumbers.Format(p.PhoneNumber, phonenumbers.E164))

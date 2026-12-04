@@ -47,6 +47,10 @@ func TestEditedEntities(t *testing.T) {
 		entity(mtproto.Predicate_messageEntityHashtag, 29, 4),
 		entity(mtproto.Predicate_messageEntityBotCommand, 34, 6),
 		entity(mtproto.Predicate_messageEntityMentionName, 41, 3),
+		entity(mtproto.Predicate_messageEntityPhone, 45, 12),
+		entity(mtproto.Predicate_messageEntityEmail, 58, 8),
+		entity(mtproto.Predicate_messageEntityCashtag, 67, 4),
+		entity(mtproto.Predicate_messageEntityBankCard, 72, 16),
 	}
 	italic := entity(mtproto.Predicate_messageEntityItalic, 2, 3)
 	for name, c := range map[string]struct {

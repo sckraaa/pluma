@@ -27,6 +27,7 @@ import (
 	"hash/fnv"
 	"io"
 	"os"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -275,6 +276,22 @@ func (c *AppConfig) WithMaps(url string, styles []string) *AppConfig {
 			text:  strings.Join(styles, ","),
 		},
 	})
+}
+
+// plumaMentionAllMaxMembersKey is the largest supergroup whose "@all"
+// mentions its members (task 119, ADR 0076, p. 4), read by the patched
+// clients: above it they do not offer "@all", which the server refuses.
+const plumaMentionAllMaxMembersKey = "pluma_mention_all_max_members"
+
+// WithMentionAllMaxMembers returns the config with
+// pluma_mention_all_max_members set to n, in place when the file has the key
+// and at the end otherwise, and a hash of its own.
+func (c *AppConfig) WithMentionAllMaxMembers(n int) *AppConfig {
+	return c.withValues([]keyValue{{
+		key:   plumaMentionAllMaxMembersKey,
+		value: mtproto.MakeTLJsonNumber(&mtproto.JSONValue{Value_FLOAT64: float64(n)}).To_JSONValue(),
+		text:  strconv.Itoa(n),
+	}})
 }
 
 // jsonString is s as a JSON value.

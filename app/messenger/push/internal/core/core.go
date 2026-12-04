@@ -133,6 +133,9 @@ type ChannelEvent struct {
 	FromAuthKeyId int64
 	Mentioned     []int64
 	Updates       *mtproto.Updates
+	// MentionAll are the messages whose "@all" mentions every member, by
+	// id (task 119): each recipient decides by channel.MentionedByAll.
+	MentionAll []int32
 }
 
 // channelFanout bounds the members whose pushes are sent at once.

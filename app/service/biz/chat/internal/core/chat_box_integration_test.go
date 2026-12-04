@@ -800,3 +800,42 @@ func TestSetBlockedAndDelete(t *testing.T) {
 	// Deleted: a block is refused.
 	wantErr(t, "block a deleted chat", block(true), mtproto.ErrChatIdInvalid)
 }
+
+// TestDefaultRightsMentionAll (task 119, ADR 0076): mention_all of the
+// default rights is set and cleared by a client that sends the marker
+// mention_all_known, and kept as it was by one that does not; the marker
+// is neither stored nor given back.
+func TestDefaultRightsMentionAll(t *testing.T) {
+	u := newUsers(2)
+	a, b := u[0], u[1]
+	id := newChat(t, a, b)
+	cc := chatCore()
+	edit := func(r *mtproto.ChatBannedRights) *mtproto.ChatBannedRights {
+		t.Helper()
+		changed, err := cc.ChatEditChatDefaultBannedRights(&chat.TLChatEditChatDefaultBannedRights{ChatId: id, OperatorId: a,
+			BannedRights: mtproto.MakeTLChatBannedRights(r).To_ChatBannedRights()})
+		if err != nil {
+			t.Fatalf("rights %v: %v", r, err)
+		}
+		got := changed.DefaultBannedRights()
+		if got.GetMentionAllKnown() || mtproto.BannedRights(rowOf(t, id).rights)&mtproto.BANNED_MENTION_ALL_KNOWN != 0 {
+			t.Fatalf("the marker came back: reply %v, row %x", got, rowOf(t, id).rights)
+		}
+		if stored := mtproto.BannedRights(rowOf(t, id).rights).ToChatBannedRights(); stored.GetMentionAll() != got.GetMentionAll() {
+			t.Fatalf("reply %v, row %v", got, stored)
+		}
+		return got
+	}
+	if r := edit(&mtproto.ChatBannedRights{MentionAllKnown: true, MentionAll: true}); !r.GetMentionAll() {
+		t.Errorf("set with the marker: %v", r)
+	}
+	if r := edit(&mtproto.ChatBannedRights{SendPolls: true}); !r.GetMentionAll() || !r.GetSendPolls() {
+		t.Errorf("an old client: %v, want mention_all kept", r)
+	}
+	if r := edit(&mtproto.ChatBannedRights{MentionAllKnown: true, SendPolls: true}); r.GetMentionAll() || !r.GetSendPolls() {
+		t.Errorf("cleared with the marker: %v", r)
+	}
+	_, err := cc.ChatEditChatDefaultBannedRights(&chat.TLChatEditChatDefaultBannedRights{ChatId: id, OperatorId: a,
+		BannedRights: mtproto.MakeTLChatBannedRights(&mtproto.ChatBannedRights{SendPolls: true}).To_ChatBannedRights()})
+	wantErr(t, "the same rights without the marker", err, mtproto.ErrChatNotModified)
+}

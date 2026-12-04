@@ -15,6 +15,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/messenger/msg/msg/msg"
 	"github.com/teamgram/teamgram-server/app/messenger/msg/msg/plugin"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 )
 
@@ -58,7 +59,7 @@ func (c *MsgCore) MsgEditMessageV2(in *msg.TLMsgEditMessageV2) (*mtproto.Updates
 	case mtproto.PEER_USER:
 		rUpdates, err = c.editUserMessage(in.UserId, in.AuthKeyId, in.PeerId, in.NewMessage, in.DstMessage.MessageId)
 	case mtproto.PEER_CHAT:
-		rUpdates, err = c.editChatMessage(in.UserId, in.AuthKeyId, in.PeerId, in.NewMessage, in.DstMessage.MessageId)
+		rUpdates, err = c.editChatMessage(in.UserId, in.AuthKeyId, in.PeerId, in.NewMessage, in.DstMessage)
 	case mtproto.PEER_CHANNEL:
 		rUpdates, err = c.editChannelMessage(in.UserId, in.AuthKeyId, in.PeerId, in.NewMessage, in.DstMessage.MessageId)
 	default:
@@ -165,14 +166,18 @@ func (c *MsgCore) editUserMessage(fromUserId, fromAuthKeyId, toUserId int64, edi
 		update), nil
 }
 
-func (c *MsgCore) editChatMessage(fromUserId, fromAuthKeyId, peerChatId int64, editBox *msg.OutboxMessage, id int32) (*mtproto.Updates, error) {
+// editChatMessage edits a message of a basic group; dst is the message as the
+// caller read it.
+func (c *MsgCore) editChatMessage(fromUserId, fromAuthKeyId, peerChatId int64, editBox *msg.OutboxMessage, dst *mtproto.MessageBox) (*mtproto.Updates, error) {
+	id := dst.GetMessageId()
 	idHelper := mtproto.NewIDListHelper(fromUserId)
 	idHelper.PickByMessage(editBox.GetMessage())
 	chat, users, err := c.chatAndUsers(peerChatId, idHelper)
 	if err != nil {
 		return nil, err
 	}
-	if _, ok := chat.GetImmutableChatParticipant(fromUserId); !ok {
+	editor, ok := chat.GetImmutableChatParticipant(fromUserId)
+	if !ok {
 		return nil, mtproto.ErrChatWriteForbidden
 	}
 	editBox.Message = plugin.RemakeMessage(c.ctx, c.svcCtx.MsgPlugin, editBox.Message, fromUserId, editBox.NoWebpage, func() bool {
@@ -185,6 +190,16 @@ func (c *MsgCore) editChatMessage(fromUserId, fromAuthKeyId, peerChatId int64, e
 		})
 		return hasBot
 	})
+	// "@all" an edit adds mentions nobody, as an edit's mention of a user
+	// does not, but a member it is denied may not add it (task 119, ADR
+	// 0076, p. 5).
+	mentionall.Mark(editBox.Message)
+	if !mentionall.In(dst.GetMessage()) {
+		if _, err = chatMentionAll(chat, editor, []*msg.OutboxMessage{editBox}, false); err != nil {
+			return nil, err
+		}
+	}
+	dropCard(chat, editor, editBox.Message)
 	recipients := chatRecipients(chat, fromUserId, false)
 
 	var update *mtproto.Update

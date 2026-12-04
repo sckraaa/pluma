@@ -1482,3 +1482,35 @@
 - **Апстрим без правки.** Lottie `res/raw/premium_gift.json` (подаренный Premium, `ChatActionCell.java:861`) — у Pluma нет подарков.
 - **Как проверяется.** `verify_premium_colours` для каждой темы по умолчанию и каждого её акцента моделирует ответ темы (файл, движок акцента, умолчания) по каждому ключу Premium и падает на любом цвете Telegram. `PremiumColoursTest` (5 тестов); без правок файлов тем тест падает.
 - **Проверено** (2026-11-21, Mac): 168 тестов OK после `fdcaea4`. **Не проверено:** экраны Premium на устройстве.
+
+### A-135. «@all» в группах: строка подсказки, право в «Разрешениях», бит и маркер `chatBannedRights`, текст ошибки (задача 119, ADR 0076)
+
+- **Что и зачем.** Задача 119 сервера: `@all` в обычной группе и супергруппе упоминает каждого участника. Сервер сам ставит сущность, упоминания и пуши. Клиент предлагает текст, даёт админу запретить @all и объясняет отказ. Правка `mention_all()` в `ci/patch.py`, проверка `verify_mention_all()`.
+- **Схема.** `TLRPC.java`, `TL_chatBannedRights`:
+  - поле `mention_all` (flags.31, запрет @all);
+  - `readParams` читает бит 31 и сбрасывает бит 30;
+  - `serializeToStream` пишет бит 31 из поля и маркер `mention_all_known` (flags.30) в каждых отправляемых правах. Без маркера сервер сохраняет прежний бит 31: старая сборка не снимет запрет.
+  - Экраны копируют права по полям, поэтому `mention_all` добавлен в каждую копию: `ChatObject.getBannedRightsString`, конструктор `ChatUsersActivity`, `ChatRightsEditActivity` (свои права участника и права по умолчанию), `DeleteMessagesBottomSheet` (умолчания и `bannedRightsOr`).
+- **Кто может.** `ChatObject.plumaCanMentionAll`: создатель и админ (`admin_rights`) всегда, как в `canUserDoAction` (ChatObject.java 1918-1948). Участник — если ни права по умолчанию, ни его исключения не запрещают.
+- **Строка подсказки.** `MentionsAdapter`: первая строка `PlumaMentionAll` (аватар группы, «Упомянуть всех», «@all»), ячейка `MentionCell.setPlumaMentionAll`. Строка видна только при всех условиях:
+  - поле ввода самого чата, не поиск;
+  - запрос — начало `all` в любом регистре;
+  - группа или мегагруппа, не канал, не сообщество, не монофорум;
+  - не тред комментариев (`isComments`) и не ответ на копию поста в группе обсуждения;
+  - пользователю можно (`plumaCanMentionAll`);
+  - в супергруппе участников не больше `pluma_mention_all_max_members` app config (`AppGlobalConfig.plumaMentionAllMaxMembers`, по умолчанию 10000).
+  - Выбор вставляет текст `@all ` без пользователя (`ChatActivity`).
+- **Нажатие на `@all`** в сообщении ничего не делает (`ChatActivity`, перед `openByUserName`). Пользователя `all` не бывает: имя не короче 5 знаков.
+- **Ошибка.** `AlertsCreator`: `CHAT_SEND_MENTION_ALL_FORBIDDEN` при отправке — плашка `PlumaMentionAllForbidden`; при правке — тот же текст вместо `EditMessageError`.
+- **«Разрешения».** Строка `PlumaMentionAllRight` после «Закрепление сообщений»:
+  - в правах по умолчанию группы (`ChatUsersActivity`, кроме сообществ);
+  - в исключениях участника супергруппы (`ChatRightsEditActivity`, TYPE_BANNED; замок, если запрещено по умолчанию).
+  - Счётчик «N/M» на экране группы (`ChatEditActivity`) её учитывает.
+- **Тексты.** Ключи `PlumaMentionAll`, `PlumaMentionAllRight`, `PlumaMentionAllForbidden` во всех 10 встроенных `values*/strings.xml`, тексты как в `pkg/langpack/own.json`. Остальные языки — из пакета сервера.
+- **Тесты.** `MentionAllTest` (`ci/patch_test.py`): контракт, применение, смена каждого якоря апстрима, повреждения, настоящий апстрим. Полный `ci/patch.py` с `verify()` на копии апстрима 7be672ea проходит.
+- **Что проверять при обновлении апстрима.**
+  - Не занял ли Telegram у `chatBannedRights` биты 30/31 (тест `test_real_upstream`).
+  - Новые места, где права копируются по полям: искать `manage_linked_peers =`, `send_reactions =`, `new TLRPC.TL_chatBannedRights()`.
+  - Новые пути вставки упоминаний вне `ChatActivity`.
+- **Не проверено.** Сборка Gradle и поведение на устройстве.
+- **После проверки кода (2026-12-04):** строка в «Недавних действиях» и в списке исключений, срок ограничения только на @all, ответы на комментарии поста.

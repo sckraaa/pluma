@@ -451,7 +451,12 @@ func (d *Dao) CheckChannelSchedule(b *userbox.Box, channelId int64, list []*msg.
 		return err
 	}
 	for _, o := range list {
-		if err = checkSend(s, proto.Clone(o.GetMessage()).(*mtproto.Message), b.Date()); err != nil {
+		m := proto.Clone(o.GetMessage()).(*mtproto.Message)
+		if err = checkSend(s, m, b.Date()); err != nil {
+			return err
+		}
+		// "@all" is checked again when the message goes out (task 119).
+		if _, err = mentionsEveryone(b, channelId, s, m, 0, false); err != nil {
 			return err
 		}
 	}

@@ -192,8 +192,19 @@ func (d *Channels) Recipients(ctx context.Context, ev *core.ChannelEvent) ([]*co
 			}
 		}
 		mentioned := slices.Contains(ev.Mentioned, id)
+		// "@all" mentions the recipient as its own mention (task 119), and
+		// so its notification comes through a mute as one does.
+		byAll := func(*mtproto.Message) bool { return false }
+		if len(ev.MentionAll) > 0 {
+			p, _ := mc.GetParticipant(id)
+			u, ok := users.GetImmutableUser(id)
+			bot := ok && u.IsBot()
+			byAll = func(m *mtproto.Message) bool {
+				return slices.Contains(ev.MentionAll, m.GetId()) && channelpb.MentionedByAll(p, bot, ev.FromId, m)
+			}
+		}
 		for _, u := range updates.GetUpdates() {
-			if m := u.GetMessage_MESSAGE(); m != nil && mentioned {
+			if m := u.GetMessage_MESSAGE(); m != nil && (mentioned || byAll(m)) {
 				m.Mentioned = true
 			}
 		}

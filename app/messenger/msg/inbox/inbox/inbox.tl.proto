@@ -118,6 +118,9 @@ message TL_inbox_sendUserMessageToInboxV2 {
   repeated mtproto.MessageBox box_list = 7;
   repeated mtproto.User users = 8;
   repeated mtproto.Chat chats = 9;
+  // pluma: task 119, the messages of a basic group whose "@all" mentions
+  // the recipient, by dialog_message_id (ADR 0076, p. 3).
+  repeated int64 mention_all = 10;
 }
 
 //--------------------------------------------------------------------------------------------

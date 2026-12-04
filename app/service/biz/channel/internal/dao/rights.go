@@ -388,7 +388,7 @@ func (d *Dao) EditBanned(b *userbox.Box, channelId, userId int64, rights, until 
 	}
 	now := b.Date()
 	switch {
-	case rights&^channelperm.BannedMask != 0:
+	case rights&^(channelperm.BannedMask|channelperm.MentionAllKnown) != 0:
 		return nil, mtproto.ErrBannedRightsInvalid
 	case userId == b.UserId():
 		return nil, mtproto.ErrParticipantIdInvalid
@@ -400,6 +400,16 @@ func (d *Dao) EditBanned(b *userbox.Box, channelId, userId int64, rights, until 
 	if err != nil {
 		return nil, err
 	}
+	// mention_all of a member's restriction in effect stays as it is when a
+	// client that does not know the flag edits the restriction (ADR 0076,
+	// p. 6); a kick, a member out of the channel or a restriction run out
+	// has none to keep.
+	var stored int32
+	if t.in() && rights&mtproto.BANNED_VIEW_MESSAGES == 0 &&
+		channelperm.Restricted(channelperm.Participant{BannedRights: t.BannedRights, UntilDate: t.UntilDate}, int32(now)) {
+		stored = t.BannedRights
+	}
+	rights = channelperm.WithMentionAll(rights, stored)
 	if t != nil && (t.Role == channelperm.RoleCreator || t.Role == channelperm.RoleAdmin && !a.editableAdmin(t, b.UserId(), now)) {
 		return nil, mtproto.ErrUserAdminInvalid
 	}
@@ -563,6 +573,9 @@ func (d *Dao) EditDefaultBannedRights(b *userbox.Box, channelId int64, rights in
 	if err != nil {
 		return nil, err
 	}
+	// mention_all stays as it is when a client that does not know the flag
+	// changes the other rights (ADR 0076, p. 6).
+	rights = channelperm.WithMentionAll(rights, a.ch.Default)
 	switch {
 	case a.ch.Broadcast, a.ch.Gigagroup:
 		return nil, mtproto.ErrChannelInvalid
@@ -579,8 +592,9 @@ func (d *Dao) EditDefaultBannedRights(b *userbox.Box, channelId int64, rights in
 		return nil, err
 	}
 	if err = adminlog.Write(b, channelId, mtproto.MakeTLChannelAdminLogEventActionDefaultBannedRights(&mtproto.ChannelAdminLogEventAction{
-		PrevBannedRights: mtproto.BannedRights(a.ch.Default).ToChatBannedRights(),
-		NewBannedRights:  mtproto.BannedRights(rights).ToChatBannedRights(),
+		// Through uint32: mention_all, bit 31, is the sign of the column.
+		PrevBannedRights: mtproto.BannedRights(uint32(a.ch.Default)).ToChatBannedRights(),
+		NewBannedRights:  mtproto.BannedRights(uint32(rights)).ToChatBannedRights(),
 	}).To_ChannelAdminLogEventAction(), ""); err != nil {
 		return nil, err
 	}

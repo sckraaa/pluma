@@ -89,7 +89,8 @@ func (p *ImmutableChannelParticipant) ToChannelParticipant(viewer *ImmutableChan
 // chatBannedRights are the rights of a ban until untilDate; never nil, as
 // channelParticipantBanned requires them.
 func chatBannedRights(rights, untilDate int32) *mtproto.ChatBannedRights {
-	r := mtproto.BannedRights(rights).ToChatBannedRights()
+	// Through uint32: mention_all, bit 31, is the sign of the column.
+	r := mtproto.BannedRights(uint32(rights)).ToChatBannedRights()
 	if r == nil {
 		r = mtproto.MakeTLChatBannedRights(&mtproto.ChatBannedRights{}).To_ChatBannedRights()
 	}

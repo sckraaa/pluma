@@ -1,6 +1,8 @@
 package dao
 
 import (
+	"slices"
+
 	"github.com/teamgram/marmota/pkg/container2"
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/messenger/msg/internal/dal/dataobject"
@@ -161,8 +163,10 @@ type Incoming struct {
 // messages row with the reply and mention resolved for the recipient, its
 // hashtags and the journal row updateNewMessage; then the dialog with the
 // unread counters. peerType and peerId are the dialog as the sender
-// addressed it (the recipient, or the chat).
-func (d *Dao) ReceiveIncoming(b *userbox.Box, fromId int64, peerType int32, peerId int64, boxes []*mtproto.MessageBox) (*Incoming, error) {
+// addressed it (the recipient, or the chat). mentionAll are the messages of
+// a basic group whose "@all" mentions the owner, by dialog_message_id (task
+// 119): each is the owner's mention, as one of its username.
+func (d *Dao) ReceiveIncoming(b *userbox.Box, fromId int64, peerType int32, peerId int64, boxes []*mtproto.MessageBox, mentionAll []int64) (*Incoming, error) {
 	var (
 		userId   = b.UserId()
 		rowPeer  = boxPeer{PeerType: peerType, PeerId: peerId}
@@ -223,7 +227,7 @@ func (d *Dao) ReceiveIncoming(b *userbox.Box, fromId int64, peerType int32, peer
 
 		switch peerType {
 		case mtproto.PEER_CHAT:
-			if !message.Mentioned && mtproto.CheckHasMention(message.Entities, userId) {
+			if !message.Mentioned && (mtproto.CheckHasMention(message.Entities, userId) || slices.Contains(mentionAll, src.GetDialogMessageId())) {
 				message.Mentioned = true
 				message.MediaUnread = true
 			}

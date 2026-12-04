@@ -13,6 +13,12 @@
 //   - an unknown constructor: its protobuf message, its class and accessors, the
 //     dispatch of the base type, the registries.
 //
+// Pluma's own fields of Telegram's constructors are in a file of their own,
+// -overlay (schema/pluma.tl, ADR 0076): each line repeats a constructor of the
+// layer under its id and adds "flags.N?true" fields on bits the layer leaves
+// free. They are applied after the layers as the new true flags of a known id
+// are, and the run fails when a layer has taken one of their bits.
+//
 // Output follows mtprotoc and the decoder limits of ADR 0009 (bounded vectors,
 // nested Encode errors returned). Running it again changes nothing. Afterwards
 // run protoc as in mtproto/build2.sh, then gofmt.
@@ -40,6 +46,7 @@ func main() {
 	var schemas schemaFlag
 	dir := flag.String("dir", "third_party/teamgram-proto/mtproto", "the codec directory")
 	flag.Var(&schemas, "schema", "layer=path of a schema; repeat, in ascending order of layer")
+	overlay := flag.String("overlay", "", "path of Pluma's own fields of the layer's constructors (schema/pluma.tl)")
 	flag.Parse()
 	if len(schemas) == 0 {
 		log.Fatal("no -schema given")
@@ -48,6 +55,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	var last []item
 	for _, s := range schemas {
 		layer, path, ok := strings.Cut(s, "=")
 		if !ok {
@@ -67,6 +75,23 @@ func main() {
 		}
 		if err := g.addLayer(n, items); err != nil {
 			log.Fatalf("layer %d: %v", n, err)
+		}
+		last = items
+	}
+	if *overlay != "" {
+		text, err := os.ReadFile(*overlay)
+		if err != nil {
+			log.Fatal(err)
+		}
+		items, err := parseSchema(string(text))
+		if err != nil {
+			log.Fatalf("%s: %v", *overlay, err)
+		}
+		if err := checkOverlay(last, items); err != nil {
+			log.Fatalf("%s: %v", *overlay, err)
+		}
+		if err := g.addOverlay(items); err != nil {
+			log.Fatalf("%s: %v", *overlay, err)
 		}
 	}
 	if err := g.save(*dir); err != nil {
@@ -589,6 +614,63 @@ func (g *generator) addTrueFlags(key string, it *item) error {
 		g.stats.flags++
 		if union {
 			g.addAccessors(key, class, fm)
+		}
+	}
+	return nil
+}
+
+// checkOverlay checks Pluma's own fields (overlay) against the schema of a
+// layer: a line names a constructor of the layer by its id, a field the layer
+// has is as the layer has it, and a field of Pluma's own is a true flag on a
+// bit no field of the layer's constructor uses. A layer that takes such a bit
+// stops the generator: the field moves to another bit by a new ADR (ADR 0076).
+func checkOverlay(layer, overlay []item) error {
+	byID := map[uint32]*item{}
+	for i := range layer {
+		byID[layer[i].id] = &layer[i]
+	}
+	for _, o := range overlay {
+		l := byID[o.id]
+		if l == nil || l.name != o.name {
+			return fmt.Errorf("%s#%08x is no constructor of the layer", o.name, o.id)
+		}
+		have := map[string]field{}
+		used := map[string]bool{}
+		for _, f := range l.fields {
+			have[f.name] = f
+			if f.flagWord != "" {
+				used[f.flagWord+"."+strconv.Itoa(f.flagBit)] = true
+			}
+		}
+		for _, f := range o.fields {
+			if lf, ok := have[f.name]; ok {
+				if lf != f {
+					return fmt.Errorf("%s: %s is not as the layer has it", o.name, f.name)
+				}
+				continue
+			}
+			if f.typ != "true" || f.flagWord == "" {
+				return fmt.Errorf("%s: %s of Pluma's own is not a true flag", o.name, f.name)
+			}
+			if used[f.flagWord+"."+strconv.Itoa(f.flagBit)] {
+				return fmt.Errorf("%s: the layer uses %s.%d of %s", o.name, f.flagWord, f.flagBit, f.name)
+			}
+		}
+	}
+	return nil
+}
+
+// addOverlay adds the true flags of Pluma's own (checkOverlay) to the known
+// constructors they extend.
+func (g *generator) addOverlay(items []item) error {
+	for i := range items {
+		it := &items[i]
+		key := g.keyOf(it)
+		if !g.knownID(key, it.id) {
+			return fmt.Errorf("%s#%08x is not in the codec", it.name, it.id)
+		}
+		if err := g.addTrueFlags(key, it); err != nil {
+			return err
 		}
 	}
 	return nil

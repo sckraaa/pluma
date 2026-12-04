@@ -84,8 +84,9 @@ func (d *Dao) ConvertToGigagroup(b *userbox.Box, channelId int64) (*ChannelChang
 	}
 	if rights != a.ch.Default {
 		if err = adminlog.Write(b, channelId, mtproto.MakeTLChannelAdminLogEventActionDefaultBannedRights(&mtproto.ChannelAdminLogEventAction{
-			PrevBannedRights: mtproto.BannedRights(a.ch.Default).ToChatBannedRights(),
-			NewBannedRights:  mtproto.BannedRights(rights).ToChatBannedRights(),
+			// Through uint32: mention_all, bit 31, is the sign of the column.
+			PrevBannedRights: mtproto.BannedRights(uint32(a.ch.Default)).ToChatBannedRights(),
+			NewBannedRights:  mtproto.BannedRights(uint32(rights)).ToChatBannedRights(),
 		}).To_ChannelAdminLogEventAction(), ""); err != nil {
 			return nil, err
 		}

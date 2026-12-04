@@ -84,7 +84,7 @@ func (c *InboxCore) InboxSendUserMessageToInboxV2(in *inbox.TLInboxSendUserMessa
 				return true, err
 			}
 		}
-		received, err := c.svcCtx.Dao.ReceiveIncoming(b, in.FromId, in.PeerType, in.PeerId, in.BoxList)
+		received, err := c.svcCtx.Dao.ReceiveIncoming(b, in.FromId, in.PeerType, in.PeerId, in.BoxList, in.GetMentionAll())
 		if err != nil || len(received.Updates) == 0 {
 			return true, err
 		}

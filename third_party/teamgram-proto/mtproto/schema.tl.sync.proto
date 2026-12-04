@@ -2045,6 +2045,8 @@ message ChatBannedRights {
   bool send_reactions = 24;
   bool manage_linked_peers = 25;
   int32 until_date = 26;
+  bool mention_all_known = 27;
+  bool mention_all = 28;
 }
 
 // TL_chatBannedRights

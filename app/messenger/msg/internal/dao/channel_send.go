@@ -30,6 +30,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/channelperm"
 	"github.com/teamgram/teamgram-server/pkg/channelstats"
 	"github.com/teamgram/teamgram-server/pkg/ghost"
+	"github.com/teamgram/teamgram-server/pkg/mentionall"
 	"github.com/teamgram/teamgram-server/pkg/monoforum"
 	"github.com/teamgram/teamgram-server/pkg/polls"
 	"github.com/teamgram/teamgram-server/pkg/sendas"
@@ -73,6 +74,7 @@ type senderRow struct {
 	Joined              int64  `db:"joined"`
 	Monoforum           bool   `db:"monoforum"`
 	LinkedMonoforumId   int64  `db:"linked_monoforum_id"`
+	ParticipantsCount   int32  `db:"participants_count"`
 }
 
 // sender is b's owner as a participant of a channel, for channelperm.
@@ -110,6 +112,9 @@ type sender struct {
 	sublistAdmin bool
 	directOff    bool
 	broadcastId  int64
+	// members: the channel's participants_count, which bounds "@all"
+	// (task 119).
+	members int32
 }
 
 // anonymous tells whether the owner is an admin of the supergroup with the
@@ -159,7 +164,7 @@ func (s *sender) sendAs(b *userbox.Box, channelId int64, as *mtproto.Peer) (int6
 func channelSender(b *userbox.Box, channelId int64) (*sender, error) {
 	var rows []senderRow
 	if err := b.Tx().QueryRowsPartial(&rows,
-		"SELECT c.broadcast, c.gigagroup, c.deleted, c.blocked, c.default_banned_rights, c.signatures, c.signature_profiles, c.slowmode_seconds, c.forum, c.antispam, c.monoforum, c.linked_monoforum_id,"+
+		"SELECT c.broadcast, c.gigagroup, c.deleted, c.blocked, c.default_banned_rights, c.signatures, c.signature_profiles, c.slowmode_seconds, c.forum, c.antispam, c.monoforum, c.linked_monoforum_id, c.participants_count,"+
 			" COALESCE(p.role, 0) AS role, COALESCE(p.state, ?) AS state,"+
 			" COALESCE(p.admin_rights, 0) AS admin_rights, COALESCE(p.banned_rights, 0) AS banned_rights, COALESCE(p.until_date, 0) AS until_date, COALESCE(p.`date`, 0) AS joined,"+
 			" COALESCE(p.last_send_date, 0) AS last_send_date, COALESCE(p.`rank`, '') AS `rank`"+
@@ -186,9 +191,10 @@ func channelSender(b *userbox.Box, channelId int64) (*sender, error) {
 			return nil, mtproto.ErrChannelPrivate
 		}
 		return &sender{
-			ch:    channelperm.Channel{Broadcast: r.Broadcast, Gigagroup: r.Gigagroup, Default: r.DefaultBannedRights, Blocked: r.Blocked},
-			p:     channelperm.Participant{Role: channelperm.RoleMember, State: channelperm.StateIn},
-			guest: true,
+			ch:      channelperm.Channel{Broadcast: r.Broadcast, Gigagroup: r.Gigagroup, Default: r.DefaultBannedRights, Blocked: r.Blocked},
+			p:       channelperm.Participant{Role: channelperm.RoleMember, State: channelperm.StateIn},
+			guest:   true,
+			members: r.ParticipantsCount,
 
 			slowmodeSeconds: r.SlowmodeSeconds,
 			lastSend:        r.LastSendDate,
@@ -204,6 +210,7 @@ func channelSender(b *userbox.Box, channelId int64) (*sender, error) {
 		forum:             r.Forum,
 		antispam:          r.Antispam,
 		joined:            r.Joined,
+		members:           r.ParticipantsCount,
 		ch:                channelperm.Channel{Broadcast: r.Broadcast, Gigagroup: r.Gigagroup, Default: r.DefaultBannedRights, Blocked: r.Blocked},
 		p: channelperm.Participant{Role: r.Role, State: r.State, AdminRights: r.AdminRights,
 			BannedRights: r.BannedRights, UntilDate: r.UntilDate},
@@ -567,39 +574,42 @@ func (d *Dao) ChannelSentBefore(b *userbox.Box, channelId int64, randomIds []int
 // SendChannel writes the messages of b's owner to the channel: each gets the
 // channel's next id and pts, as a post in a channel (no author) or from the
 // owner in a supergroup. mentioned are the users the messages mention or
-// reply to, other than the owner, who get rows of channel_message_mentions.
-// The owner's dialog moves to the last message, read.
-func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, author string) (sent []ChannelSent, mentioned []int64, disc *Discussion, err error) {
+// reply to, other than the owner, who get rows of channel_message_mentions;
+// mentionAll are the messages whose "@all" mentions every member
+// (mentionAllRows, task 119). queued: the messages come off a schedule
+// queue, and one whose sender may no longer mention everyone goes out
+// without it. The owner's dialog moves to the last message, read.
+func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, author string, queued bool) (sent []ChannelSent, mentioned []int64, mentionAll []int32, disc *Discussion, err error) {
 	// The discussion group of a broadcast channel is locked with it, in
 	// ascending order: its link is read first, and checked once locked.
 	linked, err := linkedGroup(b, channelId)
 	if err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	if linked != 0 && linked < channelId {
 		if _, err = channelbox.Open(b, linked); err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 	}
 	ch, s, err := openChannel(b, channelId)
 	if err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	var group *channelbox.Channel
 	if s.ch.Broadcast && linked != 0 {
 		now, err := linkedGroup(b, channelId)
 		if err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 		if now == linked {
 			if group, err = channelbox.Open(b, linked); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			disc = &Discussion{GroupId: linked}
 		}
 	}
 	if err = checkSlowmode(s, outgoing, b.Date()); err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	var lastTopic int32
 	var sublists []int64
@@ -614,11 +624,11 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 			// suggested only through one.
 			m.SavedPeerId = nil
 			if m.GetSuggestedPost() != nil {
-				return nil, nil, nil, errSuggestedPostPeerInvalid
+				return nil, nil, nil, nil, errSuggestedPostPeerInvalid
 			}
 		}
 		if err = checkSend(s, m, b.Date()); err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 		m.Id = ch.NextMessageId()
 		m.Out = false
@@ -631,11 +641,11 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 			// A channel has one copy of the message; its poll id comes
 			// from the one snowflake the send issued.
 			if m, err = d.storeNewPoll(b, m, mtproto.PEER_CHANNEL, channelId, m.Id, 0, o.DialogMessageId); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 		}
 		if err = ch.ApplyTTL(m); err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 		if s.ch.Broadcast {
 			m.Post = true
@@ -658,7 +668,7 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 			m.FromId = nil
 		} else {
 			if sendAs, err = s.sendAs(b, channelId, o.Message.GetFromId()); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			m.FromRank = nil
 			switch {
@@ -708,7 +718,7 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 			// thread, and nobody is mentioned, as the sublist is read by
 			// its subscriber and the channel's admins alone.
 			if sublist, err = routeToSublist(b, channelId, s, m); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			if s.sublistAdmin {
 				sendAs = s.broadcastId
@@ -717,7 +727,7 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 		} else if s.forum {
 			var replied int64
 			if topicId, replied, err = routeToTopic(b, channelId, s, m, b.Date()); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			if replied != 0 {
 				who = append(who, replied)
@@ -739,7 +749,7 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 			}
 			if err = b.Tx().QueryRowsPartial(&replied,
 				"SELECT sender_user_id, reply_top_id, deleted FROM channel_messages WHERE channel_id = ? AND id = ?", channelId, r); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			alive := len(replied) > 0 && !replied[0].Deleted
 			inThread := alive
@@ -748,7 +758,7 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 				// open by its root's id and replies to that id
 				// (ChatWidget::replyTo, history_view_chat_section.cpp).
 				if inThread, err = threadStays(b, channelId, r, replied[0].ReplyTopId); err != nil {
-					return nil, nil, nil, err
+					return nil, nil, nil, nil, err
 				}
 			}
 			switch {
@@ -782,23 +792,27 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 				RecentRepliers: []*mtproto.Peer{},
 			}).To_MessageReplies()
 		}
+		var everyone bool
+		if everyone, err = mentionsEveryone(b, channelId, s, m, top, queued); err != nil {
+			return nil, nil, nil, nil, err
+		}
 		ch.AddPtsUpdate(mtproto.MakeTLUpdateNewChannelMessage(&mtproto.Update{Message_MESSAGE: m}).To_Update(), 1)
 		data, err := jsonx.MarshalToString(m)
 		if err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 		if _, err = b.Tx().Exec("INSERT INTO channel_messages (channel_id, id, sender_user_id, send_as_id, random_id, pts, message_filter_type, message_data, message, reply_top_id, topic_id, saved_peer_id, date2) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
 			channelId, m.Id, b.UserId(), sendAs, o.RandomId, ch.Pts(), mtproto.GetMediaType(m), data, m.GetMessage(), top, channelbox.TopicColumn(topicId), sublist, b.Date()); err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 		if !s.monoforum {
 			if err = recordPublicForward(b, channelId, m); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 		}
 		if s.monoforum {
 			if err = monoforum.Moved(b.Tx(), channelId, sublist, m.Id, false, s.sublistAdmin, b.Date()); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			if !slices.Contains(sublists, sublist) {
 				sublists = append(sublists, sublist)
@@ -809,25 +823,31 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 				continue
 			}
 			if _, err = b.Tx().Exec("INSERT IGNORE INTO channel_message_mentions (channel_id, user_id, message_id) VALUES (?, ?, ?)", channelId, id, m.Id); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			if !slices.Contains(mentioned, id) {
 				mentioned = append(mentioned, id)
 			}
+		}
+		if everyone {
+			if err = mentionAllRows(b, channelId, m.Id); err != nil {
+				return nil, nil, nil, nil, err
+			}
+			mentionAll = append(mentionAll, m.Id)
 		}
 		sent = append(sent, ChannelSent{RandomId: o.RandomId, Message: m, Pts: ch.Pts()})
 		lastTopic = topicId
 		if group != nil {
 			c, err := postCopy(b, group, channelId, m)
 			if err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			disc.Copies = append(disc.Copies, c)
 		}
 	}
 	if channelperm.SlowmodeApplies(s.slowmodeSeconds, s.p.Role) {
 		if err = recordSlowmode(b, channelId); err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 	}
 	switch {
@@ -841,34 +861,98 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 		err = movedTo(b, channelId, sent[len(sent)-1].Message.Id)
 	}
 	if err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	if err = d.mentionedGhostsJoin(b, channelId, mentioned, sent[0].Message.Id-1); err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	for _, peer := range sublists {
 		if err = d.showToSublistSides(b, channelId, s, peer); err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 	}
 	if !s.ch.Broadcast && !s.monoforum {
 		if err = d.antispamCheck(b, channelId, s, sent); err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 		// A member who writes to the supergroup is one of its viewers of
 		// the day (task 103); a guest of a discussion group is no member.
 		if !s.guest {
 			if err = channelstats.Reader(b.Tx(), channelId, b.UserId(), b.Date()); err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 		}
 	}
 	if disc != nil && len(disc.Copies) > 0 {
 		if _, err = b.Tx().Exec("UPDATE channels SET top_message = ? WHERE id = ?", disc.Copies[len(disc.Copies)-1].Message.Id, disc.GroupId); err != nil {
-			return nil, nil, nil, err
+			return nil, nil, nil, nil, err
 		}
 	}
-	return sent, mentioned, disc, nil
+	return sent, mentioned, mentionAll, disc, nil
+}
+
+// mentionsEveryone tells whether the "@all" of m, which b's owner (s) sends
+// to the channel in the thread top (0: none), mentions every member (task
+// 119, ADR 0076). It counts in a group alone: not in a broadcast channel, a
+// monoforum, nor the comments of a post (a thread whose top is the copy of a
+// post in its discussion group, task 048); and not in a forward. The sender
+// needs the right (channelperm.MentionAll), and the group at most
+// mentionall.MaxMembers members, else CHAT_SEND_MENTION_ALL_FORBIDDEN; a
+// message off a schedule queue goes out without the mention instead.
+func mentionsEveryone(b *userbox.Box, channelId int64, s *sender, m *mtproto.Message, top int32, queued bool) (bool, error) {
+	if s.ch.Broadcast || s.monoforum || !mentionall.In(m) {
+		return false, nil
+	}
+	if comments, err := inComments(b, channelId, m, top); err != nil || comments {
+		return false, err
+	}
+	err := s.can(channelperm.MentionAll, b.Date())
+	if err == nil && s.members > mentionall.MaxMembers {
+		err = channelperm.ErrChatSendMentionAllForbidden
+	}
+	switch {
+	case err == nil:
+		return true, nil
+	case queued:
+		return false, nil
+	}
+	return false, err
+}
+
+// inComments tells whether m, in the thread top (0: none) of the channel, is
+// a comment of a post: it replies to the copy of a post in the discussion
+// group, or is in the thread of one. In a forum the thread is the topic, and
+// the copy is replied to directly.
+func inComments(b *userbox.Box, channelId int64, m *mtproto.Message, top int32) (bool, error) {
+	var ids []any
+	for _, id := range []int32{top, m.GetReplyTo().GetReplyToMsgId(), m.GetReplyTo().GetReplyToTopId().GetValue()} {
+		if id != 0 {
+			ids = append(ids, id)
+		}
+	}
+	if len(ids) == 0 {
+		return false, nil
+	}
+	var posts []int32
+	err := b.Tx().QueryRowsPartial(&posts,
+		"SELECT post_id FROM channel_discussion_posts WHERE group_id = ? AND group_message_id IN (?"+strings.Repeat(", ?", len(ids)-1)+") LIMIT 1",
+		append([]any{channelId}, ids...)...)
+	return len(posts) > 0, err
+}
+
+// mentionAllRows writes the rows of channel_message_mentions of message id's
+// "@all": one for each member in the group now but b's owner, the hidden
+// ones (the support ghost, ADR 0048) and the bots, which a mention would
+// hand every message of the group in privacy mode. A member mentioned by
+// name already has the row. The pushes of the message decide alike
+// (channel.MentionedByAll).
+func mentionAllRows(b *userbox.Box, channelId int64, id int32) error {
+	_, err := b.Tx().Exec("INSERT IGNORE INTO channel_message_mentions (channel_id, user_id, message_id)"+
+		" SELECT p.channel_id, p.user_id, ? FROM channel_participants p"+
+		" WHERE p.channel_id = ? AND p.state = ? AND p.user_id <> ? AND p.hidden = 0"+
+		" AND NOT EXISTS (SELECT 1 FROM users u WHERE u.id = p.user_id AND u.is_bot = 1)",
+		id, channelId, channelperm.StateIn, b.UserId())
+	return err
 }
 
 // threadStays tells whether the deleted message id of a supergroup, itself
@@ -1115,8 +1199,10 @@ func movedTo(b *userbox.Box, channelId int64, last int32) error {
 }
 
 // EmitChannelPush adds the push of the new messages of the channel to its
-// members (sync.pushChannelUpdates, keyed by the channel).
-func (d *Dao) EmitChannelPush(b *userbox.Box, channelId, permAuthKeyId int64, sent []ChannelSent, mentioned []int64) error {
+// members (sync.pushChannelUpdates, keyed by the channel). mentionAll are the
+// messages whose "@all" mentions every member (task 119): the event names
+// them instead of listing the members.
+func (d *Dao) EmitChannelPush(b *userbox.Box, channelId, permAuthKeyId int64, sent []ChannelSent, mentioned []int64, mentionAll []int32) error {
 	updates := make([]*mtproto.Update, 0, len(sent))
 	for _, s := range sent {
 		updates = append(updates, mtproto.MakeTLUpdateNewChannelMessage(&mtproto.Update{Message_MESSAGE: s.Message, Pts_INT32: s.Pts, PtsCount: 1}).To_Update())
@@ -1127,6 +1213,7 @@ func (d *Dao) EmitChannelPush(b *userbox.Box, channelId, permAuthKeyId int64, se
 		FromAuthKeyId: permAuthKeyId,
 		Mentioned:     mentioned,
 		Updates:       mtproto.MakeUpdatesByUpdates(updates...),
+		MentionAll:    mentionAll,
 	}
 	data, err := jsonx.Marshal(in)
 	if err != nil {

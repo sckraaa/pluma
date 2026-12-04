@@ -378,7 +378,8 @@ func (m *ImmutableChannel) forbidden(p *ImmutableChannelParticipant) *mtproto.Ch
 // channels row; nothing banned is chatBannedRights with no flags, not
 // nothing.
 func bannedRights(flags, untilDate int32) *mtproto.ChatBannedRights {
-	if r := mtproto.BannedRights(flags).ToChatBannedRights(); r != nil {
+	// Through uint32: mention_all, bit 31, is the sign of the column.
+	if r := mtproto.BannedRights(uint32(flags)).ToChatBannedRights(); r != nil {
 		r.UntilDate = untilDate
 		return r
 	}

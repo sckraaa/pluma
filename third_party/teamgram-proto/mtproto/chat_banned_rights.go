@@ -45,6 +45,15 @@ const (
 	BANNED_SEND_PLAIN       = 1 << 25
 	BANNED_EDIT_RANK        = 1 << 26
 	BANNED_SEND_REACTIONS   = 1 << 27
+	// pluma: layer 233's manage_linked_peers, which the conversions below
+	// used to drop.
+	BANNED_MANAGE_LINKED_PEERS = 1 << 28
+	// pluma: task 119, ADR 0076: mention_all forbids "@all" (bit 31);
+	// mention_all_known marks rights from a client that knows mention_all
+	// (bit 30). The marker is read from a request and never stored or sent:
+	// ToChatBannedRights leaves it out.
+	BANNED_MENTION_ALL_KNOWN = 1 << 30
+	BANNED_MENTION_ALL       = 1 << 31
 )
 
 type (
@@ -107,7 +116,10 @@ func (m BannedRights) ToChatBannedRights() *ChatBannedRights {
 		SendPlain:       (m & BANNED_SEND_PLAIN) != 0,
 		EditRank:        (m & BANNED_EDIT_RANK) != 0,
 		SendReactions:   (m & BANNED_SEND_REACTIONS) != 0,
-		UntilDate:       int32(m >> 32),
+		// pluma: task 119.
+		ManageLinkedPeers: (m & BANNED_MANAGE_LINKED_PEERS) != 0,
+		MentionAll:        (m & BANNED_MENTION_ALL) != 0,
+		UntilDate:         int32(m >> 32),
 	}).To_ChatBannedRights()
 }
 
@@ -133,7 +145,10 @@ func (m *ChatBannedRights) hasRights() bool {
 		m.SendDocs ||
 		m.SendPlain ||
 		m.EditRank ||
-		m.SendReactions
+		m.SendReactions ||
+		// pluma: task 119.
+		m.ManageLinkedPeers ||
+		m.MentionAll
 }
 
 func (m *ChatBannedRights) NoBanRights() bool {
@@ -315,6 +330,16 @@ func (m *ChatBannedRights) ToBannedRights() BannedRights {
 	}
 	if m.GetSendReactions() {
 		rights |= BANNED_SEND_REACTIONS
+	}
+	// pluma: task 119.
+	if m.GetManageLinkedPeers() {
+		rights |= BANNED_MANAGE_LINKED_PEERS
+	}
+	if m.GetMentionAllKnown() {
+		rights |= BANNED_MENTION_ALL_KNOWN
+	}
+	if m.GetMentionAll() {
+		rights |= BANNED_MENTION_ALL
 	}
 
 	untilDate := m.GetUntilDate()

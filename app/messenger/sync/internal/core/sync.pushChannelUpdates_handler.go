@@ -29,7 +29,7 @@ import (
 )
 
 // SyncPushChannelUpdates
-// sync.pushChannelUpdates channel_id:long from_id:long from_auth_key_id:long mentioned:Vector<long> updates:Updates author_id:long = Void;
+// sync.pushChannelUpdates channel_id:long from_id:long from_auth_key_id:long mentioned:Vector<long> updates:Updates author_id:long mention_all:Vector<int> = Void;
 //
 // The updates of a channel go to the members in it now (task 039, ADR 0034,
 // p. 5), each in its own view: its messages out, mentioned where it is
@@ -121,7 +121,16 @@ func (c *SyncCore) SyncPushChannelUpdates(in *sync.TLSyncPushChannelUpdates) err
 		for _, other := range others {
 			chats = append(chats, other.ToChat(member, now))
 		}
-		updates := c.channelView(in, member, contents, chats, users.GetUserListByIdList(member, h.UserIdList...))
+		byAll := func(*mtproto.Message) bool { return false }
+		if len(in.GetMentionAll()) > 0 {
+			p, _ := mc.GetParticipant(member)
+			u, ok := users.GetImmutableUser(member)
+			bot := ok && u.IsBot()
+			byAll = func(m *mtproto.Message) bool {
+				return slices.Contains(in.GetMentionAll(), m.GetId()) && channelpb.MentionedByAll(p, bot, pushAuthor(in), m)
+			}
+		}
+		updates := c.channelView(in, member, contents, chats, users.GetUserListByIdList(member, h.UserIdList...), byAll)
 		if monoforum {
 			p, _ := mc.GetParticipant(member)
 			if !p.Member() {
@@ -150,8 +159,9 @@ func (c *SyncCore) SyncPushChannelUpdates(in *sync.TLSyncPushChannelUpdates) err
 }
 
 // channelView is the updates of in as member sees them, with the unread
-// contents of its messages as member has them (contents).
-func (c *SyncCore) channelView(in *sync.TLSyncPushChannelUpdates, member int64, contents *channelcontents.State, chats []*mtproto.Chat, users []*mtproto.User) *mtproto.Updates {
+// contents of its messages as member has them (contents). byAll tells a
+// message whose "@all" mentions member (task 119).
+func (c *SyncCore) channelView(in *sync.TLSyncPushChannelUpdates, member int64, contents *channelcontents.State, chats []*mtproto.Chat, users []*mtproto.User, byAll func(*mtproto.Message) bool) *mtproto.Updates {
 	updates := proto.Clone(in.GetUpdates()).(*mtproto.Updates)
 	mentioned := slices.Contains(in.GetMentioned(), member)
 	for _, u := range updates.GetUpdates() {
@@ -185,7 +195,7 @@ func (c *SyncCore) channelView(in *sync.TLSyncPushChannelUpdates, member int64, 
 			own = author == member
 		}
 		contents.View(m, member, own, true)
-		if mentioned && !m.Out {
+		if (mentioned || byAll(m)) && !m.Out {
 			m.Mentioned = true
 			m.MediaUnread = true
 		}

@@ -538,15 +538,18 @@ func (x *TLInboxUnpinAllMessages) GetPeerId() int64 {
 // --------------------------------------------------------------------------------------------
 // inbox.sendUserMessageToInboxV2 flags:# user_id:long from_id:long peer_type:int peer_id:long box_list:Vector<MessageBox> users:flags.1?Vector<User> chats:flags.2?Vector<Chat> = Void;
 type TLInboxSendUserMessageToInboxV2 struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Constructor   TLConstructor          `protobuf:"varint,1,opt,name=constructor,proto3,enum=inbox.TLConstructor" json:"constructor,omitempty"`
-	UserId        int64                  `protobuf:"varint,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	FromId        int64                  `protobuf:"varint,4,opt,name=from_id,json=fromId,proto3" json:"from_id,omitempty"`
-	PeerType      int32                  `protobuf:"varint,5,opt,name=peer_type,json=peerType,proto3" json:"peer_type,omitempty"`
-	PeerId        int64                  `protobuf:"varint,6,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
-	BoxList       []*mtproto.MessageBox  `protobuf:"bytes,7,rep,name=box_list,json=boxList,proto3" json:"box_list,omitempty"`
-	Users         []*mtproto.User        `protobuf:"bytes,8,rep,name=users,proto3" json:"users,omitempty"`
-	Chats         []*mtproto.Chat        `protobuf:"bytes,9,rep,name=chats,proto3" json:"chats,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Constructor TLConstructor          `protobuf:"varint,1,opt,name=constructor,proto3,enum=inbox.TLConstructor" json:"constructor,omitempty"`
+	UserId      int64                  `protobuf:"varint,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	FromId      int64                  `protobuf:"varint,4,opt,name=from_id,json=fromId,proto3" json:"from_id,omitempty"`
+	PeerType    int32                  `protobuf:"varint,5,opt,name=peer_type,json=peerType,proto3" json:"peer_type,omitempty"`
+	PeerId      int64                  `protobuf:"varint,6,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
+	BoxList     []*mtproto.MessageBox  `protobuf:"bytes,7,rep,name=box_list,json=boxList,proto3" json:"box_list,omitempty"`
+	Users       []*mtproto.User        `protobuf:"bytes,8,rep,name=users,proto3" json:"users,omitempty"`
+	Chats       []*mtproto.Chat        `protobuf:"bytes,9,rep,name=chats,proto3" json:"chats,omitempty"`
+	// pluma: task 119, the messages of a basic group whose "@all" mentions
+	// the recipient, by dialog_message_id (ADR 0076, p. 3).
+	MentionAll    []int64 `protobuf:"varint,10,rep,packed,name=mention_all,json=mentionAll,proto3" json:"mention_all,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -633,6 +636,13 @@ func (x *TLInboxSendUserMessageToInboxV2) GetUsers() []*mtproto.User {
 func (x *TLInboxSendUserMessageToInboxV2) GetChats() []*mtproto.Chat {
 	if x != nil {
 		return x.Chats
+	}
+	return nil
+}
+
+func (x *TLInboxSendUserMessageToInboxV2) GetMentionAll() []int64 {
+	if x != nil {
+		return x.MentionAll
 	}
 	return nil
 }
@@ -1882,7 +1892,7 @@ const file_inbox_tl_proto_rawDesc = "" +
 	"\auser_id\x18\x03 \x01(\x03R\x06userId\x12\x17\n" +
 	"\afrom_id\x18\x04 \x01(\x03R\x06fromId\x12\x1b\n" +
 	"\tpeer_type\x18\x05 \x01(\x05R\bpeerType\x12\x17\n" +
-	"\apeer_id\x18\x06 \x01(\x03R\x06peerId\"\xbd\x02\n" +
+	"\apeer_id\x18\x06 \x01(\x03R\x06peerId\"\xde\x02\n" +
 	"!TL_inbox_sendUserMessageToInboxV2\x126\n" +
 	"\vconstructor\x18\x01 \x01(\x0e2\x14.inbox.TLConstructorR\vconstructor\x12\x17\n" +
 	"\auser_id\x18\x03 \x01(\x03R\x06userId\x12\x17\n" +
@@ -1891,7 +1901,10 @@ const file_inbox_tl_proto_rawDesc = "" +
 	"\apeer_id\x18\x06 \x01(\x03R\x06peerId\x12.\n" +
 	"\bbox_list\x18\a \x03(\v2\x13.mtproto.MessageBoxR\aboxList\x12#\n" +
 	"\x05users\x18\b \x03(\v2\r.mtproto.UserR\x05users\x12#\n" +
-	"\x05chats\x18\t \x03(\v2\r.mtproto.ChatR\x05chats\"\xbf\x02\n" +
+	"\x05chats\x18\t \x03(\v2\r.mtproto.ChatR\x05chats\x12\x1f\n" +
+	"\vmention_all\x18\n" +
+	" \x03(\x03R\n" +
+	"mentionAll\"\xbf\x02\n" +
 	"\x1dTL_inbox_editMessageToInboxV2\x126\n" +
 	"\vconstructor\x18\x01 \x01(\x0e2\x14.inbox.TLConstructorR\vconstructor\x12\x17\n" +
 	"\auser_id\x18\x03 \x01(\x03R\x06userId\x12\x17\n" +
