@@ -138,7 +138,9 @@ func TestChannelEdit(t *testing.T) {
 			t.Errorf("message %d is still in the history", m.GetId())
 		}
 	}
-	cd, err := channelDifference(ctx, bob, ch, hash, 1, 100)
+	// Asked by the creator: pts 1 is before Bob's join, which is too long ago
+	// for a difference once the join is in a later second than the creation.
+	cd, err := channelDifference(ctx, alice, ch, hash, 1, 100)
 	if err != nil {
 		t.Fatal(err)
 	}
