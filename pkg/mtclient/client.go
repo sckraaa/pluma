@@ -20,7 +20,7 @@ import (
 )
 
 // DefaultLayer is the newest API layer the server implements (ADR 0045).
-const DefaultLayer = 233
+const DefaultLayer = 236
 
 const (
 	// ackDelay is how long received content messages wait for an outgoing

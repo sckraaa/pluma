@@ -44225,6 +44225,9 @@ func (m *ChatFull) Decode(dBuf *DecodeBuf) error {
 	case 0xc4c4dd40:
 		m2 := MakeTLChannelFull(m)
 		m2.Decode(dBuf)
+	case 0x706702fb:
+		m2 := MakeTLCommunityFull(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -52732,6 +52735,69 @@ func (m *TLCommunityFull) GetPredicateName() string {
 func (m *TLCommunityFull) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_communityFull, int(layer))
 	switch uint32(clazzId) {
+	case 0x706702fb:
+		x.UInt(0x706702fb)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetNotifySettings() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetAdminsCount() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetKickedCount() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetPeerLinkRequestsPending() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetId())
+		x.String(m.GetAbout())
+		if err := m.GetChatPhoto().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetLinkedPeers()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		if m.GetNotifySettings() != nil {
+			if err := m.GetNotifySettings().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetAdminsCount() != nil {
+			x.Int(m.GetAdminsCount().Value)
+		}
+
+		if m.GetKickedCount() != nil {
+			x.Int(m.GetKickedCount().Value)
+		}
+
+		if m.GetPeerLinkRequestsPending() != nil {
+			x.Int(m.GetPeerLinkRequestsPending().Value)
+		}
+
+		return nil
 	case 0xcbb7a507:
 		x.UInt(0xcbb7a507)
 
@@ -52803,6 +52869,45 @@ func (m *TLCommunityFull) CalcByteSize(layer int32) int {
 
 func (m *TLCommunityFull) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x706702fb:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetId(dBuf.Long())
+		m.SetAbout(dBuf.String())
+		m3 := &Photo{}
+		m3.Decode(dBuf)
+		m.SetChatPhoto(m3)
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(CommunityPeer{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*CommunityPeer, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &CommunityPeer{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetLinkedPeers(v4)
+		if (flags & (1 << 3)) != 0 {
+			m5 := &PeerNotifySettings{}
+			m5.Decode(dBuf)
+			m.SetNotifySettings(m5)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetAdminsCount(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetKickedCount(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 0)) != 0 {
+			m.SetPeerLinkRequestsPending(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+
+		return dBuf.GetError()
 	case 0xcbb7a507:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -57989,6 +58094,9 @@ func (m *TLConfig) Encode(x *EncodeBuf, layer int32) error {
 				flags |= 1 << 16
 			}
 
+			if m.GetFpnvAllowed() == true {
+				flags |= 1 << 17
+			}
 			return flags
 		}
 
@@ -58434,6 +58542,9 @@ func (m *TLConfig) Decode(dBuf *DecodeBuf) error {
 	case 0xcc1a241e:
 		var flags = dBuf.UInt()
 		_ = flags
+		if (flags & (1 << 17)) != 0 {
+			m.SetFpnvAllowed(true)
+		}
 		if (flags & (1 << 3)) != 0 {
 			m.SetDefaultP2PContacts(true)
 		}
@@ -62683,6 +62794,9 @@ func (m *TLDialog) Encode(x *EncodeBuf, layer int32) error {
 				flags |= 1 << 5
 			}
 
+			if m.GetSpam() == true {
+				flags |= 1 << 7
+			}
 			return flags
 		}
 
@@ -62860,6 +62974,9 @@ func (m *TLDialog) Decode(dBuf *DecodeBuf) error {
 	case 0xfc89f7f3:
 		var flags = dBuf.UInt()
 		_ = flags
+		if (flags & (1 << 7)) != 0 {
+			m.SetSpam(true)
+		}
 		if (flags & (1 << 2)) != 0 {
 			m.SetPinned(true)
 		}
@@ -66736,6 +66853,12 @@ func (m *DraftMessage) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLDraftMessage(m)
 		m2.Decode(dBuf)
 
+	case 0x22c44bc8:
+		m2 := MakeTLDraftMessageEmpty(m)
+		m2.Decode(dBuf)
+	case 0x9cb1d4fa:
+		m2 := MakeTLDraftMessage(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -66788,6 +66911,34 @@ func (m *TLDraftMessageEmpty) GetPredicateName() string {
 func (m *TLDraftMessageEmpty) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_draftMessageEmpty, int(layer))
 	switch uint32(clazzId) {
+	case 0x22c44bc8:
+		x.UInt(0x22c44bc8)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetDate_FLAGINT32() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetAiStyle() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetDate_FLAGINT32() != nil {
+			x.Int(m.GetDate_FLAGINT32().Value)
+		}
+
+		if m.GetAiStyle() != nil {
+			if err := m.GetAiStyle().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
 	case 0x1b0c841a:
 		x.UInt(0x1b0c841a)
 
@@ -66822,6 +66973,19 @@ func (m *TLDraftMessageEmpty) CalcByteSize(layer int32) int {
 
 func (m *TLDraftMessageEmpty) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x22c44bc8:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetDate_FLAGINT32(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m2 := &InputAiComposeStyle{}
+			m2.Decode(dBuf)
+			m.SetAiStyle(m2)
+		}
+
+		return dBuf.GetError()
 	case 0x1b0c841a:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -66894,6 +67058,100 @@ func (m *TLDraftMessage) GetPredicateName() string {
 func (m *TLDraftMessage) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_draftMessage, int(layer))
 	switch uint32(clazzId) {
+	case 0x9cb1d4fa:
+		x.UInt(0x9cb1d4fa)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetNoWebpage() == true {
+				flags |= 1 << 1
+			}
+			if m.GetInvertMedia() == true {
+				flags |= 1 << 6
+			}
+			if m.GetReplyTo() != nil {
+				flags |= 1 << 4
+			}
+			if m.GetEntities() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetMedia() != nil {
+				flags |= 1 << 5
+			}
+			if m.GetEffect() != nil {
+				flags |= 1 << 7
+			}
+			if m.GetSuggestedPost() != nil {
+				flags |= 1 << 8
+			}
+			if m.GetRichMessage() != nil {
+				flags |= 1 << 9
+			}
+			if m.GetAiStyle() != nil {
+				flags |= 1 << 10
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetReplyTo() != nil {
+			if err := m.GetReplyTo().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.String(m.GetMessage())
+		if m.GetEntities() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list5 := m.GetEntities()
+				x.Int(int32(len(list5)))
+				for _, v := range list5 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		if m.GetMedia() != nil {
+			if err := m.GetMedia().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.Int(m.GetDate_INT32())
+		if m.GetEffect() != nil {
+			x.Long(m.GetEffect().Value)
+		}
+
+		if m.GetSuggestedPost() != nil {
+			if err := m.GetSuggestedPost().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetRichMessage() != nil {
+			if err := m.GetRichMessage().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetAiStyle() != nil {
+			if err := m.GetAiStyle().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
 	case 0x60fe3294:
 		x.UInt(0x60fe3294)
 
@@ -67260,6 +67518,64 @@ func (m *TLDraftMessage) CalcByteSize(layer int32) int {
 
 func (m *TLDraftMessage) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x9cb1d4fa:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 1)) != 0 {
+			m.SetNoWebpage(true)
+		}
+		if (flags & (1 << 6)) != 0 {
+			m.SetInvertMedia(true)
+		}
+		if (flags & (1 << 4)) != 0 {
+			m3 := &InputReplyTo{}
+			m3.Decode(dBuf)
+			m.SetReplyTo(m3)
+		}
+		m.SetMessage(dBuf.String())
+		if (flags & (1 << 3)) != 0 {
+			c5 := dBuf.Int()
+			if c5 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+				return dBuf.GetError()
+			}
+			l5 := dBuf.Int()
+			if dBuf.vectorTooLong(l5, unsafe.Sizeof(MessageEntity{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l5)
+			}
+			v5 := make([]*MessageEntity, l5)
+			for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v5[i] = &MessageEntity{}
+				v5[i].Decode(dBuf)
+			}
+			m.SetEntities(v5)
+		}
+		if (flags & (1 << 5)) != 0 {
+			m6 := &InputMedia{}
+			m6.Decode(dBuf)
+			m.SetMedia(m6)
+		}
+		m.SetDate_INT32(dBuf.Int())
+		if (flags & (1 << 7)) != 0 {
+			m.SetEffect(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 8)) != 0 {
+			m9 := &SuggestedPost{}
+			m9.Decode(dBuf)
+			m.SetSuggestedPost(m9)
+		}
+		if (flags & (1 << 9)) != 0 {
+			m10 := &RichMessage{}
+			m10.Decode(dBuf)
+			m.SetRichMessage(m10)
+		}
+		if (flags & (1 << 10)) != 0 {
+			m11 := &InputAiComposeStyle{}
+			m11.Decode(dBuf)
+			m.SetAiStyle(m11)
+		}
+
+		return dBuf.GetError()
 	case 0x60fe3294:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -98119,6 +98435,9 @@ func (m *InputMessageReadMetric) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLInputMessageReadMetric(m)
 		m2.Decode(dBuf)
 
+	case 0xea8fc40d:
+		m2 := MakeTLInputMessageReadMetric(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -98183,6 +98502,59 @@ func (m *TLInputMessageReadMetric) GetPredicateName() string {
 func (m *TLInputMessageReadMetric) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_inputMessageReadMetric, int(layer))
 	switch uint32(clazzId) {
+	case 0xea8fc40d:
+		x.UInt(0xea8fc40d)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetRecommendationId() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetRecommendationRank() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetRecommendationRole() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetSurface() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetEventTime() != nil {
+				flags |= 1 << 4
+			}
+
+			return flags
+		}
+
+		x.Int(m.GetMsgId())
+		x.Long(m.GetViewId())
+		x.Int(m.GetTimeInViewMs())
+		x.Int(m.GetActiveTimeInViewMs())
+		x.Int(m.GetHeightToViewportRatioPermille())
+		x.Int(m.GetSeenRangeRatioPermille())
+		x.UInt(getFlags())
+		if m.GetRecommendationId() != nil {
+			x.Long(m.GetRecommendationId().Value)
+		}
+
+		if m.GetRecommendationRank() != nil {
+			x.Int(m.GetRecommendationRank().Value)
+		}
+
+		if m.GetRecommendationRole() != nil {
+			x.String(m.GetRecommendationRole().Value)
+		}
+
+		if m.GetSurface() != nil {
+			x.String(m.GetSurface().Value)
+		}
+
+		if m.GetEventTime() != nil {
+			x.Int(m.GetEventTime().Value)
+		}
+
+		return nil
 	case 0x402b4495:
 		x.UInt(0x402b4495)
 
@@ -98206,6 +98578,32 @@ func (m *TLInputMessageReadMetric) CalcByteSize(layer int32) int {
 
 func (m *TLInputMessageReadMetric) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0xea8fc40d:
+		m.SetMsgId(dBuf.Int())
+		m.SetViewId(dBuf.Long())
+		m.SetTimeInViewMs(dBuf.Int())
+		m.SetActiveTimeInViewMs(dBuf.Int())
+		m.SetHeightToViewportRatioPermille(dBuf.Int())
+		m.SetSeenRangeRatioPermille(dBuf.Int())
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetRecommendationId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetRecommendationRank(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetRecommendationRole(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.SetSurface(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 4)) != 0 {
+			m.SetEventTime(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+
+		return dBuf.GetError()
 	case 0x402b4495:
 		m.SetMsgId(dBuf.Int())
 		m.SetViewId(dBuf.Long())
@@ -126899,6 +127297,18 @@ func (m *MessageAction) Encode(x *EncodeBuf, layer int32) error {
 		if err != nil {
 			return err
 		}
+	case Predicate_messageActionStarGiftOnchainOffer:
+		t := m.To_MessageActionStarGiftOnchainOffer()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_messageActionBotInvite:
+		t := m.To_MessageActionBotInvite()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
 	}
@@ -127228,6 +127638,15 @@ func (m *MessageAction) Decode(dBuf *DecodeBuf) error {
 
 	case 0xc1d2f1c6:
 		m2 := MakeTLMessageActionNoPaidMessagesTokenUsed(m)
+		m2.Decode(dBuf)
+	case 0x34f87469:
+		m2 := MakeTLMessageActionGramTransfer(m)
+		m2.Decode(dBuf)
+	case 0x444a6568:
+		m2 := MakeTLMessageActionStarGiftOnchainOffer(m)
+		m2.Decode(dBuf)
+	case 0xe509b17b:
+		m2 := MakeTLMessageActionBotInvite(m)
 		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
@@ -136219,6 +136638,38 @@ func (m *TLMessageActionGramTransfer) GetPredicateName() string {
 func (m *TLMessageActionGramTransfer) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_messageActionGramTransfer, int(layer))
 	switch uint32(clazzId) {
+	case 0x34f87469:
+		x.UInt(0x34f87469)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCommentEncrypted() == true {
+				flags |= 1 << 1
+			}
+			if m.GetComment() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetOnrampProviderName() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetAmount_INT64())
+		x.String(m.GetPeerAddress())
+		x.String(m.GetTransactionId_STRING())
+		if m.GetComment() != nil {
+			x.String(m.GetComment().Value)
+		}
+
+		if m.GetOnrampProviderName() != nil {
+			x.String(m.GetOnrampProviderName().Value)
+		}
+
+		return nil
 	case 0x9329ea33:
 		x.UInt(0x9329ea33)
 
@@ -136260,6 +136711,23 @@ func (m *TLMessageActionGramTransfer) CalcByteSize(layer int32) int {
 
 func (m *TLMessageActionGramTransfer) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x34f87469:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 1)) != 0 {
+			m.SetCommentEncrypted(true)
+		}
+		m.SetAmount_INT64(dBuf.Long())
+		m.SetPeerAddress(dBuf.String())
+		m.SetTransactionId_STRING(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m.SetComment(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetOnrampProviderName(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+
+		return dBuf.GetError()
 	case 0x9329ea33:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -151786,6 +152254,12 @@ func (m *Messages_Dialogs) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLMessagesDialogsNotModified(m)
 		m2.Decode(dBuf)
 
+	case 0x2dfdd993:
+		m2 := MakeTLMessagesDialogs(m)
+		m2.Decode(dBuf)
+	case 0xd1747044:
+		m2 := MakeTLMessagesDialogsSlice(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -151852,6 +152326,105 @@ func (m *TLMessagesDialogs) GetPredicateName() string {
 func (m *TLMessagesDialogs) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_messages_dialogs, int(layer))
 	switch uint32(clazzId) {
+	case 0x2dfdd993:
+		x.UInt(0x2dfdd993)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTopics() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetTopics() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list1 := m.GetTopics()
+				x.Int(int32(len(list1)))
+				for _, v := range list1 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetDialogs()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list3 := m.GetMessages()
+			x.Int(int32(len(list3)))
+			for _, v := range list3 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetChats()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetUsers()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
 	case 0x15ba6c40:
 		x.UInt(0x15ba6c40)
 
@@ -151936,6 +152509,88 @@ func (m *TLMessagesDialogs) CalcByteSize(layer int32) int {
 
 func (m *TLMessagesDialogs) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x2dfdd993:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			c1 := dBuf.Int()
+			if c1 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+				return dBuf.GetError()
+			}
+			l1 := dBuf.Int()
+			if dBuf.vectorTooLong(l1, unsafe.Sizeof(ForumTopic{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l1)
+			}
+			v1 := make([]*ForumTopic, l1)
+			for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v1[i] = &ForumTopic{}
+				v1[i].Decode(dBuf)
+			}
+			m.SetTopics(v1)
+		}
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(Dialog{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*Dialog, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &Dialog{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetDialogs(v2)
+		c3 := dBuf.Int()
+		if c3 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+			return dBuf.GetError()
+		}
+		l3 := dBuf.Int()
+		if dBuf.vectorTooLong(l3, unsafe.Sizeof(Message{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l3)
+		}
+		v3 := make([]*Message, l3)
+		for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v3[i] = &Message{}
+			v3[i].Decode(dBuf)
+		}
+		m.SetMessages(v3)
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(Chat{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*Chat, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &Chat{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetChats(v4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(User{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*User, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &User{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetUsers(v5)
+
+		return dBuf.GetError()
 	case 0x15ba6c40:
 		c0 := dBuf.Int()
 		if c0 != int32(CRC32_vector) {
@@ -152047,6 +152702,106 @@ func (m *TLMessagesDialogsSlice) GetPredicateName() string {
 func (m *TLMessagesDialogsSlice) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_messages_dialogsSlice, int(layer))
 	switch uint32(clazzId) {
+	case 0xd1747044:
+		x.UInt(0xd1747044)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTopics() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(m.GetCount())
+		if m.GetTopics() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list2 := m.GetTopics()
+				x.Int(int32(len(list2)))
+				for _, v := range list2 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list3 := m.GetDialogs()
+			x.Int(int32(len(list3)))
+			for _, v := range list3 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetMessages()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetChats()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list6 := m.GetUsers()
+			x.Int(int32(len(list6)))
+			for _, v := range list6 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
 	case 0x71e094f3:
 		x.UInt(0x71e094f3)
 
@@ -152133,6 +152888,89 @@ func (m *TLMessagesDialogsSlice) CalcByteSize(layer int32) int {
 
 func (m *TLMessagesDialogsSlice) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0xd1747044:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetCount(dBuf.Int())
+		if (flags & (1 << 0)) != 0 {
+			c2 := dBuf.Int()
+			if c2 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+				return dBuf.GetError()
+			}
+			l2 := dBuf.Int()
+			if dBuf.vectorTooLong(l2, unsafe.Sizeof(ForumTopic{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l2)
+			}
+			v2 := make([]*ForumTopic, l2)
+			for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v2[i] = &ForumTopic{}
+				v2[i].Decode(dBuf)
+			}
+			m.SetTopics(v2)
+		}
+		c3 := dBuf.Int()
+		if c3 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+			return dBuf.GetError()
+		}
+		l3 := dBuf.Int()
+		if dBuf.vectorTooLong(l3, unsafe.Sizeof(Dialog{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l3)
+		}
+		v3 := make([]*Dialog, l3)
+		for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v3[i] = &Dialog{}
+			v3[i].Decode(dBuf)
+		}
+		m.SetDialogs(v3)
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(Message{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*Message, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &Message{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetMessages(v4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(Chat{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*Chat, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &Chat{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetChats(v5)
+		c6 := dBuf.Int()
+		if c6 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+			return dBuf.GetError()
+		}
+		l6 := dBuf.Int()
+		if dBuf.vectorTooLong(l6, unsafe.Sizeof(User{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l6)
+		}
+		v6 := make([]*User, l6)
+		for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v6[i] = &User{}
+			v6[i].Decode(dBuf)
+		}
+		m.SetUsers(v6)
+
+		return dBuf.GetError()
 	case 0x71e094f3:
 		m.SetCount(dBuf.Int())
 		c0 := dBuf.Int()
@@ -154157,6 +154995,9 @@ func (m *Messages_ForumTopics) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLMessagesForumTopics(m)
 		m2.Decode(dBuf)
 
+	case 0xa9ce6e95:
+		m2 := MakeTLMessagesForumTopics(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -154217,6 +155058,95 @@ func (m *TLMessagesForumTopics) GetPredicateName() string {
 func (m *TLMessagesForumTopics) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_messages_forumTopics, int(layer))
 	switch uint32(clazzId) {
+	case 0xa9ce6e95:
+		x.UInt(0xa9ce6e95)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetOrderByCreateDate() == true {
+				flags |= 1 << 0
+			}
+			if m.GetTopIcons() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetTopIcons() != nil {
+			x.VectorLong(m.GetTopIcons())
+		}
+
+		x.Int(m.GetCount())
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetTopics()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetMessages()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list6 := m.GetChats()
+			x.Int(int32(len(list6)))
+			for _, v := range list6 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list7 := m.GetUsers()
+			x.Int(int32(len(list7)))
+			for _, v := range list7 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(m.GetPts())
+
+		return nil
 	case 0x367617d3:
 		x.UInt(0x367617d3)
 
@@ -154319,6 +155249,79 @@ func (m *TLMessagesForumTopics) CalcByteSize(layer int32) int {
 
 func (m *TLMessagesForumTopics) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0xa9ce6e95:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetOrderByCreateDate(true)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetTopIcons(dBuf.VectorLong())
+		}
+		m.SetCount(dBuf.Int())
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(ForumTopic{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*ForumTopic, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &ForumTopic{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetTopics(v4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(Message{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*Message, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &Message{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetMessages(v5)
+		c6 := dBuf.Int()
+		if c6 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+			return dBuf.GetError()
+		}
+		l6 := dBuf.Int()
+		if dBuf.vectorTooLong(l6, unsafe.Sizeof(Chat{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l6)
+		}
+		v6 := make([]*Chat, l6)
+		for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v6[i] = &Chat{}
+			v6[i].Decode(dBuf)
+		}
+		m.SetChats(v6)
+		c7 := dBuf.Int()
+		if c7 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 7, c7)
+			return dBuf.GetError()
+		}
+		l7 := dBuf.Int()
+		if dBuf.vectorTooLong(l7, unsafe.Sizeof(User{})) || l7 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l7)
+		}
+		v7 := make([]*User, l7)
+		for i := int32(0); i < l7 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v7[i] = &User{}
+			v7[i].Decode(dBuf)
+		}
+		m.SetUsers(v7)
+		m.SetPts(dBuf.Int())
+
+		return dBuf.GetError()
 	case 0x367617d3:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -157879,6 +158882,9 @@ func (m *Messages_PeerDialogs) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLMessagesPeerDialogs(m)
 		m2.Decode(dBuf)
 
+	case 0xa749f3e5:
+		m2 := MakeTLMessagesPeerDialogs(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -157932,6 +158938,108 @@ func (m *TLMessagesPeerDialogs) GetPredicateName() string {
 func (m *TLMessagesPeerDialogs) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_messages_peerDialogs, int(layer))
 	switch uint32(clazzId) {
+	case 0xa749f3e5:
+		x.UInt(0xa749f3e5)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTopics() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetTopics() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list1 := m.GetTopics()
+				x.Int(int32(len(list1)))
+				for _, v := range list1 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetDialogs()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list3 := m.GetMessages()
+			x.Int(int32(len(list3)))
+			for _, v := range list3 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetChats()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetUsers()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		if err := m.GetState().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
 	case 0x3371c354:
 		x.UInt(0x3371c354)
 
@@ -158022,6 +159130,91 @@ func (m *TLMessagesPeerDialogs) CalcByteSize(layer int32) int {
 
 func (m *TLMessagesPeerDialogs) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0xa749f3e5:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			c1 := dBuf.Int()
+			if c1 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+				return dBuf.GetError()
+			}
+			l1 := dBuf.Int()
+			if dBuf.vectorTooLong(l1, unsafe.Sizeof(ForumTopic{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l1)
+			}
+			v1 := make([]*ForumTopic, l1)
+			for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v1[i] = &ForumTopic{}
+				v1[i].Decode(dBuf)
+			}
+			m.SetTopics(v1)
+		}
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(Dialog{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*Dialog, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &Dialog{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetDialogs(v2)
+		c3 := dBuf.Int()
+		if c3 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+			return dBuf.GetError()
+		}
+		l3 := dBuf.Int()
+		if dBuf.vectorTooLong(l3, unsafe.Sizeof(Message{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l3)
+		}
+		v3 := make([]*Message, l3)
+		for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v3[i] = &Message{}
+			v3[i].Decode(dBuf)
+		}
+		m.SetMessages(v3)
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(Chat{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*Chat, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &Chat{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetChats(v4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(User{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*User, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &User{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetUsers(v5)
+		m6 := &Updates_State{}
+		m6.Decode(dBuf)
+		m.SetState(m6)
+
+		return dBuf.GetError()
 	case 0x3371c354:
 		c0 := dBuf.Int()
 		if c0 != int32(CRC32_vector) {
@@ -161086,6 +162279,9 @@ func (m *Messages_SponsoredMessages) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLMessagesSponsoredMessagesEmpty(m)
 		m2.Decode(dBuf)
 
+	case 0x9aa4ce9f:
+		m2 := MakeTLMessagesSponsoredMessages(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -161161,6 +162357,95 @@ func (m *TLMessagesSponsoredMessages) GetPredicateName() string {
 func (m *TLMessagesSponsoredMessages) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_messages_sponsoredMessages, int(layer))
 	switch uint32(clazzId) {
+	case 0x9aa4ce9f:
+		x.UInt(0x9aa4ce9f)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetPostsBetween() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetStartDelay() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetBetweenDelay() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetFirstAfterPosts() != nil {
+				flags |= 1 << 3
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetPostsBetween() != nil {
+			x.Int(m.GetPostsBetween().Value)
+		}
+
+		if m.GetStartDelay() != nil {
+			x.Int(m.GetStartDelay().Value)
+		}
+
+		if m.GetBetweenDelay() != nil {
+			x.Int(m.GetBetweenDelay().Value)
+		}
+
+		if m.GetFirstAfterPosts() != nil {
+			x.Int(m.GetFirstAfterPosts().Value)
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetMessages()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list6 := m.GetChats()
+			x.Int(int32(len(list6)))
+			for _, v := range list6 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list7 := m.GetUsers()
+			x.Int(int32(len(list7)))
+			for _, v := range list7 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
 	case 0xffda656d:
 		x.UInt(0xffda656d)
 
@@ -161388,6 +162673,68 @@ func (m *TLMessagesSponsoredMessages) CalcByteSize(layer int32) int {
 
 func (m *TLMessagesSponsoredMessages) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x9aa4ce9f:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetPostsBetween(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetStartDelay(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetBetweenDelay(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.SetFirstAfterPosts(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(SponsoredMessage{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*SponsoredMessage, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &SponsoredMessage{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetMessages(v5)
+		c6 := dBuf.Int()
+		if c6 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+			return dBuf.GetError()
+		}
+		l6 := dBuf.Int()
+		if dBuf.vectorTooLong(l6, unsafe.Sizeof(Chat{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l6)
+		}
+		v6 := make([]*Chat, l6)
+		for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v6[i] = &Chat{}
+			v6[i].Decode(dBuf)
+		}
+		m.SetChats(v6)
+		c7 := dBuf.Int()
+		if c7 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 7, c7)
+			return dBuf.GetError()
+		}
+		l7 := dBuf.Int()
+		if dBuf.vectorTooLong(l7, unsafe.Sizeof(User{})) || l7 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l7)
+		}
+		v7 := make([]*User, l7)
+		for i := int32(0); i < l7 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v7[i] = &User{}
+			v7[i].Decode(dBuf)
+		}
+		m.SetUsers(v7)
+
+		return dBuf.GetError()
 	case 0xffda656d:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -167196,6 +168543,9 @@ func (m *PageBlock) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLPageBlockDocument(m)
 		m2.Decode(dBuf)
 
+	case 0x2613f896:
+		m2 := MakeTLPageBlockBlockquoteBlocks(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -170672,6 +172022,41 @@ func (m *TLPageBlockBlockquoteBlocks) GetPredicateName() string {
 func (m *TLPageBlockBlockquoteBlocks) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_pageBlockBlockquoteBlocks, int(layer))
 	switch uint32(clazzId) {
+	case 0x2613f896:
+		x.UInt(0x2613f896)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCollapsed() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetBlocks()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		if err := m.GetCaption_RICHTEXT().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
 	case 0xe6e47c4:
 		x.UInt(0xe6e47c4)
 
@@ -170711,6 +172096,32 @@ func (m *TLPageBlockBlockquoteBlocks) CalcByteSize(layer int32) int {
 
 func (m *TLPageBlockBlockquoteBlocks) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x2613f896:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetCollapsed(true)
+		}
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(PageBlock{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*PageBlock, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &PageBlock{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetBlocks(v2)
+		m3 := &RichText{}
+		m3.Decode(dBuf)
+		m.SetCaption_RICHTEXT(m3)
+
+		return dBuf.GetError()
 	case 0xe6e47c4:
 		c25 := dBuf.Int()
 		if c25 != int32(CRC32_vector) {
@@ -183419,6 +184830,9 @@ func (m *PeerSettings) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLPeerSettings(m)
 		m2.Decode(dBuf)
 
+	case 0x2441c84b:
+		m2 := MakeTLPeerSettings(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -183535,6 +184949,138 @@ func (m *TLPeerSettings) GetPredicateName() string {
 func (m *TLPeerSettings) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_peerSettings, int(layer))
 	switch uint32(clazzId) {
+	case 0x2441c84b:
+		x.UInt(0x2441c84b)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetReportSpam() == true {
+				flags |= 1 << 0
+			}
+			if m.GetAddContact() == true {
+				flags |= 1 << 1
+			}
+			if m.GetBlockContact() == true {
+				flags |= 1 << 2
+			}
+			if m.GetShareContact() == true {
+				flags |= 1 << 3
+			}
+			if m.GetNeedContactsException() == true {
+				flags |= 1 << 4
+			}
+			if m.GetReportGeo() == true {
+				flags |= 1 << 5
+			}
+			if m.GetAutoarchived() == true {
+				flags |= 1 << 7
+			}
+			if m.GetInviteMembers() == true {
+				flags |= 1 << 8
+			}
+			if m.GetRequestChatBroadcast() == true {
+				flags |= 1 << 10
+			}
+			if m.GetBusinessBotPaused() == true {
+				flags |= 1 << 11
+			}
+			if m.GetBusinessBotCanReply() == true {
+				flags |= 1 << 12
+			}
+			if m.GetGeoDistance() != nil {
+				flags |= 1 << 6
+			}
+			if m.GetRequestChatTitle() != nil {
+				flags |= 1 << 9
+			}
+			if m.GetRequestChatDate() != nil {
+				flags |= 1 << 9
+			}
+			if m.GetBusinessBotId() != nil {
+				flags |= 1 << 13
+			}
+			if m.GetBusinessBotManageUrl() != nil {
+				flags |= 1 << 13
+			}
+			if m.GetChargePaidMessageStars() != nil {
+				flags |= 1 << 14
+			}
+			if m.GetRegistrationMonth() != nil {
+				flags |= 1 << 15
+			}
+			if m.GetPhoneCountry() != nil {
+				flags |= 1 << 16
+			}
+			if m.GetNameChangeDate() != nil {
+				flags |= 1 << 17
+			}
+			if m.GetPhotoChangeDate() != nil {
+				flags |= 1 << 18
+			}
+			if m.GetBotInviterId() != nil {
+				flags |= 1 << 19
+			}
+			if m.GetBotOwnerId() != nil {
+				flags |= 1 << 20
+			}
+
+			if m.GetSpam() == true {
+				flags |= 1 << 21
+			}
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetGeoDistance() != nil {
+			x.Int(m.GetGeoDistance().Value)
+		}
+
+		if m.GetRequestChatTitle() != nil {
+			x.String(m.GetRequestChatTitle().Value)
+		}
+
+		if m.GetRequestChatDate() != nil {
+			x.Int(m.GetRequestChatDate().Value)
+		}
+
+		if m.GetBusinessBotId() != nil {
+			x.Long(m.GetBusinessBotId().Value)
+		}
+
+		if m.GetBusinessBotManageUrl() != nil {
+			x.String(m.GetBusinessBotManageUrl().Value)
+		}
+
+		if m.GetChargePaidMessageStars() != nil {
+			x.Long(m.GetChargePaidMessageStars().Value)
+		}
+
+		if m.GetRegistrationMonth() != nil {
+			x.String(m.GetRegistrationMonth().Value)
+		}
+
+		if m.GetPhoneCountry() != nil {
+			x.String(m.GetPhoneCountry().Value)
+		}
+
+		if m.GetNameChangeDate() != nil {
+			x.Int(m.GetNameChangeDate().Value)
+		}
+
+		if m.GetPhotoChangeDate() != nil {
+			x.Int(m.GetPhotoChangeDate().Value)
+		}
+
+		if m.GetBotInviterId() != nil {
+			x.Long(m.GetBotInviterId().Value)
+		}
+
+		if m.GetBotOwnerId() != nil {
+			x.Long(m.GetBotOwnerId().Value)
+		}
+
+		return nil
 	case 0xf47741f7:
 		x.UInt(0xf47741f7)
 
@@ -183811,6 +185357,83 @@ func (m *TLPeerSettings) CalcByteSize(layer int32) int {
 
 func (m *TLPeerSettings) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x2441c84b:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 21)) != 0 {
+			m.SetSpam(true)
+		}
+		if (flags & (1 << 0)) != 0 {
+			m.SetReportSpam(true)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetAddContact(true)
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetBlockContact(true)
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.SetShareContact(true)
+		}
+		if (flags & (1 << 4)) != 0 {
+			m.SetNeedContactsException(true)
+		}
+		if (flags & (1 << 5)) != 0 {
+			m.SetReportGeo(true)
+		}
+		if (flags & (1 << 7)) != 0 {
+			m.SetAutoarchived(true)
+		}
+		if (flags & (1 << 8)) != 0 {
+			m.SetInviteMembers(true)
+		}
+		if (flags & (1 << 10)) != 0 {
+			m.SetRequestChatBroadcast(true)
+		}
+		if (flags & (1 << 11)) != 0 {
+			m.SetBusinessBotPaused(true)
+		}
+		if (flags & (1 << 12)) != 0 {
+			m.SetBusinessBotCanReply(true)
+		}
+		if (flags & (1 << 6)) != 0 {
+			m.SetGeoDistance(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 9)) != 0 {
+			m.SetRequestChatTitle(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 9)) != 0 {
+			m.SetRequestChatDate(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 13)) != 0 {
+			m.SetBusinessBotId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 13)) != 0 {
+			m.SetBusinessBotManageUrl(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 14)) != 0 {
+			m.SetChargePaidMessageStars(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 15)) != 0 {
+			m.SetRegistrationMonth(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 16)) != 0 {
+			m.SetPhoneCountry(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 17)) != 0 {
+			m.SetNameChangeDate(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 18)) != 0 {
+			m.SetPhotoChangeDate(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 19)) != 0 {
+			m.SetBotInviterId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 20)) != 0 {
+			m.SetBotOwnerId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+
+		return dBuf.GetError()
 	case 0xf47741f7:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -214732,6 +216355,9 @@ func (m *StarGift) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLStarGiftUnique(m)
 		m2.Decode(dBuf)
 
+	case 0x87214192:
+		m2 := MakeTLStarGiftUnique(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -214955,6 +216581,9 @@ func (m *TLStarGift) Encode(x *EncodeBuf, layer int32) error {
 				flags |= 1 << 13
 			}
 
+			if m.GetNew() == true {
+				flags |= 1 << 14
+			}
 			return flags
 		}
 
@@ -215795,6 +217424,9 @@ func (m *TLStarGift) Decode(dBuf *DecodeBuf) error {
 	case 0x313a9547:
 		var flags = dBuf.UInt()
 		_ = flags
+		if (flags & (1 << 14)) != 0 {
+			m.SetNew(true)
+		}
 		if (flags & (1 << 0)) != 0 {
 			m.SetLimited(true)
 		}
@@ -216477,6 +218109,202 @@ func (m *TLStarGiftUnique) GetPredicateName() string {
 func (m *TLStarGiftUnique) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_starGiftUnique, int(layer))
 	switch uint32(clazzId) {
+	case 0x87214192:
+		x.UInt(0x87214192)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetRequirePremium() == true {
+				flags |= 1 << 6
+			}
+			if m.GetResaleTonOnly() == true {
+				flags |= 1 << 7
+			}
+			if m.GetThemeAvailable() == true {
+				flags |= 1 << 9
+			}
+			if m.GetBurned() == true {
+				flags |= 1 << 14
+			}
+			if m.GetCrafted() == true {
+				flags |= 1 << 15
+			}
+			if m.GetOnchainSale() == true {
+				flags |= 1 << 17
+			}
+			if m.GetFixedSale() == true {
+				flags |= 1 << 19
+			}
+			if m.GetMySale() == true {
+				flags |= 1 << 21
+			}
+			if m.GetOfferMinAmount() != nil {
+				flags |= 1 << 18
+			}
+			if m.GetFeeBps() != nil {
+				flags |= 1 << 20
+			}
+			if m.GetOwnerId_FLAGPEER() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetOwnerName() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetOwnerAddress() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetGiftAddress() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetResellAmount() != nil {
+				flags |= 1 << 4
+			}
+			if m.GetReleasedBy() != nil {
+				flags |= 1 << 5
+			}
+			if m.GetValueAmount() != nil {
+				flags |= 1 << 8
+			}
+			if m.GetValueCurrency() != nil {
+				flags |= 1 << 8
+			}
+			if m.GetValueUsdAmount() != nil {
+				flags |= 1 << 8
+			}
+			if m.GetThemePeer() != nil {
+				flags |= 1 << 10
+			}
+			if m.GetPeerColor() != nil {
+				flags |= 1 << 11
+			}
+			if m.GetHostId() != nil {
+				flags |= 1 << 12
+			}
+			if m.GetOfferMinStars() != nil {
+				flags |= 1 << 13
+			}
+			if m.GetCraftChancePermille() != nil {
+				flags |= 1 << 16
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetOfferMinAmount() != nil {
+			x.Long(m.GetOfferMinAmount().Value)
+		}
+
+		if m.GetFeeBps() != nil {
+			x.Int(m.GetFeeBps().Value)
+		}
+
+		x.Long(m.GetId())
+		x.Long(m.GetGiftId())
+		x.String(m.GetTitle_STRING())
+		x.String(m.GetSlug())
+		x.Int(m.GetNum())
+		if m.GetOwnerId_FLAGPEER() != nil {
+			if err := m.GetOwnerId_FLAGPEER().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetOwnerName() != nil {
+			x.String(m.GetOwnerName().Value)
+		}
+
+		if m.GetOwnerAddress() != nil {
+			x.String(m.GetOwnerAddress().Value)
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list19 := m.GetAttributes()
+			x.Int(int32(len(list19)))
+			for _, v := range list19 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(m.GetAvailabilityIssued())
+		x.Int(m.GetAvailabilityTotal_INT32())
+		if m.GetGiftAddress() != nil {
+			x.String(m.GetGiftAddress().Value)
+		}
+
+		if m.GetResellAmount() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list23 := m.GetResellAmount()
+				x.Int(int32(len(list23)))
+				for _, v := range list23 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		if m.GetReleasedBy() != nil {
+			if err := m.GetReleasedBy().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetValueAmount() != nil {
+			x.Long(m.GetValueAmount().Value)
+		}
+
+		if m.GetValueCurrency() != nil {
+			x.String(m.GetValueCurrency().Value)
+		}
+
+		if m.GetValueUsdAmount() != nil {
+			x.Long(m.GetValueUsdAmount().Value)
+		}
+
+		if m.GetThemePeer() != nil {
+			if err := m.GetThemePeer().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetPeerColor() != nil {
+			if err := m.GetPeerColor().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetHostId() != nil {
+			if err := m.GetHostId().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetOfferMinStars() != nil {
+			x.Int(m.GetOfferMinStars().Value)
+		}
+
+		if m.GetCraftChancePermille() != nil {
+			x.Int(m.GetCraftChancePermille().Value)
+		}
+
+		return nil
 	case 0x85f0a9cd:
 		x.UInt(0x85f0a9cd)
 
@@ -217721,6 +219549,129 @@ func (m *TLStarGiftUnique) CalcByteSize(layer int32) int {
 
 func (m *TLStarGiftUnique) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x87214192:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 6)) != 0 {
+			m.SetRequirePremium(true)
+		}
+		if (flags & (1 << 7)) != 0 {
+			m.SetResaleTonOnly(true)
+		}
+		if (flags & (1 << 9)) != 0 {
+			m.SetThemeAvailable(true)
+		}
+		if (flags & (1 << 14)) != 0 {
+			m.SetBurned(true)
+		}
+		if (flags & (1 << 15)) != 0 {
+			m.SetCrafted(true)
+		}
+		if (flags & (1 << 17)) != 0 {
+			m.SetOnchainSale(true)
+		}
+		if (flags & (1 << 19)) != 0 {
+			m.SetFixedSale(true)
+		}
+		if (flags & (1 << 21)) != 0 {
+			m.SetMySale(true)
+		}
+		if (flags & (1 << 18)) != 0 {
+			m.SetOfferMinAmount(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 20)) != 0 {
+			m.SetFeeBps(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		m.SetId(dBuf.Long())
+		m.SetGiftId(dBuf.Long())
+		m.SetTitle_STRING(dBuf.String())
+		m.SetSlug(dBuf.String())
+		m.SetNum(dBuf.Int())
+		if (flags & (1 << 0)) != 0 {
+			m16 := &Peer{}
+			m16.Decode(dBuf)
+			m.SetOwnerId_FLAGPEER(m16)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetOwnerName(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetOwnerAddress(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		c19 := dBuf.Int()
+		if c19 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 19, c19)
+			return dBuf.GetError()
+		}
+		l19 := dBuf.Int()
+		if dBuf.vectorTooLong(l19, unsafe.Sizeof(StarGiftAttribute{})) || l19 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l19)
+		}
+		v19 := make([]*StarGiftAttribute, l19)
+		for i := int32(0); i < l19 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v19[i] = &StarGiftAttribute{}
+			v19[i].Decode(dBuf)
+		}
+		m.SetAttributes(v19)
+		m.SetAvailabilityIssued(dBuf.Int())
+		m.SetAvailabilityTotal_INT32(dBuf.Int())
+		if (flags & (1 << 3)) != 0 {
+			m.SetGiftAddress(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 4)) != 0 {
+			c23 := dBuf.Int()
+			if c23 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 23, c23)
+				return dBuf.GetError()
+			}
+			l23 := dBuf.Int()
+			if dBuf.vectorTooLong(l23, unsafe.Sizeof(StarsAmount{})) || l23 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l23)
+			}
+			v23 := make([]*StarsAmount, l23)
+			for i := int32(0); i < l23 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v23[i] = &StarsAmount{}
+				v23[i].Decode(dBuf)
+			}
+			m.SetResellAmount(v23)
+		}
+		if (flags & (1 << 5)) != 0 {
+			m24 := &Peer{}
+			m24.Decode(dBuf)
+			m.SetReleasedBy(m24)
+		}
+		if (flags & (1 << 8)) != 0 {
+			m.SetValueAmount(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 8)) != 0 {
+			m.SetValueCurrency(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 8)) != 0 {
+			m.SetValueUsdAmount(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 10)) != 0 {
+			m28 := &Peer{}
+			m28.Decode(dBuf)
+			m.SetThemePeer(m28)
+		}
+		if (flags & (1 << 11)) != 0 {
+			m29 := &PeerColor{}
+			m29.Decode(dBuf)
+			m.SetPeerColor(m29)
+		}
+		if (flags & (1 << 12)) != 0 {
+			m30 := &Peer{}
+			m30.Decode(dBuf)
+			m.SetHostId(m30)
+		}
+		if (flags & (1 << 13)) != 0 {
+			m.SetOfferMinStars(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 16)) != 0 {
+			m.SetCraftChancePermille(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+
+		return dBuf.GetError()
 	case 0x85f0a9cd:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -243318,6 +245269,30 @@ func (m *Update) Encode(x *EncodeBuf, layer int32) error {
 		if err != nil {
 			return err
 		}
+	case Predicate_updateBotProfileWidgetQuery:
+		t := m.To_UpdateBotProfileWidgetQuery()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_updateBotProfileWidgetData:
+		t := m.To_UpdateBotProfileWidgetData()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_updateBotProfileWidget:
+		t := m.To_UpdateBotProfileWidget()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_updateReadFeed:
+		t := m.To_UpdateReadFeed()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
 	}
@@ -243965,6 +245940,21 @@ func (m *Update) Decode(dBuf *DecodeBuf) error {
 		m2.Decode(dBuf)
 	case 0x734c2e7b:
 		m2 := MakeTLUpdateTranscribedAudioFile(m)
+		m2.Decode(dBuf)
+	case 0xf4e4e5a:
+		m2 := MakeTLUpdateChannelTooLong(m)
+		m2.Decode(dBuf)
+	case 0xa9e0f526:
+		m2 := MakeTLUpdateBotProfileWidgetQuery(m)
+		m2.Decode(dBuf)
+	case 0xe8c61aa8:
+		m2 := MakeTLUpdateBotProfileWidgetData(m)
+		m2.Decode(dBuf)
+	case 0x8ecbfbed:
+		m2 := MakeTLUpdateBotProfileWidget(m)
+		m2.Decode(dBuf)
+	case 0x74585fb1:
+		m2 := MakeTLUpdateReadFeed(m)
 		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
@@ -247484,6 +249474,40 @@ func (m *TLUpdateChannelTooLong) GetPredicateName() string {
 func (m *TLUpdateChannelTooLong) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_updateChannelTooLong, int(layer))
 	switch uint32(clazzId) {
+	case 0xf4e4e5a:
+		x.UInt(0xf4e4e5a)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetPts_FLAGINT32() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetLastMsgId() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetLastMsgDate() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetChannelId())
+		if m.GetPts_FLAGINT32() != nil {
+			x.Int(m.GetPts_FLAGINT32().Value)
+		}
+
+		if m.GetLastMsgId() != nil {
+			x.Int(m.GetLastMsgId().Value)
+		}
+
+		if m.GetLastMsgDate() != nil {
+			x.Int(m.GetLastMsgDate().Value)
+		}
+
+		return nil
 	case 0x108d941f:
 		x.UInt(0x108d941f)
 
@@ -247519,6 +249543,21 @@ func (m *TLUpdateChannelTooLong) CalcByteSize(layer int32) int {
 
 func (m *TLUpdateChannelTooLong) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0xf4e4e5a:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetChannelId(dBuf.Long())
+		if (flags & (1 << 0)) != 0 {
+			m.SetPts_FLAGINT32(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetLastMsgId(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetLastMsgDate(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+
+		return dBuf.GetError()
 	case 0x108d941f:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -261876,6 +263915,12 @@ func (m *Updates_ChannelDifference) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLUpdatesChannelDifference(m)
 		m2.Decode(dBuf)
 
+	case 0x15b37781:
+		m2 := MakeTLUpdatesChannelDifferenceTooLong(m)
+		m2.Decode(dBuf)
+	case 0xd29de13d:
+		m2 := MakeTLUpdatesChannelDifference(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -262042,6 +264087,102 @@ func (m *TLUpdatesChannelDifferenceTooLong) GetPredicateName() string {
 func (m *TLUpdatesChannelDifferenceTooLong) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_updates_channelDifferenceTooLong, int(layer))
 	switch uint32(clazzId) {
+	case 0x15b37781:
+		x.UInt(0x15b37781)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetFinal() == true {
+				flags |= 1 << 0
+			}
+			if m.GetTimeout() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetTopics() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetTimeout() != nil {
+			x.Int(m.GetTimeout().Value)
+		}
+
+		if m.GetTopics() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list3 := m.GetTopics()
+				x.Int(int32(len(list3)))
+				for _, v := range list3 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		if err := m.GetDialog().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetMessages()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list6 := m.GetChats()
+			x.Int(int32(len(list6)))
+			for _, v := range list6 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list7 := m.GetUsers()
+			x.Int(int32(len(list7)))
+			for _, v := range list7 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
 	case 0xa4bcc6fe:
 		x.UInt(0xa4bcc6fe)
 
@@ -262136,6 +264277,82 @@ func (m *TLUpdatesChannelDifferenceTooLong) CalcByteSize(layer int32) int {
 
 func (m *TLUpdatesChannelDifferenceTooLong) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x15b37781:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetFinal(true)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetTimeout(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			c3 := dBuf.Int()
+			if c3 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+				return dBuf.GetError()
+			}
+			l3 := dBuf.Int()
+			if dBuf.vectorTooLong(l3, unsafe.Sizeof(ForumTopic{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l3)
+			}
+			v3 := make([]*ForumTopic, l3)
+			for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v3[i] = &ForumTopic{}
+				v3[i].Decode(dBuf)
+			}
+			m.SetTopics(v3)
+		}
+		m4 := &Dialog{}
+		m4.Decode(dBuf)
+		m.SetDialog(m4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(Message{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*Message, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &Message{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetMessages(v5)
+		c6 := dBuf.Int()
+		if c6 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+			return dBuf.GetError()
+		}
+		l6 := dBuf.Int()
+		if dBuf.vectorTooLong(l6, unsafe.Sizeof(Chat{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l6)
+		}
+		v6 := make([]*Chat, l6)
+		for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v6[i] = &Chat{}
+			v6[i].Decode(dBuf)
+		}
+		m.SetChats(v6)
+		c7 := dBuf.Int()
+		if c7 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 7, c7)
+			return dBuf.GetError()
+		}
+		l7 := dBuf.Int()
+		if dBuf.vectorTooLong(l7, unsafe.Sizeof(User{})) || l7 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l7)
+		}
+		v7 := make([]*User, l7)
+		for i := int32(0); i < l7 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v7[i] = &User{}
+			v7[i].Decode(dBuf)
+		}
+		m.SetUsers(v7)
+
+		return dBuf.GetError()
 	case 0xa4bcc6fe:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -262251,6 +264468,116 @@ func (m *TLUpdatesChannelDifference) GetPredicateName() string {
 func (m *TLUpdatesChannelDifference) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_updates_channelDifference, int(layer))
 	switch uint32(clazzId) {
+	case 0xd29de13d:
+		x.UInt(0xd29de13d)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetFinal() == true {
+				flags |= 1 << 0
+			}
+			if m.GetTimeout() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetTopics() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(m.GetPts())
+		if m.GetTimeout() != nil {
+			x.Int(m.GetTimeout().Value)
+		}
+
+		if m.GetTopics() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list4 := m.GetTopics()
+				x.Int(int32(len(list4)))
+				for _, v := range list4 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetNewMessages()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list6 := m.GetOtherUpdates()
+			x.Int(int32(len(list6)))
+			for _, v := range list6 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list7 := m.GetChats()
+			x.Int(int32(len(list7)))
+			for _, v := range list7 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list8 := m.GetUsers()
+			x.Int(int32(len(list8)))
+			for _, v := range list8 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
 	case 0x2064674e:
 		x.UInt(0x2064674e)
 
@@ -262358,6 +264685,95 @@ func (m *TLUpdatesChannelDifference) CalcByteSize(layer int32) int {
 
 func (m *TLUpdatesChannelDifference) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0xd29de13d:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetFinal(true)
+		}
+		m.SetPts(dBuf.Int())
+		if (flags & (1 << 1)) != 0 {
+			m.SetTimeout(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			c4 := dBuf.Int()
+			if c4 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+				return dBuf.GetError()
+			}
+			l4 := dBuf.Int()
+			if dBuf.vectorTooLong(l4, unsafe.Sizeof(ForumTopic{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l4)
+			}
+			v4 := make([]*ForumTopic, l4)
+			for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v4[i] = &ForumTopic{}
+				v4[i].Decode(dBuf)
+			}
+			m.SetTopics(v4)
+		}
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(Message{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*Message, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &Message{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetNewMessages(v5)
+		c6 := dBuf.Int()
+		if c6 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+			return dBuf.GetError()
+		}
+		l6 := dBuf.Int()
+		if dBuf.vectorTooLong(l6, unsafe.Sizeof(Update{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l6)
+		}
+		v6 := make([]*Update, l6)
+		for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v6[i] = &Update{}
+			v6[i].Decode(dBuf)
+		}
+		m.SetOtherUpdates(v6)
+		c7 := dBuf.Int()
+		if c7 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 7, c7)
+			return dBuf.GetError()
+		}
+		l7 := dBuf.Int()
+		if dBuf.vectorTooLong(l7, unsafe.Sizeof(Chat{})) || l7 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l7)
+		}
+		v7 := make([]*Chat, l7)
+		for i := int32(0); i < l7 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v7[i] = &Chat{}
+			v7[i].Decode(dBuf)
+		}
+		m.SetChats(v7)
+		c8 := dBuf.Int()
+		if c8 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 8, c8)
+			return dBuf.GetError()
+		}
+		l8 := dBuf.Int()
+		if dBuf.vectorTooLong(l8, unsafe.Sizeof(User{})) || l8 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l8)
+		}
+		v8 := make([]*User, l8)
+		for i := int32(0); i < l8 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v8[i] = &User{}
+			v8[i].Decode(dBuf)
+		}
+		m.SetUsers(v8)
+
+		return dBuf.GetError()
 	case 0x2064674e:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -262512,6 +264928,12 @@ func (m *Updates_Difference) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLUpdatesDifferenceTooLong(m)
 		m2.Decode(dBuf)
 
+	case 0xb78fca40:
+		m2 := MakeTLUpdatesDifference(m)
+		m2.Decode(dBuf)
+	case 0x7c52f53:
+		m2 := MakeTLUpdatesDifferenceSlice(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -262655,6 +265077,124 @@ func (m *TLUpdatesDifference) GetPredicateName() string {
 func (m *TLUpdatesDifference) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_updates_difference, int(layer))
 	switch uint32(clazzId) {
+	case 0xb78fca40:
+		x.UInt(0xb78fca40)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTopics() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetTopics() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list1 := m.GetTopics()
+				x.Int(int32(len(list1)))
+				for _, v := range list1 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetNewMessages()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list3 := m.GetNewEncryptedMessages()
+			x.Int(int32(len(list3)))
+			for _, v := range list3 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetOtherUpdates()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetChats()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list6 := m.GetUsers()
+			x.Int(int32(len(list6)))
+			for _, v := range list6 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		if err := m.GetState().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
 	case 0xf49ca0:
 		x.UInt(0xf49ca0)
 
@@ -262762,6 +265302,106 @@ func (m *TLUpdatesDifference) CalcByteSize(layer int32) int {
 
 func (m *TLUpdatesDifference) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0xb78fca40:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			c1 := dBuf.Int()
+			if c1 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+				return dBuf.GetError()
+			}
+			l1 := dBuf.Int()
+			if dBuf.vectorTooLong(l1, unsafe.Sizeof(ForumTopic{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l1)
+			}
+			v1 := make([]*ForumTopic, l1)
+			for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v1[i] = &ForumTopic{}
+				v1[i].Decode(dBuf)
+			}
+			m.SetTopics(v1)
+		}
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(Message{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*Message, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &Message{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetNewMessages(v2)
+		c3 := dBuf.Int()
+		if c3 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+			return dBuf.GetError()
+		}
+		l3 := dBuf.Int()
+		if dBuf.vectorTooLong(l3, unsafe.Sizeof(EncryptedMessage{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l3)
+		}
+		v3 := make([]*EncryptedMessage, l3)
+		for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v3[i] = &EncryptedMessage{}
+			v3[i].Decode(dBuf)
+		}
+		m.SetNewEncryptedMessages(v3)
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(Update{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*Update, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &Update{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetOtherUpdates(v4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(Chat{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*Chat, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &Chat{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetChats(v5)
+		c6 := dBuf.Int()
+		if c6 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+			return dBuf.GetError()
+		}
+		l6 := dBuf.Int()
+		if dBuf.vectorTooLong(l6, unsafe.Sizeof(User{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l6)
+		}
+		v6 := make([]*User, l6)
+		for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v6[i] = &User{}
+			v6[i].Decode(dBuf)
+		}
+		m.SetUsers(v6)
+		m7 := &Updates_State{}
+		m7.Decode(dBuf)
+		m.SetState(m7)
+
+		return dBuf.GetError()
 	case 0xf49ca0:
 		c2 := dBuf.Int()
 		if c2 != int32(CRC32_vector) {
@@ -262904,6 +265544,124 @@ func (m *TLUpdatesDifferenceSlice) GetPredicateName() string {
 func (m *TLUpdatesDifferenceSlice) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_updates_differenceSlice, int(layer))
 	switch uint32(clazzId) {
+	case 0x7c52f53:
+		x.UInt(0x7c52f53)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTopics() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetTopics() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list1 := m.GetTopics()
+				x.Int(int32(len(list1)))
+				for _, v := range list1 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetNewMessages()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list3 := m.GetNewEncryptedMessages()
+			x.Int(int32(len(list3)))
+			for _, v := range list3 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetOtherUpdates()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetChats()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list6 := m.GetUsers()
+			x.Int(int32(len(list6)))
+			for _, v := range list6 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		if err := m.GetIntermediateState().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
 	case 0xa8fb1981:
 		x.UInt(0xa8fb1981)
 
@@ -263011,6 +265769,106 @@ func (m *TLUpdatesDifferenceSlice) CalcByteSize(layer int32) int {
 
 func (m *TLUpdatesDifferenceSlice) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x7c52f53:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			c1 := dBuf.Int()
+			if c1 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+				return dBuf.GetError()
+			}
+			l1 := dBuf.Int()
+			if dBuf.vectorTooLong(l1, unsafe.Sizeof(ForumTopic{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l1)
+			}
+			v1 := make([]*ForumTopic, l1)
+			for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v1[i] = &ForumTopic{}
+				v1[i].Decode(dBuf)
+			}
+			m.SetTopics(v1)
+		}
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(Message{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*Message, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &Message{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetNewMessages(v2)
+		c3 := dBuf.Int()
+		if c3 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+			return dBuf.GetError()
+		}
+		l3 := dBuf.Int()
+		if dBuf.vectorTooLong(l3, unsafe.Sizeof(EncryptedMessage{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l3)
+		}
+		v3 := make([]*EncryptedMessage, l3)
+		for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v3[i] = &EncryptedMessage{}
+			v3[i].Decode(dBuf)
+		}
+		m.SetNewEncryptedMessages(v3)
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(Update{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*Update, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &Update{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetOtherUpdates(v4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(Chat{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*Chat, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &Chat{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetChats(v5)
+		c6 := dBuf.Int()
+		if c6 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+			return dBuf.GetError()
+		}
+		l6 := dBuf.Int()
+		if dBuf.vectorTooLong(l6, unsafe.Sizeof(User{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l6)
+		}
+		v6 := make([]*User, l6)
+		for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v6[i] = &User{}
+			v6[i].Decode(dBuf)
+		}
+		m.SetUsers(v6)
+		m7 := &Updates_State{}
+		m7.Decode(dBuf)
+		m.SetIntermediateState(m7)
+
+		return dBuf.GetError()
 	case 0xa8fb1981:
 		c2 := dBuf.Int()
 		if c2 != int32(CRC32_vector) {
@@ -270238,6 +273096,9 @@ func (m *UserFull) Decode(dBuf *DecodeBuf) error {
 	case 0xb90c2afd:
 		m2 := MakeTLUserFull(m)
 		m2.Decode(dBuf)
+	case 0x12c774ad:
+		m2 := MakeTLUserFull(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -270489,6 +273350,405 @@ func (m *TLUserFull) GetPredicateName() string {
 func (m *TLUserFull) Encode(x *EncodeBuf, layer int32) error {
 	clazzId := GetClazzID(Predicate_userFull, int(layer))
 	switch uint32(clazzId) {
+	case 0x12c774ad:
+		x.UInt(0x12c774ad)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetBlocked() == true {
+				flags |= 1 << 0
+			}
+			if m.GetPhoneCallsAvailable() == true {
+				flags |= 1 << 4
+			}
+			if m.GetPhoneCallsPrivate() == true {
+				flags |= 1 << 5
+			}
+			if m.GetCanPinMessage() == true {
+				flags |= 1 << 7
+			}
+			if m.GetHasScheduled() == true {
+				flags |= 1 << 12
+			}
+			if m.GetVideoCallsAvailable() == true {
+				flags |= 1 << 13
+			}
+			if m.GetVoiceMessagesForbidden() == true {
+				flags |= 1 << 20
+			}
+			if m.GetTranslationsDisabled() == true {
+				flags |= 1 << 23
+			}
+			if m.GetStoriesPinnedAvailable() == true {
+				flags |= 1 << 26
+			}
+			if m.GetBlockedMyStoriesFrom() == true {
+				flags |= 1 << 27
+			}
+			if m.GetWallpaperOverridden() == true {
+				flags |= 1 << 28
+			}
+			if m.GetContactRequirePremium() == true {
+				flags |= 1 << 29
+			}
+			if m.GetReadDatesPrivate() == true {
+				flags |= 1 << 30
+			}
+			if m.GetAbout() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetPersonalPhoto() != nil {
+				flags |= 1 << 21
+			}
+			if m.GetProfilePhoto() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetFallbackPhoto() != nil {
+				flags |= 1 << 22
+			}
+			if m.GetBotInfo() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetPinnedMsgId() != nil {
+				flags |= 1 << 6
+			}
+			if m.GetFolderId() != nil {
+				flags |= 1 << 11
+			}
+			if m.GetTtlPeriod() != nil {
+				flags |= 1 << 14
+			}
+			if m.GetTheme() != nil {
+				flags |= 1 << 15
+			}
+			if m.GetPrivateForwardName() != nil {
+				flags |= 1 << 16
+			}
+			if m.GetBotGroupAdminRights() != nil {
+				flags |= 1 << 17
+			}
+			if m.GetBotBroadcastAdminRights() != nil {
+				flags |= 1 << 18
+			}
+			if m.GetWallpaper() != nil {
+				flags |= 1 << 24
+			}
+			if m.GetStories_FLAGPEERSTORIES() != nil {
+				flags |= 1 << 25
+			}
+
+			return flags
+		}
+
+		var getFlags2 = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetSponsoredEnabled() == true {
+				flags |= 1 << 7
+			}
+			if m.GetCanViewRevenue() == true {
+				flags |= 1 << 9
+			}
+			if m.GetBotCanManageEmojiStatus() == true {
+				flags |= 1 << 10
+			}
+			if m.GetDisplayGiftsButton() == true {
+				flags |= 1 << 16
+			}
+			if m.GetNoforwardsMyEnabled() == true {
+				flags |= 1 << 23
+			}
+			if m.GetNoforwardsPeerEnabled() == true {
+				flags |= 1 << 24
+			}
+			if m.GetUnofficialSecurityRisk() == true {
+				flags |= 1 << 26
+			}
+			if m.GetBusinessWorkHours() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetBusinessLocation() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetBusinessGreetingMessage() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetBusinessAwayMessage() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetBusinessIntro() != nil {
+				flags |= 1 << 4
+			}
+			if m.GetBirthday() != nil {
+				flags |= 1 << 5
+			}
+			if m.GetPersonalChannelId() != nil {
+				flags |= 1 << 6
+			}
+			if m.GetPersonalChannelMessage() != nil {
+				flags |= 1 << 6
+			}
+			if m.GetStargiftsCount() != nil {
+				flags |= 1 << 8
+			}
+			if m.GetStarrefProgram() != nil {
+				flags |= 1 << 11
+			}
+			if m.GetBotVerification() != nil {
+				flags |= 1 << 12
+			}
+			if m.GetSendPaidMessagesStars() != nil {
+				flags |= 1 << 14
+			}
+			if m.GetDisallowedGifts() != nil {
+				flags |= 1 << 15
+			}
+			if m.GetStarsRating() != nil {
+				flags |= 1 << 17
+			}
+			if m.GetStarsMyPendingRating() != nil {
+				flags |= 1 << 18
+			}
+			if m.GetStarsMyPendingRatingDate() != nil {
+				flags |= 1 << 18
+			}
+			if m.GetMainTab() != nil {
+				flags |= 1 << 20
+			}
+			if m.GetSavedMusic() != nil {
+				flags |= 1 << 21
+			}
+			if m.GetNote() != nil {
+				flags |= 1 << 22
+			}
+			if m.GetBotManagerId() != nil {
+				flags |= 1 << 25
+			}
+			if m.GetWalletCard() != nil {
+				flags |= 1 << 19
+			}
+			if m.GetShareTheme() != nil {
+				flags |= 1 << 27
+			}
+			if m.GetBotProfileWidget() != nil {
+				flags |= 1 << 28
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.UInt(getFlags2())
+		x.Long(m.GetId())
+		if m.GetAbout() != nil {
+			x.String(m.GetAbout().Value)
+		}
+
+		if err := m.GetSettings().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetPersonalPhoto() != nil {
+			if err := m.GetPersonalPhoto().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetProfilePhoto() != nil {
+			if err := m.GetProfilePhoto().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetFallbackPhoto() != nil {
+			if err := m.GetFallbackPhoto().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if err := m.GetNotifySettings().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetBotInfo() != nil {
+			if err := m.GetBotInfo().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetPinnedMsgId() != nil {
+			x.Int(m.GetPinnedMsgId().Value)
+		}
+
+		x.Int(m.GetCommonChatsCount())
+		if m.GetFolderId() != nil {
+			x.Int(m.GetFolderId().Value)
+		}
+
+		if m.GetTtlPeriod() != nil {
+			x.Int(m.GetTtlPeriod().Value)
+		}
+
+		if m.GetTheme() != nil {
+			if err := m.GetTheme().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetPrivateForwardName() != nil {
+			x.String(m.GetPrivateForwardName().Value)
+		}
+
+		if m.GetBotGroupAdminRights() != nil {
+			if err := m.GetBotGroupAdminRights().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBotBroadcastAdminRights() != nil {
+			if err := m.GetBotBroadcastAdminRights().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetWallpaper() != nil {
+			if err := m.GetWallpaper().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetStories_FLAGPEERSTORIES() != nil {
+			if err := m.GetStories_FLAGPEERSTORIES().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBusinessWorkHours() != nil {
+			if err := m.GetBusinessWorkHours().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBusinessLocation() != nil {
+			if err := m.GetBusinessLocation().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBusinessGreetingMessage() != nil {
+			if err := m.GetBusinessGreetingMessage().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBusinessAwayMessage() != nil {
+			if err := m.GetBusinessAwayMessage().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBusinessIntro() != nil {
+			if err := m.GetBusinessIntro().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBirthday() != nil {
+			if err := m.GetBirthday().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetPersonalChannelId() != nil {
+			x.Long(m.GetPersonalChannelId().Value)
+		}
+
+		if m.GetPersonalChannelMessage() != nil {
+			x.Int(m.GetPersonalChannelMessage().Value)
+		}
+
+		if m.GetStargiftsCount() != nil {
+			x.Int(m.GetStargiftsCount().Value)
+		}
+
+		if m.GetStarrefProgram() != nil {
+			if err := m.GetStarrefProgram().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBotVerification() != nil {
+			if err := m.GetBotVerification().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetSendPaidMessagesStars() != nil {
+			x.Long(m.GetSendPaidMessagesStars().Value)
+		}
+
+		if m.GetDisallowedGifts() != nil {
+			if err := m.GetDisallowedGifts().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetStarsRating() != nil {
+			if err := m.GetStarsRating().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetStarsMyPendingRating() != nil {
+			if err := m.GetStarsMyPendingRating().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetStarsMyPendingRatingDate() != nil {
+			x.Int(m.GetStarsMyPendingRatingDate().Value)
+		}
+
+		if m.GetMainTab() != nil {
+			if err := m.GetMainTab().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetSavedMusic() != nil {
+			if err := m.GetSavedMusic().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetNote() != nil {
+			if err := m.GetNote().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBotManagerId() != nil {
+			x.Long(m.GetBotManagerId().Value)
+		}
+
+		if m.GetWalletCard() != nil {
+			if err := m.GetWalletCard().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetShareTheme() != nil {
+			if err := m.GetShareTheme().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBotProfileWidget() != nil {
+			if err := m.GetBotProfileWidget().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
 	case 0xb90c2afd:
 		x.UInt(0xb90c2afd)
 
@@ -276267,6 +279527,244 @@ func (m *TLUserFull) CalcByteSize(layer int32) int {
 
 func (m *TLUserFull) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Data2.Constructor) {
+	case 0x12c774ad:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetBlocked(true)
+		}
+		if (flags & (1 << 4)) != 0 {
+			m.SetPhoneCallsAvailable(true)
+		}
+		if (flags & (1 << 5)) != 0 {
+			m.SetPhoneCallsPrivate(true)
+		}
+		if (flags & (1 << 7)) != 0 {
+			m.SetCanPinMessage(true)
+		}
+		if (flags & (1 << 12)) != 0 {
+			m.SetHasScheduled(true)
+		}
+		if (flags & (1 << 13)) != 0 {
+			m.SetVideoCallsAvailable(true)
+		}
+		if (flags & (1 << 20)) != 0 {
+			m.SetVoiceMessagesForbidden(true)
+		}
+		if (flags & (1 << 23)) != 0 {
+			m.SetTranslationsDisabled(true)
+		}
+		if (flags & (1 << 26)) != 0 {
+			m.SetStoriesPinnedAvailable(true)
+		}
+		if (flags & (1 << 27)) != 0 {
+			m.SetBlockedMyStoriesFrom(true)
+		}
+		if (flags & (1 << 28)) != 0 {
+			m.SetWallpaperOverridden(true)
+		}
+		if (flags & (1 << 29)) != 0 {
+			m.SetContactRequirePremium(true)
+		}
+		if (flags & (1 << 30)) != 0 {
+			m.SetReadDatesPrivate(true)
+		}
+		var flags2 = dBuf.UInt()
+		_ = flags2
+		if (flags2 & (1 << 7)) != 0 {
+			m.SetSponsoredEnabled(true)
+		}
+		if (flags2 & (1 << 9)) != 0 {
+			m.SetCanViewRevenue(true)
+		}
+		if (flags2 & (1 << 10)) != 0 {
+			m.SetBotCanManageEmojiStatus(true)
+		}
+		if (flags2 & (1 << 16)) != 0 {
+			m.SetDisplayGiftsButton(true)
+		}
+		if (flags2 & (1 << 23)) != 0 {
+			m.SetNoforwardsMyEnabled(true)
+		}
+		if (flags2 & (1 << 24)) != 0 {
+			m.SetNoforwardsPeerEnabled(true)
+		}
+		if (flags2 & (1 << 26)) != 0 {
+			m.SetUnofficialSecurityRisk(true)
+		}
+		m.SetId(dBuf.Long())
+		if (flags & (1 << 1)) != 0 {
+			m.SetAbout(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		m24 := &PeerSettings{}
+		m24.Decode(dBuf)
+		m.SetSettings(m24)
+		if (flags & (1 << 21)) != 0 {
+			m25 := &Photo{}
+			m25.Decode(dBuf)
+			m.SetPersonalPhoto(m25)
+		}
+		if (flags & (1 << 2)) != 0 {
+			m26 := &Photo{}
+			m26.Decode(dBuf)
+			m.SetProfilePhoto(m26)
+		}
+		if (flags & (1 << 22)) != 0 {
+			m27 := &Photo{}
+			m27.Decode(dBuf)
+			m.SetFallbackPhoto(m27)
+		}
+		m28 := &PeerNotifySettings{}
+		m28.Decode(dBuf)
+		m.SetNotifySettings(m28)
+		if (flags & (1 << 3)) != 0 {
+			m29 := &BotInfo{}
+			m29.Decode(dBuf)
+			m.SetBotInfo(m29)
+		}
+		if (flags & (1 << 6)) != 0 {
+			m.SetPinnedMsgId(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		m.SetCommonChatsCount(dBuf.Int())
+		if (flags & (1 << 11)) != 0 {
+			m.SetFolderId(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 14)) != 0 {
+			m.SetTtlPeriod(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 15)) != 0 {
+			m34 := &ChatTheme{}
+			m34.Decode(dBuf)
+			m.SetTheme(m34)
+		}
+		if (flags & (1 << 16)) != 0 {
+			m.SetPrivateForwardName(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 17)) != 0 {
+			m36 := &ChatAdminRights{}
+			m36.Decode(dBuf)
+			m.SetBotGroupAdminRights(m36)
+		}
+		if (flags & (1 << 18)) != 0 {
+			m37 := &ChatAdminRights{}
+			m37.Decode(dBuf)
+			m.SetBotBroadcastAdminRights(m37)
+		}
+		if (flags & (1 << 24)) != 0 {
+			m38 := &WallPaper{}
+			m38.Decode(dBuf)
+			m.SetWallpaper(m38)
+		}
+		if (flags & (1 << 25)) != 0 {
+			m39 := &PeerStories{}
+			m39.Decode(dBuf)
+			m.SetStories_FLAGPEERSTORIES(m39)
+		}
+		if (flags2 & (1 << 0)) != 0 {
+			m40 := &BusinessWorkHours{}
+			m40.Decode(dBuf)
+			m.SetBusinessWorkHours(m40)
+		}
+		if (flags2 & (1 << 1)) != 0 {
+			m41 := &BusinessLocation{}
+			m41.Decode(dBuf)
+			m.SetBusinessLocation(m41)
+		}
+		if (flags2 & (1 << 2)) != 0 {
+			m42 := &BusinessGreetingMessage{}
+			m42.Decode(dBuf)
+			m.SetBusinessGreetingMessage(m42)
+		}
+		if (flags2 & (1 << 3)) != 0 {
+			m43 := &BusinessAwayMessage{}
+			m43.Decode(dBuf)
+			m.SetBusinessAwayMessage(m43)
+		}
+		if (flags2 & (1 << 4)) != 0 {
+			m44 := &BusinessIntro{}
+			m44.Decode(dBuf)
+			m.SetBusinessIntro(m44)
+		}
+		if (flags2 & (1 << 5)) != 0 {
+			m45 := &Birthday{}
+			m45.Decode(dBuf)
+			m.SetBirthday(m45)
+		}
+		if (flags2 & (1 << 6)) != 0 {
+			m.SetPersonalChannelId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags2 & (1 << 6)) != 0 {
+			m.SetPersonalChannelMessage(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags2 & (1 << 8)) != 0 {
+			m.SetStargiftsCount(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags2 & (1 << 11)) != 0 {
+			m49 := &StarRefProgram{}
+			m49.Decode(dBuf)
+			m.SetStarrefProgram(m49)
+		}
+		if (flags2 & (1 << 12)) != 0 {
+			m50 := &BotVerification{}
+			m50.Decode(dBuf)
+			m.SetBotVerification(m50)
+		}
+		if (flags2 & (1 << 14)) != 0 {
+			m.SetSendPaidMessagesStars(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags2 & (1 << 15)) != 0 {
+			m52 := &DisallowedGiftsSettings{}
+			m52.Decode(dBuf)
+			m.SetDisallowedGifts(m52)
+		}
+		if (flags2 & (1 << 17)) != 0 {
+			m53 := &StarsRating{}
+			m53.Decode(dBuf)
+			m.SetStarsRating(m53)
+		}
+		if (flags2 & (1 << 18)) != 0 {
+			m54 := &StarsRating{}
+			m54.Decode(dBuf)
+			m.SetStarsMyPendingRating(m54)
+		}
+		if (flags2 & (1 << 18)) != 0 {
+			m.SetStarsMyPendingRatingDate(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags2 & (1 << 20)) != 0 {
+			m56 := &ProfileTab{}
+			m56.Decode(dBuf)
+			m.SetMainTab(m56)
+		}
+		if (flags2 & (1 << 21)) != 0 {
+			m57 := &Document{}
+			m57.Decode(dBuf)
+			m.SetSavedMusic(m57)
+		}
+		if (flags2 & (1 << 22)) != 0 {
+			m58 := &TextWithEntities{}
+			m58.Decode(dBuf)
+			m.SetNote(m58)
+		}
+		if (flags2 & (1 << 25)) != 0 {
+			m.SetBotManagerId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags2 & (1 << 19)) != 0 {
+			m60 := &Wallet_Card{}
+			m60.Decode(dBuf)
+			m.SetWalletCard(m60)
+		}
+		if (flags2 & (1 << 27)) != 0 {
+			m61 := &ShareTheme{}
+			m61.Decode(dBuf)
+			m.SetShareTheme(m61)
+		}
+		if (flags2 & (1 << 28)) != 0 {
+			m62 := &BotProfileWidget{}
+			m62.Decode(dBuf)
+			m.SetBotProfileWidget(m62)
+		}
+
+		return dBuf.GetError()
 	case 0xb90c2afd:
 		var flags = dBuf.UInt()
 		_ = flags
@@ -283572,6 +287070,9 @@ func (m *TLWalletTransaction) Encode(x *EncodeBuf, layer int32) error {
 				flags |= 1 << 7
 			}
 
+			if m.GetSuspectedSpam() == true {
+				flags |= 1 << 8
+			}
 			return flags
 		}
 
@@ -283615,6 +287116,9 @@ func (m *TLWalletTransaction) Decode(dBuf *DecodeBuf) error {
 	case 0x952dc143:
 		var flags = dBuf.UInt()
 		_ = flags
+		if (flags & (1 << 8)) != 0 {
+			m.SetSuspectedSpam(true)
+		}
 		if (flags & (1 << 0)) != 0 {
 			m.SetIncoming(true)
 		}
@@ -283716,6 +287220,18 @@ func (m *WalletTransactionPeer) Encode(x *EncodeBuf, layer int32) error {
 		if err != nil {
 			return err
 		}
+	case Predicate_walletTransactionPeerOnchainGift:
+		t := m.To_WalletTransactionPeerOnchainGift()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletTransactionPeerStaking:
+		t := m.To_WalletTransactionPeerStaking()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
 	}
@@ -283748,6 +287264,12 @@ func (m *WalletTransactionPeer) Decode(dBuf *DecodeBuf) error {
 		m2.Decode(dBuf)
 	case 0xf4729499:
 		m2 := MakeTLWalletTransactionPeerTelegramGift(m)
+		m2.Decode(dBuf)
+	case 0x4af4aff8:
+		m2 := MakeTLWalletTransactionPeerOnchainGift(m)
+		m2.Decode(dBuf)
+	case 0x9f7783f7:
+		m2 := MakeTLWalletTransactionPeerStaking(m)
 		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
@@ -323316,6 +326838,49 @@ func (m *TLMessagesToggleSuggestedPostApproval) Decode(dBuf *DecodeBuf) error {
 // /////////////////////////////////////////////////////////////////////////////
 func (m *TLMessagesGetForumTopics) Encode(x *EncodeBuf, layer int32) error {
 	switch uint32(m.Constructor) {
+	case 0xc68c219a:
+		x.UInt(0xc68c219a)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetQ() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetIconEmojiId() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetClosed() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if err := m.GetPeer().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetQ() != nil {
+			x.String(m.GetQ().Value)
+		}
+
+		if m.GetIconEmojiId() != nil {
+			x.Long(m.GetIconEmojiId().Value)
+		}
+
+		if m.GetClosed() != nil {
+			if err := m.GetClosed().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.Int(m.GetOffsetDate())
+		x.Int(m.GetOffsetId())
+		x.Int(m.GetOffsetTopic())
+		x.Int(m.GetLimit())
+
+		return nil
 	case 0x3ba47bff:
 		x.UInt(0x3ba47bff)
 
@@ -323354,6 +326919,29 @@ func (m *TLMessagesGetForumTopics) CalcByteSize(layer int32) int {
 
 func (m *TLMessagesGetForumTopics) Decode(dBuf *DecodeBuf) error {
 	switch uint32(m.Constructor) {
+	case 0xc68c219a:
+		var flags = dBuf.UInt()
+		_ = flags
+		m1 := &InputPeer{}
+		m1.Decode(dBuf)
+		m.Peer = m1
+		if (flags & (1 << 0)) != 0 {
+			m.Q = &wrapperspb.StringValue{Value: dBuf.String()}
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.IconEmojiId = &wrapperspb.Int64Value{Value: dBuf.Long()}
+		}
+		if (flags & (1 << 2)) != 0 {
+			m4 := &Bool{}
+			m4.Decode(dBuf)
+			m.Closed = m4
+		}
+		m.OffsetDate = dBuf.Int()
+		m.OffsetId = dBuf.Int()
+		m.OffsetTopic = dBuf.Int()
+		m.Limit = dBuf.Int()
+
+		return dBuf.GetError()
 	case 0x3ba47bff:
 
 		flags := dBuf.UInt()
@@ -336839,6 +340427,12 @@ func (m *TLPaymentsGetResaleStarGifts) Encode(x *EncodeBuf, layer int32) error {
 			flags |= 1 << 3
 		}
 
+		if m.GetTonOnly() == true {
+			flags |= 1 << 6
+		}
+		if m.GetFragmentOnly() == true {
+			flags |= 1 << 7
+		}
 		x.UInt(flags)
 
 		// flags Debug by @benqi
@@ -336885,6 +340479,12 @@ func (m *TLPaymentsGetResaleStarGifts) Decode(dBuf *DecodeBuf) error {
 
 		flags := dBuf.UInt()
 		_ = flags
+		if (flags & (1 << 7)) != 0 {
+			m.FragmentOnly = true
+		}
+		if (flags & (1 << 6)) != 0 {
+			m.TonOnly = true
+		}
 
 		// flags Debug by @benqi
 		if (flags & (1 << 1)) != 0 {
@@ -361578,5 +365178,7139 @@ func (m *TLUser) GetBotForumSidebar() bool              { return m.Data2.BotForu
 func (m *TLChatBannedRights) SetMentionAllKnown(v bool) { m.Data2.MentionAllKnown = v }
 func (m *TLChatBannedRights) GetMentionAllKnown() bool  { return m.Data2.MentionAllKnown }
 
-func (m *TLChatBannedRights) SetMentionAll(v bool) { m.Data2.MentionAll = v }
-func (m *TLChatBannedRights) GetMentionAll() bool  { return m.Data2.MentionAll }
+func (m *TLChatBannedRights) SetMentionAll(v bool)                 { m.Data2.MentionAll = v }
+func (m *TLChatBannedRights) GetMentionAll() bool                  { return m.Data2.MentionAll }
+func (m *TLCommunityFull) SetNotifySettings(v *PeerNotifySettings) { m.Data2.NotifySettings = v }
+func (m *TLCommunityFull) GetNotifySettings() *PeerNotifySettings  { return m.Data2.NotifySettings }
+
+func (m *TLConfig) SetFpnvAllowed(v bool) { m.Data2.FpnvAllowed = v }
+func (m *TLConfig) GetFpnvAllowed() bool  { return m.Data2.FpnvAllowed }
+
+func (m *TLDialog) SetSpam(v bool) { m.Data2.Spam = v }
+func (m *TLDialog) GetSpam() bool  { return m.Data2.Spam }
+
+func (m *TLDraftMessage) SetAiStyle(v *InputAiComposeStyle) { m.Data2.AiStyle = v }
+func (m *TLDraftMessage) GetAiStyle() *InputAiComposeStyle  { return m.Data2.AiStyle }
+
+func (m *TLDraftMessageEmpty) SetAiStyle(v *InputAiComposeStyle) { m.Data2.AiStyle = v }
+func (m *TLDraftMessageEmpty) GetAiStyle() *InputAiComposeStyle  { return m.Data2.AiStyle }
+
+func (m *TLInputMessageReadMetric) SetEventTime(v *wrapperspb.Int32Value) { m.Data2.EventTime = v }
+func (m *TLInputMessageReadMetric) GetEventTime() *wrapperspb.Int32Value  { return m.Data2.EventTime }
+
+func (m *TLInputMessageReadMetric) SetRecommendationId(v *wrapperspb.Int64Value) {
+	m.Data2.RecommendationId = v
+}
+func (m *TLInputMessageReadMetric) GetRecommendationId() *wrapperspb.Int64Value {
+	return m.Data2.RecommendationId
+}
+
+func (m *TLInputMessageReadMetric) SetRecommendationRank(v *wrapperspb.Int32Value) {
+	m.Data2.RecommendationRank = v
+}
+func (m *TLInputMessageReadMetric) GetRecommendationRank() *wrapperspb.Int32Value {
+	return m.Data2.RecommendationRank
+}
+
+func (m *TLInputMessageReadMetric) SetRecommendationRole(v *wrapperspb.StringValue) {
+	m.Data2.RecommendationRole = v
+}
+func (m *TLInputMessageReadMetric) GetRecommendationRole() *wrapperspb.StringValue {
+	return m.Data2.RecommendationRole
+}
+
+func (m *TLInputMessageReadMetric) SetSurface(v *wrapperspb.StringValue) { m.Data2.Surface = v }
+func (m *TLInputMessageReadMetric) GetSurface() *wrapperspb.StringValue  { return m.Data2.Surface }
+
+func (m *TLMessageActionGramTransfer) SetOnrampProviderName(v *wrapperspb.StringValue) {
+	m.Data2.OnrampProviderName = v
+}
+func (m *TLMessageActionGramTransfer) GetOnrampProviderName() *wrapperspb.StringValue {
+	return m.Data2.OnrampProviderName
+}
+
+func (m *TLMessagesDialogs) SetTopics(v []*ForumTopic) { m.Data2.Topics = v }
+func (m *TLMessagesDialogs) GetTopics() []*ForumTopic  { return m.Data2.Topics }
+
+func (m *TLMessagesDialogsSlice) SetTopics(v []*ForumTopic) { m.Data2.Topics = v }
+func (m *TLMessagesDialogsSlice) GetTopics() []*ForumTopic  { return m.Data2.Topics }
+
+func (m *TLMessagesForumTopics) SetTopIcons(v []int64) { m.Data2.TopIcons = v }
+func (m *TLMessagesForumTopics) GetTopIcons() []int64  { return m.Data2.TopIcons }
+
+func (m *TLMessagesPeerDialogs) SetTopics(v []*ForumTopic) { m.Data2.Topics = v }
+func (m *TLMessagesPeerDialogs) GetTopics() []*ForumTopic  { return m.Data2.Topics }
+
+func (m *TLMessagesSponsoredMessages) SetFirstAfterPosts(v *wrapperspb.Int32Value) {
+	m.Data2.FirstAfterPosts = v
+}
+func (m *TLMessagesSponsoredMessages) GetFirstAfterPosts() *wrapperspb.Int32Value {
+	return m.Data2.FirstAfterPosts
+}
+
+func (m *TLPageBlockBlockquoteBlocks) SetCollapsed(v bool) { m.Data2.Collapsed = v }
+func (m *TLPageBlockBlockquoteBlocks) GetCollapsed() bool  { return m.Data2.Collapsed }
+
+func (m *TLPeerSettings) SetBotInviterId(v *wrapperspb.Int64Value) { m.Data2.BotInviterId = v }
+func (m *TLPeerSettings) GetBotInviterId() *wrapperspb.Int64Value  { return m.Data2.BotInviterId }
+
+func (m *TLPeerSettings) SetBotOwnerId(v *wrapperspb.Int64Value) { m.Data2.BotOwnerId = v }
+func (m *TLPeerSettings) GetBotOwnerId() *wrapperspb.Int64Value  { return m.Data2.BotOwnerId }
+
+func (m *TLPeerSettings) SetSpam(v bool) { m.Data2.Spam = v }
+func (m *TLPeerSettings) GetSpam() bool  { return m.Data2.Spam }
+
+func (m *TLStarGift) SetNew(v bool) { m.Data2.New = v }
+func (m *TLStarGift) GetNew() bool  { return m.Data2.New }
+
+func (m *TLStarGiftUnique) SetFeeBps(v *wrapperspb.Int32Value) { m.Data2.FeeBps = v }
+func (m *TLStarGiftUnique) GetFeeBps() *wrapperspb.Int32Value  { return m.Data2.FeeBps }
+
+func (m *TLStarGiftUnique) SetFixedSale(v bool) { m.Data2.FixedSale = v }
+func (m *TLStarGiftUnique) GetFixedSale() bool  { return m.Data2.FixedSale }
+
+func (m *TLStarGiftUnique) SetMySale(v bool) { m.Data2.MySale = v }
+func (m *TLStarGiftUnique) GetMySale() bool  { return m.Data2.MySale }
+
+func (m *TLStarGiftUnique) SetOfferMinAmount(v *wrapperspb.Int64Value) { m.Data2.OfferMinAmount = v }
+func (m *TLStarGiftUnique) GetOfferMinAmount() *wrapperspb.Int64Value  { return m.Data2.OfferMinAmount }
+
+func (m *TLStarGiftUnique) SetOnchainSale(v bool) { m.Data2.OnchainSale = v }
+func (m *TLStarGiftUnique) GetOnchainSale() bool  { return m.Data2.OnchainSale }
+
+func (m *TLUpdateChannelTooLong) SetLastMsgDate(v *wrapperspb.Int32Value) { m.Data2.LastMsgDate = v }
+func (m *TLUpdateChannelTooLong) GetLastMsgDate() *wrapperspb.Int32Value  { return m.Data2.LastMsgDate }
+
+func (m *TLUpdateChannelTooLong) SetLastMsgId(v *wrapperspb.Int32Value) { m.Data2.LastMsgId = v }
+func (m *TLUpdateChannelTooLong) GetLastMsgId() *wrapperspb.Int32Value  { return m.Data2.LastMsgId }
+
+func (m *TLUpdatesChannelDifference) SetTopics(v []*ForumTopic) { m.Data2.Topics = v }
+func (m *TLUpdatesChannelDifference) GetTopics() []*ForumTopic  { return m.Data2.Topics }
+
+func (m *TLUpdatesChannelDifferenceTooLong) SetTopics(v []*ForumTopic) { m.Data2.Topics = v }
+func (m *TLUpdatesChannelDifferenceTooLong) GetTopics() []*ForumTopic  { return m.Data2.Topics }
+
+func (m *TLUpdatesDifference) SetTopics(v []*ForumTopic) { m.Data2.Topics = v }
+func (m *TLUpdatesDifference) GetTopics() []*ForumTopic  { return m.Data2.Topics }
+
+func (m *TLUpdatesDifferenceSlice) SetTopics(v []*ForumTopic) { m.Data2.Topics = v }
+func (m *TLUpdatesDifferenceSlice) GetTopics() []*ForumTopic  { return m.Data2.Topics }
+
+func (m *TLUserFull) SetBotProfileWidget(v *BotProfileWidget) { m.Data2.BotProfileWidget = v }
+func (m *TLUserFull) GetBotProfileWidget() *BotProfileWidget  { return m.Data2.BotProfileWidget }
+
+func (m *TLWalletTransaction) SetSuspectedSpam(v bool) { m.Data2.SuspectedSpam = v }
+func (m *TLWalletTransaction) GetSuspectedSpam() bool  { return m.Data2.SuspectedSpam }
+
+///////////////////////////////////////////////////////////////////////////////
+// TLMessageActionStarGiftOnchainOffer
+
+// To_MessageActionStarGiftOnchainOffer
+func (m *MessageAction) To_MessageActionStarGiftOnchainOffer() *TLMessageActionStarGiftOnchainOffer {
+	m.PredicateName = Predicate_messageActionStarGiftOnchainOffer
+	return &TLMessageActionStarGiftOnchainOffer{
+		Data2: m,
+	}
+}
+
+// MakeTLMessageActionStarGiftOnchainOffer
+func MakeTLMessageActionStarGiftOnchainOffer(data2 *MessageAction) *TLMessageActionStarGiftOnchainOffer {
+	if data2 == nil {
+		return &TLMessageActionStarGiftOnchainOffer{Data2: &MessageAction{
+			PredicateName: Predicate_messageActionStarGiftOnchainOffer,
+		}}
+	} else {
+		data2.PredicateName = Predicate_messageActionStarGiftOnchainOffer
+		return &TLMessageActionStarGiftOnchainOffer{Data2: data2}
+	}
+}
+
+func (m *TLMessageActionStarGiftOnchainOffer) To_MessageAction() *MessageAction {
+	m.Data2.PredicateName = Predicate_messageActionStarGiftOnchainOffer
+	return m.Data2
+}
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetAccepted(v bool) { m.Data2.Accepted = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetAccepted() bool  { return m.Data2.Accepted }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetAmount_INT64(v int64) { m.Data2.Amount_INT64 = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetAmount_INT64() int64  { return m.Data2.Amount_INT64 }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetBuyer(v bool) { m.Data2.Buyer = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetBuyer() bool  { return m.Data2.Buyer }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetBuyerRefund(v *wrapperspb.Int64Value) {
+	m.Data2.BuyerRefund = v
+}
+func (m *TLMessageActionStarGiftOnchainOffer) GetBuyerRefund() *wrapperspb.Int64Value {
+	return m.Data2.BuyerRefund
+}
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetCancelled(v bool) { m.Data2.Cancelled = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetCancelled() bool  { return m.Data2.Cancelled }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetCancelling(v bool) { m.Data2.Cancelling = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetCancelling() bool  { return m.Data2.Cancelling }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetDeclined(v bool) { m.Data2.Declined = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetDeclined() bool  { return m.Data2.Declined }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetExpired(v bool) { m.Data2.Expired = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetExpired() bool  { return m.Data2.Expired }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetExpiresAt(v int32) { m.Data2.ExpiresAt = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetExpiresAt() int32  { return m.Data2.ExpiresAt }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetFeeBps(v int32) { m.Data2.FeeBps = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetFeeBps() int32  { return m.Data2.FeeBps }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetFine(v *wrapperspb.Int64Value) { m.Data2.Fine = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetFine() *wrapperspb.Int64Value  { return m.Data2.Fine }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetGift(v *StarGift) { m.Data2.Gift = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetGift() *StarGift  { return m.Data2.Gift }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetOfferAddress(v string) { m.Data2.OfferAddress = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetOfferAddress() string  { return m.Data2.OfferAddress }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetOfferId(v int64) { m.Data2.OfferId = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetOfferId() int64  { return m.Data2.OfferId }
+
+func (m *TLMessageActionStarGiftOnchainOffer) SetSettled(v bool) { m.Data2.Settled = v }
+func (m *TLMessageActionStarGiftOnchainOffer) GetSettled() bool  { return m.Data2.Settled }
+
+func (m *TLMessageActionStarGiftOnchainOffer) GetPredicateName() string {
+	return Predicate_messageActionStarGiftOnchainOffer
+}
+
+func (m *TLMessageActionStarGiftOnchainOffer) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_messageActionStarGiftOnchainOffer, int(layer))
+	switch uint32(clazzId) {
+	case 0x444a6568:
+		x.UInt(0x444a6568)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetAccepted() == true {
+				flags |= 1 << 0
+			}
+			if m.GetDeclined() == true {
+				flags |= 1 << 1
+			}
+			if m.GetCancelled() == true {
+				flags |= 1 << 2
+			}
+			if m.GetExpired() == true {
+				flags |= 1 << 3
+			}
+			if m.GetSettled() == true {
+				flags |= 1 << 6
+			}
+			if m.GetBuyer() == true {
+				flags |= 1 << 7
+			}
+			if m.GetCancelling() == true {
+				flags |= 1 << 8
+			}
+			if m.GetBuyerRefund() != nil {
+				flags |= 1 << 4
+			}
+			if m.GetFine() != nil {
+				flags |= 1 << 5
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetOfferId())
+		if err := m.GetGift().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Long(m.GetAmount_INT64())
+		x.Int(m.GetFeeBps())
+		x.Int(m.GetExpiresAt())
+		x.String(m.GetOfferAddress())
+		if m.GetBuyerRefund() != nil {
+			x.Long(m.GetBuyerRefund().Value)
+		}
+
+		if m.GetFine() != nil {
+			x.Long(m.GetFine().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_messageActionStarGiftOnchainOffer, layer)
+	}
+}
+
+func (m *TLMessageActionStarGiftOnchainOffer) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessageActionStarGiftOnchainOffer) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x444a6568:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetAccepted(true)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetDeclined(true)
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetCancelled(true)
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.SetExpired(true)
+		}
+		if (flags & (1 << 6)) != 0 {
+			m.SetSettled(true)
+		}
+		if (flags & (1 << 7)) != 0 {
+			m.SetBuyer(true)
+		}
+		if (flags & (1 << 8)) != 0 {
+			m.SetCancelling(true)
+		}
+		m.SetOfferId(dBuf.Long())
+		m9 := &StarGift{}
+		m9.Decode(dBuf)
+		m.SetGift(m9)
+		m.SetAmount_INT64(dBuf.Long())
+		m.SetFeeBps(dBuf.Int())
+		m.SetExpiresAt(dBuf.Int())
+		m.SetOfferAddress(dBuf.String())
+		if (flags & (1 << 4)) != 0 {
+			m.SetBuyerRefund(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 5)) != 0 {
+			m.SetFine(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLMessageActionBotInvite
+
+// To_MessageActionBotInvite
+func (m *MessageAction) To_MessageActionBotInvite() *TLMessageActionBotInvite {
+	m.PredicateName = Predicate_messageActionBotInvite
+	return &TLMessageActionBotInvite{
+		Data2: m,
+	}
+}
+
+// MakeTLMessageActionBotInvite
+func MakeTLMessageActionBotInvite(data2 *MessageAction) *TLMessageActionBotInvite {
+	if data2 == nil {
+		return &TLMessageActionBotInvite{Data2: &MessageAction{
+			PredicateName: Predicate_messageActionBotInvite,
+		}}
+	} else {
+		data2.PredicateName = Predicate_messageActionBotInvite
+		return &TLMessageActionBotInvite{Data2: data2}
+	}
+}
+
+func (m *TLMessageActionBotInvite) To_MessageAction() *MessageAction {
+	m.Data2.PredicateName = Predicate_messageActionBotInvite
+	return m.Data2
+}
+
+func (m *TLMessageActionBotInvite) SetInviterId(v int64) { m.Data2.InviterId = v }
+func (m *TLMessageActionBotInvite) GetInviterId() int64  { return m.Data2.InviterId }
+
+func (m *TLMessageActionBotInvite) GetPredicateName() string {
+	return Predicate_messageActionBotInvite
+}
+
+func (m *TLMessageActionBotInvite) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_messageActionBotInvite, int(layer))
+	switch uint32(clazzId) {
+	case 0xe509b17b:
+		x.UInt(0xe509b17b)
+
+		x.Long(m.GetInviterId())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_messageActionBotInvite, layer)
+	}
+}
+
+func (m *TLMessageActionBotInvite) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessageActionBotInvite) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xe509b17b:
+		m.SetInviterId(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletTransactionPeerOnchainGift
+
+// To_WalletTransactionPeerOnchainGift
+func (m *WalletTransactionPeer) To_WalletTransactionPeerOnchainGift() *TLWalletTransactionPeerOnchainGift {
+	m.PredicateName = Predicate_walletTransactionPeerOnchainGift
+	return &TLWalletTransactionPeerOnchainGift{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletTransactionPeerOnchainGift
+func MakeTLWalletTransactionPeerOnchainGift(data2 *WalletTransactionPeer) *TLWalletTransactionPeerOnchainGift {
+	if data2 == nil {
+		return &TLWalletTransactionPeerOnchainGift{Data2: &WalletTransactionPeer{
+			PredicateName: Predicate_walletTransactionPeerOnchainGift,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletTransactionPeerOnchainGift
+		return &TLWalletTransactionPeerOnchainGift{Data2: data2}
+	}
+}
+
+func (m *TLWalletTransactionPeerOnchainGift) To_WalletTransactionPeer() *WalletTransactionPeer {
+	m.Data2.PredicateName = Predicate_walletTransactionPeerOnchainGift
+	return m.Data2
+}
+
+func (m *TLWalletTransactionPeerOnchainGift) SetAction(v *WalletOnchainGiftAction) {
+	m.Data2.Action = v
+}
+func (m *TLWalletTransactionPeerOnchainGift) GetAction() *WalletOnchainGiftAction {
+	return m.Data2.Action
+}
+
+func (m *TLWalletTransactionPeerOnchainGift) GetPredicateName() string {
+	return Predicate_walletTransactionPeerOnchainGift
+}
+
+func (m *TLWalletTransactionPeerOnchainGift) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletTransactionPeerOnchainGift, int(layer))
+	switch uint32(clazzId) {
+	case 0x4af4aff8:
+		x.UInt(0x4af4aff8)
+
+		if err := m.GetAction().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletTransactionPeerOnchainGift, layer)
+	}
+}
+
+func (m *TLWalletTransactionPeerOnchainGift) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletTransactionPeerOnchainGift) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x4af4aff8:
+		m0 := &WalletOnchainGiftAction{}
+		m0.Decode(dBuf)
+		m.SetAction(m0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// WalletOnchainGiftAction
+
+func (m *WalletOnchainGiftAction) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("WalletOnchainGiftAction: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_walletOnchainGiftActionBuy:
+		t := m.To_WalletOnchainGiftActionBuy()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletOnchainGiftActionDelist:
+		t := m.To_WalletOnchainGiftActionDelist()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletOnchainGiftActionChangePrice:
+		t := m.To_WalletOnchainGiftActionChangePrice()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletOnchainGiftActionOfferCreate:
+		t := m.To_WalletOnchainGiftActionOfferCreate()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletOnchainGiftActionOfferAccept:
+		t := m.To_WalletOnchainGiftActionOfferAccept()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletOnchainGiftActionOfferCancel:
+		t := m.To_WalletOnchainGiftActionOfferCancel()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletOnchainGiftActionOfferDecline:
+		t := m.To_WalletOnchainGiftActionOfferDecline()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletOnchainGiftActionOfferExpire:
+		t := m.To_WalletOnchainGiftActionOfferExpire()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *WalletOnchainGiftAction) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *WalletOnchainGiftAction) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xf932b52d:
+		m2 := MakeTLWalletOnchainGiftActionBuy(m)
+		m2.Decode(dBuf)
+	case 0x9a082f8e:
+		m2 := MakeTLWalletOnchainGiftActionDelist(m)
+		m2.Decode(dBuf)
+	case 0x480a59bd:
+		m2 := MakeTLWalletOnchainGiftActionChangePrice(m)
+		m2.Decode(dBuf)
+	case 0xe50fd20e:
+		m2 := MakeTLWalletOnchainGiftActionOfferCreate(m)
+		m2.Decode(dBuf)
+	case 0xf4d60e48:
+		m2 := MakeTLWalletOnchainGiftActionOfferAccept(m)
+		m2.Decode(dBuf)
+	case 0x65c8b78d:
+		m2 := MakeTLWalletOnchainGiftActionOfferCancel(m)
+		m2.Decode(dBuf)
+	case 0xc5a854ec:
+		m2 := MakeTLWalletOnchainGiftActionOfferDecline(m)
+		m2.Decode(dBuf)
+	case 0xda858ed0:
+		m2 := MakeTLWalletOnchainGiftActionOfferExpire(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletOnchainGiftActionBuy
+
+// To_WalletOnchainGiftActionBuy
+func (m *WalletOnchainGiftAction) To_WalletOnchainGiftActionBuy() *TLWalletOnchainGiftActionBuy {
+	m.PredicateName = Predicate_walletOnchainGiftActionBuy
+	return &TLWalletOnchainGiftActionBuy{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletOnchainGiftActionBuy
+func MakeTLWalletOnchainGiftActionBuy(data2 *WalletOnchainGiftAction) *TLWalletOnchainGiftActionBuy {
+	if data2 == nil {
+		return &TLWalletOnchainGiftActionBuy{Data2: &WalletOnchainGiftAction{
+			PredicateName: Predicate_walletOnchainGiftActionBuy,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletOnchainGiftActionBuy
+		return &TLWalletOnchainGiftActionBuy{Data2: data2}
+	}
+}
+
+func (m *TLWalletOnchainGiftActionBuy) To_WalletOnchainGiftAction() *WalletOnchainGiftAction {
+	m.Data2.PredicateName = Predicate_walletOnchainGiftActionBuy
+	return m.Data2
+}
+
+func (m *TLWalletOnchainGiftActionBuy) GetPredicateName() string {
+	return Predicate_walletOnchainGiftActionBuy
+}
+
+func (m *TLWalletOnchainGiftActionBuy) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletOnchainGiftActionBuy, int(layer))
+	switch uint32(clazzId) {
+	case 0xf932b52d:
+		x.UInt(0xf932b52d)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletOnchainGiftActionBuy, layer)
+	}
+}
+
+func (m *TLWalletOnchainGiftActionBuy) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletOnchainGiftActionBuy) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xf932b52d:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletOnchainGiftActionDelist
+
+// To_WalletOnchainGiftActionDelist
+func (m *WalletOnchainGiftAction) To_WalletOnchainGiftActionDelist() *TLWalletOnchainGiftActionDelist {
+	m.PredicateName = Predicate_walletOnchainGiftActionDelist
+	return &TLWalletOnchainGiftActionDelist{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletOnchainGiftActionDelist
+func MakeTLWalletOnchainGiftActionDelist(data2 *WalletOnchainGiftAction) *TLWalletOnchainGiftActionDelist {
+	if data2 == nil {
+		return &TLWalletOnchainGiftActionDelist{Data2: &WalletOnchainGiftAction{
+			PredicateName: Predicate_walletOnchainGiftActionDelist,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletOnchainGiftActionDelist
+		return &TLWalletOnchainGiftActionDelist{Data2: data2}
+	}
+}
+
+func (m *TLWalletOnchainGiftActionDelist) To_WalletOnchainGiftAction() *WalletOnchainGiftAction {
+	m.Data2.PredicateName = Predicate_walletOnchainGiftActionDelist
+	return m.Data2
+}
+
+func (m *TLWalletOnchainGiftActionDelist) GetPredicateName() string {
+	return Predicate_walletOnchainGiftActionDelist
+}
+
+func (m *TLWalletOnchainGiftActionDelist) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletOnchainGiftActionDelist, int(layer))
+	switch uint32(clazzId) {
+	case 0x9a082f8e:
+		x.UInt(0x9a082f8e)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletOnchainGiftActionDelist, layer)
+	}
+}
+
+func (m *TLWalletOnchainGiftActionDelist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletOnchainGiftActionDelist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x9a082f8e:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletOnchainGiftActionChangePrice
+
+// To_WalletOnchainGiftActionChangePrice
+func (m *WalletOnchainGiftAction) To_WalletOnchainGiftActionChangePrice() *TLWalletOnchainGiftActionChangePrice {
+	m.PredicateName = Predicate_walletOnchainGiftActionChangePrice
+	return &TLWalletOnchainGiftActionChangePrice{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletOnchainGiftActionChangePrice
+func MakeTLWalletOnchainGiftActionChangePrice(data2 *WalletOnchainGiftAction) *TLWalletOnchainGiftActionChangePrice {
+	if data2 == nil {
+		return &TLWalletOnchainGiftActionChangePrice{Data2: &WalletOnchainGiftAction{
+			PredicateName: Predicate_walletOnchainGiftActionChangePrice,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletOnchainGiftActionChangePrice
+		return &TLWalletOnchainGiftActionChangePrice{Data2: data2}
+	}
+}
+
+func (m *TLWalletOnchainGiftActionChangePrice) To_WalletOnchainGiftAction() *WalletOnchainGiftAction {
+	m.Data2.PredicateName = Predicate_walletOnchainGiftActionChangePrice
+	return m.Data2
+}
+
+func (m *TLWalletOnchainGiftActionChangePrice) SetNewPrice(v int64) { m.Data2.NewPrice = v }
+func (m *TLWalletOnchainGiftActionChangePrice) GetNewPrice() int64  { return m.Data2.NewPrice }
+
+func (m *TLWalletOnchainGiftActionChangePrice) SetOldPrice(v *wrapperspb.Int64Value) {
+	m.Data2.OldPrice = v
+}
+func (m *TLWalletOnchainGiftActionChangePrice) GetOldPrice() *wrapperspb.Int64Value {
+	return m.Data2.OldPrice
+}
+
+func (m *TLWalletOnchainGiftActionChangePrice) GetPredicateName() string {
+	return Predicate_walletOnchainGiftActionChangePrice
+}
+
+func (m *TLWalletOnchainGiftActionChangePrice) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletOnchainGiftActionChangePrice, int(layer))
+	switch uint32(clazzId) {
+	case 0x480a59bd:
+		x.UInt(0x480a59bd)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetOldPrice() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetOldPrice() != nil {
+			x.Long(m.GetOldPrice().Value)
+		}
+
+		x.Long(m.GetNewPrice())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletOnchainGiftActionChangePrice, layer)
+	}
+}
+
+func (m *TLWalletOnchainGiftActionChangePrice) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletOnchainGiftActionChangePrice) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x480a59bd:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetOldPrice(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		m.SetNewPrice(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletOnchainGiftActionOfferCreate
+
+// To_WalletOnchainGiftActionOfferCreate
+func (m *WalletOnchainGiftAction) To_WalletOnchainGiftActionOfferCreate() *TLWalletOnchainGiftActionOfferCreate {
+	m.PredicateName = Predicate_walletOnchainGiftActionOfferCreate
+	return &TLWalletOnchainGiftActionOfferCreate{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletOnchainGiftActionOfferCreate
+func MakeTLWalletOnchainGiftActionOfferCreate(data2 *WalletOnchainGiftAction) *TLWalletOnchainGiftActionOfferCreate {
+	if data2 == nil {
+		return &TLWalletOnchainGiftActionOfferCreate{Data2: &WalletOnchainGiftAction{
+			PredicateName: Predicate_walletOnchainGiftActionOfferCreate,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletOnchainGiftActionOfferCreate
+		return &TLWalletOnchainGiftActionOfferCreate{Data2: data2}
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferCreate) To_WalletOnchainGiftAction() *WalletOnchainGiftAction {
+	m.Data2.PredicateName = Predicate_walletOnchainGiftActionOfferCreate
+	return m.Data2
+}
+
+func (m *TLWalletOnchainGiftActionOfferCreate) SetAmount(v int64) { m.Data2.Amount = v }
+func (m *TLWalletOnchainGiftActionOfferCreate) GetAmount() int64  { return m.Data2.Amount }
+
+func (m *TLWalletOnchainGiftActionOfferCreate) SetCounterpartyAddress(v *wrapperspb.StringValue) {
+	m.Data2.CounterpartyAddress = v
+}
+func (m *TLWalletOnchainGiftActionOfferCreate) GetCounterpartyAddress() *wrapperspb.StringValue {
+	return m.Data2.CounterpartyAddress
+}
+
+func (m *TLWalletOnchainGiftActionOfferCreate) SetExpiresAt(v *wrapperspb.Int32Value) {
+	m.Data2.ExpiresAt = v
+}
+func (m *TLWalletOnchainGiftActionOfferCreate) GetExpiresAt() *wrapperspb.Int32Value {
+	return m.Data2.ExpiresAt
+}
+
+func (m *TLWalletOnchainGiftActionOfferCreate) SetOfferAddress(v string) { m.Data2.OfferAddress = v }
+func (m *TLWalletOnchainGiftActionOfferCreate) GetOfferAddress() string  { return m.Data2.OfferAddress }
+
+func (m *TLWalletOnchainGiftActionOfferCreate) SetPrice(v int64) { m.Data2.Price = v }
+func (m *TLWalletOnchainGiftActionOfferCreate) GetPrice() int64  { return m.Data2.Price }
+
+func (m *TLWalletOnchainGiftActionOfferCreate) SetServiceFee(v int64) { m.Data2.ServiceFee = v }
+func (m *TLWalletOnchainGiftActionOfferCreate) GetServiceFee() int64  { return m.Data2.ServiceFee }
+
+func (m *TLWalletOnchainGiftActionOfferCreate) GetPredicateName() string {
+	return Predicate_walletOnchainGiftActionOfferCreate
+}
+
+func (m *TLWalletOnchainGiftActionOfferCreate) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletOnchainGiftActionOfferCreate, int(layer))
+	switch uint32(clazzId) {
+	case 0xe50fd20e:
+		x.UInt(0xe50fd20e)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCounterpartyAddress() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetExpiresAt() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetOfferAddress())
+		if m.GetCounterpartyAddress() != nil {
+			x.String(m.GetCounterpartyAddress().Value)
+		}
+
+		x.Long(m.GetPrice())
+		x.Long(m.GetAmount())
+		x.Long(m.GetServiceFee())
+		if m.GetExpiresAt() != nil {
+			x.Int(m.GetExpiresAt().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletOnchainGiftActionOfferCreate, layer)
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferCreate) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletOnchainGiftActionOfferCreate) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xe50fd20e:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetOfferAddress(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m.SetCounterpartyAddress(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		m.SetPrice(dBuf.Long())
+		m.SetAmount(dBuf.Long())
+		m.SetServiceFee(dBuf.Long())
+		if (flags & (1 << 1)) != 0 {
+			m.SetExpiresAt(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletOnchainGiftActionOfferAccept
+
+// To_WalletOnchainGiftActionOfferAccept
+func (m *WalletOnchainGiftAction) To_WalletOnchainGiftActionOfferAccept() *TLWalletOnchainGiftActionOfferAccept {
+	m.PredicateName = Predicate_walletOnchainGiftActionOfferAccept
+	return &TLWalletOnchainGiftActionOfferAccept{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletOnchainGiftActionOfferAccept
+func MakeTLWalletOnchainGiftActionOfferAccept(data2 *WalletOnchainGiftAction) *TLWalletOnchainGiftActionOfferAccept {
+	if data2 == nil {
+		return &TLWalletOnchainGiftActionOfferAccept{Data2: &WalletOnchainGiftAction{
+			PredicateName: Predicate_walletOnchainGiftActionOfferAccept,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletOnchainGiftActionOfferAccept
+		return &TLWalletOnchainGiftActionOfferAccept{Data2: data2}
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferAccept) To_WalletOnchainGiftAction() *WalletOnchainGiftAction {
+	m.Data2.PredicateName = Predicate_walletOnchainGiftActionOfferAccept
+	return m.Data2
+}
+
+func (m *TLWalletOnchainGiftActionOfferAccept) SetBuyer(v bool) { m.Data2.Buyer = v }
+func (m *TLWalletOnchainGiftActionOfferAccept) GetBuyer() bool  { return m.Data2.Buyer }
+
+func (m *TLWalletOnchainGiftActionOfferAccept) SetCounterpartyAddress_STRING(v string) {
+	m.Data2.CounterpartyAddress_STRING = v
+}
+func (m *TLWalletOnchainGiftActionOfferAccept) GetCounterpartyAddress_STRING() string {
+	return m.Data2.CounterpartyAddress_STRING
+}
+
+func (m *TLWalletOnchainGiftActionOfferAccept) SetOfferAddress(v string) { m.Data2.OfferAddress = v }
+func (m *TLWalletOnchainGiftActionOfferAccept) GetOfferAddress() string  { return m.Data2.OfferAddress }
+
+func (m *TLWalletOnchainGiftActionOfferAccept) SetPrice(v int64) { m.Data2.Price = v }
+func (m *TLWalletOnchainGiftActionOfferAccept) GetPrice() int64  { return m.Data2.Price }
+
+func (m *TLWalletOnchainGiftActionOfferAccept) SetServiceFee(v int64) { m.Data2.ServiceFee = v }
+func (m *TLWalletOnchainGiftActionOfferAccept) GetServiceFee() int64  { return m.Data2.ServiceFee }
+
+func (m *TLWalletOnchainGiftActionOfferAccept) GetPredicateName() string {
+	return Predicate_walletOnchainGiftActionOfferAccept
+}
+
+func (m *TLWalletOnchainGiftActionOfferAccept) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletOnchainGiftActionOfferAccept, int(layer))
+	switch uint32(clazzId) {
+	case 0xf4d60e48:
+		x.UInt(0xf4d60e48)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetBuyer() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetOfferAddress())
+		x.String(m.GetCounterpartyAddress_STRING())
+		x.Long(m.GetPrice())
+		x.Long(m.GetServiceFee())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletOnchainGiftActionOfferAccept, layer)
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferAccept) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletOnchainGiftActionOfferAccept) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xf4d60e48:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetBuyer(true)
+		}
+		m.SetOfferAddress(dBuf.String())
+		m.SetCounterpartyAddress_STRING(dBuf.String())
+		m.SetPrice(dBuf.Long())
+		m.SetServiceFee(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletOnchainGiftActionOfferCancel
+
+// To_WalletOnchainGiftActionOfferCancel
+func (m *WalletOnchainGiftAction) To_WalletOnchainGiftActionOfferCancel() *TLWalletOnchainGiftActionOfferCancel {
+	m.PredicateName = Predicate_walletOnchainGiftActionOfferCancel
+	return &TLWalletOnchainGiftActionOfferCancel{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletOnchainGiftActionOfferCancel
+func MakeTLWalletOnchainGiftActionOfferCancel(data2 *WalletOnchainGiftAction) *TLWalletOnchainGiftActionOfferCancel {
+	if data2 == nil {
+		return &TLWalletOnchainGiftActionOfferCancel{Data2: &WalletOnchainGiftAction{
+			PredicateName: Predicate_walletOnchainGiftActionOfferCancel,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletOnchainGiftActionOfferCancel
+		return &TLWalletOnchainGiftActionOfferCancel{Data2: data2}
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferCancel) To_WalletOnchainGiftAction() *WalletOnchainGiftAction {
+	m.Data2.PredicateName = Predicate_walletOnchainGiftActionOfferCancel
+	return m.Data2
+}
+
+func (m *TLWalletOnchainGiftActionOfferCancel) SetCounterpartyAddress(v *wrapperspb.StringValue) {
+	m.Data2.CounterpartyAddress = v
+}
+func (m *TLWalletOnchainGiftActionOfferCancel) GetCounterpartyAddress() *wrapperspb.StringValue {
+	return m.Data2.CounterpartyAddress
+}
+
+func (m *TLWalletOnchainGiftActionOfferCancel) SetFine(v *wrapperspb.Int64Value) { m.Data2.Fine = v }
+func (m *TLWalletOnchainGiftActionOfferCancel) GetFine() *wrapperspb.Int64Value  { return m.Data2.Fine }
+
+func (m *TLWalletOnchainGiftActionOfferCancel) SetOfferAddress(v string) { m.Data2.OfferAddress = v }
+func (m *TLWalletOnchainGiftActionOfferCancel) GetOfferAddress() string  { return m.Data2.OfferAddress }
+
+func (m *TLWalletOnchainGiftActionOfferCancel) SetPrice_FLAGINT64(v *wrapperspb.Int64Value) {
+	m.Data2.Price_FLAGINT64 = v
+}
+func (m *TLWalletOnchainGiftActionOfferCancel) GetPrice_FLAGINT64() *wrapperspb.Int64Value {
+	return m.Data2.Price_FLAGINT64
+}
+
+func (m *TLWalletOnchainGiftActionOfferCancel) SetRefundAmount(v int64) { m.Data2.RefundAmount = v }
+func (m *TLWalletOnchainGiftActionOfferCancel) GetRefundAmount() int64  { return m.Data2.RefundAmount }
+
+func (m *TLWalletOnchainGiftActionOfferCancel) GetPredicateName() string {
+	return Predicate_walletOnchainGiftActionOfferCancel
+}
+
+func (m *TLWalletOnchainGiftActionOfferCancel) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletOnchainGiftActionOfferCancel, int(layer))
+	switch uint32(clazzId) {
+	case 0x65c8b78d:
+		x.UInt(0x65c8b78d)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCounterpartyAddress() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetPrice_FLAGINT64() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetFine() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetOfferAddress())
+		if m.GetCounterpartyAddress() != nil {
+			x.String(m.GetCounterpartyAddress().Value)
+		}
+
+		if m.GetPrice_FLAGINT64() != nil {
+			x.Long(m.GetPrice_FLAGINT64().Value)
+		}
+
+		x.Long(m.GetRefundAmount())
+		if m.GetFine() != nil {
+			x.Long(m.GetFine().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletOnchainGiftActionOfferCancel, layer)
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferCancel) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletOnchainGiftActionOfferCancel) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x65c8b78d:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetOfferAddress(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m.SetCounterpartyAddress(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetPrice_FLAGINT64(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		m.SetRefundAmount(dBuf.Long())
+		if (flags & (1 << 2)) != 0 {
+			m.SetFine(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletOnchainGiftActionOfferDecline
+
+// To_WalletOnchainGiftActionOfferDecline
+func (m *WalletOnchainGiftAction) To_WalletOnchainGiftActionOfferDecline() *TLWalletOnchainGiftActionOfferDecline {
+	m.PredicateName = Predicate_walletOnchainGiftActionOfferDecline
+	return &TLWalletOnchainGiftActionOfferDecline{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletOnchainGiftActionOfferDecline
+func MakeTLWalletOnchainGiftActionOfferDecline(data2 *WalletOnchainGiftAction) *TLWalletOnchainGiftActionOfferDecline {
+	if data2 == nil {
+		return &TLWalletOnchainGiftActionOfferDecline{Data2: &WalletOnchainGiftAction{
+			PredicateName: Predicate_walletOnchainGiftActionOfferDecline,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletOnchainGiftActionOfferDecline
+		return &TLWalletOnchainGiftActionOfferDecline{Data2: data2}
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferDecline) To_WalletOnchainGiftAction() *WalletOnchainGiftAction {
+	m.Data2.PredicateName = Predicate_walletOnchainGiftActionOfferDecline
+	return m.Data2
+}
+
+func (m *TLWalletOnchainGiftActionOfferDecline) SetCounterpartyAddress(v *wrapperspb.StringValue) {
+	m.Data2.CounterpartyAddress = v
+}
+func (m *TLWalletOnchainGiftActionOfferDecline) GetCounterpartyAddress() *wrapperspb.StringValue {
+	return m.Data2.CounterpartyAddress
+}
+
+func (m *TLWalletOnchainGiftActionOfferDecline) SetOfferAddress(v string) { m.Data2.OfferAddress = v }
+func (m *TLWalletOnchainGiftActionOfferDecline) GetOfferAddress() string  { return m.Data2.OfferAddress }
+
+func (m *TLWalletOnchainGiftActionOfferDecline) SetPrice_FLAGINT64(v *wrapperspb.Int64Value) {
+	m.Data2.Price_FLAGINT64 = v
+}
+func (m *TLWalletOnchainGiftActionOfferDecline) GetPrice_FLAGINT64() *wrapperspb.Int64Value {
+	return m.Data2.Price_FLAGINT64
+}
+
+func (m *TLWalletOnchainGiftActionOfferDecline) SetRefundAmount(v int64) { m.Data2.RefundAmount = v }
+func (m *TLWalletOnchainGiftActionOfferDecline) GetRefundAmount() int64  { return m.Data2.RefundAmount }
+
+func (m *TLWalletOnchainGiftActionOfferDecline) GetPredicateName() string {
+	return Predicate_walletOnchainGiftActionOfferDecline
+}
+
+func (m *TLWalletOnchainGiftActionOfferDecline) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletOnchainGiftActionOfferDecline, int(layer))
+	switch uint32(clazzId) {
+	case 0xc5a854ec:
+		x.UInt(0xc5a854ec)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCounterpartyAddress() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetPrice_FLAGINT64() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetOfferAddress())
+		if m.GetCounterpartyAddress() != nil {
+			x.String(m.GetCounterpartyAddress().Value)
+		}
+
+		if m.GetPrice_FLAGINT64() != nil {
+			x.Long(m.GetPrice_FLAGINT64().Value)
+		}
+
+		x.Long(m.GetRefundAmount())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletOnchainGiftActionOfferDecline, layer)
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferDecline) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletOnchainGiftActionOfferDecline) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xc5a854ec:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetOfferAddress(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m.SetCounterpartyAddress(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetPrice_FLAGINT64(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		m.SetRefundAmount(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletOnchainGiftActionOfferExpire
+
+// To_WalletOnchainGiftActionOfferExpire
+func (m *WalletOnchainGiftAction) To_WalletOnchainGiftActionOfferExpire() *TLWalletOnchainGiftActionOfferExpire {
+	m.PredicateName = Predicate_walletOnchainGiftActionOfferExpire
+	return &TLWalletOnchainGiftActionOfferExpire{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletOnchainGiftActionOfferExpire
+func MakeTLWalletOnchainGiftActionOfferExpire(data2 *WalletOnchainGiftAction) *TLWalletOnchainGiftActionOfferExpire {
+	if data2 == nil {
+		return &TLWalletOnchainGiftActionOfferExpire{Data2: &WalletOnchainGiftAction{
+			PredicateName: Predicate_walletOnchainGiftActionOfferExpire,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletOnchainGiftActionOfferExpire
+		return &TLWalletOnchainGiftActionOfferExpire{Data2: data2}
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferExpire) To_WalletOnchainGiftAction() *WalletOnchainGiftAction {
+	m.Data2.PredicateName = Predicate_walletOnchainGiftActionOfferExpire
+	return m.Data2
+}
+
+func (m *TLWalletOnchainGiftActionOfferExpire) SetCounterpartyAddress(v *wrapperspb.StringValue) {
+	m.Data2.CounterpartyAddress = v
+}
+func (m *TLWalletOnchainGiftActionOfferExpire) GetCounterpartyAddress() *wrapperspb.StringValue {
+	return m.Data2.CounterpartyAddress
+}
+
+func (m *TLWalletOnchainGiftActionOfferExpire) SetOfferAddress(v string) { m.Data2.OfferAddress = v }
+func (m *TLWalletOnchainGiftActionOfferExpire) GetOfferAddress() string  { return m.Data2.OfferAddress }
+
+func (m *TLWalletOnchainGiftActionOfferExpire) SetPrice_FLAGINT64(v *wrapperspb.Int64Value) {
+	m.Data2.Price_FLAGINT64 = v
+}
+func (m *TLWalletOnchainGiftActionOfferExpire) GetPrice_FLAGINT64() *wrapperspb.Int64Value {
+	return m.Data2.Price_FLAGINT64
+}
+
+func (m *TLWalletOnchainGiftActionOfferExpire) SetRefundAmount(v int64) { m.Data2.RefundAmount = v }
+func (m *TLWalletOnchainGiftActionOfferExpire) GetRefundAmount() int64  { return m.Data2.RefundAmount }
+
+func (m *TLWalletOnchainGiftActionOfferExpire) GetPredicateName() string {
+	return Predicate_walletOnchainGiftActionOfferExpire
+}
+
+func (m *TLWalletOnchainGiftActionOfferExpire) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletOnchainGiftActionOfferExpire, int(layer))
+	switch uint32(clazzId) {
+	case 0xda858ed0:
+		x.UInt(0xda858ed0)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCounterpartyAddress() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetPrice_FLAGINT64() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetOfferAddress())
+		if m.GetCounterpartyAddress() != nil {
+			x.String(m.GetCounterpartyAddress().Value)
+		}
+
+		if m.GetPrice_FLAGINT64() != nil {
+			x.Long(m.GetPrice_FLAGINT64().Value)
+		}
+
+		x.Long(m.GetRefundAmount())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletOnchainGiftActionOfferExpire, layer)
+	}
+}
+
+func (m *TLWalletOnchainGiftActionOfferExpire) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletOnchainGiftActionOfferExpire) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xda858ed0:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetOfferAddress(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m.SetCounterpartyAddress(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetPrice_FLAGINT64(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		m.SetRefundAmount(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Payments_StarGiftOnchainSalePayload
+
+func (m *Payments_StarGiftOnchainSalePayload) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Payments_StarGiftOnchainSalePayload: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_payments_starGiftOnchainSalePayload:
+		t := m.To_PaymentsStarGiftOnchainSalePayload()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_payments_starGiftOnchainFixedSalePayload:
+		t := m.To_PaymentsStarGiftOnchainFixedSalePayload()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Payments_StarGiftOnchainSalePayload) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Payments_StarGiftOnchainSalePayload) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x3d1356f0:
+		m2 := MakeTLPaymentsStarGiftOnchainSalePayload(m)
+		m2.Decode(dBuf)
+	case 0x82f9c2b7:
+		m2 := MakeTLPaymentsStarGiftOnchainFixedSalePayload(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPaymentsStarGiftOnchainSalePayload
+
+// To_PaymentsStarGiftOnchainSalePayload
+func (m *Payments_StarGiftOnchainSalePayload) To_PaymentsStarGiftOnchainSalePayload() *TLPaymentsStarGiftOnchainSalePayload {
+	m.PredicateName = Predicate_payments_starGiftOnchainSalePayload
+	return &TLPaymentsStarGiftOnchainSalePayload{
+		Data2: m,
+	}
+}
+
+// MakeTLPaymentsStarGiftOnchainSalePayload
+func MakeTLPaymentsStarGiftOnchainSalePayload(data2 *Payments_StarGiftOnchainSalePayload) *TLPaymentsStarGiftOnchainSalePayload {
+	if data2 == nil {
+		return &TLPaymentsStarGiftOnchainSalePayload{Data2: &Payments_StarGiftOnchainSalePayload{
+			PredicateName: Predicate_payments_starGiftOnchainSalePayload,
+		}}
+	} else {
+		data2.PredicateName = Predicate_payments_starGiftOnchainSalePayload
+		return &TLPaymentsStarGiftOnchainSalePayload{Data2: data2}
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) To_Payments_StarGiftOnchainSalePayload() *Payments_StarGiftOnchainSalePayload {
+	m.Data2.PredicateName = Predicate_payments_starGiftOnchainSalePayload
+	return m.Data2
+}
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) SetAmount(v int64) { m.Data2.Amount = v }
+func (m *TLPaymentsStarGiftOnchainSalePayload) GetAmount() int64  { return m.Data2.Amount }
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) SetGaslessAvailable(v bool) {
+	m.Data2.GaslessAvailable = v
+}
+func (m *TLPaymentsStarGiftOnchainSalePayload) GetGaslessAvailable() bool {
+	return m.Data2.GaslessAvailable
+}
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) SetNftAddress(v string) { m.Data2.NftAddress = v }
+func (m *TLPaymentsStarGiftOnchainSalePayload) GetNftAddress() string  { return m.Data2.NftAddress }
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) SetPayload(v []byte) { m.Data2.Payload = v }
+func (m *TLPaymentsStarGiftOnchainSalePayload) GetPayload() []byte  { return m.Data2.Payload }
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) GetPredicateName() string {
+	return Predicate_payments_starGiftOnchainSalePayload
+}
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_payments_starGiftOnchainSalePayload, int(layer))
+	switch uint32(clazzId) {
+	case 0x3d1356f0:
+		x.UInt(0x3d1356f0)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetGaslessAvailable() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetNftAddress())
+		x.Long(m.GetAmount())
+		x.StringBytes(m.GetPayload())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_payments_starGiftOnchainSalePayload, layer)
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsStarGiftOnchainSalePayload) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x3d1356f0:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetGaslessAvailable(true)
+		}
+		m.SetNftAddress(dBuf.String())
+		m.SetAmount(dBuf.Long())
+		m.SetPayload(dBuf.StringBytes())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPaymentsStarGiftOnchainFixedSalePayload
+
+// To_PaymentsStarGiftOnchainFixedSalePayload
+func (m *Payments_StarGiftOnchainSalePayload) To_PaymentsStarGiftOnchainFixedSalePayload() *TLPaymentsStarGiftOnchainFixedSalePayload {
+	m.PredicateName = Predicate_payments_starGiftOnchainFixedSalePayload
+	return &TLPaymentsStarGiftOnchainFixedSalePayload{
+		Data2: m,
+	}
+}
+
+// MakeTLPaymentsStarGiftOnchainFixedSalePayload
+func MakeTLPaymentsStarGiftOnchainFixedSalePayload(data2 *Payments_StarGiftOnchainSalePayload) *TLPaymentsStarGiftOnchainFixedSalePayload {
+	if data2 == nil {
+		return &TLPaymentsStarGiftOnchainFixedSalePayload{Data2: &Payments_StarGiftOnchainSalePayload{
+			PredicateName: Predicate_payments_starGiftOnchainFixedSalePayload,
+		}}
+	} else {
+		data2.PredicateName = Predicate_payments_starGiftOnchainFixedSalePayload
+		return &TLPaymentsStarGiftOnchainFixedSalePayload{Data2: data2}
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) To_Payments_StarGiftOnchainSalePayload() *Payments_StarGiftOnchainSalePayload {
+	m.Data2.PredicateName = Predicate_payments_starGiftOnchainFixedSalePayload
+	return m.Data2
+}
+
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) SetGaslessMessages(v []*Payments_StarGiftOnchainOfferTxMessage) {
+	m.Data2.GaslessMessages = v
+}
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) GetGaslessMessages() []*Payments_StarGiftOnchainOfferTxMessage {
+	return m.Data2.GaslessMessages
+}
+
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) SetMessages(v []*Payments_StarGiftOnchainOfferTxMessage) {
+	m.Data2.Messages = v
+}
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) GetMessages() []*Payments_StarGiftOnchainOfferTxMessage {
+	return m.Data2.Messages
+}
+
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) SetSaleAddress(v string) { m.Data2.SaleAddress = v }
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) GetSaleAddress() string {
+	return m.Data2.SaleAddress
+}
+
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) GetPredicateName() string {
+	return Predicate_payments_starGiftOnchainFixedSalePayload
+}
+
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_payments_starGiftOnchainFixedSalePayload, int(layer))
+	switch uint32(clazzId) {
+	case 0x82f9c2b7:
+		x.UInt(0x82f9c2b7)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetGaslessMessages() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetSaleAddress())
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetMessages()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		if m.GetGaslessMessages() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list3 := m.GetGaslessMessages()
+				x.Int(int32(len(list3)))
+				for _, v := range list3 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_payments_starGiftOnchainFixedSalePayload, layer)
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsStarGiftOnchainFixedSalePayload) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x82f9c2b7:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetSaleAddress(dBuf.String())
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(Payments_StarGiftOnchainOfferTxMessage{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*Payments_StarGiftOnchainOfferTxMessage, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &Payments_StarGiftOnchainOfferTxMessage{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetMessages(v2)
+		if (flags & (1 << 0)) != 0 {
+			c3 := dBuf.Int()
+			if c3 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+				return dBuf.GetError()
+			}
+			l3 := dBuf.Int()
+			if dBuf.vectorTooLong(l3, unsafe.Sizeof(Payments_StarGiftOnchainOfferTxMessage{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l3)
+			}
+			v3 := make([]*Payments_StarGiftOnchainOfferTxMessage, l3)
+			for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v3[i] = &Payments_StarGiftOnchainOfferTxMessage{}
+				v3[i].Decode(dBuf)
+			}
+			m.SetGaslessMessages(v3)
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Payments_StarGiftOnchainOfferTxInitState
+
+func (m *Payments_StarGiftOnchainOfferTxInitState) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Payments_StarGiftOnchainOfferTxInitState: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_payments_starGiftOnchainOfferTxInitState:
+		t := m.To_PaymentsStarGiftOnchainOfferTxInitState()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Payments_StarGiftOnchainOfferTxInitState) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Payments_StarGiftOnchainOfferTxInitState) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x8d6e475:
+		m2 := MakeTLPaymentsStarGiftOnchainOfferTxInitState(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPaymentsStarGiftOnchainOfferTxInitState
+
+// To_PaymentsStarGiftOnchainOfferTxInitState
+func (m *Payments_StarGiftOnchainOfferTxInitState) To_PaymentsStarGiftOnchainOfferTxInitState() *TLPaymentsStarGiftOnchainOfferTxInitState {
+	m.PredicateName = Predicate_payments_starGiftOnchainOfferTxInitState
+	return &TLPaymentsStarGiftOnchainOfferTxInitState{
+		Data2: m,
+	}
+}
+
+// MakeTLPaymentsStarGiftOnchainOfferTxInitState
+func MakeTLPaymentsStarGiftOnchainOfferTxInitState(data2 *Payments_StarGiftOnchainOfferTxInitState) *TLPaymentsStarGiftOnchainOfferTxInitState {
+	if data2 == nil {
+		return &TLPaymentsStarGiftOnchainOfferTxInitState{Data2: &Payments_StarGiftOnchainOfferTxInitState{
+			PredicateName: Predicate_payments_starGiftOnchainOfferTxInitState,
+		}}
+	} else {
+		data2.PredicateName = Predicate_payments_starGiftOnchainOfferTxInitState
+		return &TLPaymentsStarGiftOnchainOfferTxInitState{Data2: data2}
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) To_Payments_StarGiftOnchainOfferTxInitState() *Payments_StarGiftOnchainOfferTxInitState {
+	m.Data2.PredicateName = Predicate_payments_starGiftOnchainOfferTxInitState
+	return m.Data2
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) SetCode(v []byte) { m.Data2.Code = v }
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) GetCode() []byte  { return m.Data2.Code }
+
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) SetData(v []byte) { m.Data2.Data = v }
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) GetData() []byte  { return m.Data2.Data }
+
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) GetPredicateName() string {
+	return Predicate_payments_starGiftOnchainOfferTxInitState
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_payments_starGiftOnchainOfferTxInitState, int(layer))
+	switch uint32(clazzId) {
+	case 0x8d6e475:
+		x.UInt(0x8d6e475)
+
+		x.StringBytes(m.GetCode())
+		x.StringBytes(m.GetData())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_payments_starGiftOnchainOfferTxInitState, layer)
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxInitState) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x8d6e475:
+		m.SetCode(dBuf.StringBytes())
+		m.SetData(dBuf.StringBytes())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Payments_StarGiftOnchainOfferTxMessage
+
+func (m *Payments_StarGiftOnchainOfferTxMessage) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Payments_StarGiftOnchainOfferTxMessage: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_payments_starGiftOnchainOfferTxMessage:
+		t := m.To_PaymentsStarGiftOnchainOfferTxMessage()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Payments_StarGiftOnchainOfferTxMessage) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Payments_StarGiftOnchainOfferTxMessage) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x889c8615:
+		m2 := MakeTLPaymentsStarGiftOnchainOfferTxMessage(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPaymentsStarGiftOnchainOfferTxMessage
+
+// To_PaymentsStarGiftOnchainOfferTxMessage
+func (m *Payments_StarGiftOnchainOfferTxMessage) To_PaymentsStarGiftOnchainOfferTxMessage() *TLPaymentsStarGiftOnchainOfferTxMessage {
+	m.PredicateName = Predicate_payments_starGiftOnchainOfferTxMessage
+	return &TLPaymentsStarGiftOnchainOfferTxMessage{
+		Data2: m,
+	}
+}
+
+// MakeTLPaymentsStarGiftOnchainOfferTxMessage
+func MakeTLPaymentsStarGiftOnchainOfferTxMessage(data2 *Payments_StarGiftOnchainOfferTxMessage) *TLPaymentsStarGiftOnchainOfferTxMessage {
+	if data2 == nil {
+		return &TLPaymentsStarGiftOnchainOfferTxMessage{Data2: &Payments_StarGiftOnchainOfferTxMessage{
+			PredicateName: Predicate_payments_starGiftOnchainOfferTxMessage,
+		}}
+	} else {
+		data2.PredicateName = Predicate_payments_starGiftOnchainOfferTxMessage
+		return &TLPaymentsStarGiftOnchainOfferTxMessage{Data2: data2}
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) To_Payments_StarGiftOnchainOfferTxMessage() *Payments_StarGiftOnchainOfferTxMessage {
+	m.Data2.PredicateName = Predicate_payments_starGiftOnchainOfferTxMessage
+	return m.Data2
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) SetBody(v []byte) { m.Data2.Body = v }
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) GetBody() []byte  { return m.Data2.Body }
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) SetDestination(v string) { m.Data2.Destination = v }
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) GetDestination() string  { return m.Data2.Destination }
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) SetInitState(v *Payments_StarGiftOnchainOfferTxInitState) {
+	m.Data2.InitState = v
+}
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) GetInitState() *Payments_StarGiftOnchainOfferTxInitState {
+	return m.Data2.InitState
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) SetMode(v int32) { m.Data2.Mode = v }
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) GetMode() int32  { return m.Data2.Mode }
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) SetValue(v int64) { m.Data2.Value = v }
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) GetValue() int64  { return m.Data2.Value }
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) GetPredicateName() string {
+	return Predicate_payments_starGiftOnchainOfferTxMessage
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_payments_starGiftOnchainOfferTxMessage, int(layer))
+	switch uint32(clazzId) {
+	case 0x889c8615:
+		x.UInt(0x889c8615)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetInitState() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetDestination())
+		x.Long(m.GetValue())
+		x.Int(m.GetMode())
+		x.StringBytes(m.GetBody())
+		if m.GetInitState() != nil {
+			if err := m.GetInitState().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_payments_starGiftOnchainOfferTxMessage, layer)
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTxMessage) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x889c8615:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetDestination(dBuf.String())
+		m.SetValue(dBuf.Long())
+		m.SetMode(dBuf.Int())
+		m.SetBody(dBuf.StringBytes())
+		if (flags & (1 << 0)) != 0 {
+			m5 := &Payments_StarGiftOnchainOfferTxInitState{}
+			m5.Decode(dBuf)
+			m.SetInitState(m5)
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Payments_StarGiftOnchainOfferTx
+
+func (m *Payments_StarGiftOnchainOfferTx) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Payments_StarGiftOnchainOfferTx: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_payments_starGiftOnchainOfferTx:
+		t := m.To_PaymentsStarGiftOnchainOfferTx()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Payments_StarGiftOnchainOfferTx) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Payments_StarGiftOnchainOfferTx) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xfe5681cf:
+		m2 := MakeTLPaymentsStarGiftOnchainOfferTx(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPaymentsStarGiftOnchainOfferTx
+
+// To_PaymentsStarGiftOnchainOfferTx
+func (m *Payments_StarGiftOnchainOfferTx) To_PaymentsStarGiftOnchainOfferTx() *TLPaymentsStarGiftOnchainOfferTx {
+	m.PredicateName = Predicate_payments_starGiftOnchainOfferTx
+	return &TLPaymentsStarGiftOnchainOfferTx{
+		Data2: m,
+	}
+}
+
+// MakeTLPaymentsStarGiftOnchainOfferTx
+func MakeTLPaymentsStarGiftOnchainOfferTx(data2 *Payments_StarGiftOnchainOfferTx) *TLPaymentsStarGiftOnchainOfferTx {
+	if data2 == nil {
+		return &TLPaymentsStarGiftOnchainOfferTx{Data2: &Payments_StarGiftOnchainOfferTx{
+			PredicateName: Predicate_payments_starGiftOnchainOfferTx,
+		}}
+	} else {
+		data2.PredicateName = Predicate_payments_starGiftOnchainOfferTx
+		return &TLPaymentsStarGiftOnchainOfferTx{Data2: data2}
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) To_Payments_StarGiftOnchainOfferTx() *Payments_StarGiftOnchainOfferTx {
+	m.Data2.PredicateName = Predicate_payments_starGiftOnchainOfferTx
+	return m.Data2
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetExecutionAllowance(v *wrapperspb.Int64Value) {
+	m.Data2.ExecutionAllowance = v
+}
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetExecutionAllowance() *wrapperspb.Int64Value {
+	return m.Data2.ExecutionAllowance
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetExpiresAt(v int32) { m.Data2.ExpiresAt = v }
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetExpiresAt() int32  { return m.Data2.ExpiresAt }
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetFine(v *wrapperspb.Int64Value) { m.Data2.Fine = v }
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetFine() *wrapperspb.Int64Value  { return m.Data2.Fine }
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetForwardAmount(v *wrapperspb.Int64Value) {
+	m.Data2.ForwardAmount = v
+}
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetForwardAmount() *wrapperspb.Int64Value {
+	return m.Data2.ForwardAmount
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetGaslessMessage(v *Payments_StarGiftOnchainOfferTxMessage) {
+	m.Data2.GaslessMessage = v
+}
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetGaslessMessage() *Payments_StarGiftOnchainOfferTxMessage {
+	return m.Data2.GaslessMessage
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetMessage(v *Payments_StarGiftOnchainOfferTxMessage) {
+	m.Data2.Message = v
+}
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetMessage() *Payments_StarGiftOnchainOfferTxMessage {
+	return m.Data2.Message
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetOfferAddress(v string) { m.Data2.OfferAddress = v }
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetOfferAddress() string  { return m.Data2.OfferAddress }
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetOfferId(v int64) { m.Data2.OfferId = v }
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetOfferId() int64  { return m.Data2.OfferId }
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) SetRentBudget(v *wrapperspb.Int64Value) {
+	m.Data2.RentBudget = v
+}
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetRentBudget() *wrapperspb.Int64Value {
+	return m.Data2.RentBudget
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) GetPredicateName() string {
+	return Predicate_payments_starGiftOnchainOfferTx
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_payments_starGiftOnchainOfferTx, int(layer))
+	switch uint32(clazzId) {
+	case 0xfe5681cf:
+		x.UInt(0xfe5681cf)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetGaslessMessage() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetRentBudget() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetExecutionAllowance() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetForwardAmount() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetFine() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetOfferId())
+		x.String(m.GetOfferAddress())
+		x.Int(m.GetExpiresAt())
+		if err := m.GetMessage().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetGaslessMessage() != nil {
+			if err := m.GetGaslessMessage().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetRentBudget() != nil {
+			x.Long(m.GetRentBudget().Value)
+		}
+
+		if m.GetExecutionAllowance() != nil {
+			x.Long(m.GetExecutionAllowance().Value)
+		}
+
+		if m.GetForwardAmount() != nil {
+			x.Long(m.GetForwardAmount().Value)
+		}
+
+		if m.GetFine() != nil {
+			x.Long(m.GetFine().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_payments_starGiftOnchainOfferTx, layer)
+	}
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsStarGiftOnchainOfferTx) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xfe5681cf:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetOfferId(dBuf.Long())
+		m.SetOfferAddress(dBuf.String())
+		m.SetExpiresAt(dBuf.Int())
+		m4 := &Payments_StarGiftOnchainOfferTxMessage{}
+		m4.Decode(dBuf)
+		m.SetMessage(m4)
+		if (flags & (1 << 3)) != 0 {
+			m5 := &Payments_StarGiftOnchainOfferTxMessage{}
+			m5.Decode(dBuf)
+			m.SetGaslessMessage(m5)
+		}
+		if (flags & (1 << 0)) != 0 {
+			m.SetRentBudget(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 0)) != 0 {
+			m.SetExecutionAllowance(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetForwardAmount(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetFine(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// InputAiComposeStyle
+
+func (m *InputAiComposeStyle) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("InputAiComposeStyle: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_inputAiComposeStyle:
+		t := m.To_InputAiComposeStyle()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *InputAiComposeStyle) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *InputAiComposeStyle) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xa82101f0:
+		m2 := MakeTLInputAiComposeStyle(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputAiComposeStyle
+
+// To_InputAiComposeStyle
+func (m *InputAiComposeStyle) To_InputAiComposeStyle() *TLInputAiComposeStyle {
+	m.PredicateName = Predicate_inputAiComposeStyle
+	return &TLInputAiComposeStyle{
+		Data2: m,
+	}
+}
+
+// MakeTLInputAiComposeStyle
+func MakeTLInputAiComposeStyle(data2 *InputAiComposeStyle) *TLInputAiComposeStyle {
+	if data2 == nil {
+		return &TLInputAiComposeStyle{Data2: &InputAiComposeStyle{
+			PredicateName: Predicate_inputAiComposeStyle,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputAiComposeStyle
+		return &TLInputAiComposeStyle{Data2: data2}
+	}
+}
+
+func (m *TLInputAiComposeStyle) To_InputAiComposeStyle() *InputAiComposeStyle {
+	m.Data2.PredicateName = Predicate_inputAiComposeStyle
+	return m.Data2
+}
+
+func (m *TLInputAiComposeStyle) SetEmojify(v bool) { m.Data2.Emojify = v }
+func (m *TLInputAiComposeStyle) GetEmojify() bool  { return m.Data2.Emojify }
+
+func (m *TLInputAiComposeStyle) SetProofread(v bool) { m.Data2.Proofread = v }
+func (m *TLInputAiComposeStyle) GetProofread() bool  { return m.Data2.Proofread }
+
+func (m *TLInputAiComposeStyle) SetToLang(v *wrapperspb.StringValue) { m.Data2.ToLang = v }
+func (m *TLInputAiComposeStyle) GetToLang() *wrapperspb.StringValue  { return m.Data2.ToLang }
+
+func (m *TLInputAiComposeStyle) SetTone(v *InputAiComposeTone) { m.Data2.Tone = v }
+func (m *TLInputAiComposeStyle) GetTone() *InputAiComposeTone  { return m.Data2.Tone }
+
+func (m *TLInputAiComposeStyle) GetPredicateName() string {
+	return Predicate_inputAiComposeStyle
+}
+
+func (m *TLInputAiComposeStyle) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputAiComposeStyle, int(layer))
+	switch uint32(clazzId) {
+	case 0xa82101f0:
+		x.UInt(0xa82101f0)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetEmojify() == true {
+				flags |= 1 << 2
+			}
+			if m.GetProofread() == true {
+				flags |= 1 << 3
+			}
+			if m.GetTone() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetToLang() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetTone() != nil {
+			if err := m.GetTone().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetToLang() != nil {
+			x.String(m.GetToLang().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputAiComposeStyle, layer)
+	}
+}
+
+func (m *TLInputAiComposeStyle) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputAiComposeStyle) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xa82101f0:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 2)) != 0 {
+			m.SetEmojify(true)
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.SetProofread(true)
+		}
+		if (flags & (1 << 0)) != 0 {
+			m3 := &InputAiComposeTone{}
+			m3.Decode(dBuf)
+			m.SetTone(m3)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetToLang(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TranscriptionModel
+
+func (m *TranscriptionModel) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("TranscriptionModel: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_transcriptionModel:
+		t := m.To_TranscriptionModel()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *TranscriptionModel) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TranscriptionModel) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xc16f15:
+		m2 := MakeTLTranscriptionModel(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLTranscriptionModel
+
+// To_TranscriptionModel
+func (m *TranscriptionModel) To_TranscriptionModel() *TLTranscriptionModel {
+	m.PredicateName = Predicate_transcriptionModel
+	return &TLTranscriptionModel{
+		Data2: m,
+	}
+}
+
+// MakeTLTranscriptionModel
+func MakeTLTranscriptionModel(data2 *TranscriptionModel) *TLTranscriptionModel {
+	if data2 == nil {
+		return &TLTranscriptionModel{Data2: &TranscriptionModel{
+			PredicateName: Predicate_transcriptionModel,
+		}}
+	} else {
+		data2.PredicateName = Predicate_transcriptionModel
+		return &TLTranscriptionModel{Data2: data2}
+	}
+}
+
+func (m *TLTranscriptionModel) To_TranscriptionModel() *TranscriptionModel {
+	m.Data2.PredicateName = Predicate_transcriptionModel
+	return m.Data2
+}
+
+func (m *TLTranscriptionModel) SetDocument(v *Document) { m.Data2.Document = v }
+func (m *TLTranscriptionModel) GetDocument() *Document  { return m.Data2.Document }
+
+func (m *TLTranscriptionModel) SetLanguages(v []string) { m.Data2.Languages = v }
+func (m *TLTranscriptionModel) GetLanguages() []string  { return m.Data2.Languages }
+
+func (m *TLTranscriptionModel) SetVersion(v int32) { m.Data2.Version = v }
+func (m *TLTranscriptionModel) GetVersion() int32  { return m.Data2.Version }
+
+func (m *TLTranscriptionModel) GetPredicateName() string {
+	return Predicate_transcriptionModel
+}
+
+func (m *TLTranscriptionModel) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_transcriptionModel, int(layer))
+	switch uint32(clazzId) {
+	case 0xc16f15:
+		x.UInt(0xc16f15)
+
+		if err := m.GetDocument().Encode(x, layer); err != nil {
+			return err
+		}
+		x.VectorString(m.GetLanguages())
+		x.Int(m.GetVersion())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_transcriptionModel, layer)
+	}
+}
+
+func (m *TLTranscriptionModel) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLTranscriptionModel) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xc16f15:
+		m0 := &Document{}
+		m0.Decode(dBuf)
+		m.SetDocument(m0)
+		m.SetLanguages(dBuf.VectorString())
+		m.SetVersion(dBuf.Int())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+// TLMessagesInviteUsersToBot
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLMessagesInviteUsersToBot) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x1db7effb:
+		x.UInt(0x1db7effb)
+
+		if err := m.GetBot().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list1 := m.GetUsers()
+			x.Int(int32(len(list1)))
+			for _, v := range list1 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLMessagesInviteUsersToBot) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessagesInviteUsersToBot) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x1db7effb:
+		m0 := &InputUser{}
+		m0.Decode(dBuf)
+		m.Bot = m0
+		c1 := dBuf.Int()
+		if c1 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+			return dBuf.GetError()
+		}
+		l1 := dBuf.Int()
+		if dBuf.vectorTooLong(l1, unsafe.Sizeof(InputUser{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l1)
+		}
+		v1 := make([]*InputUser, l1)
+		for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v1[i] = &InputUser{}
+			v1[i].Decode(dBuf)
+		}
+		m.Users = v1
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// Vector_TranscriptionModel
+// /////////////////////////////////////////////////////////////////////////////
+func (m *Vector_TranscriptionModel) Encode(x *EncodeBuf, layer int32) error {
+	x.Int(int32(CRC32_vector))
+	x.Int(int32(len(m.Datas)))
+	for _, v := range m.Datas {
+		if err := v.Encode(x, layer); err != nil { // pluma: never send a partial vector
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Vector_TranscriptionModel) Decode(dBuf *DecodeBuf) error {
+	dBuf.Int()
+	l := dBuf.Int()
+	if dBuf.vectorTooLong(l, unsafe.Sizeof(TranscriptionModel{})) || l > maxVectorLen { // pluma: bound the length by the remaining input and budget
+		return fmt.Errorf("invalid vector length: %d", l)
+	}
+	m.Datas = make([]*TranscriptionModel, l)
+	for i := int32(0); i < l && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+		m.Datas[i] = new(TranscriptionModel)
+		m.Datas[i].Decode(dBuf)
+	}
+
+	return dBuf.GetError()
+}
+
+func (m *Vector_TranscriptionModel) CalcByteSize(layer int32) int {
+	return 0
+}
+
+// TLMessagesGetTranscriptionModels
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLMessagesGetTranscriptionModels) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x81f6321:
+		x.UInt(0x81f6321)
+
+		x.Int(m.GetVersion())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLMessagesGetTranscriptionModels) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessagesGetTranscriptionModels) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x81f6321:
+		m.Version = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsWithdrawStarsRevenueToWallet
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsWithdrawStarsRevenueToWallet) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x5717e709:
+		x.UInt(0x5717e709)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTon() == true {
+				flags |= 1 << 0
+			}
+			if m.GetAmount() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if err := m.GetPeer().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetAmount() != nil {
+			x.Long(m.GetAmount().Value)
+		}
+
+		x.StringBytes(m.GetTmpPassword())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsWithdrawStarsRevenueToWallet) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsWithdrawStarsRevenueToWallet) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x5717e709:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.Ton = true
+		}
+		m2 := &InputPeer{}
+		m2.Decode(dBuf)
+		m.Peer = m2
+		if (flags & (1 << 1)) != 0 {
+			m.Amount = &wrapperspb.Int64Value{Value: dBuf.Long()}
+		}
+		m.TmpPassword = dBuf.StringBytes()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsBuyStarGiftOnchain
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsBuyStarGiftOnchain) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x5c76a369:
+		x.UInt(0x5c76a369)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetShowName() == true {
+				flags |= 1 << 2
+			}
+			if m.GetPeer() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetMessage() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetSlug())
+		x.Long(m.GetExpectedAmount())
+		if m.GetPeer() != nil {
+			if err := m.GetPeer().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetMessage() != nil {
+			if err := m.GetMessage().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsBuyStarGiftOnchain) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsBuyStarGiftOnchain) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x5c76a369:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 2)) != 0 {
+			m.ShowName = true
+		}
+		m.Slug = dBuf.String()
+		m.ExpectedAmount = dBuf.Long()
+		if (flags & (1 << 0)) != 0 {
+			m4 := &InputPeer{}
+			m4.Decode(dBuf)
+			m.Peer = m4
+		}
+		if (flags & (1 << 1)) != 0 {
+			m5 := &TextWithEntities{}
+			m5.Decode(dBuf)
+			m.Message = m5
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsUpdateStarGiftOnchainPrice
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsUpdateStarGiftOnchainPrice) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xc240e3cf:
+		x.UInt(0xc240e3cf)
+
+		x.String(m.GetSlug())
+		x.Long(m.GetAmount())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsUpdateStarGiftOnchainPrice) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsUpdateStarGiftOnchainPrice) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xc240e3cf:
+		m.Slug = dBuf.String()
+		m.Amount = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsCancelStarGiftOnchainSale
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsCancelStarGiftOnchainSale) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xa24f493a:
+		x.UInt(0xa24f493a)
+
+		x.String(m.GetSlug())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsCancelStarGiftOnchainSale) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsCancelStarGiftOnchainSale) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xa24f493a:
+		m.Slug = dBuf.String()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsSendStarGiftOnchainOffer
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsSendStarGiftOnchainOffer) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xb57d903e:
+		x.UInt(0xb57d903e)
+
+		x.String(m.GetSlug())
+		x.Long(m.GetAmount())
+		x.Int(m.GetDuration())
+		x.Long(m.GetRandomId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsSendStarGiftOnchainOffer) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsSendStarGiftOnchainOffer) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xb57d903e:
+		m.Slug = dBuf.String()
+		m.Amount = dBuf.Long()
+		m.Duration = dBuf.Int()
+		m.RandomId = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsAcceptStarGiftOnchainOffer
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsAcceptStarGiftOnchainOffer) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xfbba9ede:
+		x.UInt(0xfbba9ede)
+
+		x.Int(m.GetOfferMsgId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsAcceptStarGiftOnchainOffer) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsAcceptStarGiftOnchainOffer) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xfbba9ede:
+		m.OfferMsgId = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsDeclineStarGiftOnchainOffer
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsDeclineStarGiftOnchainOffer) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x5a1186a6:
+		x.UInt(0x5a1186a6)
+
+		x.Int(m.GetOfferMsgId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsDeclineStarGiftOnchainOffer) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsDeclineStarGiftOnchainOffer) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x5a1186a6:
+		m.OfferMsgId = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsCancelStarGiftOnchainOffer
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsCancelStarGiftOnchainOffer) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x1c12babc:
+		x.UInt(0x1c12babc)
+
+		x.Int(m.GetOfferMsgId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsCancelStarGiftOnchainOffer) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsCancelStarGiftOnchainOffer) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x1c12babc:
+		m.OfferMsgId = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLAicomposeSetChatStyle
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLAicomposeSetChatStyle) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x5d9939c0:
+		x.UInt(0x5d9939c0)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetStyle() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if err := m.GetPeer().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetStyle() != nil {
+			if err := m.GetStyle().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLAicomposeSetChatStyle) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLAicomposeSetChatStyle) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x5d9939c0:
+		var flags = dBuf.UInt()
+		_ = flags
+		m1 := &InputPeer{}
+		m1.Decode(dBuf)
+		m.Peer = m1
+		if (flags & (1 << 0)) != 0 {
+			m2 := &InputAiComposeStyle{}
+			m2.Decode(dBuf)
+			m.Style = m2
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLUpdateBotProfileWidgetQuery
+
+// To_UpdateBotProfileWidgetQuery
+func (m *Update) To_UpdateBotProfileWidgetQuery() *TLUpdateBotProfileWidgetQuery {
+	m.PredicateName = Predicate_updateBotProfileWidgetQuery
+	return &TLUpdateBotProfileWidgetQuery{
+		Data2: m,
+	}
+}
+
+// MakeTLUpdateBotProfileWidgetQuery
+func MakeTLUpdateBotProfileWidgetQuery(data2 *Update) *TLUpdateBotProfileWidgetQuery {
+	if data2 == nil {
+		return &TLUpdateBotProfileWidgetQuery{Data2: &Update{
+			PredicateName: Predicate_updateBotProfileWidgetQuery,
+		}}
+	} else {
+		data2.PredicateName = Predicate_updateBotProfileWidgetQuery
+		return &TLUpdateBotProfileWidgetQuery{Data2: data2}
+	}
+}
+
+func (m *TLUpdateBotProfileWidgetQuery) To_Update() *Update {
+	m.Data2.PredicateName = Predicate_updateBotProfileWidgetQuery
+	return m.Data2
+}
+
+func (m *TLUpdateBotProfileWidgetQuery) SetData(v []byte) { m.Data2.Data = v }
+func (m *TLUpdateBotProfileWidgetQuery) GetData() []byte  { return m.Data2.Data }
+
+func (m *TLUpdateBotProfileWidgetQuery) SetQueryId_INT64(v int64) { m.Data2.QueryId_INT64 = v }
+func (m *TLUpdateBotProfileWidgetQuery) GetQueryId_INT64() int64  { return m.Data2.QueryId_INT64 }
+
+func (m *TLUpdateBotProfileWidgetQuery) SetQueryType(v *WidgetQueryType) { m.Data2.QueryType = v }
+func (m *TLUpdateBotProfileWidgetQuery) GetQueryType() *WidgetQueryType  { return m.Data2.QueryType }
+
+func (m *TLUpdateBotProfileWidgetQuery) SetUserId(v int64) { m.Data2.UserId = v }
+func (m *TLUpdateBotProfileWidgetQuery) GetUserId() int64  { return m.Data2.UserId }
+
+func (m *TLUpdateBotProfileWidgetQuery) SetWalletCard(v *Wallet_Card) { m.Data2.WalletCard = v }
+func (m *TLUpdateBotProfileWidgetQuery) GetWalletCard() *Wallet_Card  { return m.Data2.WalletCard }
+
+func (m *TLUpdateBotProfileWidgetQuery) GetPredicateName() string {
+	return Predicate_updateBotProfileWidgetQuery
+}
+
+func (m *TLUpdateBotProfileWidgetQuery) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_updateBotProfileWidgetQuery, int(layer))
+	switch uint32(clazzId) {
+	case 0xa9e0f526:
+		x.UInt(0xa9e0f526)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetWalletCard() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetQueryId_INT64())
+		if err := m.GetQueryType().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Long(m.GetUserId())
+		x.StringBytes(m.GetData())
+		if m.GetWalletCard() != nil {
+			if err := m.GetWalletCard().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_updateBotProfileWidgetQuery, layer)
+	}
+}
+
+func (m *TLUpdateBotProfileWidgetQuery) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLUpdateBotProfileWidgetQuery) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xa9e0f526:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetQueryId_INT64(dBuf.Long())
+		m2 := &WidgetQueryType{}
+		m2.Decode(dBuf)
+		m.SetQueryType(m2)
+		m.SetUserId(dBuf.Long())
+		m.SetData(dBuf.StringBytes())
+		if (flags & (1 << 0)) != 0 {
+			m5 := &Wallet_Card{}
+			m5.Decode(dBuf)
+			m.SetWalletCard(m5)
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLUpdateBotProfileWidgetData
+
+// To_UpdateBotProfileWidgetData
+func (m *Update) To_UpdateBotProfileWidgetData() *TLUpdateBotProfileWidgetData {
+	m.PredicateName = Predicate_updateBotProfileWidgetData
+	return &TLUpdateBotProfileWidgetData{
+		Data2: m,
+	}
+}
+
+// MakeTLUpdateBotProfileWidgetData
+func MakeTLUpdateBotProfileWidgetData(data2 *Update) *TLUpdateBotProfileWidgetData {
+	if data2 == nil {
+		return &TLUpdateBotProfileWidgetData{Data2: &Update{
+			PredicateName: Predicate_updateBotProfileWidgetData,
+		}}
+	} else {
+		data2.PredicateName = Predicate_updateBotProfileWidgetData
+		return &TLUpdateBotProfileWidgetData{Data2: data2}
+	}
+}
+
+func (m *TLUpdateBotProfileWidgetData) To_Update() *Update {
+	m.Data2.PredicateName = Predicate_updateBotProfileWidgetData
+	return m.Data2
+}
+
+func (m *TLUpdateBotProfileWidgetData) SetBotId(v int64) { m.Data2.BotId = v }
+func (m *TLUpdateBotProfileWidgetData) GetBotId() int64  { return m.Data2.BotId }
+
+func (m *TLUpdateBotProfileWidgetData) SetChatData_STRING(v string) { m.Data2.ChatData_STRING = v }
+func (m *TLUpdateBotProfileWidgetData) GetChatData_STRING() string  { return m.Data2.ChatData_STRING }
+
+func (m *TLUpdateBotProfileWidgetData) GetPredicateName() string {
+	return Predicate_updateBotProfileWidgetData
+}
+
+func (m *TLUpdateBotProfileWidgetData) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_updateBotProfileWidgetData, int(layer))
+	switch uint32(clazzId) {
+	case 0xe8c61aa8:
+		x.UInt(0xe8c61aa8)
+
+		x.Long(m.GetBotId())
+		x.String(m.GetChatData_STRING())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_updateBotProfileWidgetData, layer)
+	}
+}
+
+func (m *TLUpdateBotProfileWidgetData) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLUpdateBotProfileWidgetData) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xe8c61aa8:
+		m.SetBotId(dBuf.Long())
+		m.SetChatData_STRING(dBuf.String())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLUpdateBotProfileWidget
+
+// To_UpdateBotProfileWidget
+func (m *Update) To_UpdateBotProfileWidget() *TLUpdateBotProfileWidget {
+	m.PredicateName = Predicate_updateBotProfileWidget
+	return &TLUpdateBotProfileWidget{
+		Data2: m,
+	}
+}
+
+// MakeTLUpdateBotProfileWidget
+func MakeTLUpdateBotProfileWidget(data2 *Update) *TLUpdateBotProfileWidget {
+	if data2 == nil {
+		return &TLUpdateBotProfileWidget{Data2: &Update{
+			PredicateName: Predicate_updateBotProfileWidget,
+		}}
+	} else {
+		data2.PredicateName = Predicate_updateBotProfileWidget
+		return &TLUpdateBotProfileWidget{Data2: data2}
+	}
+}
+
+func (m *TLUpdateBotProfileWidget) To_Update() *Update {
+	m.Data2.PredicateName = Predicate_updateBotProfileWidget
+	return m.Data2
+}
+
+func (m *TLUpdateBotProfileWidget) SetBotId(v int64) { m.Data2.BotId = v }
+func (m *TLUpdateBotProfileWidget) GetBotId() int64  { return m.Data2.BotId }
+
+func (m *TLUpdateBotProfileWidget) SetWidget(v *BotProfileWidget) { m.Data2.Widget = v }
+func (m *TLUpdateBotProfileWidget) GetWidget() *BotProfileWidget  { return m.Data2.Widget }
+
+func (m *TLUpdateBotProfileWidget) GetPredicateName() string {
+	return Predicate_updateBotProfileWidget
+}
+
+func (m *TLUpdateBotProfileWidget) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_updateBotProfileWidget, int(layer))
+	switch uint32(clazzId) {
+	case 0x8ecbfbed:
+		x.UInt(0x8ecbfbed)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetWidget() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetBotId())
+		if m.GetWidget() != nil {
+			if err := m.GetWidget().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_updateBotProfileWidget, layer)
+	}
+}
+
+func (m *TLUpdateBotProfileWidget) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLUpdateBotProfileWidget) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x8ecbfbed:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetBotId(dBuf.Long())
+		if (flags & (1 << 0)) != 0 {
+			m2 := &BotProfileWidget{}
+			m2.Decode(dBuf)
+			m.SetWidget(m2)
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLUpdateReadFeed
+
+// To_UpdateReadFeed
+func (m *Update) To_UpdateReadFeed() *TLUpdateReadFeed {
+	m.PredicateName = Predicate_updateReadFeed
+	return &TLUpdateReadFeed{
+		Data2: m,
+	}
+}
+
+// MakeTLUpdateReadFeed
+func MakeTLUpdateReadFeed(data2 *Update) *TLUpdateReadFeed {
+	if data2 == nil {
+		return &TLUpdateReadFeed{Data2: &Update{
+			PredicateName: Predicate_updateReadFeed,
+		}}
+	} else {
+		data2.PredicateName = Predicate_updateReadFeed
+		return &TLUpdateReadFeed{Data2: data2}
+	}
+}
+
+func (m *TLUpdateReadFeed) To_Update() *Update {
+	m.Data2.PredicateName = Predicate_updateReadFeed
+	return m.Data2
+}
+
+func (m *TLUpdateReadFeed) SetFilterId(v int32) { m.Data2.FilterId = v }
+func (m *TLUpdateReadFeed) GetFilterId() int32  { return m.Data2.FilterId }
+
+func (m *TLUpdateReadFeed) SetMaxPosition(v *FeedPosition) { m.Data2.MaxPosition = v }
+func (m *TLUpdateReadFeed) GetMaxPosition() *FeedPosition  { return m.Data2.MaxPosition }
+
+func (m *TLUpdateReadFeed) SetUnreadCount(v *wrapperspb.Int32Value) { m.Data2.UnreadCount = v }
+func (m *TLUpdateReadFeed) GetUnreadCount() *wrapperspb.Int32Value  { return m.Data2.UnreadCount }
+
+func (m *TLUpdateReadFeed) SetUnreadMutedCount(v *wrapperspb.Int32Value) {
+	m.Data2.UnreadMutedCount = v
+}
+func (m *TLUpdateReadFeed) GetUnreadMutedCount() *wrapperspb.Int32Value {
+	return m.Data2.UnreadMutedCount
+}
+
+func (m *TLUpdateReadFeed) GetPredicateName() string {
+	return Predicate_updateReadFeed
+}
+
+func (m *TLUpdateReadFeed) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_updateReadFeed, int(layer))
+	switch uint32(clazzId) {
+	case 0x74585fb1:
+		x.UInt(0x74585fb1)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetUnreadCount() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetUnreadMutedCount() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(m.GetFilterId())
+		if err := m.GetMaxPosition().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetUnreadCount() != nil {
+			x.Int(m.GetUnreadCount().Value)
+		}
+
+		if m.GetUnreadMutedCount() != nil {
+			x.Int(m.GetUnreadMutedCount().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_updateReadFeed, layer)
+	}
+}
+
+func (m *TLUpdateReadFeed) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLUpdateReadFeed) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x74585fb1:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetFilterId(dBuf.Int())
+		m2 := &FeedPosition{}
+		m2.Decode(dBuf)
+		m.SetMaxPosition(m2)
+		if (flags & (1 << 0)) != 0 {
+			m.SetUnreadCount(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 0)) != 0 {
+			m.SetUnreadMutedCount(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// BotProfileWidget
+
+func (m *BotProfileWidget) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("BotProfileWidget: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_botProfileWidget:
+		t := m.To_BotProfileWidget()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *BotProfileWidget) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *BotProfileWidget) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x7c1a8022:
+		m2 := MakeTLBotProfileWidget(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLBotProfileWidget
+
+// To_BotProfileWidget
+func (m *BotProfileWidget) To_BotProfileWidget() *TLBotProfileWidget {
+	m.PredicateName = Predicate_botProfileWidget
+	return &TLBotProfileWidget{
+		Data2: m,
+	}
+}
+
+// MakeTLBotProfileWidget
+func MakeTLBotProfileWidget(data2 *BotProfileWidget) *TLBotProfileWidget {
+	if data2 == nil {
+		return &TLBotProfileWidget{Data2: &BotProfileWidget{
+			PredicateName: Predicate_botProfileWidget,
+		}}
+	} else {
+		data2.PredicateName = Predicate_botProfileWidget
+		return &TLBotProfileWidget{Data2: data2}
+	}
+}
+
+func (m *TLBotProfileWidget) To_BotProfileWidget() *BotProfileWidget {
+	m.Data2.PredicateName = Predicate_botProfileWidget
+	return m.Data2
+}
+
+func (m *TLBotProfileWidget) SetBackgroundQuery(v bool) { m.Data2.BackgroundQuery = v }
+func (m *TLBotProfileWidget) GetBackgroundQuery() bool  { return m.Data2.BackgroundQuery }
+
+func (m *TLBotProfileWidget) SetCanQuery(v bool) { m.Data2.CanQuery = v }
+func (m *TLBotProfileWidget) GetCanQuery() bool  { return m.Data2.CanQuery }
+
+func (m *TLBotProfileWidget) SetChatData(v *wrapperspb.StringValue) { m.Data2.ChatData = v }
+func (m *TLBotProfileWidget) GetChatData() *wrapperspb.StringValue  { return m.Data2.ChatData }
+
+func (m *TLBotProfileWidget) SetPayload(v []byte) { m.Data2.Payload = v }
+func (m *TLBotProfileWidget) GetPayload() []byte  { return m.Data2.Payload }
+
+func (m *TLBotProfileWidget) SetPublicData(v *wrapperspb.StringValue) { m.Data2.PublicData = v }
+func (m *TLBotProfileWidget) GetPublicData() *wrapperspb.StringValue  { return m.Data2.PublicData }
+
+func (m *TLBotProfileWidget) SetPublicDataHash(v *wrapperspb.Int64Value) { m.Data2.PublicDataHash = v }
+func (m *TLBotProfileWidget) GetPublicDataHash() *wrapperspb.Int64Value {
+	return m.Data2.PublicDataHash
+}
+
+func (m *TLBotProfileWidget) GetPredicateName() string {
+	return Predicate_botProfileWidget
+}
+
+func (m *TLBotProfileWidget) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_botProfileWidget, int(layer))
+	switch uint32(clazzId) {
+	case 0x7c1a8022:
+		x.UInt(0x7c1a8022)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCanQuery() == true {
+				flags |= 1 << 0
+			}
+			if m.GetBackgroundQuery() == true {
+				flags |= 1 << 1
+			}
+			if m.GetPublicData() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetPublicDataHash() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetChatData() != nil {
+				flags |= 1 << 3
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.StringBytes(m.GetPayload())
+		if m.GetPublicData() != nil {
+			x.String(m.GetPublicData().Value)
+		}
+
+		if m.GetPublicDataHash() != nil {
+			x.Long(m.GetPublicDataHash().Value)
+		}
+
+		if m.GetChatData() != nil {
+			x.String(m.GetChatData().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_botProfileWidget, layer)
+	}
+}
+
+func (m *TLBotProfileWidget) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLBotProfileWidget) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x7c1a8022:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetCanQuery(true)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetBackgroundQuery(true)
+		}
+		m.SetPayload(dBuf.StringBytes())
+		if (flags & (1 << 2)) != 0 {
+			m.SetPublicData(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetPublicDataHash(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.SetChatData(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// FeedPosition
+
+func (m *FeedPosition) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("FeedPosition: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_feedPosition:
+		t := m.To_FeedPosition()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *FeedPosition) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *FeedPosition) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x5059dc73:
+		m2 := MakeTLFeedPosition(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedPosition
+
+// To_FeedPosition
+func (m *FeedPosition) To_FeedPosition() *TLFeedPosition {
+	m.PredicateName = Predicate_feedPosition
+	return &TLFeedPosition{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedPosition
+func MakeTLFeedPosition(data2 *FeedPosition) *TLFeedPosition {
+	if data2 == nil {
+		return &TLFeedPosition{Data2: &FeedPosition{
+			PredicateName: Predicate_feedPosition,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feedPosition
+		return &TLFeedPosition{Data2: data2}
+	}
+}
+
+func (m *TLFeedPosition) To_FeedPosition() *FeedPosition {
+	m.Data2.PredicateName = Predicate_feedPosition
+	return m.Data2
+}
+
+func (m *TLFeedPosition) SetDate(v int32) { m.Data2.Date = v }
+func (m *TLFeedPosition) GetDate() int32  { return m.Data2.Date }
+
+func (m *TLFeedPosition) SetId(v int32) { m.Data2.Id = v }
+func (m *TLFeedPosition) GetId() int32  { return m.Data2.Id }
+
+func (m *TLFeedPosition) SetPeer(v *Peer) { m.Data2.Peer = v }
+func (m *TLFeedPosition) GetPeer() *Peer  { return m.Data2.Peer }
+
+func (m *TLFeedPosition) GetPredicateName() string {
+	return Predicate_feedPosition
+}
+
+func (m *TLFeedPosition) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feedPosition, int(layer))
+	switch uint32(clazzId) {
+	case 0x5059dc73:
+		x.UInt(0x5059dc73)
+
+		x.Int(m.GetDate())
+		if err := m.GetPeer().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feedPosition, layer)
+	}
+}
+
+func (m *TLFeedPosition) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedPosition) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x5059dc73:
+		m.SetDate(dBuf.Int())
+		m1 := &Peer{}
+		m1.Decode(dBuf)
+		m.SetPeer(m1)
+		m.SetId(dBuf.Int())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Feed_FeedMessages
+
+func (m *Feed_FeedMessages) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Feed_FeedMessages: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_feed_feedMessagesNotModified:
+		t := m.To_FeedFeedMessagesNotModified()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_feed_feedMessages:
+		t := m.To_FeedFeedMessages()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Feed_FeedMessages) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Feed_FeedMessages) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xdb1a3503:
+		m2 := MakeTLFeedFeedMessagesNotModified(m)
+		m2.Decode(dBuf)
+	case 0xdcf754b9:
+		m2 := MakeTLFeedFeedMessages(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedFeedMessagesNotModified
+
+// To_FeedFeedMessagesNotModified
+func (m *Feed_FeedMessages) To_FeedFeedMessagesNotModified() *TLFeedFeedMessagesNotModified {
+	m.PredicateName = Predicate_feed_feedMessagesNotModified
+	return &TLFeedFeedMessagesNotModified{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedFeedMessagesNotModified
+func MakeTLFeedFeedMessagesNotModified(data2 *Feed_FeedMessages) *TLFeedFeedMessagesNotModified {
+	if data2 == nil {
+		return &TLFeedFeedMessagesNotModified{Data2: &Feed_FeedMessages{
+			PredicateName: Predicate_feed_feedMessagesNotModified,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feed_feedMessagesNotModified
+		return &TLFeedFeedMessagesNotModified{Data2: data2}
+	}
+}
+
+func (m *TLFeedFeedMessagesNotModified) To_Feed_FeedMessages() *Feed_FeedMessages {
+	m.Data2.PredicateName = Predicate_feed_feedMessagesNotModified
+	return m.Data2
+}
+
+func (m *TLFeedFeedMessagesNotModified) GetPredicateName() string {
+	return Predicate_feed_feedMessagesNotModified
+}
+
+func (m *TLFeedFeedMessagesNotModified) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feed_feedMessagesNotModified, int(layer))
+	switch uint32(clazzId) {
+	case 0xdb1a3503:
+		x.UInt(0xdb1a3503)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feed_feedMessagesNotModified, layer)
+	}
+}
+
+func (m *TLFeedFeedMessagesNotModified) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedFeedMessagesNotModified) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xdb1a3503:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedFeedMessages
+
+// To_FeedFeedMessages
+func (m *Feed_FeedMessages) To_FeedFeedMessages() *TLFeedFeedMessages {
+	m.PredicateName = Predicate_feed_feedMessages
+	return &TLFeedFeedMessages{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedFeedMessages
+func MakeTLFeedFeedMessages(data2 *Feed_FeedMessages) *TLFeedFeedMessages {
+	if data2 == nil {
+		return &TLFeedFeedMessages{Data2: &Feed_FeedMessages{
+			PredicateName: Predicate_feed_feedMessages,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feed_feedMessages
+		return &TLFeedFeedMessages{Data2: data2}
+	}
+}
+
+func (m *TLFeedFeedMessages) To_Feed_FeedMessages() *Feed_FeedMessages {
+	m.Data2.PredicateName = Predicate_feed_feedMessages
+	return m.Data2
+}
+
+func (m *TLFeedFeedMessages) SetChats(v []*Chat) { m.Data2.Chats = v }
+func (m *TLFeedFeedMessages) GetChats() []*Chat  { return m.Data2.Chats }
+
+func (m *TLFeedFeedMessages) SetMaxPosition(v *FeedPosition) { m.Data2.MaxPosition = v }
+func (m *TLFeedFeedMessages) GetMaxPosition() *FeedPosition  { return m.Data2.MaxPosition }
+
+func (m *TLFeedFeedMessages) SetMessages(v []*Message) { m.Data2.Messages = v }
+func (m *TLFeedFeedMessages) GetMessages() []*Message  { return m.Data2.Messages }
+
+func (m *TLFeedFeedMessages) SetMinPosition(v *FeedPosition) { m.Data2.MinPosition = v }
+func (m *TLFeedFeedMessages) GetMinPosition() *FeedPosition  { return m.Data2.MinPosition }
+
+func (m *TLFeedFeedMessages) SetReadMaxPosition(v *FeedPosition) { m.Data2.ReadMaxPosition = v }
+func (m *TLFeedFeedMessages) GetReadMaxPosition() *FeedPosition  { return m.Data2.ReadMaxPosition }
+
+func (m *TLFeedFeedMessages) SetUsers(v []*User) { m.Data2.Users = v }
+func (m *TLFeedFeedMessages) GetUsers() []*User  { return m.Data2.Users }
+
+func (m *TLFeedFeedMessages) GetPredicateName() string {
+	return Predicate_feed_feedMessages
+}
+
+func (m *TLFeedFeedMessages) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feed_feedMessages, int(layer))
+	switch uint32(clazzId) {
+	case 0xdcf754b9:
+		x.UInt(0xdcf754b9)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetMaxPosition() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetMinPosition() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetReadMaxPosition() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetMaxPosition() != nil {
+			if err := m.GetMaxPosition().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetMinPosition() != nil {
+			if err := m.GetMinPosition().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetReadMaxPosition() != nil {
+			if err := m.GetReadMaxPosition().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetMessages()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetChats()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list6 := m.GetUsers()
+			x.Int(int32(len(list6)))
+			for _, v := range list6 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feed_feedMessages, layer)
+	}
+}
+
+func (m *TLFeedFeedMessages) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedFeedMessages) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xdcf754b9:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m1 := &FeedPosition{}
+			m1.Decode(dBuf)
+			m.SetMaxPosition(m1)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m2 := &FeedPosition{}
+			m2.Decode(dBuf)
+			m.SetMinPosition(m2)
+		}
+		if (flags & (1 << 2)) != 0 {
+			m3 := &FeedPosition{}
+			m3.Decode(dBuf)
+			m.SetReadMaxPosition(m3)
+		}
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(Message{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*Message, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &Message{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetMessages(v4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(Chat{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*Chat, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &Chat{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetChats(v5)
+		c6 := dBuf.Int()
+		if c6 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+			return dBuf.GetError()
+		}
+		l6 := dBuf.Int()
+		if dBuf.vectorTooLong(l6, unsafe.Sizeof(User{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l6)
+		}
+		v6 := make([]*User, l6)
+		for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v6[i] = &User{}
+			v6[i].Decode(dBuf)
+		}
+		m.SetUsers(v6)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// FeedItem
+
+func (m *FeedItem) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("FeedItem: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_feedItemMessage:
+		t := m.To_FeedItemMessage()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_feedItemMessageGroup:
+		t := m.To_FeedItemMessageGroup()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_feedItemInterestCategories:
+		t := m.To_FeedItemInterestCategories()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *FeedItem) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *FeedItem) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x7e73b3a5:
+		m2 := MakeTLFeedItemMessage(m)
+		m2.Decode(dBuf)
+	case 0x652f4c71:
+		m2 := MakeTLFeedItemMessageGroup(m)
+		m2.Decode(dBuf)
+	case 0x6be7187b:
+		m2 := MakeTLFeedItemInterestCategories(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedItemMessage
+
+// To_FeedItemMessage
+func (m *FeedItem) To_FeedItemMessage() *TLFeedItemMessage {
+	m.PredicateName = Predicate_feedItemMessage
+	return &TLFeedItemMessage{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedItemMessage
+func MakeTLFeedItemMessage(data2 *FeedItem) *TLFeedItemMessage {
+	if data2 == nil {
+		return &TLFeedItemMessage{Data2: &FeedItem{
+			PredicateName: Predicate_feedItemMessage,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feedItemMessage
+		return &TLFeedItemMessage{Data2: data2}
+	}
+}
+
+func (m *TLFeedItemMessage) To_FeedItem() *FeedItem {
+	m.Data2.PredicateName = Predicate_feedItemMessage
+	return m.Data2
+}
+
+func (m *TLFeedItemMessage) SetMessage(v *Message) { m.Data2.Message = v }
+func (m *TLFeedItemMessage) GetMessage() *Message  { return m.Data2.Message }
+
+func (m *TLFeedItemMessage) GetPredicateName() string {
+	return Predicate_feedItemMessage
+}
+
+func (m *TLFeedItemMessage) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feedItemMessage, int(layer))
+	switch uint32(clazzId) {
+	case 0x7e73b3a5:
+		x.UInt(0x7e73b3a5)
+
+		if err := m.GetMessage().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feedItemMessage, layer)
+	}
+}
+
+func (m *TLFeedItemMessage) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedItemMessage) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x7e73b3a5:
+		m0 := &Message{}
+		m0.Decode(dBuf)
+		m.SetMessage(m0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedItemMessageGroup
+
+// To_FeedItemMessageGroup
+func (m *FeedItem) To_FeedItemMessageGroup() *TLFeedItemMessageGroup {
+	m.PredicateName = Predicate_feedItemMessageGroup
+	return &TLFeedItemMessageGroup{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedItemMessageGroup
+func MakeTLFeedItemMessageGroup(data2 *FeedItem) *TLFeedItemMessageGroup {
+	if data2 == nil {
+		return &TLFeedItemMessageGroup{Data2: &FeedItem{
+			PredicateName: Predicate_feedItemMessageGroup,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feedItemMessageGroup
+		return &TLFeedItemMessageGroup{Data2: data2}
+	}
+}
+
+func (m *TLFeedItemMessageGroup) To_FeedItem() *FeedItem {
+	m.Data2.PredicateName = Predicate_feedItemMessageGroup
+	return m.Data2
+}
+
+func (m *TLFeedItemMessageGroup) SetMessages(v []*Message) { m.Data2.Messages = v }
+func (m *TLFeedItemMessageGroup) GetMessages() []*Message  { return m.Data2.Messages }
+
+func (m *TLFeedItemMessageGroup) GetPredicateName() string {
+	return Predicate_feedItemMessageGroup
+}
+
+func (m *TLFeedItemMessageGroup) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feedItemMessageGroup, int(layer))
+	switch uint32(clazzId) {
+	case 0x652f4c71:
+		x.UInt(0x652f4c71)
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list0 := m.GetMessages()
+			x.Int(int32(len(list0)))
+			for _, v := range list0 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feedItemMessageGroup, layer)
+	}
+}
+
+func (m *TLFeedItemMessageGroup) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedItemMessageGroup) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x652f4c71:
+		c0 := dBuf.Int()
+		if c0 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 0, c0)
+			return dBuf.GetError()
+		}
+		l0 := dBuf.Int()
+		if dBuf.vectorTooLong(l0, unsafe.Sizeof(Message{})) || l0 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l0)
+		}
+		v0 := make([]*Message, l0)
+		for i := int32(0); i < l0 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v0[i] = &Message{}
+			v0[i].Decode(dBuf)
+		}
+		m.SetMessages(v0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedItemInterestCategories
+
+// To_FeedItemInterestCategories
+func (m *FeedItem) To_FeedItemInterestCategories() *TLFeedItemInterestCategories {
+	m.PredicateName = Predicate_feedItemInterestCategories
+	return &TLFeedItemInterestCategories{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedItemInterestCategories
+func MakeTLFeedItemInterestCategories(data2 *FeedItem) *TLFeedItemInterestCategories {
+	if data2 == nil {
+		return &TLFeedItemInterestCategories{Data2: &FeedItem{
+			PredicateName: Predicate_feedItemInterestCategories,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feedItemInterestCategories
+		return &TLFeedItemInterestCategories{Data2: data2}
+	}
+}
+
+func (m *TLFeedItemInterestCategories) To_FeedItem() *FeedItem {
+	m.Data2.PredicateName = Predicate_feedItemInterestCategories
+	return m.Data2
+}
+
+func (m *TLFeedItemInterestCategories) GetPredicateName() string {
+	return Predicate_feedItemInterestCategories
+}
+
+func (m *TLFeedItemInterestCategories) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feedItemInterestCategories, int(layer))
+	switch uint32(clazzId) {
+	case 0x6be7187b:
+		x.UInt(0x6be7187b)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feedItemInterestCategories, layer)
+	}
+}
+
+func (m *TLFeedItemInterestCategories) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedItemInterestCategories) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x6be7187b:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Feed_ForYouFeed
+
+func (m *Feed_ForYouFeed) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Feed_ForYouFeed: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_feed_forYouFeed:
+		t := m.To_FeedForYouFeed()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Feed_ForYouFeed) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Feed_ForYouFeed) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xbea16ebd:
+		m2 := MakeTLFeedForYouFeed(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedForYouFeed
+
+// To_FeedForYouFeed
+func (m *Feed_ForYouFeed) To_FeedForYouFeed() *TLFeedForYouFeed {
+	m.PredicateName = Predicate_feed_forYouFeed
+	return &TLFeedForYouFeed{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedForYouFeed
+func MakeTLFeedForYouFeed(data2 *Feed_ForYouFeed) *TLFeedForYouFeed {
+	if data2 == nil {
+		return &TLFeedForYouFeed{Data2: &Feed_ForYouFeed{
+			PredicateName: Predicate_feed_forYouFeed,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feed_forYouFeed
+		return &TLFeedForYouFeed{Data2: data2}
+	}
+}
+
+func (m *TLFeedForYouFeed) To_Feed_ForYouFeed() *Feed_ForYouFeed {
+	m.Data2.PredicateName = Predicate_feed_forYouFeed
+	return m.Data2
+}
+
+func (m *TLFeedForYouFeed) SetChats(v []*Chat) { m.Data2.Chats = v }
+func (m *TLFeedForYouFeed) GetChats() []*Chat  { return m.Data2.Chats }
+
+func (m *TLFeedForYouFeed) SetItems(v []*FeedItem) { m.Data2.Items = v }
+func (m *TLFeedForYouFeed) GetItems() []*FeedItem  { return m.Data2.Items }
+
+func (m *TLFeedForYouFeed) SetRecommendationId(v *wrapperspb.Int64Value) {
+	m.Data2.RecommendationId = v
+}
+func (m *TLFeedForYouFeed) GetRecommendationId() *wrapperspb.Int64Value {
+	return m.Data2.RecommendationId
+}
+
+func (m *TLFeedForYouFeed) SetUsers(v []*User) { m.Data2.Users = v }
+func (m *TLFeedForYouFeed) GetUsers() []*User  { return m.Data2.Users }
+
+func (m *TLFeedForYouFeed) GetPredicateName() string {
+	return Predicate_feed_forYouFeed
+}
+
+func (m *TLFeedForYouFeed) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feed_forYouFeed, int(layer))
+	switch uint32(clazzId) {
+	case 0xbea16ebd:
+		x.UInt(0xbea16ebd)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetRecommendationId() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list1 := m.GetItems()
+			x.Int(int32(len(list1)))
+			for _, v := range list1 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetChats()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list3 := m.GetUsers()
+			x.Int(int32(len(list3)))
+			for _, v := range list3 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		if m.GetRecommendationId() != nil {
+			x.Long(m.GetRecommendationId().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feed_forYouFeed, layer)
+	}
+}
+
+func (m *TLFeedForYouFeed) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedForYouFeed) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xbea16ebd:
+		var flags = dBuf.UInt()
+		_ = flags
+		c1 := dBuf.Int()
+		if c1 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+			return dBuf.GetError()
+		}
+		l1 := dBuf.Int()
+		if dBuf.vectorTooLong(l1, unsafe.Sizeof(FeedItem{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l1)
+		}
+		v1 := make([]*FeedItem, l1)
+		for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v1[i] = &FeedItem{}
+			v1[i].Decode(dBuf)
+		}
+		m.SetItems(v1)
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(Chat{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*Chat, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &Chat{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetChats(v2)
+		c3 := dBuf.Int()
+		if c3 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+			return dBuf.GetError()
+		}
+		l3 := dBuf.Int()
+		if dBuf.vectorTooLong(l3, unsafe.Sizeof(User{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l3)
+		}
+		v3 := make([]*User, l3)
+		for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v3[i] = &User{}
+			v3[i].Decode(dBuf)
+		}
+		m.SetUsers(v3)
+		if (flags & (1 << 0)) != 0 {
+			m.SetRecommendationId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Feed_InterestCategory
+
+func (m *Feed_InterestCategory) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Feed_InterestCategory: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_feed_interestCategory:
+		t := m.To_FeedInterestCategory()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Feed_InterestCategory) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Feed_InterestCategory) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x6c4666e3:
+		m2 := MakeTLFeedInterestCategory(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedInterestCategory
+
+// To_FeedInterestCategory
+func (m *Feed_InterestCategory) To_FeedInterestCategory() *TLFeedInterestCategory {
+	m.PredicateName = Predicate_feed_interestCategory
+	return &TLFeedInterestCategory{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedInterestCategory
+func MakeTLFeedInterestCategory(data2 *Feed_InterestCategory) *TLFeedInterestCategory {
+	if data2 == nil {
+		return &TLFeedInterestCategory{Data2: &Feed_InterestCategory{
+			PredicateName: Predicate_feed_interestCategory,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feed_interestCategory
+		return &TLFeedInterestCategory{Data2: data2}
+	}
+}
+
+func (m *TLFeedInterestCategory) To_Feed_InterestCategory() *Feed_InterestCategory {
+	m.Data2.PredicateName = Predicate_feed_interestCategory
+	return m.Data2
+}
+
+func (m *TLFeedInterestCategory) SetEmoji(v *wrapperspb.StringValue) { m.Data2.Emoji = v }
+func (m *TLFeedInterestCategory) GetEmoji() *wrapperspb.StringValue  { return m.Data2.Emoji }
+
+func (m *TLFeedInterestCategory) SetEmojiDocumentId(v *wrapperspb.Int64Value) {
+	m.Data2.EmojiDocumentId = v
+}
+func (m *TLFeedInterestCategory) GetEmojiDocumentId() *wrapperspb.Int64Value {
+	return m.Data2.EmojiDocumentId
+}
+
+func (m *TLFeedInterestCategory) SetId(v int32) { m.Data2.Id = v }
+func (m *TLFeedInterestCategory) GetId() int32  { return m.Data2.Id }
+
+func (m *TLFeedInterestCategory) SetTitle(v string) { m.Data2.Title = v }
+func (m *TLFeedInterestCategory) GetTitle() string  { return m.Data2.Title }
+
+func (m *TLFeedInterestCategory) GetPredicateName() string {
+	return Predicate_feed_interestCategory
+}
+
+func (m *TLFeedInterestCategory) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feed_interestCategory, int(layer))
+	switch uint32(clazzId) {
+	case 0x6c4666e3:
+		x.UInt(0x6c4666e3)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetEmoji() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetEmojiDocumentId() != nil {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(m.GetId())
+		x.String(m.GetTitle())
+		if m.GetEmoji() != nil {
+			x.String(m.GetEmoji().Value)
+		}
+
+		if m.GetEmojiDocumentId() != nil {
+			x.Long(m.GetEmojiDocumentId().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feed_interestCategory, layer)
+	}
+}
+
+func (m *TLFeedInterestCategory) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedInterestCategory) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x6c4666e3:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetId(dBuf.Int())
+		m.SetTitle(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m.SetEmoji(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetEmojiDocumentId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Feed_InterestCategories
+
+func (m *Feed_InterestCategories) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Feed_InterestCategories: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_feed_interestCategoriesNotModified:
+		t := m.To_FeedInterestCategoriesNotModified()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_feed_interestCategories:
+		t := m.To_FeedInterestCategories()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Feed_InterestCategories) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Feed_InterestCategories) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x79cf2195:
+		m2 := MakeTLFeedInterestCategoriesNotModified(m)
+		m2.Decode(dBuf)
+	case 0xecb62fa0:
+		m2 := MakeTLFeedInterestCategories(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedInterestCategoriesNotModified
+
+// To_FeedInterestCategoriesNotModified
+func (m *Feed_InterestCategories) To_FeedInterestCategoriesNotModified() *TLFeedInterestCategoriesNotModified {
+	m.PredicateName = Predicate_feed_interestCategoriesNotModified
+	return &TLFeedInterestCategoriesNotModified{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedInterestCategoriesNotModified
+func MakeTLFeedInterestCategoriesNotModified(data2 *Feed_InterestCategories) *TLFeedInterestCategoriesNotModified {
+	if data2 == nil {
+		return &TLFeedInterestCategoriesNotModified{Data2: &Feed_InterestCategories{
+			PredicateName: Predicate_feed_interestCategoriesNotModified,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feed_interestCategoriesNotModified
+		return &TLFeedInterestCategoriesNotModified{Data2: data2}
+	}
+}
+
+func (m *TLFeedInterestCategoriesNotModified) To_Feed_InterestCategories() *Feed_InterestCategories {
+	m.Data2.PredicateName = Predicate_feed_interestCategoriesNotModified
+	return m.Data2
+}
+
+func (m *TLFeedInterestCategoriesNotModified) GetPredicateName() string {
+	return Predicate_feed_interestCategoriesNotModified
+}
+
+func (m *TLFeedInterestCategoriesNotModified) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feed_interestCategoriesNotModified, int(layer))
+	switch uint32(clazzId) {
+	case 0x79cf2195:
+		x.UInt(0x79cf2195)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feed_interestCategoriesNotModified, layer)
+	}
+}
+
+func (m *TLFeedInterestCategoriesNotModified) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedInterestCategoriesNotModified) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x79cf2195:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLFeedInterestCategories
+
+// To_FeedInterestCategories
+func (m *Feed_InterestCategories) To_FeedInterestCategories() *TLFeedInterestCategories {
+	m.PredicateName = Predicate_feed_interestCategories
+	return &TLFeedInterestCategories{
+		Data2: m,
+	}
+}
+
+// MakeTLFeedInterestCategories
+func MakeTLFeedInterestCategories(data2 *Feed_InterestCategories) *TLFeedInterestCategories {
+	if data2 == nil {
+		return &TLFeedInterestCategories{Data2: &Feed_InterestCategories{
+			PredicateName: Predicate_feed_interestCategories,
+		}}
+	} else {
+		data2.PredicateName = Predicate_feed_interestCategories
+		return &TLFeedInterestCategories{Data2: data2}
+	}
+}
+
+func (m *TLFeedInterestCategories) To_Feed_InterestCategories() *Feed_InterestCategories {
+	m.Data2.PredicateName = Predicate_feed_interestCategories
+	return m.Data2
+}
+
+func (m *TLFeedInterestCategories) SetCategories(v []*Feed_InterestCategory) { m.Data2.Categories = v }
+func (m *TLFeedInterestCategories) GetCategories() []*Feed_InterestCategory {
+	return m.Data2.Categories
+}
+
+func (m *TLFeedInterestCategories) SetSelected(v []int32) { m.Data2.Selected = v }
+func (m *TLFeedInterestCategories) GetSelected() []int32  { return m.Data2.Selected }
+
+func (m *TLFeedInterestCategories) GetPredicateName() string {
+	return Predicate_feed_interestCategories
+}
+
+func (m *TLFeedInterestCategories) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_feed_interestCategories, int(layer))
+	switch uint32(clazzId) {
+	case 0xecb62fa0:
+		x.UInt(0xecb62fa0)
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list0 := m.GetCategories()
+			x.Int(int32(len(list0)))
+			for _, v := range list0 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.VectorInt(m.GetSelected())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_feed_interestCategories, layer)
+	}
+}
+
+func (m *TLFeedInterestCategories) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedInterestCategories) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xecb62fa0:
+		c0 := dBuf.Int()
+		if c0 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 0, c0)
+			return dBuf.GetError()
+		}
+		l0 := dBuf.Int()
+		if dBuf.vectorTooLong(l0, unsafe.Sizeof(Feed_InterestCategory{})) || l0 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l0)
+		}
+		v0 := make([]*Feed_InterestCategory, l0)
+		for i := int32(0); i < l0 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v0[i] = &Feed_InterestCategory{}
+			v0[i].Decode(dBuf)
+		}
+		m.SetCategories(v0)
+		m.SetSelected(dBuf.VectorInt())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// InputFeedEvent
+
+func (m *InputFeedEvent) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("InputFeedEvent: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_inputFeedEvent:
+		t := m.To_InputFeedEvent()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *InputFeedEvent) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *InputFeedEvent) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x6f89170e:
+		m2 := MakeTLInputFeedEvent(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputFeedEvent
+
+// To_InputFeedEvent
+func (m *InputFeedEvent) To_InputFeedEvent() *TLInputFeedEvent {
+	m.PredicateName = Predicate_inputFeedEvent
+	return &TLInputFeedEvent{
+		Data2: m,
+	}
+}
+
+// MakeTLInputFeedEvent
+func MakeTLInputFeedEvent(data2 *InputFeedEvent) *TLInputFeedEvent {
+	if data2 == nil {
+		return &TLInputFeedEvent{Data2: &InputFeedEvent{
+			PredicateName: Predicate_inputFeedEvent,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputFeedEvent
+		return &TLInputFeedEvent{Data2: data2}
+	}
+}
+
+func (m *TLInputFeedEvent) To_InputFeedEvent() *InputFeedEvent {
+	m.Data2.PredicateName = Predicate_inputFeedEvent
+	return m.Data2
+}
+
+func (m *TLInputFeedEvent) SetAction(v string) { m.Data2.Action = v }
+func (m *TLInputFeedEvent) GetAction() string  { return m.Data2.Action }
+
+func (m *TLInputFeedEvent) SetDurationMs(v *wrapperspb.Int32Value) { m.Data2.DurationMs = v }
+func (m *TLInputFeedEvent) GetDurationMs() *wrapperspb.Int32Value  { return m.Data2.DurationMs }
+
+func (m *TLInputFeedEvent) SetEventTime(v *wrapperspb.Int32Value) { m.Data2.EventTime = v }
+func (m *TLInputFeedEvent) GetEventTime() *wrapperspb.Int32Value  { return m.Data2.EventTime }
+
+func (m *TLInputFeedEvent) SetKind(v *wrapperspb.StringValue) { m.Data2.Kind = v }
+func (m *TLInputFeedEvent) GetKind() *wrapperspb.StringValue  { return m.Data2.Kind }
+
+func (m *TLInputFeedEvent) SetMsgId(v int32) { m.Data2.MsgId = v }
+func (m *TLInputFeedEvent) GetMsgId() int32  { return m.Data2.MsgId }
+
+func (m *TLInputFeedEvent) SetPeer(v *InputPeer) { m.Data2.Peer = v }
+func (m *TLInputFeedEvent) GetPeer() *InputPeer  { return m.Data2.Peer }
+
+func (m *TLInputFeedEvent) SetRandomId(v *wrapperspb.Int64Value) { m.Data2.RandomId = v }
+func (m *TLInputFeedEvent) GetRandomId() *wrapperspb.Int64Value  { return m.Data2.RandomId }
+
+func (m *TLInputFeedEvent) SetRecommendationId(v *wrapperspb.Int64Value) {
+	m.Data2.RecommendationId = v
+}
+func (m *TLInputFeedEvent) GetRecommendationId() *wrapperspb.Int64Value {
+	return m.Data2.RecommendationId
+}
+
+func (m *TLInputFeedEvent) SetRecommendationRank(v *wrapperspb.Int32Value) {
+	m.Data2.RecommendationRank = v
+}
+func (m *TLInputFeedEvent) GetRecommendationRank() *wrapperspb.Int32Value {
+	return m.Data2.RecommendationRank
+}
+
+func (m *TLInputFeedEvent) SetRecommendationRole(v *wrapperspb.StringValue) {
+	m.Data2.RecommendationRole = v
+}
+func (m *TLInputFeedEvent) GetRecommendationRole() *wrapperspb.StringValue {
+	return m.Data2.RecommendationRole
+}
+
+func (m *TLInputFeedEvent) SetSurface(v string) { m.Data2.Surface = v }
+func (m *TLInputFeedEvent) GetSurface() string  { return m.Data2.Surface }
+
+func (m *TLInputFeedEvent) GetPredicateName() string {
+	return Predicate_inputFeedEvent
+}
+
+func (m *TLInputFeedEvent) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputFeedEvent, int(layer))
+	switch uint32(clazzId) {
+	case 0x6f89170e:
+		x.UInt(0x6f89170e)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetRecommendationId() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetRecommendationRank() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetRecommendationRole() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetKind() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetDurationMs() != nil {
+				flags |= 1 << 4
+			}
+			if m.GetEventTime() != nil {
+				flags |= 1 << 5
+			}
+			if m.GetRandomId() != nil {
+				flags |= 1 << 6
+			}
+
+			return flags
+		}
+
+		if err := m.GetPeer().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(m.GetMsgId())
+		x.String(m.GetAction())
+		x.String(m.GetSurface())
+		x.UInt(getFlags())
+		if m.GetRecommendationId() != nil {
+			x.Long(m.GetRecommendationId().Value)
+		}
+
+		if m.GetRecommendationRank() != nil {
+			x.Int(m.GetRecommendationRank().Value)
+		}
+
+		if m.GetRecommendationRole() != nil {
+			x.String(m.GetRecommendationRole().Value)
+		}
+
+		if m.GetKind() != nil {
+			x.String(m.GetKind().Value)
+		}
+
+		if m.GetDurationMs() != nil {
+			x.Int(m.GetDurationMs().Value)
+		}
+
+		if m.GetEventTime() != nil {
+			x.Int(m.GetEventTime().Value)
+		}
+
+		if m.GetRandomId() != nil {
+			x.Long(m.GetRandomId().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputFeedEvent, layer)
+	}
+}
+
+func (m *TLInputFeedEvent) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputFeedEvent) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x6f89170e:
+		m0 := &InputPeer{}
+		m0.Decode(dBuf)
+		m.SetPeer(m0)
+		m.SetMsgId(dBuf.Int())
+		m.SetAction(dBuf.String())
+		m.SetSurface(dBuf.String())
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetRecommendationId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetRecommendationRank(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetRecommendationRole(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.SetKind(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 4)) != 0 {
+			m.SetDurationMs(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 5)) != 0 {
+			m.SetEventTime(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 6)) != 0 {
+			m.SetRandomId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// VoipModel
+
+func (m *VoipModel) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("VoipModel: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_voipModel:
+		t := m.To_VoipModel()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *VoipModel) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *VoipModel) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x1736aece:
+		m2 := MakeTLVoipModel(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLVoipModel
+
+// To_VoipModel
+func (m *VoipModel) To_VoipModel() *TLVoipModel {
+	m.PredicateName = Predicate_voipModel
+	return &TLVoipModel{
+		Data2: m,
+	}
+}
+
+// MakeTLVoipModel
+func MakeTLVoipModel(data2 *VoipModel) *TLVoipModel {
+	if data2 == nil {
+		return &TLVoipModel{Data2: &VoipModel{
+			PredicateName: Predicate_voipModel,
+		}}
+	} else {
+		data2.PredicateName = Predicate_voipModel
+		return &TLVoipModel{Data2: data2}
+	}
+}
+
+func (m *TLVoipModel) To_VoipModel() *VoipModel {
+	m.Data2.PredicateName = Predicate_voipModel
+	return m.Data2
+}
+
+func (m *TLVoipModel) SetDocument(v *Document) { m.Data2.Document = v }
+func (m *TLVoipModel) GetDocument() *Document  { return m.Data2.Document }
+
+func (m *TLVoipModel) SetVersion(v int32) { m.Data2.Version = v }
+func (m *TLVoipModel) GetVersion() int32  { return m.Data2.Version }
+
+func (m *TLVoipModel) GetPredicateName() string {
+	return Predicate_voipModel
+}
+
+func (m *TLVoipModel) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_voipModel, int(layer))
+	switch uint32(clazzId) {
+	case 0x1736aece:
+		x.UInt(0x1736aece)
+
+		if err := m.GetDocument().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(m.GetVersion())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_voipModel, layer)
+	}
+}
+
+func (m *TLVoipModel) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLVoipModel) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x1736aece:
+		m0 := &Document{}
+		m0.Decode(dBuf)
+		m.SetDocument(m0)
+		m.SetVersion(dBuf.Int())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+// TLMessagesReportFeedEvents
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLMessagesReportFeedEvents) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xe4a2d5d0:
+		x.UInt(0xe4a2d5d0)
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list0 := m.GetEvents()
+			x.Int(int32(len(list0)))
+			for _, v := range list0 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLMessagesReportFeedEvents) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessagesReportFeedEvents) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xe4a2d5d0:
+		c0 := dBuf.Int()
+		if c0 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 0, c0)
+			return dBuf.GetError()
+		}
+		l0 := dBuf.Int()
+		if dBuf.vectorTooLong(l0, unsafe.Sizeof(InputFeedEvent{})) || l0 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l0)
+		}
+		v0 := make([]*InputFeedEvent, l0)
+		for i := int32(0); i < l0 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v0[i] = &InputFeedEvent{}
+			v0[i].Decode(dBuf)
+		}
+		m.Events = v0
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLMessagesReportNotSpam
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLMessagesReportNotSpam) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xcbc097bb:
+		x.UInt(0xcbc097bb)
+
+		if err := m.GetPeer().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLMessagesReportNotSpam) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessagesReportNotSpam) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xcbc097bb:
+		m0 := &InputPeer{}
+		m0.Decode(dBuf)
+		m.Peer = m0
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// Vector_VoipModel
+// /////////////////////////////////////////////////////////////////////////////
+func (m *Vector_VoipModel) Encode(x *EncodeBuf, layer int32) error {
+	x.Int(int32(CRC32_vector))
+	x.Int(int32(len(m.Datas)))
+	for _, v := range m.Datas {
+		if err := v.Encode(x, layer); err != nil { // pluma: never send a partial vector
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Vector_VoipModel) Decode(dBuf *DecodeBuf) error {
+	dBuf.Int()
+	l := dBuf.Int()
+	if dBuf.vectorTooLong(l, unsafe.Sizeof(VoipModel{})) || l > maxVectorLen { // pluma: bound the length by the remaining input and budget
+		return fmt.Errorf("invalid vector length: %d", l)
+	}
+	m.Datas = make([]*VoipModel, l)
+	for i := int32(0); i < l && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+		m.Datas[i] = new(VoipModel)
+		m.Datas[i].Decode(dBuf)
+	}
+
+	return dBuf.GetError()
+}
+
+func (m *Vector_VoipModel) CalcByteSize(layer int32) int {
+	return 0
+}
+
+// TLMessagesGetVoipModels
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLMessagesGetVoipModels) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x208de40b:
+		x.UInt(0x208de40b)
+
+		x.Int(m.GetVersion())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLMessagesGetVoipModels) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessagesGetVoipModels) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x208de40b:
+		m.Version = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLChannelsJoinChannel
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLChannelsJoinChannel) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x416cb50c:
+		x.UInt(0x416cb50c)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetForNews() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if err := m.GetChannel().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLChannelsJoinChannel) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLChannelsJoinChannel) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x416cb50c:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.ForNews = true
+		}
+		m2 := &InputChannel{}
+		m2.Decode(dBuf)
+		m.Channel = m2
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLChannelsEditChannelNews
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLChannelsEditChannelNews) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xd704f985:
+		x.UInt(0xd704f985)
+
+		if err := m.GetChannel().Encode(x, layer); err != nil {
+			return err
+		}
+		if err := m.GetNews().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLChannelsEditChannelNews) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLChannelsEditChannelNews) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xd704f985:
+		m0 := &InputChannel{}
+		m0.Decode(dBuf)
+		m.Channel = m0
+		m1 := &Bool{}
+		m1.Decode(dBuf)
+		m.News = m1
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLBotsSetBotSettings
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLBotsSetBotSettings) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x7cc0c0ca:
+		x.UInt(0x7cc0c0ca)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetBot() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetInlineMode() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetInlinePlaceholder() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetInlineGeo() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetInlineFeedback() != nil {
+				flags |= 1 << 4
+			}
+			if m.GetNochats() != nil {
+				flags |= 1 << 5
+			}
+			if m.GetChatHistory() != nil {
+				flags |= 1 << 6
+			}
+			if m.GetBusiness() != nil {
+				flags |= 1 << 7
+			}
+			if m.GetCanManageBots() != nil {
+				flags |= 1 << 8
+			}
+			if m.GetGuestchat() != nil {
+				flags |= 1 << 9
+			}
+			if m.GetGuard() != nil {
+				flags |= 1 << 10
+			}
+			if m.GetForumView() != nil {
+				flags |= 1 << 11
+			}
+			if m.GetForumCanManageTopics() != nil {
+				flags |= 1 << 12
+			}
+			if m.GetForumSidebar() != nil {
+				flags |= 1 << 13
+			}
+			if m.GetBotToBotCommunicationMode() != nil {
+				flags |= 1 << 14
+			}
+			if m.GetCallbackMode() != nil {
+				flags |= 1 << 15
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetBot() != nil {
+			if err := m.GetBot().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetInlineMode() != nil {
+			if err := m.GetInlineMode().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetInlinePlaceholder() != nil {
+			x.String(m.GetInlinePlaceholder().Value)
+		}
+
+		if m.GetInlineGeo() != nil {
+			if err := m.GetInlineGeo().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetInlineFeedback() != nil {
+			x.Int(m.GetInlineFeedback().Value)
+		}
+
+		if m.GetNochats() != nil {
+			if err := m.GetNochats().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetChatHistory() != nil {
+			if err := m.GetChatHistory().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBusiness() != nil {
+			if err := m.GetBusiness().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetCanManageBots() != nil {
+			if err := m.GetCanManageBots().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetGuestchat() != nil {
+			if err := m.GetGuestchat().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetGuard() != nil {
+			if err := m.GetGuard().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetForumView() != nil {
+			if err := m.GetForumView().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetForumCanManageTopics() != nil {
+			if err := m.GetForumCanManageTopics().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetForumSidebar() != nil {
+			if err := m.GetForumSidebar().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetBotToBotCommunicationMode() != nil {
+			if err := m.GetBotToBotCommunicationMode().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetCallbackMode() != nil {
+			x.String(m.GetCallbackMode().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLBotsSetBotSettings) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLBotsSetBotSettings) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x7cc0c0ca:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m1 := &InputUser{}
+			m1.Decode(dBuf)
+			m.Bot = m1
+		}
+		if (flags & (1 << 1)) != 0 {
+			m2 := &Bool{}
+			m2.Decode(dBuf)
+			m.InlineMode = m2
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.InlinePlaceholder = &wrapperspb.StringValue{Value: dBuf.String()}
+		}
+		if (flags & (1 << 3)) != 0 {
+			m4 := &Bool{}
+			m4.Decode(dBuf)
+			m.InlineGeo = m4
+		}
+		if (flags & (1 << 4)) != 0 {
+			m.InlineFeedback = &wrapperspb.Int32Value{Value: dBuf.Int()}
+		}
+		if (flags & (1 << 5)) != 0 {
+			m6 := &Bool{}
+			m6.Decode(dBuf)
+			m.Nochats = m6
+		}
+		if (flags & (1 << 6)) != 0 {
+			m7 := &Bool{}
+			m7.Decode(dBuf)
+			m.ChatHistory = m7
+		}
+		if (flags & (1 << 7)) != 0 {
+			m8 := &Bool{}
+			m8.Decode(dBuf)
+			m.Business = m8
+		}
+		if (flags & (1 << 8)) != 0 {
+			m9 := &Bool{}
+			m9.Decode(dBuf)
+			m.CanManageBots = m9
+		}
+		if (flags & (1 << 9)) != 0 {
+			m10 := &Bool{}
+			m10.Decode(dBuf)
+			m.Guestchat = m10
+		}
+		if (flags & (1 << 10)) != 0 {
+			m11 := &Bool{}
+			m11.Decode(dBuf)
+			m.Guard = m11
+		}
+		if (flags & (1 << 11)) != 0 {
+			m12 := &Bool{}
+			m12.Decode(dBuf)
+			m.ForumView = m12
+		}
+		if (flags & (1 << 12)) != 0 {
+			m13 := &Bool{}
+			m13.Decode(dBuf)
+			m.ForumCanManageTopics = m13
+		}
+		if (flags & (1 << 13)) != 0 {
+			m14 := &Bool{}
+			m14.Decode(dBuf)
+			m.ForumSidebar = m14
+		}
+		if (flags & (1 << 14)) != 0 {
+			m15 := &Bool{}
+			m15.Decode(dBuf)
+			m.BotToBotCommunicationMode = m15
+		}
+		if (flags & (1 << 15)) != 0 {
+			m.CallbackMode = &wrapperspb.StringValue{Value: dBuf.String()}
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLBotsGetProfileWidgetQueryAnswer
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLBotsGetProfileWidgetQueryAnswer) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x85748074:
+		x.UInt(0x85748074)
+
+		if err := m.GetBot().Encode(x, layer); err != nil {
+			return err
+		}
+		if err := m.GetQueryType().Encode(x, layer); err != nil {
+			return err
+		}
+		x.StringBytes(m.GetData())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLBotsGetProfileWidgetQueryAnswer) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLBotsGetProfileWidgetQueryAnswer) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x85748074:
+		m0 := &InputUser{}
+		m0.Decode(dBuf)
+		m.Bot = m0
+		m1 := &WidgetQueryType{}
+		m1.Decode(dBuf)
+		m.QueryType = m1
+		m.Data = dBuf.StringBytes()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLBotsEditProfileWidgetData
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLBotsEditProfileWidgetData) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x35ff9572:
+		x.UInt(0x35ff9572)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCacheTime() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetCacheTime() != nil {
+			x.Int(m.GetCacheTime().Value)
+		}
+
+		x.String(m.GetPublicData())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLBotsEditProfileWidgetData) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLBotsEditProfileWidgetData) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x35ff9572:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.CacheTime = &wrapperspb.Int32Value{Value: dBuf.Int()}
+		}
+		m.PublicData = dBuf.String()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLBotsEditProfileWidgetChatData
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLBotsEditProfileWidgetChatData) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xfcc22359:
+		x.UInt(0xfcc22359)
+
+		if err := m.GetUserId().Encode(x, layer); err != nil {
+			return err
+		}
+		x.String(m.GetChatData())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLBotsEditProfileWidgetChatData) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLBotsEditProfileWidgetChatData) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xfcc22359:
+		m0 := &InputUser{}
+		m0.Decode(dBuf)
+		m.UserId = m0
+		m.ChatData = dBuf.String()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLBotsGetProfileWidgetPublicData
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLBotsGetProfileWidgetPublicData) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x72a0d773:
+		x.UInt(0x72a0d773)
+
+		if err := m.GetBot().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLBotsGetProfileWidgetPublicData) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLBotsGetProfileWidgetPublicData) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x72a0d773:
+		m0 := &InputUser{}
+		m0.Decode(dBuf)
+		m.Bot = m0
+		m.Hash = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPaymentsGetResaleStarGiftsMerged
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPaymentsGetResaleStarGiftsMerged) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x6d2df2ad:
+		x.UInt(0x6d2df2ad)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetSortByPrice() == true {
+				flags |= 1 << 1
+			}
+			if m.GetSortByNum() == true {
+				flags |= 1 << 2
+			}
+			if m.GetSortDesc() == true {
+				flags |= 1 << 4
+			}
+			if m.GetStarsOnly() == true {
+				flags |= 1 << 5
+			}
+			if m.GetTonOnly() == true {
+				flags |= 1 << 6
+			}
+			if m.GetAttributesHash() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetAttributes() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetQuery() != nil {
+				flags |= 1 << 7
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetAttributesHash() != nil {
+			x.Long(m.GetAttributesHash().Value)
+		}
+
+		x.VectorLong(m.GetGiftIds())
+		if m.GetAttributes() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list8 := m.GetAttributes()
+				x.Int(int32(len(list8)))
+				for _, v := range list8 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		if m.GetQuery() != nil {
+			x.String(m.GetQuery().Value)
+		}
+
+		x.String(m.GetOffset())
+		x.Int(m.GetLimit())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPaymentsGetResaleStarGiftsMerged) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPaymentsGetResaleStarGiftsMerged) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x6d2df2ad:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 1)) != 0 {
+			m.SortByPrice = true
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SortByNum = true
+		}
+		if (flags & (1 << 4)) != 0 {
+			m.SortDesc = true
+		}
+		if (flags & (1 << 5)) != 0 {
+			m.StarsOnly = true
+		}
+		if (flags & (1 << 6)) != 0 {
+			m.TonOnly = true
+		}
+		if (flags & (1 << 0)) != 0 {
+			m.AttributesHash = &wrapperspb.Int64Value{Value: dBuf.Long()}
+		}
+		m.GiftIds = dBuf.VectorLong()
+		if (flags & (1 << 3)) != 0 {
+			c8 := dBuf.Int()
+			if c8 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 8, c8)
+				return dBuf.GetError()
+			}
+			l8 := dBuf.Int()
+			if dBuf.vectorTooLong(l8, unsafe.Sizeof(StarGiftAttributeId{})) || l8 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l8)
+			}
+			v8 := make([]*StarGiftAttributeId, l8)
+			for i := int32(0); i < l8 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v8[i] = &StarGiftAttributeId{}
+				v8[i].Decode(dBuf)
+			}
+			m.Attributes = v8
+		}
+		if (flags & (1 << 7)) != 0 {
+			m.Query = &wrapperspb.StringValue{Value: dBuf.String()}
+		}
+		m.Offset = dBuf.String()
+		m.Limit = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLFeedGetFeed
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLFeedGetFeed) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x7e76d7d3:
+		x.UInt(0x7e76d7d3)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetOffsetToMaxRead() == true {
+				flags |= 1 << 3
+			}
+			if m.GetOffsetPosition() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetMaxPosition() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetMinPosition() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(m.GetFilterId())
+		if m.GetOffsetPosition() != nil {
+			if err := m.GetOffsetPosition().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.Int(m.GetAddOffset())
+		x.Int(m.GetLimit())
+		if m.GetMaxPosition() != nil {
+			if err := m.GetMaxPosition().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		if m.GetMinPosition() != nil {
+			if err := m.GetMinPosition().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLFeedGetFeed) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedGetFeed) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x7e76d7d3:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 3)) != 0 {
+			m.OffsetToMaxRead = true
+		}
+		m.FilterId = dBuf.Int()
+		if (flags & (1 << 0)) != 0 {
+			m3 := &FeedPosition{}
+			m3.Decode(dBuf)
+			m.OffsetPosition = m3
+		}
+		m.AddOffset = dBuf.Int()
+		m.Limit = dBuf.Int()
+		if (flags & (1 << 1)) != 0 {
+			m6 := &FeedPosition{}
+			m6.Decode(dBuf)
+			m.MaxPosition = m6
+		}
+		if (flags & (1 << 2)) != 0 {
+			m7 := &FeedPosition{}
+			m7.Decode(dBuf)
+			m.MinPosition = m7
+		}
+		m.Hash = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLFeedReadFeed
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLFeedReadFeed) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xb436c1ff:
+		x.UInt(0xb436c1ff)
+
+		x.Int(m.GetFilterId())
+		if err := m.GetMaxPosition().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLFeedReadFeed) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedReadFeed) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xb436c1ff:
+		m.FilterId = dBuf.Int()
+		m1 := &FeedPosition{}
+		m1.Decode(dBuf)
+		m.MaxPosition = m1
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLFeedGetForYou
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLFeedGetForYou) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x33b8e5eb:
+		x.UInt(0x33b8e5eb)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetRefresh() == true {
+				flags |= 1 << 1
+			}
+			if m.GetQuery() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetQuery() != nil {
+			x.String(m.GetQuery().Value)
+		}
+
+		x.Int(m.GetLimit())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLFeedGetForYou) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedGetForYou) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x33b8e5eb:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 1)) != 0 {
+			m.Refresh = true
+		}
+		if (flags & (1 << 0)) != 0 {
+			m.Query = &wrapperspb.StringValue{Value: dBuf.String()}
+		}
+		m.Limit = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLFeedGetInterestCategories
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLFeedGetInterestCategories) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xba7a1dba:
+		x.UInt(0xba7a1dba)
+
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLFeedGetInterestCategories) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedGetInterestCategories) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xba7a1dba:
+		m.Hash = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLFeedSetInterestCategories
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLFeedSetInterestCategories) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x9f2958dc:
+		x.UInt(0x9f2958dc)
+
+		x.VectorInt(m.GetCategoryIds())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLFeedSetInterestCategories) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedSetInterestCategories) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x9f2958dc:
+		m.CategoryIds = dBuf.VectorInt()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLFeedLikePost
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLFeedLikePost) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x1b4b627e:
+		x.UInt(0x1b4b627e)
+
+		if err := m.GetPeer().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(m.GetMsgId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLFeedLikePost) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedLikePost) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x1b4b627e:
+		m0 := &InputPeer{}
+		m0.Decode(dBuf)
+		m.Peer = m0
+		m.MsgId = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLFeedDislikePost
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLFeedDislikePost) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x4d70175c:
+		x.UInt(0x4d70175c)
+
+		if err := m.GetPeer().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(m.GetMsgId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLFeedDislikePost) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedDislikePost) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x4d70175c:
+		m0 := &InputPeer{}
+		m0.Decode(dBuf)
+		m.Peer = m0
+		m.MsgId = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletTransactionPeerStaking
+
+// To_WalletTransactionPeerStaking
+func (m *WalletTransactionPeer) To_WalletTransactionPeerStaking() *TLWalletTransactionPeerStaking {
+	m.PredicateName = Predicate_walletTransactionPeerStaking
+	return &TLWalletTransactionPeerStaking{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletTransactionPeerStaking
+func MakeTLWalletTransactionPeerStaking(data2 *WalletTransactionPeer) *TLWalletTransactionPeerStaking {
+	if data2 == nil {
+		return &TLWalletTransactionPeerStaking{Data2: &WalletTransactionPeer{
+			PredicateName: Predicate_walletTransactionPeerStaking,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletTransactionPeerStaking
+		return &TLWalletTransactionPeerStaking{Data2: data2}
+	}
+}
+
+func (m *TLWalletTransactionPeerStaking) To_WalletTransactionPeer() *WalletTransactionPeer {
+	m.Data2.PredicateName = Predicate_walletTransactionPeerStaking
+	return m.Data2
+}
+
+func (m *TLWalletTransactionPeerStaking) SetAction_WALLETSTAKINGACTION(v *WalletStakingAction) {
+	m.Data2.Action_WALLETSTAKINGACTION = v
+}
+func (m *TLWalletTransactionPeerStaking) GetAction_WALLETSTAKINGACTION() *WalletStakingAction {
+	return m.Data2.Action_WALLETSTAKINGACTION
+}
+
+func (m *TLWalletTransactionPeerStaking) GetPredicateName() string {
+	return Predicate_walletTransactionPeerStaking
+}
+
+func (m *TLWalletTransactionPeerStaking) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletTransactionPeerStaking, int(layer))
+	switch uint32(clazzId) {
+	case 0x9f7783f7:
+		x.UInt(0x9f7783f7)
+
+		if err := m.GetAction_WALLETSTAKINGACTION().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletTransactionPeerStaking, layer)
+	}
+}
+
+func (m *TLWalletTransactionPeerStaking) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletTransactionPeerStaking) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x9f7783f7:
+		m0 := &WalletStakingAction{}
+		m0.Decode(dBuf)
+		m.SetAction_WALLETSTAKINGACTION(m0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Wallet_StakingInfo
+
+func (m *Wallet_StakingInfo) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Wallet_StakingInfo: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_walletStakingInfo:
+		t := m.To_WalletStakingInfo()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Wallet_StakingInfo) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Wallet_StakingInfo) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x77f36bf3:
+		m2 := MakeTLWalletStakingInfo(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletStakingInfo
+
+// To_WalletStakingInfo
+func (m *Wallet_StakingInfo) To_WalletStakingInfo() *TLWalletStakingInfo {
+	m.PredicateName = Predicate_walletStakingInfo
+	return &TLWalletStakingInfo{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletStakingInfo
+func MakeTLWalletStakingInfo(data2 *Wallet_StakingInfo) *TLWalletStakingInfo {
+	if data2 == nil {
+		return &TLWalletStakingInfo{Data2: &Wallet_StakingInfo{
+			PredicateName: Predicate_walletStakingInfo,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletStakingInfo
+		return &TLWalletStakingInfo{Data2: data2}
+	}
+}
+
+func (m *TLWalletStakingInfo) To_Wallet_StakingInfo() *Wallet_StakingInfo {
+	m.Data2.PredicateName = Predicate_walletStakingInfo
+	return m.Data2
+}
+
+func (m *TLWalletStakingInfo) SetApr(v float64) { m.Data2.Apr = v }
+func (m *TLWalletStakingInfo) GetApr() float64  { return m.Data2.Apr }
+
+func (m *TLWalletStakingInfo) SetAvailable(v int64) { m.Data2.Available = v }
+func (m *TLWalletStakingInfo) GetAvailable() int64  { return m.Data2.Available }
+
+func (m *TLWalletStakingInfo) SetDepositsClosed(v bool) { m.Data2.DepositsClosed = v }
+func (m *TLWalletStakingInfo) GetDepositsClosed() bool  { return m.Data2.DepositsClosed }
+
+func (m *TLWalletStakingInfo) SetHalted(v bool) { m.Data2.Halted = v }
+func (m *TLWalletStakingInfo) GetHalted() bool  { return m.Data2.Halted }
+
+func (m *TLWalletStakingInfo) SetPendingTon(v int64) { m.Data2.PendingTon = v }
+func (m *TLWalletStakingInfo) GetPendingTon() int64  { return m.Data2.PendingTon }
+
+func (m *TLWalletStakingInfo) SetRoundClosesAt(v int32) { m.Data2.RoundClosesAt = v }
+func (m *TLWalletStakingInfo) GetRoundClosesAt() int32  { return m.Data2.RoundClosesAt }
+
+func (m *TLWalletStakingInfo) SetStaked(v int64) { m.Data2.Staked = v }
+func (m *TLWalletStakingInfo) GetStaked() int64  { return m.Data2.Staked }
+
+func (m *TLWalletStakingInfo) GetPredicateName() string {
+	return Predicate_walletStakingInfo
+}
+
+func (m *TLWalletStakingInfo) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletStakingInfo, int(layer))
+	switch uint32(clazzId) {
+	case 0x77f36bf3:
+		x.UInt(0x77f36bf3)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetHalted() == true {
+				flags |= 1 << 0
+			}
+			if m.GetDepositsClosed() == true {
+				flags |= 1 << 1
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Double(m.GetApr())
+		x.Long(m.GetStaked())
+		x.Long(m.GetAvailable())
+		x.Long(m.GetPendingTon())
+		x.Int(m.GetRoundClosesAt())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletStakingInfo, layer)
+	}
+}
+
+func (m *TLWalletStakingInfo) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletStakingInfo) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x77f36bf3:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetHalted(true)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetDepositsClosed(true)
+		}
+		m.SetApr(dBuf.Double())
+		m.SetStaked(dBuf.Long())
+		m.SetAvailable(dBuf.Long())
+		m.SetPendingTon(dBuf.Long())
+		m.SetRoundClosesAt(dBuf.Int())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Wallet_StakingPrepared
+
+func (m *Wallet_StakingPrepared) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("Wallet_StakingPrepared: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_walletStakingPrepared:
+		t := m.To_WalletStakingPrepared()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *Wallet_StakingPrepared) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *Wallet_StakingPrepared) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x3ea23faf:
+		m2 := MakeTLWalletStakingPrepared(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletStakingPrepared
+
+// To_WalletStakingPrepared
+func (m *Wallet_StakingPrepared) To_WalletStakingPrepared() *TLWalletStakingPrepared {
+	m.PredicateName = Predicate_walletStakingPrepared
+	return &TLWalletStakingPrepared{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletStakingPrepared
+func MakeTLWalletStakingPrepared(data2 *Wallet_StakingPrepared) *TLWalletStakingPrepared {
+	if data2 == nil {
+		return &TLWalletStakingPrepared{Data2: &Wallet_StakingPrepared{
+			PredicateName: Predicate_walletStakingPrepared,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletStakingPrepared
+		return &TLWalletStakingPrepared{Data2: data2}
+	}
+}
+
+func (m *TLWalletStakingPrepared) To_Wallet_StakingPrepared() *Wallet_StakingPrepared {
+	m.Data2.PredicateName = Predicate_walletStakingPrepared
+	return m.Data2
+}
+
+func (m *TLWalletStakingPrepared) SetBody(v []byte) { m.Data2.Body = v }
+func (m *TLWalletStakingPrepared) GetBody() []byte  { return m.Data2.Body }
+
+func (m *TLWalletStakingPrepared) SetDestination(v string) { m.Data2.Destination = v }
+func (m *TLWalletStakingPrepared) GetDestination() string  { return m.Data2.Destination }
+
+func (m *TLWalletStakingPrepared) SetValue(v int64) { m.Data2.Value = v }
+func (m *TLWalletStakingPrepared) GetValue() int64  { return m.Data2.Value }
+
+func (m *TLWalletStakingPrepared) GetPredicateName() string {
+	return Predicate_walletStakingPrepared
+}
+
+func (m *TLWalletStakingPrepared) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletStakingPrepared, int(layer))
+	switch uint32(clazzId) {
+	case 0x3ea23faf:
+		x.UInt(0x3ea23faf)
+
+		x.String(m.GetDestination())
+		x.Long(m.GetValue())
+		x.StringBytes(m.GetBody())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletStakingPrepared, layer)
+	}
+}
+
+func (m *TLWalletStakingPrepared) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletStakingPrepared) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x3ea23faf:
+		m.SetDestination(dBuf.String())
+		m.SetValue(dBuf.Long())
+		m.SetBody(dBuf.StringBytes())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// WalletStakingAction
+
+func (m *WalletStakingAction) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("WalletStakingAction: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_walletStakingActionDeposit:
+		t := m.To_WalletStakingActionDeposit()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletStakingActionWithdraw:
+		t := m.To_WalletStakingActionWithdraw()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_walletStakingActionWithdrawPending:
+		t := m.To_WalletStakingActionWithdrawPending()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *WalletStakingAction) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *WalletStakingAction) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x55b9ed3b:
+		m2 := MakeTLWalletStakingActionDeposit(m)
+		m2.Decode(dBuf)
+	case 0xf18bd73:
+		m2 := MakeTLWalletStakingActionWithdraw(m)
+		m2.Decode(dBuf)
+	case 0x34e46ca8:
+		m2 := MakeTLWalletStakingActionWithdrawPending(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletStakingActionDeposit
+
+// To_WalletStakingActionDeposit
+func (m *WalletStakingAction) To_WalletStakingActionDeposit() *TLWalletStakingActionDeposit {
+	m.PredicateName = Predicate_walletStakingActionDeposit
+	return &TLWalletStakingActionDeposit{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletStakingActionDeposit
+func MakeTLWalletStakingActionDeposit(data2 *WalletStakingAction) *TLWalletStakingActionDeposit {
+	if data2 == nil {
+		return &TLWalletStakingActionDeposit{Data2: &WalletStakingAction{
+			PredicateName: Predicate_walletStakingActionDeposit,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletStakingActionDeposit
+		return &TLWalletStakingActionDeposit{Data2: data2}
+	}
+}
+
+func (m *TLWalletStakingActionDeposit) To_WalletStakingAction() *WalletStakingAction {
+	m.Data2.PredicateName = Predicate_walletStakingActionDeposit
+	return m.Data2
+}
+
+func (m *TLWalletStakingActionDeposit) GetPredicateName() string {
+	return Predicate_walletStakingActionDeposit
+}
+
+func (m *TLWalletStakingActionDeposit) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletStakingActionDeposit, int(layer))
+	switch uint32(clazzId) {
+	case 0x55b9ed3b:
+		x.UInt(0x55b9ed3b)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletStakingActionDeposit, layer)
+	}
+}
+
+func (m *TLWalletStakingActionDeposit) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletStakingActionDeposit) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x55b9ed3b:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletStakingActionWithdraw
+
+// To_WalletStakingActionWithdraw
+func (m *WalletStakingAction) To_WalletStakingActionWithdraw() *TLWalletStakingActionWithdraw {
+	m.PredicateName = Predicate_walletStakingActionWithdraw
+	return &TLWalletStakingActionWithdraw{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletStakingActionWithdraw
+func MakeTLWalletStakingActionWithdraw(data2 *WalletStakingAction) *TLWalletStakingActionWithdraw {
+	if data2 == nil {
+		return &TLWalletStakingActionWithdraw{Data2: &WalletStakingAction{
+			PredicateName: Predicate_walletStakingActionWithdraw,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletStakingActionWithdraw
+		return &TLWalletStakingActionWithdraw{Data2: data2}
+	}
+}
+
+func (m *TLWalletStakingActionWithdraw) To_WalletStakingAction() *WalletStakingAction {
+	m.Data2.PredicateName = Predicate_walletStakingActionWithdraw
+	return m.Data2
+}
+
+func (m *TLWalletStakingActionWithdraw) GetPredicateName() string {
+	return Predicate_walletStakingActionWithdraw
+}
+
+func (m *TLWalletStakingActionWithdraw) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletStakingActionWithdraw, int(layer))
+	switch uint32(clazzId) {
+	case 0xf18bd73:
+		x.UInt(0xf18bd73)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletStakingActionWithdraw, layer)
+	}
+}
+
+func (m *TLWalletStakingActionWithdraw) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletStakingActionWithdraw) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xf18bd73:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLWalletStakingActionWithdrawPending
+
+// To_WalletStakingActionWithdrawPending
+func (m *WalletStakingAction) To_WalletStakingActionWithdrawPending() *TLWalletStakingActionWithdrawPending {
+	m.PredicateName = Predicate_walletStakingActionWithdrawPending
+	return &TLWalletStakingActionWithdrawPending{
+		Data2: m,
+	}
+}
+
+// MakeTLWalletStakingActionWithdrawPending
+func MakeTLWalletStakingActionWithdrawPending(data2 *WalletStakingAction) *TLWalletStakingActionWithdrawPending {
+	if data2 == nil {
+		return &TLWalletStakingActionWithdrawPending{Data2: &WalletStakingAction{
+			PredicateName: Predicate_walletStakingActionWithdrawPending,
+		}}
+	} else {
+		data2.PredicateName = Predicate_walletStakingActionWithdrawPending
+		return &TLWalletStakingActionWithdrawPending{Data2: data2}
+	}
+}
+
+func (m *TLWalletStakingActionWithdrawPending) To_WalletStakingAction() *WalletStakingAction {
+	m.Data2.PredicateName = Predicate_walletStakingActionWithdrawPending
+	return m.Data2
+}
+
+func (m *TLWalletStakingActionWithdrawPending) GetPredicateName() string {
+	return Predicate_walletStakingActionWithdrawPending
+}
+
+func (m *TLWalletStakingActionWithdrawPending) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_walletStakingActionWithdrawPending, int(layer))
+	switch uint32(clazzId) {
+	case 0x34e46ca8:
+		x.UInt(0x34e46ca8)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_walletStakingActionWithdrawPending, layer)
+	}
+}
+
+func (m *TLWalletStakingActionWithdrawPending) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletStakingActionWithdrawPending) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x34e46ca8:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+// TLWalletGetStakingInfo
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLWalletGetStakingInfo) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xa75d90fb:
+		x.UInt(0xa75d90fb)
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLWalletGetStakingInfo) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletGetStakingInfo) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xa75d90fb:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLWalletStake
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLWalletStake) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x321d6b4f:
+		x.UInt(0x321d6b4f)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetStakeAll() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetAmount())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLWalletStake) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletStake) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x321d6b4f:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.StakeAll = true
+		}
+		m.Amount = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLWalletUnstake
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLWalletUnstake) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xf46f432c:
+		x.UInt(0xf46f432c)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetWithdrawAll() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetAmount())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLWalletUnstake) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLWalletUnstake) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xf46f432c:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.WithdrawAll = true
+		}
+		m.Amount = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLFeedGetSponsoredMessages
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLFeedGetSponsoredMessages) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x87af16d4:
+		x.UInt(0x87af16d4)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetForYou() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLFeedGetSponsoredMessages) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLFeedGetSponsoredMessages) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x87af16d4:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.ForYou = true
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}

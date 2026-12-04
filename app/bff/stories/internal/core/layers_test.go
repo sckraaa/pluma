@@ -56,7 +56,7 @@ func TestAnswersEncodeForBothLayers(t *testing.T) {
 	seen := stories.Item(st, stories.Seen{SentReaction: "e❤"})
 	ps := stories.PeerStories(st.Peer, []*stories.Story{st}, 2, func(*stories.Story) stories.Seen { return stories.Seen{} })
 
-	for _, layer := range []int32{228, 233} {
+	for _, layer := range []int32{228, 233, 236} {
 		roundTrip := func(name string, object mtproto.TLObject, into interface {
 			Decode(*mtproto.DecodeBuf) error
 		}) {

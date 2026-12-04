@@ -85,8 +85,8 @@ func TestChannelRecommendations(t *testing.T) {
 	}
 	join := func(u *user, chs ...*mtproto.Chat) {
 		for _, ch := range chs {
-			if _, err := u.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel7F6A1E22{
-				Constructor: u.c.Constructor(mtproto.Predicate_channels_joinChannel7F6A1E22),
+			if _, err := u.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel{
+				Constructor: u.c.Constructor(mtproto.Predicate_channels_joinChannel),
 				Channel:     input(u, ch),
 			}); err != nil {
 				t.Fatalf("channels.joinChannel: %v", err)

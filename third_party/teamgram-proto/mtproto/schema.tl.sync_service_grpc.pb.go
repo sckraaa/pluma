@@ -4436,6 +4436,598 @@ var RPCBotWidgets_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
+	RPCFeed_MessagesReportFeedEvents_FullMethodName  = "/mtproto.RPCFeed/messages_reportFeedEvents"
+	RPCFeed_ChannelsEditChannelNews_FullMethodName   = "/mtproto.RPCFeed/channels_editChannelNews"
+	RPCFeed_FeedGetFeed_FullMethodName               = "/mtproto.RPCFeed/feed_getFeed"
+	RPCFeed_FeedReadFeed_FullMethodName              = "/mtproto.RPCFeed/feed_readFeed"
+	RPCFeed_FeedGetForYou_FullMethodName             = "/mtproto.RPCFeed/feed_getForYou"
+	RPCFeed_FeedGetInterestCategories_FullMethodName = "/mtproto.RPCFeed/feed_getInterestCategories"
+	RPCFeed_FeedSetInterestCategories_FullMethodName = "/mtproto.RPCFeed/feed_setInterestCategories"
+	RPCFeed_FeedLikePost_FullMethodName              = "/mtproto.RPCFeed/feed_likePost"
+	RPCFeed_FeedDislikePost_FullMethodName           = "/mtproto.RPCFeed/feed_dislikePost"
+	RPCFeed_FeedGetSponsoredMessages_FullMethodName  = "/mtproto.RPCFeed/feed_getSponsoredMessages"
+)
+
+// RPCFeedClient is the client API for RPCFeed service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// pluma: task 121. The News feed (layers 235, 236): every method is refused
+// while news_feed of the app config is disabled.
+type RPCFeedClient interface {
+	MessagesReportFeedEvents(ctx context.Context, in *TLMessagesReportFeedEvents, opts ...grpc.CallOption) (*Bool, error)
+	ChannelsEditChannelNews(ctx context.Context, in *TLChannelsEditChannelNews, opts ...grpc.CallOption) (*Updates, error)
+	FeedGetFeed(ctx context.Context, in *TLFeedGetFeed, opts ...grpc.CallOption) (*Feed_FeedMessages, error)
+	FeedReadFeed(ctx context.Context, in *TLFeedReadFeed, opts ...grpc.CallOption) (*Updates, error)
+	FeedGetForYou(ctx context.Context, in *TLFeedGetForYou, opts ...grpc.CallOption) (*Feed_ForYouFeed, error)
+	FeedGetInterestCategories(ctx context.Context, in *TLFeedGetInterestCategories, opts ...grpc.CallOption) (*Feed_InterestCategories, error)
+	FeedSetInterestCategories(ctx context.Context, in *TLFeedSetInterestCategories, opts ...grpc.CallOption) (*Bool, error)
+	FeedLikePost(ctx context.Context, in *TLFeedLikePost, opts ...grpc.CallOption) (*Bool, error)
+	FeedDislikePost(ctx context.Context, in *TLFeedDislikePost, opts ...grpc.CallOption) (*Bool, error)
+	FeedGetSponsoredMessages(ctx context.Context, in *TLFeedGetSponsoredMessages, opts ...grpc.CallOption) (*Messages_SponsoredMessages, error)
+}
+
+type rPCFeedClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewRPCFeedClient(cc grpc.ClientConnInterface) RPCFeedClient {
+	return &rPCFeedClient{cc}
+}
+
+func (c *rPCFeedClient) MessagesReportFeedEvents(ctx context.Context, in *TLMessagesReportFeedEvents, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCFeed_MessagesReportFeedEvents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) ChannelsEditChannelNews(ctx context.Context, in *TLChannelsEditChannelNews, opts ...grpc.CallOption) (*Updates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Updates)
+	err := c.cc.Invoke(ctx, RPCFeed_ChannelsEditChannelNews_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedGetFeed(ctx context.Context, in *TLFeedGetFeed, opts ...grpc.CallOption) (*Feed_FeedMessages, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Feed_FeedMessages)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedGetFeed_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedReadFeed(ctx context.Context, in *TLFeedReadFeed, opts ...grpc.CallOption) (*Updates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Updates)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedReadFeed_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedGetForYou(ctx context.Context, in *TLFeedGetForYou, opts ...grpc.CallOption) (*Feed_ForYouFeed, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Feed_ForYouFeed)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedGetForYou_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedGetInterestCategories(ctx context.Context, in *TLFeedGetInterestCategories, opts ...grpc.CallOption) (*Feed_InterestCategories, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Feed_InterestCategories)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedGetInterestCategories_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedSetInterestCategories(ctx context.Context, in *TLFeedSetInterestCategories, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedSetInterestCategories_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedLikePost(ctx context.Context, in *TLFeedLikePost, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedLikePost_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedDislikePost(ctx context.Context, in *TLFeedDislikePost, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedDislikePost_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedGetSponsoredMessages(ctx context.Context, in *TLFeedGetSponsoredMessages, opts ...grpc.CallOption) (*Messages_SponsoredMessages, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Messages_SponsoredMessages)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedGetSponsoredMessages_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RPCFeedServer is the server API for RPCFeed service.
+// All implementations should embed UnimplementedRPCFeedServer
+// for forward compatibility.
+//
+// pluma: task 121. The News feed (layers 235, 236): every method is refused
+// while news_feed of the app config is disabled.
+type RPCFeedServer interface {
+	MessagesReportFeedEvents(context.Context, *TLMessagesReportFeedEvents) (*Bool, error)
+	ChannelsEditChannelNews(context.Context, *TLChannelsEditChannelNews) (*Updates, error)
+	FeedGetFeed(context.Context, *TLFeedGetFeed) (*Feed_FeedMessages, error)
+	FeedReadFeed(context.Context, *TLFeedReadFeed) (*Updates, error)
+	FeedGetForYou(context.Context, *TLFeedGetForYou) (*Feed_ForYouFeed, error)
+	FeedGetInterestCategories(context.Context, *TLFeedGetInterestCategories) (*Feed_InterestCategories, error)
+	FeedSetInterestCategories(context.Context, *TLFeedSetInterestCategories) (*Bool, error)
+	FeedLikePost(context.Context, *TLFeedLikePost) (*Bool, error)
+	FeedDislikePost(context.Context, *TLFeedDislikePost) (*Bool, error)
+	FeedGetSponsoredMessages(context.Context, *TLFeedGetSponsoredMessages) (*Messages_SponsoredMessages, error)
+}
+
+// UnimplementedRPCFeedServer should be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedRPCFeedServer struct{}
+
+func (UnimplementedRPCFeedServer) MessagesReportFeedEvents(context.Context, *TLMessagesReportFeedEvents) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MessagesReportFeedEvents not implemented")
+}
+func (UnimplementedRPCFeedServer) ChannelsEditChannelNews(context.Context, *TLChannelsEditChannelNews) (*Updates, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ChannelsEditChannelNews not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedGetFeed(context.Context, *TLFeedGetFeed) (*Feed_FeedMessages, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedGetFeed not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedReadFeed(context.Context, *TLFeedReadFeed) (*Updates, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedReadFeed not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedGetForYou(context.Context, *TLFeedGetForYou) (*Feed_ForYouFeed, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedGetForYou not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedGetInterestCategories(context.Context, *TLFeedGetInterestCategories) (*Feed_InterestCategories, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedGetInterestCategories not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedSetInterestCategories(context.Context, *TLFeedSetInterestCategories) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetInterestCategories not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedLikePost(context.Context, *TLFeedLikePost) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedLikePost not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedDislikePost(context.Context, *TLFeedDislikePost) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedDislikePost not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedGetSponsoredMessages(context.Context, *TLFeedGetSponsoredMessages) (*Messages_SponsoredMessages, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedGetSponsoredMessages not implemented")
+}
+func (UnimplementedRPCFeedServer) testEmbeddedByValue() {}
+
+// UnsafeRPCFeedServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to RPCFeedServer will
+// result in compilation errors.
+type UnsafeRPCFeedServer interface {
+	mustEmbedUnimplementedRPCFeedServer()
+}
+
+func RegisterRPCFeedServer(s grpc.ServiceRegistrar, srv RPCFeedServer) {
+	// If the following call pancis, it indicates UnimplementedRPCFeedServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&RPCFeed_ServiceDesc, srv)
+}
+
+func _RPCFeed_MessagesReportFeedEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLMessagesReportFeedEvents)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).MessagesReportFeedEvents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_MessagesReportFeedEvents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).MessagesReportFeedEvents(ctx, req.(*TLMessagesReportFeedEvents))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_ChannelsEditChannelNews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLChannelsEditChannelNews)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).ChannelsEditChannelNews(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_ChannelsEditChannelNews_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).ChannelsEditChannelNews(ctx, req.(*TLChannelsEditChannelNews))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedGetFeed_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedGetFeed)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedGetFeed(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedGetFeed_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedGetFeed(ctx, req.(*TLFeedGetFeed))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedReadFeed_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedReadFeed)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedReadFeed(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedReadFeed_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedReadFeed(ctx, req.(*TLFeedReadFeed))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedGetForYou_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedGetForYou)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedGetForYou(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedGetForYou_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedGetForYou(ctx, req.(*TLFeedGetForYou))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedGetInterestCategories_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedGetInterestCategories)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedGetInterestCategories(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedGetInterestCategories_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedGetInterestCategories(ctx, req.(*TLFeedGetInterestCategories))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedSetInterestCategories_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetInterestCategories)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedSetInterestCategories(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedSetInterestCategories_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedSetInterestCategories(ctx, req.(*TLFeedSetInterestCategories))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedLikePost_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedLikePost)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedLikePost(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedLikePost_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedLikePost(ctx, req.(*TLFeedLikePost))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedDislikePost_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedDislikePost)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedDislikePost(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedDislikePost_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedDislikePost(ctx, req.(*TLFeedDislikePost))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedGetSponsoredMessages_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedGetSponsoredMessages)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedGetSponsoredMessages(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedGetSponsoredMessages_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedGetSponsoredMessages(ctx, req.(*TLFeedGetSponsoredMessages))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// RPCFeed_ServiceDesc is the grpc.ServiceDesc for RPCFeed service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var RPCFeed_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "mtproto.RPCFeed",
+	HandlerType: (*RPCFeedServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "messages_reportFeedEvents",
+			Handler:    _RPCFeed_MessagesReportFeedEvents_Handler,
+		},
+		{
+			MethodName: "channels_editChannelNews",
+			Handler:    _RPCFeed_ChannelsEditChannelNews_Handler,
+		},
+		{
+			MethodName: "feed_getFeed",
+			Handler:    _RPCFeed_FeedGetFeed_Handler,
+		},
+		{
+			MethodName: "feed_readFeed",
+			Handler:    _RPCFeed_FeedReadFeed_Handler,
+		},
+		{
+			MethodName: "feed_getForYou",
+			Handler:    _RPCFeed_FeedGetForYou_Handler,
+		},
+		{
+			MethodName: "feed_getInterestCategories",
+			Handler:    _RPCFeed_FeedGetInterestCategories_Handler,
+		},
+		{
+			MethodName: "feed_setInterestCategories",
+			Handler:    _RPCFeed_FeedSetInterestCategories_Handler,
+		},
+		{
+			MethodName: "feed_likePost",
+			Handler:    _RPCFeed_FeedLikePost_Handler,
+		},
+		{
+			MethodName: "feed_dislikePost",
+			Handler:    _RPCFeed_FeedDislikePost_Handler,
+		},
+		{
+			MethodName: "feed_getSponsoredMessages",
+			Handler:    _RPCFeed_FeedGetSponsoredMessages_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "schema.tl.sync_service.proto",
+}
+
+const (
+	RPCClientModels_MessagesGetTranscriptionModels_FullMethodName = "/mtproto.RPCClientModels/messages_getTranscriptionModels"
+	RPCClientModels_MessagesGetVoipModels_FullMethodName          = "/mtproto.RPCClientModels/messages_getVoipModels"
+)
+
+// RPCClientModelsClient is the client API for RPCClientModels service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// pluma: task 121. The models the clients run themselves: speech recognition
+// and the recovery of lost sound in calls (layers 234, 235).
+type RPCClientModelsClient interface {
+	MessagesGetTranscriptionModels(ctx context.Context, in *TLMessagesGetTranscriptionModels, opts ...grpc.CallOption) (*Vector_TranscriptionModel, error)
+	MessagesGetVoipModels(ctx context.Context, in *TLMessagesGetVoipModels, opts ...grpc.CallOption) (*Vector_VoipModel, error)
+}
+
+type rPCClientModelsClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewRPCClientModelsClient(cc grpc.ClientConnInterface) RPCClientModelsClient {
+	return &rPCClientModelsClient{cc}
+}
+
+func (c *rPCClientModelsClient) MessagesGetTranscriptionModels(ctx context.Context, in *TLMessagesGetTranscriptionModels, opts ...grpc.CallOption) (*Vector_TranscriptionModel, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_TranscriptionModel)
+	err := c.cc.Invoke(ctx, RPCClientModels_MessagesGetTranscriptionModels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCClientModelsClient) MessagesGetVoipModels(ctx context.Context, in *TLMessagesGetVoipModels, opts ...grpc.CallOption) (*Vector_VoipModel, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_VoipModel)
+	err := c.cc.Invoke(ctx, RPCClientModels_MessagesGetVoipModels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RPCClientModelsServer is the server API for RPCClientModels service.
+// All implementations should embed UnimplementedRPCClientModelsServer
+// for forward compatibility.
+//
+// pluma: task 121. The models the clients run themselves: speech recognition
+// and the recovery of lost sound in calls (layers 234, 235).
+type RPCClientModelsServer interface {
+	MessagesGetTranscriptionModels(context.Context, *TLMessagesGetTranscriptionModels) (*Vector_TranscriptionModel, error)
+	MessagesGetVoipModels(context.Context, *TLMessagesGetVoipModels) (*Vector_VoipModel, error)
+}
+
+// UnimplementedRPCClientModelsServer should be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedRPCClientModelsServer struct{}
+
+func (UnimplementedRPCClientModelsServer) MessagesGetTranscriptionModels(context.Context, *TLMessagesGetTranscriptionModels) (*Vector_TranscriptionModel, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MessagesGetTranscriptionModels not implemented")
+}
+func (UnimplementedRPCClientModelsServer) MessagesGetVoipModels(context.Context, *TLMessagesGetVoipModels) (*Vector_VoipModel, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MessagesGetVoipModels not implemented")
+}
+func (UnimplementedRPCClientModelsServer) testEmbeddedByValue() {}
+
+// UnsafeRPCClientModelsServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to RPCClientModelsServer will
+// result in compilation errors.
+type UnsafeRPCClientModelsServer interface {
+	mustEmbedUnimplementedRPCClientModelsServer()
+}
+
+func RegisterRPCClientModelsServer(s grpc.ServiceRegistrar, srv RPCClientModelsServer) {
+	// If the following call pancis, it indicates UnimplementedRPCClientModelsServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&RPCClientModels_ServiceDesc, srv)
+}
+
+func _RPCClientModels_MessagesGetTranscriptionModels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLMessagesGetTranscriptionModels)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCClientModelsServer).MessagesGetTranscriptionModels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCClientModels_MessagesGetTranscriptionModels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCClientModelsServer).MessagesGetTranscriptionModels(ctx, req.(*TLMessagesGetTranscriptionModels))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCClientModels_MessagesGetVoipModels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLMessagesGetVoipModels)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCClientModelsServer).MessagesGetVoipModels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCClientModels_MessagesGetVoipModels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCClientModelsServer).MessagesGetVoipModels(ctx, req.(*TLMessagesGetVoipModels))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// RPCClientModels_ServiceDesc is the grpc.ServiceDesc for RPCClientModels service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var RPCClientModels_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "mtproto.RPCClientModels",
+	HandlerType: (*RPCClientModelsServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "messages_getTranscriptionModels",
+			Handler:    _RPCClientModels_MessagesGetTranscriptionModels_Handler,
+		},
+		{
+			MethodName: "messages_getVoipModels",
+			Handler:    _RPCClientModels_MessagesGetVoipModels_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "schema.tl.sync_service.proto",
+}
+
+const (
 	RPCBots_BotsSetBotCommands_FullMethodName     = "/mtproto.RPCBots/bots_setBotCommands"
 	RPCBots_BotsResetBotCommands_FullMethodName   = "/mtproto.RPCBots/bots_resetBotCommands"
 	RPCBots_BotsGetBotCommands_FullMethodName     = "/mtproto.RPCBots/bots_getBotCommands"
@@ -6665,6 +7257,7 @@ const (
 	RPCChannels_ChannelsEditTitle_FullMethodName                  = "/mtproto.RPCChannels/channels_editTitle"
 	RPCChannels_ChannelsEditPhoto_FullMethodName                  = "/mtproto.RPCChannels/channels_editPhoto"
 	RPCChannels_ChannelsJoinChannel7F6A1E22_FullMethodName        = "/mtproto.RPCChannels/channels_joinChannel7F6A1E22"
+	RPCChannels_ChannelsJoinChannel_FullMethodName                = "/mtproto.RPCChannels/channels_joinChannel"
 	RPCChannels_ChannelsLeaveChannel_FullMethodName               = "/mtproto.RPCChannels/channels_leaveChannel"
 	RPCChannels_ChannelsInviteToChannelC9E33D54_FullMethodName    = "/mtproto.RPCChannels/channels_inviteToChannelC9E33D54"
 	RPCChannels_ChannelsDeleteChannel_FullMethodName              = "/mtproto.RPCChannels/channels_deleteChannel"
@@ -6708,6 +7301,7 @@ type RPCChannelsClient interface {
 	ChannelsEditTitle(ctx context.Context, in *TLChannelsEditTitle, opts ...grpc.CallOption) (*Updates, error)
 	ChannelsEditPhoto(ctx context.Context, in *TLChannelsEditPhoto, opts ...grpc.CallOption) (*Updates, error)
 	ChannelsJoinChannel7F6A1E22(ctx context.Context, in *TLChannelsJoinChannel7F6A1E22, opts ...grpc.CallOption) (*Messages_ChatInviteJoinResult, error)
+	ChannelsJoinChannel(ctx context.Context, in *TLChannelsJoinChannel, opts ...grpc.CallOption) (*Messages_ChatInviteJoinResult, error)
 	ChannelsLeaveChannel(ctx context.Context, in *TLChannelsLeaveChannel, opts ...grpc.CallOption) (*Updates, error)
 	ChannelsInviteToChannelC9E33D54(ctx context.Context, in *TLChannelsInviteToChannelC9E33D54, opts ...grpc.CallOption) (*Messages_InvitedUsers, error)
 	ChannelsDeleteChannel(ctx context.Context, in *TLChannelsDeleteChannel, opts ...grpc.CallOption) (*Updates, error)
@@ -6866,6 +7460,16 @@ func (c *rPCChannelsClient) ChannelsJoinChannel7F6A1E22(ctx context.Context, in 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Messages_ChatInviteJoinResult)
 	err := c.cc.Invoke(ctx, RPCChannels_ChannelsJoinChannel7F6A1E22_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCChannelsClient) ChannelsJoinChannel(ctx context.Context, in *TLChannelsJoinChannel, opts ...grpc.CallOption) (*Messages_ChatInviteJoinResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Messages_ChatInviteJoinResult)
+	err := c.cc.Invoke(ctx, RPCChannels_ChannelsJoinChannel_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -7129,6 +7733,7 @@ type RPCChannelsServer interface {
 	ChannelsEditTitle(context.Context, *TLChannelsEditTitle) (*Updates, error)
 	ChannelsEditPhoto(context.Context, *TLChannelsEditPhoto) (*Updates, error)
 	ChannelsJoinChannel7F6A1E22(context.Context, *TLChannelsJoinChannel7F6A1E22) (*Messages_ChatInviteJoinResult, error)
+	ChannelsJoinChannel(context.Context, *TLChannelsJoinChannel) (*Messages_ChatInviteJoinResult, error)
 	ChannelsLeaveChannel(context.Context, *TLChannelsLeaveChannel) (*Updates, error)
 	ChannelsInviteToChannelC9E33D54(context.Context, *TLChannelsInviteToChannelC9E33D54) (*Messages_InvitedUsers, error)
 	ChannelsDeleteChannel(context.Context, *TLChannelsDeleteChannel) (*Updates, error)
@@ -7200,6 +7805,9 @@ func (UnimplementedRPCChannelsServer) ChannelsEditPhoto(context.Context, *TLChan
 }
 func (UnimplementedRPCChannelsServer) ChannelsJoinChannel7F6A1E22(context.Context, *TLChannelsJoinChannel7F6A1E22) (*Messages_ChatInviteJoinResult, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChannelsJoinChannel7F6A1E22 not implemented")
+}
+func (UnimplementedRPCChannelsServer) ChannelsJoinChannel(context.Context, *TLChannelsJoinChannel) (*Messages_ChatInviteJoinResult, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ChannelsJoinChannel not implemented")
 }
 func (UnimplementedRPCChannelsServer) ChannelsLeaveChannel(context.Context, *TLChannelsLeaveChannel) (*Updates, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChannelsLeaveChannel not implemented")
@@ -7523,6 +8131,24 @@ func _RPCChannels_ChannelsJoinChannel7F6A1E22_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(RPCChannelsServer).ChannelsJoinChannel7F6A1E22(ctx, req.(*TLChannelsJoinChannel7F6A1E22))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCChannels_ChannelsJoinChannel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLChannelsJoinChannel)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCChannelsServer).ChannelsJoinChannel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCChannels_ChannelsJoinChannel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCChannelsServer).ChannelsJoinChannel(ctx, req.(*TLChannelsJoinChannel))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -8017,6 +8643,10 @@ var RPCChannels_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "channels_joinChannel7F6A1E22",
 			Handler:    _RPCChannels_ChannelsJoinChannel7F6A1E22_Handler,
+		},
+		{
+			MethodName: "channels_joinChannel",
+			Handler:    _RPCChannels_ChannelsJoinChannel_Handler,
 		},
 		{
 			MethodName: "channels_leaveChannel",
@@ -42086,17 +42716,37 @@ var RPCBiz_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	RPCNotServed_MessagesSetShareTheme_FullMethodName             = "/mtproto.RPCNotServed/messages_setShareTheme"
-	RPCNotServed_MessagesGetShareThemeBackdrops_FullMethodName    = "/mtproto.RPCNotServed/messages_getShareThemeBackdrops"
-	RPCNotServed_MessagesTranscribeAudioFile_FullMethodName       = "/mtproto.RPCNotServed/messages_transcribeAudioFile"
-	RPCNotServed_MessagesGetTranscriptionLangs_FullMethodName     = "/mtproto.RPCNotServed/messages_getTranscriptionLangs"
-	RPCNotServed_ContactsExportNoPaidMessagesToken_FullMethodName = "/mtproto.RPCNotServed/contacts_exportNoPaidMessagesToken"
-	RPCNotServed_ContactsImportNoPaidMessagesToken_FullMethodName = "/mtproto.RPCNotServed/contacts_importNoPaidMessagesToken"
-	RPCNotServed_PaymentsWithdrawStarGift_FullMethodName          = "/mtproto.RPCNotServed/payments_withdrawStarGift"
-	RPCNotServed_PaymentsDepositStarGift_FullMethodName           = "/mtproto.RPCNotServed/payments_depositStarGift"
-	RPCNotServed_PaymentsDisplayStarGift_FullMethodName           = "/mtproto.RPCNotServed/payments_displayStarGift"
-	RPCNotServed_PaymentsDeleteStarGift_FullMethodName            = "/mtproto.RPCNotServed/payments_deleteStarGift"
-	RPCNotServed_WalletSetCardStickers_FullMethodName             = "/mtproto.RPCNotServed/wallet_setCardStickers"
+	RPCNotServed_MessagesSetShareTheme_FullMethodName                = "/mtproto.RPCNotServed/messages_setShareTheme"
+	RPCNotServed_MessagesGetShareThemeBackdrops_FullMethodName       = "/mtproto.RPCNotServed/messages_getShareThemeBackdrops"
+	RPCNotServed_MessagesTranscribeAudioFile_FullMethodName          = "/mtproto.RPCNotServed/messages_transcribeAudioFile"
+	RPCNotServed_MessagesGetTranscriptionLangs_FullMethodName        = "/mtproto.RPCNotServed/messages_getTranscriptionLangs"
+	RPCNotServed_ContactsExportNoPaidMessagesToken_FullMethodName    = "/mtproto.RPCNotServed/contacts_exportNoPaidMessagesToken"
+	RPCNotServed_ContactsImportNoPaidMessagesToken_FullMethodName    = "/mtproto.RPCNotServed/contacts_importNoPaidMessagesToken"
+	RPCNotServed_PaymentsWithdrawStarGift_FullMethodName             = "/mtproto.RPCNotServed/payments_withdrawStarGift"
+	RPCNotServed_PaymentsDepositStarGift_FullMethodName              = "/mtproto.RPCNotServed/payments_depositStarGift"
+	RPCNotServed_PaymentsDisplayStarGift_FullMethodName              = "/mtproto.RPCNotServed/payments_displayStarGift"
+	RPCNotServed_PaymentsDeleteStarGift_FullMethodName               = "/mtproto.RPCNotServed/payments_deleteStarGift"
+	RPCNotServed_WalletSetCardStickers_FullMethodName                = "/mtproto.RPCNotServed/wallet_setCardStickers"
+	RPCNotServed_MessagesInviteUsersToBot_FullMethodName             = "/mtproto.RPCNotServed/messages_inviteUsersToBot"
+	RPCNotServed_PaymentsWithdrawStarsRevenueToWallet_FullMethodName = "/mtproto.RPCNotServed/payments_withdrawStarsRevenueToWallet"
+	RPCNotServed_PaymentsBuyStarGiftOnchain_FullMethodName           = "/mtproto.RPCNotServed/payments_buyStarGiftOnchain"
+	RPCNotServed_PaymentsUpdateStarGiftOnchainPrice_FullMethodName   = "/mtproto.RPCNotServed/payments_updateStarGiftOnchainPrice"
+	RPCNotServed_PaymentsCancelStarGiftOnchainSale_FullMethodName    = "/mtproto.RPCNotServed/payments_cancelStarGiftOnchainSale"
+	RPCNotServed_PaymentsSendStarGiftOnchainOffer_FullMethodName     = "/mtproto.RPCNotServed/payments_sendStarGiftOnchainOffer"
+	RPCNotServed_PaymentsAcceptStarGiftOnchainOffer_FullMethodName   = "/mtproto.RPCNotServed/payments_acceptStarGiftOnchainOffer"
+	RPCNotServed_PaymentsDeclineStarGiftOnchainOffer_FullMethodName  = "/mtproto.RPCNotServed/payments_declineStarGiftOnchainOffer"
+	RPCNotServed_PaymentsCancelStarGiftOnchainOffer_FullMethodName   = "/mtproto.RPCNotServed/payments_cancelStarGiftOnchainOffer"
+	RPCNotServed_AicomposeSetChatStyle_FullMethodName                = "/mtproto.RPCNotServed/aicompose_setChatStyle"
+	RPCNotServed_MessagesReportNotSpam_FullMethodName                = "/mtproto.RPCNotServed/messages_reportNotSpam"
+	RPCNotServed_BotsSetBotSettings_FullMethodName                   = "/mtproto.RPCNotServed/bots_setBotSettings"
+	RPCNotServed_BotsGetProfileWidgetQueryAnswer_FullMethodName      = "/mtproto.RPCNotServed/bots_getProfileWidgetQueryAnswer"
+	RPCNotServed_BotsEditProfileWidgetData_FullMethodName            = "/mtproto.RPCNotServed/bots_editProfileWidgetData"
+	RPCNotServed_BotsEditProfileWidgetChatData_FullMethodName        = "/mtproto.RPCNotServed/bots_editProfileWidgetChatData"
+	RPCNotServed_BotsGetProfileWidgetPublicData_FullMethodName       = "/mtproto.RPCNotServed/bots_getProfileWidgetPublicData"
+	RPCNotServed_PaymentsGetResaleStarGiftsMerged_FullMethodName     = "/mtproto.RPCNotServed/payments_getResaleStarGiftsMerged"
+	RPCNotServed_WalletGetStakingInfo_FullMethodName                 = "/mtproto.RPCNotServed/wallet_getStakingInfo"
+	RPCNotServed_WalletStake_FullMethodName                          = "/mtproto.RPCNotServed/wallet_stake"
+	RPCNotServed_WalletUnstake_FullMethodName                        = "/mtproto.RPCNotServed/wallet_unstake"
 )
 
 // RPCNotServedClient is the client API for RPCNotServed service.
@@ -42117,6 +42767,26 @@ type RPCNotServedClient interface {
 	PaymentsDisplayStarGift(ctx context.Context, in *TLPaymentsDisplayStarGift, opts ...grpc.CallOption) (*Bool, error)
 	PaymentsDeleteStarGift(ctx context.Context, in *TLPaymentsDeleteStarGift, opts ...grpc.CallOption) (*Bool, error)
 	WalletSetCardStickers(ctx context.Context, in *TLWalletSetCardStickers, opts ...grpc.CallOption) (*Wallet_Card, error)
+	MessagesInviteUsersToBot(ctx context.Context, in *TLMessagesInviteUsersToBot, opts ...grpc.CallOption) (*Bool, error)
+	PaymentsWithdrawStarsRevenueToWallet(ctx context.Context, in *TLPaymentsWithdrawStarsRevenueToWallet, opts ...grpc.CallOption) (*Bool, error)
+	PaymentsBuyStarGiftOnchain(ctx context.Context, in *TLPaymentsBuyStarGiftOnchain, opts ...grpc.CallOption) (*Payments_StarGiftOnchainSalePayload, error)
+	PaymentsUpdateStarGiftOnchainPrice(ctx context.Context, in *TLPaymentsUpdateStarGiftOnchainPrice, opts ...grpc.CallOption) (*Payments_StarGiftOnchainSalePayload, error)
+	PaymentsCancelStarGiftOnchainSale(ctx context.Context, in *TLPaymentsCancelStarGiftOnchainSale, opts ...grpc.CallOption) (*Payments_StarGiftOnchainSalePayload, error)
+	PaymentsSendStarGiftOnchainOffer(ctx context.Context, in *TLPaymentsSendStarGiftOnchainOffer, opts ...grpc.CallOption) (*Payments_StarGiftOnchainOfferTx, error)
+	PaymentsAcceptStarGiftOnchainOffer(ctx context.Context, in *TLPaymentsAcceptStarGiftOnchainOffer, opts ...grpc.CallOption) (*Payments_StarGiftOnchainOfferTx, error)
+	PaymentsDeclineStarGiftOnchainOffer(ctx context.Context, in *TLPaymentsDeclineStarGiftOnchainOffer, opts ...grpc.CallOption) (*Updates, error)
+	PaymentsCancelStarGiftOnchainOffer(ctx context.Context, in *TLPaymentsCancelStarGiftOnchainOffer, opts ...grpc.CallOption) (*Payments_StarGiftOnchainOfferTx, error)
+	AicomposeSetChatStyle(ctx context.Context, in *TLAicomposeSetChatStyle, opts ...grpc.CallOption) (*Bool, error)
+	MessagesReportNotSpam(ctx context.Context, in *TLMessagesReportNotSpam, opts ...grpc.CallOption) (*Bool, error)
+	BotsSetBotSettings(ctx context.Context, in *TLBotsSetBotSettings, opts ...grpc.CallOption) (*User, error)
+	BotsGetProfileWidgetQueryAnswer(ctx context.Context, in *TLBotsGetProfileWidgetQueryAnswer, opts ...grpc.CallOption) (*Messages_BotWidgetQueryAnswer, error)
+	BotsEditProfileWidgetData(ctx context.Context, in *TLBotsEditProfileWidgetData, opts ...grpc.CallOption) (*Bool, error)
+	BotsEditProfileWidgetChatData(ctx context.Context, in *TLBotsEditProfileWidgetChatData, opts ...grpc.CallOption) (*Bool, error)
+	BotsGetProfileWidgetPublicData(ctx context.Context, in *TLBotsGetProfileWidgetPublicData, opts ...grpc.CallOption) (*Messages_WidgetPublicData, error)
+	PaymentsGetResaleStarGiftsMerged(ctx context.Context, in *TLPaymentsGetResaleStarGiftsMerged, opts ...grpc.CallOption) (*Payments_ResaleStarGifts, error)
+	WalletGetStakingInfo(ctx context.Context, in *TLWalletGetStakingInfo, opts ...grpc.CallOption) (*Wallet_StakingInfo, error)
+	WalletStake(ctx context.Context, in *TLWalletStake, opts ...grpc.CallOption) (*Wallet_StakingPrepared, error)
+	WalletUnstake(ctx context.Context, in *TLWalletUnstake, opts ...grpc.CallOption) (*Wallet_StakingPrepared, error)
 }
 
 type rPCNotServedClient struct {
@@ -42237,6 +42907,206 @@ func (c *rPCNotServedClient) WalletSetCardStickers(ctx context.Context, in *TLWa
 	return out, nil
 }
 
+func (c *rPCNotServedClient) MessagesInviteUsersToBot(ctx context.Context, in *TLMessagesInviteUsersToBot, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCNotServed_MessagesInviteUsersToBot_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsWithdrawStarsRevenueToWallet(ctx context.Context, in *TLPaymentsWithdrawStarsRevenueToWallet, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsWithdrawStarsRevenueToWallet_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsBuyStarGiftOnchain(ctx context.Context, in *TLPaymentsBuyStarGiftOnchain, opts ...grpc.CallOption) (*Payments_StarGiftOnchainSalePayload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Payments_StarGiftOnchainSalePayload)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsBuyStarGiftOnchain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsUpdateStarGiftOnchainPrice(ctx context.Context, in *TLPaymentsUpdateStarGiftOnchainPrice, opts ...grpc.CallOption) (*Payments_StarGiftOnchainSalePayload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Payments_StarGiftOnchainSalePayload)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsUpdateStarGiftOnchainPrice_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsCancelStarGiftOnchainSale(ctx context.Context, in *TLPaymentsCancelStarGiftOnchainSale, opts ...grpc.CallOption) (*Payments_StarGiftOnchainSalePayload, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Payments_StarGiftOnchainSalePayload)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsCancelStarGiftOnchainSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsSendStarGiftOnchainOffer(ctx context.Context, in *TLPaymentsSendStarGiftOnchainOffer, opts ...grpc.CallOption) (*Payments_StarGiftOnchainOfferTx, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Payments_StarGiftOnchainOfferTx)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsSendStarGiftOnchainOffer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsAcceptStarGiftOnchainOffer(ctx context.Context, in *TLPaymentsAcceptStarGiftOnchainOffer, opts ...grpc.CallOption) (*Payments_StarGiftOnchainOfferTx, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Payments_StarGiftOnchainOfferTx)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsAcceptStarGiftOnchainOffer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsDeclineStarGiftOnchainOffer(ctx context.Context, in *TLPaymentsDeclineStarGiftOnchainOffer, opts ...grpc.CallOption) (*Updates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Updates)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsDeclineStarGiftOnchainOffer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsCancelStarGiftOnchainOffer(ctx context.Context, in *TLPaymentsCancelStarGiftOnchainOffer, opts ...grpc.CallOption) (*Payments_StarGiftOnchainOfferTx, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Payments_StarGiftOnchainOfferTx)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsCancelStarGiftOnchainOffer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) AicomposeSetChatStyle(ctx context.Context, in *TLAicomposeSetChatStyle, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCNotServed_AicomposeSetChatStyle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) MessagesReportNotSpam(ctx context.Context, in *TLMessagesReportNotSpam, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCNotServed_MessagesReportNotSpam_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) BotsSetBotSettings(ctx context.Context, in *TLBotsSetBotSettings, opts ...grpc.CallOption) (*User, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(User)
+	err := c.cc.Invoke(ctx, RPCNotServed_BotsSetBotSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) BotsGetProfileWidgetQueryAnswer(ctx context.Context, in *TLBotsGetProfileWidgetQueryAnswer, opts ...grpc.CallOption) (*Messages_BotWidgetQueryAnswer, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Messages_BotWidgetQueryAnswer)
+	err := c.cc.Invoke(ctx, RPCNotServed_BotsGetProfileWidgetQueryAnswer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) BotsEditProfileWidgetData(ctx context.Context, in *TLBotsEditProfileWidgetData, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCNotServed_BotsEditProfileWidgetData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) BotsEditProfileWidgetChatData(ctx context.Context, in *TLBotsEditProfileWidgetChatData, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCNotServed_BotsEditProfileWidgetChatData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) BotsGetProfileWidgetPublicData(ctx context.Context, in *TLBotsGetProfileWidgetPublicData, opts ...grpc.CallOption) (*Messages_WidgetPublicData, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Messages_WidgetPublicData)
+	err := c.cc.Invoke(ctx, RPCNotServed_BotsGetProfileWidgetPublicData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PaymentsGetResaleStarGiftsMerged(ctx context.Context, in *TLPaymentsGetResaleStarGiftsMerged, opts ...grpc.CallOption) (*Payments_ResaleStarGifts, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Payments_ResaleStarGifts)
+	err := c.cc.Invoke(ctx, RPCNotServed_PaymentsGetResaleStarGiftsMerged_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) WalletGetStakingInfo(ctx context.Context, in *TLWalletGetStakingInfo, opts ...grpc.CallOption) (*Wallet_StakingInfo, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Wallet_StakingInfo)
+	err := c.cc.Invoke(ctx, RPCNotServed_WalletGetStakingInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) WalletStake(ctx context.Context, in *TLWalletStake, opts ...grpc.CallOption) (*Wallet_StakingPrepared, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Wallet_StakingPrepared)
+	err := c.cc.Invoke(ctx, RPCNotServed_WalletStake_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) WalletUnstake(ctx context.Context, in *TLWalletUnstake, opts ...grpc.CallOption) (*Wallet_StakingPrepared, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Wallet_StakingPrepared)
+	err := c.cc.Invoke(ctx, RPCNotServed_WalletUnstake_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RPCNotServedServer is the server API for RPCNotServed service.
 // All implementations should embed UnimplementedRPCNotServedServer
 // for forward compatibility.
@@ -42255,6 +43125,26 @@ type RPCNotServedServer interface {
 	PaymentsDisplayStarGift(context.Context, *TLPaymentsDisplayStarGift) (*Bool, error)
 	PaymentsDeleteStarGift(context.Context, *TLPaymentsDeleteStarGift) (*Bool, error)
 	WalletSetCardStickers(context.Context, *TLWalletSetCardStickers) (*Wallet_Card, error)
+	MessagesInviteUsersToBot(context.Context, *TLMessagesInviteUsersToBot) (*Bool, error)
+	PaymentsWithdrawStarsRevenueToWallet(context.Context, *TLPaymentsWithdrawStarsRevenueToWallet) (*Bool, error)
+	PaymentsBuyStarGiftOnchain(context.Context, *TLPaymentsBuyStarGiftOnchain) (*Payments_StarGiftOnchainSalePayload, error)
+	PaymentsUpdateStarGiftOnchainPrice(context.Context, *TLPaymentsUpdateStarGiftOnchainPrice) (*Payments_StarGiftOnchainSalePayload, error)
+	PaymentsCancelStarGiftOnchainSale(context.Context, *TLPaymentsCancelStarGiftOnchainSale) (*Payments_StarGiftOnchainSalePayload, error)
+	PaymentsSendStarGiftOnchainOffer(context.Context, *TLPaymentsSendStarGiftOnchainOffer) (*Payments_StarGiftOnchainOfferTx, error)
+	PaymentsAcceptStarGiftOnchainOffer(context.Context, *TLPaymentsAcceptStarGiftOnchainOffer) (*Payments_StarGiftOnchainOfferTx, error)
+	PaymentsDeclineStarGiftOnchainOffer(context.Context, *TLPaymentsDeclineStarGiftOnchainOffer) (*Updates, error)
+	PaymentsCancelStarGiftOnchainOffer(context.Context, *TLPaymentsCancelStarGiftOnchainOffer) (*Payments_StarGiftOnchainOfferTx, error)
+	AicomposeSetChatStyle(context.Context, *TLAicomposeSetChatStyle) (*Bool, error)
+	MessagesReportNotSpam(context.Context, *TLMessagesReportNotSpam) (*Bool, error)
+	BotsSetBotSettings(context.Context, *TLBotsSetBotSettings) (*User, error)
+	BotsGetProfileWidgetQueryAnswer(context.Context, *TLBotsGetProfileWidgetQueryAnswer) (*Messages_BotWidgetQueryAnswer, error)
+	BotsEditProfileWidgetData(context.Context, *TLBotsEditProfileWidgetData) (*Bool, error)
+	BotsEditProfileWidgetChatData(context.Context, *TLBotsEditProfileWidgetChatData) (*Bool, error)
+	BotsGetProfileWidgetPublicData(context.Context, *TLBotsGetProfileWidgetPublicData) (*Messages_WidgetPublicData, error)
+	PaymentsGetResaleStarGiftsMerged(context.Context, *TLPaymentsGetResaleStarGiftsMerged) (*Payments_ResaleStarGifts, error)
+	WalletGetStakingInfo(context.Context, *TLWalletGetStakingInfo) (*Wallet_StakingInfo, error)
+	WalletStake(context.Context, *TLWalletStake) (*Wallet_StakingPrepared, error)
+	WalletUnstake(context.Context, *TLWalletUnstake) (*Wallet_StakingPrepared, error)
 }
 
 // UnimplementedRPCNotServedServer should be embedded to have
@@ -42296,6 +43186,66 @@ func (UnimplementedRPCNotServedServer) PaymentsDeleteStarGift(context.Context, *
 }
 func (UnimplementedRPCNotServedServer) WalletSetCardStickers(context.Context, *TLWalletSetCardStickers) (*Wallet_Card, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method WalletSetCardStickers not implemented")
+}
+func (UnimplementedRPCNotServedServer) MessagesInviteUsersToBot(context.Context, *TLMessagesInviteUsersToBot) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MessagesInviteUsersToBot not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsWithdrawStarsRevenueToWallet(context.Context, *TLPaymentsWithdrawStarsRevenueToWallet) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsWithdrawStarsRevenueToWallet not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsBuyStarGiftOnchain(context.Context, *TLPaymentsBuyStarGiftOnchain) (*Payments_StarGiftOnchainSalePayload, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsBuyStarGiftOnchain not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsUpdateStarGiftOnchainPrice(context.Context, *TLPaymentsUpdateStarGiftOnchainPrice) (*Payments_StarGiftOnchainSalePayload, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsUpdateStarGiftOnchainPrice not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsCancelStarGiftOnchainSale(context.Context, *TLPaymentsCancelStarGiftOnchainSale) (*Payments_StarGiftOnchainSalePayload, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsCancelStarGiftOnchainSale not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsSendStarGiftOnchainOffer(context.Context, *TLPaymentsSendStarGiftOnchainOffer) (*Payments_StarGiftOnchainOfferTx, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsSendStarGiftOnchainOffer not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsAcceptStarGiftOnchainOffer(context.Context, *TLPaymentsAcceptStarGiftOnchainOffer) (*Payments_StarGiftOnchainOfferTx, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsAcceptStarGiftOnchainOffer not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsDeclineStarGiftOnchainOffer(context.Context, *TLPaymentsDeclineStarGiftOnchainOffer) (*Updates, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsDeclineStarGiftOnchainOffer not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsCancelStarGiftOnchainOffer(context.Context, *TLPaymentsCancelStarGiftOnchainOffer) (*Payments_StarGiftOnchainOfferTx, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsCancelStarGiftOnchainOffer not implemented")
+}
+func (UnimplementedRPCNotServedServer) AicomposeSetChatStyle(context.Context, *TLAicomposeSetChatStyle) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AicomposeSetChatStyle not implemented")
+}
+func (UnimplementedRPCNotServedServer) MessagesReportNotSpam(context.Context, *TLMessagesReportNotSpam) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MessagesReportNotSpam not implemented")
+}
+func (UnimplementedRPCNotServedServer) BotsSetBotSettings(context.Context, *TLBotsSetBotSettings) (*User, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BotsSetBotSettings not implemented")
+}
+func (UnimplementedRPCNotServedServer) BotsGetProfileWidgetQueryAnswer(context.Context, *TLBotsGetProfileWidgetQueryAnswer) (*Messages_BotWidgetQueryAnswer, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BotsGetProfileWidgetQueryAnswer not implemented")
+}
+func (UnimplementedRPCNotServedServer) BotsEditProfileWidgetData(context.Context, *TLBotsEditProfileWidgetData) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BotsEditProfileWidgetData not implemented")
+}
+func (UnimplementedRPCNotServedServer) BotsEditProfileWidgetChatData(context.Context, *TLBotsEditProfileWidgetChatData) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BotsEditProfileWidgetChatData not implemented")
+}
+func (UnimplementedRPCNotServedServer) BotsGetProfileWidgetPublicData(context.Context, *TLBotsGetProfileWidgetPublicData) (*Messages_WidgetPublicData, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BotsGetProfileWidgetPublicData not implemented")
+}
+func (UnimplementedRPCNotServedServer) PaymentsGetResaleStarGiftsMerged(context.Context, *TLPaymentsGetResaleStarGiftsMerged) (*Payments_ResaleStarGifts, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PaymentsGetResaleStarGiftsMerged not implemented")
+}
+func (UnimplementedRPCNotServedServer) WalletGetStakingInfo(context.Context, *TLWalletGetStakingInfo) (*Wallet_StakingInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method WalletGetStakingInfo not implemented")
+}
+func (UnimplementedRPCNotServedServer) WalletStake(context.Context, *TLWalletStake) (*Wallet_StakingPrepared, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method WalletStake not implemented")
+}
+func (UnimplementedRPCNotServedServer) WalletUnstake(context.Context, *TLWalletUnstake) (*Wallet_StakingPrepared, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method WalletUnstake not implemented")
 }
 func (UnimplementedRPCNotServedServer) testEmbeddedByValue() {}
 
@@ -42515,6 +43465,366 @@ func _RPCNotServed_WalletSetCardStickers_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RPCNotServed_MessagesInviteUsersToBot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLMessagesInviteUsersToBot)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).MessagesInviteUsersToBot(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_MessagesInviteUsersToBot_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).MessagesInviteUsersToBot(ctx, req.(*TLMessagesInviteUsersToBot))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsWithdrawStarsRevenueToWallet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsWithdrawStarsRevenueToWallet)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsWithdrawStarsRevenueToWallet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsWithdrawStarsRevenueToWallet_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsWithdrawStarsRevenueToWallet(ctx, req.(*TLPaymentsWithdrawStarsRevenueToWallet))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsBuyStarGiftOnchain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsBuyStarGiftOnchain)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsBuyStarGiftOnchain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsBuyStarGiftOnchain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsBuyStarGiftOnchain(ctx, req.(*TLPaymentsBuyStarGiftOnchain))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsUpdateStarGiftOnchainPrice_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsUpdateStarGiftOnchainPrice)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsUpdateStarGiftOnchainPrice(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsUpdateStarGiftOnchainPrice_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsUpdateStarGiftOnchainPrice(ctx, req.(*TLPaymentsUpdateStarGiftOnchainPrice))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsCancelStarGiftOnchainSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsCancelStarGiftOnchainSale)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsCancelStarGiftOnchainSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsCancelStarGiftOnchainSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsCancelStarGiftOnchainSale(ctx, req.(*TLPaymentsCancelStarGiftOnchainSale))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsSendStarGiftOnchainOffer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsSendStarGiftOnchainOffer)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsSendStarGiftOnchainOffer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsSendStarGiftOnchainOffer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsSendStarGiftOnchainOffer(ctx, req.(*TLPaymentsSendStarGiftOnchainOffer))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsAcceptStarGiftOnchainOffer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsAcceptStarGiftOnchainOffer)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsAcceptStarGiftOnchainOffer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsAcceptStarGiftOnchainOffer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsAcceptStarGiftOnchainOffer(ctx, req.(*TLPaymentsAcceptStarGiftOnchainOffer))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsDeclineStarGiftOnchainOffer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsDeclineStarGiftOnchainOffer)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsDeclineStarGiftOnchainOffer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsDeclineStarGiftOnchainOffer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsDeclineStarGiftOnchainOffer(ctx, req.(*TLPaymentsDeclineStarGiftOnchainOffer))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsCancelStarGiftOnchainOffer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsCancelStarGiftOnchainOffer)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsCancelStarGiftOnchainOffer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsCancelStarGiftOnchainOffer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsCancelStarGiftOnchainOffer(ctx, req.(*TLPaymentsCancelStarGiftOnchainOffer))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_AicomposeSetChatStyle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLAicomposeSetChatStyle)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).AicomposeSetChatStyle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_AicomposeSetChatStyle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).AicomposeSetChatStyle(ctx, req.(*TLAicomposeSetChatStyle))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_MessagesReportNotSpam_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLMessagesReportNotSpam)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).MessagesReportNotSpam(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_MessagesReportNotSpam_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).MessagesReportNotSpam(ctx, req.(*TLMessagesReportNotSpam))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_BotsSetBotSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLBotsSetBotSettings)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).BotsSetBotSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_BotsSetBotSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).BotsSetBotSettings(ctx, req.(*TLBotsSetBotSettings))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_BotsGetProfileWidgetQueryAnswer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLBotsGetProfileWidgetQueryAnswer)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).BotsGetProfileWidgetQueryAnswer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_BotsGetProfileWidgetQueryAnswer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).BotsGetProfileWidgetQueryAnswer(ctx, req.(*TLBotsGetProfileWidgetQueryAnswer))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_BotsEditProfileWidgetData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLBotsEditProfileWidgetData)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).BotsEditProfileWidgetData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_BotsEditProfileWidgetData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).BotsEditProfileWidgetData(ctx, req.(*TLBotsEditProfileWidgetData))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_BotsEditProfileWidgetChatData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLBotsEditProfileWidgetChatData)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).BotsEditProfileWidgetChatData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_BotsEditProfileWidgetChatData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).BotsEditProfileWidgetChatData(ctx, req.(*TLBotsEditProfileWidgetChatData))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_BotsGetProfileWidgetPublicData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLBotsGetProfileWidgetPublicData)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).BotsGetProfileWidgetPublicData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_BotsGetProfileWidgetPublicData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).BotsGetProfileWidgetPublicData(ctx, req.(*TLBotsGetProfileWidgetPublicData))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PaymentsGetResaleStarGiftsMerged_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPaymentsGetResaleStarGiftsMerged)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PaymentsGetResaleStarGiftsMerged(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PaymentsGetResaleStarGiftsMerged_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PaymentsGetResaleStarGiftsMerged(ctx, req.(*TLPaymentsGetResaleStarGiftsMerged))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_WalletGetStakingInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLWalletGetStakingInfo)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).WalletGetStakingInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_WalletGetStakingInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).WalletGetStakingInfo(ctx, req.(*TLWalletGetStakingInfo))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_WalletStake_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLWalletStake)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).WalletStake(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_WalletStake_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).WalletStake(ctx, req.(*TLWalletStake))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_WalletUnstake_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLWalletUnstake)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).WalletUnstake(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_WalletUnstake_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).WalletUnstake(ctx, req.(*TLWalletUnstake))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RPCNotServed_ServiceDesc is the grpc.ServiceDesc for RPCNotServed service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -42565,6 +43875,86 @@ var RPCNotServed_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "wallet_setCardStickers",
 			Handler:    _RPCNotServed_WalletSetCardStickers_Handler,
+		},
+		{
+			MethodName: "messages_inviteUsersToBot",
+			Handler:    _RPCNotServed_MessagesInviteUsersToBot_Handler,
+		},
+		{
+			MethodName: "payments_withdrawStarsRevenueToWallet",
+			Handler:    _RPCNotServed_PaymentsWithdrawStarsRevenueToWallet_Handler,
+		},
+		{
+			MethodName: "payments_buyStarGiftOnchain",
+			Handler:    _RPCNotServed_PaymentsBuyStarGiftOnchain_Handler,
+		},
+		{
+			MethodName: "payments_updateStarGiftOnchainPrice",
+			Handler:    _RPCNotServed_PaymentsUpdateStarGiftOnchainPrice_Handler,
+		},
+		{
+			MethodName: "payments_cancelStarGiftOnchainSale",
+			Handler:    _RPCNotServed_PaymentsCancelStarGiftOnchainSale_Handler,
+		},
+		{
+			MethodName: "payments_sendStarGiftOnchainOffer",
+			Handler:    _RPCNotServed_PaymentsSendStarGiftOnchainOffer_Handler,
+		},
+		{
+			MethodName: "payments_acceptStarGiftOnchainOffer",
+			Handler:    _RPCNotServed_PaymentsAcceptStarGiftOnchainOffer_Handler,
+		},
+		{
+			MethodName: "payments_declineStarGiftOnchainOffer",
+			Handler:    _RPCNotServed_PaymentsDeclineStarGiftOnchainOffer_Handler,
+		},
+		{
+			MethodName: "payments_cancelStarGiftOnchainOffer",
+			Handler:    _RPCNotServed_PaymentsCancelStarGiftOnchainOffer_Handler,
+		},
+		{
+			MethodName: "aicompose_setChatStyle",
+			Handler:    _RPCNotServed_AicomposeSetChatStyle_Handler,
+		},
+		{
+			MethodName: "messages_reportNotSpam",
+			Handler:    _RPCNotServed_MessagesReportNotSpam_Handler,
+		},
+		{
+			MethodName: "bots_setBotSettings",
+			Handler:    _RPCNotServed_BotsSetBotSettings_Handler,
+		},
+		{
+			MethodName: "bots_getProfileWidgetQueryAnswer",
+			Handler:    _RPCNotServed_BotsGetProfileWidgetQueryAnswer_Handler,
+		},
+		{
+			MethodName: "bots_editProfileWidgetData",
+			Handler:    _RPCNotServed_BotsEditProfileWidgetData_Handler,
+		},
+		{
+			MethodName: "bots_editProfileWidgetChatData",
+			Handler:    _RPCNotServed_BotsEditProfileWidgetChatData_Handler,
+		},
+		{
+			MethodName: "bots_getProfileWidgetPublicData",
+			Handler:    _RPCNotServed_BotsGetProfileWidgetPublicData_Handler,
+		},
+		{
+			MethodName: "payments_getResaleStarGiftsMerged",
+			Handler:    _RPCNotServed_PaymentsGetResaleStarGiftsMerged_Handler,
+		},
+		{
+			MethodName: "wallet_getStakingInfo",
+			Handler:    _RPCNotServed_WalletGetStakingInfo_Handler,
+		},
+		{
+			MethodName: "wallet_stake",
+			Handler:    _RPCNotServed_WalletStake_Handler,
+		},
+		{
+			MethodName: "wallet_unstake",
+			Handler:    _RPCNotServed_WalletUnstake_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
