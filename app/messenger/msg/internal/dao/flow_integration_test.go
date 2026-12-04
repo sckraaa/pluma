@@ -144,6 +144,11 @@ func (f *fakeUsers) UserGetDefaultHistoryTTL(_ context.Context, in *userpb.TLUse
 	return mtproto.MakeTLDefaultHistoryTTL(&mtproto.DefaultHistoryTTL{Period: f.defaultTTL[in.UserId]}).To_DefaultHistoryTTL(), nil
 }
 
+// UserResolveUsername: no user here has a username.
+func (f *fakeUsers) UserResolveUsername(context.Context, *userpb.TLUserResolveUsername) (*mtproto.Peer, error) {
+	return nil, mtproto.ErrUsernameNotOccupied
+}
+
 // mark gives users their Premium and settings.
 func (f *fakeUsers) mark(users []*mtproto.ImmutableUser) []*mtproto.ImmutableUser {
 	f.mu.Lock()
