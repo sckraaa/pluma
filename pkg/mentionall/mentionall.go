@@ -91,8 +91,11 @@ func isTag(s string) bool {
 	if len(s) == tagLen {
 		return true
 	}
-	next := s[tagLen]
-	return !(next >= 'a' && next <= 'z' || next >= 'A' && next <= 'Z' || next >= '0' && next <= '9' || next == '_')
+	switch next := s[tagLen]; {
+	case next >= 'a' && next <= 'z', next >= 'A' && next <= 'Z', next >= '0' && next <= '9', next == '_':
+		return false
+	}
+	return true
 }
 
 func utf16Len(r rune) int32 {
