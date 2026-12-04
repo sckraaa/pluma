@@ -840,6 +840,8 @@ TLChatBannedRights.EmbedLinks
 TLChatBannedRights.InviteUsers
 TLChatBannedRights.ManageLinkedPeers
 TLChatBannedRights.ManageTopics
+TLChatBannedRights.MentionAll
+TLChatBannedRights.MentionAllKnown
 TLChatBannedRights.PinMessages
 TLChatBannedRights.SendAudios
 TLChatBannedRights.SendDocs

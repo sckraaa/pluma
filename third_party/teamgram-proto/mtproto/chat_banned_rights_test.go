@@ -63,7 +63,8 @@ func TestBannedRightsPlumaBits(t *testing.T) {
 		t.Fatal("mention_all alone is a restriction")
 	}
 	// The flags of a channels row are an int: bit 31 reads as negative.
-	flags := int32(uint32(BANNED_MENTION_ALL | BANNED_SEND_POLLS))
+	bits := uint32(BANNED_MENTION_ALL | BANNED_SEND_POLLS)
+	flags := int32(bits)
 	if flags >= 0 {
 		t.Fatalf("flags %d", flags)
 	}
