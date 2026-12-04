@@ -374,17 +374,14 @@ func load(dir string) (*generator, error) {
 	return g, nil
 }
 
-// key of an item in the tables. mtprotoc gave two constructors its own names;
-// such an item is found through its id.
+// key of an item in the tables: the one its id has, if any. mtprotoc gave some
+// forms of a method names of their own (channels_joinChannel7F6A1E22), beside
+// which a later form has the plain one.
 func (g *generator) keyOf(it *item) string {
-	key := strings.ReplaceAll(it.name, ".", "_")
-	if _, ok := g.table[key]; ok {
-		return key
-	}
 	if k, ok := g.byID[it.id]; ok {
 		return k
 	}
-	return key
+	return strings.ReplaceAll(it.name, ".", "_")
 }
 
 func (g *generator) addLayer(layer int, items []item) error {

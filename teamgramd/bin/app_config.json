@@ -138,5 +138,13 @@
     "autologin_domains": [],
     "whitelisted_domains": ["pluma.chat"],
     "fragment_prefixes": [],
-    "ignore_restriction_reasons": []
+    "ignore_restriction_reasons": [],
+
+    "news_feed": "disabled",
+    "speech_to_text": "enabled",
+    "android_group_call_engine": "custom",
+    "ios_calls_group_custom_impl": true,
+    "tdesktop_voip_legacy_calls": true,
+    "wallet_available": false,
+    "onchain_stargift_offers_enabled": false
 }

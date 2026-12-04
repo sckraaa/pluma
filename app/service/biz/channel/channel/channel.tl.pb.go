@@ -8356,15 +8356,19 @@ func (x *TLChannelDeleteTopicHistory) GetTopMsgId() int32 {
 // A page of the forum's topics as self_id sees them (messages.getForumTopics); users and chats are left to the caller.
 // (task 060)
 type TLChannelGetForumTopics struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Constructor   TLConstructor          `protobuf:"varint,1,opt,name=constructor,proto3,enum=channel.TLConstructor" json:"constructor,omitempty"`
-	SelfId        int64                  `protobuf:"varint,3,opt,name=self_id,json=selfId,proto3" json:"self_id,omitempty"`
-	ChannelId     int64                  `protobuf:"varint,4,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
-	Q             string                 `protobuf:"bytes,5,opt,name=q,proto3" json:"q,omitempty"`
-	OffsetDate    int32                  `protobuf:"varint,6,opt,name=offset_date,json=offsetDate,proto3" json:"offset_date,omitempty"`
-	OffsetId      int32                  `protobuf:"varint,7,opt,name=offset_id,json=offsetId,proto3" json:"offset_id,omitempty"`
-	OffsetTopic   int32                  `protobuf:"varint,8,opt,name=offset_topic,json=offsetTopic,proto3" json:"offset_topic,omitempty"`
-	Limit         int32                  `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Constructor TLConstructor          `protobuf:"varint,1,opt,name=constructor,proto3,enum=channel.TLConstructor" json:"constructor,omitempty"`
+	SelfId      int64                  `protobuf:"varint,3,opt,name=self_id,json=selfId,proto3" json:"self_id,omitempty"`
+	ChannelId   int64                  `protobuf:"varint,4,opt,name=channel_id,json=channelId,proto3" json:"channel_id,omitempty"`
+	Q           string                 `protobuf:"bytes,5,opt,name=q,proto3" json:"q,omitempty"`
+	OffsetDate  int32                  `protobuf:"varint,6,opt,name=offset_date,json=offsetDate,proto3" json:"offset_date,omitempty"`
+	OffsetId    int32                  `protobuf:"varint,7,opt,name=offset_id,json=offsetId,proto3" json:"offset_id,omitempty"`
+	OffsetTopic int32                  `protobuf:"varint,8,opt,name=offset_topic,json=offsetTopic,proto3" json:"offset_topic,omitempty"`
+	Limit       int32                  `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
+	// pluma: task 121, the filters of layer 234: the topics with the icon (0 for
+	// any), the closed or the open ones.
+	IconEmojiId   int64         `protobuf:"varint,10,opt,name=icon_emoji_id,json=iconEmojiId,proto3" json:"icon_emoji_id,omitempty"`
+	Closed        *mtproto.Bool `protobuf:"bytes,11,opt,name=closed,proto3" json:"closed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8453,6 +8457,20 @@ func (x *TLChannelGetForumTopics) GetLimit() int32 {
 		return x.Limit
 	}
 	return 0
+}
+
+func (x *TLChannelGetForumTopics) GetIconEmojiId() int64 {
+	if x != nil {
+		return x.IconEmojiId
+	}
+	return 0
+}
+
+func (x *TLChannelGetForumTopics) GetClosed() *mtproto.Bool {
+	if x != nil {
+		return x.Closed
+	}
+	return nil
 }
 
 // --------------------------------------------------------------------------------------------
@@ -12227,7 +12245,7 @@ const file_channel_tl_proto_rawDesc = "" +
 	"\n" +
 	"channel_id\x18\x05 \x01(\x03R\tchannelId\x12\x1c\n" +
 	"\n" +
-	"top_msg_id\x18\x06 \x01(\x05R\btopMsgId\"\x92\x02\n" +
+	"top_msg_id\x18\x06 \x01(\x05R\btopMsgId\"\xdd\x02\n" +
 	"\x19TL_channel_getForumTopics\x128\n" +
 	"\vconstructor\x18\x01 \x01(\x0e2\x16.channel.TLConstructorR\vconstructor\x12\x17\n" +
 	"\aself_id\x18\x03 \x01(\x03R\x06selfId\x12\x1d\n" +
@@ -12238,7 +12256,10 @@ const file_channel_tl_proto_rawDesc = "" +
 	"offsetDate\x12\x1b\n" +
 	"\toffset_id\x18\a \x01(\x05R\boffsetId\x12!\n" +
 	"\foffset_topic\x18\b \x01(\x05R\voffsetTopic\x12\x14\n" +
-	"\x05limit\x18\t \x01(\x05R\x05limit\"\xa9\x01\n" +
+	"\x05limit\x18\t \x01(\x05R\x05limit\x12\"\n" +
+	"\ricon_emoji_id\x18\n" +
+	" \x01(\x03R\viconEmojiId\x12%\n" +
+	"\x06closed\x18\v \x01(\v2\r.mtproto.BoolR\x06closed\"\xa9\x01\n" +
 	"\x1dTL_channel_getForumTopicsByID\x128\n" +
 	"\vconstructor\x18\x01 \x01(\x0e2\x16.channel.TLConstructorR\vconstructor\x12\x17\n" +
 	"\aself_id\x18\x03 \x01(\x03R\x06selfId\x12\x1d\n" +
@@ -13056,277 +13077,278 @@ var file_channel_tl_proto_depIdxs = []int32{
 	134, // 127: channel.TL_channel_reorderPinnedForumTopics.force:type_name -> mtproto.Bool
 	0,   // 128: channel.TL_channel_deleteTopicHistory.constructor:type_name -> channel.TLConstructor
 	0,   // 129: channel.TL_channel_getForumTopics.constructor:type_name -> channel.TLConstructor
-	0,   // 130: channel.TL_channel_getForumTopicsByID.constructor:type_name -> channel.TLConstructor
-	0,   // 131: channel.TL_channel_searchTopic.constructor:type_name -> channel.TLConstructor
-	134, // 132: channel.TL_channel_searchTopic.unread_mentions:type_name -> mtproto.Bool
-	0,   // 133: channel.TL_channel_readTopicMentions.constructor:type_name -> channel.TLConstructor
-	0,   // 134: channel.TL_channel_unpinAllTopicMessages.constructor:type_name -> channel.TLConstructor
-	0,   // 135: channel.TL_channel_setHistoryTTL.constructor:type_name -> channel.TLConstructor
-	0,   // 136: channel.TL_channel_setChatWallpaper.constructor:type_name -> channel.TLConstructor
-	135, // 137: channel.TL_channel_setChatWallpaper.wallpaper:type_name -> mtproto.WallPaper
-	0,   // 138: channel.TL_channel_setChatTheme.constructor:type_name -> channel.TLConstructor
-	0,   // 139: channel.TL_channel_searchCount.constructor:type_name -> channel.TLConstructor
-	0,   // 140: channel.TL_channel_searchCalendar.constructor:type_name -> channel.TLConstructor
-	0,   // 141: channel.TL_channel_searchPositions.constructor:type_name -> channel.TLConstructor
-	0,   // 142: channel.TL_channel_searchAcross.constructor:type_name -> channel.TLConstructor
-	134, // 143: channel.TL_channel_searchAcross.public_only:type_name -> mtproto.Bool
-	134, // 144: channel.TL_channel_searchAcross.broadcasts_only:type_name -> mtproto.Bool
-	134, // 145: channel.TL_channel_searchAcross.groups_only:type_name -> mtproto.Bool
-	0,   // 146: channel.TL_channel_expireMessages.constructor:type_name -> channel.TLConstructor
-	0,   // 147: channel.TL_channel_getUnreadReactions.constructor:type_name -> channel.TLConstructor
-	0,   // 148: channel.TL_channel_readReactions.constructor:type_name -> channel.TLConstructor
-	0,   // 149: channel.TL_channel_getFutureCreator.constructor:type_name -> channel.TLConstructor
-	0,   // 150: channel.TL_channel_getInactiveChannels.constructor:type_name -> channel.TLConstructor
-	0,   // 151: channel.TL_channel_setMainProfileTab.constructor:type_name -> channel.TLConstructor
-	136, // 152: channel.TL_channel_setMainProfileTab.tab:type_name -> mtproto.ProfileTab
-	0,   // 153: channel.TL_channel_setBlocked.constructor:type_name -> channel.TLConstructor
-	134, // 154: channel.TL_channel_setBlocked.blocked:type_name -> mtproto.Bool
-	0,   // 155: channel.TL_channel_updateDirectMessages.constructor:type_name -> channel.TLConstructor
-	134, // 156: channel.TL_channel_updateDirectMessages.enabled:type_name -> mtproto.Bool
-	0,   // 157: channel.TL_channel_getSublists.constructor:type_name -> channel.TLConstructor
-	0,   // 158: channel.TL_channel_getSublistHistory.constructor:type_name -> channel.TLConstructor
-	0,   // 159: channel.TL_channel_readSublist.constructor:type_name -> channel.TLConstructor
-	0,   // 160: channel.TL_channel_deleteSublistHistory.constructor:type_name -> channel.TLConstructor
-	0,   // 161: channel.TL_channel_getMessageAuthor.constructor:type_name -> channel.TLConstructor
-	0,   // 162: channel.TL_channel_markSublistUnread.constructor:type_name -> channel.TLConstructor
-	134, // 163: channel.TL_channel_markSublistUnread.unread:type_name -> mtproto.Bool
-	0,   // 164: channel.TL_channel_getSublistUnreadMarks.constructor:type_name -> channel.TLConstructor
-	0,   // 165: channel.TL_channel_getMessageSublists.constructor:type_name -> channel.TLConstructor
-	137, // 166: channel.Vector_Dialog.datas:type_name -> mtproto.Dialog
-	133, // 167: channel.Vector_Message.datas:type_name -> mtproto.Message
-	138, // 168: channel.Vector_ReadParticipantDate.datas:type_name -> mtproto.ReadParticipantDate
-	139, // 169: channel.Vector_ChannelAdminLogEvent.datas:type_name -> mtproto.ChannelAdminLogEvent
-	5,   // 170: channel.Vector_MutableChannel.datas:type_name -> channel.MutableChannel
-	0,   // 171: channel.TL_channel_importCreate.constructor:type_name -> channel.TLConstructor
-	9,   // 172: channel.TL_channel_importCreate.first:type_name -> channel.ImportedMessage
-	0,   // 173: channel.TL_channel_importMessages.constructor:type_name -> channel.TLConstructor
-	9,   // 174: channel.TL_channel_importMessages.messages:type_name -> channel.ImportedMessage
-	0,   // 175: channel.TL_channel_importFinish.constructor:type_name -> channel.TLConstructor
-	0,   // 176: channel.TL_channel_importGetState.constructor:type_name -> channel.TLConstructor
-	0,   // 177: channel.TL_channel_importAbort.constructor:type_name -> channel.TLConstructor
-	13,  // 178: channel.RPCChannel.channel_getMutableChannel:input_type -> channel.TL_channel_getMutableChannel
-	14,  // 179: channel.RPCChannel.channel_getChannelListByIdList:input_type -> channel.TL_channel_getChannelListByIdList
-	15,  // 180: channel.RPCChannel.channel_createChannel:input_type -> channel.TL_channel_createChannel
-	16,  // 181: channel.RPCChannel.channel_getChannelDialogs:input_type -> channel.TL_channel_getChannelDialogs
-	17,  // 182: channel.RPCChannel.channel_getTopMessages:input_type -> channel.TL_channel_getTopMessages
-	18,  // 183: channel.RPCChannel.channel_getMemberIdList:input_type -> channel.TL_channel_getMemberIdList
-	19,  // 184: channel.RPCChannel.channel_getHistory:input_type -> channel.TL_channel_getHistory
-	20,  // 185: channel.RPCChannel.channel_getMessages:input_type -> channel.TL_channel_getMessages
-	21,  // 186: channel.RPCChannel.channel_getChannelDifference:input_type -> channel.TL_channel_getChannelDifference
-	22,  // 187: channel.RPCChannel.channel_joinChannel:input_type -> channel.TL_channel_joinChannel
-	23,  // 188: channel.RPCChannel.channel_leaveChannel:input_type -> channel.TL_channel_leaveChannel
-	24,  // 189: channel.RPCChannel.channel_checkChatInvite:input_type -> channel.TL_channel_checkChatInvite
-	25,  // 190: channel.RPCChannel.channel_getParticipants:input_type -> channel.TL_channel_getParticipants
-	26,  // 191: channel.RPCChannel.channel_readHistory:input_type -> channel.TL_channel_readHistory
-	27,  // 192: channel.RPCChannel.channel_deleteMessages:input_type -> channel.TL_channel_deleteMessages
-	28,  // 193: channel.RPCChannel.channel_inviteToChannel:input_type -> channel.TL_channel_inviteToChannel
-	29,  // 194: channel.RPCChannel.channel_editTitle:input_type -> channel.TL_channel_editTitle
-	30,  // 195: channel.RPCChannel.channel_editAbout:input_type -> channel.TL_channel_editAbout
-	31,  // 196: channel.RPCChannel.channel_checkUsername:input_type -> channel.TL_channel_checkUsername
-	32,  // 197: channel.RPCChannel.channel_updateUsername:input_type -> channel.TL_channel_updateUsername
-	33,  // 198: channel.RPCChannel.channel_getAdminedPublicChannels:input_type -> channel.TL_channel_getAdminedPublicChannels
-	34,  // 199: channel.RPCChannel.channel_deleteChannel:input_type -> channel.TL_channel_deleteChannel
-	107, // 200: channel.RPCChannel.channel_setBlocked:input_type -> channel.TL_channel_setBlocked
-	58,  // 201: channel.RPCChannel.channel_incrementMessageViews:input_type -> channel.TL_channel_incrementMessageViews
-	59,  // 202: channel.RPCChannel.channel_addMessageForwards:input_type -> channel.TL_channel_addMessageForwards
-	60,  // 203: channel.RPCChannel.channel_deleteHistory:input_type -> channel.TL_channel_deleteHistory
-	61,  // 204: channel.RPCChannel.channel_deleteParticipantHistory:input_type -> channel.TL_channel_deleteParticipantHistory
-	62,  // 205: channel.RPCChannel.channel_toggleSignatures:input_type -> channel.TL_channel_toggleSignatures
-	63,  // 206: channel.RPCChannel.channel_toggleSlowMode:input_type -> channel.TL_channel_toggleSlowMode
-	64,  // 207: channel.RPCChannel.channel_toggleJoinRequest:input_type -> channel.TL_channel_toggleJoinRequest
-	65,  // 208: channel.RPCChannel.channel_exportChatInvite:input_type -> channel.TL_channel_exportChatInvite
-	66,  // 209: channel.RPCChannel.channel_getExportedChatInvite:input_type -> channel.TL_channel_getExportedChatInvite
-	67,  // 210: channel.RPCChannel.channel_getExportedChatInvites:input_type -> channel.TL_channel_getExportedChatInvites
-	68,  // 211: channel.RPCChannel.channel_editExportedChatInvite:input_type -> channel.TL_channel_editExportedChatInvite
-	69,  // 212: channel.RPCChannel.channel_deleteExportedChatInvite:input_type -> channel.TL_channel_deleteExportedChatInvite
-	70,  // 213: channel.RPCChannel.channel_deleteRevokedExportedChatInvites:input_type -> channel.TL_channel_deleteRevokedExportedChatInvites
-	71,  // 214: channel.RPCChannel.channel_getAdminsWithInvites:input_type -> channel.TL_channel_getAdminsWithInvites
-	72,  // 215: channel.RPCChannel.channel_getChatInviteImporters:input_type -> channel.TL_channel_getChatInviteImporters
-	73,  // 216: channel.RPCChannel.channel_hideChatJoinRequests:input_type -> channel.TL_channel_hideChatJoinRequests
-	74,  // 217: channel.RPCChannel.channel_getPendingJoinRequests:input_type -> channel.TL_channel_getPendingJoinRequests
-	75,  // 218: channel.RPCChannel.channel_getLeftChannels:input_type -> channel.TL_channel_getLeftChannels
-	76,  // 219: channel.RPCChannel.channel_getChannelRecommendations:input_type -> channel.TL_channel_getChannelRecommendations
-	77,  // 220: channel.RPCChannel.channel_joinHidden:input_type -> channel.TL_channel_joinHidden
-	78,  // 221: channel.RPCChannel.channel_leaveHidden:input_type -> channel.TL_channel_leaveHidden
-	79,  // 222: channel.RPCChannel.channel_setUserHidden:input_type -> channel.TL_channel_setUserHidden
-	80,  // 223: channel.RPCChannel.channel_antispamDelete:input_type -> channel.TL_channel_antispamDelete
-	81,  // 224: channel.RPCChannel.channel_antispamFalsePositive:input_type -> channel.TL_channel_antispamFalsePositive
-	82,  // 225: channel.RPCChannel.channel_toggleForum:input_type -> channel.TL_channel_toggleForum
-	83,  // 226: channel.RPCChannel.channel_toggleViewForumAsMessages:input_type -> channel.TL_channel_toggleViewForumAsMessages
-	84,  // 227: channel.RPCChannel.channel_createForumTopic:input_type -> channel.TL_channel_createForumTopic
-	85,  // 228: channel.RPCChannel.channel_editForumTopic:input_type -> channel.TL_channel_editForumTopic
-	86,  // 229: channel.RPCChannel.channel_updatePinnedForumTopic:input_type -> channel.TL_channel_updatePinnedForumTopic
-	87,  // 230: channel.RPCChannel.channel_reorderPinnedForumTopics:input_type -> channel.TL_channel_reorderPinnedForumTopics
-	88,  // 231: channel.RPCChannel.channel_deleteTopicHistory:input_type -> channel.TL_channel_deleteTopicHistory
-	89,  // 232: channel.RPCChannel.channel_getForumTopics:input_type -> channel.TL_channel_getForumTopics
-	90,  // 233: channel.RPCChannel.channel_getForumTopicsByID:input_type -> channel.TL_channel_getForumTopicsByID
-	91,  // 234: channel.RPCChannel.channel_searchTopic:input_type -> channel.TL_channel_searchTopic
-	97,  // 235: channel.RPCChannel.channel_searchCount:input_type -> channel.TL_channel_searchCount
-	98,  // 236: channel.RPCChannel.channel_searchCalendar:input_type -> channel.TL_channel_searchCalendar
-	99,  // 237: channel.RPCChannel.channel_searchPositions:input_type -> channel.TL_channel_searchPositions
-	100, // 238: channel.RPCChannel.channel_searchAcross:input_type -> channel.TL_channel_searchAcross
-	92,  // 239: channel.RPCChannel.channel_readTopicMentions:input_type -> channel.TL_channel_readTopicMentions
-	93,  // 240: channel.RPCChannel.channel_unpinAllTopicMessages:input_type -> channel.TL_channel_unpinAllTopicMessages
-	94,  // 241: channel.RPCChannel.channel_setHistoryTTL:input_type -> channel.TL_channel_setHistoryTTL
-	95,  // 242: channel.RPCChannel.channel_setChatWallpaper:input_type -> channel.TL_channel_setChatWallpaper
-	96,  // 243: channel.RPCChannel.channel_setChatTheme:input_type -> channel.TL_channel_setChatTheme
-	56,  // 244: channel.RPCChannel.channel_toggleSetting:input_type -> channel.TL_channel_toggleSetting
-	57,  // 245: channel.RPCChannel.channel_setAvailableReactions:input_type -> channel.TL_channel_setAvailableReactions
-	51,  // 246: channel.RPCChannel.channel_setDiscussionGroup:input_type -> channel.TL_channel_setDiscussionGroup
-	52,  // 247: channel.RPCChannel.channel_getGroupsForDiscussion:input_type -> channel.TL_channel_getGroupsForDiscussion
-	53,  // 248: channel.RPCChannel.channel_getDiscussionMessage:input_type -> channel.TL_channel_getDiscussionMessage
-	54,  // 249: channel.RPCChannel.channel_getReplies:input_type -> channel.TL_channel_getReplies
-	55,  // 250: channel.RPCChannel.channel_readDiscussion:input_type -> channel.TL_channel_readDiscussion
-	50,  // 251: channel.RPCChannel.channel_editPhoto:input_type -> channel.TL_channel_editPhoto
-	48,  // 252: channel.RPCChannel.channel_readMentions:input_type -> channel.TL_channel_readMentions
-	49,  // 253: channel.RPCChannel.channel_getUnreadMentions:input_type -> channel.TL_channel_getUnreadMentions
-	47,  // 254: channel.RPCChannel.channel_readMessageContents:input_type -> channel.TL_channel_readMessageContents
-	46,  // 255: channel.RPCChannel.channel_search:input_type -> channel.TL_channel_search
-	45,  // 256: channel.RPCChannel.channel_editCreator:input_type -> channel.TL_channel_editCreator
-	35,  // 257: channel.RPCChannel.channel_editAdmin:input_type -> channel.TL_channel_editAdmin
-	36,  // 258: channel.RPCChannel.channel_editParticipantRank:input_type -> channel.TL_channel_editParticipantRank
-	37,  // 259: channel.RPCChannel.channel_getReadParticipants:input_type -> channel.TL_channel_getReadParticipants
-	38,  // 260: channel.RPCChannel.channel_getAdminLog:input_type -> channel.TL_channel_getAdminLog
-	39,  // 261: channel.RPCChannel.channel_setStickerSet:input_type -> channel.TL_channel_setStickerSet
-	40,  // 262: channel.RPCChannel.channel_updateColor:input_type -> channel.TL_channel_updateColor
-	41,  // 263: channel.RPCChannel.channel_updateEmojiStatus:input_type -> channel.TL_channel_updateEmojiStatus
-	42,  // 264: channel.RPCChannel.channel_editUsernames:input_type -> channel.TL_channel_editUsernames
-	43,  // 265: channel.RPCChannel.channel_editBanned:input_type -> channel.TL_channel_editBanned
-	44,  // 266: channel.RPCChannel.channel_editDefaultBannedRights:input_type -> channel.TL_channel_editDefaultBannedRights
-	101, // 267: channel.RPCChannel.channel_expireMessages:input_type -> channel.TL_channel_expireMessages
-	102, // 268: channel.RPCChannel.channel_getUnreadReactions:input_type -> channel.TL_channel_getUnreadReactions
-	103, // 269: channel.RPCChannel.channel_readReactions:input_type -> channel.TL_channel_readReactions
-	104, // 270: channel.RPCChannel.channel_getFutureCreator:input_type -> channel.TL_channel_getFutureCreator
-	105, // 271: channel.RPCChannel.channel_getInactiveChannels:input_type -> channel.TL_channel_getInactiveChannels
-	106, // 272: channel.RPCChannel.channel_setMainProfileTab:input_type -> channel.TL_channel_setMainProfileTab
-	123, // 273: channel.RPCChannel.channel_importCreate:input_type -> channel.TL_channel_importCreate
-	124, // 274: channel.RPCChannel.channel_importMessages:input_type -> channel.TL_channel_importMessages
-	125, // 275: channel.RPCChannel.channel_importFinish:input_type -> channel.TL_channel_importFinish
-	126, // 276: channel.RPCChannel.channel_importGetState:input_type -> channel.TL_channel_importGetState
-	127, // 277: channel.RPCChannel.channel_importAbort:input_type -> channel.TL_channel_importAbort
-	108, // 278: channel.RPCChannel.channel_updateDirectMessages:input_type -> channel.TL_channel_updateDirectMessages
-	109, // 279: channel.RPCChannel.channel_getSublists:input_type -> channel.TL_channel_getSublists
-	110, // 280: channel.RPCChannel.channel_getSublistHistory:input_type -> channel.TL_channel_getSublistHistory
-	111, // 281: channel.RPCChannel.channel_readSublist:input_type -> channel.TL_channel_readSublist
-	112, // 282: channel.RPCChannel.channel_deleteSublistHistory:input_type -> channel.TL_channel_deleteSublistHistory
-	113, // 283: channel.RPCChannel.channel_getMessageAuthor:input_type -> channel.TL_channel_getMessageAuthor
-	114, // 284: channel.RPCChannel.channel_markSublistUnread:input_type -> channel.TL_channel_markSublistUnread
-	115, // 285: channel.RPCChannel.channel_getSublistUnreadMarks:input_type -> channel.TL_channel_getSublistUnreadMarks
-	116, // 286: channel.RPCChannel.channel_getMessageSublists:input_type -> channel.TL_channel_getMessageSublists
-	5,   // 287: channel.RPCChannel.channel_getMutableChannel:output_type -> channel.MutableChannel
-	122, // 288: channel.RPCChannel.channel_getChannelListByIdList:output_type -> channel.Vector_MutableChannel
-	140, // 289: channel.RPCChannel.channel_createChannel:output_type -> mtproto.Updates
-	118, // 290: channel.RPCChannel.channel_getChannelDialogs:output_type -> channel.Vector_Dialog
-	119, // 291: channel.RPCChannel.channel_getTopMessages:output_type -> channel.Vector_Message
-	117, // 292: channel.RPCChannel.channel_getMemberIdList:output_type -> channel.Vector_Long
-	141, // 293: channel.RPCChannel.channel_getHistory:output_type -> mtproto.messages_Messages
-	119, // 294: channel.RPCChannel.channel_getMessages:output_type -> channel.Vector_Message
-	142, // 295: channel.RPCChannel.channel_getChannelDifference:output_type -> mtproto.updates_ChannelDifference
-	140, // 296: channel.RPCChannel.channel_joinChannel:output_type -> mtproto.Updates
-	140, // 297: channel.RPCChannel.channel_leaveChannel:output_type -> mtproto.Updates
-	143, // 298: channel.RPCChannel.channel_checkChatInvite:output_type -> mtproto.ChatInvite
-	144, // 299: channel.RPCChannel.channel_getParticipants:output_type -> mtproto.channels_ChannelParticipants
-	134, // 300: channel.RPCChannel.channel_readHistory:output_type -> mtproto.Bool
-	145, // 301: channel.RPCChannel.channel_deleteMessages:output_type -> mtproto.messages_AffectedMessages
-	140, // 302: channel.RPCChannel.channel_inviteToChannel:output_type -> mtproto.Updates
-	140, // 303: channel.RPCChannel.channel_editTitle:output_type -> mtproto.Updates
-	134, // 304: channel.RPCChannel.channel_editAbout:output_type -> mtproto.Bool
-	134, // 305: channel.RPCChannel.channel_checkUsername:output_type -> mtproto.Bool
-	134, // 306: channel.RPCChannel.channel_updateUsername:output_type -> mtproto.Bool
-	117, // 307: channel.RPCChannel.channel_getAdminedPublicChannels:output_type -> channel.Vector_Long
-	140, // 308: channel.RPCChannel.channel_deleteChannel:output_type -> mtproto.Updates
-	134, // 309: channel.RPCChannel.channel_setBlocked:output_type -> mtproto.Bool
-	134, // 310: channel.RPCChannel.channel_incrementMessageViews:output_type -> mtproto.Bool
-	134, // 311: channel.RPCChannel.channel_addMessageForwards:output_type -> mtproto.Bool
-	140, // 312: channel.RPCChannel.channel_deleteHistory:output_type -> mtproto.Updates
-	146, // 313: channel.RPCChannel.channel_deleteParticipantHistory:output_type -> mtproto.messages_AffectedHistory
-	140, // 314: channel.RPCChannel.channel_toggleSignatures:output_type -> mtproto.Updates
-	140, // 315: channel.RPCChannel.channel_toggleSlowMode:output_type -> mtproto.Updates
-	140, // 316: channel.RPCChannel.channel_toggleJoinRequest:output_type -> mtproto.Updates
-	147, // 317: channel.RPCChannel.channel_exportChatInvite:output_type -> mtproto.ExportedChatInvite
-	147, // 318: channel.RPCChannel.channel_getExportedChatInvite:output_type -> mtproto.ExportedChatInvite
-	148, // 319: channel.RPCChannel.channel_getExportedChatInvites:output_type -> mtproto.messages_ExportedChatInvites
-	149, // 320: channel.RPCChannel.channel_editExportedChatInvite:output_type -> mtproto.messages_ExportedChatInvite
-	134, // 321: channel.RPCChannel.channel_deleteExportedChatInvite:output_type -> mtproto.Bool
-	134, // 322: channel.RPCChannel.channel_deleteRevokedExportedChatInvites:output_type -> mtproto.Bool
-	150, // 323: channel.RPCChannel.channel_getAdminsWithInvites:output_type -> mtproto.messages_ChatAdminsWithInvites
-	151, // 324: channel.RPCChannel.channel_getChatInviteImporters:output_type -> mtproto.messages_ChatInviteImporters
-	140, // 325: channel.RPCChannel.channel_hideChatJoinRequests:output_type -> mtproto.Updates
-	152, // 326: channel.RPCChannel.channel_getPendingJoinRequests:output_type -> mtproto.Update
-	153, // 327: channel.RPCChannel.channel_getLeftChannels:output_type -> mtproto.messages_Chats
-	153, // 328: channel.RPCChannel.channel_getChannelRecommendations:output_type -> mtproto.messages_Chats
-	134, // 329: channel.RPCChannel.channel_joinHidden:output_type -> mtproto.Bool
-	134, // 330: channel.RPCChannel.channel_leaveHidden:output_type -> mtproto.Bool
-	154, // 331: channel.RPCChannel.channel_setUserHidden:output_type -> mtproto.Int32
-	134, // 332: channel.RPCChannel.channel_antispamDelete:output_type -> mtproto.Bool
-	134, // 333: channel.RPCChannel.channel_antispamFalsePositive:output_type -> mtproto.Bool
-	140, // 334: channel.RPCChannel.channel_toggleForum:output_type -> mtproto.Updates
-	140, // 335: channel.RPCChannel.channel_toggleViewForumAsMessages:output_type -> mtproto.Updates
-	140, // 336: channel.RPCChannel.channel_createForumTopic:output_type -> mtproto.Updates
-	140, // 337: channel.RPCChannel.channel_editForumTopic:output_type -> mtproto.Updates
-	140, // 338: channel.RPCChannel.channel_updatePinnedForumTopic:output_type -> mtproto.Updates
-	140, // 339: channel.RPCChannel.channel_reorderPinnedForumTopics:output_type -> mtproto.Updates
-	146, // 340: channel.RPCChannel.channel_deleteTopicHistory:output_type -> mtproto.messages_AffectedHistory
-	155, // 341: channel.RPCChannel.channel_getForumTopics:output_type -> mtproto.messages_ForumTopics
-	155, // 342: channel.RPCChannel.channel_getForumTopicsByID:output_type -> mtproto.messages_ForumTopics
-	141, // 343: channel.RPCChannel.channel_searchTopic:output_type -> mtproto.messages_Messages
-	154, // 344: channel.RPCChannel.channel_searchCount:output_type -> mtproto.Int32
-	156, // 345: channel.RPCChannel.channel_searchCalendar:output_type -> mtproto.messages_SearchResultsCalendar
-	157, // 346: channel.RPCChannel.channel_searchPositions:output_type -> mtproto.messages_SearchResultsPositions
-	141, // 347: channel.RPCChannel.channel_searchAcross:output_type -> mtproto.messages_Messages
-	146, // 348: channel.RPCChannel.channel_readTopicMentions:output_type -> mtproto.messages_AffectedHistory
-	146, // 349: channel.RPCChannel.channel_unpinAllTopicMessages:output_type -> mtproto.messages_AffectedHistory
-	140, // 350: channel.RPCChannel.channel_setHistoryTTL:output_type -> mtproto.Updates
-	140, // 351: channel.RPCChannel.channel_setChatWallpaper:output_type -> mtproto.Updates
-	140, // 352: channel.RPCChannel.channel_setChatTheme:output_type -> mtproto.Updates
-	140, // 353: channel.RPCChannel.channel_toggleSetting:output_type -> mtproto.Updates
-	140, // 354: channel.RPCChannel.channel_setAvailableReactions:output_type -> mtproto.Updates
-	134, // 355: channel.RPCChannel.channel_setDiscussionGroup:output_type -> mtproto.Bool
-	117, // 356: channel.RPCChannel.channel_getGroupsForDiscussion:output_type -> channel.Vector_Long
-	158, // 357: channel.RPCChannel.channel_getDiscussionMessage:output_type -> mtproto.messages_DiscussionMessage
-	141, // 358: channel.RPCChannel.channel_getReplies:output_type -> mtproto.messages_Messages
-	134, // 359: channel.RPCChannel.channel_readDiscussion:output_type -> mtproto.Bool
-	140, // 360: channel.RPCChannel.channel_editPhoto:output_type -> mtproto.Updates
-	146, // 361: channel.RPCChannel.channel_readMentions:output_type -> mtproto.messages_AffectedHistory
-	141, // 362: channel.RPCChannel.channel_getUnreadMentions:output_type -> mtproto.messages_Messages
-	134, // 363: channel.RPCChannel.channel_readMessageContents:output_type -> mtproto.Bool
-	141, // 364: channel.RPCChannel.channel_search:output_type -> mtproto.messages_Messages
-	140, // 365: channel.RPCChannel.channel_editCreator:output_type -> mtproto.Updates
-	140, // 366: channel.RPCChannel.channel_editAdmin:output_type -> mtproto.Updates
-	140, // 367: channel.RPCChannel.channel_editParticipantRank:output_type -> mtproto.Updates
-	120, // 368: channel.RPCChannel.channel_getReadParticipants:output_type -> channel.Vector_ReadParticipantDate
-	121, // 369: channel.RPCChannel.channel_getAdminLog:output_type -> channel.Vector_ChannelAdminLogEvent
-	140, // 370: channel.RPCChannel.channel_setStickerSet:output_type -> mtproto.Updates
-	140, // 371: channel.RPCChannel.channel_updateColor:output_type -> mtproto.Updates
-	140, // 372: channel.RPCChannel.channel_updateEmojiStatus:output_type -> mtproto.Updates
-	134, // 373: channel.RPCChannel.channel_editUsernames:output_type -> mtproto.Bool
-	140, // 374: channel.RPCChannel.channel_editBanned:output_type -> mtproto.Updates
-	140, // 375: channel.RPCChannel.channel_editDefaultBannedRights:output_type -> mtproto.Updates
-	154, // 376: channel.RPCChannel.channel_expireMessages:output_type -> mtproto.Int32
-	141, // 377: channel.RPCChannel.channel_getUnreadReactions:output_type -> mtproto.messages_Messages
-	146, // 378: channel.RPCChannel.channel_readReactions:output_type -> mtproto.messages_AffectedHistory
-	159, // 379: channel.RPCChannel.channel_getFutureCreator:output_type -> mtproto.Int64
-	160, // 380: channel.RPCChannel.channel_getInactiveChannels:output_type -> mtproto.messages_InactiveChats
-	134, // 381: channel.RPCChannel.channel_setMainProfileTab:output_type -> mtproto.Bool
-	11,  // 382: channel.RPCChannel.channel_importCreate:output_type -> channel.ChannelImport
-	11,  // 383: channel.RPCChannel.channel_importMessages:output_type -> channel.ChannelImport
-	11,  // 384: channel.RPCChannel.channel_importFinish:output_type -> channel.ChannelImport
-	11,  // 385: channel.RPCChannel.channel_importGetState:output_type -> channel.ChannelImport
-	11,  // 386: channel.RPCChannel.channel_importAbort:output_type -> channel.ChannelImport
-	140, // 387: channel.RPCChannel.channel_updateDirectMessages:output_type -> mtproto.Updates
-	161, // 388: channel.RPCChannel.channel_getSublists:output_type -> mtproto.messages_SavedDialogs
-	141, // 389: channel.RPCChannel.channel_getSublistHistory:output_type -> mtproto.messages_Messages
-	134, // 390: channel.RPCChannel.channel_readSublist:output_type -> mtproto.Bool
-	146, // 391: channel.RPCChannel.channel_deleteSublistHistory:output_type -> mtproto.messages_AffectedHistory
-	159, // 392: channel.RPCChannel.channel_getMessageAuthor:output_type -> mtproto.Int64
-	134, // 393: channel.RPCChannel.channel_markSublistUnread:output_type -> mtproto.Bool
-	117, // 394: channel.RPCChannel.channel_getSublistUnreadMarks:output_type -> channel.Vector_Long
-	117, // 395: channel.RPCChannel.channel_getMessageSublists:output_type -> channel.Vector_Long
-	287, // [287:396] is the sub-list for method output_type
-	178, // [178:287] is the sub-list for method input_type
-	178, // [178:178] is the sub-list for extension type_name
-	178, // [178:178] is the sub-list for extension extendee
-	0,   // [0:178] is the sub-list for field type_name
+	134, // 130: channel.TL_channel_getForumTopics.closed:type_name -> mtproto.Bool
+	0,   // 131: channel.TL_channel_getForumTopicsByID.constructor:type_name -> channel.TLConstructor
+	0,   // 132: channel.TL_channel_searchTopic.constructor:type_name -> channel.TLConstructor
+	134, // 133: channel.TL_channel_searchTopic.unread_mentions:type_name -> mtproto.Bool
+	0,   // 134: channel.TL_channel_readTopicMentions.constructor:type_name -> channel.TLConstructor
+	0,   // 135: channel.TL_channel_unpinAllTopicMessages.constructor:type_name -> channel.TLConstructor
+	0,   // 136: channel.TL_channel_setHistoryTTL.constructor:type_name -> channel.TLConstructor
+	0,   // 137: channel.TL_channel_setChatWallpaper.constructor:type_name -> channel.TLConstructor
+	135, // 138: channel.TL_channel_setChatWallpaper.wallpaper:type_name -> mtproto.WallPaper
+	0,   // 139: channel.TL_channel_setChatTheme.constructor:type_name -> channel.TLConstructor
+	0,   // 140: channel.TL_channel_searchCount.constructor:type_name -> channel.TLConstructor
+	0,   // 141: channel.TL_channel_searchCalendar.constructor:type_name -> channel.TLConstructor
+	0,   // 142: channel.TL_channel_searchPositions.constructor:type_name -> channel.TLConstructor
+	0,   // 143: channel.TL_channel_searchAcross.constructor:type_name -> channel.TLConstructor
+	134, // 144: channel.TL_channel_searchAcross.public_only:type_name -> mtproto.Bool
+	134, // 145: channel.TL_channel_searchAcross.broadcasts_only:type_name -> mtproto.Bool
+	134, // 146: channel.TL_channel_searchAcross.groups_only:type_name -> mtproto.Bool
+	0,   // 147: channel.TL_channel_expireMessages.constructor:type_name -> channel.TLConstructor
+	0,   // 148: channel.TL_channel_getUnreadReactions.constructor:type_name -> channel.TLConstructor
+	0,   // 149: channel.TL_channel_readReactions.constructor:type_name -> channel.TLConstructor
+	0,   // 150: channel.TL_channel_getFutureCreator.constructor:type_name -> channel.TLConstructor
+	0,   // 151: channel.TL_channel_getInactiveChannels.constructor:type_name -> channel.TLConstructor
+	0,   // 152: channel.TL_channel_setMainProfileTab.constructor:type_name -> channel.TLConstructor
+	136, // 153: channel.TL_channel_setMainProfileTab.tab:type_name -> mtproto.ProfileTab
+	0,   // 154: channel.TL_channel_setBlocked.constructor:type_name -> channel.TLConstructor
+	134, // 155: channel.TL_channel_setBlocked.blocked:type_name -> mtproto.Bool
+	0,   // 156: channel.TL_channel_updateDirectMessages.constructor:type_name -> channel.TLConstructor
+	134, // 157: channel.TL_channel_updateDirectMessages.enabled:type_name -> mtproto.Bool
+	0,   // 158: channel.TL_channel_getSublists.constructor:type_name -> channel.TLConstructor
+	0,   // 159: channel.TL_channel_getSublistHistory.constructor:type_name -> channel.TLConstructor
+	0,   // 160: channel.TL_channel_readSublist.constructor:type_name -> channel.TLConstructor
+	0,   // 161: channel.TL_channel_deleteSublistHistory.constructor:type_name -> channel.TLConstructor
+	0,   // 162: channel.TL_channel_getMessageAuthor.constructor:type_name -> channel.TLConstructor
+	0,   // 163: channel.TL_channel_markSublistUnread.constructor:type_name -> channel.TLConstructor
+	134, // 164: channel.TL_channel_markSublistUnread.unread:type_name -> mtproto.Bool
+	0,   // 165: channel.TL_channel_getSublistUnreadMarks.constructor:type_name -> channel.TLConstructor
+	0,   // 166: channel.TL_channel_getMessageSublists.constructor:type_name -> channel.TLConstructor
+	137, // 167: channel.Vector_Dialog.datas:type_name -> mtproto.Dialog
+	133, // 168: channel.Vector_Message.datas:type_name -> mtproto.Message
+	138, // 169: channel.Vector_ReadParticipantDate.datas:type_name -> mtproto.ReadParticipantDate
+	139, // 170: channel.Vector_ChannelAdminLogEvent.datas:type_name -> mtproto.ChannelAdminLogEvent
+	5,   // 171: channel.Vector_MutableChannel.datas:type_name -> channel.MutableChannel
+	0,   // 172: channel.TL_channel_importCreate.constructor:type_name -> channel.TLConstructor
+	9,   // 173: channel.TL_channel_importCreate.first:type_name -> channel.ImportedMessage
+	0,   // 174: channel.TL_channel_importMessages.constructor:type_name -> channel.TLConstructor
+	9,   // 175: channel.TL_channel_importMessages.messages:type_name -> channel.ImportedMessage
+	0,   // 176: channel.TL_channel_importFinish.constructor:type_name -> channel.TLConstructor
+	0,   // 177: channel.TL_channel_importGetState.constructor:type_name -> channel.TLConstructor
+	0,   // 178: channel.TL_channel_importAbort.constructor:type_name -> channel.TLConstructor
+	13,  // 179: channel.RPCChannel.channel_getMutableChannel:input_type -> channel.TL_channel_getMutableChannel
+	14,  // 180: channel.RPCChannel.channel_getChannelListByIdList:input_type -> channel.TL_channel_getChannelListByIdList
+	15,  // 181: channel.RPCChannel.channel_createChannel:input_type -> channel.TL_channel_createChannel
+	16,  // 182: channel.RPCChannel.channel_getChannelDialogs:input_type -> channel.TL_channel_getChannelDialogs
+	17,  // 183: channel.RPCChannel.channel_getTopMessages:input_type -> channel.TL_channel_getTopMessages
+	18,  // 184: channel.RPCChannel.channel_getMemberIdList:input_type -> channel.TL_channel_getMemberIdList
+	19,  // 185: channel.RPCChannel.channel_getHistory:input_type -> channel.TL_channel_getHistory
+	20,  // 186: channel.RPCChannel.channel_getMessages:input_type -> channel.TL_channel_getMessages
+	21,  // 187: channel.RPCChannel.channel_getChannelDifference:input_type -> channel.TL_channel_getChannelDifference
+	22,  // 188: channel.RPCChannel.channel_joinChannel:input_type -> channel.TL_channel_joinChannel
+	23,  // 189: channel.RPCChannel.channel_leaveChannel:input_type -> channel.TL_channel_leaveChannel
+	24,  // 190: channel.RPCChannel.channel_checkChatInvite:input_type -> channel.TL_channel_checkChatInvite
+	25,  // 191: channel.RPCChannel.channel_getParticipants:input_type -> channel.TL_channel_getParticipants
+	26,  // 192: channel.RPCChannel.channel_readHistory:input_type -> channel.TL_channel_readHistory
+	27,  // 193: channel.RPCChannel.channel_deleteMessages:input_type -> channel.TL_channel_deleteMessages
+	28,  // 194: channel.RPCChannel.channel_inviteToChannel:input_type -> channel.TL_channel_inviteToChannel
+	29,  // 195: channel.RPCChannel.channel_editTitle:input_type -> channel.TL_channel_editTitle
+	30,  // 196: channel.RPCChannel.channel_editAbout:input_type -> channel.TL_channel_editAbout
+	31,  // 197: channel.RPCChannel.channel_checkUsername:input_type -> channel.TL_channel_checkUsername
+	32,  // 198: channel.RPCChannel.channel_updateUsername:input_type -> channel.TL_channel_updateUsername
+	33,  // 199: channel.RPCChannel.channel_getAdminedPublicChannels:input_type -> channel.TL_channel_getAdminedPublicChannels
+	34,  // 200: channel.RPCChannel.channel_deleteChannel:input_type -> channel.TL_channel_deleteChannel
+	107, // 201: channel.RPCChannel.channel_setBlocked:input_type -> channel.TL_channel_setBlocked
+	58,  // 202: channel.RPCChannel.channel_incrementMessageViews:input_type -> channel.TL_channel_incrementMessageViews
+	59,  // 203: channel.RPCChannel.channel_addMessageForwards:input_type -> channel.TL_channel_addMessageForwards
+	60,  // 204: channel.RPCChannel.channel_deleteHistory:input_type -> channel.TL_channel_deleteHistory
+	61,  // 205: channel.RPCChannel.channel_deleteParticipantHistory:input_type -> channel.TL_channel_deleteParticipantHistory
+	62,  // 206: channel.RPCChannel.channel_toggleSignatures:input_type -> channel.TL_channel_toggleSignatures
+	63,  // 207: channel.RPCChannel.channel_toggleSlowMode:input_type -> channel.TL_channel_toggleSlowMode
+	64,  // 208: channel.RPCChannel.channel_toggleJoinRequest:input_type -> channel.TL_channel_toggleJoinRequest
+	65,  // 209: channel.RPCChannel.channel_exportChatInvite:input_type -> channel.TL_channel_exportChatInvite
+	66,  // 210: channel.RPCChannel.channel_getExportedChatInvite:input_type -> channel.TL_channel_getExportedChatInvite
+	67,  // 211: channel.RPCChannel.channel_getExportedChatInvites:input_type -> channel.TL_channel_getExportedChatInvites
+	68,  // 212: channel.RPCChannel.channel_editExportedChatInvite:input_type -> channel.TL_channel_editExportedChatInvite
+	69,  // 213: channel.RPCChannel.channel_deleteExportedChatInvite:input_type -> channel.TL_channel_deleteExportedChatInvite
+	70,  // 214: channel.RPCChannel.channel_deleteRevokedExportedChatInvites:input_type -> channel.TL_channel_deleteRevokedExportedChatInvites
+	71,  // 215: channel.RPCChannel.channel_getAdminsWithInvites:input_type -> channel.TL_channel_getAdminsWithInvites
+	72,  // 216: channel.RPCChannel.channel_getChatInviteImporters:input_type -> channel.TL_channel_getChatInviteImporters
+	73,  // 217: channel.RPCChannel.channel_hideChatJoinRequests:input_type -> channel.TL_channel_hideChatJoinRequests
+	74,  // 218: channel.RPCChannel.channel_getPendingJoinRequests:input_type -> channel.TL_channel_getPendingJoinRequests
+	75,  // 219: channel.RPCChannel.channel_getLeftChannels:input_type -> channel.TL_channel_getLeftChannels
+	76,  // 220: channel.RPCChannel.channel_getChannelRecommendations:input_type -> channel.TL_channel_getChannelRecommendations
+	77,  // 221: channel.RPCChannel.channel_joinHidden:input_type -> channel.TL_channel_joinHidden
+	78,  // 222: channel.RPCChannel.channel_leaveHidden:input_type -> channel.TL_channel_leaveHidden
+	79,  // 223: channel.RPCChannel.channel_setUserHidden:input_type -> channel.TL_channel_setUserHidden
+	80,  // 224: channel.RPCChannel.channel_antispamDelete:input_type -> channel.TL_channel_antispamDelete
+	81,  // 225: channel.RPCChannel.channel_antispamFalsePositive:input_type -> channel.TL_channel_antispamFalsePositive
+	82,  // 226: channel.RPCChannel.channel_toggleForum:input_type -> channel.TL_channel_toggleForum
+	83,  // 227: channel.RPCChannel.channel_toggleViewForumAsMessages:input_type -> channel.TL_channel_toggleViewForumAsMessages
+	84,  // 228: channel.RPCChannel.channel_createForumTopic:input_type -> channel.TL_channel_createForumTopic
+	85,  // 229: channel.RPCChannel.channel_editForumTopic:input_type -> channel.TL_channel_editForumTopic
+	86,  // 230: channel.RPCChannel.channel_updatePinnedForumTopic:input_type -> channel.TL_channel_updatePinnedForumTopic
+	87,  // 231: channel.RPCChannel.channel_reorderPinnedForumTopics:input_type -> channel.TL_channel_reorderPinnedForumTopics
+	88,  // 232: channel.RPCChannel.channel_deleteTopicHistory:input_type -> channel.TL_channel_deleteTopicHistory
+	89,  // 233: channel.RPCChannel.channel_getForumTopics:input_type -> channel.TL_channel_getForumTopics
+	90,  // 234: channel.RPCChannel.channel_getForumTopicsByID:input_type -> channel.TL_channel_getForumTopicsByID
+	91,  // 235: channel.RPCChannel.channel_searchTopic:input_type -> channel.TL_channel_searchTopic
+	97,  // 236: channel.RPCChannel.channel_searchCount:input_type -> channel.TL_channel_searchCount
+	98,  // 237: channel.RPCChannel.channel_searchCalendar:input_type -> channel.TL_channel_searchCalendar
+	99,  // 238: channel.RPCChannel.channel_searchPositions:input_type -> channel.TL_channel_searchPositions
+	100, // 239: channel.RPCChannel.channel_searchAcross:input_type -> channel.TL_channel_searchAcross
+	92,  // 240: channel.RPCChannel.channel_readTopicMentions:input_type -> channel.TL_channel_readTopicMentions
+	93,  // 241: channel.RPCChannel.channel_unpinAllTopicMessages:input_type -> channel.TL_channel_unpinAllTopicMessages
+	94,  // 242: channel.RPCChannel.channel_setHistoryTTL:input_type -> channel.TL_channel_setHistoryTTL
+	95,  // 243: channel.RPCChannel.channel_setChatWallpaper:input_type -> channel.TL_channel_setChatWallpaper
+	96,  // 244: channel.RPCChannel.channel_setChatTheme:input_type -> channel.TL_channel_setChatTheme
+	56,  // 245: channel.RPCChannel.channel_toggleSetting:input_type -> channel.TL_channel_toggleSetting
+	57,  // 246: channel.RPCChannel.channel_setAvailableReactions:input_type -> channel.TL_channel_setAvailableReactions
+	51,  // 247: channel.RPCChannel.channel_setDiscussionGroup:input_type -> channel.TL_channel_setDiscussionGroup
+	52,  // 248: channel.RPCChannel.channel_getGroupsForDiscussion:input_type -> channel.TL_channel_getGroupsForDiscussion
+	53,  // 249: channel.RPCChannel.channel_getDiscussionMessage:input_type -> channel.TL_channel_getDiscussionMessage
+	54,  // 250: channel.RPCChannel.channel_getReplies:input_type -> channel.TL_channel_getReplies
+	55,  // 251: channel.RPCChannel.channel_readDiscussion:input_type -> channel.TL_channel_readDiscussion
+	50,  // 252: channel.RPCChannel.channel_editPhoto:input_type -> channel.TL_channel_editPhoto
+	48,  // 253: channel.RPCChannel.channel_readMentions:input_type -> channel.TL_channel_readMentions
+	49,  // 254: channel.RPCChannel.channel_getUnreadMentions:input_type -> channel.TL_channel_getUnreadMentions
+	47,  // 255: channel.RPCChannel.channel_readMessageContents:input_type -> channel.TL_channel_readMessageContents
+	46,  // 256: channel.RPCChannel.channel_search:input_type -> channel.TL_channel_search
+	45,  // 257: channel.RPCChannel.channel_editCreator:input_type -> channel.TL_channel_editCreator
+	35,  // 258: channel.RPCChannel.channel_editAdmin:input_type -> channel.TL_channel_editAdmin
+	36,  // 259: channel.RPCChannel.channel_editParticipantRank:input_type -> channel.TL_channel_editParticipantRank
+	37,  // 260: channel.RPCChannel.channel_getReadParticipants:input_type -> channel.TL_channel_getReadParticipants
+	38,  // 261: channel.RPCChannel.channel_getAdminLog:input_type -> channel.TL_channel_getAdminLog
+	39,  // 262: channel.RPCChannel.channel_setStickerSet:input_type -> channel.TL_channel_setStickerSet
+	40,  // 263: channel.RPCChannel.channel_updateColor:input_type -> channel.TL_channel_updateColor
+	41,  // 264: channel.RPCChannel.channel_updateEmojiStatus:input_type -> channel.TL_channel_updateEmojiStatus
+	42,  // 265: channel.RPCChannel.channel_editUsernames:input_type -> channel.TL_channel_editUsernames
+	43,  // 266: channel.RPCChannel.channel_editBanned:input_type -> channel.TL_channel_editBanned
+	44,  // 267: channel.RPCChannel.channel_editDefaultBannedRights:input_type -> channel.TL_channel_editDefaultBannedRights
+	101, // 268: channel.RPCChannel.channel_expireMessages:input_type -> channel.TL_channel_expireMessages
+	102, // 269: channel.RPCChannel.channel_getUnreadReactions:input_type -> channel.TL_channel_getUnreadReactions
+	103, // 270: channel.RPCChannel.channel_readReactions:input_type -> channel.TL_channel_readReactions
+	104, // 271: channel.RPCChannel.channel_getFutureCreator:input_type -> channel.TL_channel_getFutureCreator
+	105, // 272: channel.RPCChannel.channel_getInactiveChannels:input_type -> channel.TL_channel_getInactiveChannels
+	106, // 273: channel.RPCChannel.channel_setMainProfileTab:input_type -> channel.TL_channel_setMainProfileTab
+	123, // 274: channel.RPCChannel.channel_importCreate:input_type -> channel.TL_channel_importCreate
+	124, // 275: channel.RPCChannel.channel_importMessages:input_type -> channel.TL_channel_importMessages
+	125, // 276: channel.RPCChannel.channel_importFinish:input_type -> channel.TL_channel_importFinish
+	126, // 277: channel.RPCChannel.channel_importGetState:input_type -> channel.TL_channel_importGetState
+	127, // 278: channel.RPCChannel.channel_importAbort:input_type -> channel.TL_channel_importAbort
+	108, // 279: channel.RPCChannel.channel_updateDirectMessages:input_type -> channel.TL_channel_updateDirectMessages
+	109, // 280: channel.RPCChannel.channel_getSublists:input_type -> channel.TL_channel_getSublists
+	110, // 281: channel.RPCChannel.channel_getSublistHistory:input_type -> channel.TL_channel_getSublistHistory
+	111, // 282: channel.RPCChannel.channel_readSublist:input_type -> channel.TL_channel_readSublist
+	112, // 283: channel.RPCChannel.channel_deleteSublistHistory:input_type -> channel.TL_channel_deleteSublistHistory
+	113, // 284: channel.RPCChannel.channel_getMessageAuthor:input_type -> channel.TL_channel_getMessageAuthor
+	114, // 285: channel.RPCChannel.channel_markSublistUnread:input_type -> channel.TL_channel_markSublistUnread
+	115, // 286: channel.RPCChannel.channel_getSublistUnreadMarks:input_type -> channel.TL_channel_getSublistUnreadMarks
+	116, // 287: channel.RPCChannel.channel_getMessageSublists:input_type -> channel.TL_channel_getMessageSublists
+	5,   // 288: channel.RPCChannel.channel_getMutableChannel:output_type -> channel.MutableChannel
+	122, // 289: channel.RPCChannel.channel_getChannelListByIdList:output_type -> channel.Vector_MutableChannel
+	140, // 290: channel.RPCChannel.channel_createChannel:output_type -> mtproto.Updates
+	118, // 291: channel.RPCChannel.channel_getChannelDialogs:output_type -> channel.Vector_Dialog
+	119, // 292: channel.RPCChannel.channel_getTopMessages:output_type -> channel.Vector_Message
+	117, // 293: channel.RPCChannel.channel_getMemberIdList:output_type -> channel.Vector_Long
+	141, // 294: channel.RPCChannel.channel_getHistory:output_type -> mtproto.messages_Messages
+	119, // 295: channel.RPCChannel.channel_getMessages:output_type -> channel.Vector_Message
+	142, // 296: channel.RPCChannel.channel_getChannelDifference:output_type -> mtproto.updates_ChannelDifference
+	140, // 297: channel.RPCChannel.channel_joinChannel:output_type -> mtproto.Updates
+	140, // 298: channel.RPCChannel.channel_leaveChannel:output_type -> mtproto.Updates
+	143, // 299: channel.RPCChannel.channel_checkChatInvite:output_type -> mtproto.ChatInvite
+	144, // 300: channel.RPCChannel.channel_getParticipants:output_type -> mtproto.channels_ChannelParticipants
+	134, // 301: channel.RPCChannel.channel_readHistory:output_type -> mtproto.Bool
+	145, // 302: channel.RPCChannel.channel_deleteMessages:output_type -> mtproto.messages_AffectedMessages
+	140, // 303: channel.RPCChannel.channel_inviteToChannel:output_type -> mtproto.Updates
+	140, // 304: channel.RPCChannel.channel_editTitle:output_type -> mtproto.Updates
+	134, // 305: channel.RPCChannel.channel_editAbout:output_type -> mtproto.Bool
+	134, // 306: channel.RPCChannel.channel_checkUsername:output_type -> mtproto.Bool
+	134, // 307: channel.RPCChannel.channel_updateUsername:output_type -> mtproto.Bool
+	117, // 308: channel.RPCChannel.channel_getAdminedPublicChannels:output_type -> channel.Vector_Long
+	140, // 309: channel.RPCChannel.channel_deleteChannel:output_type -> mtproto.Updates
+	134, // 310: channel.RPCChannel.channel_setBlocked:output_type -> mtproto.Bool
+	134, // 311: channel.RPCChannel.channel_incrementMessageViews:output_type -> mtproto.Bool
+	134, // 312: channel.RPCChannel.channel_addMessageForwards:output_type -> mtproto.Bool
+	140, // 313: channel.RPCChannel.channel_deleteHistory:output_type -> mtproto.Updates
+	146, // 314: channel.RPCChannel.channel_deleteParticipantHistory:output_type -> mtproto.messages_AffectedHistory
+	140, // 315: channel.RPCChannel.channel_toggleSignatures:output_type -> mtproto.Updates
+	140, // 316: channel.RPCChannel.channel_toggleSlowMode:output_type -> mtproto.Updates
+	140, // 317: channel.RPCChannel.channel_toggleJoinRequest:output_type -> mtproto.Updates
+	147, // 318: channel.RPCChannel.channel_exportChatInvite:output_type -> mtproto.ExportedChatInvite
+	147, // 319: channel.RPCChannel.channel_getExportedChatInvite:output_type -> mtproto.ExportedChatInvite
+	148, // 320: channel.RPCChannel.channel_getExportedChatInvites:output_type -> mtproto.messages_ExportedChatInvites
+	149, // 321: channel.RPCChannel.channel_editExportedChatInvite:output_type -> mtproto.messages_ExportedChatInvite
+	134, // 322: channel.RPCChannel.channel_deleteExportedChatInvite:output_type -> mtproto.Bool
+	134, // 323: channel.RPCChannel.channel_deleteRevokedExportedChatInvites:output_type -> mtproto.Bool
+	150, // 324: channel.RPCChannel.channel_getAdminsWithInvites:output_type -> mtproto.messages_ChatAdminsWithInvites
+	151, // 325: channel.RPCChannel.channel_getChatInviteImporters:output_type -> mtproto.messages_ChatInviteImporters
+	140, // 326: channel.RPCChannel.channel_hideChatJoinRequests:output_type -> mtproto.Updates
+	152, // 327: channel.RPCChannel.channel_getPendingJoinRequests:output_type -> mtproto.Update
+	153, // 328: channel.RPCChannel.channel_getLeftChannels:output_type -> mtproto.messages_Chats
+	153, // 329: channel.RPCChannel.channel_getChannelRecommendations:output_type -> mtproto.messages_Chats
+	134, // 330: channel.RPCChannel.channel_joinHidden:output_type -> mtproto.Bool
+	134, // 331: channel.RPCChannel.channel_leaveHidden:output_type -> mtproto.Bool
+	154, // 332: channel.RPCChannel.channel_setUserHidden:output_type -> mtproto.Int32
+	134, // 333: channel.RPCChannel.channel_antispamDelete:output_type -> mtproto.Bool
+	134, // 334: channel.RPCChannel.channel_antispamFalsePositive:output_type -> mtproto.Bool
+	140, // 335: channel.RPCChannel.channel_toggleForum:output_type -> mtproto.Updates
+	140, // 336: channel.RPCChannel.channel_toggleViewForumAsMessages:output_type -> mtproto.Updates
+	140, // 337: channel.RPCChannel.channel_createForumTopic:output_type -> mtproto.Updates
+	140, // 338: channel.RPCChannel.channel_editForumTopic:output_type -> mtproto.Updates
+	140, // 339: channel.RPCChannel.channel_updatePinnedForumTopic:output_type -> mtproto.Updates
+	140, // 340: channel.RPCChannel.channel_reorderPinnedForumTopics:output_type -> mtproto.Updates
+	146, // 341: channel.RPCChannel.channel_deleteTopicHistory:output_type -> mtproto.messages_AffectedHistory
+	155, // 342: channel.RPCChannel.channel_getForumTopics:output_type -> mtproto.messages_ForumTopics
+	155, // 343: channel.RPCChannel.channel_getForumTopicsByID:output_type -> mtproto.messages_ForumTopics
+	141, // 344: channel.RPCChannel.channel_searchTopic:output_type -> mtproto.messages_Messages
+	154, // 345: channel.RPCChannel.channel_searchCount:output_type -> mtproto.Int32
+	156, // 346: channel.RPCChannel.channel_searchCalendar:output_type -> mtproto.messages_SearchResultsCalendar
+	157, // 347: channel.RPCChannel.channel_searchPositions:output_type -> mtproto.messages_SearchResultsPositions
+	141, // 348: channel.RPCChannel.channel_searchAcross:output_type -> mtproto.messages_Messages
+	146, // 349: channel.RPCChannel.channel_readTopicMentions:output_type -> mtproto.messages_AffectedHistory
+	146, // 350: channel.RPCChannel.channel_unpinAllTopicMessages:output_type -> mtproto.messages_AffectedHistory
+	140, // 351: channel.RPCChannel.channel_setHistoryTTL:output_type -> mtproto.Updates
+	140, // 352: channel.RPCChannel.channel_setChatWallpaper:output_type -> mtproto.Updates
+	140, // 353: channel.RPCChannel.channel_setChatTheme:output_type -> mtproto.Updates
+	140, // 354: channel.RPCChannel.channel_toggleSetting:output_type -> mtproto.Updates
+	140, // 355: channel.RPCChannel.channel_setAvailableReactions:output_type -> mtproto.Updates
+	134, // 356: channel.RPCChannel.channel_setDiscussionGroup:output_type -> mtproto.Bool
+	117, // 357: channel.RPCChannel.channel_getGroupsForDiscussion:output_type -> channel.Vector_Long
+	158, // 358: channel.RPCChannel.channel_getDiscussionMessage:output_type -> mtproto.messages_DiscussionMessage
+	141, // 359: channel.RPCChannel.channel_getReplies:output_type -> mtproto.messages_Messages
+	134, // 360: channel.RPCChannel.channel_readDiscussion:output_type -> mtproto.Bool
+	140, // 361: channel.RPCChannel.channel_editPhoto:output_type -> mtproto.Updates
+	146, // 362: channel.RPCChannel.channel_readMentions:output_type -> mtproto.messages_AffectedHistory
+	141, // 363: channel.RPCChannel.channel_getUnreadMentions:output_type -> mtproto.messages_Messages
+	134, // 364: channel.RPCChannel.channel_readMessageContents:output_type -> mtproto.Bool
+	141, // 365: channel.RPCChannel.channel_search:output_type -> mtproto.messages_Messages
+	140, // 366: channel.RPCChannel.channel_editCreator:output_type -> mtproto.Updates
+	140, // 367: channel.RPCChannel.channel_editAdmin:output_type -> mtproto.Updates
+	140, // 368: channel.RPCChannel.channel_editParticipantRank:output_type -> mtproto.Updates
+	120, // 369: channel.RPCChannel.channel_getReadParticipants:output_type -> channel.Vector_ReadParticipantDate
+	121, // 370: channel.RPCChannel.channel_getAdminLog:output_type -> channel.Vector_ChannelAdminLogEvent
+	140, // 371: channel.RPCChannel.channel_setStickerSet:output_type -> mtproto.Updates
+	140, // 372: channel.RPCChannel.channel_updateColor:output_type -> mtproto.Updates
+	140, // 373: channel.RPCChannel.channel_updateEmojiStatus:output_type -> mtproto.Updates
+	134, // 374: channel.RPCChannel.channel_editUsernames:output_type -> mtproto.Bool
+	140, // 375: channel.RPCChannel.channel_editBanned:output_type -> mtproto.Updates
+	140, // 376: channel.RPCChannel.channel_editDefaultBannedRights:output_type -> mtproto.Updates
+	154, // 377: channel.RPCChannel.channel_expireMessages:output_type -> mtproto.Int32
+	141, // 378: channel.RPCChannel.channel_getUnreadReactions:output_type -> mtproto.messages_Messages
+	146, // 379: channel.RPCChannel.channel_readReactions:output_type -> mtproto.messages_AffectedHistory
+	159, // 380: channel.RPCChannel.channel_getFutureCreator:output_type -> mtproto.Int64
+	160, // 381: channel.RPCChannel.channel_getInactiveChannels:output_type -> mtproto.messages_InactiveChats
+	134, // 382: channel.RPCChannel.channel_setMainProfileTab:output_type -> mtproto.Bool
+	11,  // 383: channel.RPCChannel.channel_importCreate:output_type -> channel.ChannelImport
+	11,  // 384: channel.RPCChannel.channel_importMessages:output_type -> channel.ChannelImport
+	11,  // 385: channel.RPCChannel.channel_importFinish:output_type -> channel.ChannelImport
+	11,  // 386: channel.RPCChannel.channel_importGetState:output_type -> channel.ChannelImport
+	11,  // 387: channel.RPCChannel.channel_importAbort:output_type -> channel.ChannelImport
+	140, // 388: channel.RPCChannel.channel_updateDirectMessages:output_type -> mtproto.Updates
+	161, // 389: channel.RPCChannel.channel_getSublists:output_type -> mtproto.messages_SavedDialogs
+	141, // 390: channel.RPCChannel.channel_getSublistHistory:output_type -> mtproto.messages_Messages
+	134, // 391: channel.RPCChannel.channel_readSublist:output_type -> mtproto.Bool
+	146, // 392: channel.RPCChannel.channel_deleteSublistHistory:output_type -> mtproto.messages_AffectedHistory
+	159, // 393: channel.RPCChannel.channel_getMessageAuthor:output_type -> mtproto.Int64
+	134, // 394: channel.RPCChannel.channel_markSublistUnread:output_type -> mtproto.Bool
+	117, // 395: channel.RPCChannel.channel_getSublistUnreadMarks:output_type -> channel.Vector_Long
+	117, // 396: channel.RPCChannel.channel_getMessageSublists:output_type -> channel.Vector_Long
+	288, // [288:397] is the sub-list for method output_type
+	179, // [179:288] is the sub-list for method input_type
+	179, // [179:179] is the sub-list for extension type_name
+	179, // [179:179] is the sub-list for extension extendee
+	0,   // [0:179] is the sub-list for field type_name
 }
 
 func init() { file_channel_tl_proto_init() }

@@ -85,7 +85,7 @@ func TestRoundTripOfNewActions(t *testing.T) {
 			t.Errorf("%s: %v %v", a.GetPredicateName(), got, err)
 		}
 		// The clients are on layers 228 and 233: both encode it.
-		for _, layer := range []int32{228, 233} {
+		for _, layer := range []int32{228, 233, 236} {
 			if err = got.Encode(mtproto.NewEncodeBuf(512), layer); err != nil {
 				t.Errorf("%s at layer %d: %v", a.GetPredicateName(), layer, err)
 			}

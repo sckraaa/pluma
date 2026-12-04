@@ -1161,12 +1161,37 @@ func (d *Dao) topicsResult(ctx context.Context, selfId, channelId int64, v viewe
 	}).To_Messages_ForumTopics(), nil
 }
 
+// TopicFilter picks topics: with the text in their title, with the icon, the
+// closed or the open ones; each of them for any when not set.
+type TopicFilter struct {
+	Title       string
+	IconEmojiId int64
+	Closed      *mtproto.Bool
+}
+
+func (f TopicFilter) any() bool {
+	return f.Title == "" && f.IconEmojiId == 0 && f.Closed == nil
+}
+
+// topIconsMax is how many icons the first page of the topics names, for the
+// tags above the list (layer 234). Telegram's number is not known.
+const topIconsMax = 10
+
+// topIcons are the icons most topics of the forum have.
+func (d *Dao) topIcons(ctx context.Context, channelId int64) ([]int64, error) {
+	icons := []int64{}
+	err := d.Mysql.QueryRowsPartial(ctx, &icons,
+		"SELECT icon_emoji_id FROM channel_forum_topics WHERE channel_id = ? AND deleted = 0 AND icon_emoji_id <> 0 GROUP BY icon_emoji_id ORDER BY COUNT(*) DESC, MAX(top_message) DESC LIMIT ?",
+		channelId, topIconsMax)
+	return icons, err
+}
+
 // ForumTopics is a page of the topics of the channel: on the first page all
 // the pinned ones first, then by their newest message. The offsets are
 // those of the last topic of the previous page
 // (core.telegram.org/method/messages.getForumTopics); after a pinned one
 // the page starts from the newest of the rest.
-func (d *Dao) ForumTopics(ctx context.Context, selfId, channelId int64, q string, offsetId, offsetTopic, limit int32) (*mtproto.Messages_ForumTopics, error) {
+func (d *Dao) ForumTopics(ctx context.Context, selfId, channelId int64, f TopicFilter, offsetId, offsetTopic, limit int32) (*mtproto.Messages_ForumTopics, error) {
 	v, err := d.forumViewer(ctx, selfId, channelId)
 	if err != nil {
 		return nil, err
@@ -1176,9 +1201,17 @@ func (d *Dao) ForumTopics(ctx context.Context, selfId, channelId int64, q string
 	}
 	where := "channel_id = ? AND deleted = 0"
 	args := []any{channelId}
-	if q != "" {
+	if f.Title != "" {
 		where += " AND title LIKE ? ESCAPE '!'"
-		args = append(args, "%"+likeEscaper.Replace(q)+"%")
+		args = append(args, "%"+likeEscaper.Replace(f.Title)+"%")
+	}
+	if f.IconEmojiId != 0 {
+		where += " AND icon_emoji_id = ?"
+		args = append(args, f.IconEmojiId)
+	}
+	if f.Closed != nil {
+		where += " AND closed = ?"
+		args = append(args, mtproto.FromBool(f.Closed))
 	}
 	var count []int32
 	if err = d.Mysql.QueryRowsPartial(ctx, &count, "SELECT COUNT(*) FROM channel_forum_topics WHERE "+where, args...); err != nil {
@@ -1186,7 +1219,7 @@ func (d *Dao) ForumTopics(ctx context.Context, selfId, channelId int64, q string
 	}
 	var rows []topicRow
 	firstPage := offsetId == 0 && offsetTopic == 0
-	if q == "" {
+	if f.any() {
 		if firstPage {
 			if err = d.Mysql.QueryRowsPartial(ctx, &rows, "SELECT "+topicColumns+" FROM channel_forum_topics WHERE "+where+" AND pinned_order > 0 ORDER BY pinned_order DESC", args...); err != nil {
 				return nil, err
@@ -1201,7 +1234,7 @@ func (d *Dao) ForumTopics(ctx context.Context, selfId, channelId int64, q string
 		}
 	}
 	// A search has no pinned ones apart: its order holds them as the rest.
-	if offsetId != 0 && (q != "" || first(pinned) == 0) {
+	if offsetId != 0 && (!f.any() || first(pinned) == 0) {
 		where += " AND (top_message < ? OR (top_message = ? AND topic_id < ?))"
 		args = append(args, offsetId, offsetId, offsetTopic)
 	}
@@ -1213,7 +1246,12 @@ func (d *Dao) ForumTopics(ctx context.Context, selfId, channelId int64, q string
 		}
 		rows = append(rows, next...)
 	}
-	return d.topicsResult(ctx, selfId, channelId, v, rows, first(count))
+	r, err := d.topicsResult(ctx, selfId, channelId, v, rows, first(count))
+	if err != nil || !firstPage || !f.any() {
+		return r, err
+	}
+	r.TopIcons, err = d.topIcons(ctx, channelId)
+	return r, err
 }
 
 // ForumTopicsByID are the topics ids, forumTopicDeleted for the ones not

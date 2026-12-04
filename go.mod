@@ -37,7 +37,7 @@ require (
 	github.com/prometheus/client_golang v1.24.1
 	github.com/stretchr/testify v1.12.1
 	github.com/teamgram/marmota v0.2.0
-	github.com/teamgram/proto v0.233.0
+	github.com/teamgram/proto v0.236.0
 	github.com/testcontainers/testcontainers-go v0.44.0
 	github.com/zeromicro/go-zero v1.11.0
 	go.opentelemetry.io/otel v1.46.0

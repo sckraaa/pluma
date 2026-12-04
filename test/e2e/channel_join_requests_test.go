@@ -232,8 +232,8 @@ func TestChannelJoinRequests(t *testing.T) {
 	}); err != nil {
 		t.Fatalf("channels.toggleJoinRequest: %v", err)
 	}
-	if _, err = bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel7F6A1E22{
-		Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel7F6A1E22),
+	if _, err = bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel{
+		Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel),
 		Channel:     &mtproto.InputChannel{Constructor: bob.c.Constructor(mtproto.Predicate_inputChannel), ChannelId: pub.GetId(), AccessHash: pub.GetAccessHash_FLAGINT64().GetValue()},
 	}); !mtclient.IsRPCError(err, "INVITE_REQUEST_SENT") {
 		t.Errorf("joinChannel of a group asking for approval: %v", err)

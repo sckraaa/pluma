@@ -1482,6 +1482,10 @@ message TL_channel_getForumTopics {
   int32 offset_id = 7;
   int32 offset_topic = 8;
   int32 limit = 9;
+  // pluma: task 121, the filters of layer 234: the topics with the icon (0 for
+  // any), the closed or the open ones.
+  int64 icon_emoji_id = 10;
+  mtproto.Bool closed = 11;
 }
 
 //--------------------------------------------------------------------------------------------
