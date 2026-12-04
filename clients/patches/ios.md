@@ -1237,3 +1237,53 @@ ci/lint.sh                                        # shellcheck и actionlint
 - **Апстрим без правки.** Золото Telegram Stars (другой продукт), цвета других подарков рядом с Premium, значок «подарить Premium» в настройках; растровые и векторные картинки с запечённым цветом в `Images.xcassets/Premium` (`Giveaway`, `BoostLarge`, превью альтернативной иконки Premium); промо-видео и анимации экрана Premium приходят с сервера. Синие сценария «Premium отключён» (`007afe/5494ff`) перекрашены, хотя он недостижим.
 - **Как проверяется.** Патч падает, если в файле таблицы цвет Premium, которого таблица не ждёт, или число вхождений другое; `verify_premium_colors` — если цвет Telegram вернулся, оттенков Pluma меньше нужного, правки нет или вернулись `0xaa69ea`/`"Premium/PremiumIconBackground"`. Тесты `UpstreamTest.test_premium_colors`, `test_premium_colors_check`, `PremiumColorsTest`, 5 записей `DAMAGE`; без `patch_premium_colors` патч падает (`PremiumIntroScreen.swift: Premium's colour 0x0077ff of Telegram's is still there`).
 - **Проверено** (2026-11-21, Mac): `ci/patch_test.py` 162 теста OK, `ci/paths_test.py` 27 OK, `ci/lint.sh` чисто. **Не проверено:** сборка Bazel, вид на симуляторе; контраст белого текста на `#6F8F72` ≈ 3,5:1 (у Telegram ≈ 3:1).
+
+### I-138. «@all» в группах: право, первая подсказка, текст ошибки (задача 119)
+- **Статус.** Ветка `task/119-ios-mention-all` pluma-ios от `origin/main` (`2871154`), коммит `d48fd76`, не влито, не выпущено (2026-11-22). Апстрим 13.2, `24638bc6`. Контракт — бриф 119 («Результат», «Контракт для клиентов»), ADR 0076.
+- **Что и зачем.** `@all` в обычной группе и супергруппе упоминает всех участников. Сервер ставит обычную `messageEntityMention` и упоминает каждого. Счётчики, переход к упоминанию и уведомление сквозь заглушение работают кодом апстрима. Клиенту нужны право, строка подсказки, тихое нажатие, строка «Разрешений» и текст ошибки.
+- **Где** (`MENTION_ALL_EDITS`, `patch_mention_all()` после `patch_edges`; все правки с `// pluma:`):
+  - `SyncCore_TelegramChatBannedRights.swift:37` — флаги `banMentionAll` (бит 31, `Int32(bitPattern: 1 << 31)`) и `mentionAllKnown` (бит 30).
+  - Маркер:
+    - `TelegramChannelBannedRights.swift:12` — снимается при разборе (сервер его не шлёт);
+    - `:22` — ставится в `apiBannedRights` (`editChatDefaultBannedRights`, `editBanned`);
+    - `ChannelBlacklist.swift:35` — снятие всех ограничений участника шло `flags: 0` без маркера и оставило бы запрет @all, теперь маркер есть и там. TL-код не тронут: сырые флаги уже проходят, флаг `true` байтов не занимает.
+  - Ошибка `CHAT_SEND_MENTION_ALL_FORBIDDEN`:
+    - отправка — `PendingMessageManager.swift:86, 96`: новый случай `mentionAllForbidden` раньше общей ветки `CHAT_SEND_*_FORBIDDEN`; алерт — `ChatControllerLoadDisplayNode.swift:5248`;
+    - правка — `RequestEditMessage.swift:27, 250`, `ChatController.swift:8159`;
+    - текст `Pluma.MentionAll.Forbidden`.
+  - Подсказка — `ChatInterfaceStateContextQueries.swift:56, 156, 190`: `plumaMentionAllRow` ставит саму группу первой строкой. Условия:
+    - обычная группа или мегагруппа; не монофорум, не тред комментариев (`isChannelPost`), не `customChatContents`;
+    - запрос пуст или начало `all`;
+    - `hasBannedPermission(.banMentionAll)` разрешает (создатель и админы — всегда);
+    - в мегагруппе участников не больше `pluma_mention_all_max_members` (10000 без ключа).
+  - Панель:
+    - участники запроса `.mention` — пользователи, поэтому группа в панели ввода — это и есть строка @all (`MentionChatInputContextPanelNode.swift:23, 31, 39, 59, 135`);
+    - выбор вставляет `@all ` без упоминания пира (`:162`);
+    - вид строки — аватар группы, «Mention everyone @all» (`MentionChatInputPanelItem.swift:25, 29, 180`).
+  - Нажатие на `@all` — выход до `resolvePeerByName`: `ChatController.swift:9854`, журнал действий `ChatRecentActionsControllerNode.swift:1276`.
+  - «Разрешения»:
+    - `ChannelPermissionsController.swift:538` — название `Pluma.MentionAll.Right`;
+    - `:616, 626` — `(.banMentionAll, .banMembers)` после «Закрепления» в обоих списках. Отсюда строка в правах по умолчанию, в исключениях участника супергруппы и в счётчике N/M профиля;
+    - краткие строки исключений (`ChannelMembersSearchContainerNode.swift:925, 1180`) @all пропускают: короткого слова нет;
+    - журнал действий — строка права в обеих таблицах (`ChatRecentActionsHistoryTransition.swift:782, 1148`).
+  - Тексты — `Pluma.MentionAll.Title/.Right/.Forbidden` на английском в `en.lproj`, остальные языки — языковой пакет сервера.
+- **Как проверяется.**
+  - `verify_mention_all`: каждая правка на месте ровно столько раз, английские строки один раз.
+  - Сторожа `MENTION_ALL_GUARDS`:
+    - биты 30/31 только у Pluma;
+    - TL прав собирается только в `apiBannedRights` и при снятии ограничений;
+    - одна ветка `CHAT_SEND_` в каждом разборе ошибок;
+    - один запрос упоминаний;
+    - внутренний список прав без @all.
+  - Тесты: `MentionAllTest` (применение, изменённый апстрим, откат правки, каждый сторож), `UpstreamTest.test_mention_all`, `test_mention_all_check`, 13 строк `DAMAGE`. 212 тестов, все проходят, `ci/lint.sh` чисто.
+- **Апстрим без правки.**
+  - Строки «@all» нет.
+  - Нажатие ищет пользователя `all` и пишет «не найдено».
+  - Права пересобираются из сырых флагов — бит 31 сохраняется, но без маркера сервер его не меняет.
+  - Ошибка показывается как запрет медиа.
+- **Не сделано / не проверено.**
+  - Нет предупреждения до отправки (только ошибка сервера, сообщение помечается неотправленным).
+  - Нет краткого слова для @all в исключениях (нужен 4-й ключ в `own.json` на 42 языка — вопрос владельцу).
+  - Ответ на пост канала в группе обсуждения из основного чата строку показывает, хотя сервер никого не упомянет.
+  - Сборка Bazel, симулятор и устройство против стенда не проверены (строка в `TESTING-BACKLOG`, задача 119).
+- **После проверки кода (2026-12-04):** лист удаления сообщений участника сохраняет его личный запрет @all. Известный предел: в подписи к фото строки подсказки нет, набранное `@all` работает.
