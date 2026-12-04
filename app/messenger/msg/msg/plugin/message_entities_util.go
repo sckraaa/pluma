@@ -12,53 +12,12 @@ import (
 	"sort"
 
 	"github.com/teamgram/proto/mtproto"
-	"github.com/teamgram/teamgram-server/pkg/mention"
+	"github.com/teamgram/teamgram-server/pkg/textentity"
 	"github.com/teamgram/teamgram-server/pkg/webpage"
-
-	"mvdan.cc/xurls/v2"
 )
 
 func RemakeMessage(ctx context.Context, plugin MsgPlugin, message *mtproto.Message, fromId int64, noWebpage bool, hasBot func() bool) *mtproto.Message {
-	var (
-		entities mtproto.MessageEntitySlice
-		idxList  []int
-	)
-
-	/*
-		fmt.Println(*update.ChannelPost.Entities)
-		// For each entity
-		for _, e := range *update.ChannelPost.Entities {
-			// Get the whole update Text
-			str := update.ChannelPost.Text
-			// Encode it into utf16
-			utfEncodedString := utf16.Encode([]rune(str))
-			// Decode just the piece of string I need
-			runeString := utf16.Decode(utfEncodedString[e.Offset : e.Offset+e.Length])
-			// Transform []rune into string
-			str = string(runeString)
-			fmt.Println(str)
-		}
-	*/
-	getIdxList := func() []int {
-		if len(idxList) == 0 {
-			idxList = mention.EncodeStringToUTF16Index(message.Message)
-		}
-		return idxList
-	}
-
-	rIndexes := xurls.Relaxed().FindAllStringIndex(message.Message, -1)
-	if len(rIndexes) > 0 {
-		if len(idxList) == 0 {
-			getIdxList()
-		}
-		for _, v := range rIndexes {
-			entityUrl := mtproto.MakeTLMessageEntityUrl(&mtproto.MessageEntity{
-				Offset: int32(idxList[v[0]]),
-				Length: int32(idxList[v[1]] - idxList[v[0]]),
-			}).To_MessageEntity()
-			entities = append(entities, entityUrl)
-		}
-	}
+	var entities mtproto.MessageEntitySlice
 
 	// pluma: the card of the message's first link (task 023), hidden links
 	// (messageEntityTextUrl) included. A message with media of its own (a
@@ -102,72 +61,56 @@ func RemakeMessage(ctx context.Context, plugin MsgPlugin, message *mtproto.Messa
 		}
 	}
 
-	tags := mention.GetTags('@', message.Message, '(', ')')
-	if len(tags) > 0 {
-		var nameList = make([]string, 0, len(tags))
-		for _, tag := range tags {
-			nameList = append(nameList, tag.Tag)
-		}
-
-		for _, tag := range tags {
-			if len(idxList) == 0 {
-				getIdxList()
+	// pluma: the entities the server adds (pkg/textentity), where the
+	// sender's own entities leave room for them. A phone number without
+	// "+" is read as one of the sender's country.
+	found := textentity.Find(message.Message, textentity.Options{
+		BotCommands: hasBot,
+		PhoneRegion: func() string {
+			if plugin == nil {
+				return ""
 			}
-			mention2 := mtproto.MakeTLMessageEntityMention(&mtproto.MessageEntity{
-				Offset: int32(idxList[tag.Index]),
-				Length: int32(idxList[tag.Index+len(tag.Tag)+1] - idxList[tag.Index]),
-			}).To_MessageEntity()
-
-			// stole field UserId_5
-			if plugin != nil {
-				if v, _ := plugin.UsernameResolveUsername(ctx, &user.TLUserResolveUsername{
-					Username: tag.Tag,
-				}); v != nil {
-					if v.GetPredicateName() == mtproto.Predicate_peerUser {
-						mention2.UserId_INT64 = v.UserId
-					}
-				}
-			}
-			//for _, v := range names.Datas {
-			//	//
-			//	if uname, ok := names[tag.Tag]; ok {
-			//		if uname.PeerType == model.PEER_USER {
-			//			mention2.UserId_INT32 = uname.PeerId
-			//		}
-			//	}
-			//}
-			entities = append(entities, mention2)
-		}
+			return plugin.UserPhoneRegion(ctx, fromId)
+		},
+	})
+	for _, f := range textentity.Unblocked(found, entities) {
+		entities = append(entities, makeEntity(ctx, plugin, f))
 	}
 
-	tags = mention.GetTags('#', message.Message)
-	for _, tag := range tags {
-		if len(idxList) == 0 {
-			getIdxList()
-		}
-		hashtag := mtproto.MakeTLMessageEntityHashtag(&mtproto.MessageEntity{
-			Offset: int32(idxList[tag.Index]),
-			Length: int32(idxList[tag.Index+len(tag.Tag)+1] - idxList[tag.Index]),
-			Url:    "#" + tag.Tag, // NOTE: hack, steal url field
-		}).To_MessageEntity()
-		entities = append(entities, hashtag)
-	}
-
-	if hasBot != nil && hasBot() {
-		tags = mention.GetTags('/', message.Message)
-		for _, tag := range tags {
-			if len(idxList) == 0 {
-				getIdxList()
-			}
-			hashtag := mtproto.MakeTLMessageEntityBotCommand(&mtproto.MessageEntity{
-				Offset: int32(idxList[tag.Index]),
-				Length: int32(idxList[tag.Index+len(tag.Tag)+1] - idxList[tag.Index]),
-			}).To_MessageEntity()
-			entities = append(entities, hashtag)
-		}
-	}
-
-	sort.Sort(entities)
+	sort.Stable(entities)
 	message.Entities = entities
 	return message
+}
+
+// makeEntity returns the message entity of a found one. The entity of an
+// @username carries the user it names, the one of a hashtag its text (the
+// hashtag index, dao.replaceHashTags).
+func makeEntity(ctx context.Context, plugin MsgPlugin, f textentity.Entity) *mtproto.MessageEntity {
+	e := &mtproto.MessageEntity{Offset: f.Offset, Length: f.Length}
+	switch f.Kind {
+	case textentity.Mention:
+		if plugin != nil {
+			if v, _ := plugin.UsernameResolveUsername(ctx, &user.TLUserResolveUsername{
+				Username: f.Text[1:],
+			}); v.GetPredicateName() == mtproto.Predicate_peerUser {
+				e.UserId_INT64 = v.UserId
+			}
+		}
+		return mtproto.MakeTLMessageEntityMention(e).To_MessageEntity()
+	case textentity.Hashtag:
+		e.Url = f.Text
+		return mtproto.MakeTLMessageEntityHashtag(e).To_MessageEntity()
+	case textentity.Cashtag:
+		return mtproto.MakeTLMessageEntityCashtag(e).To_MessageEntity()
+	case textentity.BotCommand:
+		return mtproto.MakeTLMessageEntityBotCommand(e).To_MessageEntity()
+	case textentity.Phone:
+		return mtproto.MakeTLMessageEntityPhone(e).To_MessageEntity()
+	case textentity.BankCard:
+		return mtproto.MakeTLMessageEntityBankCard(e).To_MessageEntity()
+	case textentity.Email:
+		return mtproto.MakeTLMessageEntityEmail(e).To_MessageEntity()
+	default:
+		return mtproto.MakeTLMessageEntityUrl(e).To_MessageEntity()
+	}
 }

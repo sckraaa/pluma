@@ -362,8 +362,10 @@ func withoutAutoEntities(entities []*mtproto.MessageEntity) []*mtproto.MessageEn
 	kept := make([]*mtproto.MessageEntity, 0, len(entities))
 	for _, e := range entities {
 		switch e.GetPredicateName() {
-		case mtproto.Predicate_messageEntityUrl, mtproto.Predicate_messageEntityMention,
-			mtproto.Predicate_messageEntityHashtag, mtproto.Predicate_messageEntityBotCommand:
+		case mtproto.Predicate_messageEntityUrl, mtproto.Predicate_messageEntityEmail,
+			mtproto.Predicate_messageEntityMention, mtproto.Predicate_messageEntityHashtag,
+			mtproto.Predicate_messageEntityCashtag, mtproto.Predicate_messageEntityBotCommand,
+			mtproto.Predicate_messageEntityPhone, mtproto.Predicate_messageEntityBankCard:
 			continue
 		}
 		kept = append(kept, e)

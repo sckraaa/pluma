@@ -27,7 +27,10 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	dfs_client "github.com/teamgram/teamgram-server/app/service/dfs/client"
 	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
+	"github.com/teamgram/teamgram-server/pkg/phonenumber"
 	"github.com/teamgram/teamgram-server/pkg/webpage"
+
+	"github.com/zeromicro/go-zero/core/logx"
 )
 
 // sendWait is how long a message with a link waits for its card. Clients
@@ -37,7 +40,8 @@ import (
 const sendWait = 4 * time.Second
 
 // msgPlugin is the plugin of the msg service: the cards of links from
-// pkg/webpage (task 023) and the users of a text's @usernames.
+// pkg/webpage (task 023), the users of a text's @usernames and the region
+// of a sender's phone numbers.
 type msgPlugin struct {
 	pages *webpage.Service
 	users user_client.UserClient
@@ -81,4 +85,16 @@ func (p *msgPlugin) GetWebpagePreview(ctx context.Context, link string) (*mtprot
 		return nil, nil
 	}
 	return page, nil
+}
+
+// UserPhoneRegion returns the region of the user's phone number. A user
+// without one (a bot, the service account) or an error leaves "": the
+// text's numbers without "+" stay plain text, the message goes.
+func (p *msgPlugin) UserPhoneRegion(ctx context.Context, userId int64) string {
+	u, err := p.users.UserGetImmutableUser(ctx, &user.TLUserGetImmutableUser{Id: userId})
+	if err != nil {
+		logx.WithContext(ctx).Errorf("msg: the phone region of user %d: %v", userId, err)
+		return ""
+	}
+	return phonenumber.RegionOf(u.GetUser().GetPhone())
 }

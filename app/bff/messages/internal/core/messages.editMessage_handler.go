@@ -351,8 +351,9 @@ func (c *MessagesCore) scheduledMessageToEdit(peer *mtproto.PeerUtil, id int32) 
 }
 
 // editedEntities is what the entities of an edited message start from;
-// msg then adds the automatic ones, links, @usernames, #hashtags and bot
-// commands (plugin.RemakeMessage), as for a new message.
+// msg then adds the automatic ones, links, e-mail addresses, @usernames,
+// #hashtags, $cashtags, bot commands, phone and bank card numbers
+// (plugin.RemakeMessage), as for a new message.
 //   - A new text comes with the client's own entities for it, as Android
 //     sends them (DrKLO/Telegram aac1efcb messenger/SendMessagesHelper.java:
 //     3371-3386). No entities mean plain text. Dropping them lost every
@@ -367,8 +368,10 @@ func editedEntities(old []*mtproto.MessageEntity, in *mtproto.TLMessagesEditMess
 	kept := make([]*mtproto.MessageEntity, 0, len(old))
 	for _, e := range old {
 		switch e.GetPredicateName() {
-		case mtproto.Predicate_messageEntityUrl, mtproto.Predicate_messageEntityMention,
-			mtproto.Predicate_messageEntityHashtag, mtproto.Predicate_messageEntityBotCommand:
+		case mtproto.Predicate_messageEntityUrl, mtproto.Predicate_messageEntityEmail,
+			mtproto.Predicate_messageEntityMention, mtproto.Predicate_messageEntityHashtag,
+			mtproto.Predicate_messageEntityCashtag, mtproto.Predicate_messageEntityBotCommand,
+			mtproto.Predicate_messageEntityPhone, mtproto.Predicate_messageEntityBankCard:
 			continue
 		}
 		kept = append(kept, e)
