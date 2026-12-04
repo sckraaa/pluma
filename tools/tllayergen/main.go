@@ -274,8 +274,9 @@ type protoField struct {
 }
 
 type protoMessage struct {
-	fields []protoField
-	source *string // the file text that holds it
+	fields   []protoField
+	reserved int     // the largest reserved number (ADR 0045): a stored field had it
+	source   *string // the file text that holds it
 }
 
 type generator struct {
@@ -311,6 +312,7 @@ var (
 	tableEntryRe = regexp.MustCompile(`(?m)^\t\t(\d+):\s+(-?\d+),`)
 	revEntryRe   = regexp.MustCompile(`(?m)^\t(-?\d+):\s+Predicate_(\w+),`)
 	protoMsgRe   = regexp.MustCompile(`(?ms)^message (\w+) \{\n(.*?)^\}`)
+	reservedRe   = regexp.MustCompile(`(?m)^\s*reserved\s+(\d+(?:\s*,\s*\d+)*)\s*;`)
 	protoFieldRe = regexp.MustCompile(`(?m)^\s*(repeated\s+)?([\w.]+)\s+(\w+)\s*=\s*(\d+);`)
 )
 
@@ -359,6 +361,12 @@ func load(dir string) (*generator, error) {
 			for _, f := range protoFieldRe.FindAllStringSubmatch(m[2], -1) {
 				n, _ := strconv.Atoi(f[4])
 				pm.fields = append(pm.fields, protoField{repeated: f[1] != "", typ: f[2], name: f[3], number: n})
+			}
+			for _, r := range reservedRe.FindAllStringSubmatch(m[2], -1) {
+				for _, v := range strings.Split(r[1], ",") {
+					n, _ := strconv.Atoi(strings.TrimSpace(v))
+					pm.reserved = max(pm.reserved, n)
+				}
 			}
 			g.messages[m[1]] = pm
 		}
@@ -580,17 +588,12 @@ func (g *generator) addTrueFlags(key string, it *item) error {
 		if strings.Contains(region, get+" == true") {
 			continue
 		}
-		closure := "var get" + upperFirst(f.flagWord) + " = func() uint32 {"
-		k := strings.Index(region, closure)
-		if k < 0 {
-			return fmt.Errorf("%s: no flag function for %s", class, f.flagWord)
+		at, v, indent, err := flagsEnd(region, f.flagWord)
+		if err != nil {
+			return fmt.Errorf("%s: %w", class, err)
 		}
-		ret := strings.Index(region[k:], "\t\t\treturn flags\n")
-		if ret < 0 {
-			return fmt.Errorf("%s: flag function of %s has no end", class, f.flagWord)
-		}
-		add := fmt.Sprintf("\t\t\tif %s == true {\n\t\t\t\tflags |= 1 << %d\n\t\t\t}\n", get, f.flagBit)
-		pos := start + k + ret
+		add := fmt.Sprintf("%sif %s == true {\n%s\t%s |= 1 << %d\n%s}\n", indent, get, indent, v, f.flagBit, indent)
+		pos := start + at
 		*src = (*src)[:pos] + add + (*src)[pos:]
 
 		// Decode
@@ -601,6 +604,10 @@ func (g *generator) addTrueFlags(key string, it *item) error {
 		dregion := (*src)[ds:de]
 		marker := fmt.Sprintf("var %s = dBuf.UInt()\n\t\t_ = %s\n", f.flagWord, f.flagWord)
 		m := strings.Index(dregion, marker)
+		if m < 0 { // the form of methods
+			marker = fmt.Sprintf("\t\t%s := dBuf.UInt()\n\t\t_ = %s\n", f.flagWord, f.flagWord)
+			m = strings.Index(dregion, marker)
+		}
 		if m < 0 {
 			return fmt.Errorf("%s: no %s in Decode", class, f.flagWord)
 		}
@@ -617,6 +624,29 @@ func (g *generator) addTrueFlags(key string, it *item) error {
 		}
 	}
 	return nil
+}
+
+// flagsEnd returns where in an Encode case the flags of a word are complete,
+// so that more can be added, their variable and the indent there. mtprotoc and this tool
+// compute them in a function for a constructor; mtprotoc writes those of a
+// method into a variable that is encoded next.
+func flagsEnd(region, word string) (at int, v, indent string, err error) {
+	if k := strings.Index(region, "var get"+upperFirst(word)+" = func() uint32 {"); k >= 0 {
+		ret := strings.Index(region[k:], "\t\t\treturn flags\n")
+		if ret < 0 {
+			return 0, "", "", fmt.Errorf("the flag function of %s has no end", word)
+		}
+		return k + ret, "flags", "\t\t\t", nil
+	}
+	k := strings.Index(region, "\t\tvar "+word+" uint32 = 0\n")
+	if k < 0 {
+		return 0, "", "", fmt.Errorf("no flags of %s", word)
+	}
+	end := strings.Index(region[k:], "\t\tx.UInt("+word+")\n")
+	if end < 0 {
+		return 0, "", "", fmt.Errorf("the flags of %s are not encoded", word)
+	}
+	return k + end, word, "\t\t", nil
 }
 
 // checkOverlay checks Pluma's own fields (overlay) against the schema of a
@@ -706,7 +736,7 @@ func (g *generator) mapFields(msgName string, pm *protoMessage, it *item, union 
 					name = f.name + suffixOf(f)
 				}
 			}
-			next := 3
+			next := max(3, pm.reserved+1)
 			for j := range pm.fields {
 				if pm.fields[j].number >= next {
 					next = pm.fields[j].number + 1
@@ -749,6 +779,58 @@ func suffixOf(f *field) string {
 		s = "FLAG" + s
 	}
 	return "_" + s
+}
+
+// addVector adds the message of a "Vector<X>" answer no earlier method has, as
+// mtprotoc writes them. The vectors of primitives are all there.
+func (g *generator) addVector(result string) error {
+	if !strings.HasPrefix(result, "Vector<") {
+		return nil
+	}
+	msg := resultProto(result)
+	if strings.Contains(g.service, "\nmessage "+msg+" {\n") || strings.Contains(g.sync, "\nmessage "+msg+" {\n") {
+		return nil
+	}
+	inner := result[len("Vector<") : len(result)-1]
+	if isPrimitive(inner) {
+		return fmt.Errorf("no message %s", msg)
+	}
+	g.service += fmt.Sprintf("\nmessage %s {\n  repeated %s datas = 1;\n}\n", msg, protoTypeName(inner))
+	fmt.Fprintf(&g.newCodec, `
+// %[1]s
+// /////////////////////////////////////////////////////////////////////////////
+func (m *%[1]s) Encode(x *EncodeBuf, layer int32) error {
+	x.Int(int32(CRC32_vector))
+	x.Int(int32(len(m.Datas)))
+	for _, v := range m.Datas {
+		if err := v.Encode(x, layer); err != nil { // pluma: never send a partial vector
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *%[1]s) Decode(dBuf *DecodeBuf) error {
+	dBuf.Int()
+	l := dBuf.Int()
+	if dBuf.vectorTooLong(l, unsafe.Sizeof(%[2]s{})) || l > maxVectorLen { // pluma: bound the length by the remaining input and budget
+		return fmt.Errorf("invalid vector length: %%d", l)
+	}
+	m.Datas = make([]*%[2]s, l)
+	for i := int32(0); i < l && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+		m.Datas[i] = new(%[2]s)
+		m.Datas[i].Decode(dBuf)
+	}
+
+	return dBuf.GetError()
+}
+
+func (m *%[1]s) CalcByteSize(layer int32) int {
+	return 0
+}
+`, goCamel(msg), goCamel(protoTypeName(inner)))
+	return nil
 }
 
 // resultProto is the protobuf name of a method's result type.
@@ -1034,6 +1116,9 @@ func (g *generator) addMethod(key string, it *item) error {
 		return err
 	}
 	g.notServed = append(g.notServed, fmt.Sprintf("  rpc %s(TL_%s) returns (%s) {}\n", key, key, resultProto(it.result)))
+	if err := g.addVector(it.result); err != nil {
+		return err
+	}
 	class := tlName(key)
 	fmt.Fprintf(&g.newCodec, `
 // %[1]s

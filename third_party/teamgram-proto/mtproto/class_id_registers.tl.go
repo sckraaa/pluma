@@ -17439,6 +17439,476 @@ var clazzIdRegisters2 = map[int32]func() TLObject{
 			Constructor: -1567282348,
 		}
 	},
+	1885799163: func() TLObject { // 0x706702fb
+		o := MakeTLCommunityFull(nil)
+		o.Data2.Constructor = 1885799163
+		return o
+	},
+	888697961: func() TLObject { // 0x34f87469
+		o := MakeTLMessageActionGramTransfer(nil)
+		o.Data2.Constructor = 888697961
+		return o
+	},
+	1145726312: func() TLObject { // 0x444a6568
+		o := MakeTLMessageActionStarGiftOnchainOffer(nil)
+		o.Data2.Constructor = 1145726312
+		return o
+	},
+	-452349573: func() TLObject { // 0xe509b17b
+		o := MakeTLMessageActionBotInvite(nil)
+		o.Data2.Constructor = -452349573
+		return o
+	},
+	608290891: func() TLObject { // 0x2441c84b
+		o := MakeTLPeerSettings(nil)
+		o.Data2.Constructor = 608290891
+		return o
+	},
+	771611027: func() TLObject { // 0x2dfdd993
+		o := MakeTLMessagesDialogs(nil)
+		o.Data2.Constructor = 771611027
+		return o
+	},
+	-780898236: func() TLObject { // 0xd1747044
+		o := MakeTLMessagesDialogsSlice(nil)
+		o.Data2.Constructor = -780898236
+		return o
+	},
+	256790106: func() TLObject { // 0xf4e4e5a
+		o := MakeTLUpdateChannelTooLong(nil)
+		o.Data2.Constructor = 256790106
+		return o
+	},
+	-1215313344: func() TLObject { // 0xb78fca40
+		o := MakeTLUpdatesDifference(nil)
+		o.Data2.Constructor = -1215313344
+		return o
+	},
+	130363219: func() TLObject { // 0x7c52f53
+		o := MakeTLUpdatesDifferenceSlice(nil)
+		o.Data2.Constructor = 130363219
+		return o
+	},
+	364083073: func() TLObject { // 0x15b37781
+		o := MakeTLUpdatesChannelDifferenceTooLong(nil)
+		o.Data2.Constructor = 364083073
+		return o
+	},
+	-761405123: func() TLObject { // 0xd29de13d
+		o := MakeTLUpdatesChannelDifference(nil)
+		o.Data2.Constructor = -761405123
+		return o
+	},
+	-1488325659: func() TLObject { // 0xa749f3e5
+		o := MakeTLMessagesPeerDialogs(nil)
+		o.Data2.Constructor = -1488325659
+		return o
+	},
+	583289800: func() TLObject { // 0x22c44bc8
+		o := MakeTLDraftMessageEmpty(nil)
+		o.Data2.Constructor = 583289800
+		return o
+	},
+	-1666067206: func() TLObject { // 0x9cb1d4fa
+		o := MakeTLDraftMessage(nil)
+		o.Data2.Constructor = -1666067206
+		return o
+	},
+	638843030: func() TLObject { // 0x2613f896
+		o := MakeTLPageBlockBlockquoteBlocks(nil)
+		o.Data2.Constructor = 638843030
+		return o
+	},
+	-1446089067: func() TLObject { // 0xa9ce6e95
+		o := MakeTLMessagesForumTopics(nil)
+		o.Data2.Constructor = -1446089067
+		return o
+	},
+	-2027863662: func() TLObject { // 0x87214192
+		o := MakeTLStarGiftUnique(nil)
+		o.Data2.Constructor = -2027863662
+		return o
+	},
+	1257549816: func() TLObject { // 0x4af4aff8
+		o := MakeTLWalletTransactionPeerOnchainGift(nil)
+		o.Data2.Constructor = 1257549816
+		return o
+	},
+	-114117331: func() TLObject { // 0xf932b52d
+		o := MakeTLWalletOnchainGiftActionBuy(nil)
+		o.Data2.Constructor = -114117331
+		return o
+	},
+	-1710739570: func() TLObject { // 0x9a082f8e
+		o := MakeTLWalletOnchainGiftActionDelist(nil)
+		o.Data2.Constructor = -1710739570
+		return o
+	},
+	1208637885: func() TLObject { // 0x480a59bd
+		o := MakeTLWalletOnchainGiftActionChangePrice(nil)
+		o.Data2.Constructor = 1208637885
+		return o
+	},
+	-451948018: func() TLObject { // 0xe50fd20e
+		o := MakeTLWalletOnchainGiftActionOfferCreate(nil)
+		o.Data2.Constructor = -451948018
+		return o
+	},
+	-187298232: func() TLObject { // 0xf4d60e48
+		o := MakeTLWalletOnchainGiftActionOfferAccept(nil)
+		o.Data2.Constructor = -187298232
+		return o
+	},
+	1707653005: func() TLObject { // 0x65c8b78d
+		o := MakeTLWalletOnchainGiftActionOfferCancel(nil)
+		o.Data2.Constructor = 1707653005
+		return o
+	},
+	-978823956: func() TLObject { // 0xc5a854ec
+		o := MakeTLWalletOnchainGiftActionOfferDecline(nil)
+		o.Data2.Constructor = -978823956
+		return o
+	},
+	-628781360: func() TLObject { // 0xda858ed0
+		o := MakeTLWalletOnchainGiftActionOfferExpire(nil)
+		o.Data2.Constructor = -628781360
+		return o
+	},
+	1024677616: func() TLObject { // 0x3d1356f0
+		o := MakeTLPaymentsStarGiftOnchainSalePayload(nil)
+		o.Data2.Constructor = 1024677616
+		return o
+	},
+	-2097560905: func() TLObject { // 0x82f9c2b7
+		o := MakeTLPaymentsStarGiftOnchainFixedSalePayload(nil)
+		o.Data2.Constructor = -2097560905
+		return o
+	},
+	148300917: func() TLObject { // 0x8d6e475
+		o := MakeTLPaymentsStarGiftOnchainOfferTxInitState(nil)
+		o.Data2.Constructor = 148300917
+		return o
+	},
+	-2003007979: func() TLObject { // 0x889c8615
+		o := MakeTLPaymentsStarGiftOnchainOfferTxMessage(nil)
+		o.Data2.Constructor = -2003007979
+		return o
+	},
+	-27885105: func() TLObject { // 0xfe5681cf
+		o := MakeTLPaymentsStarGiftOnchainOfferTx(nil)
+		o.Data2.Constructor = -27885105
+		return o
+	},
+	-1474231824: func() TLObject { // 0xa82101f0
+		o := MakeTLInputAiComposeStyle(nil)
+		o.Data2.Constructor = -1474231824
+		return o
+	},
+	12676885: func() TLObject { // 0xc16f15
+		o := MakeTLTranscriptionModel(nil)
+		o.Data2.Constructor = 12676885
+		return o
+	},
+	-963894886: func() TLObject { // 0xc68c219a
+		return &TLMessagesGetForumTopics{
+			Constructor: -963894886,
+		}
+	},
+	498593787: func() TLObject { // 0x1db7effb
+		return &TLMessagesInviteUsersToBot{
+			Constructor: 498593787,
+		}
+	},
+	136274721: func() TLObject { // 0x81f6321
+		return &TLMessagesGetTranscriptionModels{
+			Constructor: 136274721,
+		}
+	},
+	1461184265: func() TLObject { // 0x5717e709
+		return &TLPaymentsWithdrawStarsRevenueToWallet{
+			Constructor: 1461184265,
+		}
+	},
+	1551278953: func() TLObject { // 0x5c76a369
+		return &TLPaymentsBuyStarGiftOnchain{
+			Constructor: 1551278953,
+		}
+	},
+	-1035934769: func() TLObject { // 0xc240e3cf
+		return &TLPaymentsUpdateStarGiftOnchainPrice{
+			Constructor: -1035934769,
+		}
+	},
+	-1571862214: func() TLObject { // 0xa24f493a
+		return &TLPaymentsCancelStarGiftOnchainSale{
+			Constructor: -1571862214,
+		}
+	},
+	-1250062274: func() TLObject { // 0xb57d903e
+		return &TLPaymentsSendStarGiftOnchainOffer{
+			Constructor: -1250062274,
+		}
+	},
+	-71655714: func() TLObject { // 0xfbba9ede
+		return &TLPaymentsAcceptStarGiftOnchainOffer{
+			Constructor: -71655714,
+		}
+	},
+	1511098022: func() TLObject { // 0x5a1186a6
+		return &TLPaymentsDeclineStarGiftOnchainOffer{
+			Constructor: 1511098022,
+		}
+	},
+	470989500: func() TLObject { // 0x1c12babc
+		return &TLPaymentsCancelStarGiftOnchainOffer{
+			Constructor: 470989500,
+		}
+	},
+	1570322880: func() TLObject { // 0x5d9939c0
+		return &TLAicomposeSetChatStyle{
+			Constructor: 1570322880,
+		}
+	},
+	315061421: func() TLObject { // 0x12c774ad
+		o := MakeTLUserFull(nil)
+		o.Data2.Constructor = 315061421
+		return o
+	},
+	-1444874970: func() TLObject { // 0xa9e0f526
+		o := MakeTLUpdateBotProfileWidgetQuery(nil)
+		o.Data2.Constructor = -1444874970
+		return o
+	},
+	-389670232: func() TLObject { // 0xe8c61aa8
+		o := MakeTLUpdateBotProfileWidgetData(nil)
+		o.Data2.Constructor = -389670232
+		return o
+	},
+	-1899234323: func() TLObject { // 0x8ecbfbed
+		o := MakeTLUpdateBotProfileWidget(nil)
+		o.Data2.Constructor = -1899234323
+		return o
+	},
+	1951948721: func() TLObject { // 0x74585fb1
+		o := MakeTLUpdateReadFeed(nil)
+		o.Data2.Constructor = 1951948721
+		return o
+	},
+	-359676915: func() TLObject { // 0xea8fc40d
+		o := MakeTLInputMessageReadMetric(nil)
+		o.Data2.Constructor = -359676915
+		return o
+	},
+	2082111522: func() TLObject { // 0x7c1a8022
+		o := MakeTLBotProfileWidget(nil)
+		o.Data2.Constructor = 2082111522
+		return o
+	},
+	1348066419: func() TLObject { // 0x5059dc73
+		o := MakeTLFeedPosition(nil)
+		o.Data2.Constructor = 1348066419
+		return o
+	},
+	-619039485: func() TLObject { // 0xdb1a3503
+		o := MakeTLFeedFeedMessagesNotModified(nil)
+		o.Data2.Constructor = -619039485
+		return o
+	},
+	-587770695: func() TLObject { // 0xdcf754b9
+		o := MakeTLFeedFeedMessages(nil)
+		o.Data2.Constructor = -587770695
+		return o
+	},
+	2121511845: func() TLObject { // 0x7e73b3a5
+		o := MakeTLFeedItemMessage(nil)
+		o.Data2.Constructor = 2121511845
+		return o
+	},
+	1697598577: func() TLObject { // 0x652f4c71
+		o := MakeTLFeedItemMessageGroup(nil)
+		o.Data2.Constructor = 1697598577
+		return o
+	},
+	1810307195: func() TLObject { // 0x6be7187b
+		o := MakeTLFeedItemInterestCategories(nil)
+		o.Data2.Constructor = 1810307195
+		return o
+	},
+	-1096716611: func() TLObject { // 0xbea16ebd
+		o := MakeTLFeedForYouFeed(nil)
+		o.Data2.Constructor = -1096716611
+		return o
+	},
+	1816553187: func() TLObject { // 0x6c4666e3
+		o := MakeTLFeedInterestCategory(nil)
+		o.Data2.Constructor = 1816553187
+		return o
+	},
+	2043617685: func() TLObject { // 0x79cf2195
+		o := MakeTLFeedInterestCategoriesNotModified(nil)
+		o.Data2.Constructor = 2043617685
+		return o
+	},
+	-323604576: func() TLObject { // 0xecb62fa0
+		o := MakeTLFeedInterestCategories(nil)
+		o.Data2.Constructor = -323604576
+		return o
+	},
+	1871255310: func() TLObject { // 0x6f89170e
+		o := MakeTLInputFeedEvent(nil)
+		o.Data2.Constructor = 1871255310
+		return o
+	},
+	389459662: func() TLObject { // 0x1736aece
+		o := MakeTLVoipModel(nil)
+		o.Data2.Constructor = 389459662
+		return o
+	},
+	-459090480: func() TLObject { // 0xe4a2d5d0
+		return &TLMessagesReportFeedEvents{
+			Constructor: -459090480,
+		}
+	},
+	-876570693: func() TLObject { // 0xcbc097bb
+		return &TLMessagesReportNotSpam{
+			Constructor: -876570693,
+		}
+	},
+	546169867: func() TLObject { // 0x208de40b
+		return &TLMessagesGetVoipModels{
+			Constructor: 546169867,
+		}
+	},
+	1097643276: func() TLObject { // 0x416cb50c
+		return &TLChannelsJoinChannel{
+			Constructor: 1097643276,
+		}
+	},
+	-687539835: func() TLObject { // 0xd704f985
+		return &TLChannelsEditChannelNews{
+			Constructor: -687539835,
+		}
+	},
+	2093007050: func() TLObject { // 0x7cc0c0ca
+		return &TLBotsSetBotSettings{
+			Constructor: 2093007050,
+		}
+	},
+	-2055962508: func() TLObject { // 0x85748074
+		return &TLBotsGetProfileWidgetQueryAnswer{
+			Constructor: -2055962508,
+		}
+	},
+	905942386: func() TLObject { // 0x35ff9572
+		return &TLBotsEditProfileWidgetData{
+			Constructor: 905942386,
+		}
+	},
+	-54385831: func() TLObject { // 0xfcc22359
+		return &TLBotsEditProfileWidgetChatData{
+			Constructor: -54385831,
+		}
+	},
+	1923143539: func() TLObject { // 0x72a0d773
+		return &TLBotsGetProfileWidgetPublicData{
+			Constructor: 1923143539,
+		}
+	},
+	1831727789: func() TLObject { // 0x6d2df2ad
+		return &TLPaymentsGetResaleStarGiftsMerged{
+			Constructor: 1831727789,
+		}
+	},
+	2121717715: func() TLObject { // 0x7e76d7d3
+		return &TLFeedGetFeed{
+			Constructor: 2121717715,
+		}
+	},
+	-1271479809: func() TLObject { // 0xb436c1ff
+		return &TLFeedReadFeed{
+			Constructor: -1271479809,
+		}
+	},
+	867755499: func() TLObject { // 0x33b8e5eb
+		return &TLFeedGetForYou{
+			Constructor: 867755499,
+		}
+	},
+	-1166402118: func() TLObject { // 0xba7a1dba
+		return &TLFeedGetInterestCategories{
+			Constructor: -1166402118,
+		}
+	},
+	-1624680228: func() TLObject { // 0x9f2958dc
+		return &TLFeedSetInterestCategories{
+			Constructor: -1624680228,
+		}
+	},
+	457925246: func() TLObject { // 0x1b4b627e
+		return &TLFeedLikePost{
+			Constructor: 457925246,
+		}
+	},
+	1299191644: func() TLObject { // 0x4d70175c
+		return &TLFeedDislikePost{
+			Constructor: 1299191644,
+		}
+	},
+	-1700475233: func() TLObject { // 0x9aa4ce9f
+		o := MakeTLMessagesSponsoredMessages(nil)
+		o.Data2.Constructor = -1700475233
+		return o
+	},
+	-1619557385: func() TLObject { // 0x9f7783f7
+		o := MakeTLWalletTransactionPeerStaking(nil)
+		o.Data2.Constructor = -1619557385
+		return o
+	},
+	2012441587: func() TLObject { // 0x77f36bf3
+		o := MakeTLWalletStakingInfo(nil)
+		o.Data2.Constructor = 2012441587
+		return o
+	},
+	1050820527: func() TLObject { // 0x3ea23faf
+		o := MakeTLWalletStakingPrepared(nil)
+		o.Data2.Constructor = 1050820527
+		return o
+	},
+	1438248251: func() TLObject { // 0x55b9ed3b
+		o := MakeTLWalletStakingActionDeposit(nil)
+		o.Data2.Constructor = 1438248251
+		return o
+	},
+	253279603: func() TLObject { // 0xf18bd73
+		o := MakeTLWalletStakingActionWithdraw(nil)
+		o.Data2.Constructor = 253279603
+		return o
+	},
+	887385256: func() TLObject { // 0x34e46ca8
+		o := MakeTLWalletStakingActionWithdrawPending(nil)
+		o.Data2.Constructor = 887385256
+		return o
+	},
+	-1487040261: func() TLObject { // 0xa75d90fb
+		return &TLWalletGetStakingInfo{
+			Constructor: -1487040261,
+		}
+	},
+	840788815: func() TLObject { // 0x321d6b4f
+		return &TLWalletStake{
+			Constructor: 840788815,
+		}
+	},
+	-194034900: func() TLObject { // 0xf46f432c
+		return &TLWalletUnstake{
+			Constructor: -194034900,
+		}
+	},
+	-2018568492: func() TLObject { // 0x87af16d4
+		return &TLFeedGetSponsoredMessages{
+			Constructor: -2018568492,
+		}
+	},
 }
 
 func NewTLObjectByClassID(classId int32) TLObject {
