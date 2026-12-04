@@ -299,7 +299,11 @@ func testMentionAll(t *testing.T, megagroup bool) {
 		if _, err := f.send(ctx, f.carol, last); err != nil {
 			t.Fatalf("send: %v", err)
 		}
-		waitNewMessage(ctx, t, f.bob, last)
+		kind := mtproto.Predicate_updateNewMessage
+		if megagroup {
+			kind = mtproto.Predicate_updateNewChannelMessage
+		}
+		waitUpdate(ctx, t, f.bob, kind, func(u *mtproto.Update) bool { return u.GetMessage_MESSAGE().GetMessage() == last })
 		waitUnreadMentions(ctx, t, f.bob, bobPeer, 1)
 	})
 
