@@ -1408,6 +1408,671 @@
    ]
   }
  },
+ "macos": {
+  "Chat.Message.Unsupported": {
+   "be": [
+    "Гэта паведамленне не падтрымліваецца вашай версіяй Telegram. Вы можаце абнавіць праграму ў AppStore або спампаваць яе адсюль: https://macos.telegram.org"
+   ],
+   "ca": [
+    "Aquest missatge no és compatible amb la vostra versió del Telegram. Actualitzeu a l'última versió via Configuració o instal·leu-la des de: https://macos.telegram.org"
+   ],
+   "cs": [
+    "Tato zpráva není podporována vaší verzí Telegramu. Aktualizujte prosím aplikaci na App Store či ji stáhněte na: https://macos.telegram.org"
+   ],
+   "de": [
+    "Diese Nachricht wird von deiner Telegram-Version nicht unterstützt. Bitte aktualisiere die App über die Einstellungen oder direkt von https://macos.telegram.org"
+   ],
+   "en": [
+    "This message is not supported by your version of Telegram. Please update to the latest version from the AppStore or install it from https://macos.telegram.org"
+   ],
+   "es": [
+    "Tu versión de Telegram no es compatible con este mensaje. Por favor, actualiza a la última versión desde el App Store o instálala desde https://macos.telegram.org"
+   ],
+   "fi": [
+    "Tätä viestiä ei tueta Telegram-versiossasi. Lataa viimeisin päivitys App Storesta tai osoitteesta https://macos.telegram.org"
+   ],
+   "fr": [
+    "Ce message n'est pas pris en charge par votre version de Telegram. Merci de mettre à jour l'application depuis l'AppStore ou de l'installer depuis https://macos.telegram.org"
+   ],
+   "he": [
+    "הודעה זו אינה נתמכת בגרסה של הטלגרם שלך. נא לעדכן לגרסה האחרונה דרך AppStore או להתקין מ- https://macos.telegram.org"
+   ],
+   "hr": [
+    "Ova poruka nije podržana na vašoj verziji telegrama. Ažurirajte Telegram na najnoviju verziju preko AppStore-a ili instalirajte preko https://macos.telegram.org"
+   ],
+   "it": [
+    "Questo messaggio non è supportato sulla tua versione di Telegram. Per favore aggiorna all'ultima versione dall'Appstore o installala da https://macos.telegram.org"
+   ],
+   "kk": [
+    "Telegram нұсқаңызда бұл хатқа қолдау жоқ. Соңғы нұсқаны App Store не мына сілтеме арқылы жүктеуге болады: https://macos.telegram.org"
+   ],
+   "ko": [
+    "이 메시지는 현재 사용 중인 텔레그램 버전에서 지원되지 않습니다. App Store에서 최신 버전으로 업데이트하거나 https://macos.telegram.org에서 설치해 주세요."
+   ],
+   "ms": [
+    "Mesej ini tidak disokong oleh versi Telegram anda. Sila kemaskini ke versi terkini dari AppStore atau pasang dari https://macos.telegram.org"
+   ],
+   "nb": [
+    "Denne meldingen støttes ikke i din versjon av Telegram. Oppdater appen i AppStore eller installer den fra https://macos.telegram.org"
+   ],
+   "nl": [
+    "Dit bericht wordt niet ondersteund door jouw versie van Telegram. Werk Telegram bij via de Appstore of installeer via https://macos.telegram.org"
+   ],
+   "pl": [
+    "Ta wiadomość nie jest obsługiwana przez twoją wersję Telegrama. Zaktualizuj aplikację do najnowszej wersji z AppStore lub zainstaluj z https://macos.telegram.org/?setln=pl"
+   ],
+   "pt-br": [
+    "Esta mensagem não é compatível com a sua versão do Telegram. Por favor, atualize para a versão mais recente pela App Store ou baixe em https://macos.telegram.org."
+   ],
+   "ro": [
+    "Acest mesaj nu este suportat de versiunea ta de Telegram. Actualizează la ultima versiune din AppStore sau instalează-o de pe https://macos.telegram.org"
+   ],
+   "ru": [
+    "Это сообщение не поддерживается в Вашей версии Telegram. Пожалуйста, обновитесь до последней версии через Настройки или установите её по ссылке https://macos.telegram.org"
+   ],
+   "sr": [
+    "Ваша верзија Telegram-а не подржава ову поруку. Ажурирајте на најновију верзију из продавнице AppStore или инсталирајте са https://macos.telegram.org"
+   ],
+   "tr": [
+    "Bu mesaj Telegram sürümünüz tarafından desteklenmiyor. Lütfen AppStore'dan en son sürüme güncelleyin veya https://macos.telegram.org adresinden yükleyin"
+   ],
+   "uk": [
+    "Це повідомлення не підтримується вашою версією Telegram. Оновіться до останньої версії у Налаштуваннях або встановіть її через https://macos.telegram.org"
+   ],
+   "zh-hans": [
+    "当前 Telegram 版本不支持此消息。请在 AppStore 更新本应用到最新版或在这里下载: https://macos.telegram.org"
+   ],
+   "zh-hant": [
+    "您使用的 Telegram 版本不支援此訊息。請更新到最新版，透過「設定」或安裝它從：https://macos.telegram.org "
+   ]
+  },
+  "CrashRecovery.FailedDetail": {
+   "be": [
+    "Паспрабуйце зноў або спампуйце апошнюю версію з macos.telegram.org."
+   ],
+   "cs": [
+    "Zkuste to znovu, nebo si stáhněte nejnovější verzi z macos.telegram.org."
+   ],
+   "de": [
+    "Versuche es erneut oder lade die neueste Version von macos.telegram.org herunter."
+   ],
+   "en": [
+    "Try again, or download the latest version from macos.telegram.org."
+   ],
+   "es": [
+    "Reinténtalo, o descarga la última versión desde macos.telegram.org."
+   ],
+   "fi": [
+    "Yritä uudelleen tai lataa uusin versio osoitteesta macos.telegram.org."
+   ],
+   "fr": [
+    "Réessayez, ou téléchargez la dernière version sur macos.telegram.org."
+   ],
+   "he": [
+    "נסה שוב, או הורד את הגרסה האחרונה מ-macos.telegram.org."
+   ],
+   "hr": [
+    "Pokušajte ponovno ili preuzmite najnoviju verziju s macos.telegram.org."
+   ],
+   "it": [
+    "Riprova oppure scarica l'ultima versione da macos.telegram.org."
+   ],
+   "kk": [
+    "Қайталап көріңіз не macos.telegram.org сайтынан соңғы нұсқасын жүктеп алыңыз."
+   ],
+   "ko": [
+    "다시 시도하거나 macos.telegram.org에서 최신 버전을 다운로드하세요."
+   ],
+   "ms": [
+    "Cuba lagi, atau muatturun versi terbaru dari macos.telegram.org."
+   ],
+   "nb": [
+    "Prøv igjen, eller last ned den nyeste versjonen fra macos.telegram.org."
+   ],
+   "pl": [
+    "Spróbuj ponownie lub pobierz najnowszą wersję z macos.telegram.org."
+   ],
+   "pt-br": [
+    "Tente de novo ou baixe a versão mais recente em macos.telegram.org."
+   ],
+   "ro": [
+    "Încearcă iar, sau descarcă ultima versiune de pe macos.telegram.org."
+   ],
+   "ru": [
+    "Попробуйте снова или скачайте последнюю версию с сайта macos.telegram.org."
+   ],
+   "sr": [
+    "Покушајте поново или преузмите најновију верзију са macos.telegram.org."
+   ],
+   "uk": [
+    "Спробуйте ще раз або завантажте останню версію з macos.telegram.org."
+   ],
+   "zh-hans": [
+    "请重试，或从 macos.telegram.org 下载最新版本。"
+   ],
+   "zh-hant": [
+    "請再試一次，或從 macos.telegram.org 下載最新版本。"
+   ]
+  },
+  "CrashRecovery.OpenWebsite": {
+   "be": [
+    "Адкрыць macos.telegram.org"
+   ],
+   "ca": [
+    "Obre macos.telegram.org"
+   ],
+   "cs": [
+    "Otevřít macos.telegram.org"
+   ],
+   "de": [
+    "macos.telegram.org öffnen"
+   ],
+   "en": [
+    "Open macos.telegram.org"
+   ],
+   "es": [
+    "Abre macos.telegram.org"
+   ],
+   "fi": [
+    "Avaa macos.telegram.org"
+   ],
+   "fr": [
+    "Ouvrez macos.telegram.org"
+   ],
+   "he": [
+    "פתח את macos.telegram.org"
+   ],
+   "hr": [
+    "Otvori macos.telegram.org"
+   ],
+   "it": [
+    "Apri macos.telegram.org"
+   ],
+   "kk": [
+    "macos.telegram.org сайтын ашу"
+   ],
+   "ko": [
+    "macos.telegram.org 열기"
+   ],
+   "ms": [
+    "Buka macos.telegram.org"
+   ],
+   "nb": [
+    "Åpne macos.telegram.org"
+   ],
+   "pl": [
+    "Otwórz macos.telegram.org"
+   ],
+   "pt-br": [
+    "Abrir macos.telegram.org"
+   ],
+   "ro": [
+    "Deschide macos.telegram.org"
+   ],
+   "ru": [
+    "Перейти на macos.telegram.org"
+   ],
+   "sr": [
+    "Отвори macos.telegram.org"
+   ],
+   "uk": [
+    "Відкрити macos.telegram.org"
+   ],
+   "zh-hans": [
+    "打开 macos.telegram.org"
+   ],
+   "zh-hant": [
+    "開啟 macos.telegram.org"
+   ]
+  },
+  "CrashRecovery.WebsiteDetail": {
+   "be": [
+    "Апошні Telegram заўсёды на macos.telegram.org."
+   ],
+   "cs": [
+    "Nejnovější verzi Telegramu vždy najdete na macos.telegram.org."
+   ],
+   "de": [
+    "Die neueste Version von Telegram findest du immer auf macos.telegram.org."
+   ],
+   "en": [
+    "The newest Telegram is always at macos.telegram.org."
+   ],
+   "es": [
+    "La versión más reciente de Telegram está siempre en macos.telegram.org."
+   ],
+   "fi": [
+    "Uusin Telegram löytyy aina osoitteesta macos.telegram.org."
+   ],
+   "fr": [
+    "La dernière version de Telegram est toujours disponible sur macos.telegram.org."
+   ],
+   "he": [
+    "הגרסה האחרונה של טלגרם נמצאת תמיד ב- macos.telegram.org."
+   ],
+   "hr": [
+    "Najnovija verzija Telegram je na macos.telegram.org."
+   ],
+   "it": [
+    "L'ultima versione di Telegram è sempre su macos.telegram.org."
+   ],
+   "kk": [
+    "Ең жаңа Telegram әрқашан macos.telegram.org сайтында қолжетімді."
+   ],
+   "ko": [
+    "최신 텔레그램은 항상 macos.telegram.org에서 받을 수 있습니다."
+   ],
+   "ms": [
+    "Telegram terbaru sentiasa ada di macos.telegram.org."
+   ],
+   "nb": [
+    "Den nyeste Telegram-versjonen er alltid på macos.telegram.org."
+   ],
+   "pl": [
+    "Najnowszą wersję Telegrama zawsze znajdziesz na macos.telegram.org."
+   ],
+   "pt-br": [
+    "O Telegram mais recente está sempre em macos.telegram.org."
+   ],
+   "ro": [
+    "Cea mai nouă versiune de Telegram o găsești mereu pe macos.telegram.org."
+   ],
+   "ru": [
+    "Последняя версия Telegram всегда доступна на macos.telegram.org."
+   ],
+   "sr": [
+    "Најновији Telegram је увек на macos.telegram.org."
+   ],
+   "uk": [
+    "Найновішу версію Telegram завжди можна завантажити з macos.telegram.org."
+   ],
+   "zh-hans": [
+    "最新版 Telegram 始终可在 macos.telegram.org 获取。"
+   ],
+   "zh-hant": [
+    "最新的 Telegram 版本始終可在 macos.telegram.org 找到。"
+   ]
+  },
+  "CrashRecovery.WebsiteLink": {
+   "be": [
+    "Спампаваць з macos.telegram.org"
+   ],
+   "ca": [
+    "Baixeu-lo de macos.telegram.org"
+   ],
+   "cs": [
+    "Stáhnout z macos.telegram.org"
+   ],
+   "de": [
+    "Von macos.telegram.org herunterladen"
+   ],
+   "en": [
+    "Download from macos.telegram.org"
+   ],
+   "es": [
+    "Descargar desde macos.telegram.org"
+   ],
+   "fi": [
+    "Lataa: macos.telegram.org"
+   ],
+   "fr": [
+    "Télécharger depuis macos.telegram.org"
+   ],
+   "he": [
+    "הורד מ- macos.telegram.org"
+   ],
+   "hr": [
+    "Preuzmi sa macos.telegram.org"
+   ],
+   "it": [
+    "Scarica da macos.telegram.org"
+   ],
+   "kk": [
+    "macos.telegram.org сайтынан жүктеп алу"
+   ],
+   "ko": [
+    "macos.telegram.org에서 다운로드"
+   ],
+   "ms": [
+    "Muatturun dari macos.telegram.org"
+   ],
+   "nb": [
+    "Last ned fra macos.telegram.org"
+   ],
+   "nl": [
+    "Download van macos.telegram.org"
+   ],
+   "pl": [
+    "Pobierz z macos.telegram.org"
+   ],
+   "pt-br": [
+    "Baixar de macos.telegram.org"
+   ],
+   "ro": [
+    "Descarcă de pe macos.telegram.org"
+   ],
+   "ru": [
+    "Скачать с macos.telegram.org"
+   ],
+   "sr": [
+    "Преузми са macos.telegram.org"
+   ],
+   "uk": [
+    "Завантажити з macos.telegram.org"
+   ],
+   "zh-hans": [
+    "从 macos.telegram.org 下载"
+   ],
+   "zh-hant": [
+    "從 macos.telegram.org 下載"
+   ]
+  },
+  "EmptyGroupInfo.Line3": {
+   "be": [
+    "• Публічныя спасылкі, такія як t.me/title"
+   ],
+   "ca": [
+    "• Enllaços públics, com t.me/títol"
+   ],
+   "cs": [
+    "• Veřejné odkazy jako t.me/text"
+   ],
+   "de": [
+    "• Öffentliche Links, wie t.me/title"
+   ],
+   "en": [
+    "• Public links such as t.me/title"
+   ],
+   "es": [
+    "• Enlaces públicos como t.me/title"
+   ],
+   "fi": [
+    "• Julkiset linkit, kuten t.me/nimi"
+   ],
+   "fr": [
+    "• Des liens publics comme t.me/titre"
+   ],
+   "he": [
+    "• קישורים פומביים כגון t.me/title"
+   ],
+   "hr": [
+    "• Javne linkove kao t.me/naziv"
+   ],
+   "it": [
+    "• Link pubblici come t.me/title"
+   ],
+   "kk": [
+    "• t.me/silteme секілді сілтеме жасай аласыз"
+   ],
+   "ko": [
+    "• 공개 링크를 t.me/제목으로 둘 수 있습니다"
+   ],
+   "ms": [
+    "Link awam seperti t.me/tajuk"
+   ],
+   "nb": [
+    "• Offentlige lenker som t.me/title"
+   ],
+   "nl": [
+    "• Openbare links zoals t.me/titel"
+   ],
+   "pl": [
+    "Linki publiczne, takie jak t.me/title"
+   ],
+   "pt-br": [
+    "• Links públicos, como t.me/nome"
+   ],
+   "ro": [
+    "• Linkuri publice ca t.me/titlu"
+   ],
+   "ru": [
+    "• Публичные ссылки вида t.me/title"
+   ],
+   "sr": [
+    "• Јавне везе као t.me/naziv"
+   ],
+   "tr": [
+    "• t.me/title gibi herkese açık bağlantılar"
+   ],
+   "uk": [
+    "• Публічні посилання вигляду t.me"
+   ],
+   "zh-hans": [
+    "• 公开链接，例如：t.me/title"
+   ],
+   "zh-hant": [
+    "• 公開連結，例如：t.me/title"
+   ]
+  },
+  "Premium.Boarding.Double.PublicLinks.Info": {
+   "be": [
+    "Рэзервуйце да %@ спасылак t.me/username"
+   ],
+   "ca": [
+    "Reserveu fins a %@ enllaços t.me/nom"
+   ],
+   "cs": [
+    "Zarezervujte si až %@ odkazů t.me/username"
+   ],
+   "de": [
+    "Bis zu %@ t.me/username Links"
+   ],
+   "en": [
+    "Reserve up to %@ t.me/username links"
+   ],
+   "es": [
+    "Reserva hasta %@ enlaces t.me/username"
+   ],
+   "fi": [
+    "Varaa jopa %@ t.me/nimimerkki-linkkiä"
+   ],
+   "fr": [
+    "Réservez jusqu'à %@ liens t.me/nom"
+   ],
+   "he": [
+    "שמור עד ל⁨%@⁩ קישורי t.me/username"
+   ],
+   "hr": [
+    "Rezervirajte do %@ t.me/korisničkoime linkova"
+   ],
+   "it": [
+    "Riserva fino a %@ link t.me/username"
+   ],
+   "kk": [
+    "%@ t.me/username сілтеме жасай алыңыз"
+   ],
+   "ko": [
+    "최대 %@개의 t.me/username 링크를 마련할 수 있어요"
+   ],
+   "ms": [
+    "Tersedia hingga %@ link t.me/namasamaran"
+   ],
+   "nb": [
+    "Reserver inntil %@ t.me/brukernavn lenker"
+   ],
+   "nl": [
+    "Reserveer maximaal %@ t.me/gebruikersnaam-links"
+   ],
+   "pl": [
+    "Zarezerwuj do %@ linków t.me/nazwa_uzytkownika"
+   ],
+   "pt-br": [
+    "Reserve até %@ links t.me/usuario"
+   ],
+   "ro": [
+    "Rezervă până la %@ de linkuri t.me/username"
+   ],
+   "ru": [
+    "Использование до %@ ссылок вида t.me/username"
+   ],
+   "sr": [
+    "Резервишите до %@ веза t.me/korisnickoime"
+   ],
+   "tr": [
+    "%@ adede kadar t.me/username bağlantısı ayırın"
+   ],
+   "uk": [
+    "До %@ зайнятих посилань виду t.me/username"
+   ],
+   "zh-hans": [
+    "最多可拥有 %@ 个 t.me/name 链接"
+   ],
+   "zh-hant": [
+    "最多可擁有 %@ 個 t.me/username 連結"
+   ]
+  },
+  "ProxySettings.ExportDescription": {
+   "be": [
+    "Калі буфер абмену ўтрымлівае socks5-link (**t.me/socks?server=127.0.0.1&port=80**) яно прымяняецца неадкладна"
+   ],
+   "ca": [
+    "Si el porta-retalls conté un enllaç tipus socks5 (**t.me/socks?server=127.0.0.1&port=80**), s'aplicarà immediatament"
+   ],
+   "cs": [
+    "Pokud vaše schránka obsahuje socks5-odkaz (**t.me/socks?server=127.0.0.1&port=80**) bude aplikován ihned"
+   ],
+   "de": [
+    "Wenn deine Zwischenablage einen SOCKS5-Link beinhaltet (**t.me/socks?server=127.0.0.1&port=80**), wird der Proxy automatisch ausgewählt"
+   ],
+   "en": [
+    "If your clipboard contains socks5-link (**t.me/socks?server=127.0.0.1&port=80**) it will apply immediately"
+   ],
+   "es": [
+    "Si tu portapapeles contiene un enlace socks5 (**t.me/socks?server=127.0.0.1&port=80**), se aplicará inmediatamente."
+   ],
+   "fi": [
+    "Jos leikepöydällä on SOCKS5-linkki (**t.me/socks?server=127.0.0.1&port=80**), se otetaan heti käyttöön"
+   ],
+   "fr": [
+    "Si votre presse-papier contient un lien SOCKS v5 (**t.me/socks?server=127.0.0.1&port=80**), il sera appliqué immédiatement"
+   ],
+   "he": [
+    "אם לוח העריכה שלך מכיל קישור socks5 (**t.me/socks?server=127.0.0.1&port=80**) הוא יופיע מיד"
+   ],
+   "hr": [
+    "Ako vaš međuspremnik sadrži socks5-link (**t.me/socks?server=127.0.0.1&port=80**) on će se automatski primijeniti"
+   ],
+   "it": [
+    "Se i tuoi appunti contengono un link socks5 (**t.me/socks?server=127.0.0.1&port=80**) sarà applicato immediatamente"
+   ],
+   "kk": [
+    "Socks5 сілтеме табылса (**t.me/socks?server=127.0.0.1&port=80**), ол бірден қолданылатын болады."
+   ],
+   "ko": [
+    "클립보드가 socks5 링크를 포함하고 있다면 (예: **t.me/socks?server=127.0.0.1&port=80**) 바로 적용됩니다."
+   ],
+   "ms": [
+    "Jika papan klip anda mengandungi socks5-link (**t.me/socks?server=127.0.0.1&port=80**) ia akan dilaksana segera"
+   ],
+   "nb": [
+    "Hvis utklippstavlen inneholder en socks5-link (**t.me/socks?server=127.0.0.1&port=80**) vil den bli tatt i bruk umiddelbart"
+   ],
+   "nl": [
+    "Als je klembord een SOCKS5-link bevat (**t.me/socks?server=127.0.0.1&port=80**) kan deze direct worden toegepast."
+   ],
+   "pl": [
+    "Jeśli w schowku znajduje się link socks5 (**t.me/socks?server=127.0.0.1&port=80**) będzie on natychmiast zastosowany"
+   ],
+   "pt-br": [
+    "Se sua área de transferência contiver um link socks5 (**t.me/socks?server=127.0.0.1&port=80**) ele aparecerá imediatamente"
+   ],
+   "ro": [
+    "Dacă ai în clipboard un link socks5 (**t.me/socks?server=127.0.0.1&port=80**) va fi aplicat automat"
+   ],
+   "ru": [
+    "Если в буфере обмена есть ссылка на socks5 (**t.me/socks?server=127.0.0.1&port=80**), то прокси будет применён автоматически"
+   ],
+   "sr": [
+    "Ако ваша привремена остава садржи socks5-везу(**t.me/socks?server=127.0.0.1&port=80**) примениће се одмах"
+   ],
+   "tr": [
+    "Panonuz socks5 bağlantısı (**t.me/socks?server=127.0.0.1&port=80**) içeriyorsa hemen uygulanacaktır"
+   ],
+   "uk": [
+    "Автоматично застосувати проксі з посиланням на socks5 (**t.me/socks?server=127.0.0.1&port=80**), яке є у буфері обміну"
+   ],
+   "zh-hans": [
+    "如果你的剪贴板内含有 socks5-link (**t.me/socks?server=127.0.0.1&port=80**) ，它将立即显示"
+   ],
+   "zh-hant": [
+    "如果您的剪貼簿包含 socks5-連結 (**t.me/socks?server=127.0.0.1&port=80**) 它將立即被應用"
+   ]
+  },
+  "TranslateModal.StyleByAuthor": {
+   "be": [
+    "Стыль ад [%1$@](https://t.me/%1$@)"
+   ],
+   "ca": [
+    "Estil per [@%1$@](https://t.me/%1$@)"
+   ],
+   "cs": [
+    "Styl od [@%1$@](https://t.me/%1$@)"
+   ],
+   "de": [
+    "Stil von [@%1$@](https://t.me/%1$@)"
+   ],
+   "en": [
+    "Style by [@%1$@](https://t.me/%1$@)"
+   ],
+   "es": [
+    "Estilo de [@%1$@](https://t.me/%1$@)"
+   ],
+   "fi": [
+    "Tyylin luonut [@%1$@](https://t.me/%1$@)"
+   ],
+   "fr": [
+    "Style par [%1$@](https://t.me/%1$@)"
+   ],
+   "he": [
+    "סגנון על ידי [@⁨%1$@⁩](https://t.me/⁨%1$@⁩)"
+   ],
+   "hr": [
+    "Stil od [@%1$@](https://t.me/%1$@)"
+   ],
+   "it": [
+    "Stile da [@%1$@](https://t.me/%1$@)"
+   ],
+   "kk": [
+    "Стиль авторы: [@%1$@](https://t.me/%1$@)"
+   ],
+   "ko": [
+    "[@%1$@](https://t.me/%1$@)님의 스타일"
+   ],
+   "ms": [
+    "gaya oleh [@%1$@](https://t.me/%1$@)"
+   ],
+   "nb": [
+    "Stil laget av [@%1$@](https://t.me/%1$@)"
+   ],
+   "nl": [
+    "Stijl door [@%1$@](https://t.me/%1$@)"
+   ],
+   "pl": [
+    "Styl od [@%1$@](https://t.me/%1$@)"
+   ],
+   "pt-br": [
+    "Estilo por [@%1$@](https://t.me/%1$@)"
+   ],
+   "ro": [
+    "Stil de [@%1$@](https://t.me/%1$@)"
+   ],
+   "ru": [
+    "Стиль от [@%1$@](https://t.me/%1$@)"
+   ],
+   "sr": [
+    "Творац стила [@%1$@](https://t.me/%1$@)"
+   ],
+   "uk": [
+    "Стиль від [@%1$@](https://t.me/%1$@)"
+   ],
+   "zh-hans": [
+    "风格作者：[@%1$@](https://t.me/%1$@)"
+   ],
+   "zh-hant": [
+    "風格設計：[@%1$@](%1$@)"
+   ]
+  }
+ },
  "tdesktop": {
   "lng_factcheck_links": {
    "af": [

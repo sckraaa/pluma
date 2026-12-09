@@ -35,7 +35,7 @@
   - `stories_venue_search_username` — бот поиска мест для стикера геопозиции в историях iOS. Бота мест у Pluma нет (задача 099, решение владельца 2026-11-16, `docs/ops/inline-bots.md`). Боты `@gif` и `@pic` клиенты берут из `help.getConfig`, а не отсюда.
   - Настройки внутренностей клиента (видео-кружки, очереди загрузки, анимации). Здесь подходят значения клиента по умолчанию.
 
-Клиенты в таблицах: A — Android, D — Desktop (tdesktop), W — Web K, I — iOS (указан там, где ключ читает только он).
+Клиенты в таблицах: A — Android, D — Desktop (tdesktop), W — Web K, I — iOS (указан там, где ключ читает только он), M — нативное приложение для macOS (задача 122).
 
 ## Premium и платежи
 
@@ -252,6 +252,7 @@
 | `url_auth_domains` | `[]` | A W | Вход на сайты по ссылке: у Telegram — его домены, у Pluma таких нет. |
 | `autologin_domains` | `[]` | A W | Домены, куда клиент подставляет токен входа. |
 | `whitelisted_domains` | `["pluma.chat"]` | D W | Домены Telegram; у Pluma — домен её ссылок (задача 026). Web K делает ссылки на них в «о себе» кликабельными, tdesktop ищет среди них Fragment. |
+| `me_url_prefix` | `"https://pluma.chat/"` | M | Адрес ссылок на пользователей и чаты. Нативное приложение для macOS берёт его отсюда (`AccountContext.swift:455-457` telegram-macos `098396da`), без ключа — `https://t.me/` (задача 122). Android и Desktop берут его из `help.getConfig`, iOS и Web K не читают. |
 | `fragment_prefixes` | `[]` | D W | Анонимные номера Fragment (+888). У tdesktop по умолчанию `["888"]`. |
 | `ignore_restriction_reasons` | `[]` | A D W | Как у Telegram. |
 
