@@ -496,7 +496,11 @@ func (d *Dao) GetCacheImmutableUserListV2(ctx context.Context, idList2 []int64, 
 	}
 	logger.Infof("getCacheImmutableUserList - cDataList: %d", len(cDataList))
 
-	_ = d.CachedConn.QueryRows(
+	// Leased: the contact rows are deleted from the cache after the commit
+	// of the transaction that changed them. The presence keys are read
+	// leased too (GetLastSeenAt): a plain read would drop a lease of these
+	// calls and fill the key regardless.
+	_ = d.CachedConn.QueryRowsLeased(
 		ctx,
 		func(ctx context.Context, conn *sqlx.DB, keys ...string) (map[string]interface{}, error) {
 			noCaches := make(map[string]interface{}, len(keys))
@@ -758,7 +762,11 @@ func (d *Dao) GetMutableUsersV2(ctx context.Context, idList2 []int64, privacy bo
 		}
 	}
 
-	_ = d.CachedConn.QueryRows(
+	// Leased: the contact rows are deleted from the cache after the commit
+	// of the transaction that changed them. The presence keys are read
+	// leased too (GetLastSeenAt): a plain read would drop a lease of these
+	// calls and fill the key regardless.
+	_ = d.CachedConn.QueryRowsLeased(
 		ctx,
 		func(ctx context.Context, conn *sqlx.DB, keys ...string) (map[string]interface{}, error) {
 			noCaches := make(map[string]interface{}, len(keys))
