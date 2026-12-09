@@ -754,7 +754,7 @@ async function releasesPage() {
     if (!out.configured) return errorState('Сервис выпусков не настроен: нет RELEASES_ADMIN_TOKEN (docs/ops/releases.md).');
     return [el('p', { className: 'muted small', textContent: 'Новые сборки приходят из CI. Здесь — откат выпуска и его возврат: текущим становится последняя неотозванная сборка.' }),
       ...out.platforms.map((p) => {
-        const current = p.builds.find((b) => b.build === p.current);
+        const current = p.builds.find((b) => isCurrentBuild(p, b));
         return el('div', { className: 'card' },
           el('h2', {}, el('span', { textContent: platformLabels[p.platform] || p.platform }),
             el('span', { className: 'badge' + (current ? ' ok' : ''), textContent: current ? `текущая ${current.version} (${current.build})` : 'нет выпуска' })),
@@ -762,8 +762,17 @@ async function releasesPage() {
       })];
   });
 }
+// The build the site and the apps offer. A build of the app a platform
+// shipped before (superseded: Pluma Desktop for macOS) may share its number
+// with one of the app it ships now.
+function isCurrentBuild(p, b) {
+  return b.build === p.current && !!b.superseded === !!p.current_superseded;
+}
 function releaseRow(p, b) {
-  const label = `${b.version} (${b.build})`;
+  const label = `${b.version} (${b.build})${b.superseded ? ' · Pluma Desktop' : ''}`;
+  // The service withdraws and restores by number, the app's own build first:
+  // a superseded build whose number the app has too is left as it is.
+  const actions = !b.superseded || !p.builds.some((o) => !o.superseded && o.build === b.build);
   const rollback = btn('Откатить', 'small danger', (x) => action(x, async () => {
     if (!await confirmDialog({ title: `Откатить ${platformLabels[p.platform]} ${label}?`, text: 'Сайт и приложения вернутся к предыдущей сборке. Уже поставленное обновление не откатывается.', confirmLabel: 'Откатить', danger: true })) return;
     await signed(`/api/releases/${p.platform}/${b.build}/withdraw`, {});
@@ -777,8 +786,8 @@ function releaseRow(p, b) {
   return el('div', { className: 'item' },
     el('div', { className: 'grow' }, el('div', { className: 'title', textContent: label }),
       el('div', { className: 'sub', textContent: [dateOf(b.created_at), notes].filter(Boolean).join(' · ') })),
-    b.withdrawn ? el('span', { className: 'badge warn', textContent: 'отозвана' }) : b.build === p.current ? el('span', { className: 'badge ok', textContent: 'текущая' }) : null,
-    b.withdrawn ? restore : b.build === p.current ? rollback : null);
+    b.withdrawn ? el('span', { className: 'badge warn', textContent: 'отозвана' }) : isCurrentBuild(p, b) ? el('span', { className: 'badge ok', textContent: 'текущая' }) : null,
+    !actions ? null : b.withdrawn ? restore : isCurrentBuild(p, b) ? rollback : null);
 }
 
 // System.
