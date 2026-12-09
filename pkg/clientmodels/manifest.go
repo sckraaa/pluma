@@ -34,20 +34,25 @@ type File struct {
 // The sources at fixed commits. tinyasr and its models are GPL-3.0-or-later,
 // Silero VAD is MIT, the weights of Opus are BSD-3-Clause.
 const (
-	tinyasr1 = "https://raw.githubusercontent.com/dkaraush/tinyasr/d5736610baae3a91e4373e990dd4f6731240cfa8/models/" // library version 1: macOS
+	tinyasr1 = "https://raw.githubusercontent.com/dkaraush/tinyasr/d5736610baae3a91e4373e990dd4f6731240cfa8/models/" // library version 1: the macOS app
 	tinyasr6 = "https://raw.githubusercontent.com/dkaraush/tinyasr/e034289132667fa8e87dd8d474a4dc59d447b2dc/models/" // version 6: the last with Silero VAD 5
 	tinyasr7 = "https://raw.githubusercontent.com/dkaraush/tinyasr/074a32767c4e9a1088355399156372b38ee09354/models/" // version 7
+	tinyasr9 = "https://raw.githubusercontent.com/dkaraush/tinyasr/b7f4825ec109cfa681f408c26cffec82300fdfd8/models/" // version 9: Zapformer models, tinypar
 	tweb     = "https://raw.githubusercontent.com/morethanwords/tweb/381004d5489782bc90fc5e2f024588e17fbe0e88/src/vendor/opus-dred/"
 )
 
 // Manifest lists the lines in the order of the answer, each with its files by
-// the first version of the client's library that reads them: Android asks
-// with 7, iOS and Desktop with 6, macOS with 1. Silero VAD 6 is read from
-// version 7 on.
+// the first version of the client's library that reads them. Android 13.4.6
+// asks with 9 (13.4.5 with 8, 13.4.1 to 13.4.4 with 7), iOS 13.5 and Desktop
+// 7.5 with 6, the macOS app with 1; its call captions load the same files
+// with a version 3 library. Silero VAD 6 is read from version 7 on, tinypar
+// from 8. The Zapformer models are TZF7 files like version 7's, but only
+// version 9 reads them.
 var Manifest = []File{
 	{Speech, "lid", 1, []string{"tinylid"}, tinyasr7 + "tinylid.bin.gz", "tinylid.bin.gz", 3873157, "bdbe2aa4284e50a3e925e9d691288dfc1a5e30ae17a4239683029a191ba773c5"},
 	{Speech, "vad", 1, []string{"silero-vad"}, tinyasr6 + "silero_vad.onnx.gz", "silero_vad.onnx.gz", 1945092, "cf8770c9376f65ffb8c6667bbca0edb993d9768902b3a0200b1041bcb16adaa4"},
 	{Speech, "vad", 7, []string{"silero-vad"}, tinyasr7 + "silero_vad.onnx.gz", "silero_vad.onnx.gz", 1936861, "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"},
+	{Speech, "par", 8, []string{"tinypar"}, tinyasr9 + "tinypar.tpar.gz", "tinypar.tpar.gz", 714848, "e8b35212b43fd673de7fd86ced813fe44a2b126132a52b1c394d227e04917f4c"},
 	{Speech, "en-ru-uk", 1, []string{"en", "ru", "uk"}, tinyasr1 + "en-ru-uk.tzf.gz", "en-ru-uk.tzf.gz", 33400924, "76218281aa7418863a3821e382d39fc2adb93207bd6bf1741872710109e4e90a"},
 	{Speech, "en-ru-uk", 3, []string{"en", "ru", "uk"}, tinyasr7 + "en-ru-uk.tzf.gz", "en-ru-uk.tzf.gz", 33400935, "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53"},
 	{Speech, "es-it-pt", 1, []string{"es", "it", "pt"}, tinyasr1 + "en-es-it-pt.tzf.gz", "en-es-it-pt.tzf.gz", 32201827, "ef230920b71bf9793e227976e817c117548c576ac3352672fd4cf6f232da2160"},
@@ -66,5 +71,12 @@ var Manifest = []File{
 	{Speech, "id-ms", 4, []string{"id", "ms"}, tinyasr7 + "id-ms.tzf.gz", "id-ms.tzf.gz", 31307751, "6182c427226c7ac59e92690fb86cde8414eba8ecb41af1d048bfb19d0e552756"},
 	{Speech, "km", 1, []string{"km"}, tinyasr1 + "en-km.tzf.gz", "en-km.tzf.gz", 30127681, "7c3ee314d4b31cac965ad04450938e8aee5e630bd1884806d20b191c2a2f71e2"},
 	{Speech, "km", 3, []string{"km"}, tinyasr7 + "en-km.tzf.gz", "en-km.tzf.gz", 30127841, "3c967ecf85208ef859f8610084df306b844f01a82f072aeda1413f960774d590"},
+	// The lines of version 9 list the file's own codes: Telegram's lists for
+	// them are not known.
+	{Speech, "bg-sr-hr-bs-sl-mk", 9, []string{"bg", "sr", "sr_latn", "hr", "bs", "sl", "mk"}, tinyasr9 + "bg-sr-hr-bs-sl-mk.tzf.gz", "bg-sr-hr-bs-sl-mk.tzf.gz", 36792926, "633afa5ce0d5f8395bf340c40d74135e8c688e9039d7a29b2f3793ceb1fe55a9"},
+	{Speech, "ko", 9, []string{"ko"}, tinyasr9 + "ko.tzf.gz", "ko.tzf.gz", 37771646, "90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0"},
+	{Speech, "vi", 9, []string{"vi"}, tinyasr9 + "vi.tzf.gz", "vi.tzf.gz", 36794081, "3181dd5e2382c447fb09e204b90dd43f5cf93d44dab32ee20bb2b162cee139bb"},
+	{Speech, "nl-sv-no-da-is-af", 9, []string{"nl", "sv", "no-Bokmål", "no-Nynorsk", "da", "is", "af"}, tinyasr9 + "nl-sv-no-da-is-af.tzf.gz", "nl-sv-no-da-is-af.tzf.gz", 38278216, "f3953e13b986071c11fc333ae6d9ca973fc0a67e9364fb5203e4ac7082e8d234"},
+	{Speech, "ja", 9, []string{"ja", "ja-Hira", "ja-Kana"}, tinyasr9 + "ja.tzf.gz", "ja.tzf.gz", 38764152, "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7"},
 	{Voip, "opus-dred", 1, nil, tweb + "weights.bin", "opus-dnn-weights.bin", 1998208, "f4aed08a74ad36089194989e17514f0d9cd17ecde4d5c866470ea764387a84c8"},
 }
