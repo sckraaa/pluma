@@ -6645,19 +6645,19 @@
   "name": "feed.getFeed, feed.readFeed, feed.getForYou, feed.getInterestCategories, feed.setInterestCategories, feed.likePost, feed.dislikePost, feed.getSponsoredMessages, feed.getSettings, feed.setSelectedTab, feed.setExpandedView, feed.setForYouSettings, feed.translatePosts, feed.getHiddenChannels, feed.setChannelHidden, channels.editChannelNews, messages.reportFeedEvents",
   "group": "feed",
   "feature": "Вкладка «Новости» (слои 235–237)",
-  "used_by": "td api/api_news_feed.cpp, api/api_news_settings.cpp:118; an ui/NewsActivity.java, messenger/FeedReports.java:166",
+  "used_by": "D: api/api_news_feed.cpp:315, api/api_news_settings.cpp:118, api/api_feed_events.cpp:355 (tdesktop 7.5.2); A: ui/NewsActivity.java, ui/NewsSettings.java:147, messenger/FeedReports.java (13.4.6)",
   "decision": "not_needed",
   "priority": "later",
-  "why": "Решение владельца 2026-12-04: «Новости» выключены переключателем news_feed сервера, пока не решено, откуда брать посты. app/bff/feed отвечает ACCESS_DENIED: так Telegram отказывает аккаунту без ленты, и клиенты не повторяют отчёты (задача 121)."
+  "why": "Решение владельца 2026-12-04: «Новости» выключены переключателем news_feed сервера, пока не решено, откуда брать посты. app/bff/feed отвечает ACCESS_DENIED на каждый метод ленты; tdesktop на ошибку закрывает «Новости» (CloseNewsOnError, api_news_settings.cpp:131) (задача 121)."
  },
  {
   "name": "account.requestSimBind, account.confirmSimBind, account.requestSimBindOutbound, account.confirmSimBindOutbound, account.getSimBindState, account.reportSimState, account.reportSimBindDiagnostics",
   "group": "account",
   "feature": "Привязка аккаунта к SIM-карте (слой 237)",
-  "used_by": "an messenger/simbinding/SimBindController.java (только с ключом sim_bind_diagnostics конфига)",
+  "used_by": "A: messenger/simbinding/SimBindController.java, SimBindDiagnostics.java (13.4.6); tdesktop 7.5.2 их не вызывает",
   "decision": "not_needed",
   "priority": "later",
-  "why": "Требование законов Индии к Telegram. Pluma не шлёт ключей, которые её включают; без них Android ничего не отправляет (AppGlobalConfig.java:108 в 13.4.6)."
+  "why": "Привязка номера к SIM-карте. Android шлёт только account.reportSimBindDiagnostics и только при ключе sim_bind_diagnostics конфига (AppGlobalConfig.java:108-109 в 13.4.6); Pluma этого ключа не шлёт."
  },
  {
   "name": "wallet.getStakingInfo, wallet.stake, wallet.unstake, payments.withdrawStarsRevenueToWallet, payments.buyStarGiftOnchain, payments.updateStarGiftOnchainPrice, payments.cancelStarGiftOnchainSale, payments.sendStarGiftOnchainOffer, payments.acceptStarGiftOnchainOffer, payments.declineStarGiftOnchainOffer, payments.cancelStarGiftOnchainOffer, payments.getResaleStarGiftsMerged",
