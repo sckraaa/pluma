@@ -7,7 +7,7 @@
 
 ## Summary
 
-    layer 237: 976 methods — ok 619, partial 7, blocked 92, notimpl 1, fake 0, missing 257 (ok = 63.4%); with a conformance scenario 9
+    layer 237: 977 methods — ok 619, partial 7, blocked 92, notimpl 1, fake 0, missing 258 (ok = 63.4%); with a conformance scenario 9
 
 | namespace | total | ok | partial | blocked | notimpl | fake | missing | scenario |
 |---|---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@
 | communities | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
 | contacts | 31 | 27 | 0 | 1 | 0 | 0 | 3 | 0 |
 | ephemeral | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 |
-| feed | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
+| feed | 15 | 0 | 0 | 0 | 0 | 0 | 15 | 0 |
 | folders | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | fragment | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | help | 28 | 13 | 1 | 9 | 0 | 0 | 5 | 2 |
@@ -463,6 +463,7 @@
 | `feed.getForYou` | missing |  |  |
 | `feed.getHiddenChannels` | missing |  |  |
 | `feed.getInterestCategories` | missing |  |  |
+| `feed.getSettings` | missing |  |  |
 | `feed.getSponsoredMessages` | missing |  |  |
 | `feed.likePost` | missing |  |  |
 | `feed.readFeed` | missing |  |  |
