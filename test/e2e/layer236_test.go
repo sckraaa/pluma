@@ -27,7 +27,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/mtclient"
 )
 
-// What the clients of layers 234 to 236 ask for (task 121): the News feed is
+// What the clients of layers 234 to 237 ask for (task 121): the News feed is
 // refused while it is off, and the models they run themselves are documents
 // any account downloads.
 func TestLayer236(t *testing.T) {
@@ -40,6 +40,8 @@ func TestLayer236(t *testing.T) {
 		for _, r := range []mtproto.TLObject{
 			&mtproto.TLFeedGetForYou{Constructor: alice.c.Constructor(mtproto.Predicate_feed_getForYou), Limit: 10},
 			&mtproto.TLMessagesReportFeedEvents{Constructor: alice.c.Constructor(mtproto.Predicate_messages_reportFeedEvents)},
+			// Layer 237: the settings of the tab, which tdesktop asks first.
+			&mtproto.TLFeedGetSettings{Constructor: alice.c.Constructor(mtproto.Predicate_feed_getSettings)},
 		} {
 			if _, err := alice.c.Invoke(ctx, r); !mtclient.IsRPCError(err, "ACCESS_DENIED") {
 				t.Errorf("%T: %v, want ACCESS_DENIED", r, err)
