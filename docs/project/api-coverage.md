@@ -7,11 +7,11 @@
 
 ## Summary
 
-    layer 236: 963 methods — ok 619, partial 7, blocked 92, notimpl 1, fake 0, missing 244 (ok = 64.3%); with a conformance scenario 9
+    layer 236: 976 methods — ok 619, partial 7, blocked 92, notimpl 1, fake 0, missing 257 (ok = 63.4%); with a conformance scenario 9
 
 | namespace | total | ok | partial | blocked | notimpl | fake | missing | scenario |
 |---|---|---|---|---|---|---|---|---|
-| account | 132 | 103 | 0 | 21 | 0 | 0 | 8 | 0 |
+| account | 139 | 103 | 0 | 21 | 0 | 0 | 15 | 0 |
 | aicompose | 8 | 0 | 0 | 7 | 0 | 0 | 1 | 0 |
 | auth | 31 | 18 | 0 | 12 | 1 | 0 | 0 | 2 |
 | biz | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
@@ -21,7 +21,7 @@
 | communities | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
 | contacts | 31 | 27 | 0 | 1 | 0 | 0 | 3 | 0 |
 | ephemeral | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 |
-| feed | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 |
+| feed | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
 | folders | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | fragment | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | help | 28 | 13 | 1 | 9 | 0 | 0 | 5 | 2 |
@@ -58,6 +58,8 @@
 | `account.confirmBotConnection` | ok |  | app/bff/account/internal/core/account.confirmBotConnection_handler.go:35 |
 | `account.confirmPasswordEmail` | ok |  | app/bff/twofa/internal/core/account.confirmPasswordEmail_handler.go:33 |
 | `account.confirmPhone` | blocked |  | app/bff/account/internal/core/account.confirmPhone_handler.go:27 |
+| `account.confirmSimBind` | missing |  |  |
+| `account.confirmSimBindOutbound` | missing |  |  |
 | `account.createBusinessChatLink` | ok |  | app/bff/business/internal/core/account.createBusinessChatLink_handler.go:34 |
 | `account.createTheme` | ok |  | app/bff/catalog/internal/core/account.createTheme_handler.go:36 |
 | `account.declinePasswordReset` | ok |  | app/bff/twofa/internal/core/account.declinePasswordReset_handler.go:27 |
@@ -103,6 +105,7 @@
 | `account.getSavedMusicIds` | ok |  | app/bff/userchannelprofiles/internal/core/account.getSavedMusicIds_handler.go:28 |
 | `account.getSavedRingtones` | ok |  | app/bff/catalog/internal/core/account.getSavedRingtones_handler.go:28 |
 | `account.getSecureValue` | blocked |  | app/bff/passport/internal/core/account.getSecureValue_handler.go:27 |
+| `account.getSimBindState` | missing |  |  |
 | `account.getTheme` | ok |  | app/bff/catalog/internal/core/account.getTheme_handler.go:27 |
 | `account.getThemes` | ok |  | app/bff/catalog/internal/core/account.getThemes_handler.go:28 |
 | `account.getTmpPassword` | missing |  |  |
@@ -121,6 +124,10 @@
 | `account.reorderUsernames` | ok |  | app/bff/usernames/internal/core/account.reorderUsernames_handler.go:32 |
 | `account.reportPeer` | ok |  | app/bff/reports/internal/core/account.reportPeer_handler.go:25 |
 | `account.reportProfilePhoto` | ok |  | app/bff/reports/internal/core/account.reportProfilePhoto_handler.go:25 |
+| `account.reportSimBindDiagnostics` | missing |  |  |
+| `account.reportSimState` | missing |  |  |
+| `account.requestSimBind` | missing |  |  |
+| `account.requestSimBindOutbound` | missing |  |  |
 | `account.resendPasswordEmail` | ok |  | app/bff/twofa/internal/core/account.resendPasswordEmail_handler.go:29 |
 | `account.resetAuthorization` | ok |  | app/bff/account/internal/core/account.resetAuthorization_handler.go:32 |
 | `account.resetNotifySettings` | ok |  | app/bff/notification/internal/core/account.resetNotifySettings_handler.go:28 |
@@ -454,11 +461,17 @@
 | `feed.dislikePost` | missing |  |  |
 | `feed.getFeed` | missing |  |  |
 | `feed.getForYou` | missing |  |  |
+| `feed.getHiddenChannels` | missing |  |  |
 | `feed.getInterestCategories` | missing |  |  |
 | `feed.getSponsoredMessages` | missing |  |  |
 | `feed.likePost` | missing |  |  |
 | `feed.readFeed` | missing |  |  |
+| `feed.setChannelHidden` | missing |  |  |
+| `feed.setExpandedView` | missing |  |  |
+| `feed.setForYouSettings` | missing |  |  |
 | `feed.setInterestCategories` | missing |  |  |
+| `feed.setSelectedTab` | missing |  |  |
+| `feed.translatePosts` | missing |  |  |
 
 ### folders
 
