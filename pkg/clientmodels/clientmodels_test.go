@@ -29,7 +29,7 @@ func TestSelect(t *testing.T) {
 		version int32
 		lines   int
 		vad, ru int32 // the versions of the files taken
-	}{{0, 0, 0, 0}, {1, 7, 1, 1}, {6, 14, 1, 3}, {7, 14, 7, 3}, {100, 14, 7, 3}} {
+	}{{0, 0, 0, 0}, {1, 7, 1, 1}, {6, 14, 1, 3}, {7, 14, 7, 3}, {8, 15, 7, 3}, {9, 20, 7, 3}, {100, 20, 7, 3}} {
 		got := map[string]int32{}
 		for _, m := range Select(all, c.version) {
 			if _, ok := got[m.Line]; ok {
