@@ -42747,6 +42747,20 @@ const (
 	RPCNotServed_WalletGetStakingInfo_FullMethodName                 = "/mtproto.RPCNotServed/wallet_getStakingInfo"
 	RPCNotServed_WalletStake_FullMethodName                          = "/mtproto.RPCNotServed/wallet_stake"
 	RPCNotServed_WalletUnstake_FullMethodName                        = "/mtproto.RPCNotServed/wallet_unstake"
+	RPCNotServed_AccountRequestSimBind_FullMethodName                = "/mtproto.RPCNotServed/account_requestSimBind"
+	RPCNotServed_AccountConfirmSimBind_FullMethodName                = "/mtproto.RPCNotServed/account_confirmSimBind"
+	RPCNotServed_AccountRequestSimBindOutbound_FullMethodName        = "/mtproto.RPCNotServed/account_requestSimBindOutbound"
+	RPCNotServed_AccountConfirmSimBindOutbound_FullMethodName        = "/mtproto.RPCNotServed/account_confirmSimBindOutbound"
+	RPCNotServed_AccountGetSimBindState_FullMethodName               = "/mtproto.RPCNotServed/account_getSimBindState"
+	RPCNotServed_AccountReportSimState_FullMethodName                = "/mtproto.RPCNotServed/account_reportSimState"
+	RPCNotServed_AccountReportSimBindDiagnostics_FullMethodName      = "/mtproto.RPCNotServed/account_reportSimBindDiagnostics"
+	RPCNotServed_FeedGetSettings_FullMethodName                      = "/mtproto.RPCNotServed/feed_getSettings"
+	RPCNotServed_FeedSetSelectedTab_FullMethodName                   = "/mtproto.RPCNotServed/feed_setSelectedTab"
+	RPCNotServed_FeedSetExpandedView_FullMethodName                  = "/mtproto.RPCNotServed/feed_setExpandedView"
+	RPCNotServed_FeedSetForYouSettings_FullMethodName                = "/mtproto.RPCNotServed/feed_setForYouSettings"
+	RPCNotServed_FeedTranslatePosts_FullMethodName                   = "/mtproto.RPCNotServed/feed_translatePosts"
+	RPCNotServed_FeedGetHiddenChannels_FullMethodName                = "/mtproto.RPCNotServed/feed_getHiddenChannels"
+	RPCNotServed_FeedSetChannelHidden_FullMethodName                 = "/mtproto.RPCNotServed/feed_setChannelHidden"
 )
 
 // RPCNotServedClient is the client API for RPCNotServed service.
@@ -42787,6 +42801,20 @@ type RPCNotServedClient interface {
 	WalletGetStakingInfo(ctx context.Context, in *TLWalletGetStakingInfo, opts ...grpc.CallOption) (*Wallet_StakingInfo, error)
 	WalletStake(ctx context.Context, in *TLWalletStake, opts ...grpc.CallOption) (*Wallet_StakingPrepared, error)
 	WalletUnstake(ctx context.Context, in *TLWalletUnstake, opts ...grpc.CallOption) (*Wallet_StakingPrepared, error)
+	AccountRequestSimBind(ctx context.Context, in *TLAccountRequestSimBind, opts ...grpc.CallOption) (*Auth_SentCode, error)
+	AccountConfirmSimBind(ctx context.Context, in *TLAccountConfirmSimBind, opts ...grpc.CallOption) (*Updates, error)
+	AccountRequestSimBindOutbound(ctx context.Context, in *TLAccountRequestSimBindOutbound, opts ...grpc.CallOption) (*Account_SimBindChallenge, error)
+	AccountConfirmSimBindOutbound(ctx context.Context, in *TLAccountConfirmSimBindOutbound, opts ...grpc.CallOption) (*Updates, error)
+	AccountGetSimBindState(ctx context.Context, in *TLAccountGetSimBindState, opts ...grpc.CallOption) (*Updates, error)
+	AccountReportSimState(ctx context.Context, in *TLAccountReportSimState, opts ...grpc.CallOption) (*Updates, error)
+	AccountReportSimBindDiagnostics(ctx context.Context, in *TLAccountReportSimBindDiagnostics, opts ...grpc.CallOption) (*Updates, error)
+	FeedGetSettings(ctx context.Context, in *TLFeedGetSettings, opts ...grpc.CallOption) (*FeedSettings, error)
+	FeedSetSelectedTab(ctx context.Context, in *TLFeedSetSelectedTab, opts ...grpc.CallOption) (*FeedSettings, error)
+	FeedSetExpandedView(ctx context.Context, in *TLFeedSetExpandedView, opts ...grpc.CallOption) (*FeedSettings, error)
+	FeedSetForYouSettings(ctx context.Context, in *TLFeedSetForYouSettings, opts ...grpc.CallOption) (*FeedSettings, error)
+	FeedTranslatePosts(ctx context.Context, in *TLFeedTranslatePosts, opts ...grpc.CallOption) (*Messages_TranslatedText, error)
+	FeedGetHiddenChannels(ctx context.Context, in *TLFeedGetHiddenChannels, opts ...grpc.CallOption) (*Feed_HiddenChannels, error)
+	FeedSetChannelHidden(ctx context.Context, in *TLFeedSetChannelHidden, opts ...grpc.CallOption) (*Bool, error)
 }
 
 type rPCNotServedClient struct {
@@ -43107,6 +43135,146 @@ func (c *rPCNotServedClient) WalletUnstake(ctx context.Context, in *TLWalletUnst
 	return out, nil
 }
 
+func (c *rPCNotServedClient) AccountRequestSimBind(ctx context.Context, in *TLAccountRequestSimBind, opts ...grpc.CallOption) (*Auth_SentCode, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Auth_SentCode)
+	err := c.cc.Invoke(ctx, RPCNotServed_AccountRequestSimBind_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) AccountConfirmSimBind(ctx context.Context, in *TLAccountConfirmSimBind, opts ...grpc.CallOption) (*Updates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Updates)
+	err := c.cc.Invoke(ctx, RPCNotServed_AccountConfirmSimBind_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) AccountRequestSimBindOutbound(ctx context.Context, in *TLAccountRequestSimBindOutbound, opts ...grpc.CallOption) (*Account_SimBindChallenge, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Account_SimBindChallenge)
+	err := c.cc.Invoke(ctx, RPCNotServed_AccountRequestSimBindOutbound_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) AccountConfirmSimBindOutbound(ctx context.Context, in *TLAccountConfirmSimBindOutbound, opts ...grpc.CallOption) (*Updates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Updates)
+	err := c.cc.Invoke(ctx, RPCNotServed_AccountConfirmSimBindOutbound_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) AccountGetSimBindState(ctx context.Context, in *TLAccountGetSimBindState, opts ...grpc.CallOption) (*Updates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Updates)
+	err := c.cc.Invoke(ctx, RPCNotServed_AccountGetSimBindState_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) AccountReportSimState(ctx context.Context, in *TLAccountReportSimState, opts ...grpc.CallOption) (*Updates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Updates)
+	err := c.cc.Invoke(ctx, RPCNotServed_AccountReportSimState_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) AccountReportSimBindDiagnostics(ctx context.Context, in *TLAccountReportSimBindDiagnostics, opts ...grpc.CallOption) (*Updates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Updates)
+	err := c.cc.Invoke(ctx, RPCNotServed_AccountReportSimBindDiagnostics_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) FeedGetSettings(ctx context.Context, in *TLFeedGetSettings, opts ...grpc.CallOption) (*FeedSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedSettings)
+	err := c.cc.Invoke(ctx, RPCNotServed_FeedGetSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) FeedSetSelectedTab(ctx context.Context, in *TLFeedSetSelectedTab, opts ...grpc.CallOption) (*FeedSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedSettings)
+	err := c.cc.Invoke(ctx, RPCNotServed_FeedSetSelectedTab_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) FeedSetExpandedView(ctx context.Context, in *TLFeedSetExpandedView, opts ...grpc.CallOption) (*FeedSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedSettings)
+	err := c.cc.Invoke(ctx, RPCNotServed_FeedSetExpandedView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) FeedSetForYouSettings(ctx context.Context, in *TLFeedSetForYouSettings, opts ...grpc.CallOption) (*FeedSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedSettings)
+	err := c.cc.Invoke(ctx, RPCNotServed_FeedSetForYouSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) FeedTranslatePosts(ctx context.Context, in *TLFeedTranslatePosts, opts ...grpc.CallOption) (*Messages_TranslatedText, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Messages_TranslatedText)
+	err := c.cc.Invoke(ctx, RPCNotServed_FeedTranslatePosts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) FeedGetHiddenChannels(ctx context.Context, in *TLFeedGetHiddenChannels, opts ...grpc.CallOption) (*Feed_HiddenChannels, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Feed_HiddenChannels)
+	err := c.cc.Invoke(ctx, RPCNotServed_FeedGetHiddenChannels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) FeedSetChannelHidden(ctx context.Context, in *TLFeedSetChannelHidden, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCNotServed_FeedSetChannelHidden_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RPCNotServedServer is the server API for RPCNotServed service.
 // All implementations should embed UnimplementedRPCNotServedServer
 // for forward compatibility.
@@ -43145,6 +43313,20 @@ type RPCNotServedServer interface {
 	WalletGetStakingInfo(context.Context, *TLWalletGetStakingInfo) (*Wallet_StakingInfo, error)
 	WalletStake(context.Context, *TLWalletStake) (*Wallet_StakingPrepared, error)
 	WalletUnstake(context.Context, *TLWalletUnstake) (*Wallet_StakingPrepared, error)
+	AccountRequestSimBind(context.Context, *TLAccountRequestSimBind) (*Auth_SentCode, error)
+	AccountConfirmSimBind(context.Context, *TLAccountConfirmSimBind) (*Updates, error)
+	AccountRequestSimBindOutbound(context.Context, *TLAccountRequestSimBindOutbound) (*Account_SimBindChallenge, error)
+	AccountConfirmSimBindOutbound(context.Context, *TLAccountConfirmSimBindOutbound) (*Updates, error)
+	AccountGetSimBindState(context.Context, *TLAccountGetSimBindState) (*Updates, error)
+	AccountReportSimState(context.Context, *TLAccountReportSimState) (*Updates, error)
+	AccountReportSimBindDiagnostics(context.Context, *TLAccountReportSimBindDiagnostics) (*Updates, error)
+	FeedGetSettings(context.Context, *TLFeedGetSettings) (*FeedSettings, error)
+	FeedSetSelectedTab(context.Context, *TLFeedSetSelectedTab) (*FeedSettings, error)
+	FeedSetExpandedView(context.Context, *TLFeedSetExpandedView) (*FeedSettings, error)
+	FeedSetForYouSettings(context.Context, *TLFeedSetForYouSettings) (*FeedSettings, error)
+	FeedTranslatePosts(context.Context, *TLFeedTranslatePosts) (*Messages_TranslatedText, error)
+	FeedGetHiddenChannels(context.Context, *TLFeedGetHiddenChannels) (*Feed_HiddenChannels, error)
+	FeedSetChannelHidden(context.Context, *TLFeedSetChannelHidden) (*Bool, error)
 }
 
 // UnimplementedRPCNotServedServer should be embedded to have
@@ -43246,6 +43428,48 @@ func (UnimplementedRPCNotServedServer) WalletStake(context.Context, *TLWalletSta
 }
 func (UnimplementedRPCNotServedServer) WalletUnstake(context.Context, *TLWalletUnstake) (*Wallet_StakingPrepared, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method WalletUnstake not implemented")
+}
+func (UnimplementedRPCNotServedServer) AccountRequestSimBind(context.Context, *TLAccountRequestSimBind) (*Auth_SentCode, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AccountRequestSimBind not implemented")
+}
+func (UnimplementedRPCNotServedServer) AccountConfirmSimBind(context.Context, *TLAccountConfirmSimBind) (*Updates, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AccountConfirmSimBind not implemented")
+}
+func (UnimplementedRPCNotServedServer) AccountRequestSimBindOutbound(context.Context, *TLAccountRequestSimBindOutbound) (*Account_SimBindChallenge, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AccountRequestSimBindOutbound not implemented")
+}
+func (UnimplementedRPCNotServedServer) AccountConfirmSimBindOutbound(context.Context, *TLAccountConfirmSimBindOutbound) (*Updates, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AccountConfirmSimBindOutbound not implemented")
+}
+func (UnimplementedRPCNotServedServer) AccountGetSimBindState(context.Context, *TLAccountGetSimBindState) (*Updates, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AccountGetSimBindState not implemented")
+}
+func (UnimplementedRPCNotServedServer) AccountReportSimState(context.Context, *TLAccountReportSimState) (*Updates, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AccountReportSimState not implemented")
+}
+func (UnimplementedRPCNotServedServer) AccountReportSimBindDiagnostics(context.Context, *TLAccountReportSimBindDiagnostics) (*Updates, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AccountReportSimBindDiagnostics not implemented")
+}
+func (UnimplementedRPCNotServedServer) FeedGetSettings(context.Context, *TLFeedGetSettings) (*FeedSettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedGetSettings not implemented")
+}
+func (UnimplementedRPCNotServedServer) FeedSetSelectedTab(context.Context, *TLFeedSetSelectedTab) (*FeedSettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetSelectedTab not implemented")
+}
+func (UnimplementedRPCNotServedServer) FeedSetExpandedView(context.Context, *TLFeedSetExpandedView) (*FeedSettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetExpandedView not implemented")
+}
+func (UnimplementedRPCNotServedServer) FeedSetForYouSettings(context.Context, *TLFeedSetForYouSettings) (*FeedSettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetForYouSettings not implemented")
+}
+func (UnimplementedRPCNotServedServer) FeedTranslatePosts(context.Context, *TLFeedTranslatePosts) (*Messages_TranslatedText, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedTranslatePosts not implemented")
+}
+func (UnimplementedRPCNotServedServer) FeedGetHiddenChannels(context.Context, *TLFeedGetHiddenChannels) (*Feed_HiddenChannels, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedGetHiddenChannels not implemented")
+}
+func (UnimplementedRPCNotServedServer) FeedSetChannelHidden(context.Context, *TLFeedSetChannelHidden) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetChannelHidden not implemented")
 }
 func (UnimplementedRPCNotServedServer) testEmbeddedByValue() {}
 
@@ -43825,6 +44049,258 @@ func _RPCNotServed_WalletUnstake_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RPCNotServed_AccountRequestSimBind_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLAccountRequestSimBind)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).AccountRequestSimBind(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_AccountRequestSimBind_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).AccountRequestSimBind(ctx, req.(*TLAccountRequestSimBind))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_AccountConfirmSimBind_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLAccountConfirmSimBind)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).AccountConfirmSimBind(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_AccountConfirmSimBind_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).AccountConfirmSimBind(ctx, req.(*TLAccountConfirmSimBind))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_AccountRequestSimBindOutbound_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLAccountRequestSimBindOutbound)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).AccountRequestSimBindOutbound(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_AccountRequestSimBindOutbound_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).AccountRequestSimBindOutbound(ctx, req.(*TLAccountRequestSimBindOutbound))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_AccountConfirmSimBindOutbound_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLAccountConfirmSimBindOutbound)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).AccountConfirmSimBindOutbound(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_AccountConfirmSimBindOutbound_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).AccountConfirmSimBindOutbound(ctx, req.(*TLAccountConfirmSimBindOutbound))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_AccountGetSimBindState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLAccountGetSimBindState)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).AccountGetSimBindState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_AccountGetSimBindState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).AccountGetSimBindState(ctx, req.(*TLAccountGetSimBindState))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_AccountReportSimState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLAccountReportSimState)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).AccountReportSimState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_AccountReportSimState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).AccountReportSimState(ctx, req.(*TLAccountReportSimState))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_AccountReportSimBindDiagnostics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLAccountReportSimBindDiagnostics)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).AccountReportSimBindDiagnostics(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_AccountReportSimBindDiagnostics_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).AccountReportSimBindDiagnostics(ctx, req.(*TLAccountReportSimBindDiagnostics))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_FeedGetSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedGetSettings)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).FeedGetSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_FeedGetSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).FeedGetSettings(ctx, req.(*TLFeedGetSettings))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_FeedSetSelectedTab_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetSelectedTab)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).FeedSetSelectedTab(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_FeedSetSelectedTab_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).FeedSetSelectedTab(ctx, req.(*TLFeedSetSelectedTab))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_FeedSetExpandedView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetExpandedView)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).FeedSetExpandedView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_FeedSetExpandedView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).FeedSetExpandedView(ctx, req.(*TLFeedSetExpandedView))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_FeedSetForYouSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetForYouSettings)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).FeedSetForYouSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_FeedSetForYouSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).FeedSetForYouSettings(ctx, req.(*TLFeedSetForYouSettings))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_FeedTranslatePosts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedTranslatePosts)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).FeedTranslatePosts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_FeedTranslatePosts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).FeedTranslatePosts(ctx, req.(*TLFeedTranslatePosts))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_FeedGetHiddenChannels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedGetHiddenChannels)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).FeedGetHiddenChannels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_FeedGetHiddenChannels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).FeedGetHiddenChannels(ctx, req.(*TLFeedGetHiddenChannels))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_FeedSetChannelHidden_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetChannelHidden)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).FeedSetChannelHidden(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_FeedSetChannelHidden_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).FeedSetChannelHidden(ctx, req.(*TLFeedSetChannelHidden))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RPCNotServed_ServiceDesc is the grpc.ServiceDesc for RPCNotServed service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -43955,6 +44431,62 @@ var RPCNotServed_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "wallet_unstake",
 			Handler:    _RPCNotServed_WalletUnstake_Handler,
+		},
+		{
+			MethodName: "account_requestSimBind",
+			Handler:    _RPCNotServed_AccountRequestSimBind_Handler,
+		},
+		{
+			MethodName: "account_confirmSimBind",
+			Handler:    _RPCNotServed_AccountConfirmSimBind_Handler,
+		},
+		{
+			MethodName: "account_requestSimBindOutbound",
+			Handler:    _RPCNotServed_AccountRequestSimBindOutbound_Handler,
+		},
+		{
+			MethodName: "account_confirmSimBindOutbound",
+			Handler:    _RPCNotServed_AccountConfirmSimBindOutbound_Handler,
+		},
+		{
+			MethodName: "account_getSimBindState",
+			Handler:    _RPCNotServed_AccountGetSimBindState_Handler,
+		},
+		{
+			MethodName: "account_reportSimState",
+			Handler:    _RPCNotServed_AccountReportSimState_Handler,
+		},
+		{
+			MethodName: "account_reportSimBindDiagnostics",
+			Handler:    _RPCNotServed_AccountReportSimBindDiagnostics_Handler,
+		},
+		{
+			MethodName: "feed_getSettings",
+			Handler:    _RPCNotServed_FeedGetSettings_Handler,
+		},
+		{
+			MethodName: "feed_setSelectedTab",
+			Handler:    _RPCNotServed_FeedSetSelectedTab_Handler,
+		},
+		{
+			MethodName: "feed_setExpandedView",
+			Handler:    _RPCNotServed_FeedSetExpandedView_Handler,
+		},
+		{
+			MethodName: "feed_setForYouSettings",
+			Handler:    _RPCNotServed_FeedSetForYouSettings_Handler,
+		},
+		{
+			MethodName: "feed_translatePosts",
+			Handler:    _RPCNotServed_FeedTranslatePosts_Handler,
+		},
+		{
+			MethodName: "feed_getHiddenChannels",
+			Handler:    _RPCNotServed_FeedGetHiddenChannels_Handler,
+		},
+		{
+			MethodName: "feed_setChannelHidden",
+			Handler:    _RPCNotServed_FeedSetChannelHidden_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

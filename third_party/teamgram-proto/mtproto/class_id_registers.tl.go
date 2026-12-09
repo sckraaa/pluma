@@ -17909,6 +17909,156 @@ var clazzIdRegisters2 = map[int32]func() TLObject{
 			Constructor: -2018568492,
 		}
 	},
+	-978470203: func() TLObject { // 0xc5adbac5
+		o := MakeTLUpdateSimBindState(nil)
+		o.Data2.Constructor = -978470203
+		return o
+	},
+	-1239997010: func() TLObject { // 0xb61725ae
+		o := MakeTLUpdateForYouSettings(nil)
+		o.Data2.Constructor = -1239997010
+		return o
+	},
+	-945711390: func() TLObject { // 0xc7a196e2
+		o := MakeTLFeedFeedMessagesNotModified(nil)
+		o.Data2.Constructor = -945711390
+		return o
+	},
+	-1250931436: func() TLObject { // 0xb5704d14
+		o := MakeTLFeedFeedMessages(nil)
+		o.Data2.Constructor = -1250931436
+		return o
+	},
+	-1435250689: func() TLObject { // 0xaa73cfff
+		o := MakeTLInputSimInfo(nil)
+		o.Data2.Constructor = -1435250689
+		return o
+	},
+	619505180: func() TLObject { // 0x24ece61c
+		o := MakeTLInputSimBindDiagnosticSubscription(nil)
+		o.Data2.Constructor = 619505180
+		return o
+	},
+	-900221194: func() TLObject { // 0xca57b6f6
+		o := MakeTLInputSimBindDiagnosticEvent(nil)
+		o.Data2.Constructor = -900221194
+		return o
+	},
+	245892240: func() TLObject { // 0xea80490
+		o := MakeTLAccountSimBindState(nil)
+		o.Data2.Constructor = 245892240
+		return o
+	},
+	2047481077: func() TLObject { // 0x7a0a14f5
+		o := MakeTLAccountSimBindChallenge(nil)
+		o.Data2.Constructor = 2047481077
+		return o
+	},
+	333913276: func() TLObject { // 0x13e71cbc
+		o := MakeTLFeedSourcesSettings(nil)
+		o.Data2.Constructor = 333913276
+		return o
+	},
+	1913803262: func() TLObject { // 0x721251fe
+		o := MakeTLFeedSettings(nil)
+		o.Data2.Constructor = 1913803262
+		return o
+	},
+	-2046282663: func() TLObject { // 0x86083459
+		o := MakeTLInputFeedPost(nil)
+		o.Data2.Constructor = -2046282663
+		return o
+	},
+	-339947570: func() TLObject { // 0xebbccfce
+		o := MakeTLInputFeedPostText(nil)
+		o.Data2.Constructor = -339947570
+		return o
+	},
+	-1310347068: func() TLObject { // 0xb1e5b0c4
+		o := MakeTLFeedHiddenChannel(nil)
+		o.Data2.Constructor = -1310347068
+		return o
+	},
+	173820154: func() TLObject { // 0xa5c48fa
+		o := MakeTLFeedHiddenChannels(nil)
+		o.Data2.Constructor = 173820154
+		return o
+	},
+	-1882636409: func() TLObject { // 0x8fc93f87
+		return &TLAccountRequestSimBind{
+			Constructor: -1882636409,
+		}
+	},
+	1840987710: func() TLObject { // 0x6dbb3e3e
+		return &TLAccountConfirmSimBind{
+			Constructor: 1840987710,
+		}
+	},
+	-456532258: func() TLObject { // 0xe4c9dede
+		return &TLAccountRequestSimBindOutbound{
+			Constructor: -456532258,
+		}
+	},
+	-169499005: func() TLObject { // 0xf5e5a683
+		return &TLAccountConfirmSimBindOutbound{
+			Constructor: -169499005,
+		}
+	},
+	1317694125: func() TLObject { // 0x4e8a6aad
+		return &TLAccountGetSimBindState{
+			Constructor: 1317694125,
+		}
+	},
+	65628344: func() TLObject { // 0x3e968b8
+		return &TLAccountReportSimState{
+			Constructor: 65628344,
+		}
+	},
+	19231714: func() TLObject { // 0x12573e2
+		return &TLAccountReportSimBindDiagnostics{
+			Constructor: 19231714,
+		}
+	},
+	-1679650959: func() TLObject { // 0x9be28f71
+		return &TLFeedGetFeed{
+			Constructor: -1679650959,
+		}
+	},
+	-935281209: func() TLObject { // 0xc840bdc7
+		return &TLFeedGetSettings{
+			Constructor: -935281209,
+		}
+	},
+	-64824360: func() TLObject { // 0xfc22dbd8
+		return &TLFeedSetSelectedTab{
+			Constructor: -64824360,
+		}
+	},
+	-795084361: func() TLObject { // 0xd09bf9b7
+		return &TLFeedSetExpandedView{
+			Constructor: -795084361,
+		}
+	},
+	-567868313: func() TLObject { // 0xde270467
+		return &TLFeedSetForYouSettings{
+			Constructor: -567868313,
+		}
+	},
+	-422086306: func() TLObject { // 0xe6d7795e
+		return &TLFeedTranslatePosts{
+			Constructor: -422086306,
+		}
+	},
+	-310642645: func() TLObject { // 0xed7bf82b
+		return &TLFeedGetHiddenChannels{
+			Constructor: -310642645,
+		}
+	},
+	513165041: func() TLObject { // 0x1e9646f1
+		return &TLFeedSetChannelHidden{
+			Constructor: 513165041,
+		}
+	},
 }
 
 func NewTLObjectByClassID(classId int32) TLObject {

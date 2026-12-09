@@ -96,3 +96,45 @@ func (*Service) FeedDislikePost(context.Context, *mtproto.TLFeedDislikePost) (*m
 func (*Service) FeedGetSponsoredMessages(context.Context, *mtproto.TLFeedGetSponsoredMessages) (*mtproto.Messages_SponsoredMessages, error) {
 	return nil, mtproto.ErrAccessDenied
 }
+
+// FeedGetSettings
+// feed.getSettings#c840bdc7 = FeedSettings;
+func (*Service) FeedGetSettings(context.Context, *mtproto.TLFeedGetSettings) (*mtproto.FeedSettings, error) {
+	return nil, mtproto.ErrAccessDenied
+}
+
+// FeedSetSelectedTab
+// feed.setSelectedTab#fc22dbd8 open_added:Bool = FeedSettings;
+func (*Service) FeedSetSelectedTab(context.Context, *mtproto.TLFeedSetSelectedTab) (*mtproto.FeedSettings, error) {
+	return nil, mtproto.ErrAccessDenied
+}
+
+// FeedSetExpandedView
+// feed.setExpandedView#d09bf9b7 expanded_view:Bool = FeedSettings;
+func (*Service) FeedSetExpandedView(context.Context, *mtproto.TLFeedSetExpandedView) (*mtproto.FeedSettings, error) {
+	return nil, mtproto.ErrAccessDenied
+}
+
+// FeedSetForYouSettings
+// feed.setForYouSettings#de270467 flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string> = FeedSettings;
+func (*Service) FeedSetForYouSettings(context.Context, *mtproto.TLFeedSetForYouSettings) (*mtproto.FeedSettings, error) {
+	return nil, mtproto.ErrAccessDenied
+}
+
+// FeedTranslatePosts
+// feed.translatePosts#e6d7795e posts:Vector<InputFeedPost> to_lang:string = messages.TranslatedText;
+func (*Service) FeedTranslatePosts(context.Context, *mtproto.TLFeedTranslatePosts) (*mtproto.Messages_TranslatedText, error) {
+	return nil, mtproto.ErrAccessDenied
+}
+
+// FeedGetHiddenChannels
+// feed.getHiddenChannels#ed7bf82b flags:# query:flags.0?string offset:string limit:int = feed.HiddenChannels;
+func (*Service) FeedGetHiddenChannels(context.Context, *mtproto.TLFeedGetHiddenChannels) (*mtproto.Feed_HiddenChannels, error) {
+	return nil, mtproto.ErrAccessDenied
+}
+
+// FeedSetChannelHidden
+// feed.setChannelHidden#1e9646f1 channel:InputChannel hidden:Bool = Bool;
+func (*Service) FeedSetChannelHidden(context.Context, *mtproto.TLFeedSetChannelHidden) (*mtproto.Bool, error) {
+	return nil, mtproto.ErrAccessDenied
+}

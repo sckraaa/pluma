@@ -2911,10 +2911,38 @@ const (
 	Predicate_wallet_stake                                       = "wallet_stake"
 	Predicate_wallet_unstake                                     = "wallet_unstake"
 	Predicate_feed_getSponsoredMessages                          = "feed_getSponsoredMessages"
+	Predicate_updateSimBindState                                 = "updateSimBindState"
+	Predicate_updateForYouSettings                               = "updateForYouSettings"
+	Predicate_inputSimInfo                                       = "inputSimInfo"
+	Predicate_inputSimBindDiagnosticSubscription                 = "inputSimBindDiagnosticSubscription"
+	Predicate_inputSimBindDiagnosticEvent                        = "inputSimBindDiagnosticEvent"
+	Predicate_account_simBindState                               = "account_simBindState"
+	Predicate_account_simBindChallenge                           = "account_simBindChallenge"
+	Predicate_feedSourcesSettings                                = "feedSourcesSettings"
+	Predicate_feedSettings                                       = "feedSettings"
+	Predicate_inputFeedPost                                      = "inputFeedPost"
+	Predicate_inputFeedPostText                                  = "inputFeedPostText"
+	Predicate_feed_hiddenChannel                                 = "feed_hiddenChannel"
+	Predicate_feed_hiddenChannels                                = "feed_hiddenChannels"
+	Predicate_account_requestSimBind                             = "account_requestSimBind"
+	Predicate_account_confirmSimBind                             = "account_confirmSimBind"
+	Predicate_account_requestSimBindOutbound                     = "account_requestSimBindOutbound"
+	Predicate_account_confirmSimBindOutbound                     = "account_confirmSimBindOutbound"
+	Predicate_account_getSimBindState                            = "account_getSimBindState"
+	Predicate_account_reportSimState                             = "account_reportSimState"
+	Predicate_account_reportSimBindDiagnostics                   = "account_reportSimBindDiagnostics"
+	Predicate_feed_getSettings                                   = "feed_getSettings"
+	Predicate_feed_setSelectedTab                                = "feed_setSelectedTab"
+	Predicate_feed_setExpandedView                               = "feed_setExpandedView"
+	Predicate_feed_setForYouSettings                             = "feed_setForYouSettings"
+	Predicate_feed_translatePosts                                = "feed_translatePosts"
+	Predicate_feed_getHiddenChannels                             = "feed_getHiddenChannels"
+	Predicate_feed_setChannelHidden                              = "feed_setChannelHidden"
 )
 
 var clazzNameRegisters2 = map[string]map[int]int32{
 	Predicate_boolFalse: {
+		237: -1132882121, // bc799737
 		236: -1132882121, // bc799737
 		235: -1132882121, // bc799737
 		234: -1132882121, // bc799737
@@ -3017,6 +3045,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_boolTrue: {
+		237: -1720552011, // 997275b5
 		236: -1720552011, // 997275b5
 		235: -1720552011, // 997275b5
 		234: -1720552011, // 997275b5
@@ -3119,6 +3148,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_true: {
+		237: 1072550713, // 3fedd339
 		236: 1072550713, // 3fedd339
 		235: 1072550713, // 3fedd339
 		234: 1072550713, // 3fedd339
@@ -3221,6 +3251,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_error: {
+		237: -994444869, // c4b9f9bb
 		236: -994444869, // c4b9f9bb
 		235: -994444869, // c4b9f9bb
 		234: -994444869, // c4b9f9bb
@@ -3323,6 +3354,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_null: {
+		237: 1450380236, // 56730bcc
 		236: 1450380236, // 56730bcc
 		235: 1450380236, // 56730bcc
 		234: 1450380236, // 56730bcc
@@ -3425,6 +3457,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerEmpty: {
+		237: 2134579434, // 7f3b18ea
 		236: 2134579434, // 7f3b18ea
 		235: 2134579434, // 7f3b18ea
 		234: 2134579434, // 7f3b18ea
@@ -3526,6 +3559,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerSelf: {
+		237: 2107670217, // 7da07ec9
 		236: 2107670217, // 7da07ec9
 		235: 2107670217, // 7da07ec9
 		234: 2107670217, // 7da07ec9
@@ -3627,6 +3661,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerChat: {
+		237: 900291769, // 35a95cb9
 		236: 900291769, // 35a95cb9
 		235: 900291769, // 35a95cb9
 		234: 900291769, // 35a95cb9
@@ -3728,6 +3763,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerUser: {
+		237: -571955892, // dde8a54c
 		236: -571955892, // dde8a54c
 		235: -571955892, // dde8a54c
 		234: -571955892, // dde8a54c
@@ -3829,6 +3865,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerChannel: {
+		237: 666680316, // 27bcbbfc
 		236: 666680316, // 27bcbbfc
 		235: 666680316, // 27bcbbfc
 		234: 666680316, // 27bcbbfc
@@ -3930,6 +3967,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerUserFromMessage: {
+		237: -1468331492, // a87b0a1c
 		236: -1468331492, // a87b0a1c
 		235: -1468331492, // a87b0a1c
 		234: -1468331492, // a87b0a1c
@@ -4031,6 +4069,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerChannelFromMessage: {
+		237: -1121318848, // bd2a0840
 		236: -1121318848, // bd2a0840
 		235: -1121318848, // bd2a0840
 		234: -1121318848, // bd2a0840
@@ -4132,6 +4171,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputUserEmpty: {
+		237: -1182234929, // b98886cf
 		236: -1182234929, // b98886cf
 		235: -1182234929, // b98886cf
 		234: -1182234929, // b98886cf
@@ -4233,6 +4273,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputUserSelf: {
+		237: -138301121, // f7c1b13f
 		236: -138301121, // f7c1b13f
 		235: -138301121, // f7c1b13f
 		234: -138301121, // f7c1b13f
@@ -4334,6 +4375,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputUser: {
+		237: -233744186, // f21158c6
 		236: -233744186, // f21158c6
 		235: -233744186, // f21158c6
 		234: -233744186, // f21158c6
@@ -4435,6 +4477,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputUserFromMessage: {
+		237: 497305826, // 1da448e2
 		236: 497305826, // 1da448e2
 		235: 497305826, // 1da448e2
 		234: 497305826, // 1da448e2
@@ -4536,6 +4579,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPhoneContact: {
+		237: 1780335806, // 6a1dc4be
 		236: 1780335806, // 6a1dc4be
 		235: 1780335806, // 6a1dc4be
 		234: 1780335806, // 6a1dc4be
@@ -4637,6 +4681,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputFile: {
+		237: -181407105, // f52ff27f
 		236: -181407105, // f52ff27f
 		235: -181407105, // f52ff27f
 		234: -181407105, // f52ff27f
@@ -4738,6 +4783,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputFileBig: {
+		237: -95482955, // fa4f0bb5
 		236: -95482955, // fa4f0bb5
 		235: -95482955, // fa4f0bb5
 		234: -95482955, // fa4f0bb5
@@ -4839,6 +4885,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputFileStoryDocument: {
+		237: 1658620744, // 62dc8b48
 		236: 1658620744, // 62dc8b48
 		235: 1658620744, // 62dc8b48
 		234: 1658620744, // 62dc8b48
@@ -4893,6 +4940,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaEmpty: {
+		237: -1771768449, // 9664f57f
 		236: -1771768449, // 9664f57f
 		235: -1771768449, // 9664f57f
 		234: -1771768449, // 9664f57f
@@ -4994,6 +5042,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaUploadedPhoto: {
+		237: 2105767386, // 7d8375da
 		236: 2105767386, // 7d8375da
 		235: 2105767386, // 7d8375da
 		234: 2105767386, // 7d8375da
@@ -5095,6 +5144,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaPhoto: {
+		237: -475053004,  // e3af4434
 		236: -475053004,  // e3af4434
 		235: -475053004,  // e3af4434
 		234: -475053004,  // e3af4434
@@ -5196,6 +5246,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaGeoPoint: {
+		237: -104578748, // f9c44144
 		236: -104578748, // f9c44144
 		235: -104578748, // f9c44144
 		234: -104578748, // f9c44144
@@ -5297,6 +5348,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaContact: {
+		237: -122978821, // f8ab7dfb
 		236: -122978821, // f8ab7dfb
 		235: -122978821, // f8ab7dfb
 		234: -122978821, // f8ab7dfb
@@ -5398,6 +5450,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaUploadedDocument: {
+		237: 58495792,   // 037c9330
 		236: 58495792,   // 037c9330
 		235: 58495792,   // 037c9330
 		234: 58495792,   // 037c9330
@@ -5499,6 +5552,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaDocument: {
+		237: -1468646731, // a8763ab5
 		236: -1468646731, // a8763ab5
 		235: -1468646731, // a8763ab5
 		234: -1468646731, // a8763ab5
@@ -5600,6 +5654,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaVenue: {
+		237: -1052959727, // c13d1c11
 		236: -1052959727, // c13d1c11
 		235: -1052959727, // c13d1c11
 		234: -1052959727, // c13d1c11
@@ -5701,6 +5756,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaPhotoExternal: {
+		237: -440664550, // e5bbfe1a
 		236: -440664550, // e5bbfe1a
 		235: -440664550, // e5bbfe1a
 		234: -440664550, // e5bbfe1a
@@ -5802,6 +5858,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaDocumentExternal: {
+		237: 2006319353, // 779600f9
 		236: 2006319353, // 779600f9
 		235: 2006319353, // 779600f9
 		234: 2006319353, // 779600f9
@@ -5903,6 +5960,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaGame: {
+		237: -750828557, // d33f43f3
 		236: -750828557, // d33f43f3
 		235: -750828557, // d33f43f3
 		234: -750828557, // d33f43f3
@@ -6004,6 +6062,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaInvoice: {
+		237: 1080028941,  // 405fef0d
 		236: 1080028941,  // 405fef0d
 		235: 1080028941,  // 405fef0d
 		234: 1080028941,  // 405fef0d
@@ -6105,6 +6164,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaGeoLive: {
+		237: -1759532989, // 971fa843
 		236: -1759532989, // 971fa843
 		235: -1759532989, // 971fa843
 		234: -1759532989, // 971fa843
@@ -6206,6 +6266,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaPoll: {
+		237: -2009448184, // 883a4108
 		236: -2009448184, // 883a4108
 		235: -2009448184, // 883a4108
 		234: -2009448184, // 883a4108
@@ -6307,6 +6368,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaDice: {
+		237: -428884101, // e66fbf7b
 		236: -428884101, // e66fbf7b
 		235: -428884101, // e66fbf7b
 		234: -428884101, // e66fbf7b
@@ -6408,6 +6470,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaStory: {
+		237: -1979852936, // 89fdd778
 		236: -1979852936, // 89fdd778
 		235: -1979852936, // 89fdd778
 		234: -1979852936, // 89fdd778
@@ -6488,6 +6551,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaWebPage: {
+		237: -1038383031, // c21b8849
 		236: -1038383031, // c21b8849
 		235: -1038383031, // c21b8849
 		234: -1038383031, // c21b8849
@@ -6562,6 +6626,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaPaidMedia: {
+		237: -1005571194, // c4103386
 		236: -1005571194, // c4103386
 		235: -1005571194, // c4103386
 		234: -1005571194, // c4103386
@@ -6619,6 +6684,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaTodo: {
+		237: -1614454818, // 9fc55fde
 		236: -1614454818, // 9fc55fde
 		235: -1614454818, // 9fc55fde
 		234: -1614454818, // 9fc55fde
@@ -6654,6 +6720,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaStakeDice: {
+		237: -207018934, // f3a9244a
 		236: -207018934, // f3a9244a
 		235: -207018934, // f3a9244a
 		234: -207018934, // f3a9244a
@@ -6673,6 +6740,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChatPhotoEmpty: {
+		237: 480546647, // 1ca48f57
 		236: 480546647, // 1ca48f57
 		235: 480546647, // 1ca48f57
 		234: 480546647, // 1ca48f57
@@ -6774,6 +6842,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChatUploadedPhoto: {
+		237: -1110593856, // bdcdaec0
 		236: -1110593856, // bdcdaec0
 		235: -1110593856, // bdcdaec0
 		234: -1110593856, // bdcdaec0
@@ -6875,6 +6944,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChatPhoto: {
+		237: -1991004873, // 8953ad37
 		236: -1991004873, // 8953ad37
 		235: -1991004873, // 8953ad37
 		234: -1991004873, // 8953ad37
@@ -6976,6 +7046,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputGeoPointEmpty: {
+		237: -457104426, // e4c123d6
 		236: -457104426, // e4c123d6
 		235: -457104426, // e4c123d6
 		234: -457104426, // e4c123d6
@@ -7077,6 +7148,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputGeoPoint: {
+		237: 1210199983, // 48222faf
 		236: 1210199983, // 48222faf
 		235: 1210199983, // 48222faf
 		234: 1210199983, // 48222faf
@@ -7178,6 +7250,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPhotoEmpty: {
+		237: 483901197, // 1cd7bf0d
 		236: 483901197, // 1cd7bf0d
 		235: 483901197, // 1cd7bf0d
 		234: 483901197, // 1cd7bf0d
@@ -7279,6 +7352,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPhoto: {
+		237: 1001634122, // 3bb3b94a
 		236: 1001634122, // 3bb3b94a
 		235: 1001634122, // 3bb3b94a
 		234: 1001634122, // 3bb3b94a
@@ -7380,6 +7454,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputFileLocation: {
+		237: -539317279, // dfdaabe1
 		236: -539317279, // dfdaabe1
 		235: -539317279, // dfdaabe1
 		234: -539317279, // dfdaabe1
@@ -7481,6 +7556,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputEncryptedFileLocation: {
+		237: -182231723, // f5235d55
 		236: -182231723, // f5235d55
 		235: -182231723, // f5235d55
 		234: -182231723, // f5235d55
@@ -7582,6 +7658,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputDocumentFileLocation: {
+		237: -1160743548, // bad07584
 		236: -1160743548, // bad07584
 		235: -1160743548, // bad07584
 		234: -1160743548, // bad07584
@@ -7683,6 +7760,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSecureFileLocation: {
+		237: -876089816, // cbc7ee28
 		236: -876089816, // cbc7ee28
 		235: -876089816, // cbc7ee28
 		234: -876089816, // cbc7ee28
@@ -7784,6 +7862,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputTakeoutFileLocation: {
+		237: 700340377, // 29be5899
 		236: 700340377, // 29be5899
 		235: 700340377, // 29be5899
 		234: 700340377, // 29be5899
@@ -7885,6 +7964,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPhotoFileLocation: {
+		237: 1075322878, // 40181ffe
 		236: 1075322878, // 40181ffe
 		235: 1075322878, // 40181ffe
 		234: 1075322878, // 40181ffe
@@ -7986,6 +8066,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPhotoLegacyFileLocation: {
+		237: -667654413, // d83466f3
 		236: -667654413, // d83466f3
 		235: -667654413, // d83466f3
 		234: -667654413, // d83466f3
@@ -8087,6 +8168,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerPhotoFileLocation: {
+		237: 925204121, // 37257e99
 		236: 925204121, // 37257e99
 		235: 925204121, // 37257e99
 		234: 925204121, // 37257e99
@@ -8188,6 +8270,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetThumb: {
+		237: -1652231205, // 9d84f3db
 		236: -1652231205, // 9d84f3db
 		235: -1652231205, // 9d84f3db
 		234: -1652231205, // 9d84f3db
@@ -8289,6 +8372,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputGroupCallStream: {
+		237: 93890858, // 0598a92a
 		236: 93890858, // 0598a92a
 		235: 93890858, // 0598a92a
 		234: 93890858, // 0598a92a
@@ -8390,6 +8474,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerUser: {
+		237: 1498486562, // 59511722
 		236: 1498486562, // 59511722
 		235: 1498486562, // 59511722
 		234: 1498486562, // 59511722
@@ -8491,6 +8576,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerChat: {
+		237: 918946202, // 36c6019a
 		236: 918946202, // 36c6019a
 		235: 918946202, // 36c6019a
 		234: 918946202, // 36c6019a
@@ -8592,6 +8678,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerChannel: {
+		237: -1566230754, // a2a5371e
 		236: -1566230754, // a2a5371e
 		235: -1566230754, // a2a5371e
 		234: -1566230754, // a2a5371e
@@ -8693,6 +8780,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_fileUnknown: {
+		237: -1432995067, // aa963b05
 		236: -1432995067, // aa963b05
 		235: -1432995067, // aa963b05
 		234: -1432995067, // aa963b05
@@ -8794,6 +8882,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_filePartial: {
+		237: 1086091090, // 40bc6f52
 		236: 1086091090, // 40bc6f52
 		235: 1086091090, // 40bc6f52
 		234: 1086091090, // 40bc6f52
@@ -8895,6 +8984,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_fileJpeg: {
+		237: 8322574, // 007efe0e
 		236: 8322574, // 007efe0e
 		235: 8322574, // 007efe0e
 		234: 8322574, // 007efe0e
@@ -8996,6 +9086,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_fileGif: {
+		237: -891180321, // cae1aadf
 		236: -891180321, // cae1aadf
 		235: -891180321, // cae1aadf
 		234: -891180321, // cae1aadf
@@ -9097,6 +9188,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_filePng: {
+		237: 172975040, // 0a4f63c0
 		236: 172975040, // 0a4f63c0
 		235: 172975040, // 0a4f63c0
 		234: 172975040, // 0a4f63c0
@@ -9198,6 +9290,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_filePdf: {
+		237: -1373745011, // ae1e508d
 		236: -1373745011, // ae1e508d
 		235: -1373745011, // ae1e508d
 		234: -1373745011, // ae1e508d
@@ -9299,6 +9392,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_fileMp3: {
+		237: 1384777335, // 528a0677
 		236: 1384777335, // 528a0677
 		235: 1384777335, // 528a0677
 		234: 1384777335, // 528a0677
@@ -9400,6 +9494,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_fileMov: {
+		237: 1258941372, // 4b09ebbc
 		236: 1258941372, // 4b09ebbc
 		235: 1258941372, // 4b09ebbc
 		234: 1258941372, // 4b09ebbc
@@ -9501,6 +9596,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_fileMp4: {
+		237: -1278304028, // b3cea0e4
 		236: -1278304028, // b3cea0e4
 		235: -1278304028, // b3cea0e4
 		234: -1278304028, // b3cea0e4
@@ -9602,6 +9698,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storage_fileWebp: {
+		237: 276907596, // 1081464c
 		236: 276907596, // 1081464c
 		235: 276907596, // 1081464c
 		234: 276907596, // 1081464c
@@ -9703,6 +9800,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userEmpty: {
+		237: -742634630, // d3bc4b7a
 		236: -742634630, // d3bc4b7a
 		235: -742634630, // d3bc4b7a
 		234: -742634630, // d3bc4b7a
@@ -9804,6 +9902,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_user: {
+		237: -1313289085, // b1b8cc83
 		236: -1313289085, // b1b8cc83
 		235: -1313289085, // b1b8cc83
 		234: -1313289085, // b1b8cc83
@@ -9905,6 +10004,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userProfilePhotoEmpty: {
+		237: 1326562017, // 4f11bae1
 		236: 1326562017, // 4f11bae1
 		235: 1326562017, // 4f11bae1
 		234: 1326562017, // 4f11bae1
@@ -10006,6 +10106,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userProfilePhoto: {
+		237: -2100168954, // 82d1f706
 		236: -2100168954, // 82d1f706
 		235: -2100168954, // 82d1f706
 		234: -2100168954, // 82d1f706
@@ -10107,6 +10208,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userStatusEmpty: {
+		237: 164646985, // 09d05049
 		236: 164646985, // 09d05049
 		235: 164646985, // 09d05049
 		234: 164646985, // 09d05049
@@ -10208,6 +10310,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userStatusOnline: {
+		237: -306628279, // edb93949
 		236: -306628279, // edb93949
 		235: -306628279, // edb93949
 		234: -306628279, // edb93949
@@ -10309,6 +10412,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userStatusOffline: {
+		237: 9203775, // 008c703f
 		236: 9203775, // 008c703f
 		235: 9203775, // 008c703f
 		234: 9203775, // 008c703f
@@ -10410,6 +10514,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userStatusRecently: {
+		237: 2065268168, // 7b197dc8
 		236: 2065268168, // 7b197dc8
 		235: 2065268168, // 7b197dc8
 		234: 2065268168, // 7b197dc8
@@ -10511,6 +10616,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userStatusLastWeek: {
+		237: 1410997530, // 541a1d1a
 		236: 1410997530, // 541a1d1a
 		235: 1410997530, // 541a1d1a
 		234: 1410997530, // 541a1d1a
@@ -10612,6 +10718,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userStatusLastMonth: {
+		237: 1703516023, // 65899777
 		236: 1703516023, // 65899777
 		235: 1703516023, // 65899777
 		234: 1703516023, // 65899777
@@ -10713,6 +10820,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatEmpty: {
+		237: 693512293, // 29562865
 		236: 693512293, // 29562865
 		235: 693512293, // 29562865
 		234: 693512293, // 29562865
@@ -10814,6 +10922,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chat: {
+		237: 1103884886, // 41cbf256
 		236: 1103884886, // 41cbf256
 		235: 1103884886, // 41cbf256
 		234: 1103884886, // 41cbf256
@@ -10915,6 +11024,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatForbidden: {
+		237: 1704108455, // 6592a1a7
 		236: 1704108455, // 6592a1a7
 		235: 1704108455, // 6592a1a7
 		234: 1704108455, // 6592a1a7
@@ -11016,6 +11126,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channel: {
+		237: 2060538432,  // 7ad15240
 		236: 2060538432,  // 7ad15240
 		235: 2060538432,  // 7ad15240
 		234: 2060538432,  // 7ad15240
@@ -11117,6 +11228,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelForbidden: {
+		237: 399807445, // 17d493d5
 		236: 399807445, // 17d493d5
 		235: 399807445, // 17d493d5
 		234: 399807445, // 17d493d5
@@ -11218,6 +11330,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communityForbidden: {
+		237: -46343496, // fd3cdab8
 		236: -46343496, // fd3cdab8
 		235: -46343496, // fd3cdab8
 		234: -46343496, // fd3cdab8
@@ -11230,6 +11343,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_community: {
+		237: 1710221652, // 65efe954
 		236: 1710221652, // 65efe954
 		235: 1710221652, // 65efe954
 		234: 1710221652, // 65efe954
@@ -11242,6 +11356,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatFull: {
+		237: 640893467,  // 2633421b
 		236: 640893467,  // 2633421b
 		235: 640893467,  // 2633421b
 		234: 640893467,  // 2633421b
@@ -11343,6 +11458,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelFull: {
+		237: -993731264,  // c4c4dd40
 		236: -993731264,  // c4c4dd40
 		235: -993731264,  // c4c4dd40
 		234: -993731264,  // c4c4dd40
@@ -11444,6 +11560,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communityFull: {
+		237: 1885799163, // 706702fb
 		236: 1885799163, // 706702fb
 		235: 1885799163, // 706702fb
 		234: 1885799163, // 706702fb
@@ -11456,6 +11573,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatParticipant: {
+		237: 954703838,   // 38e79fde
 		236: 954703838,   // 38e79fde
 		235: 954703838,   // 38e79fde
 		234: 954703838,   // 38e79fde
@@ -11557,6 +11675,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatParticipantCreator: {
+		237: -503814216, // e1f867b8
 		236: -503814216, // e1f867b8
 		235: -503814216, // e1f867b8
 		234: -503814216, // e1f867b8
@@ -11658,6 +11777,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatParticipantAdmin: {
+		237: 56677842,    // 0360d5d2
 		236: 56677842,    // 0360d5d2
 		235: 56677842,    // 0360d5d2
 		234: 56677842,    // 0360d5d2
@@ -11759,6 +11879,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatParticipantsForbidden: {
+		237: -2023500831, // 8763d3e1
 		236: -2023500831, // 8763d3e1
 		235: -2023500831, // 8763d3e1
 		234: -2023500831, // 8763d3e1
@@ -11860,6 +11981,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatParticipants: {
+		237: 1018991608, // 3cbc93f8
 		236: 1018991608, // 3cbc93f8
 		235: 1018991608, // 3cbc93f8
 		234: 1018991608, // 3cbc93f8
@@ -11961,6 +12083,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatPhotoEmpty: {
+		237: 935395612, // 37c1011c
 		236: 935395612, // 37c1011c
 		235: 935395612, // 37c1011c
 		234: 935395612, // 37c1011c
@@ -12062,6 +12185,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatPhoto: {
+		237: 476978193, // 1c6e1c11
 		236: 476978193, // 1c6e1c11
 		235: 476978193, // 1c6e1c11
 		234: 476978193, // 1c6e1c11
@@ -12163,6 +12287,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEmpty: {
+		237: -1868117372, // 90a6ca84
 		236: -1868117372, // 90a6ca84
 		235: -1868117372, // 90a6ca84
 		234: -1868117372, // 90a6ca84
@@ -12264,6 +12389,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_message: {
+		237: 1979759059,  // 7600b9d3
 		236: 1979759059,  // 7600b9d3
 		235: 1979759059,  // 7600b9d3
 		234: 1979759059,  // 7600b9d3
@@ -12365,6 +12491,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageService: {
+		237: 2055212554, // 7a800e0a
 		236: 2055212554, // 7a800e0a
 		235: 2055212554, // 7a800e0a
 		234: 2055212554, // 7a800e0a
@@ -12466,6 +12593,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaEmpty: {
+		237: 1038967584, // 3ded6320
 		236: 1038967584, // 3ded6320
 		235: 1038967584, // 3ded6320
 		234: 1038967584, // 3ded6320
@@ -12567,6 +12695,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaPhoto: {
+		237: -501814429, // e216eb63
 		236: -501814429, // e216eb63
 		235: -501814429, // e216eb63
 		234: -501814429, // e216eb63
@@ -12668,6 +12797,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaGeo: {
+		237: 1457575028, // 56e0d474
 		236: 1457575028, // 56e0d474
 		235: 1457575028, // 56e0d474
 		234: 1457575028, // 56e0d474
@@ -12769,6 +12899,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaContact: {
+		237: 1882335561, // 70322949
 		236: 1882335561, // 70322949
 		235: 1882335561, // 70322949
 		234: 1882335561, // 70322949
@@ -12870,6 +13001,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaUnsupported: {
+		237: -1618676578, // 9f84f49e
 		236: -1618676578, // 9f84f49e
 		235: -1618676578, // 9f84f49e
 		234: -1618676578, // 9f84f49e
@@ -12971,6 +13103,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaDocument: {
+		237: 1389939929,  // 52d8ccd9
 		236: 1389939929,  // 52d8ccd9
 		235: 1389939929,  // 52d8ccd9
 		234: 1389939929,  // 52d8ccd9
@@ -13072,6 +13205,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaWebPage: {
+		237: -571405253,  // ddf10c3b
 		236: -571405253,  // ddf10c3b
 		235: -571405253,  // ddf10c3b
 		234: -571405253,  // ddf10c3b
@@ -13173,6 +13307,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaVenue: {
+		237: 784356159, // 2ec0533f
 		236: 784356159, // 2ec0533f
 		235: 784356159, // 2ec0533f
 		234: 784356159, // 2ec0533f
@@ -13274,6 +13409,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaGame: {
+		237: -38694904, // fdb19008
 		236: -38694904, // fdb19008
 		235: -38694904, // fdb19008
 		234: -38694904, // fdb19008
@@ -13375,6 +13511,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaInvoice: {
+		237: -156940077,  // f6a548d3
 		236: -156940077,  // f6a548d3
 		235: -156940077,  // f6a548d3
 		234: -156940077,  // f6a548d3
@@ -13476,6 +13613,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaGeoLive: {
+		237: -1186937242, // b940c666
 		236: -1186937242, // b940c666
 		235: -1186937242, // b940c666
 		234: -1186937242, // b940c666
@@ -13577,6 +13715,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaPoll: {
+		237: 2000637542, // 773f4e66
 		236: 2000637542, // 773f4e66
 		235: 2000637542, // 773f4e66
 		234: 2000637542, // 773f4e66
@@ -13678,6 +13817,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaDice: {
+		237: 147581959,  // 08cbec07
 		236: 147581959,  // 08cbec07
 		235: 147581959,  // 08cbec07
 		234: 147581959,  // 08cbec07
@@ -13779,6 +13919,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaStory: {
+		237: 1758159491, // 68cb6283
 		236: 1758159491, // 68cb6283
 		235: 1758159491, // 68cb6283
 		234: 1758159491, // 68cb6283
@@ -13859,6 +14000,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaGiveaway: {
+		237: -1442366485, // aa073beb
 		236: -1442366485, // aa073beb
 		235: -1442366485, // aa073beb
 		234: -1442366485, // aa073beb
@@ -13933,6 +14075,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaGiveawayResults: {
+		237: -827703647, // ceaa3ea1
 		236: -827703647, // ceaa3ea1
 		235: -827703647, // ceaa3ea1
 		234: -827703647, // ceaa3ea1
@@ -14005,6 +14148,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaPaidMedia: {
+		237: -1467669359, // a8852491
 		236: -1467669359, // a8852491
 		235: -1467669359, // a8852491
 		234: -1467669359, // a8852491
@@ -14062,6 +14206,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaToDo: {
+		237: -1974226924, // 8a53b014
 		236: -1974226924, // 8a53b014
 		235: -1974226924, // 8a53b014
 		234: -1974226924, // 8a53b014
@@ -14097,6 +14242,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageMediaVideoStream: {
+		237: -899896439, // ca5cab89
 		236: -899896439, // ca5cab89
 		235: -899896439, // ca5cab89
 		234: -899896439, // ca5cab89
@@ -14120,6 +14266,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionEmpty: {
+		237: -1230047312, // b6aef7b0
 		236: -1230047312, // b6aef7b0
 		235: -1230047312, // b6aef7b0
 		234: -1230047312, // b6aef7b0
@@ -14221,6 +14368,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatCreate: {
+		237: -1119368275, // bd47cbad
 		236: -1119368275, // bd47cbad
 		235: -1119368275, // bd47cbad
 		234: -1119368275, // bd47cbad
@@ -14322,6 +14470,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatEditTitle: {
+		237: -1247687078, // b5a1ce5a
 		236: -1247687078, // b5a1ce5a
 		235: -1247687078, // b5a1ce5a
 		234: -1247687078, // b5a1ce5a
@@ -14423,6 +14572,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatEditPhoto: {
+		237: 2144015272, // 7fcb13a8
 		236: 2144015272, // 7fcb13a8
 		235: 2144015272, // 7fcb13a8
 		234: 2144015272, // 7fcb13a8
@@ -14524,6 +14674,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatDeletePhoto: {
+		237: -1780220945, // 95e3fbef
 		236: -1780220945, // 95e3fbef
 		235: -1780220945, // 95e3fbef
 		234: -1780220945, // 95e3fbef
@@ -14625,6 +14776,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatAddUser: {
+		237: 365886720, // 15cefd00
 		236: 365886720, // 15cefd00
 		235: 365886720, // 15cefd00
 		234: 365886720, // 15cefd00
@@ -14726,6 +14878,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatDeleteUser: {
+		237: -1539362612, // a43f30cc
 		236: -1539362612, // a43f30cc
 		235: -1539362612, // a43f30cc
 		234: -1539362612, // a43f30cc
@@ -14827,6 +14980,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatJoinedByLink: {
+		237: 51520707, // 031224c3
 		236: 51520707, // 031224c3
 		235: 51520707, // 031224c3
 		234: 51520707, // 031224c3
@@ -14928,6 +15082,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChannelCreate: {
+		237: -1781355374, // 95d2ac92
 		236: -1781355374, // 95d2ac92
 		235: -1781355374, // 95d2ac92
 		234: -1781355374, // 95d2ac92
@@ -15029,6 +15184,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatMigrateTo: {
+		237: -519864430, // e1037f92
 		236: -519864430, // e1037f92
 		235: -519864430, // e1037f92
 		234: -519864430, // e1037f92
@@ -15130,6 +15286,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChannelMigrateFrom: {
+		237: -365344535, // ea3948e9
 		236: -365344535, // ea3948e9
 		235: -365344535, // ea3948e9
 		234: -365344535, // ea3948e9
@@ -15231,6 +15388,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPinMessage: {
+		237: -1799538451, // 94bd38ed
 		236: -1799538451, // 94bd38ed
 		235: -1799538451, // 94bd38ed
 		234: -1799538451, // 94bd38ed
@@ -15332,6 +15490,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionHistoryClear: {
+		237: -1615153660, // 9fbab604
 		236: -1615153660, // 9fbab604
 		235: -1615153660, // 9fbab604
 		234: -1615153660, // 9fbab604
@@ -15433,6 +15592,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGameScore: {
+		237: -1834538890, // 92a72876
 		236: -1834538890, // 92a72876
 		235: -1834538890, // 92a72876
 		234: -1834538890, // 92a72876
@@ -15534,6 +15694,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPaymentSentMe: {
+		237: -6288180,    // ffa00ccc
 		236: -6288180,    // ffa00ccc
 		235: -6288180,    // ffa00ccc
 		234: -6288180,    // ffa00ccc
@@ -15635,6 +15796,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPaymentSent: {
+		237: -970673810,  // c624b16e
 		236: -970673810,  // c624b16e
 		235: -970673810,  // c624b16e
 		234: -970673810,  // c624b16e
@@ -15736,6 +15898,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPhoneCall: {
+		237: -2132731265, // 80e11a7f
 		236: -2132731265, // 80e11a7f
 		235: -2132731265, // 80e11a7f
 		234: -2132731265, // 80e11a7f
@@ -15837,6 +16000,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionScreenshotTaken: {
+		237: 1200788123, // 4792929b
 		236: 1200788123, // 4792929b
 		235: 1200788123, // 4792929b
 		234: 1200788123, // 4792929b
@@ -15938,6 +16102,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionCustomAction: {
+		237: -85549226, // fae69f56
 		236: -85549226, // fae69f56
 		235: -85549226, // fae69f56
 		234: -85549226, // fae69f56
@@ -16039,6 +16204,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionBotAllowed: {
+		237: -988359047,  // c516d679
 		236: -988359047,  // c516d679
 		235: -988359047,  // c516d679
 		234: -988359047,  // c516d679
@@ -16140,6 +16306,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSecureValuesSentMe: {
+		237: 455635795, // 1b287353
 		236: 455635795, // 1b287353
 		235: 455635795, // 1b287353
 		234: 455635795, // 1b287353
@@ -16241,6 +16408,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSecureValuesSent: {
+		237: -648257196, // d95c6154
 		236: -648257196, // d95c6154
 		235: -648257196, // d95c6154
 		234: -648257196, // d95c6154
@@ -16342,6 +16510,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionContactSignUp: {
+		237: -202219658, // f3f25f76
 		236: -202219658, // f3f25f76
 		235: -202219658, // f3f25f76
 		234: -202219658, // f3f25f76
@@ -16443,6 +16612,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGeoProximityReached: {
+		237: -1730095465, // 98e0d697
 		236: -1730095465, // 98e0d697
 		235: -1730095465, // 98e0d697
 		234: -1730095465, // 98e0d697
@@ -16544,6 +16714,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGroupCall: {
+		237: 2047704898, // 7a0d7f42
 		236: 2047704898, // 7a0d7f42
 		235: 2047704898, // 7a0d7f42
 		234: 2047704898, // 7a0d7f42
@@ -16645,6 +16816,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionInviteToGroupCall: {
+		237: 1345295095, // 502f92f7
 		236: 1345295095, // 502f92f7
 		235: 1345295095, // 502f92f7
 		234: 1345295095, // 502f92f7
@@ -16746,6 +16918,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSetMessagesTTL: {
+		237: 1007897979,  // 3c134d7b
 		236: 1007897979,  // 3c134d7b
 		235: 1007897979,  // 3c134d7b
 		234: 1007897979,  // 3c134d7b
@@ -16847,6 +17020,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGroupCallScheduled: {
+		237: -1281329567, // b3a07661
 		236: -1281329567, // b3a07661
 		235: -1281329567, // b3a07661
 		234: -1281329567, // b3a07661
@@ -16948,6 +17122,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSetChatTheme: {
+		237: -1189364422, // b91bbd3a
 		236: -1189364422, // b91bbd3a
 		235: -1189364422, // b91bbd3a
 		234: -1189364422, // b91bbd3a
@@ -17049,6 +17224,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatJoinedByRequest: {
+		237: -339958837, // ebbca3cb
 		236: -339958837, // ebbca3cb
 		235: -339958837, // ebbca3cb
 		234: -339958837, // ebbca3cb
@@ -17150,6 +17326,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionWebViewDataSentMe: {
+		237: 1205698681, // 47dd8079
 		236: 1205698681, // 47dd8079
 		235: 1205698681, // 47dd8079
 		234: 1205698681, // 47dd8079
@@ -17250,6 +17427,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionWebViewDataSent: {
+		237: -1262252875, // b4c38cb5
 		236: -1262252875, // b4c38cb5
 		235: -1262252875, // b4c38cb5
 		234: -1262252875, // b4c38cb5
@@ -17350,6 +17528,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGiftPremium: {
+		237: 1223234306,  // 48e91302
 		236: 1223234306,  // 48e91302
 		235: 1223234306,  // 48e91302
 		234: 1223234306,  // 48e91302
@@ -17446,6 +17625,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionTopicCreate: {
+		237: 228168278, // 0d999256
 		236: 228168278, // 0d999256
 		235: 228168278, // 0d999256
 		234: 228168278, // 0d999256
@@ -17538,6 +17718,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionTopicEdit: {
+		237: -1064024032, // c0944820
 		236: -1064024032, // c0944820
 		235: -1064024032, // c0944820
 		234: -1064024032, // c0944820
@@ -17630,6 +17811,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSuggestProfilePhoto: {
+		237: 1474192222, // 57de635e
 		236: 1474192222, // 57de635e
 		235: 1474192222, // 57de635e
 		234: 1474192222, // 57de635e
@@ -17719,6 +17901,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionRequestedPeer: {
+		237: 827428507, // 31518e9b
 		236: 827428507, // 31518e9b
 		235: 827428507, // 31518e9b
 		234: 827428507, // 31518e9b
@@ -17807,6 +17990,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSetChatWallPaper: {
+		237: 1348510708,  // 5060a3f4
 		236: 1348510708,  // 5060a3f4
 		235: 1348510708,  // 5060a3f4
 		234: 1348510708,  // 5060a3f4
@@ -17889,6 +18073,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGiftCode: {
+		237: 834962247,  // 31c48347
 		236: 834962247,  // 31c48347
 		235: 834962247,  // 31c48347
 		234: 834962247,  // 31c48347
@@ -17963,6 +18148,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGiveawayLaunch: {
+		237: -1475391004, // a80f51e4
 		236: -1475391004, // a80f51e4
 		235: -1475391004, // a80f51e4
 		234: -1475391004, // a80f51e4
@@ -18037,6 +18223,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGiveawayResults: {
+		237: -2015170219, // 87e2f155
 		236: -2015170219, // 87e2f155
 		235: -2015170219, // 87e2f155
 		234: -2015170219, // 87e2f155
@@ -18110,6 +18297,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionBoostApply: {
+		237: -872240531, // cc02aa6d
 		236: -872240531, // cc02aa6d
 		235: -872240531, // cc02aa6d
 		234: -872240531, // cc02aa6d
@@ -18176,6 +18364,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionRequestedPeerSentMe: {
+		237: -1816979384, // 93b31848
 		236: -1816979384, // 93b31848
 		235: -1816979384, // 93b31848
 		234: -1816979384, // 93b31848
@@ -18239,6 +18428,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPaymentRefunded: {
+		237: 1102307842, // 41b3e202
 		236: 1102307842, // 41b3e202
 		235: 1102307842, // 41b3e202
 		234: 1102307842, // 41b3e202
@@ -18295,6 +18485,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGiftStars: {
+		237: 1171632161, // 45d5b021
 		236: 1171632161, // 45d5b021
 		235: 1171632161, // 45d5b021
 		234: 1171632161, // 45d5b021
@@ -18350,6 +18541,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPrizeStars: {
+		237: -1341372510, // b00c47a2
 		236: -1341372510, // b00c47a2
 		235: -1341372510, // b00c47a2
 		234: -1341372510, // b00c47a2
@@ -18403,6 +18595,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionStarGift: {
+		237: -366202413,  // ea2c31d3
 		236: -366202413,  // ea2c31d3
 		235: -366202413,  // ea2c31d3
 		234: -366202413,  // ea2c31d3
@@ -18454,6 +18647,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionStarGiftUnique: {
+		237: 2115768711,  // 7e1c1187
 		236: 2115768711,  // 7e1c1187
 		235: 2115768711,  // 7e1c1187
 		234: 2115768711,  // 7e1c1187
@@ -18498,6 +18692,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPaidMessagesRefunded: {
+		237: -1407246387, // ac1f1fcd
 		236: -1407246387, // ac1f1fcd
 		235: -1407246387, // ac1f1fcd
 		234: -1407246387, // ac1f1fcd
@@ -18537,6 +18732,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPaidMessagesPrice: {
+		237: -2068281992, // 84b88578
 		236: -2068281992, // 84b88578
 		235: -2068281992, // 84b88578
 		234: -2068281992, // 84b88578
@@ -18576,6 +18772,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionConferenceCall: {
+		237: 805187450, // 2ffe2f7a
 		236: 805187450, // 2ffe2f7a
 		235: 805187450, // 2ffe2f7a
 		234: 805187450, // 2ffe2f7a
@@ -18614,6 +18811,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionTodoCompletions: {
+		237: -864265079, // cc7c5c89
 		236: -864265079, // cc7c5c89
 		235: -864265079, // cc7c5c89
 		234: -864265079, // cc7c5c89
@@ -18649,6 +18847,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionTodoAppendTasks: {
+		237: -940721021, // c7edbc83
 		236: -940721021, // c7edbc83
 		235: -940721021, // c7edbc83
 		234: -940721021, // c7edbc83
@@ -18684,6 +18883,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSuggestedPostApproval: {
+		237: -293988970, // ee7a1596
 		236: -293988970, // ee7a1596
 		235: -293988970, // ee7a1596
 		234: -293988970, // ee7a1596
@@ -18718,6 +18918,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSuggestedPostSuccess: {
+		237: -1780625559, // 95ddcf69
 		236: -1780625559, // 95ddcf69
 		235: -1780625559, // 95ddcf69
 		234: -1780625559, // 95ddcf69
@@ -18752,6 +18953,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSuggestedPostRefund: {
+		237: 1777932024, // 69f916f8
 		236: 1777932024, // 69f916f8
 		235: 1777932024, // 69f916f8
 		234: 1777932024, // 69f916f8
@@ -18786,6 +18988,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGiftTon: {
+		237: -1465661799, // a8a3c699
 		236: -1465661799, // a8a3c699
 		235: -1465661799, // a8a3c699
 		234: -1465661799, // a8a3c699
@@ -18820,6 +19023,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionSuggestBirthday: {
+		237: 747579941, // 2c8f2a25
 		236: 747579941, // 2c8f2a25
 		235: 747579941, // 2c8f2a25
 		234: 747579941, // 2c8f2a25
@@ -18844,6 +19048,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionStarGiftPurchaseOffer: {
+		237: 2000845012, // 774278d4
 		236: 2000845012, // 774278d4
 		235: 2000845012, // 774278d4
 		234: 2000845012, // 774278d4
@@ -18864,6 +19069,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionStarGiftPurchaseOfferDeclined: {
+		237: 1940760427, // 73ada76b
 		236: 1940760427, // 73ada76b
 		235: 1940760427, // 73ada76b
 		234: 1940760427, // 73ada76b
@@ -18884,6 +19090,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionNewCreatorPending: {
+		237: -1333866363, // b07ed085
 		236: -1333866363, // b07ed085
 		235: -1333866363, // b07ed085
 		234: -1333866363, // b07ed085
@@ -18902,6 +19109,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChangeCreator: {
+		237: -511160261, // e188503b
 		236: -511160261, // e188503b
 		235: -511160261, // e188503b
 		234: -511160261, // e188503b
@@ -18920,6 +19128,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionNoForwardsToggle: {
+		237: -1082301070, // bf7d6572
 		236: -1082301070, // bf7d6572
 		235: -1082301070, // bf7d6572
 		234: -1082301070, // bf7d6572
@@ -18937,6 +19146,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionNoForwardsRequest: {
+		237: 1042781114, // 3e2793ba
 		236: 1042781114, // 3e2793ba
 		235: 1042781114, // 3e2793ba
 		234: 1042781114, // 3e2793ba
@@ -18954,6 +19164,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPollAppendAnswer: {
+		237: -1650340500, // 9da1cd6c
 		236: -1650340500, // 9da1cd6c
 		235: -1650340500, // 9da1cd6c
 		234: -1650340500, // 9da1cd6c
@@ -18970,6 +19181,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionPollDeleteAnswer: {
+		237: 966161628, // 399674dc
 		236: 966161628, // 399674dc
 		235: 966161628, // 399674dc
 		234: 966161628, // 399674dc
@@ -18986,6 +19198,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionManagedBotCreated: {
+		237: 375414334, // 16605e3e
 		236: 375414334, // 16605e3e
 		235: 375414334, // 16605e3e
 		234: 375414334, // 16605e3e
@@ -19002,6 +19215,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChangeCommunity: {
+		237: 1562426088, // 5d20bae8
 		236: 1562426088, // 5d20bae8
 		235: 1562426088, // 5d20bae8
 		234: 1562426088, // 5d20bae8
@@ -19014,6 +19228,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionChatJoinedViaCommunity: {
+		237: 1250688640, // 4a8bfe80
 		236: 1250688640, // 4a8bfe80
 		235: 1250688640, // 4a8bfe80
 		234: 1250688640, // 4a8bfe80
@@ -19025,6 +19240,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionGramTransfer: {
+		237: 888697961,   // 34f87469
 		236: 888697961,   // 34f87469
 		235: 888697961,   // 34f87469
 		234: 888697961,   // 34f87469
@@ -19035,6 +19251,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageActionWalletTonConnectRequest: {
+		237: 1773716671, // 69b8c4bf
 		236: 1773716671, // 69b8c4bf
 		235: 1773716671, // 69b8c4bf
 		234: 1773716671, // 69b8c4bf
@@ -19045,6 +19262,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialog: {
+		237: -58066957,   // fc89f7f3
 		236: -58066957,   // fc89f7f3
 		235: -58066957,   // fc89f7f3
 		234: -58066957,   // fc89f7f3
@@ -19146,6 +19364,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogFolder: {
+		237: 1908216652, // 71bd134c
 		236: 1908216652, // 71bd134c
 		235: 1908216652, // 71bd134c
 		234: 1908216652, // 71bd134c
@@ -19247,6 +19466,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogCommunity: {
+		237: -141948557, // f78a0973
 		236: -141948557, // f78a0973
 		235: -141948557, // f78a0973
 		234: -141948557, // f78a0973
@@ -19259,6 +19479,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photoEmpty: {
+		237: 590459437, // 2331b22d
 		236: 590459437, // 2331b22d
 		235: 590459437, // 2331b22d
 		234: 590459437, // 2331b22d
@@ -19360,6 +19581,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photo: {
+		237: -82216347, // fb197a65
 		236: -82216347, // fb197a65
 		235: -82216347, // fb197a65
 		234: -82216347, // fb197a65
@@ -19461,6 +19683,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photoSizeEmpty: {
+		237: 236446268, // 0e17e23c
 		236: 236446268, // 0e17e23c
 		235: 236446268, // 0e17e23c
 		234: 236446268, // 0e17e23c
@@ -19562,6 +19785,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photoSize: {
+		237: 1976012384, // 75c78e60
 		236: 1976012384, // 75c78e60
 		235: 1976012384, // 75c78e60
 		234: 1976012384, // 75c78e60
@@ -19663,6 +19887,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photoCachedSize: {
+		237: 35527382, // 021e1ad6
 		236: 35527382, // 021e1ad6
 		235: 35527382, // 021e1ad6
 		234: 35527382, // 021e1ad6
@@ -19764,6 +19989,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photoStrippedSize: {
+		237: -525288402, // e0b0bc2e
 		236: -525288402, // e0b0bc2e
 		235: -525288402, // e0b0bc2e
 		234: -525288402, // e0b0bc2e
@@ -19865,6 +20091,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photoSizeProgressive: {
+		237: -96535659, // fa3efb95
 		236: -96535659, // fa3efb95
 		235: -96535659, // fa3efb95
 		234: -96535659, // fa3efb95
@@ -19966,6 +20193,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photoPathSize: {
+		237: -668906175, // d8214d41
 		236: -668906175, // d8214d41
 		235: -668906175, // d8214d41
 		234: -668906175, // d8214d41
@@ -20067,6 +20295,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_geoPointEmpty: {
+		237: 286776671, // 1117dd5f
 		236: 286776671, // 1117dd5f
 		235: 286776671, // 1117dd5f
 		234: 286776671, // 1117dd5f
@@ -20168,6 +20397,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_geoPoint: {
+		237: -1297942941, // b2a2f663
 		236: -1297942941, // b2a2f663
 		235: -1297942941, // b2a2f663
 		234: -1297942941, // b2a2f663
@@ -20269,6 +20499,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCode: {
+		237: 1577067778, // 5e002502
 		236: 1577067778, // 5e002502
 		235: 1577067778, // 5e002502
 		234: 1577067778, // 5e002502
@@ -20370,6 +20601,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeSuccess: {
+		237: 596704836, // 2390fe44
 		236: 596704836, // 2390fe44
 		235: 596704836, // 2390fe44
 		234: 596704836, // 2390fe44
@@ -20458,6 +20690,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodePaymentRequired: {
+		237: -125665601, // f8827ebf
 		236: -125665601, // f8827ebf
 		235: -125665601, // f8827ebf
 		234: -125665601, // f8827ebf
@@ -20497,6 +20730,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_authorization: {
+		237: 782418132, // 2ea2c0d4
 		236: 782418132, // 2ea2c0d4
 		235: 782418132, // 2ea2c0d4
 		234: 782418132, // 2ea2c0d4
@@ -20598,6 +20832,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_authorizationSignUpRequired: {
+		237: 1148485274, // 44747e9a
 		236: 1148485274, // 44747e9a
 		235: 1148485274, // 44747e9a
 		234: 1148485274, // 44747e9a
@@ -20699,6 +20934,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_exportedAuthorization: {
+		237: -1271602504, // b434e2b8
 		236: -1271602504, // b434e2b8
 		235: -1271602504, // b434e2b8
 		234: -1271602504, // b434e2b8
@@ -20800,6 +21036,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputNotifyPeer: {
+		237: -1195615476, // b8bc5b0c
 		236: -1195615476, // b8bc5b0c
 		235: -1195615476, // b8bc5b0c
 		234: -1195615476, // b8bc5b0c
@@ -20901,6 +21138,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputNotifyUsers: {
+		237: 423314455, // 193b4417
 		236: 423314455, // 193b4417
 		235: 423314455, // 193b4417
 		234: 423314455, // 193b4417
@@ -21002,6 +21240,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputNotifyChats: {
+		237: 1251338318, // 4a95e84e
 		236: 1251338318, // 4a95e84e
 		235: 1251338318, // 4a95e84e
 		234: 1251338318, // 4a95e84e
@@ -21103,6 +21342,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputNotifyBroadcasts: {
+		237: -1311015810, // b1db7c7e
 		236: -1311015810, // b1db7c7e
 		235: -1311015810, // b1db7c7e
 		234: -1311015810, // b1db7c7e
@@ -21204,6 +21444,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputNotifyForumTopic: {
+		237: 1548122514, // 5c467992
 		236: 1548122514, // 5c467992
 		235: 1548122514, // 5c467992
 		234: 1548122514, // 5c467992
@@ -21296,6 +21537,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputNotifyCommunity: {
+		237: 666573532, // 27bb1adc
 		236: 666573532, // 27bb1adc
 		235: 666573532, // 27bb1adc
 		234: 666573532, // 27bb1adc
@@ -21308,6 +21550,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerNotifySettings: {
+		237: -892638494,  // cacb6ae2
 		236: -892638494,  // cacb6ae2
 		235: -892638494,  // cacb6ae2
 		234: -892638494,  // cacb6ae2
@@ -21409,6 +21652,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerNotifySettings: {
+		237: -1721619444, // 99622c0c
 		236: -1721619444, // 99622c0c
 		235: -1721619444, // 99622c0c
 		234: -1721619444, // 99622c0c
@@ -21510,6 +21754,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerSettings: {
+		237: 608290891,   // 2441c84b
 		236: 608290891,   // 2441c84b
 		235: 608290891,   // 2441c84b
 		234: 608290891,   // 2441c84b
@@ -21611,6 +21856,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallPaper: {
+		237: -1539849235, // a437c3ed
 		236: -1539849235, // a437c3ed
 		235: -1539849235, // a437c3ed
 		234: -1539849235, // a437c3ed
@@ -21712,6 +21958,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallPaperNoFile: {
+		237: -528465642, // e0804116
 		236: -528465642, // e0804116
 		235: -528465642, // e0804116
 		234: -528465642, // e0804116
@@ -21813,6 +22060,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonSpam: {
+		237: 1490799288, // 58dbcab8
 		236: 1490799288, // 58dbcab8
 		235: 1490799288, // 58dbcab8
 		234: 1490799288, // 58dbcab8
@@ -21914,6 +22162,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonViolence: {
+		237: 505595789, // 1e22c78d
 		236: 505595789, // 1e22c78d
 		235: 505595789, // 1e22c78d
 		234: 505595789, // 1e22c78d
@@ -22015,6 +22264,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonPornography: {
+		237: 777640226, // 2e59d922
 		236: 777640226, // 2e59d922
 		235: 777640226, // 2e59d922
 		234: 777640226, // 2e59d922
@@ -22116,6 +22366,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonChildAbuse: {
+		237: -1376497949, // adf44ee3
 		236: -1376497949, // adf44ee3
 		235: -1376497949, // adf44ee3
 		234: -1376497949, // adf44ee3
@@ -22217,6 +22468,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonOther: {
+		237: -1041980751, // c1e4a2b1
 		236: -1041980751, // c1e4a2b1
 		235: -1041980751, // c1e4a2b1
 		234: -1041980751, // c1e4a2b1
@@ -22318,6 +22570,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonCopyright: {
+		237: -1685456582, // 9b89f93a
 		236: -1685456582, // 9b89f93a
 		235: -1685456582, // 9b89f93a
 		234: -1685456582, // 9b89f93a
@@ -22419,6 +22672,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonGeoIrrelevant: {
+		237: -606798099, // dbd4feed
 		236: -606798099, // dbd4feed
 		235: -606798099, // dbd4feed
 		234: -606798099, // dbd4feed
@@ -22520,6 +22774,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonFake: {
+		237: -170010905, // f5ddd6e7
 		236: -170010905, // f5ddd6e7
 		235: -170010905, // f5ddd6e7
 		234: -170010905, // f5ddd6e7
@@ -22621,6 +22876,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonIllegalDrugs: {
+		237: 177124030, // 0a8eb2be
 		236: 177124030, // 0a8eb2be
 		235: 177124030, // 0a8eb2be
 		234: 177124030, // 0a8eb2be
@@ -22722,6 +22978,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReportReasonPersonalDetails: {
+		237: -1631091139, // 9ec7863d
 		236: -1631091139, // 9ec7863d
 		235: -1631091139, // 9ec7863d
 		234: -1631091139, // 9ec7863d
@@ -22823,6 +23080,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_userFull: {
+		237: 315061421,   // 12c774ad
 		236: 315061421,   // 12c774ad
 		235: 315061421,   // 12c774ad
 		234: -1190384899, // b90c2afd
@@ -22924,6 +23182,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contact: {
+		237: 341499403, // 145ade0b
 		236: 341499403, // 145ade0b
 		235: 341499403, // 145ade0b
 		234: 341499403, // 145ade0b
@@ -23025,6 +23284,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_importedContact: {
+		237: -1052885936, // c13e3c50
 		236: -1052885936, // c13e3c50
 		235: -1052885936, // c13e3c50
 		234: -1052885936, // c13e3c50
@@ -23126,6 +23386,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contactStatus: {
+		237: 383348795, // 16d9703b
 		236: 383348795, // 16d9703b
 		235: 383348795, // 16d9703b
 		234: 383348795, // 16d9703b
@@ -23227,6 +23488,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_contactsNotModified: {
+		237: -1219778094, // b74ba9d2
 		236: -1219778094, // b74ba9d2
 		235: -1219778094, // b74ba9d2
 		234: -1219778094, // b74ba9d2
@@ -23328,6 +23590,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_contacts: {
+		237: -353862078, // eae87e42
 		236: -353862078, // eae87e42
 		235: -353862078, // eae87e42
 		234: -353862078, // eae87e42
@@ -23429,6 +23692,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_importedContacts: {
+		237: 2010127419, // 77d01c3b
 		236: 2010127419, // 77d01c3b
 		235: 2010127419, // 77d01c3b
 		234: 2010127419, // 77d01c3b
@@ -23530,6 +23794,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_blocked: {
+		237: 182326673, // 0ade1591
 		236: 182326673, // 0ade1591
 		235: 182326673, // 0ade1591
 		234: 182326673, // 0ade1591
@@ -23631,6 +23896,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_blockedSlice: {
+		237: -513392236, // e1664194
 		236: -513392236, // e1664194
 		235: -513392236, // e1664194
 		234: -513392236, // e1664194
@@ -23732,6 +23998,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_dialogs: {
+		237: 771611027, // 2dfdd993
 		236: 771611027, // 2dfdd993
 		235: 771611027, // 2dfdd993
 		234: 771611027, // 2dfdd993
@@ -23833,6 +24100,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_dialogsSlice: {
+		237: -780898236, // d1747044
 		236: -780898236, // d1747044
 		235: -780898236, // d1747044
 		234: -780898236, // d1747044
@@ -23934,6 +24202,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_dialogsNotModified: {
+		237: -253500010, // f0e3e596
 		236: -253500010, // f0e3e596
 		235: -253500010, // f0e3e596
 		234: -253500010, // f0e3e596
@@ -24035,6 +24304,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_messages: {
+		237: 494135274,   // 1d73e7ea
 		236: 494135274,   // 1d73e7ea
 		235: 494135274,   // 1d73e7ea
 		234: 494135274,   // 1d73e7ea
@@ -24136,6 +24406,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_messagesSlice: {
+		237: 1595959062, // 5f206716
 		236: 1595959062, // 5f206716
 		235: 1595959062, // 5f206716
 		234: 1595959062, // 5f206716
@@ -24237,6 +24508,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_channelMessages: {
+		237: -948520370, // c776ba4e
 		236: -948520370, // c776ba4e
 		235: -948520370, // c776ba4e
 		234: -948520370, // c776ba4e
@@ -24338,6 +24610,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_messagesNotModified: {
+		237: 1951620897, // 74535f21
 		236: 1951620897, // 74535f21
 		235: 1951620897, // 74535f21
 		234: 1951620897, // 74535f21
@@ -24439,6 +24712,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_chats: {
+		237: 1694474197, // 64ff9fd5
 		236: 1694474197, // 64ff9fd5
 		235: 1694474197, // 64ff9fd5
 		234: 1694474197, // 64ff9fd5
@@ -24540,6 +24814,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_chatsSlice: {
+		237: -1663561404, // 9cd81144
 		236: -1663561404, // 9cd81144
 		235: -1663561404, // 9cd81144
 		234: -1663561404, // 9cd81144
@@ -24641,6 +24916,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_chatFull: {
+		237: -438840932, // e5d7d19c
 		236: -438840932, // e5d7d19c
 		235: -438840932, // e5d7d19c
 		234: -438840932, // e5d7d19c
@@ -24742,6 +25018,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_affectedHistory: {
+		237: -1269012015, // b45c69d1
 		236: -1269012015, // b45c69d1
 		235: -1269012015, // b45c69d1
 		234: -1269012015, // b45c69d1
@@ -24843,6 +25120,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterEmpty: {
+		237: 1474492012, // 57e2f66c
 		236: 1474492012, // 57e2f66c
 		235: 1474492012, // 57e2f66c
 		234: 1474492012, // 57e2f66c
@@ -24944,6 +25222,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterPhotos: {
+		237: -1777752804, // 9609a51c
 		236: -1777752804, // 9609a51c
 		235: -1777752804, // 9609a51c
 		234: -1777752804, // 9609a51c
@@ -25045,6 +25324,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterVideo: {
+		237: -1614803355, // 9fc00e65
 		236: -1614803355, // 9fc00e65
 		235: -1614803355, // 9fc00e65
 		234: -1614803355, // 9fc00e65
@@ -25146,6 +25426,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterPhotoVideo: {
+		237: 1458172132, // 56e9f0e4
 		236: 1458172132, // 56e9f0e4
 		235: 1458172132, // 56e9f0e4
 		234: 1458172132, // 56e9f0e4
@@ -25247,6 +25528,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterDocument: {
+		237: -1629621880, // 9eddf188
 		236: -1629621880, // 9eddf188
 		235: -1629621880, // 9eddf188
 		234: -1629621880, // 9eddf188
@@ -25348,6 +25630,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterUrl: {
+		237: 2129714567, // 7ef0dd87
 		236: 2129714567, // 7ef0dd87
 		235: 2129714567, // 7ef0dd87
 		234: 2129714567, // 7ef0dd87
@@ -25449,6 +25732,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterGif: {
+		237: -3644025, // ffc86587
 		236: -3644025, // ffc86587
 		235: -3644025, // ffc86587
 		234: -3644025, // ffc86587
@@ -25550,6 +25834,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterVoice: {
+		237: 1358283666, // 50f5c392
 		236: 1358283666, // 50f5c392
 		235: 1358283666, // 50f5c392
 		234: 1358283666, // 50f5c392
@@ -25651,6 +25936,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterMusic: {
+		237: 928101534, // 3751b49e
 		236: 928101534, // 3751b49e
 		235: 928101534, // 3751b49e
 		234: 928101534, // 3751b49e
@@ -25752,6 +26038,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterChatPhotos: {
+		237: 975236280, // 3a20ecb8
 		236: 975236280, // 3a20ecb8
 		235: 975236280, // 3a20ecb8
 		234: 975236280, // 3a20ecb8
@@ -25853,6 +26140,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterPhoneCalls: {
+		237: -2134272152, // 80c99768
 		236: -2134272152, // 80c99768
 		235: -2134272152, // 80c99768
 		234: -2134272152, // 80c99768
@@ -25954,6 +26242,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterRoundVoice: {
+		237: 2054952868, // 7a7c17a4
 		236: 2054952868, // 7a7c17a4
 		235: 2054952868, // 7a7c17a4
 		234: 2054952868, // 7a7c17a4
@@ -26055,6 +26344,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterRoundVideo: {
+		237: -1253451181, // b549da53
 		236: -1253451181, // b549da53
 		235: -1253451181, // b549da53
 		234: -1253451181, // b549da53
@@ -26156,6 +26446,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterMyMentions: {
+		237: -1040652646, // c1f8e69a
 		236: -1040652646, // c1f8e69a
 		235: -1040652646, // c1f8e69a
 		234: -1040652646, // c1f8e69a
@@ -26257,6 +26548,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterGeo: {
+		237: -419271411, // e7026d0d
 		236: -419271411, // e7026d0d
 		235: -419271411, // e7026d0d
 		234: -419271411, // e7026d0d
@@ -26358,6 +26650,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterContacts: {
+		237: -530392189, // e062db83
 		236: -530392189, // e062db83
 		235: -530392189, // e062db83
 		234: -530392189, // e062db83
@@ -26459,6 +26752,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterPinned: {
+		237: 464520273, // 1bb00451
 		236: 464520273, // 1bb00451
 		235: 464520273, // 1bb00451
 		234: 464520273, // 1bb00451
@@ -26560,6 +26854,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagesFilterPoll: {
+		237: -97793782, // fa2bc90a
 		236: -97793782, // fa2bc90a
 		235: -97793782, // fa2bc90a
 		234: -97793782, // fa2bc90a
@@ -26576,6 +26871,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewMessage: {
+		237: 522914557, // 1f2b0afd
 		236: 522914557, // 1f2b0afd
 		235: 522914557, // 1f2b0afd
 		234: 522914557, // 1f2b0afd
@@ -26677,6 +26973,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateMessageID: {
+		237: 1318109142, // 4e90bfd6
 		236: 1318109142, // 4e90bfd6
 		235: 1318109142, // 4e90bfd6
 		234: 1318109142, // 4e90bfd6
@@ -26778,6 +27075,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDeleteMessages: {
+		237: -1576161051, // a20db0e5
 		236: -1576161051, // a20db0e5
 		235: -1576161051, // a20db0e5
 		234: -1576161051, // a20db0e5
@@ -26879,6 +27177,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateUserTyping: {
+		237: 706199388,   // 2a17bf5c
 		236: 706199388,   // 2a17bf5c
 		235: 706199388,   // 2a17bf5c
 		234: 706199388,   // 2a17bf5c
@@ -26980,6 +27279,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChatUserTyping: {
+		237: -2092401936, // 83487af0
 		236: -2092401936, // 83487af0
 		235: -2092401936, // 83487af0
 		234: -2092401936, // 83487af0
@@ -27081,6 +27381,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChatParticipants: {
+		237: 125178264, // 07761198
 		236: 125178264, // 07761198
 		235: 125178264, // 07761198
 		234: 125178264, // 07761198
@@ -27182,6 +27483,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateUserStatus: {
+		237: -440534818, // e5bdf8de
 		236: -440534818, // e5bdf8de
 		235: -440534818, // e5bdf8de
 		234: -440534818, // e5bdf8de
@@ -27283,6 +27585,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateUserName: {
+		237: -1484486364, // a7848924
 		236: -1484486364, // a7848924
 		235: -1484486364, // a7848924
 		234: -1484486364, // a7848924
@@ -27384,6 +27687,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewAuthorization: {
+		237: -1991136273, // 8951abef
 		236: -1991136273, // 8951abef
 		235: -1991136273, // 8951abef
 		234: -1991136273, // 8951abef
@@ -27461,6 +27765,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewEncryptedMessage: {
+		237: 314359194, // 12bcbd9a
 		236: 314359194, // 12bcbd9a
 		235: 314359194, // 12bcbd9a
 		234: 314359194, // 12bcbd9a
@@ -27562,6 +27867,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateEncryptedChatTyping: {
+		237: 386986326, // 1710f156
 		236: 386986326, // 1710f156
 		235: 386986326, // 1710f156
 		234: 386986326, // 1710f156
@@ -27663,6 +27969,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateEncryption: {
+		237: -1264392051, // b4a2e88d
 		236: -1264392051, // b4a2e88d
 		235: -1264392051, // b4a2e88d
 		234: -1264392051, // b4a2e88d
@@ -27764,6 +28071,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateEncryptedMessagesRead: {
+		237: 956179895, // 38fe25b7
 		236: 956179895, // 38fe25b7
 		235: 956179895, // 38fe25b7
 		234: 956179895, // 38fe25b7
@@ -27865,6 +28173,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChatParticipantAdd: {
+		237: 1037718609, // 3dda5451
 		236: 1037718609, // 3dda5451
 		235: 1037718609, // 3dda5451
 		234: 1037718609, // 3dda5451
@@ -27966,6 +28275,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChatParticipantDelete: {
+		237: -483443337, // e32f3d77
 		236: -483443337, // e32f3d77
 		235: -483443337, // e32f3d77
 		234: -483443337, // e32f3d77
@@ -28067,6 +28377,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDcOptions: {
+		237: -1906403213, // 8e5e9873
 		236: -1906403213, // 8e5e9873
 		235: -1906403213, // 8e5e9873
 		234: -1906403213, // 8e5e9873
@@ -28168,6 +28479,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNotifySettings: {
+		237: -1094555409, // bec268ef
 		236: -1094555409, // bec268ef
 		235: -1094555409, // bec268ef
 		234: -1094555409, // bec268ef
@@ -28269,6 +28581,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateServiceNotification: {
+		237: -337352679, // ebe46819
 		236: -337352679, // ebe46819
 		235: -337352679, // ebe46819
 		234: -337352679, // ebe46819
@@ -28370,6 +28683,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePrivacy: {
+		237: -298113238, // ee3b272a
 		236: -298113238, // ee3b272a
 		235: -298113238, // ee3b272a
 		234: -298113238, // ee3b272a
@@ -28471,6 +28785,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateUserPhone: {
+		237: 88680979, // 05492a13
 		236: 88680979, // 05492a13
 		235: 88680979, // 05492a13
 		234: 88680979, // 05492a13
@@ -28572,6 +28887,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadHistoryInbox: {
+		237: -1635468135, // 9e84bc99
 		236: -1635468135, // 9e84bc99
 		235: -1635468135, // 9e84bc99
 		234: -1635468135, // 9e84bc99
@@ -28673,6 +28989,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadHistoryOutbox: {
+		237: 791617983, // 2f2f21bf
 		236: 791617983, // 2f2f21bf
 		235: 791617983, // 2f2f21bf
 		234: 791617983, // 2f2f21bf
@@ -28774,6 +29091,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateWebPage: {
+		237: 2139689491, // 7f891213
 		236: 2139689491, // 7f891213
 		235: 2139689491, // 7f891213
 		234: 2139689491, // 7f891213
@@ -28875,6 +29193,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadMessagesContents: {
+		237: -131960447, // f8227181
 		236: -131960447, // f8227181
 		235: -131960447, // f8227181
 		234: -131960447, // f8227181
@@ -28976,6 +29295,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelTooLong: {
+		237: 256790106, // 0f4e4e5a
 		236: 256790106, // 0f4e4e5a
 		235: 256790106, // 0f4e4e5a
 		234: 256790106, // 0f4e4e5a
@@ -29077,6 +29397,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannel: {
+		237: 1666927625, // 635b4c09
 		236: 1666927625, // 635b4c09
 		235: 1666927625, // 635b4c09
 		234: 1666927625, // 635b4c09
@@ -29178,6 +29499,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewChannelMessage: {
+		237: 1656358105, // 62ba04d9
 		236: 1656358105, // 62ba04d9
 		235: 1656358105, // 62ba04d9
 		234: 1656358105, // 62ba04d9
@@ -29279,6 +29601,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadChannelInbox: {
+		237: -1842450928, // 922e6e10
 		236: -1842450928, // 922e6e10
 		235: -1842450928, // 922e6e10
 		234: -1842450928, // 922e6e10
@@ -29380,6 +29703,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDeleteChannelMessages: {
+		237: -1020437742, // c32d5b12
 		236: -1020437742, // c32d5b12
 		235: -1020437742, // c32d5b12
 		234: -1020437742, // c32d5b12
@@ -29481,6 +29805,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelMessageViews: {
+		237: -232346616, // f226ac08
 		236: -232346616, // f226ac08
 		235: -232346616, // f226ac08
 		234: -232346616, // f226ac08
@@ -29582,6 +29907,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChatParticipantAdmin: {
+		237: -674602590, // d7ca61a2
 		236: -674602590, // d7ca61a2
 		235: -674602590, // d7ca61a2
 		234: -674602590, // d7ca61a2
@@ -29683,6 +30009,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewStickerSet: {
+		237: 1753886890, // 688a30aa
 		236: 1753886890, // 688a30aa
 		235: 1753886890, // 688a30aa
 		234: 1753886890, // 688a30aa
@@ -29784,6 +30111,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStickerSetsOrder: {
+		237: 196268545, // 0bb2d201
 		236: 196268545, // 0bb2d201
 		235: 196268545, // 0bb2d201
 		234: 196268545, // 0bb2d201
@@ -29885,6 +30213,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStickerSets: {
+		237: 834816008,  // 31c24808
 		236: 834816008,  // 31c24808
 		235: 834816008,  // 31c24808
 		234: 834816008,  // 31c24808
@@ -29986,6 +30315,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateSavedGifs: {
+		237: -1821035490, // 9375341e
 		236: -1821035490, // 9375341e
 		235: -1821035490, // 9375341e
 		234: -1821035490, // 9375341e
@@ -30087,6 +30417,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotInlineQuery: {
+		237: 1232025500, // 496f379c
 		236: 1232025500, // 496f379c
 		235: 1232025500, // 496f379c
 		234: 1232025500, // 496f379c
@@ -30188,6 +30519,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotInlineSend: {
+		237: 317794823, // 12f12a07
 		236: 317794823, // 12f12a07
 		235: 317794823, // 12f12a07
 		234: 317794823, // 12f12a07
@@ -30289,6 +30621,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateEditChannelMessage: {
+		237: 457133559, // 1b3f4df7
 		236: 457133559, // 1b3f4df7
 		235: 457133559, // 1b3f4df7
 		234: 457133559, // 1b3f4df7
@@ -30390,6 +30723,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotCallbackQuery: {
+		237: -1177566067, // b9cfc48d
 		236: -1177566067, // b9cfc48d
 		235: -1177566067, // b9cfc48d
 		234: -1177566067, // b9cfc48d
@@ -30491,6 +30825,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateEditMessage: {
+		237: -469536605, // e40370a3
 		236: -469536605, // e40370a3
 		235: -469536605, // e40370a3
 		234: -469536605, // e40370a3
@@ -30592,6 +30927,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateInlineBotCallbackQuery: {
+		237: 1763610706, // 691e9052
 		236: 1763610706, // 691e9052
 		235: 1763610706, // 691e9052
 		234: 1763610706, // 691e9052
@@ -30693,6 +31029,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadChannelOutbox: {
+		237: -1218471511, // b75f99a9
 		236: -1218471511, // b75f99a9
 		235: -1218471511, // b75f99a9
 		234: -1218471511, // b75f99a9
@@ -30794,6 +31131,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDraftMessage: {
+		237: -302247650, // edfc111e
 		236: -302247650, // edfc111e
 		235: -302247650, // edfc111e
 		234: -302247650, // edfc111e
@@ -30895,6 +31233,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadFeaturedStickers: {
+		237: 1461528386, // 571d2742
 		236: 1461528386, // 571d2742
 		235: 1461528386, // 571d2742
 		234: 1461528386, // 571d2742
@@ -30996,6 +31335,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateRecentStickers: {
+		237: -1706939360, // 9a422c20
 		236: -1706939360, // 9a422c20
 		235: -1706939360, // 9a422c20
 		234: -1706939360, // 9a422c20
@@ -31097,6 +31437,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateConfig: {
+		237: -1574314746, // a229dd06
 		236: -1574314746, // a229dd06
 		235: -1574314746, // a229dd06
 		234: -1574314746, // a229dd06
@@ -31198,6 +31539,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePtsChanged: {
+		237: 861169551, // 3354678f
 		236: 861169551, // 3354678f
 		235: 861169551, // 3354678f
 		234: 861169551, // 3354678f
@@ -31299,6 +31641,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelWebPage: {
+		237: 791390623, // 2f2ba99f
 		236: 791390623, // 2f2ba99f
 		235: 791390623, // 2f2ba99f
 		234: 791390623, // 2f2ba99f
@@ -31400,6 +31743,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDialogPinned: {
+		237: 1852826908, // 6e6fe51c
 		236: 1852826908, // 6e6fe51c
 		235: 1852826908, // 6e6fe51c
 		234: 1852826908, // 6e6fe51c
@@ -31501,6 +31845,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePinnedDialogs: {
+		237: -99664734, // fa0f3ca2
 		236: -99664734, // fa0f3ca2
 		235: -99664734, // fa0f3ca2
 		234: -99664734, // fa0f3ca2
@@ -31602,6 +31947,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotWebhookJSON: {
+		237: -2095595325, // 8317c0c3
 		236: -2095595325, // 8317c0c3
 		235: -2095595325, // 8317c0c3
 		234: -2095595325, // 8317c0c3
@@ -31703,6 +32049,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotWebhookJSONQuery: {
+		237: -1684914010, // 9b9240a6
 		236: -1684914010, // 9b9240a6
 		235: -1684914010, // 9b9240a6
 		234: -1684914010, // 9b9240a6
@@ -31804,6 +32151,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotShippingQuery: {
+		237: -1246823043, // b5aefd7d
 		236: -1246823043, // b5aefd7d
 		235: -1246823043, // b5aefd7d
 		234: -1246823043, // b5aefd7d
@@ -31905,6 +32253,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotPrecheckoutQuery: {
+		237: -1934976362, // 8caa9a96
 		236: -1934976362, // 8caa9a96
 		235: -1934976362, // 8caa9a96
 		234: -1934976362, // 8caa9a96
@@ -32006,6 +32355,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePhoneCall: {
+		237: -1425052898, // ab0f6b1e
 		236: -1425052898, // ab0f6b1e
 		235: -1425052898, // ab0f6b1e
 		234: -1425052898, // ab0f6b1e
@@ -32107,6 +32457,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateLangPackTooLong: {
+		237: 1180041828, // 46560264
 		236: 1180041828, // 46560264
 		235: 1180041828, // 46560264
 		234: 1180041828, // 46560264
@@ -32208,6 +32559,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateLangPack: {
+		237: 1442983757, // 56022f4d
 		236: 1442983757, // 56022f4d
 		235: 1442983757, // 56022f4d
 		234: 1442983757, // 56022f4d
@@ -32309,6 +32661,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateFavedStickers: {
+		237: -451831443, // e511996d
 		236: -451831443, // e511996d
 		235: -451831443, // e511996d
 		234: -451831443, // e511996d
@@ -32410,6 +32763,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelReadMessagesContents: {
+		237: 636691703,  // 25f324f7
 		236: 636691703,  // 25f324f7
 		235: 636691703,  // 25f324f7
 		234: 636691703,  // 25f324f7
@@ -32511,6 +32865,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateContactsReset: {
+		237: 1887741886, // 7084a7be
 		236: 1887741886, // 7084a7be
 		235: 1887741886, // 7084a7be
 		234: 1887741886, // 7084a7be
@@ -32612,6 +32967,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelAvailableMessages: {
+		237: -1304443240, // b23fc698
 		236: -1304443240, // b23fc698
 		235: -1304443240, // b23fc698
 		234: -1304443240, // b23fc698
@@ -32713,6 +33069,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDialogUnreadMark: {
+		237: -1235684802, // b658f23e
 		236: -1235684802, // b658f23e
 		235: -1235684802, // b658f23e
 		234: -1235684802, // b658f23e
@@ -32814,6 +33171,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateMessagePoll: {
+		237: -699641301,  // d64c522b
 		236: -699641301,  // d64c522b
 		235: -699641301,  // d64c522b
 		234: -699641301,  // d64c522b
@@ -32915,6 +33273,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChatDefaultBannedRights: {
+		237: 1421875280, // 54c01850
 		236: 1421875280, // 54c01850
 		235: 1421875280, // 54c01850
 		234: 1421875280, // 54c01850
@@ -33016,6 +33375,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateFolderPeers: {
+		237: 422972864, // 19360dc0
 		236: 422972864, // 19360dc0
 		235: 422972864, // 19360dc0
 		234: 422972864, // 19360dc0
@@ -33117,6 +33477,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePeerSettings: {
+		237: 1786671974, // 6a7e7366
 		236: 1786671974, // 6a7e7366
 		235: 1786671974, // 6a7e7366
 		234: 1786671974, // 6a7e7366
@@ -33218,6 +33579,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePeerLocated: {
+		237: -1263546448, // b4afcfb0
 		236: -1263546448, // b4afcfb0
 		235: -1263546448, // b4afcfb0
 		234: -1263546448, // b4afcfb0
@@ -33319,6 +33681,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewScheduledMessage: {
+		237: 967122427, // 39a51dfb
 		236: 967122427, // 39a51dfb
 		235: 967122427, // 39a51dfb
 		234: 967122427, // 39a51dfb
@@ -33420,6 +33783,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDeleteScheduledMessages: {
+		237: -223929981,  // f2a71983
 		236: -223929981,  // f2a71983
 		235: -223929981,  // f2a71983
 		234: -223929981,  // f2a71983
@@ -33521,6 +33885,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateTheme: {
+		237: -2112423005, // 8216fba3
 		236: -2112423005, // 8216fba3
 		235: -2112423005, // 8216fba3
 		234: -2112423005, // 8216fba3
@@ -33622,6 +33987,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateGeoLiveViewed: {
+		237: -2027964103, // 871fb939
 		236: -2027964103, // 871fb939
 		235: -2027964103, // 871fb939
 		234: -2027964103, // 871fb939
@@ -33723,6 +34089,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateLoginToken: {
+		237: 1448076945, // 564fe691
 		236: 1448076945, // 564fe691
 		235: 1448076945, // 564fe691
 		234: 1448076945, // 564fe691
@@ -33824,6 +34191,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateMessagePollVote: {
+		237: 1989799956, // 7699f014
 		236: 1989799956, // 7699f014
 		235: 1989799956, // 7699f014
 		234: 1989799956, // 7699f014
@@ -33925,6 +34293,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDialogFilter: {
+		237: 654302845, // 26ffde7d
 		236: 654302845, // 26ffde7d
 		235: 654302845, // 26ffde7d
 		234: 654302845, // 26ffde7d
@@ -34026,6 +34395,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDialogFilterOrder: {
+		237: -1512627963, // a5d72105
 		236: -1512627963, // a5d72105
 		235: -1512627963, // a5d72105
 		234: -1512627963, // a5d72105
@@ -34127,6 +34497,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDialogFilters: {
+		237: 889491791, // 3504914f
 		236: 889491791, // 3504914f
 		235: 889491791, // 3504914f
 		234: 889491791, // 3504914f
@@ -34228,6 +34599,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePhoneCallSignalingData: {
+		237: 643940105, // 2661bf09
 		236: 643940105, // 2661bf09
 		235: 643940105, // 2661bf09
 		234: 643940105, // 2661bf09
@@ -34329,6 +34701,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelMessageForwards: {
+		237: -761649164, // d29a27f4
 		236: -761649164, // d29a27f4
 		235: -761649164, // d29a27f4
 		234: -761649164, // d29a27f4
@@ -34430,6 +34803,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadChannelDiscussionInbox: {
+		237: -693004986, // d6b19546
 		236: -693004986, // d6b19546
 		235: -693004986, // d6b19546
 		234: -693004986, // d6b19546
@@ -34531,6 +34905,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadChannelDiscussionOutbox: {
+		237: 1767677564, // 695c9e7c
 		236: 1767677564, // 695c9e7c
 		235: 1767677564, // 695c9e7c
 		234: 1767677564, // 695c9e7c
@@ -34632,6 +35007,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePeerBlocked: {
+		237: -337610926, // ebe07752
 		236: -337610926, // ebe07752
 		235: -337610926, // ebe07752
 		234: -337610926, // ebe07752
@@ -34733,6 +35109,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelUserTyping: {
+		237: -1937192669, // 8c88c923
 		236: -1937192669, // 8c88c923
 		235: -1937192669, // 8c88c923
 		234: -1937192669, // 8c88c923
@@ -34832,6 +35209,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePinnedMessages: {
+		237: -309990731, // ed85eab5
 		236: -309990731, // ed85eab5
 		235: -309990731, // ed85eab5
 		234: -309990731, // ed85eab5
@@ -34933,6 +35311,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePinnedChannelMessages: {
+		237: 1538885128, // 5bb98608
 		236: 1538885128, // 5bb98608
 		235: 1538885128, // 5bb98608
 		234: 1538885128, // 5bb98608
@@ -35034,6 +35413,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChat: {
+		237: -124097970, // f89a6a4e
 		236: -124097970, // f89a6a4e
 		235: -124097970, // f89a6a4e
 		234: -124097970, // f89a6a4e
@@ -35135,6 +35515,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateGroupCallParticipants: {
+		237: -219423922, // f2ebdb4e
 		236: -219423922, // f2ebdb4e
 		235: -219423922, // f2ebdb4e
 		234: -219423922, // f2ebdb4e
@@ -35236,6 +35617,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateGroupCall: {
+		237: -1658710304, // 9d2216e0
 		236: -1658710304, // 9d2216e0
 		235: -1658710304, // 9d2216e0
 		234: -1658710304, // 9d2216e0
@@ -35337,6 +35719,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePeerHistoryTTL: {
+		237: -1147422299, // bb9bb9a5
 		236: -1147422299, // bb9bb9a5
 		235: -1147422299, // bb9bb9a5
 		234: -1147422299, // bb9bb9a5
@@ -35438,6 +35821,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChatParticipant: {
+		237: -796432838, // d087663a
 		236: -796432838, // d087663a
 		235: -796432838, // d087663a
 		234: -796432838, // d087663a
@@ -35539,6 +35923,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelParticipant: {
+		237: -1738720581, // 985d3abb
 		236: -1738720581, // 985d3abb
 		235: -1738720581, // 985d3abb
 		234: -1738720581, // 985d3abb
@@ -35640,6 +36025,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotStopped: {
+		237: -997782967, // c4870a49
 		236: -997782967, // c4870a49
 		235: -997782967, // c4870a49
 		234: -997782967, // c4870a49
@@ -35741,6 +36127,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateGroupCallConnection: {
+		237: 192428418, // 0b783982
 		236: 192428418, // 0b783982
 		235: 192428418, // 0b783982
 		234: 192428418, // 0b783982
@@ -35842,6 +36229,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotCommands: {
+		237: 1299263278, // 4d712f2e
 		236: 1299263278, // 4d712f2e
 		235: 1299263278, // 4d712f2e
 		234: 1299263278, // 4d712f2e
@@ -35943,6 +36331,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePendingJoinRequests: {
+		237: 1885586395, // 7063c3db
 		236: 1885586395, // 7063c3db
 		235: 1885586395, // 7063c3db
 		234: 1885586395, // 7063c3db
@@ -36044,6 +36433,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotChatInviteRequester: {
+		237: 2092125561, // 7cb34d79
 		236: 2092125561, // 7cb34d79
 		235: 2092125561, // 7cb34d79
 		234: 2092125561, // 7cb34d79
@@ -36145,6 +36535,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateMessageReactions: {
+		237: 506035194,  // 1e297bfa
 		236: 506035194,  // 1e297bfa
 		235: 506035194,  // 1e297bfa
 		234: 506035194,  // 1e297bfa
@@ -36246,6 +36637,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateAttachMenuBots: {
+		237: 397910539, // 17b7a20b
 		236: 397910539, // 17b7a20b
 		235: 397910539, // 17b7a20b
 		234: 397910539, // 17b7a20b
@@ -36346,6 +36738,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateWebViewResultSent: {
+		237: 361936797, // 1592b79d
 		236: 361936797, // 1592b79d
 		235: 361936797, // 1592b79d
 		234: 361936797, // 1592b79d
@@ -36446,6 +36839,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotMenuButton: {
+		237: 347625491, // 14b85813
 		236: 347625491, // 14b85813
 		235: 347625491, // 14b85813
 		234: 347625491, // 14b85813
@@ -36546,6 +36940,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateSavedRingtones: {
+		237: 1960361625, // 74d8be99
 		236: 1960361625, // 74d8be99
 		235: 1960361625, // 74d8be99
 		234: 1960361625, // 74d8be99
@@ -36646,6 +37041,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateTranscribedAudio: {
+		237: 8703322, // 0084cd5a
 		236: 8703322, // 0084cd5a
 		235: 8703322, // 0084cd5a
 		234: 8703322, // 0084cd5a
@@ -36743,6 +37139,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadFeaturedEmojiStickers: {
+		237: -78886548, // fb4c496c
 		236: -78886548, // fb4c496c
 		235: -78886548, // fb4c496c
 		234: -78886548, // fb4c496c
@@ -36839,6 +37236,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateUserEmojiStatus: {
+		237: 674706841, // 28373599
 		236: 674706841, // 28373599
 		235: 674706841, // 28373599
 		234: 674706841, // 28373599
@@ -36934,6 +37332,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateRecentEmojiStatuses: {
+		237: 821314523, // 30f443db
 		236: 821314523, // 30f443db
 		235: 821314523, // 30f443db
 		234: 821314523, // 30f443db
@@ -37029,6 +37428,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateRecentReactions: {
+		237: 1870160884, // 6f7863f4
 		236: 1870160884, // 6f7863f4
 		235: 1870160884, // 6f7863f4
 		234: 1870160884, // 6f7863f4
@@ -37124,6 +37524,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateMoveStickerSetToTop: {
+		237: -2030252155, // 86fccf85
 		236: -2030252155, // 86fccf85
 		235: -2030252155, // 86fccf85
 		234: -2030252155, // 86fccf85
@@ -37219,6 +37620,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateMessageExtendedMedia: {
+		237: -710666460, // d5a41724
 		236: -710666460, // d5a41724
 		235: -710666460, // d5a41724
 		234: -710666460, // d5a41724
@@ -37313,6 +37715,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateUser: {
+		237: 542282808, // 20529438
 		236: 542282808, // 20529438
 		235: 542282808, // 20529438
 		234: 542282808, // 20529438
@@ -37402,6 +37805,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateAutoSaveSettings: {
+		237: -335171433, // ec05b097
 		236: -335171433, // ec05b097
 		235: -335171433, // ec05b097
 		234: -335171433, // ec05b097
@@ -37490,6 +37894,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStory: {
+		237: 1974712216, // 75b3b798
 		236: 1974712216, // 75b3b798
 		235: 1974712216, // 75b3b798
 		234: 1974712216, // 75b3b798
@@ -37570,6 +37975,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadStories: {
+		237: -145845461, // f74e932b
 		236: -145845461, // f74e932b
 		235: -145845461, // f74e932b
 		234: -145845461, // f74e932b
@@ -37650,6 +38056,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStoryID: {
+		237: 468923833, // 1bf335b9
 		236: 468923833, // 1bf335b9
 		235: 468923833, // 1bf335b9
 		234: 468923833, // 1bf335b9
@@ -37730,6 +38137,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStoriesStealthMode: {
+		237: 738741697, // 2c084dc1
 		236: 738741697, // 2c084dc1
 		235: 738741697, // 2c084dc1
 		234: 738741697, // 2c084dc1
@@ -37809,6 +38217,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateSentStoryReaction: {
+		237: 2103604867, // 7d627683
 		236: 2103604867, // 7d627683
 		235: 2103604867, // 7d627683
 		234: 2103604867, // 7d627683
@@ -37888,6 +38297,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotChatBoost: {
+		237: -1873947492, // 904dd49c
 		236: -1873947492, // 904dd49c
 		235: -1873947492, // 904dd49c
 		234: -1873947492, // 904dd49c
@@ -37961,6 +38371,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChannelViewForumAsMessages: {
+		237: 129403168, // 07b68920
 		236: 129403168, // 07b68920
 		235: 129403168, // 07b68920
 		234: 129403168, // 07b68920
@@ -38034,6 +38445,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePeerWallpaper: {
+		237: -1371598819, // ae3f101d
 		236: -1371598819, // ae3f101d
 		235: -1371598819, // ae3f101d
 		234: -1371598819, // ae3f101d
@@ -38107,6 +38519,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotMessageReaction: {
+		237: -1407069234, // ac21d3ce
 		236: -1407069234, // ac21d3ce
 		235: -1407069234, // ac21d3ce
 		234: -1407069234, // ac21d3ce
@@ -38179,6 +38592,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotMessageReactions: {
+		237: 164329305, // 09cb7759
 		236: 164329305, // 09cb7759
 		235: 164329305, // 09cb7759
 		234: 164329305, // 09cb7759
@@ -38251,6 +38665,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateSavedDialogPinned: {
+		237: -1364222348, // aeaf9e74
 		236: -1364222348, // aeaf9e74
 		235: -1364222348, // aeaf9e74
 		234: -1364222348, // aeaf9e74
@@ -38321,6 +38736,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePinnedSavedDialogs: {
+		237: 1751942566, // 686c85a6
 		236: 1751942566, // 686c85a6
 		235: 1751942566, // 686c85a6
 		234: 1751942566, // 686c85a6
@@ -38391,6 +38807,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateSavedReactionTags: {
+		237: 969307186, // 39c67432
 		236: 969307186, // 39c67432
 		235: 969307186, // 39c67432
 		234: 969307186, // 39c67432
@@ -38460,6 +38877,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateSmsJob: {
+		237: -245208620, // f16269d4
 		236: -245208620, // f16269d4
 		235: -245208620, // f16269d4
 		234: -245208620, // f16269d4
@@ -38525,6 +38943,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateQuickReplies: {
+		237: -112784718, // f9470ab2
 		236: -112784718, // f9470ab2
 		235: -112784718, // f9470ab2
 		234: -112784718, // f9470ab2
@@ -38589,6 +39008,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewQuickReply: {
+		237: -180508905, // f53da717
 		236: -180508905, // f53da717
 		235: -180508905, // f53da717
 		234: -180508905, // f53da717
@@ -38653,6 +39073,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDeleteQuickReply: {
+		237: 1407644140, // 53e6f1ec
 		236: 1407644140, // 53e6f1ec
 		235: 1407644140, // 53e6f1ec
 		234: 1407644140, // 53e6f1ec
@@ -38717,6 +39138,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateQuickReplyMessage: {
+		237: 1040518415, // 3e050d0f
 		236: 1040518415, // 3e050d0f
 		235: 1040518415, // 3e050d0f
 		234: 1040518415, // 3e050d0f
@@ -38781,6 +39203,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDeleteQuickReplyMessages: {
+		237: 1450174413, // 566fe7cd
 		236: 1450174413, // 566fe7cd
 		235: 1450174413, // 566fe7cd
 		234: 1450174413, // 566fe7cd
@@ -38845,6 +39268,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotBusinessConnect: {
+		237: -1964652166, // 8ae5c97a
 		236: -1964652166, // 8ae5c97a
 		235: -1964652166, // 8ae5c97a
 		234: -1964652166, // 8ae5c97a
@@ -38908,6 +39332,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotNewBusinessMessage: {
+		237: -1646578564, // 9ddb347c
 		236: -1646578564, // 9ddb347c
 		235: -1646578564, // 9ddb347c
 		234: -1646578564, // 9ddb347c
@@ -38971,6 +39396,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotEditBusinessMessage: {
+		237: 132077692, // 07df587c
 		236: 132077692, // 07df587c
 		235: 132077692, // 07df587c
 		234: 132077692, // 07df587c
@@ -39034,6 +39460,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotDeleteBusinessMessage: {
+		237: -1607821266, // a02a982e
 		236: -1607821266, // a02a982e
 		235: -1607821266, // a02a982e
 		234: -1607821266, // a02a982e
@@ -39097,6 +39524,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewStoryReaction: {
+		237: 405070859, // 1824e40b
 		236: 405070859, // 1824e40b
 		235: 405070859, // 1824e40b
 		234: 405070859, // 1824e40b
@@ -39159,6 +39587,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStarsBalance: {
+		237: 1317053305, // 4e80a379
 		236: 1317053305, // 4e80a379
 		235: 1317053305, // 4e80a379
 		234: 1317053305, // 4e80a379
@@ -39218,6 +39647,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBusinessBotCallbackQuery: {
+		237: 513998247, // 1ea2fda7
 		236: 513998247, // 1ea2fda7
 		235: 513998247, // 1ea2fda7
 		234: 513998247, // 1ea2fda7
@@ -39276,6 +39706,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStarsRevenueStatus: {
+		237: -1518030823, // a584b019
 		236: -1518030823, // a584b019
 		235: -1518030823, // a584b019
 		234: -1518030823, // a584b019
@@ -39334,6 +39765,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotPurchasedPaidMedia: {
+		237: 675009298, // 283bd312
 		236: 675009298, // 283bd312
 		235: 675009298, // 283bd312
 		234: 675009298, // 283bd312
@@ -39387,6 +39819,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePaidReactionPrivacy: {
+		237: -1955438642, // 8b725fce
 		236: -1955438642, // 8b725fce
 		235: -1955438642, // 8b725fce
 		234: -1955438642, // 8b725fce
@@ -39440,6 +39873,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateSentPhoneCode: {
+		237: 1347068303, // 504aa18f
 		236: 1347068303, // 504aa18f
 		235: 1347068303, // 504aa18f
 		234: 1347068303, // 504aa18f
@@ -39479,6 +39913,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateGroupCallChainBlocks: {
+		237: -1535694705, // a477288f
 		236: -1535694705, // a477288f
 		235: -1535694705, // a477288f
 		234: -1535694705, // a477288f
@@ -39517,6 +39952,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadMonoForumInbox: {
+		237: 2008081266, // 77b0e372
 		236: 2008081266, // 77b0e372
 		235: 2008081266, // 77b0e372
 		234: 2008081266, // 77b0e372
@@ -39553,6 +39989,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateReadMonoForumOutbox: {
+		237: -1532521610, // a4a79376
 		236: -1532521610, // a4a79376
 		235: -1532521610, // a4a79376
 		234: -1532521610, // a4a79376
@@ -39589,6 +40026,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateMonoForumNoPaidException: {
+		237: -1618924792, // 9f812b08
 		236: -1618924792, // 9f812b08
 		235: -1618924792, // 9f812b08
 		234: -1618924792, // 9f812b08
@@ -39623,6 +40061,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateGroupCallMessage: {
+		237: -667783411, // d8326f0d
 		236: -667783411, // d8326f0d
 		235: -667783411, // d8326f0d
 		234: -667783411, // d8326f0d
@@ -39647,6 +40086,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateGroupCallEncryptedMessage: {
+		237: -917002394, // c957a766
 		236: -917002394, // c957a766
 		235: -917002394, // c957a766
 		234: -917002394, // c957a766
@@ -39671,6 +40111,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePinnedForumTopic: {
+		237: 1748708434, // 683b2c52
 		236: 1748708434, // 683b2c52
 		235: 1748708434, // 683b2c52
 		234: 1748708434, // 683b2c52
@@ -39695,6 +40136,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatePinnedForumTopics: {
+		237: -554613808, // def143d0
 		236: -554613808, // def143d0
 		235: -554613808, // def143d0
 		234: -554613808, // def143d0
@@ -39719,6 +40161,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDeleteGroupCallMessages: {
+		237: 1048963372, // 3e85e92c
 		236: 1048963372, // 3e85e92c
 		235: 1048963372, // 3e85e92c
 		234: 1048963372, // 3e85e92c
@@ -39742,6 +40185,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStarGiftAuctionState: {
+		237: 1222788802, // 48e246c2
 		236: 1222788802, // 48e246c2
 		235: 1222788802, // 48e246c2
 		234: 1222788802, // 48e246c2
@@ -39764,6 +40208,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStarGiftAuctionUserState: {
+		237: -598150370, // dc58f31e
 		236: -598150370, // dc58f31e
 		235: -598150370, // dc58f31e
 		234: -598150370, // dc58f31e
@@ -39786,6 +40231,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateEmojiGameInfo: {
+		237: -73640838, // fb9c547a
 		236: -73640838, // fb9c547a
 		235: -73640838, // fb9c547a
 		234: -73640838, // fb9c547a
@@ -39805,6 +40251,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateStarGiftCraftFail: {
+		237: -1408818108, // ac072444
 		236: -1408818108, // ac072444
 		235: -1408818108, // ac072444
 		234: -1408818108, // ac072444
@@ -39823,6 +40270,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateChatParticipantRank: {
+		237: -1115461703, // bd8367b9
 		236: -1115461703, // bd8367b9
 		235: -1115461703, // bd8367b9
 		234: -1115461703, // bd8367b9
@@ -39840,6 +40288,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateManagedBot: {
+		237: 1216408986, // 4880ed9a
 		236: 1216408986, // 4880ed9a
 		235: 1216408986, // 4880ed9a
 		234: 1216408986, // 4880ed9a
@@ -39856,6 +40305,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotGuestChatQuery: {
+		237: -841742019, // cdd4093d
 		236: -841742019, // cdd4093d
 		235: -841742019, // cdd4093d
 		234: -841742019, // cdd4093d
@@ -39871,6 +40321,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateAiComposeTones: {
+		237: -1945136645, // 8c0f91fb
 		236: -1945136645, // 8c0f91fb
 		235: -1945136645, // 8c0f91fb
 		234: -1945136645, // 8c0f91fb
@@ -39886,6 +40337,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateJoinChatWebViewDecision: {
+		237: -1112768912, // bdac7e70
 		236: -1112768912, // bdac7e70
 		235: -1112768912, // bdac7e70
 		234: -1112768912, // bdac7e70
@@ -39900,6 +40352,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewBotConnection: {
+		237: -1306491994, // b22083a6
 		236: -1306491994, // b22083a6
 		235: -1306491994, // b22083a6
 		234: -1306491994, // b22083a6
@@ -39914,6 +40367,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateWebBrowserSettings: {
+		237: -1013306658, // c39a2ade
 		236: -1013306658, // c39a2ade
 		235: -1013306658, // c39a2ade
 		234: -1013306658, // c39a2ade
@@ -39928,6 +40382,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateWebBrowserException: {
+		237: 335872721, // 140502d1
 		236: 335872721, // 140502d1
 		235: 335872721, // 140502d1
 		234: 335872721, // 140502d1
@@ -39942,6 +40397,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateNewEphemeralMessage: {
+		237: 549239713, // 20bcbba1
 		236: 549239713, // 20bcbba1
 		235: 549239713, // 20bcbba1
 		234: 549239713, // 20bcbba1
@@ -39954,6 +40410,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateDeleteEphemeralMessages: {
+		237: 1457257720, // 56dbfcf8
 		236: 1457257720, // 56dbfcf8
 		235: 1457257720, // 56dbfcf8
 		234: 1457257720, // 56dbfcf8
@@ -39966,6 +40423,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateEditEphemeralMessage: {
+		237: 1270583041, // 4bbb8f01
 		236: 1270583041, // 4bbb8f01
 		235: 1270583041, // 4bbb8f01
 		234: 1270583041, // 4bbb8f01
@@ -39978,6 +40436,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateEphemeralBotCallbackQuery: {
+		237: 2081454550, // 7c1079d6
 		236: 2081454550, // 7c1079d6
 		235: 2081454550, // 7c1079d6
 		234: 2081454550, // 7c1079d6
@@ -39989,6 +40448,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateBotStarsSubscription: {
+		237: 1812827683, // 6c0d8e23
 		236: 1812827683, // 6c0d8e23
 		235: 1812827683, // 6c0d8e23
 		234: 1812827683, // 6c0d8e23
@@ -40001,6 +40461,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateWalletState: {
+		237: 1791226538, // 6ac3f2aa
 		236: 1791226538, // 6ac3f2aa
 		235: 1791226538, // 6ac3f2aa
 		234: 1791226538, // 6ac3f2aa
@@ -40011,6 +40472,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateSentWalletTransaction: {
+		237: -1320989366, // b1434d4a
 		236: -1320989366, // b1434d4a
 		235: -1320989366, // b1434d4a
 		234: -1320989366, // b1434d4a
@@ -40021,6 +40483,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateWalletGaslessInfo: {
+		237: -1464984404, // a8ae1cac
 		236: -1464984404, // a8ae1cac
 		235: -1464984404, // a8ae1cac
 		234: -1464984404, // a8ae1cac
@@ -40031,6 +40494,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateWalletTonConnectSession: {
+		237: 1352896014, // 50a38e0e
 		236: 1352896014, // 50a38e0e
 		235: 1352896014, // 50a38e0e
 		234: 1352896014, // 50a38e0e
@@ -40041,6 +40505,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateWalletTonConnectPendingDisconnect: {
+		237: -772898407, // d1ee8199
 		236: -772898407, // d1ee8199
 		235: -772898407, // d1ee8199
 		234: -772898407, // d1ee8199
@@ -40051,6 +40516,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_state: {
+		237: -1519637954, // a56c2a3e
 		236: -1519637954, // a56c2a3e
 		235: -1519637954, // a56c2a3e
 		234: -1519637954, // a56c2a3e
@@ -40152,6 +40618,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_differenceEmpty: {
+		237: 1567990072, // 5d75a138
 		236: 1567990072, // 5d75a138
 		235: 1567990072, // 5d75a138
 		234: 1567990072, // 5d75a138
@@ -40253,6 +40720,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_difference: {
+		237: -1215313344, // b78fca40
 		236: -1215313344, // b78fca40
 		235: -1215313344, // b78fca40
 		234: -1215313344, // b78fca40
@@ -40354,6 +40822,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_differenceSlice: {
+		237: 130363219,   // 07c52f53
 		236: 130363219,   // 07c52f53
 		235: 130363219,   // 07c52f53
 		234: 130363219,   // 07c52f53
@@ -40455,6 +40924,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_differenceTooLong: {
+		237: 1258196845, // 4afe8f6d
 		236: 1258196845, // 4afe8f6d
 		235: 1258196845, // 4afe8f6d
 		234: 1258196845, // 4afe8f6d
@@ -40556,6 +41026,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatesTooLong: {
+		237: -484987010, // e317af7e
 		236: -484987010, // e317af7e
 		235: -484987010, // e317af7e
 		234: -484987010, // e317af7e
@@ -40657,6 +41128,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateShortMessage: {
+		237: 826001400, // 313bc7f8
 		236: 826001400, // 313bc7f8
 		235: 826001400, // 313bc7f8
 		234: 826001400, // 313bc7f8
@@ -40758,6 +41230,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateShortChatMessage: {
+		237: 1299050149, // 4d6deea5
 		236: 1299050149, // 4d6deea5
 		235: 1299050149, // 4d6deea5
 		234: 1299050149, // 4d6deea5
@@ -40859,6 +41332,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateShort: {
+		237: 2027216577, // 78d4dec1
 		236: 2027216577, // 78d4dec1
 		235: 2027216577, // 78d4dec1
 		234: 2027216577, // 78d4dec1
@@ -40960,6 +41434,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updatesCombined: {
+		237: 1918567619, // 725b04c3
 		236: 1918567619, // 725b04c3
 		235: 1918567619, // 725b04c3
 		234: 1918567619, // 725b04c3
@@ -41061,6 +41536,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates: {
+		237: 1957577280, // 74ae4240
 		236: 1957577280, // 74ae4240
 		235: 1957577280, // 74ae4240
 		234: 1957577280, // 74ae4240
@@ -41162,6 +41638,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updateShortSentMessage: {
+		237: -1877614335, // 9015e101
 		236: -1877614335, // 9015e101
 		235: -1877614335, // 9015e101
 		234: -1877614335, // 9015e101
@@ -41263,6 +41740,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photos_photos: {
+		237: -1916114267, // 8dca6aa5
 		236: -1916114267, // 8dca6aa5
 		235: -1916114267, // 8dca6aa5
 		234: -1916114267, // 8dca6aa5
@@ -41364,6 +41842,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photos_photosSlice: {
+		237: 352657236, // 15051f54
 		236: 352657236, // 15051f54
 		235: 352657236, // 15051f54
 		234: 352657236, // 15051f54
@@ -41465,6 +41944,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photos_photo: {
+		237: 539045032, // 20212ca8
 		236: 539045032, // 20212ca8
 		235: 539045032, // 20212ca8
 		234: 539045032, // 20212ca8
@@ -41566,6 +42046,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_file: {
+		237: 157948117, // 096a18d5
 		236: 157948117, // 096a18d5
 		235: 157948117, // 096a18d5
 		234: 157948117, // 096a18d5
@@ -41667,6 +42148,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_fileCdnRedirect: {
+		237: -242427324, // f18cda44
 		236: -242427324, // f18cda44
 		235: -242427324, // f18cda44
 		234: -242427324, // f18cda44
@@ -41768,6 +42250,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dcOption: {
+		237: 414687501, // 18b7a10d
 		236: 414687501, // 18b7a10d
 		235: 414687501, // 18b7a10d
 		234: 414687501, // 18b7a10d
@@ -41869,6 +42352,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_config: {
+		237: -870702050, // cc1a241e
 		236: -870702050, // cc1a241e
 		235: -870702050, // cc1a241e
 		234: -870702050, // cc1a241e
@@ -41970,6 +42454,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_nearestDc: {
+		237: -1910892683, // 8e1a1775
 		236: -1910892683, // 8e1a1775
 		235: -1910892683, // 8e1a1775
 		234: -1910892683, // 8e1a1775
@@ -42071,6 +42556,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_appUpdate: {
+		237: -860107216, // ccbbce30
 		236: -860107216, // ccbbce30
 		235: -860107216, // ccbbce30
 		234: -860107216, // ccbbce30
@@ -42172,6 +42658,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_noAppUpdate: {
+		237: -1000708810, // c45a6536
 		236: -1000708810, // c45a6536
 		235: -1000708810, // c45a6536
 		234: -1000708810, // c45a6536
@@ -42273,6 +42760,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_inviteText: {
+		237: 415997816, // 18cb9f78
 		236: 415997816, // 18cb9f78
 		235: 415997816, // 18cb9f78
 		234: 415997816, // 18cb9f78
@@ -42374,6 +42862,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedChatEmpty: {
+		237: -1417756512, // ab7ec0a0
 		236: -1417756512, // ab7ec0a0
 		235: -1417756512, // ab7ec0a0
 		234: -1417756512, // ab7ec0a0
@@ -42475,6 +42964,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedChatWaiting: {
+		237: 1722964307, // 66b25953
 		236: 1722964307, // 66b25953
 		235: 1722964307, // 66b25953
 		234: 1722964307, // 66b25953
@@ -42576,6 +43066,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedChatRequested: {
+		237: 1223809356, // 48f1d94c
 		236: 1223809356, // 48f1d94c
 		235: 1223809356, // 48f1d94c
 		234: 1223809356, // 48f1d94c
@@ -42677,6 +43168,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedChat: {
+		237: 1643173063, // 61f0d4c7
 		236: 1643173063, // 61f0d4c7
 		235: 1643173063, // 61f0d4c7
 		234: 1643173063, // 61f0d4c7
@@ -42778,6 +43270,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedChatDiscarded: {
+		237: 505183301, // 1e1c7c45
 		236: 505183301, // 1e1c7c45
 		235: 505183301, // 1e1c7c45
 		234: 505183301, // 1e1c7c45
@@ -42879,6 +43372,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputEncryptedChat: {
+		237: -247351839, // f141b5e1
 		236: -247351839, // f141b5e1
 		235: -247351839, // f141b5e1
 		234: -247351839, // f141b5e1
@@ -42980,6 +43474,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedFileEmpty: {
+		237: -1038136962, // c21f497e
 		236: -1038136962, // c21f497e
 		235: -1038136962, // c21f497e
 		234: -1038136962, // c21f497e
@@ -43081,6 +43576,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedFile: {
+		237: -1476358952, // a8008cd8
 		236: -1476358952, // a8008cd8
 		235: -1476358952, // a8008cd8
 		234: -1476358952, // a8008cd8
@@ -43182,6 +43678,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputEncryptedFileEmpty: {
+		237: 406307684, // 1837c364
 		236: 406307684, // 1837c364
 		235: 406307684, // 1837c364
 		234: 406307684, // 1837c364
@@ -43283,6 +43780,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputEncryptedFileUploaded: {
+		237: 1690108678, // 64bd0306
 		236: 1690108678, // 64bd0306
 		235: 1690108678, // 64bd0306
 		234: 1690108678, // 64bd0306
@@ -43384,6 +43882,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputEncryptedFile: {
+		237: 1511503333, // 5a17b5e5
 		236: 1511503333, // 5a17b5e5
 		235: 1511503333, // 5a17b5e5
 		234: 1511503333, // 5a17b5e5
@@ -43485,6 +43984,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputEncryptedFileBigUploaded: {
+		237: 767652808, // 2dc173c8
 		236: 767652808, // 2dc173c8
 		235: 767652808, // 2dc173c8
 		234: 767652808, // 2dc173c8
@@ -43586,6 +44086,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedMessage: {
+		237: -317144808, // ed18c118
 		236: -317144808, // ed18c118
 		235: -317144808, // ed18c118
 		234: -317144808, // ed18c118
@@ -43687,6 +44188,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_encryptedMessageService: {
+		237: 594758406, // 23734b06
 		236: 594758406, // 23734b06
 		235: 594758406, // 23734b06
 		234: 594758406, // 23734b06
@@ -43788,6 +44290,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_dhConfigNotModified: {
+		237: -1058912715, // c0e24635
 		236: -1058912715, // c0e24635
 		235: -1058912715, // c0e24635
 		234: -1058912715, // c0e24635
@@ -43889,6 +44392,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_dhConfig: {
+		237: 740433629, // 2c221edd
 		236: 740433629, // 2c221edd
 		235: 740433629, // 2c221edd
 		234: 740433629, // 2c221edd
@@ -43990,6 +44494,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sentEncryptedMessage: {
+		237: 1443858741, // 560f8935
 		236: 1443858741, // 560f8935
 		235: 1443858741, // 560f8935
 		234: 1443858741, // 560f8935
@@ -44091,6 +44596,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sentEncryptedFile: {
+		237: -1802240206, // 9493ff32
 		236: -1802240206, // 9493ff32
 		235: -1802240206, // 9493ff32
 		234: -1802240206, // 9493ff32
@@ -44192,6 +44698,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputDocumentEmpty: {
+		237: 1928391342, // 72f0eaae
 		236: 1928391342, // 72f0eaae
 		235: 1928391342, // 72f0eaae
 		234: 1928391342, // 72f0eaae
@@ -44293,6 +44800,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputDocument: {
+		237: 448771445, // 1abfb575
 		236: 448771445, // 1abfb575
 		235: 448771445, // 1abfb575
 		234: 448771445, // 1abfb575
@@ -44394,6 +44902,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentEmpty: {
+		237: 922273905, // 36f8c871
 		236: 922273905, // 36f8c871
 		235: 922273905, // 36f8c871
 		234: 922273905, // 36f8c871
@@ -44495,6 +45004,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_document: {
+		237: -1881881384, // 8fd4c4d8
 		236: -1881881384, // 8fd4c4d8
 		235: -1881881384, // 8fd4c4d8
 		234: -1881881384, // 8fd4c4d8
@@ -44596,6 +45106,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_support: {
+		237: 398898678, // 17c6b5f6
 		236: 398898678, // 17c6b5f6
 		235: 398898678, // 17c6b5f6
 		234: 398898678, // 17c6b5f6
@@ -44697,6 +45208,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notifyPeer: {
+		237: -1613493288, // 9fd40bd8
 		236: -1613493288, // 9fd40bd8
 		235: -1613493288, // 9fd40bd8
 		234: -1613493288, // 9fd40bd8
@@ -44798,6 +45310,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notifyUsers: {
+		237: -1261946036, // b4c83b4c
 		236: -1261946036, // b4c83b4c
 		235: -1261946036, // b4c83b4c
 		234: -1261946036, // b4c83b4c
@@ -44899,6 +45412,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notifyChats: {
+		237: -1073230141, // c007cec3
 		236: -1073230141, // c007cec3
 		235: -1073230141, // c007cec3
 		234: -1073230141, // c007cec3
@@ -45000,6 +45514,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notifyBroadcasts: {
+		237: -703403793, // d612e8ef
 		236: -703403793, // d612e8ef
 		235: -703403793, // d612e8ef
 		234: -703403793, // d612e8ef
@@ -45101,6 +45616,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notifyForumTopic: {
+		237: 577659656, // 226e6308
 		236: 577659656, // 226e6308
 		235: 577659656, // 226e6308
 		234: 577659656, // 226e6308
@@ -45193,6 +45709,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notifyCommunity: {
+		237: -1103664743, // be376999
 		236: -1103664743, // be376999
 		235: -1103664743, // be376999
 		234: -1103664743, // be376999
@@ -45205,6 +45722,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageTypingAction: {
+		237: 381645902, // 16bf744e
 		236: 381645902, // 16bf744e
 		235: 381645902, // 16bf744e
 		234: 381645902, // 16bf744e
@@ -45306,6 +45824,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageCancelAction: {
+		237: -44119819, // fd5ec8f5
 		236: -44119819, // fd5ec8f5
 		235: -44119819, // fd5ec8f5
 		234: -44119819, // fd5ec8f5
@@ -45407,6 +45926,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageRecordVideoAction: {
+		237: -1584933265, // a187d66f
 		236: -1584933265, // a187d66f
 		235: -1584933265, // a187d66f
 		234: -1584933265, // a187d66f
@@ -45508,6 +46028,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageUploadVideoAction: {
+		237: -378127636, // e9763aec
 		236: -378127636, // e9763aec
 		235: -378127636, // e9763aec
 		234: -378127636, // e9763aec
@@ -45609,6 +46130,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageRecordAudioAction: {
+		237: -718310409, // d52f73f7
 		236: -718310409, // d52f73f7
 		235: -718310409, // d52f73f7
 		234: -718310409, // d52f73f7
@@ -45710,6 +46232,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageUploadAudioAction: {
+		237: -212740181, // f351d7ab
 		236: -212740181, // f351d7ab
 		235: -212740181, // f351d7ab
 		234: -212740181, // f351d7ab
@@ -45811,6 +46334,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageUploadPhotoAction: {
+		237: -774682074, // d1d34a26
 		236: -774682074, // d1d34a26
 		235: -774682074, // d1d34a26
 		234: -774682074, // d1d34a26
@@ -45912,6 +46436,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageUploadDocumentAction: {
+		237: -1441998364, // aa0cd9e4
 		236: -1441998364, // aa0cd9e4
 		235: -1441998364, // aa0cd9e4
 		234: -1441998364, // aa0cd9e4
@@ -46013,6 +46538,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageGeoLocationAction: {
+		237: 393186209, // 176f8ba1
 		236: 393186209, // 176f8ba1
 		235: 393186209, // 176f8ba1
 		234: 393186209, // 176f8ba1
@@ -46114,6 +46640,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageChooseContactAction: {
+		237: 1653390447, // 628cbc6f
 		236: 1653390447, // 628cbc6f
 		235: 1653390447, // 628cbc6f
 		234: 1653390447, // 628cbc6f
@@ -46215,6 +46742,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageGamePlayAction: {
+		237: -580219064, // dd6a8f48
 		236: -580219064, // dd6a8f48
 		235: -580219064, // dd6a8f48
 		234: -580219064, // dd6a8f48
@@ -46316,6 +46844,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageRecordRoundAction: {
+		237: -1997373508, // 88f27fbc
 		236: -1997373508, // 88f27fbc
 		235: -1997373508, // 88f27fbc
 		234: -1997373508, // 88f27fbc
@@ -46417,6 +46946,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageUploadRoundAction: {
+		237: 608050278, // 243e1c66
 		236: 608050278, // 243e1c66
 		235: 608050278, // 243e1c66
 		234: 608050278, // 243e1c66
@@ -46518,6 +47048,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_speakingInGroupCallAction: {
+		237: -651419003, // d92c2285
 		236: -651419003, // d92c2285
 		235: -651419003, // d92c2285
 		234: -651419003, // d92c2285
@@ -46619,6 +47150,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageHistoryImportAction: {
+		237: -606432698, // dbda9246
 		236: -606432698, // dbda9246
 		235: -606432698, // dbda9246
 		234: -606432698, // dbda9246
@@ -46720,6 +47252,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageChooseStickerAction: {
+		237: -1336228175, // b05ac6b1
 		236: -1336228175, // b05ac6b1
 		235: -1336228175, // b05ac6b1
 		234: -1336228175, // b05ac6b1
@@ -46821,6 +47354,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageEmojiInteraction: {
+		237: 630664139, // 25972bcb
 		236: 630664139, // 25972bcb
 		235: 630664139, // 25972bcb
 		234: 630664139, // 25972bcb
@@ -46922,6 +47456,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageEmojiInteractionSeen: {
+		237: -1234857938, // b665902e
 		236: -1234857938, // b665902e
 		235: -1234857938, // b665902e
 		234: -1234857938, // b665902e
@@ -47023,6 +47558,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageTextDraftAction: {
+		237: 909162586, // 3630b85a
 		236: 909162586, // 3630b85a
 		235: 909162586, // 3630b85a
 		234: 909162586, // 3630b85a
@@ -47047,6 +47583,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSendMessageRichMessageDraftAction: {
+		237: -1455962178, // a937c7be
 		236: -1455962178, // a937c7be
 		235: -1455962178, // a937c7be
 		234: -1455962178, // a937c7be
@@ -47060,6 +47597,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageRichMessageDraftAction: {
+		237: 1381386387,  // 52564893
 		236: 1381386387,  // 52564893
 		235: 1381386387,  // 52564893
 		234: 1381386387,  // 52564893
@@ -47073,6 +47611,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendMessageStopDraftAction: {
+		237: -67566928, // fbf902b0
 		236: -67566928, // fbf902b0
 		235: -67566928, // fbf902b0
 		234: -67566928, // fbf902b0
@@ -47084,6 +47623,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_found: {
+		237: -1290580579, // b3134d9d
 		236: -1290580579, // b3134d9d
 		235: -1290580579, // b3134d9d
 		234: -1290580579, // b3134d9d
@@ -47185,6 +47725,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyStatusTimestamp: {
+		237: 1335282456, // 4f96cb18
 		236: 1335282456, // 4f96cb18
 		235: 1335282456, // 4f96cb18
 		234: 1335282456, // 4f96cb18
@@ -47286,6 +47827,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyChatInvite: {
+		237: -1107622874, // bdfb0426
 		236: -1107622874, // bdfb0426
 		235: -1107622874, // bdfb0426
 		234: -1107622874, // bdfb0426
@@ -47387,6 +47929,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyPhoneCall: {
+		237: -88417185, // fabadc5f
 		236: -88417185, // fabadc5f
 		235: -88417185, // fabadc5f
 		234: -88417185, // fabadc5f
@@ -47488,6 +48031,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyPhoneP2P: {
+		237: -610373422, // db9e70d2
 		236: -610373422, // db9e70d2
 		235: -610373422, // db9e70d2
 		234: -610373422, // db9e70d2
@@ -47589,6 +48133,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyForwards: {
+		237: -1529000952, // a4dd4c08
 		236: -1529000952, // a4dd4c08
 		235: -1529000952, // a4dd4c08
 		234: -1529000952, // a4dd4c08
@@ -47690,6 +48235,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyProfilePhoto: {
+		237: 1461304012, // 5719bacc
 		236: 1461304012, // 5719bacc
 		235: 1461304012, // 5719bacc
 		234: 1461304012, // 5719bacc
@@ -47791,6 +48337,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyPhoneNumber: {
+		237: 55761658, // 0352dafa
 		236: 55761658, // 0352dafa
 		235: 55761658, // 0352dafa
 		234: 55761658, // 0352dafa
@@ -47892,6 +48439,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyAddedByPhone: {
+		237: -786326563, // d1219bdd
 		236: -786326563, // d1219bdd
 		235: -786326563, // d1219bdd
 		234: -786326563, // d1219bdd
@@ -47993,6 +48541,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyVoiceMessages: {
+		237: -1360618136, // aee69d68
 		236: -1360618136, // aee69d68
 		235: -1360618136, // aee69d68
 		234: -1360618136, // aee69d68
@@ -48089,6 +48638,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyAbout: {
+		237: 941870144, // 3823cc40
 		236: 941870144, // 3823cc40
 		235: 941870144, // 3823cc40
 		234: 941870144, // 3823cc40
@@ -48170,6 +48720,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyBirthday: {
+		237: -698740276, // d65a11cc
 		236: -698740276, // d65a11cc
 		235: -698740276, // d65a11cc
 		234: -698740276, // d65a11cc
@@ -48233,6 +48784,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyStarGiftsAutoSave: {
+		237: -512548031, // e1732341
 		236: -512548031, // e1732341
 		235: -512548031, // e1732341
 		234: -512548031, // e1732341
@@ -48280,6 +48832,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeyNoPaidMessages: {
+		237: -1111124044, // bdc597b4
 		236: -1111124044, // bdc597b4
 		235: -1111124044, // bdc597b4
 		234: -1111124044, // bdc597b4
@@ -48320,6 +48873,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyKeySavedMusic: {
+		237: 1304334886, // 4dbe9226
 		236: 1304334886, // 4dbe9226
 		235: 1304334886, // 4dbe9226
 		234: 1304334886, // 4dbe9226
@@ -48343,6 +48897,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyStatusTimestamp: {
+		237: -1137792208, // bc2eab30
 		236: -1137792208, // bc2eab30
 		235: -1137792208, // bc2eab30
 		234: -1137792208, // bc2eab30
@@ -48444,6 +48999,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyChatInvite: {
+		237: 1343122938, // 500e6dfa
 		236: 1343122938, // 500e6dfa
 		235: 1343122938, // 500e6dfa
 		234: 1343122938, // 500e6dfa
@@ -48545,6 +49101,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyPhoneCall: {
+		237: 1030105979, // 3d662b7b
 		236: 1030105979, // 3d662b7b
 		235: 1030105979, // 3d662b7b
 		234: 1030105979, // 3d662b7b
@@ -48646,6 +49203,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyPhoneP2P: {
+		237: 961092808, // 39491cc8
 		236: 961092808, // 39491cc8
 		235: 961092808, // 39491cc8
 		234: 961092808, // 39491cc8
@@ -48747,6 +49305,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyForwards: {
+		237: 1777096355, // 69ec56a3
 		236: 1777096355, // 69ec56a3
 		235: 1777096355, // 69ec56a3
 		234: 1777096355, // 69ec56a3
@@ -48848,6 +49407,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyProfilePhoto: {
+		237: -1777000467, // 96151fed
 		236: -1777000467, // 96151fed
 		235: -1777000467, // 96151fed
 		234: -1777000467, // 96151fed
@@ -48949,6 +49509,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyPhoneNumber: {
+		237: -778378131, // d19ae46d
 		236: -778378131, // d19ae46d
 		235: -778378131, // d19ae46d
 		234: -778378131, // d19ae46d
@@ -49050,6 +49611,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyAddedByPhone: {
+		237: 1124062251, // 42ffd42b
 		236: 1124062251, // 42ffd42b
 		235: 1124062251, // 42ffd42b
 		234: 1124062251, // 42ffd42b
@@ -49151,6 +49713,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyVoiceMessages: {
+		237: 110621716, // 0697f414
 		236: 110621716, // 0697f414
 		235: 110621716, // 0697f414
 		234: 110621716, // 0697f414
@@ -49247,6 +49810,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyAbout: {
+		237: -1534675103, // a486b761
 		236: -1534675103, // a486b761
 		235: -1534675103, // a486b761
 		234: -1534675103, // a486b761
@@ -49328,6 +49892,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyBirthday: {
+		237: 536913176, // 2000a518
 		236: 536913176, // 2000a518
 		235: 536913176, // 2000a518
 		234: 536913176, // 2000a518
@@ -49391,6 +49956,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyStarGiftsAutoSave: {
+		237: 749010424, // 2ca4fdf8
 		236: 749010424, // 2ca4fdf8
 		235: 749010424, // 2ca4fdf8
 		234: 749010424, // 2ca4fdf8
@@ -49438,6 +50004,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeyNoPaidMessages: {
+		237: 399722706, // 17d348d2
 		236: 399722706, // 17d348d2
 		235: 399722706, // 17d348d2
 		234: 399722706, // 17d348d2
@@ -49478,6 +50045,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyKeySavedMusic: {
+		237: -8759525, // ff7a571b
 		236: -8759525, // ff7a571b
 		235: -8759525, // ff7a571b
 		234: -8759525, // ff7a571b
@@ -49501,6 +50069,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueAllowContacts: {
+		237: 218751099, // 0d09e07b
 		236: 218751099, // 0d09e07b
 		235: 218751099, // 0d09e07b
 		234: 218751099, // 0d09e07b
@@ -49602,6 +50171,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueAllowAll: {
+		237: 407582158, // 184b35ce
 		236: 407582158, // 184b35ce
 		235: 407582158, // 184b35ce
 		234: 407582158, // 184b35ce
@@ -49703,6 +50273,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueAllowUsers: {
+		237: 320652927, // 131cc67f
 		236: 320652927, // 131cc67f
 		235: 320652927, // 131cc67f
 		234: 320652927, // 131cc67f
@@ -49804,6 +50375,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueDisallowContacts: {
+		237: 195371015, // 0ba52007
 		236: 195371015, // 0ba52007
 		235: 195371015, // 0ba52007
 		234: 195371015, // 0ba52007
@@ -49905,6 +50477,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueDisallowAll: {
+		237: -697604407, // d66b66c9
 		236: -697604407, // d66b66c9
 		235: -697604407, // d66b66c9
 		234: -697604407, // d66b66c9
@@ -50006,6 +50579,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueDisallowUsers: {
+		237: -1877932953, // 90110467
 		236: -1877932953, // 90110467
 		235: -1877932953, // 90110467
 		234: -1877932953, // 90110467
@@ -50107,6 +50681,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueAllowChatParticipants: {
+		237: -2079962673, // 840649cf
 		236: -2079962673, // 840649cf
 		235: -2079962673, // 840649cf
 		234: -2079962673, // 840649cf
@@ -50208,6 +50783,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueDisallowChatParticipants: {
+		237: -380694650, // e94f0f86
 		236: -380694650, // e94f0f86
 		235: -380694650, // e94f0f86
 		234: -380694650, // e94f0f86
@@ -50309,6 +50885,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueAllowCloseFriends: {
+		237: 793067081, // 2f453e49
 		236: 793067081, // 2f453e49
 		235: 793067081, // 2f453e49
 		234: 793067081, // 2f453e49
@@ -50389,6 +50966,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueAllowPremium: {
+		237: 2009975281, // 77cdc9f1
 		236: 2009975281, // 77cdc9f1
 		235: 2009975281, // 77cdc9f1
 		234: 2009975281, // 77cdc9f1
@@ -50452,6 +51030,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueAllowBots: {
+		237: 1515179237, // 5a4fcce5
 		236: 1515179237, // 5a4fcce5
 		235: 1515179237, // 5a4fcce5
 		234: 1515179237, // 5a4fcce5
@@ -50499,6 +51078,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPrivacyValueDisallowBots: {
+		237: -991594219, // c4e57915
 		236: -991594219, // c4e57915
 		235: -991594219, // c4e57915
 		234: -991594219, // c4e57915
@@ -50546,6 +51126,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueAllowContacts: {
+		237: -123988, // fffe1bac
 		236: -123988, // fffe1bac
 		235: -123988, // fffe1bac
 		234: -123988, // fffe1bac
@@ -50647,6 +51228,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueAllowAll: {
+		237: 1698855810, // 65427b82
 		236: 1698855810, // 65427b82
 		235: 1698855810, // 65427b82
 		234: 1698855810, // 65427b82
@@ -50748,6 +51330,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueAllowUsers: {
+		237: -1198497870, // b8905fb2
 		236: -1198497870, // b8905fb2
 		235: -1198497870, // b8905fb2
 		234: -1198497870, // b8905fb2
@@ -50849,6 +51432,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueDisallowContacts: {
+		237: -125240806, // f888fa1a
 		236: -125240806, // f888fa1a
 		235: -125240806, // f888fa1a
 		234: -125240806, // f888fa1a
@@ -50950,6 +51534,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueDisallowAll: {
+		237: -1955338397, // 8b73e763
 		236: -1955338397, // 8b73e763
 		235: -1955338397, // 8b73e763
 		234: -1955338397, // 8b73e763
@@ -51051,6 +51636,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueDisallowUsers: {
+		237: -463335103, // e4621141
 		236: -463335103, // e4621141
 		235: -463335103, // e4621141
 		234: -463335103, // e4621141
@@ -51152,6 +51738,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueAllowChatParticipants: {
+		237: 1796427406, // 6b134e8e
 		236: 1796427406, // 6b134e8e
 		235: 1796427406, // 6b134e8e
 		234: 1796427406, // 6b134e8e
@@ -51253,6 +51840,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueDisallowChatParticipants: {
+		237: 1103656293, // 41c87565
 		236: 1103656293, // 41c87565
 		235: 1103656293, // 41c87565
 		234: 1103656293, // 41c87565
@@ -51354,6 +51942,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueAllowCloseFriends: {
+		237: -135735141, // f7e8d89b
 		236: -135735141, // f7e8d89b
 		235: -135735141, // f7e8d89b
 		234: -135735141, // f7e8d89b
@@ -51434,6 +52023,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueAllowPremium: {
+		237: -320241333, // ece9814b
 		236: -320241333, // ece9814b
 		235: -320241333, // ece9814b
 		234: -320241333, // ece9814b
@@ -51497,6 +52087,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueAllowBots: {
+		237: 558242653, // 21461b5d
 		236: 558242653, // 21461b5d
 		235: 558242653, // 21461b5d
 		234: 558242653, // 21461b5d
@@ -51544,6 +52135,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_privacyValueDisallowBots: {
+		237: -156895185, // f6a5f82f
 		236: -156895185, // f6a5f82f
 		235: -156895185, // f6a5f82f
 		234: -156895185, // f6a5f82f
@@ -51591,6 +52183,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_privacyRules: {
+		237: 1352683077, // 50a04e45
 		236: 1352683077, // 50a04e45
 		235: 1352683077, // 50a04e45
 		234: 1352683077, // 50a04e45
@@ -51692,6 +52285,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_accountDaysTTL: {
+		237: -1194283041, // b8d0afdf
 		236: -1194283041, // b8d0afdf
 		235: -1194283041, // b8d0afdf
 		234: -1194283041, // b8d0afdf
@@ -51793,6 +52387,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentAttributeImageSize: {
+		237: 1815593308, // 6c37c15c
 		236: 1815593308, // 6c37c15c
 		235: 1815593308, // 6c37c15c
 		234: 1815593308, // 6c37c15c
@@ -51894,6 +52489,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentAttributeAnimated: {
+		237: 297109817, // 11b58939
 		236: 297109817, // 11b58939
 		235: 297109817, // 11b58939
 		234: 297109817, // 11b58939
@@ -51995,6 +52591,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentAttributeSticker: {
+		237: 1662637586, // 6319d612
 		236: 1662637586, // 6319d612
 		235: 1662637586, // 6319d612
 		234: 1662637586, // 6319d612
@@ -52096,6 +52693,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentAttributeVideo: {
+		237: 1137015880, // 43c57c48
 		236: 1137015880, // 43c57c48
 		235: 1137015880, // 43c57c48
 		234: 1137015880, // 43c57c48
@@ -52197,6 +52795,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentAttributeAudio: {
+		237: -1739392570, // 9852f9c6
 		236: -1739392570, // 9852f9c6
 		235: -1739392570, // 9852f9c6
 		234: -1739392570, // 9852f9c6
@@ -52298,6 +52897,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentAttributeFilename: {
+		237: 358154344, // 15590068
 		236: 358154344, // 15590068
 		235: 358154344, // 15590068
 		234: 358154344, // 15590068
@@ -52399,6 +52999,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentAttributeHasStickers: {
+		237: -1744710921, // 9801d2f7
 		236: -1744710921, // 9801d2f7
 		235: -1744710921, // 9801d2f7
 		234: -1744710921, // 9801d2f7
@@ -52500,6 +53101,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_documentAttributeCustomEmoji: {
+		237: -48981863, // fd149899
 		236: -48981863, // fd149899
 		235: -48981863, // fd149899
 		234: -48981863, // fd149899
@@ -52596,6 +53198,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_stickersNotModified: {
+		237: -244016606, // f1749a22
 		236: -244016606, // f1749a22
 		235: -244016606, // f1749a22
 		234: -244016606, // f1749a22
@@ -52697,6 +53300,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_stickers: {
+		237: 816245886, // 30a6ec7e
 		236: 816245886, // 30a6ec7e
 		235: 816245886, // 30a6ec7e
 		234: 816245886, // 30a6ec7e
@@ -52798,6 +53402,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickerPack: {
+		237: 313694676, // 12b299d4
 		236: 313694676, // 12b299d4
 		235: 313694676, // 12b299d4
 		234: 313694676, // 12b299d4
@@ -52899,6 +53504,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_allStickersNotModified: {
+		237: -395967805, // e86602c3
 		236: -395967805, // e86602c3
 		235: -395967805, // e86602c3
 		234: -395967805, // e86602c3
@@ -53000,6 +53606,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_allStickers: {
+		237: -843329861, // cdbbcebb
 		236: -843329861, // cdbbcebb
 		235: -843329861, // cdbbcebb
 		234: -843329861, // cdbbcebb
@@ -53101,6 +53708,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_affectedMessages: {
+		237: -2066640507, // 84d19185
 		236: -2066640507, // 84d19185
 		235: -2066640507, // 84d19185
 		234: -2066640507, // 84d19185
@@ -53202,6 +53810,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageEmpty: {
+		237: 555358088,  // 211a1788
 		236: 555358088,  // 211a1788
 		235: 555358088,  // 211a1788
 		234: 555358088,  // 211a1788
@@ -53303,6 +53912,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPagePending: {
+		237: -1328464313, // b0d13e47
 		236: -1328464313, // b0d13e47
 		235: -1328464313, // b0d13e47
 		234: -1328464313, // b0d13e47
@@ -53404,6 +54014,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPage: {
+		237: -392411726, // e89c45b2
 		236: -392411726, // e89c45b2
 		235: -392411726, // e89c45b2
 		234: -392411726, // e89c45b2
@@ -53505,6 +54116,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageNotModified: {
+		237: 1930545681, // 7311ca11
 		236: 1930545681, // 7311ca11
 		235: 1930545681, // 7311ca11
 		234: 1930545681, // 7311ca11
@@ -53606,6 +54218,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_authorization: {
+		237: -1392388579, // ad01d61d
 		236: -1392388579, // ad01d61d
 		235: -1392388579, // ad01d61d
 		234: -1392388579, // ad01d61d
@@ -53707,6 +54320,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_authorizations: {
+		237: 1275039392, // 4bff8ea0
 		236: 1275039392, // 4bff8ea0
 		235: 1275039392, // 4bff8ea0
 		234: 1275039392, // 4bff8ea0
@@ -53808,6 +54422,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_password: {
+		237: -1787080453, // 957b50fb
 		236: -1787080453, // 957b50fb
 		235: -1787080453, // 957b50fb
 		234: -1787080453, // 957b50fb
@@ -53909,6 +54524,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_passwordSettings: {
+		237: -1705233435, // 9a5c33e5
 		236: -1705233435, // 9a5c33e5
 		235: -1705233435, // 9a5c33e5
 		234: -1705233435, // 9a5c33e5
@@ -54010,6 +54626,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_passwordInputSettings: {
+		237: -1036572727, // c23727c9
 		236: -1036572727, // c23727c9
 		235: -1036572727, // c23727c9
 		234: -1036572727, // c23727c9
@@ -54111,6 +54728,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_passwordRecovery: {
+		237: 326715557, // 137948a5
 		236: 326715557, // 137948a5
 		235: 326715557, // 137948a5
 		234: 326715557, // 137948a5
@@ -54212,6 +54830,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_receivedNotifyMessage: {
+		237: -1551583367, // a384b779
 		236: -1551583367, // a384b779
 		235: -1551583367, // a384b779
 		234: -1551583367, // a384b779
@@ -54313,6 +54932,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatInviteExported: {
+		237: -1574126186, // a22cbd96
 		236: -1574126186, // a22cbd96
 		235: -1574126186, // a22cbd96
 		234: -1574126186, // a22cbd96
@@ -54414,6 +55034,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatInvitePublicJoinRequests: {
+		237: -317687113, // ed107ab7
 		236: -317687113, // ed107ab7
 		235: -317687113, // ed107ab7
 		234: -317687113, // ed107ab7
@@ -54512,6 +55133,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatInviteAlready: {
+		237: 1516793212, // 5a686d7c
 		236: 1516793212, // 5a686d7c
 		235: 1516793212, // 5a686d7c
 		234: 1516793212, // 5a686d7c
@@ -54613,6 +55235,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatInvite: {
+		237: 1553807106, // 5c9d3702
 		236: 1553807106, // 5c9d3702
 		235: 1553807106, // 5c9d3702
 		234: 1553807106, // 5c9d3702
@@ -54714,6 +55337,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatInvitePeek: {
+		237: 1634294960, // 61695cb0
 		236: 1634294960, // 61695cb0
 		235: 1634294960, // 61695cb0
 		234: 1634294960, // 61695cb0
@@ -54815,6 +55439,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetEmpty: {
+		237: -4838507, // ffb62b95
 		236: -4838507, // ffb62b95
 		235: -4838507, // ffb62b95
 		234: -4838507, // ffb62b95
@@ -54916,6 +55541,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetID: {
+		237: -1645763991, // 9de7a269
 		236: -1645763991, // 9de7a269
 		235: -1645763991, // 9de7a269
 		234: -1645763991, // 9de7a269
@@ -55017,6 +55643,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetShortName: {
+		237: -2044933984, // 861cc8a0
 		236: -2044933984, // 861cc8a0
 		235: -2044933984, // 861cc8a0
 		234: -2044933984, // 861cc8a0
@@ -55118,6 +55745,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetAnimatedEmoji: {
+		237: 42402760, // 028703c8
 		236: 42402760, // 028703c8
 		235: 42402760, // 028703c8
 		234: 42402760, // 028703c8
@@ -55219,6 +55847,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetDice: {
+		237: -427863538, // e67f520e
 		236: -427863538, // e67f520e
 		235: -427863538, // e67f520e
 		234: -427863538, // e67f520e
@@ -55320,6 +55949,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetAnimatedEmojiAnimations: {
+		237: 215889721, // 0cde3739
 		236: 215889721, // 0cde3739
 		235: 215889721, // 0cde3739
 		234: 215889721, // 0cde3739
@@ -55421,6 +56051,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetPremiumGifts: {
+		237: -930399486, // c88b3b02
 		236: -930399486, // c88b3b02
 		235: -930399486, // c88b3b02
 		234: -930399486, // c88b3b02
@@ -55517,6 +56148,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetEmojiGenericAnimations: {
+		237: 80008398, // 04c4d4ce
 		236: 80008398, // 04c4d4ce
 		235: 80008398, // 04c4d4ce
 		234: 80008398, // 04c4d4ce
@@ -55612,6 +56244,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetEmojiDefaultStatuses: {
+		237: 701560302, // 29d0f5ee
 		236: 701560302, // 29d0f5ee
 		235: 701560302, // 29d0f5ee
 		234: 701560302, // 29d0f5ee
@@ -55707,6 +56340,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetEmojiDefaultTopicIcons: {
+		237: 1153562857, // 44c1f8e9
 		236: 1153562857, // 44c1f8e9
 		235: 1153562857, // 44c1f8e9
 		234: 1153562857, // 44c1f8e9
@@ -55799,6 +56433,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetEmojiChannelDefaultStatuses: {
+		237: 1232373075, // 49748553
 		236: 1232373075, // 49748553
 		235: 1232373075, // 49748553
 		234: 1232373075, // 49748553
@@ -55870,6 +56505,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetTonGifts: {
+		237: 485912992, // 1cf671a0
 		236: 485912992, // 1cf671a0
 		235: 485912992, // 1cf671a0
 		234: 485912992, // 1cf671a0
@@ -55904,6 +56540,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickerSet: {
+		237: 768691932,  // 2dd14edc
 		236: 768691932,  // 2dd14edc
 		235: 768691932,  // 2dd14edc
 		234: 768691932,  // 2dd14edc
@@ -56005,6 +56642,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_stickerSet: {
+		237: 1846886166,  // 6e153f16
 		236: 1846886166,  // 6e153f16
 		235: 1846886166,  // 6e153f16
 		234: 1846886166,  // 6e153f16
@@ -56106,6 +56744,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_stickerSetNotModified: {
+		237: -738646805, // d3f924eb
 		236: -738646805, // d3f924eb
 		235: -738646805, // d3f924eb
 		234: -738646805, // d3f924eb
@@ -56207,6 +56846,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botCommand: {
+		237: -1739401518, // 9852d6d2
 		236: -1739401518, // 9852d6d2
 		235: -1739401518, // 9852d6d2
 		234: -1739401518, // 9852d6d2
@@ -56308,6 +56948,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInfo: {
+		237: 1300890265,  // 4d8a0299
 		236: 1300890265,  // 4d8a0299
 		235: 1300890265,  // 4d8a0299
 		234: 1300890265,  // 4d8a0299
@@ -56409,6 +57050,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_keyboardButton: {
+		237: 795322159,   // 2f67a72f
 		236: 795322159,   // 2f67a72f
 		235: 795322159,   // 2f67a72f
 		234: 795322159,   // 2f67a72f
@@ -56510,6 +57152,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_keyboardButtonRow: {
+		237: 2002815875, // 77608b83
 		236: 2002815875, // 77608b83
 		235: 2002815875, // 77608b83
 		234: 2002815875, // 77608b83
@@ -56611,6 +57254,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_replyKeyboardHide: {
+		237: -1606526075, // a03e5b85
 		236: -1606526075, // a03e5b85
 		235: -1606526075, // a03e5b85
 		234: -1606526075, // a03e5b85
@@ -56712,6 +57356,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_replyKeyboardForceReply: {
+		237: -2035021048, // 86b40b08
 		236: -2035021048, // 86b40b08
 		235: -2035021048, // 86b40b08
 		234: -2035021048, // 86b40b08
@@ -56813,6 +57458,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_replyKeyboardMarkup: {
+		237: -2049074735, // 85dd99d1
 		236: -2049074735, // 85dd99d1
 		235: -2049074735, // 85dd99d1
 		234: -2049074735, // 85dd99d1
@@ -56914,6 +57560,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_replyInlineMarkup: {
+		237: -1297000592, // b2b15770
 		236: -1297000592, // b2b15770
 		235: -1297000592, // b2b15770
 		234: -1297000592, // b2b15770
@@ -57015,6 +57662,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityUnknown: {
+		237: -1148011883, // bb92ba95
 		236: -1148011883, // bb92ba95
 		235: -1148011883, // bb92ba95
 		234: -1148011883, // bb92ba95
@@ -57116,6 +57764,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityMention: {
+		237: -100378723, // fa04579d
 		236: -100378723, // fa04579d
 		235: -100378723, // fa04579d
 		234: -100378723, // fa04579d
@@ -57217,6 +57866,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityHashtag: {
+		237: 1868782349, // 6f635b0d
 		236: 1868782349, // 6f635b0d
 		235: 1868782349, // 6f635b0d
 		234: 1868782349, // 6f635b0d
@@ -57318,6 +57968,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityBotCommand: {
+		237: 1827637959, // 6cef8ac7
 		236: 1827637959, // 6cef8ac7
 		235: 1827637959, // 6cef8ac7
 		234: 1827637959, // 6cef8ac7
@@ -57419,6 +58070,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityUrl: {
+		237: 1859134776, // 6ed02538
 		236: 1859134776, // 6ed02538
 		235: 1859134776, // 6ed02538
 		234: 1859134776, // 6ed02538
@@ -57520,6 +58172,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityEmail: {
+		237: 1692693954, // 64e475c2
 		236: 1692693954, // 64e475c2
 		235: 1692693954, // 64e475c2
 		234: 1692693954, // 64e475c2
@@ -57621,6 +58274,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityBold: {
+		237: -1117713463, // bd610bc9
 		236: -1117713463, // bd610bc9
 		235: -1117713463, // bd610bc9
 		234: -1117713463, // bd610bc9
@@ -57722,6 +58376,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityItalic: {
+		237: -2106619040, // 826f8b60
 		236: -2106619040, // 826f8b60
 		235: -2106619040, // 826f8b60
 		234: -2106619040, // 826f8b60
@@ -57823,6 +58478,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityCode: {
+		237: 681706865, // 28a20571
 		236: 681706865, // 28a20571
 		235: 681706865, // 28a20571
 		234: 681706865, // 28a20571
@@ -57924,6 +58580,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityPre: {
+		237: 1938967520, // 73924be0
 		236: 1938967520, // 73924be0
 		235: 1938967520, // 73924be0
 		234: 1938967520, // 73924be0
@@ -58025,6 +58682,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityTextUrl: {
+		237: 1990644519, // 76a6d327
 		236: 1990644519, // 76a6d327
 		235: 1990644519, // 76a6d327
 		234: 1990644519, // 76a6d327
@@ -58126,6 +58784,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityMentionName: {
+		237: -595914432, // dc7b1140
 		236: -595914432, // dc7b1140
 		235: -595914432, // dc7b1140
 		234: -595914432, // dc7b1140
@@ -58227,6 +58886,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessageEntityMentionName: {
+		237: 546203849, // 208e68c9
 		236: 546203849, // 208e68c9
 		235: 546203849, // 208e68c9
 		234: 546203849, // 208e68c9
@@ -58328,6 +58988,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityPhone: {
+		237: -1687559349, // 9b69e34b
 		236: -1687559349, // 9b69e34b
 		235: -1687559349, // 9b69e34b
 		234: -1687559349, // 9b69e34b
@@ -58429,6 +59090,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityCashtag: {
+		237: 1280209983, // 4c4e743f
 		236: 1280209983, // 4c4e743f
 		235: 1280209983, // 4c4e743f
 		234: 1280209983, // 4c4e743f
@@ -58530,6 +59192,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityUnderline: {
+		237: -1672577397, // 9c4e7e8b
 		236: -1672577397, // 9c4e7e8b
 		235: -1672577397, // 9c4e7e8b
 		234: -1672577397, // 9c4e7e8b
@@ -58631,6 +59294,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityStrike: {
+		237: -1090087980, // bf0693d4
 		236: -1090087980, // bf0693d4
 		235: -1090087980, // bf0693d4
 		234: -1090087980, // bf0693d4
@@ -58732,6 +59396,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityBankCard: {
+		237: 1981704948, // 761e6af4
 		236: 1981704948, // 761e6af4
 		235: 1981704948, // 761e6af4
 		234: 1981704948, // 761e6af4
@@ -58833,6 +59498,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntitySpoiler: {
+		237: 852137487, // 32ca960f
 		236: 852137487, // 32ca960f
 		235: 852137487, // 32ca960f
 		234: 852137487, // 32ca960f
@@ -58934,6 +59600,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityCustomEmoji: {
+		237: -925956616, // c8cf05f8
 		236: -925956616, // c8cf05f8
 		235: -925956616, // c8cf05f8
 		234: -925956616, // c8cf05f8
@@ -59030,6 +59697,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityBlockquote: {
+		237: -238245204, // f1ccaaac
 		236: -238245204, // f1ccaaac
 		235: -238245204, // f1ccaaac
 		234: -238245204, // f1ccaaac
@@ -59131,6 +59799,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityFormattedDate: {
+		237: -1874147385, // 904ac7c7
 		236: -1874147385, // 904ac7c7
 		235: -1874147385, // 904ac7c7
 		234: -1874147385, // 904ac7c7
@@ -59148,6 +59817,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityDiffInsert: {
+		237: 1903653142, // 71777116
 		236: 1903653142, // 71777116
 		235: 1903653142, // 71777116
 		234: 1903653142, // 71777116
@@ -59164,6 +59834,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityDiffReplace: {
+		237: -960371289, // c6c1e5a7
 		236: -960371289, // c6c1e5a7
 		235: -960371289, // c6c1e5a7
 		234: -960371289, // c6c1e5a7
@@ -59180,6 +59851,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityDiffDelete: {
+		237: 106086853, // 0652c1c5
 		236: 106086853, // 0652c1c5
 		235: 106086853, // 0652c1c5
 		234: 106086853, // 0652c1c5
@@ -59196,6 +59868,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageEntityTonAddress: {
+		237: -39075891, // fdabbfcd
 		236: -39075891, // fdabbfcd
 		235: -39075891, // fdabbfcd
 		234: -39075891, // fdabbfcd
@@ -59206,6 +59879,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChannelEmpty: {
+		237: -292807034, // ee8c1e86
 		236: -292807034, // ee8c1e86
 		235: -292807034, // ee8c1e86
 		234: -292807034, // ee8c1e86
@@ -59307,6 +59981,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChannel: {
+		237: -212145112, // f35aec28
 		236: -212145112, // f35aec28
 		235: -212145112, // f35aec28
 		234: -212145112, // f35aec28
@@ -59408,6 +60083,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChannelFromMessage: {
+		237: 1536380829, // 5b934f9d
 		236: 1536380829, // 5b934f9d
 		235: 1536380829, // 5b934f9d
 		234: 1536380829, // 5b934f9d
@@ -59509,6 +60185,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_resolvedPeer: {
+		237: 2131196633, // 7f077ad9
 		236: 2131196633, // 7f077ad9
 		235: 2131196633, // 7f077ad9
 		234: 2131196633, // 7f077ad9
@@ -59610,6 +60287,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageRange: {
+		237: 182649427, // 0ae30253
 		236: 182649427, // 0ae30253
 		235: 182649427, // 0ae30253
 		234: 182649427, // 0ae30253
@@ -59711,6 +60389,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_channelDifferenceEmpty: {
+		237: 1041346555, // 3e11affb
 		236: 1041346555, // 3e11affb
 		235: 1041346555, // 3e11affb
 		234: 1041346555, // 3e11affb
@@ -59812,6 +60491,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_channelDifferenceTooLong: {
+		237: 364083073,   // 15b37781
 		236: 364083073,   // 15b37781
 		235: 364083073,   // 15b37781
 		234: 364083073,   // 15b37781
@@ -59913,6 +60593,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_channelDifference: {
+		237: -761405123, // d29de13d
 		236: -761405123, // d29de13d
 		235: -761405123, // d29de13d
 		234: -761405123, // d29de13d
@@ -60014,6 +60695,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelMessagesFilterEmpty: {
+		237: -1798033689, // 94d42ee7
 		236: -1798033689, // 94d42ee7
 		235: -1798033689, // 94d42ee7
 		234: -1798033689, // 94d42ee7
@@ -60115,6 +60797,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelMessagesFilter: {
+		237: -847783593, // cd77d957
 		236: -847783593, // cd77d957
 		235: -847783593, // cd77d957
 		234: -847783593, // cd77d957
@@ -60216,6 +60899,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipant: {
+		237: 466961494,   // 1bd54456
 		236: 466961494,   // 1bd54456
 		235: 466961494,   // 1bd54456
 		234: 466961494,   // 1bd54456
@@ -60317,6 +61001,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantSelf: {
+		237: -1454929382, // a9478a1a
 		236: -1454929382, // a9478a1a
 		235: -1454929382, // a9478a1a
 		234: -1454929382, // a9478a1a
@@ -60418,6 +61103,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantCreator: {
+		237: 803602899, // 2fe601d3
 		236: 803602899, // 2fe601d3
 		235: 803602899, // 2fe601d3
 		234: 803602899, // 2fe601d3
@@ -60519,6 +61205,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantAdmin: {
+		237: 885242707, // 34c3bb53
 		236: 885242707, // 34c3bb53
 		235: 885242707, // 34c3bb53
 		234: 885242707, // 34c3bb53
@@ -60620,6 +61307,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantBanned: {
+		237: -705647215, // d5f0ad91
 		236: -705647215, // d5f0ad91
 		235: -705647215, // d5f0ad91
 		234: -705647215, // d5f0ad91
@@ -60721,6 +61409,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantLeft: {
+		237: 453242886, // 1b03f006
 		236: 453242886, // 1b03f006
 		235: 453242886, // 1b03f006
 		234: 453242886, // 1b03f006
@@ -60822,6 +61511,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantsRecent: {
+		237: -566281095, // de3f3c79
 		236: -566281095, // de3f3c79
 		235: -566281095, // de3f3c79
 		234: -566281095, // de3f3c79
@@ -60923,6 +61613,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantsAdmins: {
+		237: -1268741783, // b4608969
 		236: -1268741783, // b4608969
 		235: -1268741783, // b4608969
 		234: -1268741783, // b4608969
@@ -61024,6 +61715,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantsKicked: {
+		237: -1548400251, // a3b54985
 		236: -1548400251, // a3b54985
 		235: -1548400251, // a3b54985
 		234: -1548400251, // a3b54985
@@ -61125,6 +61817,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantsBots: {
+		237: -1328445861, // b0d1865b
 		236: -1328445861, // b0d1865b
 		235: -1328445861, // b0d1865b
 		234: -1328445861, // b0d1865b
@@ -61226,6 +61919,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantsBanned: {
+		237: 338142689, // 1427a5e1
 		236: 338142689, // 1427a5e1
 		235: 338142689, // 1427a5e1
 		234: 338142689, // 1427a5e1
@@ -61327,6 +62021,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantsSearch: {
+		237: 106343499, // 0656ac4b
 		236: 106343499, // 0656ac4b
 		235: 106343499, // 0656ac4b
 		234: 106343499, // 0656ac4b
@@ -61428,6 +62123,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantsContacts: {
+		237: -1150621555, // bb6ae88d
 		236: -1150621555, // bb6ae88d
 		235: -1150621555, // bb6ae88d
 		234: -1150621555, // bb6ae88d
@@ -61529,6 +62225,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelParticipantsMentions: {
+		237: -531931925, // e04b5ceb
 		236: -531931925, // e04b5ceb
 		235: -531931925, // e04b5ceb
 		234: -531931925, // e04b5ceb
@@ -61630,6 +62327,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_channelParticipants: {
+		237: -1699676497, // 9ab0feaf
 		236: -1699676497, // 9ab0feaf
 		235: -1699676497, // 9ab0feaf
 		234: -1699676497, // 9ab0feaf
@@ -61731,6 +62429,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_channelParticipantsNotModified: {
+		237: -266911767, // f0173fe9
 		236: -266911767, // f0173fe9
 		235: -266911767, // f0173fe9
 		234: -266911767, // f0173fe9
@@ -61832,6 +62531,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_channelParticipant: {
+		237: -541588713, // dfb80317
 		236: -541588713, // dfb80317
 		235: -541588713, // dfb80317
 		234: -541588713, // dfb80317
@@ -61933,6 +62633,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_termsOfService: {
+		237: 2013922064, // 780a0310
 		236: 2013922064, // 780a0310
 		235: 2013922064, // 780a0310
 		234: 2013922064, // 780a0310
@@ -62034,6 +62735,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_savedGifsNotModified: {
+		237: -402498398, // e8025ca2
 		236: -402498398, // e8025ca2
 		235: -402498398, // e8025ca2
 		234: -402498398, // e8025ca2
@@ -62135,6 +62837,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_savedGifs: {
+		237: -2069878259, // 84a02a0d
 		236: -2069878259, // 84a02a0d
 		235: -2069878259, // 84a02a0d
 		234: -2069878259, // 84a02a0d
@@ -62236,6 +62939,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageMediaAuto: {
+		237: 864077702, // 3380c786
 		236: 864077702, // 3380c786
 		235: 864077702, // 3380c786
 		234: 864077702, // 3380c786
@@ -62337,6 +63041,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageText: {
+		237: 1036876423, // 3dcd7a87
 		236: 1036876423, // 3dcd7a87
 		235: 1036876423, // 3dcd7a87
 		234: 1036876423, // 3dcd7a87
@@ -62438,6 +63143,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageMediaGeo: {
+		237: -1768777083, // 96929a85
 		236: -1768777083, // 96929a85
 		235: -1768777083, // 96929a85
 		234: -1768777083, // 96929a85
@@ -62539,6 +63245,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageMediaVenue: {
+		237: 1098628881, // 417bbf11
 		236: 1098628881, // 417bbf11
 		235: 1098628881, // 417bbf11
 		234: 1098628881, // 417bbf11
@@ -62640,6 +63347,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageMediaContact: {
+		237: -1494368259, // a6edbffd
 		236: -1494368259, // a6edbffd
 		235: -1494368259, // a6edbffd
 		234: -1494368259, // a6edbffd
@@ -62741,6 +63449,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageGame: {
+		237: 1262639204, // 4b425864
 		236: 1262639204, // 4b425864
 		235: 1262639204, // 4b425864
 		234: 1262639204, // 4b425864
@@ -62842,6 +63551,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageMediaInvoice: {
+		237: -672693723, // d7e78225
 		236: -672693723, // d7e78225
 		235: -672693723, // d7e78225
 		234: -672693723, // d7e78225
@@ -62943,6 +63653,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageMediaWebPage: {
+		237: -1109605104, // bddcc510
 		236: -1109605104, // bddcc510
 		235: -1109605104, // bddcc510
 		234: -1109605104, // bddcc510
@@ -63017,6 +63728,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageRichMessage: {
+		237: -1271007892, // b43df56c
 		236: -1271007892, // b43df56c
 		235: -1271007892, // b43df56c
 		234: -1271007892, // b43df56c
@@ -63030,6 +63742,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineResult: {
+		237: -2000710887, // 88bf9319
 		236: -2000710887, // 88bf9319
 		235: -2000710887, // 88bf9319
 		234: -2000710887, // 88bf9319
@@ -63131,6 +63844,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineResultPhoto: {
+		237: -1462213465, // a8d864a7
 		236: -1462213465, // a8d864a7
 		235: -1462213465, // a8d864a7
 		234: -1462213465, // a8d864a7
@@ -63232,6 +63946,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineResultDocument: {
+		237: -459324, // fff8fdc4
 		236: -459324, // fff8fdc4
 		235: -459324, // fff8fdc4
 		234: -459324, // fff8fdc4
@@ -63333,6 +64048,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineResultGame: {
+		237: 1336154098, // 4fa417f2
 		236: 1336154098, // 4fa417f2
 		235: 1336154098, // 4fa417f2
 		234: 1336154098, // 4fa417f2
@@ -63434,6 +64150,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageMediaAuto: {
+		237: 1984755728, // 764cf810
 		236: 1984755728, // 764cf810
 		235: 1984755728, // 764cf810
 		234: 1984755728, // 764cf810
@@ -63535,6 +64252,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageText: {
+		237: -1937807902, // 8c7f65e2
 		236: -1937807902, // 8c7f65e2
 		235: -1937807902, // 8c7f65e2
 		234: -1937807902, // 8c7f65e2
@@ -63636,6 +64354,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageMediaGeo: {
+		237: 85477117, // 051846fd
 		236: 85477117, // 051846fd
 		235: 85477117, // 051846fd
 		234: 85477117, // 051846fd
@@ -63737,6 +64456,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageMediaVenue: {
+		237: -1970903652, // 8a86659c
 		236: -1970903652, // 8a86659c
 		235: -1970903652, // 8a86659c
 		234: -1970903652, // 8a86659c
@@ -63838,6 +64558,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageMediaContact: {
+		237: 416402882, // 18d1cdc2
 		236: 416402882, // 18d1cdc2
 		235: 416402882, // 18d1cdc2
 		234: 416402882, // 18d1cdc2
@@ -63939,6 +64660,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageMediaInvoice: {
+		237: 894081801, // 354a9b09
 		236: 894081801, // 354a9b09
 		235: 894081801, // 354a9b09
 		234: 894081801, // 354a9b09
@@ -64040,6 +64762,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageMediaWebPage: {
+		237: -2137335386, // 809ad9a6
 		236: -2137335386, // 809ad9a6
 		235: -2137335386, // 809ad9a6
 		234: -2137335386, // 809ad9a6
@@ -64114,6 +64837,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageRichMessage: {
+		237: 174161531, // 0a617e7b
 		236: 174161531, // 0a617e7b
 		235: 174161531, // 0a617e7b
 		234: 174161531, // 0a617e7b
@@ -64127,6 +64851,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineResult: {
+		237: 295067450, // 11965f3a
 		236: 295067450, // 11965f3a
 		235: 295067450, // 11965f3a
 		234: 295067450, // 11965f3a
@@ -64228,6 +64953,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMediaResult: {
+		237: 400266251, // 17db940b
 		236: 400266251, // 17db940b
 		235: 400266251, // 17db940b
 		234: 400266251, // 17db940b
@@ -64329,6 +65055,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_botResults: {
+		237: -534646026,  // e021f2f6
 		236: -534646026,  // e021f2f6
 		235: -534646026,  // e021f2f6
 		234: -534646026,  // e021f2f6
@@ -64430,6 +65157,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_exportedMessageLink: {
+		237: 1571494644, // 5dab1af4
 		236: 1571494644, // 5dab1af4
 		235: 1571494644, // 5dab1af4
 		234: 1571494644, // 5dab1af4
@@ -64531,6 +65259,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageFwdHeader: {
+		237: 1313731771, // 4e4df4bb
 		236: 1313731771, // 4e4df4bb
 		235: 1313731771, // 4e4df4bb
 		234: 1313731771, // 4e4df4bb
@@ -64632,6 +65361,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_codeTypeSms: {
+		237: 1923290508, // 72a3158c
 		236: 1923290508, // 72a3158c
 		235: 1923290508, // 72a3158c
 		234: 1923290508, // 72a3158c
@@ -64733,6 +65463,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_codeTypeCall: {
+		237: 1948046307, // 741cd3e3
 		236: 1948046307, // 741cd3e3
 		235: 1948046307, // 741cd3e3
 		234: 1948046307, // 741cd3e3
@@ -64834,6 +65565,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_codeTypeFlashCall: {
+		237: 577556219, // 226ccefb
 		236: 577556219, // 226ccefb
 		235: 577556219, // 226ccefb
 		234: 577556219, // 226ccefb
@@ -64935,6 +65667,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_codeTypeMissedCall: {
+		237: -702884114, // d61ad6ee
 		236: -702884114, // d61ad6ee
 		235: -702884114, // d61ad6ee
 		234: -702884114, // d61ad6ee
@@ -65036,6 +65769,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_codeTypeFragmentSms: {
+		237: 116234636, // 06ed998c
 		236: 116234636, // 06ed998c
 		235: 116234636, // 06ed998c
 		234: 116234636, // 06ed998c
@@ -65126,6 +65860,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeApp: {
+		237: 1035688326, // 3dbb5986
 		236: 1035688326, // 3dbb5986
 		235: 1035688326, // 3dbb5986
 		234: 1035688326, // 3dbb5986
@@ -65227,6 +65962,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeSms: {
+		237: -1073693790, // c000bba2
 		236: -1073693790, // c000bba2
 		235: -1073693790, // c000bba2
 		234: -1073693790, // c000bba2
@@ -65328,6 +66064,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeCall: {
+		237: 1398007207, // 5353e5a7
 		236: 1398007207, // 5353e5a7
 		235: 1398007207, // 5353e5a7
 		234: 1398007207, // 5353e5a7
@@ -65429,6 +66166,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeFlashCall: {
+		237: -1425815847, // ab03c6d9
 		236: -1425815847, // ab03c6d9
 		235: -1425815847, // ab03c6d9
 		234: -1425815847, // ab03c6d9
@@ -65530,6 +66268,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeMissedCall: {
+		237: -2113903484, // 82006484
 		236: -2113903484, // 82006484
 		235: -2113903484, // 82006484
 		234: -2113903484, // 82006484
@@ -65631,6 +66370,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeEmailCode: {
+		237: -196020837, // f450f59b
 		236: -196020837, // f450f59b
 		235: -196020837, // f450f59b
 		234: -196020837, // f450f59b
@@ -65726,6 +66466,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeSetUpEmailRequired: {
+		237: -1521934870, // a5491dea
 		236: -1521934870, // a5491dea
 		235: -1521934870, // a5491dea
 		234: -1521934870, // a5491dea
@@ -65821,6 +66562,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeFragmentSms: {
+		237: -648651719, // d9565c39
 		236: -648651719, // d9565c39
 		235: -648651719, // d9565c39
 		234: -648651719, // d9565c39
@@ -65911,6 +66653,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeFirebaseSms: {
+		237: 10475318,   // 009fd736
 		236: 10475318,   // 009fd736
 		235: 10475318,   // 009fd736
 		234: 10475318,   // 009fd736
@@ -65999,6 +66742,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeSmsWord: {
+		237: -1542017919, // a416ac81
 		236: -1542017919, // a416ac81
 		235: -1542017919, // a416ac81
 		234: -1542017919, // a416ac81
@@ -66060,6 +66804,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sentCodeTypeSmsPhrase: {
+		237: -1284008785, // b37794af
 		236: -1284008785, // b37794af
 		235: -1284008785, // b37794af
 		234: -1284008785, // b37794af
@@ -66121,6 +66866,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_botCallbackAnswer: {
+		237: 911761060, // 36585ea4
 		236: 911761060, // 36585ea4
 		235: 911761060, // 36585ea4
 		234: 911761060, // 36585ea4
@@ -66222,6 +66968,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_messageEditData: {
+		237: 649453030, // 26b5dde6
 		236: 649453030, // 26b5dde6
 		235: 649453030, // 26b5dde6
 		234: 649453030, // 26b5dde6
@@ -66323,6 +67070,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageID: {
+		237: -1995686519, // 890c3d89
 		236: -1995686519, // 890c3d89
 		235: -1995686519, // 890c3d89
 		234: -1995686519, // 890c3d89
@@ -66424,6 +67172,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotInlineMessageID64: {
+		237: -1227287081, // b6d915d7
 		236: -1227287081, // b6d915d7
 		235: -1227287081, // b6d915d7
 		234: -1227287081, // b6d915d7
@@ -66525,6 +67274,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineBotSwitchPM: {
+		237: 1008755359, // 3c20629f
 		236: 1008755359, // 3c20629f
 		235: 1008755359, // 3c20629f
 		234: 1008755359, // 3c20629f
@@ -66626,6 +67376,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_peerDialogs: {
+		237: -1488325659, // a749f3e5
 		236: -1488325659, // a749f3e5
 		235: -1488325659, // a749f3e5
 		234: -1488325659, // a749f3e5
@@ -66727,6 +67478,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeer: {
+		237: -305282981, // edcdc05b
 		236: -305282981, // edcdc05b
 		235: -305282981, // edcdc05b
 		234: -305282981, // edcdc05b
@@ -66828,6 +67580,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryBotsPM: {
+		237: -1419371685, // ab661b5b
 		236: -1419371685, // ab661b5b
 		235: -1419371685, // ab661b5b
 		234: -1419371685, // ab661b5b
@@ -66929,6 +67682,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryBotsInline: {
+		237: 344356834, // 148677e2
 		236: 344356834, // 148677e2
 		235: 344356834, // 148677e2
 		234: 344356834, // 148677e2
@@ -67030,6 +67784,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryCorrespondents: {
+		237: 104314861, // 0637b7ed
 		236: 104314861, // 0637b7ed
 		235: 104314861, // 0637b7ed
 		234: 104314861, // 0637b7ed
@@ -67131,6 +67886,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryGroups: {
+		237: -1122524854, // bd17a14a
 		236: -1122524854, // bd17a14a
 		235: -1122524854, // bd17a14a
 		234: -1122524854, // bd17a14a
@@ -67232,6 +67988,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryChannels: {
+		237: 371037736, // 161d9628
 		236: 371037736, // 161d9628
 		235: 371037736, // 161d9628
 		234: 371037736, // 161d9628
@@ -67333,6 +68090,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryPhoneCalls: {
+		237: 511092620, // 1e76a78c
 		236: 511092620, // 1e76a78c
 		235: 511092620, // 1e76a78c
 		234: 511092620, // 1e76a78c
@@ -67434,6 +68192,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryForwardUsers: {
+		237: -1472172887, // a8406ca9
 		236: -1472172887, // a8406ca9
 		235: -1472172887, // a8406ca9
 		234: -1472172887, // a8406ca9
@@ -67535,6 +68294,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryForwardChats: {
+		237: -68239120, // fbeec0f0
 		236: -68239120, // fbeec0f0
 		235: -68239120, // fbeec0f0
 		234: -68239120, // fbeec0f0
@@ -67636,6 +68396,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryBotsApp: {
+		237: -39945236, // fd9e7bec
 		236: -39945236, // fd9e7bec
 		235: -39945236, // fd9e7bec
 		234: -39945236, // fd9e7bec
@@ -67691,6 +68452,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryBotsGuestChat: {
+		237: 1814361053, // 6c24f3dd
 		236: 1814361053, // 6c24f3dd
 		235: 1814361053, // 6c24f3dd
 		234: 1814361053, // 6c24f3dd
@@ -67706,6 +68468,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_topPeerCategoryPeers: {
+		237: -75283823, // fb834291
 		236: -75283823, // fb834291
 		235: -75283823, // fb834291
 		234: -75283823, // fb834291
@@ -67807,6 +68570,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_topPeersNotModified: {
+		237: -567906571, // de266ef5
 		236: -567906571, // de266ef5
 		235: -567906571, // de266ef5
 		234: -567906571, // de266ef5
@@ -67908,6 +68672,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_topPeers: {
+		237: 1891070632, // 70b772a8
 		236: 1891070632, // 70b772a8
 		235: 1891070632, // 70b772a8
 		234: 1891070632, // 70b772a8
@@ -68009,6 +68774,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_topPeersDisabled: {
+		237: -1255369827, // b52c939d
 		236: -1255369827, // b52c939d
 		235: -1255369827, // b52c939d
 		234: -1255369827, // b52c939d
@@ -68110,6 +68876,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_draftMessageEmpty: {
+		237: 583289800, // 22c44bc8
 		236: 583289800, // 22c44bc8
 		235: 583289800, // 22c44bc8
 		234: 583289800, // 22c44bc8
@@ -68211,6 +68978,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_draftMessage: {
+		237: -1666067206, // 9cb1d4fa
 		236: -1666067206, // 9cb1d4fa
 		235: -1666067206, // 9cb1d4fa
 		234: -1666067206, // 9cb1d4fa
@@ -68312,6 +69080,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_featuredStickersNotModified: {
+		237: -958657434, // c6dc0c66
 		236: -958657434, // c6dc0c66
 		235: -958657434, // c6dc0c66
 		234: -958657434, // c6dc0c66
@@ -68413,6 +69182,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_featuredStickers: {
+		237: -1103615738, // be382906
 		236: -1103615738, // be382906
 		235: -1103615738, // be382906
 		234: -1103615738, // be382906
@@ -68514,6 +69284,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_recentStickersNotModified: {
+		237: 186120336, // 0b17f890
 		236: 186120336, // 0b17f890
 		235: 186120336, // 0b17f890
 		234: 186120336, // 0b17f890
@@ -68615,6 +69386,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_recentStickers: {
+		237: -1999405994, // 88d37c56
 		236: -1999405994, // 88d37c56
 		235: -1999405994, // 88d37c56
 		234: -1999405994, // 88d37c56
@@ -68716,6 +69488,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_archivedStickers: {
+		237: 1338747336, // 4fcba9c8
 		236: 1338747336, // 4fcba9c8
 		235: 1338747336, // 4fcba9c8
 		234: 1338747336, // 4fcba9c8
@@ -68817,6 +69590,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_stickerSetInstallResultSuccess: {
+		237: 946083368, // 38641628
 		236: 946083368, // 38641628
 		235: 946083368, // 38641628
 		234: 946083368, // 38641628
@@ -68918,6 +69692,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_stickerSetInstallResultArchive: {
+		237: 904138920, // 35e410a8
 		236: 904138920, // 35e410a8
 		235: 904138920, // 35e410a8
 		234: 904138920, // 35e410a8
@@ -69019,6 +69794,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickerSetCovered: {
+		237: 1678812626, // 6410a5d2
 		236: 1678812626, // 6410a5d2
 		235: 1678812626, // 6410a5d2
 		234: 1678812626, // 6410a5d2
@@ -69120,6 +69896,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickerSetMultiCovered: {
+		237: 872932635, // 3407e51b
 		236: 872932635, // 3407e51b
 		235: 872932635, // 3407e51b
 		234: 872932635, // 3407e51b
@@ -69221,6 +69998,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickerSetFullCovered: {
+		237: 1087454222, // 40d13c0e
 		236: 1087454222, // 40d13c0e
 		235: 1087454222, // 40d13c0e
 		234: 1087454222, // 40d13c0e
@@ -69317,6 +70095,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickerSetNoCovered: {
+		237: 2008112412, // 77b15d1c
 		236: 2008112412, // 77b15d1c
 		235: 2008112412, // 77b15d1c
 		234: 2008112412, // 77b15d1c
@@ -69406,6 +70185,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_maskCoords: {
+		237: -1361650766, // aed6dbb2
 		236: -1361650766, // aed6dbb2
 		235: -1361650766, // aed6dbb2
 		234: -1361650766, // aed6dbb2
@@ -69507,6 +70287,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickeredMediaPhoto: {
+		237: 1251549527, // 4a992157
 		236: 1251549527, // 4a992157
 		235: 1251549527, // 4a992157
 		234: 1251549527, // 4a992157
@@ -69608,6 +70389,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickeredMediaDocument: {
+		237: 70813275, // 0438865b
 		236: 70813275, // 0438865b
 		235: 70813275, // 0438865b
 		234: 70813275, // 0438865b
@@ -69709,6 +70491,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_game: {
+		237: -1107729093, // bdf9653b
 		236: -1107729093, // bdf9653b
 		235: -1107729093, // bdf9653b
 		234: -1107729093, // bdf9653b
@@ -69810,6 +70593,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputGameID: {
+		237: 53231223, // 032c3e77
 		236: 53231223, // 032c3e77
 		235: 53231223, // 032c3e77
 		234: 53231223, // 032c3e77
@@ -69911,6 +70695,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputGameShortName: {
+		237: -1020139510, // c331e80a
 		236: -1020139510, // c331e80a
 		235: -1020139510, // c331e80a
 		234: -1020139510, // c331e80a
@@ -70012,6 +70797,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_highScore: {
+		237: 1940093419, // 73a379eb
 		236: 1940093419, // 73a379eb
 		235: 1940093419, // 73a379eb
 		234: 1940093419, // 73a379eb
@@ -70113,6 +70899,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_highScores: {
+		237: -1707344487, // 9a3bfd99
 		236: -1707344487, // 9a3bfd99
 		235: -1707344487, // 9a3bfd99
 		234: -1707344487, // 9a3bfd99
@@ -70214,6 +71001,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textEmpty: {
+		237: -599948721, // dc3d824f
 		236: -599948721, // dc3d824f
 		235: -599948721, // dc3d824f
 		234: -599948721, // dc3d824f
@@ -70315,6 +71103,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textPlain: {
+		237: 1950782688, // 744694e0
 		236: 1950782688, // 744694e0
 		235: 1950782688, // 744694e0
 		234: 1950782688, // 744694e0
@@ -70416,6 +71205,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textBold: {
+		237: 1730456516, // 6724abc4
 		236: 1730456516, // 6724abc4
 		235: 1730456516, // 6724abc4
 		234: 1730456516, // 6724abc4
@@ -70517,6 +71307,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textItalic: {
+		237: -653089380, // d912a59c
 		236: -653089380, // d912a59c
 		235: -653089380, // d912a59c
 		234: -653089380, // d912a59c
@@ -70618,6 +71409,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textUnderline: {
+		237: -1054465340, // c12622c4
 		236: -1054465340, // c12622c4
 		235: -1054465340, // c12622c4
 		234: -1054465340, // c12622c4
@@ -70719,6 +71511,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textStrike: {
+		237: -1678197867, // 9bf8bb95
 		236: -1678197867, // 9bf8bb95
 		235: -1678197867, // 9bf8bb95
 		234: -1678197867, // 9bf8bb95
@@ -70820,6 +71613,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textFixed: {
+		237: 1816074681, // 6c3f19b9
 		236: 1816074681, // 6c3f19b9
 		235: 1816074681, // 6c3f19b9
 		234: 1816074681, // 6c3f19b9
@@ -70921,6 +71715,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textUrl: {
+		237: 1009288385, // 3c2884c1
 		236: 1009288385, // 3c2884c1
 		235: 1009288385, // 3c2884c1
 		234: 1009288385, // 3c2884c1
@@ -71022,6 +71817,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textEmail: {
+		237: -564523562, // de5a0dd6
 		236: -564523562, // de5a0dd6
 		235: -564523562, // de5a0dd6
 		234: -564523562, // de5a0dd6
@@ -71123,6 +71919,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textConcat: {
+		237: 2120376535, // 7e6260d7
 		236: 2120376535, // 7e6260d7
 		235: 2120376535, // 7e6260d7
 		234: 2120376535, // 7e6260d7
@@ -71224,6 +72021,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textSubscript: {
+		237: -311786236, // ed6a8504
 		236: -311786236, // ed6a8504
 		235: -311786236, // ed6a8504
 		234: -311786236, // ed6a8504
@@ -71325,6 +72123,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textSuperscript: {
+		237: -939827711, // c7fb5e01
 		236: -939827711, // c7fb5e01
 		235: -939827711, // c7fb5e01
 		234: -939827711, // c7fb5e01
@@ -71426,6 +72225,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textMarked: {
+		237: 55281185, // 034b8621
 		236: 55281185, // 034b8621
 		235: 55281185, // 034b8621
 		234: 55281185, // 034b8621
@@ -71527,6 +72327,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textPhone: {
+		237: 483104362, // 1ccb966a
 		236: 483104362, // 1ccb966a
 		235: 483104362, // 1ccb966a
 		234: 483104362, // 1ccb966a
@@ -71628,6 +72429,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textImage: {
+		237: 136105807, // 081ccf4f
 		236: 136105807, // 081ccf4f
 		235: 136105807, // 081ccf4f
 		234: 136105807, // 081ccf4f
@@ -71729,6 +72531,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textAnchor: {
+		237: 894777186, // 35553762
 		236: 894777186, // 35553762
 		235: 894777186, // 35553762
 		234: 894777186, // 35553762
@@ -71830,6 +72633,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textMath: {
+		237: -1657885545, // 9d2eac97
 		236: -1657885545, // 9d2eac97
 		235: -1657885545, // 9d2eac97
 		234: -1657885545, // 9d2eac97
@@ -71843,6 +72647,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textCustomEmoji: {
+		237: -1570679104, // a26156c0
 		236: -1570679104, // a26156c0
 		235: -1570679104, // a26156c0
 		234: -1570679104, // a26156c0
@@ -71856,6 +72661,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textSpoiler: {
+		237: 1277844834, // 4c2a5d62
 		236: 1277844834, // 4c2a5d62
 		235: 1277844834, // 4c2a5d62
 		234: 1277844834, // 4c2a5d62
@@ -71869,6 +72675,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textMention: {
+		237: -853225660, // cd24cf44
 		236: -853225660, // cd24cf44
 		235: -853225660, // cd24cf44
 		234: -853225660, // cd24cf44
@@ -71882,6 +72689,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textHashtag: {
+		237: 1368728810, // 519524ea
 		236: 1368728810, // 519524ea
 		235: 1368728810, // 519524ea
 		234: 1368728810, // 519524ea
@@ -71895,6 +72703,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textBotCommand: {
+		237: 50276819, // 02ff29d3
 		236: 50276819, // 02ff29d3
 		235: 50276819, // 02ff29d3
 		234: 50276819, // 02ff29d3
@@ -71908,6 +72717,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textCashtag: {
+		237: 2073958401, // 7b9e1801
 		236: 2073958401, // 7b9e1801
 		235: 2073958401, // 7b9e1801
 		234: 2073958401, // 7b9e1801
@@ -71921,6 +72731,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textAutoUrl: {
+		237: -1402305622, // ac6a83aa
 		236: -1402305622, // ac6a83aa
 		235: -1402305622, // ac6a83aa
 		234: -1402305622, // ac6a83aa
@@ -71934,6 +72745,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textAutoEmail: {
+		237: -984177571, // c556a45d
 		236: -984177571, // c556a45d
 		235: -984177571, // c556a45d
 		234: -984177571, // c556a45d
@@ -71947,6 +72759,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textAutoPhone: {
+		237: 616720265, // 24c26789
 		236: 616720265, // 24c26789
 		235: 616720265, // 24c26789
 		234: 616720265, // 24c26789
@@ -71960,6 +72773,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textBankCard: {
+		237: -1185513171, // b956812d
 		236: -1185513171, // b956812d
 		235: -1185513171, // b956812d
 		234: -1185513171, // b956812d
@@ -71973,6 +72787,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textMentionName: {
+		237: 27917308, // 01a9fbfc
 		236: 27917308, // 01a9fbfc
 		235: 27917308, // 01a9fbfc
 		234: 27917308, // 01a9fbfc
@@ -71986,6 +72801,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textDate: {
+		237: -1514906069, // a5b45e2b
 		236: -1514906069, // a5b45e2b
 		235: -1514906069, // a5b45e2b
 		234: -1514906069, // a5b45e2b
@@ -71999,6 +72815,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textDiff: {
+		237: -1769551024, // 9686cb50
 		236: -1769551024, // 9686cb50
 		235: -1769551024, // 9686cb50
 		234: -1769551024, // 9686cb50
@@ -72011,6 +72828,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textButton: {
+		237: -1345872682, // afc79cd6
 		236: -1345872682, // afc79cd6
 		235: -1345872682, // afc79cd6
 		234: -1345872682, // afc79cd6
@@ -72022,6 +72840,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textTonAddress: {
+		237: 1020437354, // 3cd2a36a
 		236: 1020437354, // 3cd2a36a
 		235: 1020437354, // 3cd2a36a
 		234: 1020437354, // 3cd2a36a
@@ -72032,6 +72851,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockUnsupported: {
+		237: 324435594, // 13567e8a
 		236: 324435594, // 13567e8a
 		235: 324435594, // 13567e8a
 		234: 324435594, // 13567e8a
@@ -72133,6 +72953,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockTitle: {
+		237: 1890305021, // 70abc3fd
 		236: 1890305021, // 70abc3fd
 		235: 1890305021, // 70abc3fd
 		234: 1890305021, // 70abc3fd
@@ -72234,6 +73055,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockSubtitle: {
+		237: -1879401953, // 8ffa9a1f
 		236: -1879401953, // 8ffa9a1f
 		235: -1879401953, // 8ffa9a1f
 		234: -1879401953, // 8ffa9a1f
@@ -72335,6 +73157,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockAuthorDate: {
+		237: -1162877472, // baafe5e0
 		236: -1162877472, // baafe5e0
 		235: -1162877472, // baafe5e0
 		234: -1162877472, // baafe5e0
@@ -72436,6 +73259,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockHeader: {
+		237: -1076861716, // bfd064ec
 		236: -1076861716, // bfd064ec
 		235: -1076861716, // bfd064ec
 		234: -1076861716, // bfd064ec
@@ -72537,6 +73361,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockSubheader: {
+		237: -248793375, // f12bb6e1
 		236: -248793375, // f12bb6e1
 		235: -248793375, // f12bb6e1
 		234: -248793375, // f12bb6e1
@@ -72638,6 +73463,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockParagraph: {
+		237: 1182402406, // 467a0766
 		236: 1182402406, // 467a0766
 		235: 1182402406, // 467a0766
 		234: 1182402406, // 467a0766
@@ -72739,6 +73565,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockPreformatted: {
+		237: -1066346178, // c070d93e
 		236: -1066346178, // c070d93e
 		235: -1066346178, // c070d93e
 		234: -1066346178, // c070d93e
@@ -72840,6 +73667,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockFooter: {
+		237: 1216809369, // 48870999
 		236: 1216809369, // 48870999
 		235: 1216809369, // 48870999
 		234: 1216809369, // 48870999
@@ -72941,6 +73769,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockDivider: {
+		237: -618614392, // db20b188
 		236: -618614392, // db20b188
 		235: -618614392, // db20b188
 		234: -618614392, // db20b188
@@ -73042,6 +73871,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockAnchor: {
+		237: -837994576, // ce0d37b0
 		236: -837994576, // ce0d37b0
 		235: -837994576, // ce0d37b0
 		234: -837994576, // ce0d37b0
@@ -73143,6 +73973,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockList: {
+		237: -454524911, // e4e88011
 		236: -454524911, // e4e88011
 		235: -454524911, // e4e88011
 		234: -454524911, // e4e88011
@@ -73244,6 +74075,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockBlockquote: {
+		237: 1724999435, // 66d1670b
 		236: 1724999435, // 66d1670b
 		235: 1724999435, // 66d1670b
 		234: 1724999435, // 66d1670b
@@ -73345,6 +74177,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockPullquote: {
+		237: 1329878739, // 4f4456d3
 		236: 1329878739, // 4f4456d3
 		235: 1329878739, // 4f4456d3
 		234: 1329878739, // 4f4456d3
@@ -73446,6 +74279,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockPhoto: {
+		237: 391759200, // 1759c560
 		236: 391759200, // 1759c560
 		235: 391759200, // 1759c560
 		234: 391759200, // 1759c560
@@ -73547,6 +74381,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockVideo: {
+		237: 2089805750, // 7c8fe7b6
 		236: 2089805750, // 7c8fe7b6
 		235: 2089805750, // 7c8fe7b6
 		234: 2089805750, // 7c8fe7b6
@@ -73648,6 +74483,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockCover: {
+		237: 972174080, // 39f23300
 		236: 972174080, // 39f23300
 		235: 972174080, // 39f23300
 		234: 972174080, // 39f23300
@@ -73749,6 +74585,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockEmbed: {
+		237: -1468953147, // a8718dc5
 		236: -1468953147, // a8718dc5
 		235: -1468953147, // a8718dc5
 		234: -1468953147, // a8718dc5
@@ -73850,6 +74687,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockEmbedPost: {
+		237: -229005301, // f259a80b
 		236: -229005301, // f259a80b
 		235: -229005301, // f259a80b
 		234: -229005301, // f259a80b
@@ -73951,6 +74789,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockCollage: {
+		237: 1705048653, // 65a0fa4d
 		236: 1705048653, // 65a0fa4d
 		235: 1705048653, // 65a0fa4d
 		234: 1705048653, // 65a0fa4d
@@ -74052,6 +74891,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockSlideshow: {
+		237: 52401552, // 031f9590
 		236: 52401552, // 031f9590
 		235: 52401552, // 031f9590
 		234: 52401552, // 031f9590
@@ -74153,6 +74993,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockChannel: {
+		237: -283684427, // ef1751b5
 		236: -283684427, // ef1751b5
 		235: -283684427, // ef1751b5
 		234: -283684427, // ef1751b5
@@ -74254,6 +75095,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockAudio: {
+		237: -2143067670, // 804361ea
 		236: -2143067670, // 804361ea
 		235: -2143067670, // 804361ea
 		234: -2143067670, // 804361ea
@@ -74355,6 +75197,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockKicker: {
+		237: 504660880, // 1e148390
 		236: 504660880, // 1e148390
 		235: 504660880, // 1e148390
 		234: 504660880, // 1e148390
@@ -74456,6 +75299,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockTable: {
+		237: -1085412734, // bf4dea82
 		236: -1085412734, // bf4dea82
 		235: -1085412734, // bf4dea82
 		234: -1085412734, // bf4dea82
@@ -74557,6 +75401,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockOrderedList: {
+		237: 534181569,   // 1fd6f6c1
 		236: 534181569,   // 1fd6f6c1
 		235: 534181569,   // 1fd6f6c1
 		234: 534181569,   // 1fd6f6c1
@@ -74658,6 +75503,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockDetails: {
+		237: 1987480557, // 76768bed
 		236: 1987480557, // 76768bed
 		235: 1987480557, // 76768bed
 		234: 1987480557, // 76768bed
@@ -74759,6 +75605,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockRelatedArticles: {
+		237: 370236054, // 16115a96
 		236: 370236054, // 16115a96
 		235: 370236054, // 16115a96
 		234: 370236054, // 16115a96
@@ -74860,6 +75707,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockMap: {
+		237: -1538310410, // a44f3ef6
 		236: -1538310410, // a44f3ef6
 		235: -1538310410, // a44f3ef6
 		234: -1538310410, // a44f3ef6
@@ -74961,6 +75809,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockHeading1: {
+		237: -1157691601, // baff072f
 		236: -1157691601, // baff072f
 		235: -1157691601, // baff072f
 		234: -1157691601, // baff072f
@@ -74974,6 +75823,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockHeading2: {
+		237: 158018284, // 096b2aec
 		236: 158018284, // 096b2aec
 		235: 158018284, // 096b2aec
 		234: 158018284, // 096b2aec
@@ -74987,6 +75837,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockHeading3: {
+		237: 1743204781, // 67e731ad
 		236: 1743204781, // 67e731ad
 		235: 1743204781, // 67e731ad
 		234: 1743204781, // 67e731ad
@@ -75000,6 +75851,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockHeading4: {
+		237: -1254983893, // b532772b
 		236: -1254983893, // b532772b
 		235: -1254983893, // b532772b
 		234: -1254983893, // b532772b
@@ -75013,6 +75865,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockHeading5: {
+		237: -608277398, // dbbe6c6a
 		236: -608277398, // dbbe6c6a
 		235: -608277398, // dbbe6c6a
 		234: -608277398, // dbbe6c6a
@@ -75026,6 +75879,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockHeading6: {
+		237: 1747599785, // 682a41a9
 		236: 1747599785, // 682a41a9
 		235: 1747599785, // 682a41a9
 		234: 1747599785, // 682a41a9
@@ -75039,6 +75893,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockMath: {
+		237: 1493699616, // 59080c20
 		236: 1493699616, // 59080c20
 		235: 1493699616, // 59080c20
 		234: 1493699616, // 59080c20
@@ -75052,6 +75907,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockThinking: {
+		237: 1009361890, // 3c29a3e2
 		236: 1009361890, // 3c29a3e2
 		235: 1009361890, // 3c29a3e2
 		234: 1009361890, // 3c29a3e2
@@ -75065,6 +75921,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPageBlockMap: {
+		237: 1464557951, // 574b617f
 		236: 1464557951, // 574b617f
 		235: 1464557951, // 574b617f
 		234: 1464557951, // 574b617f
@@ -75078,6 +75935,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockBlockquoteBlocks: {
+		237: 638843030, // 2613f896
 		236: 638843030, // 2613f896
 		235: 638843030, // 2613f896
 		234: 638843030, // 2613f896
@@ -75091,6 +75949,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockButtonRow: {
+		237: 1835270936, // 6d640318
 		236: 1835270936, // 6d640318
 		235: 1835270936, // 6d640318
 		234: 1835270936, // 6d640318
@@ -75102,6 +75961,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageBlockDocument: {
+		237: 955923363, // 38fa3ba3
 		236: 955923363, // 38fa3ba3
 		235: 955923363, // 38fa3ba3
 		234: 955923363, // 38fa3ba3
@@ -75113,6 +75973,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallDiscardReasonMissed: {
+		237: -2048646399, // 85e42301
 		236: -2048646399, // 85e42301
 		235: -2048646399, // 85e42301
 		234: -2048646399, // 85e42301
@@ -75214,6 +76075,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallDiscardReasonDisconnect: {
+		237: -527056480, // e095c1a0
 		236: -527056480, // e095c1a0
 		235: -527056480, // e095c1a0
 		234: -527056480, // e095c1a0
@@ -75315,6 +76177,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallDiscardReasonHangup: {
+		237: 1471006352, // 57adc690
 		236: 1471006352, // 57adc690
 		235: 1471006352, // 57adc690
 		234: 1471006352, // 57adc690
@@ -75416,6 +76279,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallDiscardReasonBusy: {
+		237: -84416311, // faf7e8c9
 		236: -84416311, // faf7e8c9
 		235: -84416311, // faf7e8c9
 		234: -84416311, // faf7e8c9
@@ -75517,6 +76381,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallDiscardReasonMigrateConferenceCall: {
+		237: -1615072777, // 9fbbf1f7
 		236: -1615072777, // 9fbbf1f7
 		235: -1615072777, // 9fbbf1f7
 		234: -1615072777, // 9fbbf1f7
@@ -75555,6 +76420,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dataJSON: {
+		237: 2104790276, // 7d748d04
 		236: 2104790276, // 7d748d04
 		235: 2104790276, // 7d748d04
 		234: 2104790276, // 7d748d04
@@ -75656,6 +76522,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_labeledPrice: {
+		237: -886477832, // cb296bf8
 		236: -886477832, // cb296bf8
 		235: -886477832, // cb296bf8
 		234: -886477832, // cb296bf8
@@ -75757,6 +76624,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invoice: {
+		237: 77522308,   // 049ee584
 		236: 77522308,   // 049ee584
 		235: 77522308,   // 049ee584
 		234: 77522308,   // 049ee584
@@ -75858,6 +76726,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_paymentCharge: {
+		237: -368917890, // ea02c27e
 		236: -368917890, // ea02c27e
 		235: -368917890, // ea02c27e
 		234: -368917890, // ea02c27e
@@ -75959,6 +76828,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_postAddress: {
+		237: 512535275, // 1e8caaeb
 		236: 512535275, // 1e8caaeb
 		235: 512535275, // 1e8caaeb
 		234: 512535275, // 1e8caaeb
@@ -76060,6 +76930,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_paymentRequestedInfo: {
+		237: -1868808300, // 909c3f94
 		236: -1868808300, // 909c3f94
 		235: -1868808300, // 909c3f94
 		234: -1868808300, // 909c3f94
@@ -76161,6 +77032,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_paymentSavedCredentialsCard: {
+		237: -842892769, // cdc27a1f
 		236: -842892769, // cdc27a1f
 		235: -842892769, // cdc27a1f
 		234: -842892769, // cdc27a1f
@@ -76262,6 +77134,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webDocument: {
+		237: 475467473, // 1c570ed1
 		236: 475467473, // 1c570ed1
 		235: 475467473, // 1c570ed1
 		234: 475467473, // 1c570ed1
@@ -76363,6 +77236,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webDocumentNoProxy: {
+		237: -104284986, // f9c8bcc6
 		236: -104284986, // f9c8bcc6
 		235: -104284986, // f9c8bcc6
 		234: -104284986, // f9c8bcc6
@@ -76464,6 +77338,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWebDocument: {
+		237: -1678949555, // 9bed434d
 		236: -1678949555, // 9bed434d
 		235: -1678949555, // 9bed434d
 		234: -1678949555, // 9bed434d
@@ -76565,6 +77440,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWebFileLocation: {
+		237: -1036396922, // c239d686
 		236: -1036396922, // c239d686
 		235: -1036396922, // c239d686
 		234: -1036396922, // c239d686
@@ -76666,6 +77542,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWebFileGeoPointLocation: {
+		237: -1625153079, // 9f2221c9
 		236: -1625153079, // 9f2221c9
 		235: -1625153079, // 9f2221c9
 		234: -1625153079, // 9f2221c9
@@ -76767,6 +77644,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWebFileAudioAlbumThumbLocation: {
+		237: -193992412, // f46fe924
 		236: -193992412, // f46fe924
 		235: -193992412, // f46fe924
 		234: -193992412, // f46fe924
@@ -76863,6 +77741,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_webFile: {
+		237: 568808380, // 21e753bc
 		236: 568808380, // 21e753bc
 		235: 568808380, // 21e753bc
 		234: 568808380, // 21e753bc
@@ -76964,6 +77843,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_paymentForm: {
+		237: -1610250415, // a0058751
 		236: -1610250415, // a0058751
 		235: -1610250415, // a0058751
 		234: -1610250415, // a0058751
@@ -77065,6 +77945,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_paymentFormStars: {
+		237: 2079764828, // 7bf6b15c
 		236: 2079764828, // 7bf6b15c
 		235: 2079764828, // 7bf6b15c
 		234: 2079764828, // 7bf6b15c
@@ -77124,6 +78005,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_paymentFormStarGift: {
+		237: -1272590367, // b425cfe1
 		236: -1272590367, // b425cfe1
 		235: -1272590367, // b425cfe1
 		234: -1272590367, // b425cfe1
@@ -77175,6 +78057,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_validatedRequestedInfo: {
+		237: -784000893, // d1451883
 		236: -784000893, // d1451883
 		235: -784000893, // d1451883
 		234: -784000893, // d1451883
@@ -77276,6 +78159,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_paymentResult: {
+		237: 1314881805, // 4e5f810d
 		236: 1314881805, // 4e5f810d
 		235: 1314881805, // 4e5f810d
 		234: 1314881805, // 4e5f810d
@@ -77377,6 +78261,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_paymentVerificationNeeded: {
+		237: -666824391, // d8411139
 		236: -666824391, // d8411139
 		235: -666824391, // d8411139
 		234: -666824391, // d8411139
@@ -77478,6 +78363,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_paymentReceipt: {
+		237: 1891958275, // 70c4fe03
 		236: 1891958275, // 70c4fe03
 		235: 1891958275, // 70c4fe03
 		234: 1891958275, // 70c4fe03
@@ -77579,6 +78465,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_paymentReceiptStars: {
+		237: -625215430, // dabbf83a
 		236: -625215430, // dabbf83a
 		235: -625215430, // dabbf83a
 		234: -625215430, // dabbf83a
@@ -77638,6 +78525,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_savedInfo: {
+		237: -74456004, // fb8fe43c
 		236: -74456004, // fb8fe43c
 		235: -74456004, // fb8fe43c
 		234: -74456004, // fb8fe43c
@@ -77739,6 +78627,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPaymentCredentialsSaved: {
+		237: -1056001329, // c10eb2cf
 		236: -1056001329, // c10eb2cf
 		235: -1056001329, // c10eb2cf
 		234: -1056001329, // c10eb2cf
@@ -77840,6 +78729,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPaymentCredentials: {
+		237: 873977640, // 3417d728
 		236: 873977640, // 3417d728
 		235: 873977640, // 3417d728
 		234: 873977640, // 3417d728
@@ -77941,6 +78831,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPaymentCredentialsApplePay: {
+		237: 178373535, // 0aa1c39f
 		236: 178373535, // 0aa1c39f
 		235: 178373535, // 0aa1c39f
 		234: 178373535, // 0aa1c39f
@@ -78042,6 +78933,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPaymentCredentialsGooglePay: {
+		237: -1966921727, // 8ac32801
 		236: -1966921727, // 8ac32801
 		235: -1966921727, // 8ac32801
 		234: -1966921727, // 8ac32801
@@ -78143,6 +79035,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_tmpPassword: {
+		237: -614138572, // db64fd34
 		236: -614138572, // db64fd34
 		235: -614138572, // db64fd34
 		234: -614138572, // db64fd34
@@ -78244,6 +79137,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_shippingOption: {
+		237: -1239335713, // b6213cdf
 		236: -1239335713, // b6213cdf
 		235: -1239335713, // b6213cdf
 		234: -1239335713, // b6213cdf
@@ -78345,6 +79239,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStickerSetItem: {
+		237: 853188252, // 32da9e9c
 		236: 853188252, // 32da9e9c
 		235: 853188252, // 32da9e9c
 		234: 853188252, // 32da9e9c
@@ -78446,6 +79341,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPhoneCall: {
+		237: 506920429, // 1e36fded
 		236: 506920429, // 1e36fded
 		235: 506920429, // 1e36fded
 		234: 506920429, // 1e36fded
@@ -78547,6 +79443,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallEmpty: {
+		237: 1399245077, // 5366c915
 		236: 1399245077, // 5366c915
 		235: 1399245077, // 5366c915
 		234: 1399245077, // 5366c915
@@ -78648,6 +79545,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallWaiting: {
+		237: -987599081, // c5226f17
 		236: -987599081, // c5226f17
 		235: -987599081, // c5226f17
 		234: -987599081, // c5226f17
@@ -78749,6 +79647,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallRequested: {
+		237: 347139340,  // 14b0ed0c
 		236: 347139340,  // 14b0ed0c
 		235: 347139340,  // 14b0ed0c
 		234: 347139340,  // 14b0ed0c
@@ -78850,6 +79749,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallAccepted: {
+		237: 912311057, // 3660c311
 		236: 912311057, // 3660c311
 		235: 912311057, // 3660c311
 		234: 912311057, // 3660c311
@@ -78951,6 +79851,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCall: {
+		237: 810769141,   // 30535af5
 		236: 810769141,   // 30535af5
 		235: 810769141,   // 30535af5
 		234: 810769141,   // 30535af5
@@ -79052,6 +79953,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallDiscarded: {
+		237: 1355435489, // 50ca4de1
 		236: 1355435489, // 50ca4de1
 		235: 1355435489, // 50ca4de1
 		234: 1355435489, // 50ca4de1
@@ -79153,6 +80055,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneConnection: {
+		237: -1665063993, // 9cc123c7
 		236: -1665063993, // 9cc123c7
 		235: -1665063993, // 9cc123c7
 		234: -1665063993, // 9cc123c7
@@ -79254,6 +80157,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneConnectionWebrtc: {
+		237: 1667228533, // 635fe375
 		236: 1667228533, // 635fe375
 		235: 1667228533, // 635fe375
 		234: 1667228533, // 635fe375
@@ -79355,6 +80259,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phoneCallProtocol: {
+		237: -58224696, // fc878fc8
 		236: -58224696, // fc878fc8
 		235: -58224696, // fc878fc8
 		234: -58224696, // fc878fc8
@@ -79456,6 +80361,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_phoneCall: {
+		237: -326966976, // ec82e140
 		236: -326966976, // ec82e140
 		235: -326966976, // ec82e140
 		234: -326966976, // ec82e140
@@ -79557,6 +80463,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_cdnFileReuploadNeeded: {
+		237: -290921362, // eea8e46e
 		236: -290921362, // eea8e46e
 		235: -290921362, // eea8e46e
 		234: -290921362, // eea8e46e
@@ -79658,6 +80565,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_cdnFile: {
+		237: -1449145777, // a99fca4f
 		236: -1449145777, // a99fca4f
 		235: -1449145777, // a99fca4f
 		234: -1449145777, // a99fca4f
@@ -79759,6 +80667,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_cdnPublicKey: {
+		237: -914167110, // c982eaba
 		236: -914167110, // c982eaba
 		235: -914167110, // c982eaba
 		234: -914167110, // c982eaba
@@ -79860,6 +80769,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_cdnConfig: {
+		237: 1462101002, // 5725e40a
 		236: 1462101002, // 5725e40a
 		235: 1462101002, // 5725e40a
 		234: 1462101002, // 5725e40a
@@ -79961,6 +80871,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langPackString: {
+		237: -892239370, // cad181f6
 		236: -892239370, // cad181f6
 		235: -892239370, // cad181f6
 		234: -892239370, // cad181f6
@@ -80062,6 +80973,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langPackStringPluralized: {
+		237: 1816636575, // 6c47ac9f
 		236: 1816636575, // 6c47ac9f
 		235: 1816636575, // 6c47ac9f
 		234: 1816636575, // 6c47ac9f
@@ -80163,6 +81075,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langPackStringDeleted: {
+		237: 695856818, // 2979eeb2
 		236: 695856818, // 2979eeb2
 		235: 695856818, // 2979eeb2
 		234: 695856818, // 2979eeb2
@@ -80264,6 +81177,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langPackDifference: {
+		237: -209337866, // f385c1f6
 		236: -209337866, // f385c1f6
 		235: -209337866, // f385c1f6
 		234: -209337866, // f385c1f6
@@ -80365,6 +81279,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langPackLanguage: {
+		237: -288727837, // eeca5ce3
 		236: -288727837, // eeca5ce3
 		235: -288727837, // eeca5ce3
 		234: -288727837, // eeca5ce3
@@ -80466,6 +81381,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeTitle: {
+		237: -421545947, // e6dfb825
 		236: -421545947, // e6dfb825
 		235: -421545947, // e6dfb825
 		234: -421545947, // e6dfb825
@@ -80567,6 +81483,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeAbout: {
+		237: 1427671598, // 55188a2e
 		236: 1427671598, // 55188a2e
 		235: 1427671598, // 55188a2e
 		234: 1427671598, // 55188a2e
@@ -80668,6 +81585,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeUsername: {
+		237: 1783299128, // 6a4afc38
 		236: 1783299128, // 6a4afc38
 		235: 1783299128, // 6a4afc38
 		234: 1783299128, // 6a4afc38
@@ -80769,6 +81687,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangePhoto: {
+		237: 1129042607, // 434bd2af
 		236: 1129042607, // 434bd2af
 		235: 1129042607, // 434bd2af
 		234: 1129042607, // 434bd2af
@@ -80870,6 +81789,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleInvites: {
+		237: 460916654, // 1b7907ae
 		236: 460916654, // 1b7907ae
 		235: 460916654, // 1b7907ae
 		234: 460916654, // 1b7907ae
@@ -80971,6 +81891,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleSignatures: {
+		237: 648939889, // 26ae0971
 		236: 648939889, // 26ae0971
 		235: 648939889, // 26ae0971
 		234: 648939889, // 26ae0971
@@ -81072,6 +81993,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionUpdatePinned: {
+		237: -370660328, // e9e82c18
 		236: -370660328, // e9e82c18
 		235: -370660328, // e9e82c18
 		234: -370660328, // e9e82c18
@@ -81173,6 +82095,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionEditMessage: {
+		237: 1889215493, // 709b2405
 		236: 1889215493, // 709b2405
 		235: 1889215493, // 709b2405
 		234: 1889215493, // 709b2405
@@ -81274,6 +82197,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionDeleteMessage: {
+		237: 1121994683, // 42e047bb
 		236: 1121994683, // 42e047bb
 		235: 1121994683, // 42e047bb
 		234: 1121994683, // 42e047bb
@@ -81375,6 +82299,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantJoin: {
+		237: 405815507, // 183040d3
 		236: 405815507, // 183040d3
 		235: 405815507, // 183040d3
 		234: 405815507, // 183040d3
@@ -81476,6 +82401,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantLeave: {
+		237: -124291086, // f89777f2
 		236: -124291086, // f89777f2
 		235: -124291086, // f89777f2
 		234: -124291086, // f89777f2
@@ -81577,6 +82503,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantInvite: {
+		237: -484690728, // e31c34d8
 		236: -484690728, // e31c34d8
 		235: -484690728, // e31c34d8
 		234: -484690728, // e31c34d8
@@ -81678,6 +82605,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantToggleBan: {
+		237: -422036098, // e6d83d7e
 		236: -422036098, // e6d83d7e
 		235: -422036098, // e6d83d7e
 		234: -422036098, // e6d83d7e
@@ -81779,6 +82707,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantToggleAdmin: {
+		237: -714643696, // d5676710
 		236: -714643696, // d5676710
 		235: -714643696, // d5676710
 		234: -714643696, // d5676710
@@ -81880,6 +82809,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeStickerSet: {
+		237: -1312568665, // b1c3caa7
 		236: -1312568665, // b1c3caa7
 		235: -1312568665, // b1c3caa7
 		234: -1312568665, // b1c3caa7
@@ -81981,6 +82911,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionTogglePreHistoryHidden: {
+		237: 1599903217, // 5f5c95f1
 		236: 1599903217, // 5f5c95f1
 		235: 1599903217, // 5f5c95f1
 		234: 1599903217, // 5f5c95f1
@@ -82082,6 +83013,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionDefaultBannedRights: {
+		237: 771095562, // 2df5fc0a
 		236: 771095562, // 2df5fc0a
 		235: 771095562, // 2df5fc0a
 		234: 771095562, // 2df5fc0a
@@ -82183,6 +83115,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionStopPoll: {
+		237: -1895328189, // 8f079643
 		236: -1895328189, // 8f079643
 		235: -1895328189, // 8f079643
 		234: -1895328189, // 8f079643
@@ -82284,6 +83217,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeLinkedChat: {
+		237: 84703944, // 050c7ac8
 		236: 84703944, // 050c7ac8
 		235: 84703944, // 050c7ac8
 		234: 84703944, // 050c7ac8
@@ -82385,6 +83319,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeLocation: {
+		237: 241923758, // 0e6b76ae
 		236: 241923758, // 0e6b76ae
 		235: 241923758, // 0e6b76ae
 		234: 241923758, // 0e6b76ae
@@ -82486,6 +83421,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleSlowMode: {
+		237: 1401984889, // 53909779
 		236: 1401984889, // 53909779
 		235: 1401984889, // 53909779
 		234: 1401984889, // 53909779
@@ -82587,6 +83523,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionStartGroupCall: {
+		237: 589338437, // 23209745
 		236: 589338437, // 23209745
 		235: 589338437, // 23209745
 		234: 589338437, // 23209745
@@ -82688,6 +83625,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionDiscardGroupCall: {
+		237: -610299584, // db9f9140
 		236: -610299584, // db9f9140
 		235: -610299584, // db9f9140
 		234: -610299584, // db9f9140
@@ -82789,6 +83727,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantMute: {
+		237: -115071790, // f92424d2
 		236: -115071790, // f92424d2
 		235: -115071790, // f92424d2
 		234: -115071790, // f92424d2
@@ -82890,6 +83829,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantUnmute: {
+		237: -431740480, // e64429c0
 		236: -431740480, // e64429c0
 		235: -431740480, // e64429c0
 		234: -431740480, // e64429c0
@@ -82991,6 +83931,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleGroupCallSetting: {
+		237: 1456906823, // 56d6a247
 		236: 1456906823, // 56d6a247
 		235: 1456906823, // 56d6a247
 		234: 1456906823, // 56d6a247
@@ -83092,6 +84033,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantJoinByInvite: {
+		237: -23084712,  // fe9fc158
 		236: -23084712,  // fe9fc158
 		235: -23084712,  // fe9fc158
 		234: -23084712,  // fe9fc158
@@ -83193,6 +84135,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionExportedInviteDelete: {
+		237: 1515256996, // 5a50fca4
 		236: 1515256996, // 5a50fca4
 		235: 1515256996, // 5a50fca4
 		234: 1515256996, // 5a50fca4
@@ -83294,6 +84237,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionExportedInviteRevoke: {
+		237: 1091179342, // 410a134e
 		236: 1091179342, // 410a134e
 		235: 1091179342, // 410a134e
 		234: 1091179342, // 410a134e
@@ -83395,6 +84339,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionExportedInviteEdit: {
+		237: -384910503, // e90ebb59
 		236: -384910503, // e90ebb59
 		235: -384910503, // e90ebb59
 		234: -384910503, // e90ebb59
@@ -83496,6 +84441,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantVolume: {
+		237: 1048537159, // 3e7f6847
 		236: 1048537159, // 3e7f6847
 		235: 1048537159, // 3e7f6847
 		234: 1048537159, // 3e7f6847
@@ -83597,6 +84543,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeHistoryTTL: {
+		237: 1855199800, // 6e941a38
 		236: 1855199800, // 6e941a38
 		235: 1855199800, // 6e941a38
 		234: 1855199800, // 6e941a38
@@ -83698,6 +84645,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantJoinByRequest: {
+		237: -1347021750, // afb6144a
 		236: -1347021750, // afb6144a
 		235: -1347021750, // afb6144a
 		234: -1347021750, // afb6144a
@@ -83799,6 +84747,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleNoForwards: {
+		237: -886388890, // cb2ac766
 		236: -886388890, // cb2ac766
 		235: -886388890, // cb2ac766
 		234: -886388890, // cb2ac766
@@ -83900,6 +84849,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionSendMessage: {
+		237: 663693416, // 278f2868
 		236: 663693416, // 278f2868
 		235: 663693416, // 278f2868
 		234: 663693416, // 278f2868
@@ -84001,6 +84951,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeAvailableReactions: {
+		237: -1102180616, // be4e0ef8
 		236: -1102180616, // be4e0ef8
 		235: -1102180616, // be4e0ef8
 		234: -1102180616, // be4e0ef8
@@ -84102,6 +85053,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeUsernames: {
+		237: -263212119, // f04fb3a9
 		236: -263212119, // f04fb3a9
 		235: -263212119, // f04fb3a9
 		234: -263212119, // f04fb3a9
@@ -84194,6 +85146,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleForum: {
+		237: 46949251, // 02cc6383
 		236: 46949251, // 02cc6383
 		235: 46949251, // 02cc6383
 		234: 46949251, // 02cc6383
@@ -84286,6 +85239,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionCreateTopic: {
+		237: 1483767080, // 58707d28
 		236: 1483767080, // 58707d28
 		235: 1483767080, // 58707d28
 		234: 1483767080, // 58707d28
@@ -84378,6 +85332,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionEditTopic: {
+		237: -261103096, // f06fe208
 		236: -261103096, // f06fe208
 		235: -261103096, // f06fe208
 		234: -261103096, // f06fe208
@@ -84470,6 +85425,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionDeleteTopic: {
+		237: -1374254839, // ae168909
 		236: -1374254839, // ae168909
 		235: -1374254839, // ae168909
 		234: -1374254839, // ae168909
@@ -84562,6 +85518,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionPinTopic: {
+		237: 1569535291, // 5d8d353b
 		236: 1569535291, // 5d8d353b
 		235: 1569535291, // 5d8d353b
 		234: 1569535291, // 5d8d353b
@@ -84654,6 +85611,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleAntiSpam: {
+		237: 1693675004, // 64f36dfc
 		236: 1693675004, // 64f36dfc
 		235: 1693675004, // 64f36dfc
 		234: 1693675004, // 64f36dfc
@@ -84744,6 +85702,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangePeerColor: {
+		237: 1469507456, // 5796e780
 		236: 1469507456, // 5796e780
 		235: 1469507456, // 5796e780
 		234: 1469507456, // 5796e780
@@ -84816,6 +85775,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeProfilePeerColor: {
+		237: 1581742885, // 5e477b25
 		236: 1581742885, // 5e477b25
 		235: 1581742885, // 5e477b25
 		234: 1581742885, // 5e477b25
@@ -84888,6 +85848,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeWallpaper: {
+		237: 834362706, // 31bb5d52
 		236: 834362706, // 31bb5d52
 		235: 834362706, // 31bb5d52
 		234: 834362706, // 31bb5d52
@@ -84960,6 +85921,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeEmojiStatus: {
+		237: 1051328177, // 3ea9feb1
 		236: 1051328177, // 3ea9feb1
 		235: 1051328177, // 3ea9feb1
 		234: 1051328177, // 3ea9feb1
@@ -85032,6 +85994,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionChangeEmojiStickerSet: {
+		237: 1188577451, // 46d840ab
 		236: 1188577451, // 46d840ab
 		235: 1188577451, // 46d840ab
 		234: 1188577451, // 46d840ab
@@ -85098,6 +86061,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleSignatureProfiles: {
+		237: 1621597305, // 60a79c79
 		236: 1621597305, // 60a79c79
 		235: 1621597305, // 60a79c79
 		234: 1621597305, // 60a79c79
@@ -85152,6 +86116,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantSubExtend: {
+		237: 1684286899, // 64642db3
 		236: 1684286899, // 64642db3
 		235: 1684286899, // 64642db3
 		234: 1684286899, // 64642db3
@@ -85205,6 +86170,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionToggleAutotranslation: {
+		237: -988285058, // c517f77e
 		236: -988285058, // c517f77e
 		235: -988285058, // c517f77e
 		234: -988285058, // c517f77e
@@ -85242,6 +86208,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventActionParticipantEditRank: {
+		237: 1476834540, // 5806b4ec
 		236: 1476834540, // 5806b4ec
 		235: 1476834540, // 5806b4ec
 		234: 1476834540, // 5806b4ec
@@ -85259,6 +86226,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEvent: {
+		237: 531458253, // 1fad68cd
 		236: 531458253, // 1fad68cd
 		235: 531458253, // 1fad68cd
 		234: 531458253, // 1fad68cd
@@ -85360,6 +86328,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_adminLogResults: {
+		237: -309659827, // ed8af74d
 		236: -309659827, // ed8af74d
 		235: -309659827, // ed8af74d
 		234: -309659827, // ed8af74d
@@ -85461,6 +86430,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelAdminLogEventsFilter: {
+		237: -368018716, // ea107ae4
 		236: -368018716, // ea107ae4
 		235: -368018716, // ea107ae4
 		234: -368018716, // ea107ae4
@@ -85562,6 +86532,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_popularContact: {
+		237: 1558266229, // 5ce14175
 		236: 1558266229, // 5ce14175
 		235: 1558266229, // 5ce14175
 		234: 1558266229, // 5ce14175
@@ -85663,6 +86634,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_favedStickersNotModified: {
+		237: -1634752813, // 9e8fa6d3
 		236: -1634752813, // 9e8fa6d3
 		235: -1634752813, // 9e8fa6d3
 		234: -1634752813, // 9e8fa6d3
@@ -85764,6 +86736,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_favedStickers: {
+		237: 750063767, // 2cb51097
 		236: 750063767, // 2cb51097
 		235: 750063767, // 2cb51097
 		234: 750063767, // 2cb51097
@@ -85865,6 +86838,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_recentMeUrlUnknown: {
+		237: 1189204285, // 46e1d13d
 		236: 1189204285, // 46e1d13d
 		235: 1189204285, // 46e1d13d
 		234: 1189204285, // 46e1d13d
@@ -85966,6 +86940,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_recentMeUrlUser: {
+		237: -1188296222, // b92c09e2
 		236: -1188296222, // b92c09e2
 		235: -1188296222, // b92c09e2
 		234: -1188296222, // b92c09e2
@@ -86067,6 +87042,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_recentMeUrlChat: {
+		237: -1294306862, // b2da71d2
 		236: -1294306862, // b2da71d2
 		235: -1294306862, // b2da71d2
 		234: -1294306862, // b2da71d2
@@ -86168,6 +87144,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_recentMeUrlChatInvite: {
+		237: -347535331, // eb49081d
 		236: -347535331, // eb49081d
 		235: -347535331, // eb49081d
 		234: -347535331, // eb49081d
@@ -86269,6 +87246,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_recentMeUrlStickerSet: {
+		237: -1140172836, // bc0a57dc
 		236: -1140172836, // bc0a57dc
 		235: -1140172836, // bc0a57dc
 		234: -1140172836, // bc0a57dc
@@ -86370,6 +87348,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_recentMeUrls: {
+		237: 235081943, // 0e0310d7
 		236: 235081943, // 0e0310d7
 		235: 235081943, // 0e0310d7
 		234: 235081943, // 0e0310d7
@@ -86471,6 +87450,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSingleMedia: {
+		237: 482797855, // 1cc6e91f
 		236: 482797855, // 1cc6e91f
 		235: 482797855, // 1cc6e91f
 		234: 482797855, // 1cc6e91f
@@ -86572,6 +87552,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webAuthorization: {
+		237: -1493633966, // a6f8f452
 		236: -1493633966, // a6f8f452
 		235: -1493633966, // a6f8f452
 		234: -1493633966, // a6f8f452
@@ -86673,6 +87654,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_webAuthorizations: {
+		237: -313079300, // ed56c9fc
 		236: -313079300, // ed56c9fc
 		235: -313079300, // ed56c9fc
 		234: -313079300, // ed56c9fc
@@ -86774,6 +87756,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessageID: {
+		237: -1502174430, // a676a322
 		236: -1502174430, // a676a322
 		235: -1502174430, // a676a322
 		234: -1502174430, // a676a322
@@ -86875,6 +87858,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessageReplyTo: {
+		237: -1160215659, // bad88395
 		236: -1160215659, // bad88395
 		235: -1160215659, // bad88395
 		234: -1160215659, // bad88395
@@ -86976,6 +87960,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessagePinned: {
+		237: -2037963464, // 86872538
 		236: -2037963464, // 86872538
 		235: -2037963464, // 86872538
 		234: -2037963464, // 86872538
@@ -87077,6 +88062,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessageCallbackQuery: {
+		237: -1392895362, // acfa1a7e
 		236: -1392895362, // acfa1a7e
 		235: -1392895362, // acfa1a7e
 		234: -1392895362, // acfa1a7e
@@ -87178,6 +88164,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputDialogPeer: {
+		237: -55902537, // fcaafeb7
 		236: -55902537, // fcaafeb7
 		235: -55902537, // fcaafeb7
 		234: -55902537, // fcaafeb7
@@ -87279,6 +88266,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputDialogPeerFolder: {
+		237: 1684014375, // 64600527
 		236: 1684014375, // 64600527
 		235: 1684014375, // 64600527
 		234: 1684014375, // 64600527
@@ -87380,6 +88368,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputDialogPeerCommunity: {
+		237: 1777300164, // 69ef72c4
 		236: 1777300164, // 69ef72c4
 		235: 1777300164, // 69ef72c4
 		234: 1777300164, // 69ef72c4
@@ -87392,6 +88381,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogPeer: {
+		237: -445792507, // e56dbf05
 		236: -445792507, // e56dbf05
 		235: -445792507, // e56dbf05
 		234: -445792507, // e56dbf05
@@ -87493,6 +88483,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogPeerFolder: {
+		237: 1363483106, // 514519e2
 		236: 1363483106, // 514519e2
 		235: 1363483106, // 514519e2
 		234: 1363483106, // 514519e2
@@ -87594,6 +88585,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogPeerCommunity: {
+		237: 795199716, // 2f65c8e4
 		236: 795199716, // 2f65c8e4
 		235: 795199716, // 2f65c8e4
 		234: 795199716, // 2f65c8e4
@@ -87606,6 +88598,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_foundStickerSetsNotModified: {
+		237: 223655517, // 0d54b65d
 		236: 223655517, // 0d54b65d
 		235: 223655517, // 0d54b65d
 		234: 223655517, // 0d54b65d
@@ -87707,6 +88700,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_foundStickerSets: {
+		237: -1963942446, // 8af09dd2
 		236: -1963942446, // 8af09dd2
 		235: -1963942446, // 8af09dd2
 		234: -1963942446, // 8af09dd2
@@ -87808,6 +88802,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_fileHash: {
+		237: -207944868, // f39b035c
 		236: -207944868, // f39b035c
 		235: -207944868, // f39b035c
 		234: -207944868, // f39b035c
@@ -87909,6 +88904,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputClientProxy: {
+		237: 1968737087, // 75588b3f
 		236: 1968737087, // 75588b3f
 		235: 1968737087, // 75588b3f
 		234: 1968737087, // 75588b3f
@@ -88010,6 +89006,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_termsOfServiceUpdateEmpty: {
+		237: -483352705, // e3309f7f
 		236: -483352705, // e3309f7f
 		235: -483352705, // e3309f7f
 		234: -483352705, // e3309f7f
@@ -88111,6 +89108,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_termsOfServiceUpdate: {
+		237: 686618977, // 28ecf961
 		236: 686618977, // 28ecf961
 		235: 686618977, // 28ecf961
 		234: 686618977, // 28ecf961
@@ -88212,6 +89210,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSecureFileUploaded: {
+		237: 859091184, // 3334b0f0
 		236: 859091184, // 3334b0f0
 		235: 859091184, // 3334b0f0
 		234: 859091184, // 3334b0f0
@@ -88313,6 +89312,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSecureFile: {
+		237: 1399317950, // 5367e5be
 		236: 1399317950, // 5367e5be
 		235: 1399317950, // 5367e5be
 		234: 1399317950, // 5367e5be
@@ -88414,6 +89414,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureFileEmpty: {
+		237: 1679398724, // 64199744
 		236: 1679398724, // 64199744
 		235: 1679398724, // 64199744
 		234: 1679398724, // 64199744
@@ -88515,6 +89516,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureFile: {
+		237: 2097791614, // 7d09c27e
 		236: 2097791614, // 7d09c27e
 		235: 2097791614, // 7d09c27e
 		234: 2097791614, // 7d09c27e
@@ -88616,6 +89618,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureData: {
+		237: -1964327229, // 8aeabec3
 		236: -1964327229, // 8aeabec3
 		235: -1964327229, // 8aeabec3
 		234: -1964327229, // 8aeabec3
@@ -88717,6 +89720,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_securePlainPhone: {
+		237: 2103482845, // 7d6099dd
 		236: 2103482845, // 7d6099dd
 		235: 2103482845, // 7d6099dd
 		234: 2103482845, // 7d6099dd
@@ -88818,6 +89822,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_securePlainEmail: {
+		237: 569137759, // 21ec5a5f
 		236: 569137759, // 21ec5a5f
 		235: 569137759, // 21ec5a5f
 		234: 569137759, // 21ec5a5f
@@ -88919,6 +89924,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypePersonalDetails: {
+		237: -1658158621, // 9d2a81e3
 		236: -1658158621, // 9d2a81e3
 		235: -1658158621, // 9d2a81e3
 		234: -1658158621, // 9d2a81e3
@@ -89020,6 +90026,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypePassport: {
+		237: 1034709504, // 3dac6a00
 		236: 1034709504, // 3dac6a00
 		235: 1034709504, // 3dac6a00
 		234: 1034709504, // 3dac6a00
@@ -89121,6 +90128,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeDriverLicense: {
+		237: 115615172, // 06e425c4
 		236: 115615172, // 06e425c4
 		235: 115615172, // 06e425c4
 		234: 115615172, // 06e425c4
@@ -89222,6 +90230,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeIdentityCard: {
+		237: -1596951477, // a0d0744b
 		236: -1596951477, // a0d0744b
 		235: -1596951477, // a0d0744b
 		234: -1596951477, // a0d0744b
@@ -89323,6 +90332,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeInternalPassport: {
+		237: -1717268701, // 99a48f23
 		236: -1717268701, // 99a48f23
 		235: -1717268701, // 99a48f23
 		234: -1717268701, // 99a48f23
@@ -89424,6 +90434,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeAddress: {
+		237: -874308058, // cbe31e26
 		236: -874308058, // cbe31e26
 		235: -874308058, // cbe31e26
 		234: -874308058, // cbe31e26
@@ -89525,6 +90536,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeUtilityBill: {
+		237: -63531698, // fc36954e
 		236: -63531698, // fc36954e
 		235: -63531698, // fc36954e
 		234: -63531698, // fc36954e
@@ -89626,6 +90638,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeBankStatement: {
+		237: -1995211763, // 89137c0d
 		236: -1995211763, // 89137c0d
 		235: -1995211763, // 89137c0d
 		234: -1995211763, // 89137c0d
@@ -89727,6 +90740,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeRentalAgreement: {
+		237: -1954007928, // 8b883488
 		236: -1954007928, // 8b883488
 		235: -1954007928, // 8b883488
 		234: -1954007928, // 8b883488
@@ -89828,6 +90842,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypePassportRegistration: {
+		237: -1713143702, // 99e3806a
 		236: -1713143702, // 99e3806a
 		235: -1713143702, // 99e3806a
 		234: -1713143702, // 99e3806a
@@ -89929,6 +90944,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeTemporaryRegistration: {
+		237: -368907213, // ea02ec33
 		236: -368907213, // ea02ec33
 		235: -368907213, // ea02ec33
 		234: -368907213, // ea02ec33
@@ -90030,6 +91046,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypePhone: {
+		237: -1289704741, // b320aadb
 		236: -1289704741, // b320aadb
 		235: -1289704741, // b320aadb
 		234: -1289704741, // b320aadb
@@ -90131,6 +91148,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueTypeEmail: {
+		237: -1908627474, // 8e3ca7ee
 		236: -1908627474, // 8e3ca7ee
 		235: -1908627474, // 8e3ca7ee
 		234: -1908627474, // 8e3ca7ee
@@ -90232,6 +91250,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValue: {
+		237: 411017418, // 187fa0ca
 		236: 411017418, // 187fa0ca
 		235: 411017418, // 187fa0ca
 		234: 411017418, // 187fa0ca
@@ -90333,6 +91352,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSecureValue: {
+		237: -618540889, // db21d0a7
 		236: -618540889, // db21d0a7
 		235: -618540889, // db21d0a7
 		234: -618540889, // db21d0a7
@@ -90434,6 +91454,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueHash: {
+		237: -316748368, // ed1ecdb0
 		236: -316748368, // ed1ecdb0
 		235: -316748368, // ed1ecdb0
 		234: -316748368, // ed1ecdb0
@@ -90535,6 +91556,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueErrorData: {
+		237: -391902247, // e8a40bd9
 		236: -391902247, // e8a40bd9
 		235: -391902247, // e8a40bd9
 		234: -391902247, // e8a40bd9
@@ -90636,6 +91658,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueErrorFrontSide: {
+		237: 12467706, // 00be3dfa
 		236: 12467706, // 00be3dfa
 		235: 12467706, // 00be3dfa
 		234: 12467706, // 00be3dfa
@@ -90737,6 +91760,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueErrorReverseSide: {
+		237: -2037765467, // 868a2aa5
 		236: -2037765467, // 868a2aa5
 		235: -2037765467, // 868a2aa5
 		234: -2037765467, // 868a2aa5
@@ -90838,6 +91862,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueErrorSelfie: {
+		237: -449327402, // e537ced6
 		236: -449327402, // e537ced6
 		235: -449327402, // e537ced6
 		234: -449327402, // e537ced6
@@ -90939,6 +91964,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueErrorFile: {
+		237: 2054162547, // 7a700873
 		236: 2054162547, // 7a700873
 		235: 2054162547, // 7a700873
 		234: 2054162547, // 7a700873
@@ -91040,6 +92066,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueErrorFiles: {
+		237: 1717706985, // 666220e9
 		236: 1717706985, // 666220e9
 		235: 1717706985, // 666220e9
 		234: 1717706985, // 666220e9
@@ -91141,6 +92168,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueError: {
+		237: -2036501105, // 869d758f
 		236: -2036501105, // 869d758f
 		235: -2036501105, // 869d758f
 		234: -2036501105, // 869d758f
@@ -91242,6 +92270,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueErrorTranslationFile: {
+		237: -1592506512, // a1144770
 		236: -1592506512, // a1144770
 		235: -1592506512, // a1144770
 		234: -1592506512, // a1144770
@@ -91343,6 +92372,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureValueErrorTranslationFiles: {
+		237: 878931416, // 34636dd8
 		236: 878931416, // 34636dd8
 		235: 878931416, // 34636dd8
 		234: 878931416, // 34636dd8
@@ -91444,6 +92474,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureCredentialsEncrypted: {
+		237: 871426631, // 33f0ea47
 		236: 871426631, // 33f0ea47
 		235: 871426631, // 33f0ea47
 		234: 871426631, // 33f0ea47
@@ -91545,6 +92576,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_authorizationForm: {
+		237: -1389486888, // ad2e1cd8
 		236: -1389486888, // ad2e1cd8
 		235: -1389486888, // ad2e1cd8
 		234: -1389486888, // ad2e1cd8
@@ -91646,6 +92678,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_sentEmailCode: {
+		237: -2128640689, // 811f854f
 		236: -2128640689, // 811f854f
 		235: -2128640689, // 811f854f
 		234: -2128640689, // 811f854f
@@ -91747,6 +92780,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_deepLinkInfoEmpty: {
+		237: 1722786150, // 66afa166
 		236: 1722786150, // 66afa166
 		235: 1722786150, // 66afa166
 		234: 1722786150, // 66afa166
@@ -91848,6 +92882,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_deepLinkInfo: {
+		237: 1783556146, // 6a4ee832
 		236: 1783556146, // 6a4ee832
 		235: 1783556146, // 6a4ee832
 		234: 1783556146, // 6a4ee832
@@ -91949,6 +92984,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_savedPhoneContact: {
+		237: 289586518, // 1142bd56
 		236: 289586518, // 1142bd56
 		235: 289586518, // 1142bd56
 		234: 289586518, // 1142bd56
@@ -92050,6 +93086,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_takeout: {
+		237: 1304052993, // 4dba4501
 		236: 1304052993, // 4dba4501
 		235: 1304052993, // 4dba4501
 		234: 1304052993, // 4dba4501
@@ -92151,6 +93188,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_passwordKdfAlgoUnknown: {
+		237: -732254058, // d45ab096
 		236: -732254058, // d45ab096
 		235: -732254058, // d45ab096
 		234: -732254058, // d45ab096
@@ -92252,6 +93290,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_passwordKdfAlgoModPow: {
+		237: 982592842, // 3a912d4a
 		236: 982592842, // 3a912d4a
 		235: 982592842, // 3a912d4a
 		234: 982592842, // 3a912d4a
@@ -92353,6 +93392,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_securePasswordKdfAlgoUnknown: {
+		237: 4883767, // 004a8537
 		236: 4883767, // 004a8537
 		235: 4883767, // 004a8537
 		234: 4883767, // 004a8537
@@ -92454,6 +93494,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_securePasswordKdfAlgoPBKDF2: {
+		237: -1141711456, // bbf2dda0
 		236: -1141711456, // bbf2dda0
 		235: -1141711456, // bbf2dda0
 		234: -1141711456, // bbf2dda0
@@ -92555,6 +93596,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_securePasswordKdfAlgoSHA512: {
+		237: -2042159726, // 86471d92
 		236: -2042159726, // 86471d92
 		235: -2042159726, // 86471d92
 		234: -2042159726, // 86471d92
@@ -92656,6 +93698,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureSecretSettings: {
+		237: 354925740, // 1527bcac
 		236: 354925740, // 1527bcac
 		235: 354925740, // 1527bcac
 		234: 354925740, // 1527bcac
@@ -92757,6 +93800,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputCheckPasswordEmpty: {
+		237: -1736378792, // 9880f658
 		236: -1736378792, // 9880f658
 		235: -1736378792, // 9880f658
 		234: -1736378792, // 9880f658
@@ -92858,6 +93902,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputCheckPasswordSRP: {
+		237: -763367294, // d27ff082
 		236: -763367294, // d27ff082
 		235: -763367294, // d27ff082
 		234: -763367294, // d27ff082
@@ -92959,6 +94004,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureRequiredType: {
+		237: -2103600678, // 829d99da
 		236: -2103600678, // 829d99da
 		235: -2103600678, // 829d99da
 		234: -2103600678, // 829d99da
@@ -93060,6 +94106,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_secureRequiredTypeOneOf: {
+		237: 41187252, // 027477b4
 		236: 41187252, // 027477b4
 		235: 41187252, // 027477b4
 		234: 41187252, // 027477b4
@@ -93161,6 +94208,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_passportConfigNotModified: {
+		237: -1078332329, // bfb9f457
 		236: -1078332329, // bfb9f457
 		235: -1078332329, // bfb9f457
 		234: -1078332329, // bfb9f457
@@ -93262,6 +94310,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_passportConfig: {
+		237: -1600596305, // a098d6af
 		236: -1600596305, // a098d6af
 		235: -1600596305, // a098d6af
 		234: -1600596305, // a098d6af
@@ -93363,6 +94412,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputAppEvent: {
+		237: 488313413, // 1d1b1245
 		236: 488313413, // 1d1b1245
 		235: 488313413, // 1d1b1245
 		234: 488313413, // 1d1b1245
@@ -93464,6 +94514,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_jsonObjectValue: {
+		237: -1059185703, // c0de1bd9
 		236: -1059185703, // c0de1bd9
 		235: -1059185703, // c0de1bd9
 		234: -1059185703, // c0de1bd9
@@ -93565,6 +94616,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_jsonNull: {
+		237: 1064139624, // 3f6d7b68
 		236: 1064139624, // 3f6d7b68
 		235: 1064139624, // 3f6d7b68
 		234: 1064139624, // 3f6d7b68
@@ -93666,6 +94718,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_jsonBool: {
+		237: -952869270, // c7345e6a
 		236: -952869270, // c7345e6a
 		235: -952869270, // c7345e6a
 		234: -952869270, // c7345e6a
@@ -93767,6 +94820,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_jsonNumber: {
+		237: 736157604, // 2be0dfa4
 		236: 736157604, // 2be0dfa4
 		235: 736157604, // 2be0dfa4
 		234: 736157604, // 2be0dfa4
@@ -93868,6 +94922,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_jsonString: {
+		237: -1222740358, // b71e767a
 		236: -1222740358, // b71e767a
 		235: -1222740358, // b71e767a
 		234: -1222740358, // b71e767a
@@ -93969,6 +95024,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_jsonArray: {
+		237: -146520221, // f7444763
 		236: -146520221, // f7444763
 		235: -146520221, // f7444763
 		234: -146520221, // f7444763
@@ -94070,6 +95126,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_jsonObject: {
+		237: -1715350371, // 99c1d49d
 		236: -1715350371, // 99c1d49d
 		235: -1715350371, // 99c1d49d
 		234: -1715350371, // 99c1d49d
@@ -94171,6 +95228,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageTableCell: {
+		237: 878078826, // 34566b6a
 		236: 878078826, // 34566b6a
 		235: 878078826, // 34566b6a
 		234: 878078826, // 34566b6a
@@ -94272,6 +95330,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageTableRow: {
+		237: -524237339, // e0c0c5e5
 		236: -524237339, // e0c0c5e5
 		235: -524237339, // e0c0c5e5
 		234: -524237339, // e0c0c5e5
@@ -94373,6 +95432,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageCaption: {
+		237: 1869903447, // 6f747657
 		236: 1869903447, // 6f747657
 		235: 1869903447, // 6f747657
 		234: 1869903447, // 6f747657
@@ -94474,6 +95534,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageListItemText: {
+		237: 794323004,   // 2f58683c
 		236: 794323004,   // 2f58683c
 		235: 794323004,   // 2f58683c
 		234: 794323004,   // 2f58683c
@@ -94575,6 +95636,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageListItemBlocks: {
+		237: 1674209194, // 63ca67aa
 		236: 1674209194, // 63ca67aa
 		235: 1674209194, // 63ca67aa
 		234: 1674209194, // 63ca67aa
@@ -94676,6 +95738,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageListOrderedItemText: {
+		237: 352522633,  // 15031189
 		236: 352522633,  // 15031189
 		235: 352522633,  // 15031189
 		234: 352522633,  // 15031189
@@ -94777,6 +95840,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageListOrderedItemBlocks: {
+		237: -1879910928, // 8ff2d5f0
 		236: -1879910928, // 8ff2d5f0
 		235: -1879910928, // 8ff2d5f0
 		234: -1879910928, // 8ff2d5f0
@@ -94878,6 +95942,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageRelatedArticle: {
+		237: -1282352120, // b390dc08
 		236: -1282352120, // b390dc08
 		235: -1282352120, // b390dc08
 		234: -1282352120, // b390dc08
@@ -94979,6 +96044,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_page: {
+		237: -1738178803, // 98657f0d
 		236: -1738178803, // 98657f0d
 		235: -1738178803, // 98657f0d
 		234: -1738178803, // 98657f0d
@@ -95080,6 +96146,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_supportName: {
+		237: -1945767479, // 8c05f1c9
 		236: -1945767479, // 8c05f1c9
 		235: -1945767479, // 8c05f1c9
 		234: -1945767479, // 8c05f1c9
@@ -95181,6 +96248,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_userInfoEmpty: {
+		237: -206688531, // f3ae2eed
 		236: -206688531, // f3ae2eed
 		235: -206688531, // f3ae2eed
 		234: -206688531, // f3ae2eed
@@ -95282,6 +96350,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_userInfo: {
+		237: 32192344, // 01eb3758
 		236: 32192344, // 01eb3758
 		235: 32192344, // 01eb3758
 		234: 32192344, // 01eb3758
@@ -95383,6 +96452,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pollAnswer: {
+		237: 1266514026, // 4b7d786a
 		236: 1266514026, // 4b7d786a
 		235: 1266514026, // 4b7d786a
 		234: 1266514026, // 4b7d786a
@@ -95484,6 +96554,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPollAnswer: {
+		237: 429911446, // 199fed96
 		236: 429911446, // 199fed96
 		235: 429911446, // 199fed96
 		234: 429911446, // 199fed96
@@ -95500,6 +96571,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_poll: {
+		237: -1771164225, // 966e2dbf
 		236: -1771164225, // 966e2dbf
 		235: -1771164225, // 966e2dbf
 		234: -1771164225, // 966e2dbf
@@ -95601,6 +96673,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pollAnswerVoters: {
+		237: 910500618, // 3645230a
 		236: 910500618, // 3645230a
 		235: 910500618, // 3645230a
 		234: 910500618, // 3645230a
@@ -95702,6 +96775,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pollResults: {
+		237: -1166298786, // ba7bb15e
 		236: -1166298786, // ba7bb15e
 		235: -1166298786, // ba7bb15e
 		234: -1166298786, // ba7bb15e
@@ -95803,6 +96877,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatOnlines: {
+		237: -264117680, // f041e250
 		236: -264117680, // f041e250
 		235: -264117680, // f041e250
 		234: -264117680, // f041e250
@@ -95904,6 +96979,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsURL: {
+		237: 1202287072, // 47a971e0
 		236: 1202287072, // 47a971e0
 		235: 1202287072, // 47a971e0
 		234: 1202287072, // 47a971e0
@@ -96005,6 +97081,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatAdminRights: {
+		237: 1605510357, // 5fb224d5
 		236: 1605510357, // 5fb224d5
 		235: 1605510357, // 5fb224d5
 		234: 1605510357, // 5fb224d5
@@ -96106,6 +97183,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatBannedRights: {
+		237: -1626209256, // 9f120418
 		236: -1626209256, // 9f120418
 		235: -1626209256, // 9f120418
 		234: -1626209256, // 9f120418
@@ -96207,6 +97285,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWallPaper: {
+		237: -433014407, // e630b979
 		236: -433014407, // e630b979
 		235: -433014407, // e630b979
 		234: -433014407, // e630b979
@@ -96308,6 +97387,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWallPaperSlug: {
+		237: 1913199744, // 72091c80
 		236: 1913199744, // 72091c80
 		235: 1913199744, // 72091c80
 		234: 1913199744, // 72091c80
@@ -96409,6 +97489,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWallPaperNoFile: {
+		237: -1770371538, // 967a462e
 		236: -1770371538, // 967a462e
 		235: -1770371538, // 967a462e
 		234: -1770371538, // 967a462e
@@ -96510,6 +97591,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_wallPapersNotModified: {
+		237: 471437699, // 1c199183
 		236: 471437699, // 1c199183
 		235: 471437699, // 1c199183
 		234: 471437699, // 1c199183
@@ -96611,6 +97693,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_wallPapers: {
+		237: -842824308, // cdc3858c
 		236: -842824308, // cdc3858c
 		235: -842824308, // cdc3858c
 		234: -842824308, // cdc3858c
@@ -96712,6 +97795,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_codeSettings: {
+		237: -1390068360, // ad253d78
 		236: -1390068360, // ad253d78
 		235: -1390068360, // ad253d78
 		234: -1390068360, // ad253d78
@@ -96813,6 +97897,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallPaperSettings: {
+		237: 925826256, // 372efcd0
 		236: 925826256, // 372efcd0
 		235: 925826256, // 372efcd0
 		234: 925826256, // 372efcd0
@@ -96914,6 +97999,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_autoDownloadSettings: {
+		237: -1163561432, // baa57628
 		236: -1163561432, // baa57628
 		235: -1163561432, // baa57628
 		234: -1163561432, // baa57628
@@ -97015,6 +98101,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_autoDownloadSettings: {
+		237: 1674235686, // 63cacf26
 		236: 1674235686, // 63cacf26
 		235: 1674235686, // 63cacf26
 		234: 1674235686, // 63cacf26
@@ -97116,6 +98203,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiKeyword: {
+		237: -709641735, // d5b3b9f9
 		236: -709641735, // d5b3b9f9
 		235: -709641735, // d5b3b9f9
 		234: -709641735, // d5b3b9f9
@@ -97217,6 +98305,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiKeywordDeleted: {
+		237: 594408994, // 236df622
 		236: 594408994, // 236df622
 		235: 594408994, // 236df622
 		234: 594408994, // 236df622
@@ -97318,6 +98407,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiKeywordsDifference: {
+		237: 1556570557, // 5cc761bd
 		236: 1556570557, // 5cc761bd
 		235: 1556570557, // 5cc761bd
 		234: 1556570557, // 5cc761bd
@@ -97419,6 +98509,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiURL: {
+		237: -1519029347, // a575739d
 		236: -1519029347, // a575739d
 		235: -1519029347, // a575739d
 		234: -1519029347, // a575739d
@@ -97520,6 +98611,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiLanguage: {
+		237: -1275374751, // b3fb5361
 		236: -1275374751, // b3fb5361
 		235: -1275374751, // b3fb5361
 		234: -1275374751, // b3fb5361
@@ -97621,6 +98713,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_folder: {
+		237: -11252123, // ff544e65
 		236: -11252123, // ff544e65
 		235: -11252123, // ff544e65
 		234: -11252123, // ff544e65
@@ -97722,6 +98815,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputFolderPeer: {
+		237: -70073706, // fbd2c296
 		236: -70073706, // fbd2c296
 		235: -70073706, // fbd2c296
 		234: -70073706, // fbd2c296
@@ -97823,6 +98917,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_folderPeer: {
+		237: -373643672, // e9baa668
 		236: -373643672, // e9baa668
 		235: -373643672, // e9baa668
 		234: -373643672, // e9baa668
@@ -97924,6 +99019,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchCounter: {
+		237: -398136321, // e844ebff
 		236: -398136321, // e844ebff
 		235: -398136321, // e844ebff
 		234: -398136321, // e844ebff
@@ -98025,6 +99121,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_urlAuthResultRequest: {
+		237: -1110810265, // bdca6167
 		236: -1110810265, // bdca6167
 		235: -1110810265, // bdca6167
 		234: -1110810265, // bdca6167
@@ -98126,6 +99223,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_urlAuthResultAccepted: {
+		237: 1648005024,  // 623a8fa0
 		236: 1648005024,  // 623a8fa0
 		235: 1648005024,  // 623a8fa0
 		234: 1648005024,  // 623a8fa0
@@ -98227,6 +99325,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_urlAuthResultDefault: {
+		237: -1445536993, // a9d6db1f
 		236: -1445536993, // a9d6db1f
 		235: -1445536993, // a9d6db1f
 		234: -1445536993, // a9d6db1f
@@ -98328,6 +99427,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelLocationEmpty: {
+		237: -1078612597, // bfb5ad8b
 		236: -1078612597, // bfb5ad8b
 		235: -1078612597, // bfb5ad8b
 		234: -1078612597, // bfb5ad8b
@@ -98429,6 +99529,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channelLocation: {
+		237: 547062491, // 209b82db
 		236: 547062491, // 209b82db
 		235: 547062491, // 209b82db
 		234: 547062491, // 209b82db
@@ -98530,6 +99631,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerLocated: {
+		237: -901375139, // ca461b5d
 		236: -901375139, // ca461b5d
 		235: -901375139, // ca461b5d
 		234: -901375139, // ca461b5d
@@ -98631,6 +99733,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerSelfLocated: {
+		237: -118740917, // f8ec284b
 		236: -118740917, // f8ec284b
 		235: -118740917, // f8ec284b
 		234: -118740917, // f8ec284b
@@ -98732,6 +99835,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_restrictionReason: {
+		237: -797791052, // d072acb4
 		236: -797791052, // d072acb4
 		235: -797791052, // d072acb4
 		234: -797791052, // d072acb4
@@ -98833,6 +99937,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputTheme: {
+		237: 1012306921, // 3c5693e9
 		236: 1012306921, // 3c5693e9
 		235: 1012306921, // 3c5693e9
 		234: 1012306921, // 3c5693e9
@@ -98934,6 +100039,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputThemeSlug: {
+		237: -175567375, // f5890df1
 		236: -175567375, // f5890df1
 		235: -175567375, // f5890df1
 		234: -175567375, // f5890df1
@@ -99035,6 +100141,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_theme: {
+		237: -1609668650, // a00e67d6
 		236: -1609668650, // a00e67d6
 		235: -1609668650, // a00e67d6
 		234: -1609668650, // a00e67d6
@@ -99136,6 +100243,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_themesNotModified: {
+		237: -199313886, // f41eb622
 		236: -199313886, // f41eb622
 		235: -199313886, // f41eb622
 		234: -199313886, // f41eb622
@@ -99237,6 +100345,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_themes: {
+		237: -1707242387, // 9a3d8c6d
 		236: -1707242387, // 9a3d8c6d
 		235: -1707242387, // 9a3d8c6d
 		234: -1707242387, // 9a3d8c6d
@@ -99338,6 +100447,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_loginToken: {
+		237: 1654593920, // 629f1980
 		236: 1654593920, // 629f1980
 		235: 1654593920, // 629f1980
 		234: 1654593920, // 629f1980
@@ -99439,6 +100549,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_loginTokenMigrateTo: {
+		237: 110008598, // 068e9916
 		236: 110008598, // 068e9916
 		235: 110008598, // 068e9916
 		234: 110008598, // 068e9916
@@ -99540,6 +100651,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_loginTokenSuccess: {
+		237: 957176926, // 390d5c5e
 		236: 957176926, // 390d5c5e
 		235: 957176926, // 390d5c5e
 		234: 957176926, // 390d5c5e
@@ -99641,6 +100753,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_contentSettings: {
+		237: 1474462241, // 57e28221
 		236: 1474462241, // 57e28221
 		235: 1474462241, // 57e28221
 		234: 1474462241, // 57e28221
@@ -99742,6 +100855,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_inactiveChats: {
+		237: -1456996667, // a927fec5
 		236: -1456996667, // a927fec5
 		235: -1456996667, // a927fec5
 		234: -1456996667, // a927fec5
@@ -99843,6 +100957,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_baseThemeClassic: {
+		237: -1012849566, // c3a12462
 		236: -1012849566, // c3a12462
 		235: -1012849566, // c3a12462
 		234: -1012849566, // c3a12462
@@ -99944,6 +101059,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_baseThemeDay: {
+		237: -69724536, // fbd81688
 		236: -69724536, // fbd81688
 		235: -69724536, // fbd81688
 		234: -69724536, // fbd81688
@@ -100045,6 +101161,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_baseThemeNight: {
+		237: -1212997976, // b7b31ea8
 		236: -1212997976, // b7b31ea8
 		235: -1212997976, // b7b31ea8
 		234: -1212997976, // b7b31ea8
@@ -100146,6 +101263,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_baseThemeTinted: {
+		237: 1834973166, // 6d5f77ee
 		236: 1834973166, // 6d5f77ee
 		235: 1834973166, // 6d5f77ee
 		234: 1834973166, // 6d5f77ee
@@ -100247,6 +101365,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_baseThemeArctic: {
+		237: 1527845466, // 5b11125a
 		236: 1527845466, // 5b11125a
 		235: 1527845466, // 5b11125a
 		234: 1527845466, // 5b11125a
@@ -100348,6 +101467,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputThemeSettings: {
+		237: -1881255857, // 8fde504f
 		236: -1881255857, // 8fde504f
 		235: -1881255857, // 8fde504f
 		234: -1881255857, // 8fde504f
@@ -100449,6 +101569,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_themeSettings: {
+		237: -94849324, // fa58b6d4
 		236: -94849324, // fa58b6d4
 		235: -94849324, // fa58b6d4
 		234: -94849324, // fa58b6d4
@@ -100550,6 +101671,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageAttributeTheme: {
+		237: 1421174295, // 54b56617
 		236: 1421174295, // 54b56617
 		235: 1421174295, // 54b56617
 		234: 1421174295, // 54b56617
@@ -100651,6 +101773,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageAttributeStory: {
+		237: 781501415,   // 2e94c3e7
 		236: 781501415,   // 2e94c3e7
 		235: 781501415,   // 2e94c3e7
 		234: 781501415,   // 2e94c3e7
@@ -100731,6 +101854,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageAttributeStickerSet: {
+		237: 1355547603, // 50cc03d3
 		236: 1355547603, // 50cc03d3
 		235: 1355547603, // 50cc03d3
 		234: 1355547603, // 50cc03d3
@@ -100793,6 +101917,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageAttributeUniqueStarGift: {
+		237: -814781000, // cf6f6db8
 		236: -814781000, // cf6f6db8
 		235: -814781000, // cf6f6db8
 		234: -814781000, // cf6f6db8
@@ -100836,6 +101961,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageAttributeStarGiftCollection: {
+		237: 835375875, // 31cad303
 		236: 835375875, // 31cad303
 		235: 835375875, // 31cad303
 		234: 835375875, // 31cad303
@@ -100865,6 +101991,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageAttributeStarGiftAuction: {
+		237: 29770178, // 01c641c2
 		236: 29770178, // 01c641c2
 		235: 29770178, // 01c641c2
 		234: 29770178, // 01c641c2
@@ -100887,6 +102014,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webPageAttributeAiComposeTone: {
+		237: 2005007896, // 7781fe18
 		236: 2005007896, // 7781fe18
 		235: 2005007896, // 7781fe18
 		234: 2005007896, // 7781fe18
@@ -100902,6 +102030,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_votesList: {
+		237: 1218005070, // 4899484e
 		236: 1218005070, // 4899484e
 		235: 1218005070, // 4899484e
 		234: 1218005070, // 4899484e
@@ -101003,6 +102132,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bankCardOpenUrl: {
+		237: -177732982, // f568028a
 		236: -177732982, // f568028a
 		235: -177732982, // f568028a
 		234: -177732982, // f568028a
@@ -101104,6 +102234,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_bankCardData: {
+		237: 1042605427, // 3e24e573
 		236: 1042605427, // 3e24e573
 		235: 1042605427, // 3e24e573
 		234: 1042605427, // 3e24e573
@@ -101205,6 +102336,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogFilter: {
+		237: -1438177711, // aa472651
 		236: -1438177711, // aa472651
 		235: -1438177711, // aa472651
 		234: -1438177711, // aa472651
@@ -101306,6 +102438,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogFilterDefault: {
+		237: 909284270, // 363293ae
 		236: 909284270, // 363293ae
 		235: 909284270, // 363293ae
 		234: 909284270, // 363293ae
@@ -101403,6 +102536,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogFilterChatlist: {
+		237: -1772913705, // 96537bd7
 		236: -1772913705, // 96537bd7
 		235: -1772913705, // 96537bd7
 		234: -1772913705, // 96537bd7
@@ -101485,6 +102619,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_dialogFilterSuggested: {
+		237: 2004110666, // 77744d4a
 		236: 2004110666, // 77744d4a
 		235: 2004110666, // 77744d4a
 		234: 2004110666, // 77744d4a
@@ -101586,6 +102721,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsDateRangeDays: {
+		237: -1237848657, // b637edaf
 		236: -1237848657, // b637edaf
 		235: -1237848657, // b637edaf
 		234: -1237848657, // b637edaf
@@ -101687,6 +102823,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsAbsValueAndPrev: {
+		237: -884757282, // cb43acde
 		236: -884757282, // cb43acde
 		235: -884757282, // cb43acde
 		234: -884757282, // cb43acde
@@ -101788,6 +102925,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsPercentValue: {
+		237: -875679776, // cbce2fe0
 		236: -875679776, // cbce2fe0
 		235: -875679776, // cbce2fe0
 		234: -875679776, // cbce2fe0
@@ -101889,6 +103027,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsGraphAsync: {
+		237: 1244130093, // 4a27eb2d
 		236: 1244130093, // 4a27eb2d
 		235: 1244130093, // 4a27eb2d
 		234: 1244130093, // 4a27eb2d
@@ -101990,6 +103129,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsGraphError: {
+		237: -1092839390, // bedc9822
 		236: -1092839390, // bedc9822
 		235: -1092839390, // bedc9822
 		234: -1092839390, // bedc9822
@@ -102091,6 +103231,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsGraph: {
+		237: -1901828938, // 8ea464b6
 		236: -1901828938, // 8ea464b6
 		235: -1901828938, // 8ea464b6
 		234: -1901828938, // 8ea464b6
@@ -102192,6 +103333,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_broadcastStats: {
+		237: 963421692,   // 396ca5fc
 		236: 963421692,   // 396ca5fc
 		235: 963421692,   // 396ca5fc
 		234: 963421692,   // 396ca5fc
@@ -102293,6 +103435,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_promoDataEmpty: {
+		237: -1728664459, // 98f6ac75
 		236: -1728664459, // 98f6ac75
 		235: -1728664459, // 98f6ac75
 		234: -1728664459, // 98f6ac75
@@ -102394,6 +103537,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_promoData: {
+		237: 145021050,   // 08a4d87a
 		236: 145021050,   // 08a4d87a
 		235: 145021050,   // 08a4d87a
 		234: 145021050,   // 08a4d87a
@@ -102495,6 +103639,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_videoSize: {
+		237: -567037804, // de33b094
 		236: -567037804, // de33b094
 		235: -567037804, // de33b094
 		234: -567037804, // de33b094
@@ -102596,6 +103741,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_videoSizeEmojiMarkup: {
+		237: -128171716, // f85c413c
 		236: -128171716, // f85c413c
 		235: -128171716, // f85c413c
 		234: -128171716, // f85c413c
@@ -102684,6 +103830,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_videoSizeStickerMarkup: {
+		237: 228623102, // 0da082fe
 		236: 228623102, // 0da082fe
 		235: 228623102, // 0da082fe
 		234: 228623102, // 0da082fe
@@ -102772,6 +103919,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsGroupTopPoster: {
+		237: -1660637285, // 9d04af9b
 		236: -1660637285, // 9d04af9b
 		235: -1660637285, // 9d04af9b
 		234: -1660637285, // 9d04af9b
@@ -102873,6 +104021,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsGroupTopAdmin: {
+		237: -682079097, // d7584c87
 		236: -682079097, // d7584c87
 		235: -682079097, // d7584c87
 		234: -682079097, // d7584c87
@@ -102974,6 +104123,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_statsGroupTopInviter: {
+		237: 1398765469, // 535f779d
 		236: 1398765469, // 535f779d
 		235: 1398765469, // 535f779d
 		234: 1398765469, // 535f779d
@@ -103075,6 +104225,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_megagroupStats: {
+		237: -276825834, // ef7ff916
 		236: -276825834, // ef7ff916
 		235: -276825834, // ef7ff916
 		234: -276825834, // ef7ff916
@@ -103176,6 +104327,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_globalPrivacySettings: {
+		237: -29248689,   // fe41b34f
 		236: -29248689,   // fe41b34f
 		235: -29248689,   // fe41b34f
 		234: -29248689,   // fe41b34f
@@ -103277,6 +104429,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_countryCode: {
+		237: 1107543535, // 4203c5ef
 		236: 1107543535, // 4203c5ef
 		235: 1107543535, // 4203c5ef
 		234: 1107543535, // 4203c5ef
@@ -103378,6 +104531,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_country: {
+		237: -1014526429, // c3878e23
 		236: -1014526429, // c3878e23
 		235: -1014526429, // c3878e23
 		234: -1014526429, // c3878e23
@@ -103479,6 +104633,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_countriesListNotModified: {
+		237: -1815339214, // 93cc1f32
 		236: -1815339214, // 93cc1f32
 		235: -1815339214, // 93cc1f32
 		234: -1815339214, // 93cc1f32
@@ -103580,6 +104735,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_countriesList: {
+		237: -2016381538, // 87d0759e
 		236: -2016381538, // 87d0759e
 		235: -2016381538, // 87d0759e
 		234: -2016381538, // 87d0759e
@@ -103681,6 +104837,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageViews: {
+		237: 1163625789, // 455b853d
 		236: 1163625789, // 455b853d
 		235: 1163625789, // 455b853d
 		234: 1163625789, // 455b853d
@@ -103782,6 +104939,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_messageViews: {
+		237: -1228606141, // b6c4f543
 		236: -1228606141, // b6c4f543
 		235: -1228606141, // b6c4f543
 		234: -1228606141, // b6c4f543
@@ -103883,6 +105041,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_discussionMessage: {
+		237: -1506535550, // a6341782
 		236: -1506535550, // a6341782
 		235: -1506535550, // a6341782
 		234: -1506535550, // a6341782
@@ -103984,6 +105143,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageReplyHeader: {
+		237: -575296651,  // ddb5ab75
 		236: -575296651,  // ddb5ab75
 		235: -575296651,  // ddb5ab75
 		234: -575296651,  // ddb5ab75
@@ -104085,6 +105245,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageReplyStoryHeader: {
+		237: 240843065,   // 0e5af939
 		236: 240843065,   // 0e5af939
 		235: 240843065,   // 0e5af939
 		234: 240843065,   // 0e5af939
@@ -104165,6 +105326,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageReplies: {
+		237: -2083123262, // 83d60fc2
 		236: -2083123262, // 83d60fc2
 		235: -2083123262, // 83d60fc2
 		234: -2083123262, // 83d60fc2
@@ -104266,6 +105428,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerBlocked: {
+		237: -386039788, // e8fd8014
 		236: -386039788, // e8fd8014
 		235: -386039788, // e8fd8014
 		234: -386039788, // e8fd8014
@@ -104367,6 +105530,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_messageStats: {
+		237: 2145983508,  // 7fe91c14
 		236: 2145983508,  // 7fe91c14
 		235: 2145983508,  // 7fe91c14
 		234: 2145983508,  // 7fe91c14
@@ -104468,6 +105632,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_groupCallDiscarded: {
+		237: 2004925620, // 7780bcb4
 		236: 2004925620, // 7780bcb4
 		235: 2004925620, // 7780bcb4
 		234: 2004925620, // 7780bcb4
@@ -104569,6 +105734,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_groupCall: {
+		237: -273500649, // efb2b617
 		236: -273500649, // efb2b617
 		235: -273500649, // efb2b617
 		234: -273500649, // efb2b617
@@ -104670,6 +105836,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputGroupCall: {
+		237: -659913713, // d8aa840f
 		236: -659913713, // d8aa840f
 		235: -659913713, // d8aa840f
 		234: -659913713, // d8aa840f
@@ -104771,6 +105938,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputGroupCallSlug: {
+		237: -33127873, // fe06823f
 		236: -33127873, // fe06823f
 		235: -33127873, // fe06823f
 		234: -33127873, // fe06823f
@@ -104809,6 +105977,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputGroupCallInviteMessage: {
+		237: -1945083841, // 8c10603f
 		236: -1945083841, // 8c10603f
 		235: -1945083841, // 8c10603f
 		234: -1945083841, // 8c10603f
@@ -104847,6 +106016,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_groupCallParticipant: {
+		237: 708691884,  // 2a3dc7ac
 		236: 708691884,  // 2a3dc7ac
 		235: 708691884,  // 2a3dc7ac
 		234: 708691884,  // 2a3dc7ac
@@ -104948,6 +106118,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_groupCall: {
+		237: -1636664659, // 9e727aad
 		236: -1636664659, // 9e727aad
 		235: -1636664659, // 9e727aad
 		234: -1636664659, // 9e727aad
@@ -105049,6 +106220,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_groupParticipants: {
+		237: -193506890, // f47751b6
 		236: -193506890, // f47751b6
 		235: -193506890, // f47751b6
 		234: -193506890, // f47751b6
@@ -105150,6 +106322,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineQueryPeerTypeSameBotPM: {
+		237: 813821341, // 3081ed9d
 		236: 813821341, // 3081ed9d
 		235: 813821341, // 3081ed9d
 		234: 813821341, // 3081ed9d
@@ -105251,6 +106424,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineQueryPeerTypePM: {
+		237: -2093215828, // 833c0fac
 		236: -2093215828, // 833c0fac
 		235: -2093215828, // 833c0fac
 		234: -2093215828, // 833c0fac
@@ -105352,6 +106526,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineQueryPeerTypeChat: {
+		237: -681130742, // d766c50a
 		236: -681130742, // d766c50a
 		235: -681130742, // d766c50a
 		234: -681130742, // d766c50a
@@ -105453,6 +106628,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineQueryPeerTypeMegagroup: {
+		237: 1589952067, // 5ec4be43
 		236: 1589952067, // 5ec4be43
 		235: 1589952067, // 5ec4be43
 		234: 1589952067, // 5ec4be43
@@ -105554,6 +106730,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineQueryPeerTypeBroadcast: {
+		237: 1664413338, // 6334ee9a
 		236: 1664413338, // 6334ee9a
 		235: 1664413338, // 6334ee9a
 		234: 1664413338, // 6334ee9a
@@ -105655,6 +106832,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineQueryPeerTypeBotPM: {
+		237: 238759180, // 0e3b2d0c
 		236: 238759180, // 0e3b2d0c
 		235: 238759180, // 0e3b2d0c
 		234: 238759180, // 0e3b2d0c
@@ -105737,6 +106915,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_historyImport: {
+		237: 375566091, // 1662af0b
 		236: 375566091, // 1662af0b
 		235: 375566091, // 1662af0b
 		234: 375566091, // 1662af0b
@@ -105838,6 +107017,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_historyImportParsed: {
+		237: 1578088377, // 5e0fb7b9
 		236: 1578088377, // 5e0fb7b9
 		235: 1578088377, // 5e0fb7b9
 		234: 1578088377, // 5e0fb7b9
@@ -105939,6 +107119,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_affectedFoundMessages: {
+		237: -275956116, // ef8d3e6c
 		236: -275956116, // ef8d3e6c
 		235: -275956116, // ef8d3e6c
 		234: -275956116, // ef8d3e6c
@@ -106040,6 +107221,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatInviteImporter: {
+		237: -1940201511, // 8c5adfd9
 		236: -1940201511, // 8c5adfd9
 		235: -1940201511, // 8c5adfd9
 		234: -1940201511, // 8c5adfd9
@@ -106141,6 +107323,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_exportedChatInvites: {
+		237: -1111085620, // bdc62dcc
 		236: -1111085620, // bdc62dcc
 		235: -1111085620, // bdc62dcc
 		234: -1111085620, // bdc62dcc
@@ -106242,6 +107425,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_exportedChatInvite: {
+		237: 410107472, // 1871be50
 		236: 410107472, // 1871be50
 		235: 410107472, // 1871be50
 		234: 410107472, // 1871be50
@@ -106343,6 +107527,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_exportedChatInviteReplaced: {
+		237: 572915951, // 222600ef
 		236: 572915951, // 222600ef
 		235: 572915951, // 222600ef
 		234: 572915951, // 222600ef
@@ -106444,6 +107629,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_chatInviteImporters: {
+		237: -2118733814, // 81b6b00a
 		236: -2118733814, // 81b6b00a
 		235: -2118733814, // 81b6b00a
 		234: -2118733814, // 81b6b00a
@@ -106545,6 +107731,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatAdminWithInvites: {
+		237: -219353309, // f2ecef23
 		236: -219353309, // f2ecef23
 		235: -219353309, // f2ecef23
 		234: -219353309, // f2ecef23
@@ -106646,6 +107833,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_chatAdminsWithInvites: {
+		237: -1231326505, // b69b72d7
 		236: -1231326505, // b69b72d7
 		235: -1231326505, // b69b72d7
 		234: -1231326505, // b69b72d7
@@ -106747,6 +107935,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_checkedHistoryImportPeer: {
+		237: -1571952873, // a24de717
 		236: -1571952873, // a24de717
 		235: -1571952873, // a24de717
 		234: -1571952873, // a24de717
@@ -106848,6 +108037,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_joinAsPeers: {
+		237: -1343921601, // afe5623f
 		236: -1343921601, // afe5623f
 		235: -1343921601, // afe5623f
 		234: -1343921601, // afe5623f
@@ -106949,6 +108139,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_exportedGroupCallInvite: {
+		237: 541839704, // 204bd158
 		236: 541839704, // 204bd158
 		235: 541839704, // 204bd158
 		234: 541839704, // 204bd158
@@ -107050,6 +108241,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_groupCallParticipantVideoSourceGroup: {
+		237: -592373577, // dcb118b7
 		236: -592373577, // dcb118b7
 		235: -592373577, // dcb118b7
 		234: -592373577, // dcb118b7
@@ -107151,6 +108343,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_groupCallParticipantVideo: {
+		237: 1735736008, // 67753ac8
 		236: 1735736008, // 67753ac8
 		235: 1735736008, // 67753ac8
 		234: 1735736008, // 67753ac8
@@ -107252,6 +108445,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_suggestedShortName: {
+		237: -2046910401, // 85fea03f
 		236: -2046910401, // 85fea03f
 		235: -2046910401, // 85fea03f
 		234: -2046910401, // 85fea03f
@@ -107353,6 +108547,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botCommandScopeDefault: {
+		237: 795652779, // 2f6cb2ab
 		236: 795652779, // 2f6cb2ab
 		235: 795652779, // 2f6cb2ab
 		234: 795652779, // 2f6cb2ab
@@ -107454,6 +108649,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botCommandScopeUsers: {
+		237: 1011811544, // 3c4f04d8
 		236: 1011811544, // 3c4f04d8
 		235: 1011811544, // 3c4f04d8
 		234: 1011811544, // 3c4f04d8
@@ -107555,6 +108751,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botCommandScopeChats: {
+		237: 1877059713, // 6fe1a881
 		236: 1877059713, // 6fe1a881
 		235: 1877059713, // 6fe1a881
 		234: 1877059713, // 6fe1a881
@@ -107656,6 +108853,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botCommandScopeChatAdmins: {
+		237: -1180016534, // b9aa606a
 		236: -1180016534, // b9aa606a
 		235: -1180016534, // b9aa606a
 		234: -1180016534, // b9aa606a
@@ -107757,6 +108955,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botCommandScopePeer: {
+		237: -610432643, // db9d897d
 		236: -610432643, // db9d897d
 		235: -610432643, // db9d897d
 		234: -610432643, // db9d897d
@@ -107858,6 +109057,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botCommandScopePeerAdmins: {
+		237: 1071145937, // 3fd863d1
 		236: 1071145937, // 3fd863d1
 		235: 1071145937, // 3fd863d1
 		234: 1071145937, // 3fd863d1
@@ -107959,6 +109159,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botCommandScopePeerUser: {
+		237: 169026035, // 0a1321f3
 		236: 169026035, // 0a1321f3
 		235: 169026035, // 0a1321f3
 		234: 169026035, // 0a1321f3
@@ -108060,6 +109261,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetPasswordFailedWait: {
+		237: -478701471, // e3779861
 		236: -478701471, // e3779861
 		235: -478701471, // e3779861
 		234: -478701471, // e3779861
@@ -108161,6 +109363,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetPasswordRequestedWait: {
+		237: -370148227, // e9effc7d
 		236: -370148227, // e9effc7d
 		235: -370148227, // e9effc7d
 		234: -370148227, // e9effc7d
@@ -108262,6 +109465,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetPasswordOk: {
+		237: -383330754, // e926d63e
 		236: -383330754, // e926d63e
 		235: -383330754, // e926d63e
 		234: -383330754, // e926d63e
@@ -108363,6 +109567,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatTheme: {
+		237: -1008731132, // c3dffc04
 		236: -1008731132, // c3dffc04
 		235: -1008731132, // c3dffc04
 		234: -1008731132, // c3dffc04
@@ -108389,6 +109594,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatThemeUniqueGift: {
+		237: 878246344, // 3458f9c8
 		236: 878246344, // 3458f9c8
 		235: 878246344, // 3458f9c8
 		234: 878246344, // 3458f9c8
@@ -108415,6 +109621,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_chatThemesNotModified: {
+		237: -535699004, // e011e1c4
 		236: -535699004, // e011e1c4
 		235: -535699004, // e011e1c4
 		234: -535699004, // e011e1c4
@@ -108441,6 +109648,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_chatThemes: {
+		237: -1106673293, // be098173
 		236: -1106673293, // be098173
 		235: -1106673293, // be098173
 		234: -1106673293, // be098173
@@ -108467,6 +109675,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sponsoredMessage: {
+		237: 2109703795,  // 7dbf8673
 		236: 2109703795,  // 7dbf8673
 		235: 2109703795,  // 7dbf8673
 		234: 2109703795,  // 7dbf8673
@@ -108568,6 +109777,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sponsoredMessages: {
+		237: -1700475233, // 9aa4ce9f
 		236: -1700475233, // 9aa4ce9f
 		235: -2464403,    // ffda656d
 		234: -2464403,    // ffda656d
@@ -108669,6 +109879,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sponsoredMessagesEmpty: {
+		237: 406407439, // 1839490f
 		236: 406407439, // 1839490f
 		235: 406407439, // 1839490f
 		234: 406407439, // 1839490f
@@ -108761,6 +109972,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_searchResultsCalendarPeriod: {
+		237: -911191137, // c9b0539f
 		236: -911191137, // c9b0539f
 		235: -911191137, // c9b0539f
 		234: -911191137, // c9b0539f
@@ -108862,6 +110074,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchResultsCalendar: {
+		237: 343859772, // 147ee23c
 		236: 343859772, // 147ee23c
 		235: 343859772, // 147ee23c
 		234: 343859772, // 147ee23c
@@ -108963,6 +110176,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_searchResultPosition: {
+		237: 2137295719, // 7f648b67
 		236: 2137295719, // 7f648b67
 		235: 2137295719, // 7f648b67
 		234: 2137295719, // 7f648b67
@@ -109064,6 +110278,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchResultsPositions: {
+		237: 1404185519, // 53b22baf
 		236: 1404185519, // 53b22baf
 		235: 1404185519, // 53b22baf
 		234: 1404185519, // 53b22baf
@@ -109165,6 +110380,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_sendAsPeers: {
+		237: -191450938,  // f496b0c6
 		236: -191450938,  // f496b0c6
 		235: -191450938,  // f496b0c6
 		234: -191450938,  // f496b0c6
@@ -109266,6 +110482,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_userFull: {
+		237: 997004590, // 3b6d152e
 		236: 997004590, // 3b6d152e
 		235: 997004590, // 3b6d152e
 		234: 997004590, // 3b6d152e
@@ -109367,6 +110584,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_peerSettings: {
+		237: 1753266509, // 6880b94d
 		236: 1753266509, // 6880b94d
 		235: 1753266509, // 6880b94d
 		234: 1753266509, // 6880b94d
@@ -109468,6 +110686,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_loggedOut: {
+		237: -1012759713, // c3a2835f
 		236: -1012759713, // c3a2835f
 		235: -1012759713, // c3a2835f
 		234: -1012759713, // c3a2835f
@@ -109569,6 +110788,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reactionCount: {
+		237: -1546531968, // a3d1cb80
 		236: -1546531968, // a3d1cb80
 		235: -1546531968, // a3d1cb80
 		234: -1546531968, // a3d1cb80
@@ -109670,6 +110890,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageReactions: {
+		237: 171155211,  // 0a339f0b
 		236: 171155211,  // 0a339f0b
 		235: 171155211,  // 0a339f0b
 		234: 171155211,  // 0a339f0b
@@ -109771,6 +110992,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_messageReactionsList: {
+		237: 834488621, // 31bd492d
 		236: 834488621, // 31bd492d
 		235: 834488621, // 31bd492d
 		234: 834488621, // 31bd492d
@@ -109872,6 +111094,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_availableReaction: {
+		237: -1065882623, // c077ec01
 		236: -1065882623, // c077ec01
 		235: -1065882623, // c077ec01
 		234: -1065882623, // c077ec01
@@ -109973,6 +111196,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_availableReactionsNotModified: {
+		237: -1626924713, // 9f071957
 		236: -1626924713, // 9f071957
 		235: -1626924713, // 9f071957
 		234: -1626924713, // 9f071957
@@ -110074,6 +111298,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_availableReactions: {
+		237: 1989032621, // 768e3aad
 		236: 1989032621, // 768e3aad
 		235: 1989032621, // 768e3aad
 		234: 1989032621, // 768e3aad
@@ -110175,6 +111400,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messagePeerReaction: {
+		237: -1938180548, // 8c79b63c
 		236: -1938180548, // 8c79b63c
 		235: -1938180548, // 8c79b63c
 		234: -1938180548, // 8c79b63c
@@ -110276,6 +111502,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_groupCallStreamChannel: {
+		237: -2132064081, // 80eb48af
 		236: -2132064081, // 80eb48af
 		235: -2132064081, // 80eb48af
 		234: -2132064081, // 80eb48af
@@ -110377,6 +111604,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_groupCallStreamChannels: {
+		237: -790330702, // d0e482b2
 		236: -790330702, // d0e482b2
 		235: -790330702, // d0e482b2
 		234: -790330702, // d0e482b2
@@ -110478,6 +111706,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_groupCallStreamRtmpUrl: {
+		237: 767505458, // 2dbf3432
 		236: 767505458, // 2dbf3432
 		235: 767505458, // 2dbf3432
 		234: 767505458, // 2dbf3432
@@ -110579,6 +111808,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuBotIconColor: {
+		237: 1165423600, // 4576f3f0
 		236: 1165423600, // 4576f3f0
 		235: 1165423600, // 4576f3f0
 		234: 1165423600, // 4576f3f0
@@ -110679,6 +111909,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuBotIcon: {
+		237: -1297663893, // b2a7386b
 		236: -1297663893, // b2a7386b
 		235: -1297663893, // b2a7386b
 		234: -1297663893, // b2a7386b
@@ -110779,6 +112010,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuBot: {
+		237: -653423106, // d90d8dfe
 		236: -653423106, // d90d8dfe
 		235: -653423106, // d90d8dfe
 		234: -653423106, // d90d8dfe
@@ -110879,6 +112111,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuBotsNotModified: {
+		237: -237467044, // f1d88a5c
 		236: -237467044, // f1d88a5c
 		235: -237467044, // f1d88a5c
 		234: -237467044, // f1d88a5c
@@ -110979,6 +112212,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuBots: {
+		237: 1011024320, // 3c4301c0
 		236: 1011024320, // 3c4301c0
 		235: 1011024320, // 3c4301c0
 		234: 1011024320, // 3c4301c0
@@ -111079,6 +112313,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuBotsBot: {
+		237: -1816172929, // 93bf667f
 		236: -1816172929, // 93bf667f
 		235: -1816172929, // 93bf667f
 		234: -1816172929, // 93bf667f
@@ -111179,6 +112414,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webViewResultUrl: {
+		237: 1294139288, // 4d22ff98
 		236: 1294139288, // 4d22ff98
 		235: 1294139288, // 4d22ff98
 		234: 1294139288, // 4d22ff98
@@ -111279,6 +112515,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webViewMessageSent: {
+		237: 211046684, // 0c94511c
 		236: 211046684, // 0c94511c
 		235: 211046684, // 0c94511c
 		234: 211046684, // 0c94511c
@@ -111379,6 +112616,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botMenuButtonDefault: {
+		237: 1966318984, // 7533a588
 		236: 1966318984, // 7533a588
 		235: 1966318984, // 7533a588
 		234: 1966318984, // 7533a588
@@ -111479,6 +112717,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botMenuButtonCommands: {
+		237: 1113113093, // 4258c205
 		236: 1113113093, // 4258c205
 		235: 1113113093, // 4258c205
 		234: 1113113093, // 4258c205
@@ -111579,6 +112818,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botMenuButton: {
+		237: -944407322, // c7b57ce6
 		236: -944407322, // c7b57ce6
 		235: -944407322, // c7b57ce6
 		234: -944407322, // c7b57ce6
@@ -111679,6 +112919,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_savedRingtonesNotModified: {
+		237: -67704655, // fbf6e8b1
 		236: -67704655, // fbf6e8b1
 		235: -67704655, // fbf6e8b1
 		234: -67704655, // fbf6e8b1
@@ -111779,6 +113020,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_savedRingtones: {
+		237: -1041683259, // c1e92cc5
 		236: -1041683259, // c1e92cc5
 		235: -1041683259, // c1e92cc5
 		234: -1041683259, // c1e92cc5
@@ -111879,6 +113121,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notificationSoundDefault: {
+		237: -1746354498, // 97e8bebe
 		236: -1746354498, // 97e8bebe
 		235: -1746354498, // 97e8bebe
 		234: -1746354498, // 97e8bebe
@@ -111979,6 +113222,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notificationSoundNone: {
+		237: 1863070943, // 6f0c34df
 		236: 1863070943, // 6f0c34df
 		235: 1863070943, // 6f0c34df
 		234: 1863070943, // 6f0c34df
@@ -112079,6 +113323,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notificationSoundLocal: {
+		237: -2096391452, // 830b9ae4
 		236: -2096391452, // 830b9ae4
 		235: -2096391452, // 830b9ae4
 		234: -2096391452, // 830b9ae4
@@ -112179,6 +113424,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_notificationSoundRingtone: {
+		237: -9666487, // ff6c8049
 		236: -9666487, // ff6c8049
 		235: -9666487, // ff6c8049
 		234: -9666487, // ff6c8049
@@ -112279,6 +113525,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_savedRingtone: {
+		237: -1222230163, // b7263f6d
 		236: -1222230163, // b7263f6d
 		235: -1222230163, // b7263f6d
 		234: -1222230163, // b7263f6d
@@ -112379,6 +113626,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_savedRingtoneConverted: {
+		237: 523271863, // 1f307eb7
 		236: 523271863, // 1f307eb7
 		235: 523271863, // 1f307eb7
 		234: 523271863, // 1f307eb7
@@ -112479,6 +113727,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuPeerTypeSameBotPM: {
+		237: 2104224014, // 7d6be90e
 		236: 2104224014, // 7d6be90e
 		235: 2104224014, // 7d6be90e
 		234: 2104224014, // 7d6be90e
@@ -112577,6 +113826,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuPeerTypeBotPM: {
+		237: -1020528102, // c32bfa1a
 		236: -1020528102, // c32bfa1a
 		235: -1020528102, // c32bfa1a
 		234: -1020528102, // c32bfa1a
@@ -112675,6 +113925,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuPeerTypePM: {
+		237: -247016673, // f146d31f
 		236: -247016673, // f146d31f
 		235: -247016673, // f146d31f
 		234: -247016673, // f146d31f
@@ -112773,6 +114024,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuPeerTypeChat: {
+		237: 84480319, // 0509113f
 		236: 84480319, // 0509113f
 		235: 84480319, // 0509113f
 		234: 84480319, // 0509113f
@@ -112871,6 +114123,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_attachMenuPeerTypeBroadcast: {
+		237: 2080104188, // 7bfbdefc
 		236: 2080104188, // 7bfbdefc
 		235: 2080104188, // 7bfbdefc
 		234: 2080104188, // 7bfbdefc
@@ -112969,6 +114222,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceMessage: {
+		237: -977967015, // c5b56859
 		236: -977967015, // c5b56859
 		235: -977967015, // c5b56859
 		234: -977967015, // c5b56859
@@ -113067,6 +114321,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceSlug: {
+		237: -1020867857, // c326caef
 		236: -1020867857, // c326caef
 		235: -1020867857, // c326caef
 		234: -1020867857, // c326caef
@@ -113165,6 +114420,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoicePremiumGiftCode: {
+		237: -1734841331, // 98986c0d
 		236: -1734841331, // 98986c0d
 		235: -1734841331, // 98986c0d
 		234: -1734841331, // 98986c0d
@@ -113239,6 +114495,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceStars: {
+		237: 1710230755, // 65f00ce3
 		236: 1710230755, // 65f00ce3
 		235: 1710230755, // 65f00ce3
 		234: 1710230755, // 65f00ce3
@@ -113298,6 +114555,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceChatInviteSubscription: {
+		237: 887591921, // 34e793f1
 		236: 887591921, // 34e793f1
 		235: 887591921, // 34e793f1
 		234: 887591921, // 34e793f1
@@ -113352,6 +114610,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceStarGift: {
+		237: -396206446, // e8625e92
 		236: -396206446, // e8625e92
 		235: -396206446, // e8625e92
 		234: -396206446, // e8625e92
@@ -113403,6 +114662,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceStarGiftUpgrade: {
+		237: 1300335965, // 4d818d5d
 		236: 1300335965, // 4d818d5d
 		235: 1300335965, // 4d818d5d
 		234: 1300335965, // 4d818d5d
@@ -113447,6 +114707,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceStarGiftTransfer: {
+		237: 1247763417,  // 4a5f5bd9
 		236: 1247763417,  // 4a5f5bd9
 		235: 1247763417,  // 4a5f5bd9
 		234: 1247763417,  // 4a5f5bd9
@@ -113491,6 +114752,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoicePremiumGiftStars: {
+		237: -625298705, // dabab2ef
 		236: -625298705, // dabab2ef
 		235: -625298705, // dabab2ef
 		234: -625298705, // dabab2ef
@@ -113531,6 +114793,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceBusinessBotTransferStars: {
+		237: -191267262, // f4997e42
 		236: -191267262, // f4997e42
 		235: -191267262, // f4997e42
 		234: -191267262, // f4997e42
@@ -113569,6 +114832,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceStarGiftResale: {
+		237: -374290856,  // e9b0c658
 		236: -374290856,  // e9b0c658
 		235: -374290856,  // e9b0c658
 		234: -374290856,  // e9b0c658
@@ -113606,6 +114870,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceStarGiftPrepaidUpgrade: {
+		237: -1710536520, // 9a0b48b8
 		236: -1710536520, // 9a0b48b8
 		235: -1710536520, // 9a0b48b8
 		234: -1710536520, // 9a0b48b8
@@ -113634,6 +114899,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoicePremiumAuthCode: {
+		237: 1048049172, // 3e77f614
 		236: 1048049172, // 3e77f614
 		235: 1048049172, // 3e77f614
 		234: 1048049172, // 3e77f614
@@ -113659,6 +114925,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceStarGiftDropOriginalDetails: {
+		237: 153344209, // 0923d8d1
 		236: 153344209, // 0923d8d1
 		235: 153344209, // 0923d8d1
 		234: 153344209, // 0923d8d1
@@ -113684,6 +114951,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInvoiceStarGiftAuctionBid: {
+		237: 516618768, // 1ecafa10
 		236: 516618768, // 1ecafa10
 		235: 516618768, // 1ecafa10
 		234: 516618768, // 1ecafa10
@@ -113706,6 +114974,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_exportedInvoice: {
+		237: -1362048039, // aed0cbd9
 		236: -1362048039, // aed0cbd9
 		235: -1362048039, // aed0cbd9
 		234: -1362048039, // aed0cbd9
@@ -113804,6 +115073,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_transcribedAudio: {
+		237: -809903785,  // cfb9d957
 		236: -809903785,  // cfb9d957
 		235: -809903785,  // cfb9d957
 		234: -809903785,  // cfb9d957
@@ -113901,6 +115171,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_premiumPromo: {
+		237: 1395946908,  // 5334759c
 		236: 1395946908,  // 5334759c
 		235: 1395946908,  // 5334759c
 		234: 1395946908,  // 5334759c
@@ -113998,6 +115269,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStorePaymentPremiumSubscription: {
+		237: -1502273946, // a6751e66
 		236: -1502273946, // a6751e66
 		235: -1502273946, // a6751e66
 		234: -1502273946, // a6751e66
@@ -114094,6 +115366,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStorePaymentGiftPremium: {
+		237: 1634697192, // 616f7fe8
 		236: 1634697192, // 616f7fe8
 		235: 1634697192, // 616f7fe8
 		234: 1634697192, // 616f7fe8
@@ -114190,6 +115463,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStorePaymentPremiumGiftCode: {
+		237: -75955309,   // fb790393
 		236: -75955309,   // fb790393
 		235: -75955309,   // fb790393
 		234: -75955309,   // fb790393
@@ -114264,6 +115538,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStorePaymentPremiumGiveaway: {
+		237: 369444042,  // 160544ca
 		236: 369444042,  // 160544ca
 		235: 369444042,  // 160544ca
 		234: 369444042,  // 160544ca
@@ -114338,6 +115613,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStorePaymentStarsTopup: {
+		237: -106780981, // f9a2a6cb
 		236: -106780981, // f9a2a6cb
 		235: -106780981, // f9a2a6cb
 		234: -106780981, // f9a2a6cb
@@ -114393,6 +115669,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStorePaymentStarsGift: {
+		237: 494149367, // 1d741ef7
 		236: 494149367, // 1d741ef7
 		235: 494149367, // 1d741ef7
 		234: 494149367, // 1d741ef7
@@ -114448,6 +115725,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStorePaymentStarsGiveaway: {
+		237: 1964968186, // 751f08fa
 		236: 1964968186, // 751f08fa
 		235: 1964968186, // 751f08fa
 		234: 1964968186, // 751f08fa
@@ -114501,6 +115779,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStorePaymentAuthCode: {
+		237: 1069645911,  // 3fc18057
 		236: 1069645911,  // 3fc18057
 		235: 1069645911,  // 3fc18057
 		234: 1069645911,  // 3fc18057
@@ -114540,6 +115819,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_paymentFormMethod: {
+		237: -1996951013, // 88f8f21b
 		236: -1996951013, // 88f8f21b
 		235: -1996951013, // 88f8f21b
 		234: -1996951013, // 88f8f21b
@@ -114636,6 +115916,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiStatusEmpty: {
+		237: 769727150, // 2de11aae
 		236: 769727150, // 2de11aae
 		235: 769727150, // 2de11aae
 		234: 769727150, // 2de11aae
@@ -114731,6 +116012,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiStatus: {
+		237: -402717046,  // e7ff068a
 		236: -402717046,  // e7ff068a
 		235: -402717046,  // e7ff068a
 		234: -402717046,  // e7ff068a
@@ -114826,6 +116108,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiStatusCollectible: {
+		237: 1904500795, // 7184603b
 		236: 1904500795, // 7184603b
 		235: 1904500795, // 7184603b
 		234: 1904500795, // 7184603b
@@ -114868,6 +116151,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputEmojiStatusCollectible: {
+		237: 118758847, // 07141dbf
 		236: 118758847, // 07141dbf
 		235: 118758847, // 07141dbf
 		234: 118758847, // 07141dbf
@@ -114910,6 +116194,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_emojiStatusesNotModified: {
+		237: -796072379, // d08ce645
 		236: -796072379, // d08ce645
 		235: -796072379, // d08ce645
 		234: -796072379, // d08ce645
@@ -115005,6 +116290,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_emojiStatuses: {
+		237: -1866176559, // 90c467d1
 		236: -1866176559, // 90c467d1
 		235: -1866176559, // 90c467d1
 		234: -1866176559, // 90c467d1
@@ -115100,6 +116386,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reactionEmpty: {
+		237: 2046153753, // 79f5d419
 		236: 2046153753, // 79f5d419
 		235: 2046153753, // 79f5d419
 		234: 2046153753, // 79f5d419
@@ -115195,6 +116482,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reactionEmoji: {
+		237: 455247544, // 1b2286b8
 		236: 455247544, // 1b2286b8
 		235: 455247544, // 1b2286b8
 		234: 455247544, // 1b2286b8
@@ -115290,6 +116578,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reactionCustomEmoji: {
+		237: -1992950669, // 8935fc73
 		236: -1992950669, // 8935fc73
 		235: -1992950669, // 8935fc73
 		234: -1992950669, // 8935fc73
@@ -115385,6 +116674,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reactionPaid: {
+		237: 1379771627, // 523da4eb
 		236: 1379771627, // 523da4eb
 		235: 1379771627, // 523da4eb
 		234: 1379771627, // 523da4eb
@@ -115439,6 +116729,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatReactionsNone: {
+		237: -352570692, // eafc32bc
 		236: -352570692, // eafc32bc
 		235: -352570692, // eafc32bc
 		234: -352570692, // eafc32bc
@@ -115534,6 +116825,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatReactionsAll: {
+		237: 1385335754, // 52928bca
 		236: 1385335754, // 52928bca
 		235: 1385335754, // 52928bca
 		234: 1385335754, // 52928bca
@@ -115629,6 +116921,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatReactionsSome: {
+		237: 1713193015, // 661d4037
 		236: 1713193015, // 661d4037
 		235: 1713193015, // 661d4037
 		234: 1713193015, // 661d4037
@@ -115724,6 +117017,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reactionsNotModified: {
+		237: -1334846497, // b06fdbdf
 		236: -1334846497, // b06fdbdf
 		235: -1334846497, // b06fdbdf
 		234: -1334846497, // b06fdbdf
@@ -115819,6 +117113,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reactions: {
+		237: -352454890, // eafdf716
 		236: -352454890, // eafdf716
 		235: -352454890, // eafdf716
 		234: -352454890, // eafdf716
@@ -115914,6 +117209,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emailVerifyPurposeLoginSetup: {
+		237: 1128644211, // 4345be73
 		236: 1128644211, // 4345be73
 		235: 1128644211, // 4345be73
 		234: 1128644211, // 4345be73
@@ -116009,6 +117305,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emailVerifyPurposeLoginChange: {
+		237: 1383932651, // 527d22eb
 		236: 1383932651, // 527d22eb
 		235: 1383932651, // 527d22eb
 		234: 1383932651, // 527d22eb
@@ -116104,6 +117401,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emailVerifyPurposePassport: {
+		237: -1141565819, // bbf51685
 		236: -1141565819, // bbf51685
 		235: -1141565819, // bbf51685
 		234: -1141565819, // bbf51685
@@ -116199,6 +117497,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emailVerificationCode: {
+		237: -1842457175, // 922e55a9
 		236: -1842457175, // 922e55a9
 		235: -1842457175, // 922e55a9
 		234: -1842457175, // 922e55a9
@@ -116294,6 +117593,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emailVerificationGoogle: {
+		237: -611279166, // db909ec2
 		236: -611279166, // db909ec2
 		235: -611279166, // db909ec2
 		234: -611279166, // db909ec2
@@ -116389,6 +117689,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emailVerificationApple: {
+		237: -1764723459, // 96d074fd
 		236: -1764723459, // 96d074fd
 		235: -1764723459, // 96d074fd
 		234: -1764723459, // 96d074fd
@@ -116484,6 +117785,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_emailVerified: {
+		237: 731303195, // 2b96cd1b
 		236: 731303195, // 2b96cd1b
 		235: 731303195, // 2b96cd1b
 		234: 731303195, // 2b96cd1b
@@ -116579,6 +117881,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_emailVerifiedLogin: {
+		237: -507835039, // e1bb0d61
 		236: -507835039, // e1bb0d61
 		235: -507835039, // e1bb0d61
 		234: -507835039, // e1bb0d61
@@ -116674,6 +117977,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premiumSubscriptionOption: {
+		237: 1596792306,  // 5f2d1df2
 		236: 1596792306,  // 5f2d1df2
 		235: 1596792306,  // 5f2d1df2
 		234: 1596792306,  // 5f2d1df2
@@ -116769,6 +118073,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sendAsPeer: {
+		237: -1206095820, // b81c7034
 		236: -1206095820, // b81c7034
 		235: -1206095820, // b81c7034
 		234: -1206095820, // b81c7034
@@ -116864,6 +118169,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageExtendedMediaPreview: {
+		237: -1386050360, // ad628cc8
 		236: -1386050360, // ad628cc8
 		235: -1386050360, // ad628cc8
 		234: -1386050360, // ad628cc8
@@ -116958,6 +118264,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageExtendedMedia: {
+		237: -297296796, // ee479c64
 		236: -297296796, // ee479c64
 		235: -297296796, // ee479c64
 		234: -297296796, // ee479c64
@@ -117052,6 +118359,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickerKeyword: {
+		237: -50416996, // fcfeb29c
 		236: -50416996, // fcfeb29c
 		235: -50416996, // fcfeb29c
 		234: -50416996, // fcfeb29c
@@ -117145,6 +118453,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_username: {
+		237: -1274595769, // b4073647
 		236: -1274595769, // b4073647
 		235: -1274595769, // b4073647
 		234: -1274595769, // b4073647
@@ -117237,6 +118546,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_forumTopicDeleted: {
+		237: 37687451, // 023f109b
 		236: 37687451, // 023f109b
 		235: 37687451, // 023f109b
 		234: 37687451, // 023f109b
@@ -117329,6 +118639,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_forumTopic: {
+		237: -52766699,  // fcdad815
 		236: -52766699,  // fcdad815
 		235: -52766699,  // fcdad815
 		234: -52766699,  // fcdad815
@@ -117421,6 +118732,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_forumTopics: {
+		237: -1446089067, // a9ce6e95
 		236: -1446089067, // a9ce6e95
 		235: -1446089067, // a9ce6e95
 		234: -1446089067, // a9ce6e95
@@ -117513,6 +118825,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_defaultHistoryTTL: {
+		237: 1135897376, // 43b46b20
 		236: 1135897376, // 43b46b20
 		235: 1135897376, // 43b46b20
 		234: 1135897376, // 43b46b20
@@ -117603,6 +118916,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_exportedContactToken: {
+		237: 1103040667, // 41bf109b
 		236: 1103040667, // 41bf109b
 		235: 1103040667, // 41bf109b
 		234: 1103040667, // 41bf109b
@@ -117693,6 +119007,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requestPeerTypeUser: {
+		237: 1597737472, // 5f3b8a00
 		236: 1597737472, // 5f3b8a00
 		235: 1597737472, // 5f3b8a00
 		234: 1597737472, // 5f3b8a00
@@ -117781,6 +119096,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requestPeerTypeChat: {
+		237: -906990053, // c9f06e1b
 		236: -906990053, // c9f06e1b
 		235: -906990053, // c9f06e1b
 		234: -906990053, // c9f06e1b
@@ -117869,6 +119185,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requestPeerTypeBroadcast: {
+		237: 865857388, // 339bef6c
 		236: 865857388, // 339bef6c
 		235: 865857388, // 339bef6c
 		234: 865857388, // 339bef6c
@@ -117957,6 +119274,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requestPeerTypeCreateBot: {
+		237: 1048699000, // 3e81e078
 		236: 1048699000, // 3e81e078
 		235: 1048699000, // 3e81e078
 		234: 1048699000, // 3e81e078
@@ -117973,6 +119291,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiListNotModified: {
+		237: 1209970170, // 481eadfa
 		236: 1209970170, // 481eadfa
 		235: 1209970170, // 481eadfa
 		234: 1209970170, // 481eadfa
@@ -118061,6 +119380,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiList: {
+		237: 2048790993, // 7a1e11d1
 		236: 2048790993, // 7a1e11d1
 		235: 2048790993, // 7a1e11d1
 		234: 2048790993, // 7a1e11d1
@@ -118149,6 +119469,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiGroup: {
+		237: 2056961449, // 7a9abda9
 		236: 2056961449, // 7a9abda9
 		235: 2056961449, // 7a9abda9
 		234: 2056961449, // 7a9abda9
@@ -118237,6 +119558,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiGroupGreeting: {
+		237: -2133693241, // 80d26cc7
 		236: -2133693241, // 80d26cc7
 		235: -2133693241, // 80d26cc7
 		234: -2133693241, // 80d26cc7
@@ -118298,6 +119620,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_emojiGroupPremium: {
+		237: 154914612, // 093bcf34
 		236: 154914612, // 093bcf34
 		235: 154914612, // 093bcf34
 		234: 154914612, // 093bcf34
@@ -118359,6 +119682,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_emojiGroupsNotModified: {
+		237: 1874111879, // 6fb4ad87
 		236: 1874111879, // 6fb4ad87
 		235: 1874111879, // 6fb4ad87
 		234: 1874111879, // 6fb4ad87
@@ -118447,6 +119771,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_emojiGroups: {
+		237: -2011186869, // 881fb94b
 		236: -2011186869, // 881fb94b
 		235: -2011186869, // 881fb94b
 		234: -2011186869, // 881fb94b
@@ -118535,6 +119860,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_textWithEntities: {
+		237: 1964978502, // 751f3146
 		236: 1964978502, // 751f3146
 		235: 1964978502, // 751f3146
 		234: 1964978502, // 751f3146
@@ -118623,6 +119949,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_translateResult: {
+		237: 870003448, // 33db32f8
 		236: 870003448, // 33db32f8
 		235: 870003448, // 33db32f8
 		234: 870003448, // 33db32f8
@@ -118711,6 +120038,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_autoSaveSettings: {
+		237: -934791986, // c84834ce
 		236: -934791986, // c84834ce
 		235: -934791986, // c84834ce
 		234: -934791986, // c84834ce
@@ -118799,6 +120127,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_autoSaveException: {
+		237: -2124403385, // 81602d47
 		236: -2124403385, // 81602d47
 		235: -2124403385, // 81602d47
 		234: -2124403385, // 81602d47
@@ -118887,6 +120216,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_autoSaveSettings: {
+		237: 1279133341, // 4c3e069d
 		236: 1279133341, // 4c3e069d
 		235: 1279133341, // 4c3e069d
 		234: 1279133341, // 4c3e069d
@@ -118975,6 +120305,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_appConfigNotModified: {
+		237: 2094949405, // 7cde641d
 		236: 2094949405, // 7cde641d
 		235: 2094949405, // 7cde641d
 		234: 2094949405, // 7cde641d
@@ -119062,6 +120393,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_appConfig: {
+		237: -585598930, // dd18782e
 		236: -585598930, // dd18782e
 		235: -585598930, // dd18782e
 		234: -585598930, // dd18782e
@@ -119149,6 +120481,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotAppID: {
+		237: -1457472134, // a920bd7a
 		236: -1457472134, // a920bd7a
 		235: -1457472134, // a920bd7a
 		234: -1457472134, // a920bd7a
@@ -119235,6 +120568,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBotAppShortName: {
+		237: -1869872121, // 908c0407
 		236: -1869872121, // 908c0407
 		235: -1869872121, // 908c0407
 		234: -1869872121, // 908c0407
@@ -119321,6 +120655,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botAppNotModified: {
+		237: 1571189943, // 5da674b7
 		236: 1571189943, // 5da674b7
 		235: 1571189943, // 5da674b7
 		234: 1571189943, // 5da674b7
@@ -119407,6 +120742,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botApp: {
+		237: -1778593322, // 95fcd1d6
 		236: -1778593322, // 95fcd1d6
 		235: -1778593322, // 95fcd1d6
 		234: -1778593322, // 95fcd1d6
@@ -119493,6 +120829,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_botApp: {
+		237: -347034123, // eb50adf5
 		236: -347034123, // eb50adf5
 		235: -347034123, // eb50adf5
 		234: -347034123, // eb50adf5
@@ -119579,6 +120916,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineBotWebView: {
+		237: -1250781739, // b57295d5
 		236: -1250781739, // b57295d5
 		235: -1250781739, // b57295d5
 		234: -1250781739, // b57295d5
@@ -119665,6 +121003,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_readParticipantDate: {
+		237: 1246753138, // 4a4ff172
 		236: 1246753138, // 4a4ff172
 		235: 1246753138, // 4a4ff172
 		234: 1246753138, // 4a4ff172
@@ -119751,6 +121090,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChatlistDialogFilter: {
+		237: -203367885, // f3e0da33
 		236: -203367885, // f3e0da33
 		235: -203367885, // f3e0da33
 		234: -203367885, // f3e0da33
@@ -119833,6 +121173,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_exportedChatlistInvite: {
+		237: 206668204, // 0c5181ac
 		236: 206668204, // 0c5181ac
 		235: 206668204, // 0c5181ac
 		234: 206668204, // 0c5181ac
@@ -119915,6 +121256,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_exportedChatlistInvite: {
+		237: 283567014, // 10e6e3a6
 		236: 283567014, // 10e6e3a6
 		235: 283567014, // 10e6e3a6
 		234: 283567014, // 10e6e3a6
@@ -119997,6 +121339,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_exportedInvites: {
+		237: 279670215, // 10ab6dc7
 		236: 279670215, // 10ab6dc7
 		235: 279670215, // 10ab6dc7
 		234: 279670215, // 10ab6dc7
@@ -120079,6 +121422,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_chatlistInviteAlready: {
+		237: -91752871, // fa87f659
 		236: -91752871, // fa87f659
 		235: -91752871, // fa87f659
 		234: -91752871, // fa87f659
@@ -120161,6 +121505,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_chatlistInvite: {
+		237: -250687953, // f10ece2f
 		236: -250687953, // f10ece2f
 		235: -250687953, // f10ece2f
 		234: -250687953, // f10ece2f
@@ -120243,6 +121588,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_chatlistUpdates: {
+		237: -1816295539, // 93bd878d
 		236: -1816295539, // 93bd878d
 		235: -1816295539, // 93bd878d
 		234: -1816295539, // 93bd878d
@@ -120325,6 +121671,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_botInfo: {
+		237: -391678544, // e8a775b0
 		236: -391678544, // e8a775b0
 		235: -391678544, // e8a775b0
 		234: -391678544, // e8a775b0
@@ -120407,6 +121754,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messagePeerVote: {
+		237: -1228133028, // b6cc2d5c
 		236: -1228133028, // b6cc2d5c
 		235: -1228133028, // b6cc2d5c
 		234: -1228133028, // b6cc2d5c
@@ -120488,6 +121836,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messagePeerVoteInputOption: {
+		237: 1959634180, // 74cda504
 		236: 1959634180, // 74cda504
 		235: 1959634180, // 74cda504
 		234: 1959634180, // 74cda504
@@ -120569,6 +121918,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messagePeerVoteMultiple: {
+		237: 1177089766, // 4628f6e6
 		236: 1177089766, // 4628f6e6
 		235: 1177089766, // 4628f6e6
 		234: 1177089766, // 4628f6e6
@@ -120650,6 +122000,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyViews: {
+		237: -1923523370, // 8d595cd6
 		236: -1923523370, // 8d595cd6
 		235: -1923523370, // 8d595cd6
 		234: -1923523370, // 8d595cd6
@@ -120730,6 +122081,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyItemDeleted: {
+		237: 1374088783, // 51e6ee4f
 		236: 1374088783, // 51e6ee4f
 		235: 1374088783, // 51e6ee4f
 		234: 1374088783, // 51e6ee4f
@@ -120810,6 +122162,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyItemSkipped: {
+		237: -5388013, // ffadc913
 		236: -5388013, // ffadc913
 		235: -5388013, // ffadc913
 		234: -5388013, // ffadc913
@@ -120890,6 +122243,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyItem: {
+		237: 379894076,   // 16a4b93c
 		236: 379894076,   // 16a4b93c
 		235: 379894076,   // 16a4b93c
 		234: 379894076,   // 16a4b93c
@@ -120970,6 +122324,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_allStoriesNotModified: {
+		237: 291044926,  // 1158fe3e
 		236: 291044926,  // 1158fe3e
 		235: 291044926,  // 1158fe3e
 		234: 291044926,  // 1158fe3e
@@ -121050,6 +122405,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_allStories: {
+		237: 1862033025,  // 6efc5e81
 		236: 1862033025,  // 6efc5e81
 		235: 1862033025,  // 6efc5e81
 		234: 1862033025,  // 6efc5e81
@@ -121130,6 +122486,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_stories: {
+		237: 1673780490, // 63c3dd0a
 		236: 1673780490, // 63c3dd0a
 		235: 1673780490, // 63c3dd0a
 		234: 1673780490, // 63c3dd0a
@@ -121210,6 +122567,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyView: {
+		237: -1329730875, // b0bdeac5
 		236: -1329730875, // b0bdeac5
 		235: -1329730875, // b0bdeac5
 		234: -1329730875, // b0bdeac5
@@ -121290,6 +122648,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyViewPublicForward: {
+		237: -1870436597, // 9083670b
 		236: -1870436597, // 9083670b
 		235: -1870436597, // 9083670b
 		234: -1870436597, // 9083670b
@@ -121362,6 +122721,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyViewPublicRepost: {
+		237: -1116418231, // bd74cf49
 		236: -1116418231, // bd74cf49
 		235: -1116418231, // bd74cf49
 		234: -1116418231, // bd74cf49
@@ -121434,6 +122794,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_storyViewsList: {
+		237: 1507299269, // 59d78fc5
 		236: 1507299269, // 59d78fc5
 		235: 1507299269, // 59d78fc5
 		234: 1507299269, // 59d78fc5
@@ -121514,6 +122875,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_storyViews: {
+		237: -560009955, // de9eed1d
 		236: -560009955, // de9eed1d
 		235: -560009955, // de9eed1d
 		234: -560009955, // de9eed1d
@@ -121594,6 +122956,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReplyToMessage: {
+		237: 1975627120,  // 75c1ad70
 		236: 1975627120,  // 75c1ad70
 		235: 1975627120,  // 75c1ad70
 		234: 1975627120,  // 75c1ad70
@@ -121674,6 +123037,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReplyToStory: {
+		237: 1484862010, // 5881323a
 		236: 1484862010, // 5881323a
 		235: 1484862010, // 5881323a
 		234: 1484862010, // 5881323a
@@ -121754,6 +123118,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReplyToMonoForum: {
+		237: 1775660101, // 69d66c45
 		236: 1775660101, // 69d66c45
 		235: 1775660101, // 69d66c45
 		234: 1775660101, // 69d66c45
@@ -121790,6 +123155,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputReplyToEphemeralMessage: {
+		237: 1092204894, // 4119b95e
 		236: 1092204894, // 4119b95e
 		235: 1092204894, // 4119b95e
 		234: 1092204894, // 4119b95e
@@ -121802,6 +123168,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_exportedStoryLink: {
+		237: 1070138683, // 3fc9053b
 		236: 1070138683, // 3fc9053b
 		235: 1070138683, // 3fc9053b
 		234: 1070138683, // 3fc9053b
@@ -121882,6 +123249,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storiesStealthMode: {
+		237: 1898850301, // 712e27fd
 		236: 1898850301, // 712e27fd
 		235: 1898850301, // 712e27fd
 		234: 1898850301, // 712e27fd
@@ -121961,6 +123329,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_mediaAreaCoordinates: {
+		237: -808853502, // cfc9e002
 		236: -808853502, // cfc9e002
 		235: -808853502, // cfc9e002
 		234: -808853502, // cfc9e002
@@ -122040,6 +123409,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_mediaAreaVenue: {
+		237: -1098720356, // be82db9c
 		236: -1098720356, // be82db9c
 		235: -1098720356, // be82db9c
 		234: -1098720356, // be82db9c
@@ -122119,6 +123489,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaAreaVenue: {
+		237: -1300094593, // b282217f
 		236: -1300094593, // b282217f
 		235: -1300094593, // b282217f
 		234: -1300094593, // b282217f
@@ -122198,6 +123569,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_mediaAreaGeoPoint: {
+		237: -891992787, // cad5452d
 		236: -891992787, // cad5452d
 		235: -891992787, // cad5452d
 		234: -891992787, // cad5452d
@@ -122277,6 +123649,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_mediaAreaSuggestedReaction: {
+		237: 340088945, // 14455871
 		236: 340088945, // 14455871
 		235: 340088945, // 14455871
 		234: 340088945, // 14455871
@@ -122353,6 +123726,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_mediaAreaChannelPost: {
+		237: 1996756655, // 770416af
 		236: 1996756655, // 770416af
 		235: 1996756655, // 770416af
 		234: 1996756655, // 770416af
@@ -122425,6 +123799,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMediaAreaChannelPost: {
+		237: 577893055, // 2271f2bf
 		236: 577893055, // 2271f2bf
 		235: 577893055, // 2271f2bf
 		234: 577893055, // 2271f2bf
@@ -122497,6 +123872,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_mediaAreaUrl: {
+		237: 926421125, // 37381085
 		236: 926421125, // 37381085
 		235: 926421125, // 37381085
 		234: 926421125, // 37381085
@@ -122555,6 +123931,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_mediaAreaWeather: {
+		237: 1235637404, // 49a6549c
 		236: 1235637404, // 49a6549c
 		235: 1235637404, // 49a6549c
 		234: 1235637404, // 49a6549c
@@ -122610,6 +123987,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_mediaAreaStarGift: {
+		237: 1468491885, // 5787686d
 		236: 1468491885, // 5787686d
 		235: 1468491885, // 5787686d
 		234: 1468491885, // 5787686d
@@ -122653,6 +124031,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerStories: {
+		237: -1707742823, // 9a35e999
 		236: -1707742823, // 9a35e999
 		235: -1707742823, // 9a35e999
 		234: -1707742823, // 9a35e999
@@ -122729,6 +124108,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_peerStories: {
+		237: -890861720, // cae68768
 		236: -890861720, // cae68768
 		235: -890861720, // cae68768
 		234: -890861720, // cae68768
@@ -122805,6 +124185,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_webPage: {
+		237: -44166467, // fd5e12bd
 		236: -44166467, // fd5e12bd
 		235: -44166467, // fd5e12bd
 		234: -44166467, // fd5e12bd
@@ -122880,6 +124261,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premiumGiftCodeOption: {
+		237: 629052971, // 257e962b
 		236: 629052971, // 257e962b
 		235: 629052971, // 257e962b
 		234: 629052971, // 257e962b
@@ -122954,6 +124336,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_checkedGiftCode: {
+		237: -342343793,  // eb983f8f
 		236: -342343793,  // eb983f8f
 		235: -342343793,  // eb983f8f
 		234: -342343793,  // eb983f8f
@@ -123028,6 +124411,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_giveawayInfo: {
+		237: 1130879648, // 4367daa0
 		236: 1130879648, // 4367daa0
 		235: 1130879648, // 4367daa0
 		234: 1130879648, // 4367daa0
@@ -123102,6 +124486,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_giveawayInfoResults: {
+		237: -512366993, // e175e66f
 		236: -512366993, // e175e66f
 		235: -512366993, // e175e66f
 		234: -512366993, // e175e66f
@@ -123176,6 +124561,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_prepaidGiveaway: {
+		237: -1303143084, // b2539d54
 		236: -1303143084, // b2539d54
 		235: -1303143084, // b2539d54
 		234: -1303143084, // b2539d54
@@ -123250,6 +124636,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_prepaidStarsGiveaway: {
+		237: -1700956192, // 9a9d77e0
 		236: -1700956192, // 9a9d77e0
 		235: -1700956192, // 9a9d77e0
 		234: -1700956192, // 9a9d77e0
@@ -123303,6 +124690,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_boost: {
+		237: 1262359766, // 4b3e14d6
 		236: 1262359766, // 4b3e14d6
 		235: 1262359766, // 4b3e14d6
 		234: 1262359766, // 4b3e14d6
@@ -123377,6 +124765,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premium_boostsList: {
+		237: -2030542532, // 86f8613c
 		236: -2030542532, // 86f8613c
 		235: -2030542532, // 86f8613c
 		234: -2030542532, // 86f8613c
@@ -123451,6 +124840,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_myBoost: {
+		237: -1001897636, // c448415c
 		236: -1001897636, // c448415c
 		235: -1001897636, // c448415c
 		234: -1001897636, // c448415c
@@ -123525,6 +124915,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premium_myBoosts: {
+		237: -1696454430, // 9ae228e2
 		236: -1696454430, // 9ae228e2
 		235: -1696454430, // 9ae228e2
 		234: -1696454430, // 9ae228e2
@@ -123599,6 +124990,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premium_boostsStatus: {
+		237: 1230586490, // 4959427a
 		236: 1230586490, // 4959427a
 		235: 1230586490, // 4959427a
 		234: 1230586490, // 4959427a
@@ -123673,6 +125065,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyFwdHeader: {
+		237: -1205411504, // b826e150
 		236: -1205411504, // b826e150
 		235: -1205411504, // b826e150
 		234: -1205411504, // b826e150
@@ -123746,6 +125139,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_postInteractionCountersMessage: {
+		237: -419066241, // e7058e7f
 		236: -419066241, // e7058e7f
 		235: -419066241, // e7058e7f
 		234: -419066241, // e7058e7f
@@ -123819,6 +125213,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_postInteractionCountersStory: {
+		237: -1974989273, // 8a480e27
 		236: -1974989273, // 8a480e27
 		235: -1974989273, // 8a480e27
 		234: -1974989273, // 8a480e27
@@ -123892,6 +125287,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_storyStats: {
+		237: 1355613820, // 50cd067c
 		236: 1355613820, // 50cd067c
 		235: 1355613820, // 50cd067c
 		234: 1355613820, // 50cd067c
@@ -123965,6 +125361,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_publicForwardMessage: {
+		237: 32685898, // 01f2bf4a
 		236: 32685898, // 01f2bf4a
 		235: 32685898, // 01f2bf4a
 		234: 32685898, // 01f2bf4a
@@ -124038,6 +125435,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_publicForwardStory: {
+		237: -302797360, // edf3add0
 		236: -302797360, // edf3add0
 		235: -302797360, // edf3add0
 		234: -302797360, // edf3add0
@@ -124111,6 +125509,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_publicForwards: {
+		237: -1828487648, // 93037e20
 		236: -1828487648, // 93037e20
 		235: -1828487648, // 93037e20
 		234: -1828487648, // 93037e20
@@ -124184,6 +125583,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerColor: {
+		237: -1253352753, // b54b5acf
 		236: -1253352753, // b54b5acf
 		235: -1253352753, // b54b5acf
 		234: -1253352753, // b54b5acf
@@ -124257,6 +125657,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_peerColorCollectible: {
+		237: -1178573926, // b9c0639a
 		236: -1178573926, // b9c0639a
 		235: -1178573926, // b9c0639a
 		234: -1178573926, // b9c0639a
@@ -124281,6 +125682,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPeerColorCollectible: {
+		237: -1192589655, // b8ea86a9
 		236: -1192589655, // b8ea86a9
 		235: -1192589655, // b8ea86a9
 		234: -1192589655, // b8ea86a9
@@ -124305,6 +125707,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_peerColorSet: {
+		237: 639736408, // 26219a58
 		236: 639736408, // 26219a58
 		235: 639736408, // 26219a58
 		234: 639736408, // 26219a58
@@ -124378,6 +125781,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_peerColorProfileSet: {
+		237: 1987928555, // 767d61eb
 		236: 1987928555, // 767d61eb
 		235: 1987928555, // 767d61eb
 		234: 1987928555, // 767d61eb
@@ -124451,6 +125855,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_peerColorOption: {
+		237: -1377014082, // adec6ebe
 		236: -1377014082, // adec6ebe
 		235: -1377014082, // adec6ebe
 		234: -1377014082, // adec6ebe
@@ -124524,6 +125929,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_peerColorsNotModified: {
+		237: 732034510, // 2ba1f5ce
 		236: 732034510, // 2ba1f5ce
 		235: 732034510, // 2ba1f5ce
 		234: 732034510, // 2ba1f5ce
@@ -124597,6 +126003,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_peerColors: {
+		237: 16313608, // 00f8ed08
 		236: 16313608, // 00f8ed08
 		235: 16313608, // 00f8ed08
 		234: 16313608, // 00f8ed08
@@ -124670,6 +126077,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyReaction: {
+		237: 1620104917, // 6090d6d5
 		236: 1620104917, // 6090d6d5
 		235: 1620104917, // 6090d6d5
 		234: 1620104917, // 6090d6d5
@@ -124742,6 +126150,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyReactionPublicForward: {
+		237: -1146411453, // bbab2643
 		236: -1146411453, // bbab2643
 		235: -1146411453, // bbab2643
 		234: -1146411453, // bbab2643
@@ -124814,6 +126223,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyReactionPublicRepost: {
+		237: -808644845, // cfcd0f13
 		236: -808644845, // cfcd0f13
 		235: -808644845, // cfcd0f13
 		234: -808644845, // cfcd0f13
@@ -124886,6 +126296,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_storyReactionsList: {
+		237: -1436583780, // aa5f789c
 		236: -1436583780, // aa5f789c
 		235: -1436583780, // aa5f789c
 		234: -1436583780, // aa5f789c
@@ -124958,6 +126369,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_savedDialog: {
+		237: -1115174036, // bd87cb6c
 		236: -1115174036, // bd87cb6c
 		235: -1115174036, // bd87cb6c
 		234: -1115174036, // bd87cb6c
@@ -125028,6 +126440,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_monoForumDialog: {
+		237: 1681948327, // 64407ea7
 		236: 1681948327, // 64407ea7
 		235: 1681948327, // 64407ea7
 		234: 1681948327, // 64407ea7
@@ -125064,6 +126477,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_savedDialogs: {
+		237: -130358751, // f83ae221
 		236: -130358751, // f83ae221
 		235: -130358751, // f83ae221
 		234: -130358751, // f83ae221
@@ -125134,6 +126548,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_savedDialogsSlice: {
+		237: 1153080793, // 44ba9dd9
 		236: 1153080793, // 44ba9dd9
 		235: 1153080793, // 44ba9dd9
 		234: 1153080793, // 44ba9dd9
@@ -125204,6 +126619,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_savedDialogsNotModified: {
+		237: -1071681560, // c01f6fe8
 		236: -1071681560, // c01f6fe8
 		235: -1071681560, // c01f6fe8
 		234: -1071681560, // c01f6fe8
@@ -125274,6 +126690,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_savedReactionTag: {
+		237: -881854424, // cb6ff828
 		236: -881854424, // cb6ff828
 		235: -881854424, // cb6ff828
 		234: -881854424, // cb6ff828
@@ -125343,6 +126760,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_savedReactionTagsNotModified: {
+		237: -2003084817, // 889b59ef
 		236: -2003084817, // 889b59ef
 		235: -2003084817, // 889b59ef
 		234: -2003084817, // 889b59ef
@@ -125412,6 +126830,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_savedReactionTags: {
+		237: 844731658, // 3259950a
 		236: 844731658, // 3259950a
 		235: 844731658, // 3259950a
 		234: 844731658, // 3259950a
@@ -125481,6 +126900,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_outboxReadDate: {
+		237: 1001931436, // 3bb842ac
 		236: 1001931436, // 3bb842ac
 		235: 1001931436, // 3bb842ac
 		234: 1001931436, // 3bb842ac
@@ -125549,6 +126969,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_eligibleToJoin: {
+		237: -594852657, // dc8b44cf
 		236: -594852657, // dc8b44cf
 		235: -594852657, // dc8b44cf
 		234: -594852657, // dc8b44cf
@@ -125614,6 +127035,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_status: {
+		237: 720277905, // 2aee9191
 		236: 720277905, // 2aee9191
 		235: 720277905, // 2aee9191
 		234: 720277905, // 2aee9191
@@ -125679,6 +127101,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsJob: {
+		237: -425595208, // e6a1eeb8
 		236: -425595208, // e6a1eeb8
 		235: -425595208, // e6a1eeb8
 		234: -425595208, // e6a1eeb8
@@ -125744,6 +127167,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessWeeklyOpen: {
+		237: 302717625, // 120b1ab9
 		236: 302717625, // 120b1ab9
 		235: 302717625, // 120b1ab9
 		234: 302717625, // 120b1ab9
@@ -125808,6 +127232,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessWorkHours: {
+		237: -1936543592, // 8c92b098
 		236: -1936543592, // 8c92b098
 		235: -1936543592, // 8c92b098
 		234: -1936543592, // 8c92b098
@@ -125872,6 +127297,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessLocation: {
+		237: -1403249929, // ac5c1af7
 		236: -1403249929, // ac5c1af7
 		235: -1403249929, // ac5c1af7
 		234: -1403249929, // ac5c1af7
@@ -125936,6 +127362,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBusinessRecipients: {
+		237: 1871393450, // 6f8b32aa
 		236: 1871393450, // 6f8b32aa
 		235: 1871393450, // 6f8b32aa
 		234: 1871393450, // 6f8b32aa
@@ -126000,6 +127427,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessRecipients: {
+		237: 554733559, // 21108ff7
 		236: 554733559, // 21108ff7
 		235: 554733559, // 21108ff7
 		234: 554733559, // 21108ff7
@@ -126064,6 +127492,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessAwayMessageScheduleAlways: {
+		237: -910564679, // c9b9e2b9
 		236: -910564679, // c9b9e2b9
 		235: -910564679, // c9b9e2b9
 		234: -910564679, // c9b9e2b9
@@ -126128,6 +127557,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessAwayMessageScheduleOutsideWorkHours: {
+		237: -1007487743, // c3f2f501
 		236: -1007487743, // c3f2f501
 		235: -1007487743, // c3f2f501
 		234: -1007487743, // c3f2f501
@@ -126192,6 +127622,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessAwayMessageScheduleCustom: {
+		237: -867328308, // cc4d9ecc
 		236: -867328308, // cc4d9ecc
 		235: -867328308, // cc4d9ecc
 		234: -867328308, // cc4d9ecc
@@ -126256,6 +127687,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBusinessGreetingMessage: {
+		237: 26528571, // 0194cb3b
 		236: 26528571, // 0194cb3b
 		235: 26528571, // 0194cb3b
 		234: 26528571, // 0194cb3b
@@ -126320,6 +127752,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessGreetingMessage: {
+		237: -451302485, // e519abab
 		236: -451302485, // e519abab
 		235: -451302485, // e519abab
 		234: -451302485, // e519abab
@@ -126384,6 +127817,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBusinessAwayMessage: {
+		237: -2094959136, // 832175e0
 		236: -2094959136, // 832175e0
 		235: -2094959136, // 832175e0
 		234: -2094959136, // 832175e0
@@ -126448,6 +127882,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessAwayMessage: {
+		237: -283809188, // ef156a5c
 		236: -283809188, // ef156a5c
 		235: -283809188, // ef156a5c
 		234: -283809188, // ef156a5c
@@ -126512,6 +127947,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_timezone: {
+		237: -7173643, // ff9289f5
 		236: -7173643, // ff9289f5
 		235: -7173643, // ff9289f5
 		234: -7173643, // ff9289f5
@@ -126576,6 +128012,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_timezonesListNotModified: {
+		237: -1761146676, // 970708cc
 		236: -1761146676, // 970708cc
 		235: -1761146676, // 970708cc
 		234: -1761146676, // 970708cc
@@ -126640,6 +128077,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_timezonesList: {
+		237: 2071260529, // 7b74ed71
 		236: 2071260529, // 7b74ed71
 		235: 2071260529, // 7b74ed71
 		234: 2071260529, // 7b74ed71
@@ -126704,6 +128142,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_quickReply: {
+		237: 110563371, // 0697102b
 		236: 110563371, // 0697102b
 		235: 110563371, // 0697102b
 		234: 110563371, // 0697102b
@@ -126768,6 +128207,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputQuickReplyShortcut: {
+		237: 609840449, // 24596d41
 		236: 609840449, // 24596d41
 		235: 609840449, // 24596d41
 		234: 609840449, // 24596d41
@@ -126832,6 +128272,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputQuickReplyShortcutId: {
+		237: 18418929, // 01190cf1
 		236: 18418929, // 01190cf1
 		235: 18418929, // 01190cf1
 		234: 18418929, // 01190cf1
@@ -126896,6 +128337,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_quickReplies: {
+		237: -963811691, // c68d6695
 		236: -963811691, // c68d6695
 		235: -963811691, // c68d6695
 		234: -963811691, // c68d6695
@@ -126960,6 +128402,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_quickRepliesNotModified: {
+		237: 1603398491, // 5f91eb5b
 		236: 1603398491, // 5f91eb5b
 		235: 1603398491, // 5f91eb5b
 		234: 1603398491, // 5f91eb5b
@@ -127024,6 +128467,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_connectedBot: {
+		237: 54448129,    // 033ed001
 		236: 54448129,    // 033ed001
 		235: 54448129,    // 033ed001
 		234: 54448129,    // 033ed001
@@ -127088,6 +128532,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_connectedBots: {
+		237: 400029819, // 17d7f87b
 		236: 400029819, // 17d7f87b
 		235: 400029819, // 17d7f87b
 		234: 400029819, // 17d7f87b
@@ -127152,6 +128597,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_dialogFilters: {
+		237: 718878489, // 2ad93719
 		236: 718878489, // 2ad93719
 		235: 718878489, // 2ad93719
 		234: 718878489, // 2ad93719
@@ -127216,6 +128662,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_birthday: {
+		237: 1821253126, // 6c8e1e06
 		236: 1821253126, // 6c8e1e06
 		235: 1821253126, // 6c8e1e06
 		234: 1821253126, // 6c8e1e06
@@ -127279,6 +128726,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botBusinessConnection: {
+		237: -1892371723, // 8f34b2f5
 		236: -1892371723, // 8f34b2f5
 		235: -1892371723, // 8f34b2f5
 		234: -1892371723, // 8f34b2f5
@@ -127342,6 +128790,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBusinessIntro: {
+		237: 163867085, // 09c469cd
 		236: 163867085, // 09c469cd
 		235: 163867085, // 09c469cd
 		234: 163867085, // 09c469cd
@@ -127405,6 +128854,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessIntro: {
+		237: 1510606445, // 5a0a066d
 		236: 1510606445, // 5a0a066d
 		235: 1510606445, // 5a0a066d
 		234: 1510606445, // 5a0a066d
@@ -127468,6 +128918,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_myStickers: {
+		237: -83926371, // faff629d
 		236: -83926371, // faff629d
 		235: -83926371, // faff629d
 		234: -83926371, // faff629d
@@ -127531,6 +128982,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputCollectibleUsername: {
+		237: -476815191, // e39460a9
 		236: -476815191, // e39460a9
 		235: -476815191, // e39460a9
 		234: -476815191, // e39460a9
@@ -127594,6 +129046,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputCollectiblePhone: {
+		237: -1562241884, // a2e214a4
 		236: -1562241884, // a2e214a4
 		235: -1562241884, // a2e214a4
 		234: -1562241884, // a2e214a4
@@ -127657,6 +129110,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_fragment_collectibleInfo: {
+		237: 1857945489, // 6ebdff91
 		236: 1857945489, // 6ebdff91
 		235: 1857945489, // 6ebdff91
 		234: 1857945489, // 6ebdff91
@@ -127720,6 +129174,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBusinessBotRecipients: {
+		237: -991587810, // c4e5921e
 		236: -991587810, // c4e5921e
 		235: -991587810, // c4e5921e
 		234: -991587810, // c4e5921e
@@ -127783,6 +129238,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessBotRecipients: {
+		237: -1198722189, // b88cf373
 		236: -1198722189, // b88cf373
 		235: -1198722189, // b88cf373
 		234: -1198722189, // b88cf373
@@ -127846,6 +129302,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contactBirthday: {
+		237: 496600883, // 1d998733
 		236: 496600883, // 1d998733
 		235: 496600883, // 1d998733
 		234: 496600883, // 1d998733
@@ -127909,6 +129366,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_contactBirthdays: {
+		237: 290452237, // 114ff30d
 		236: 290452237, // 114ff30d
 		235: 290452237, // 114ff30d
 		234: 290452237, // 114ff30d
@@ -127972,6 +129430,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_missingInvitee: {
+		237: 1653379620, // 628c9224
 		236: 1653379620, // 628c9224
 		235: 1653379620, // 628c9224
 		234: 1653379620, // 628c9224
@@ -128035,6 +129494,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_invitedUsers: {
+		237: 2136862630, // 7f5defa6
 		236: 2136862630, // 7f5defa6
 		235: 2136862630, // 7f5defa6
 		234: 2136862630, // 7f5defa6
@@ -128098,6 +129558,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputBusinessChatLink: {
+		237: 292003751, // 11679fa7
 		236: 292003751, // 11679fa7
 		235: 292003751, // 11679fa7
 		234: 292003751, // 11679fa7
@@ -128161,6 +129622,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessChatLink: {
+		237: -1263638929, // b4ae666f
 		236: -1263638929, // b4ae666f
 		235: -1263638929, // b4ae666f
 		234: -1263638929, // b4ae666f
@@ -128224,6 +129686,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_businessChatLinks: {
+		237: -331111727, // ec43a2d1
 		236: -331111727, // ec43a2d1
 		235: -331111727, // ec43a2d1
 		234: -331111727, // ec43a2d1
@@ -128287,6 +129750,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resolvedBusinessChatLinks: {
+		237: -1708937439, // 9a23af21
 		236: -1708937439, // 9a23af21
 		235: -1708937439, // 9a23af21
 		234: -1708937439, // 9a23af21
@@ -128350,6 +129814,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requestedPeerUser: {
+		237: -701500310, // d62ff46a
 		236: -701500310, // d62ff46a
 		235: -701500310, // d62ff46a
 		234: -701500310, // d62ff46a
@@ -128413,6 +129878,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requestedPeerChat: {
+		237: 1929860175, // 7307544f
 		236: 1929860175, // 7307544f
 		235: 1929860175, // 7307544f
 		234: 1929860175, // 7307544f
@@ -128476,6 +129942,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requestedPeerChannel: {
+		237: -1952185372, // 8ba403e4
 		236: -1952185372, // 8ba403e4
 		235: -1952185372, // 8ba403e4
 		234: -1952185372, // 8ba403e4
@@ -128539,6 +130006,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sponsoredMessageReportOption: {
+		237: 1124938064, // 430d3150
 		236: 1124938064, // 430d3150
 		235: 1124938064, // 430d3150
 		234: 1124938064, // 430d3150
@@ -128602,6 +130070,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_sponsoredMessageReportResultChooseOption: {
+		237: -2073059774, // 846f9e42
 		236: -2073059774, // 846f9e42
 		235: -2073059774, // 846f9e42
 		234: -2073059774, // 846f9e42
@@ -128665,6 +130134,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_sponsoredMessageReportResultAdsHidden: {
+		237: 1044107055, // 3e3bcf2f
 		236: 1044107055, // 3e3bcf2f
 		235: 1044107055, // 3e3bcf2f
 		234: 1044107055, // 3e3bcf2f
@@ -128728,6 +130198,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_sponsoredMessageReportResultReported: {
+		237: -1384544183, // ad798849
 		236: -1384544183, // ad798849
 		235: -1384544183, // ad798849
 		234: -1384544183, // ad798849
@@ -128791,6 +130262,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reactionNotificationsFromContacts: {
+		237: -1161583078, // bac3a61a
 		236: -1161583078, // bac3a61a
 		235: -1161583078, // bac3a61a
 		234: -1161583078, // bac3a61a
@@ -128853,6 +130325,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reactionNotificationsFromAll: {
+		237: 1268654752, // 4b9e22a0
 		236: 1268654752, // 4b9e22a0
 		235: 1268654752, // 4b9e22a0
 		234: 1268654752, // 4b9e22a0
@@ -128915,6 +130388,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reactionsNotifySettings: {
+		237: 1910827608, // 71e4ea58
 		236: 1910827608, // 71e4ea58
 		235: 1910827608, // 71e4ea58
 		234: 1910827608, // 71e4ea58
@@ -128977,6 +130451,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_availableEffect: {
+		237: -1815879042, // 93c3e27e
 		236: -1815879042, // 93c3e27e
 		235: -1815879042, // 93c3e27e
 		234: -1815879042, // 93c3e27e
@@ -129037,6 +130512,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_availableEffectsNotModified: {
+		237: -772957605, // d1ed9a5b
 		236: -772957605, // d1ed9a5b
 		235: -772957605, // d1ed9a5b
 		234: -772957605, // d1ed9a5b
@@ -129097,6 +130573,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_availableEffects: {
+		237: -1109696146, // bddb616e
 		236: -1109696146, // bddb616e
 		235: -1109696146, // bddb616e
 		234: -1109696146, // bddb616e
@@ -129157,6 +130634,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_factCheck: {
+		237: -1197736753, // b89bfccf
 		236: -1197736753, // b89bfccf
 		235: -1197736753, // b89bfccf
 		234: -1197736753, // b89bfccf
@@ -129216,6 +130694,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransactionPeerUnsupported: {
+		237: -1779253276, // 95f2bfe4
 		236: -1779253276, // 95f2bfe4
 		235: -1779253276, // 95f2bfe4
 		234: -1779253276, // 95f2bfe4
@@ -129275,6 +130754,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransactionPeerAppStore: {
+		237: -1269320843, // b457b375
 		236: -1269320843, // b457b375
 		235: -1269320843, // b457b375
 		234: -1269320843, // b457b375
@@ -129334,6 +130814,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransactionPeerPlayMarket: {
+		237: 2069236235, // 7b560a0b
 		236: 2069236235, // 7b560a0b
 		235: 2069236235, // 7b560a0b
 		234: 2069236235, // 7b560a0b
@@ -129393,6 +130874,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransactionPeerPremiumBot: {
+		237: 621656824, // 250dbaf8
 		236: 621656824, // 250dbaf8
 		235: 621656824, // 250dbaf8
 		234: 621656824, // 250dbaf8
@@ -129452,6 +130934,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransactionPeerFragment: {
+		237: -382740222, // e92fd902
 		236: -382740222, // e92fd902
 		235: -382740222, // e92fd902
 		234: -382740222, // e92fd902
@@ -129511,6 +130994,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransactionPeer: {
+		237: -670195363, // d80da15d
 		236: -670195363, // d80da15d
 		235: -670195363, // d80da15d
 		234: -670195363, // d80da15d
@@ -129570,6 +131054,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransactionPeerAds: {
+		237: 1617438738, // 60682812
 		236: 1617438738, // 60682812
 		235: 1617438738, // 60682812
 		234: 1617438738, // 60682812
@@ -129627,6 +131112,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransactionPeerAPI: {
+		237: -110658899, // f9677aad
 		236: -110658899, // f9677aad
 		235: -110658899, // f9677aad
 		234: -110658899, // f9677aad
@@ -129675,6 +131161,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTopupOption: {
+		237: 198776256, // 0bd915c0
 		236: 198776256, // 0bd915c0
 		235: 198776256, // 0bd915c0
 		234: 198776256, // 0bd915c0
@@ -129734,6 +131221,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTransaction: {
+		237: 325426864,   // 13659eb0
 		236: 325426864,   // 13659eb0
 		235: 325426864,   // 13659eb0
 		234: 325426864,   // 13659eb0
@@ -129793,6 +131281,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starsStatus: {
+		237: 1822222573,  // 6c9ce8ed
 		236: 1822222573,  // 6c9ce8ed
 		235: 1822222573,  // 6c9ce8ed
 		234: 1822222573,  // 6c9ce8ed
@@ -129852,6 +131341,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_foundStory: {
+		237: -394605632, // e87acbc0
 		236: -394605632, // e87acbc0
 		235: -394605632, // e87acbc0
 		234: -394605632, // e87acbc0
@@ -129910,6 +131400,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_foundStories: {
+		237: -488736969, // e2de7737
 		236: -488736969, // e2de7737
 		235: -488736969, // e2de7737
 		234: -488736969, // e2de7737
@@ -129968,6 +131459,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_geoPointAddress: {
+		237: -565420653, // de4c5d93
 		236: -565420653, // de4c5d93
 		235: -565420653, // de4c5d93
 		234: -565420653, // de4c5d93
@@ -130026,6 +131518,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsRevenueStatus: {
+		237: -21080943,  // febe5491
 		236: -21080943,  // febe5491
 		235: -21080943,  // febe5491
 		234: -21080943,  // febe5491
@@ -130084,6 +131577,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starsRevenueStats: {
+		237: 1814066038, // 6c207376
 		236: 1814066038, // 6c207376
 		235: 1814066038, // 6c207376
 		234: 1814066038, // 6c207376
@@ -130142,6 +131636,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starsRevenueWithdrawalUrl: {
+		237: 497778871, // 1dab80b7
 		236: 497778871, // 1dab80b7
 		235: 497778871, // 1dab80b7
 		234: 497778871, // 1dab80b7
@@ -130200,6 +131695,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starsRevenueAdsAccountUrl: {
+		237: 961445665, // 394e7f21
 		236: 961445665, // 394e7f21
 		235: 961445665, // 394e7f21
 		234: 961445665, // 394e7f21
@@ -130257,6 +131753,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStarsTransaction: {
+		237: 543876817, // 206ae6d1
 		236: 543876817, // 206ae6d1
 		235: 543876817, // 206ae6d1
 		234: 543876817, // 206ae6d1
@@ -130314,6 +131811,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsGiftOption: {
+		237: 1577421297, // 5e0589f1
 		236: 1577421297, // 5e0589f1
 		235: 1577421297, // 5e0589f1
 		234: 1577421297, // 5e0589f1
@@ -130369,6 +131867,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_popularAppBots: {
+		237: 428978491, // 1991b13b
 		236: 428978491, // 1991b13b
 		235: 428978491, // 1991b13b
 		234: 428978491, // 1991b13b
@@ -130424,6 +131923,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botPreviewMedia: {
+		237: 602479523, // 23e91ba3
 		236: 602479523, // 23e91ba3
 		235: 602479523, // 23e91ba3
 		234: 602479523, // 23e91ba3
@@ -130479,6 +131979,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_previewInfo: {
+		237: 212278628, // 0ca71d64
 		236: 212278628, // 0ca71d64
 		235: 212278628, // 0ca71d64
 		234: 212278628, // 0ca71d64
@@ -130534,6 +132035,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsSubscriptionPricing: {
+		237: 88173912, // 05416d58
 		236: 88173912, // 05416d58
 		235: 88173912, // 05416d58
 		234: 88173912, // 05416d58
@@ -130588,6 +132090,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsSubscription: {
+		237: 779004698,  // 2e6eab1a
 		236: 779004698,  // 2e6eab1a
 		235: 779004698,  // 2e6eab1a
 		234: 779004698,  // 2e6eab1a
@@ -130642,6 +132145,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageReactor: {
+		237: 1269016922, // 4ba3a95a
 		236: 1269016922, // 4ba3a95a
 		235: 1269016922, // 4ba3a95a
 		234: 1269016922, // 4ba3a95a
@@ -130696,6 +132200,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsGiveawayOption: {
+		237: -1798404822, // 94ce852a
 		236: -1798404822, // 94ce852a
 		235: -1798404822, // 94ce852a
 		234: -1798404822, // 94ce852a
@@ -130749,6 +132254,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsGiveawayWinnersOption: {
+		237: 1411605001, // 54236209
 		236: 1411605001, // 54236209
 		235: 1411605001, // 54236209
 		234: 1411605001, // 54236209
@@ -130802,6 +132308,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGift: {
+		237: 825922887,   // 313a9547
 		236: 825922887,   // 313a9547
 		235: 825922887,   // 313a9547
 		234: 825922887,   // 313a9547
@@ -130853,6 +132360,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftUnique: {
+		237: -2027863662, // 87214192
 		236: -2027863662, // 87214192
 		235: -2027863662, // 87214192
 		234: -2027863662, // 87214192
@@ -130897,6 +132405,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftsNotModified: {
+		237: -1551326360, // a388a368
 		236: -1551326360, // a388a368
 		235: -1551326360, // a388a368
 		234: -1551326360, // a388a368
@@ -130948,6 +132457,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGifts: {
+		237: 785918357,   // 2ed82995
 		236: 785918357,   // 2ed82995
 		235: 785918357,   // 2ed82995
 		234: 785918357,   // 2ed82995
@@ -130999,6 +132509,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messageReportOption: {
+		237: 2030298073, // 7903e3d9
 		236: 2030298073, // 7903e3d9
 		235: 2030298073, // 7903e3d9
 		234: 2030298073, // 7903e3d9
@@ -131050,6 +132561,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reportResultChooseOption: {
+		237: -253435722, // f0e4e0b6
 		236: -253435722, // f0e4e0b6
 		235: -253435722, // f0e4e0b6
 		234: -253435722, // f0e4e0b6
@@ -131101,6 +132613,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reportResultAddComment: {
+		237: 1862904881, // 6f09ac31
 		236: 1862904881, // 6f09ac31
 		235: 1862904881, // 6f09ac31
 		234: 1862904881, // 6f09ac31
@@ -131152,6 +132665,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_reportResultReported: {
+		237: -1917633461, // 8db33c4b
 		236: -1917633461, // 8db33c4b
 		235: -1917633461, // 8db33c4b
 		234: -1917633461, // 8db33c4b
@@ -131203,6 +132717,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_botPreparedInlineMessage: {
+		237: -1899035375, // 8ecf0511
 		236: -1899035375, // 8ecf0511
 		235: -1899035375, // 8ecf0511
 		234: -1899035375, // 8ecf0511
@@ -131250,6 +132765,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_preparedInlineMessage: {
+		237: -11046771, // ff57708d
 		236: -11046771, // ff57708d
 		235: -11046771, // ff57708d
 		234: -11046771, // ff57708d
@@ -131297,6 +132813,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botAppSettings: {
+		237: -912582320, // c99b1950
 		236: -912582320, // c99b1950
 		235: -912582320, // c99b1950
 		234: -912582320, // c99b1950
@@ -131344,6 +132861,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starRefProgram: {
+		237: -586389774, // dd0c66f2
 		236: -586389774, // dd0c66f2
 		235: -586389774, // dd0c66f2
 		234: -586389774, // dd0c66f2
@@ -131389,6 +132907,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_connectedBotStarRef: {
+		237: 429997937, // 19a13f71
 		236: 429997937, // 19a13f71
 		235: 429997937, // 19a13f71
 		234: 429997937, // 19a13f71
@@ -131434,6 +132953,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_connectedStarRefBots: {
+		237: -1730811363, // 98d5ea1d
 		236: -1730811363, // 98d5ea1d
 		235: -1730811363, // 98d5ea1d
 		234: -1730811363, // 98d5ea1d
@@ -131479,6 +132999,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_suggestedStarRefBots: {
+		237: -1261053863, // b4d5d859
 		236: -1261053863, // b4d5d859
 		235: -1261053863, // b4d5d859
 		234: -1261053863, // b4d5d859
@@ -131524,6 +133045,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsAmount: {
+		237: -1145654109, // bbb6b4a3
 		236: -1145654109, // bbb6b4a3
 		235: -1145654109, // bbb6b4a3
 		234: -1145654109, // bbb6b4a3
@@ -131569,6 +133091,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsTonAmount: {
+		237: 1957618656, // 74aee3e0
 		236: 1957618656, // 74aee3e0
 		235: 1957618656, // 74aee3e0
 		234: 1957618656, // 74aee3e0
@@ -131603,6 +133126,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_foundStickersNotModified: {
+		237: 1611711796, // 6010c534
 		236: 1611711796, // 6010c534
 		235: 1611711796, // 6010c534
 		234: 1611711796, // 6010c534
@@ -131648,6 +133172,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_foundStickers: {
+		237: -2100698480, // 82c9e290
 		236: -2100698480, // 82c9e290
 		235: -2100698480, // 82c9e290
 		234: -2100698480, // 82c9e290
@@ -131693,6 +133218,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botVerifierSettings: {
+		237: -1591021569, // a12aefff
 		236: -1591021569, // a12aefff
 		235: -1591021569, // a12aefff
 		234: -1591021569, // a12aefff
@@ -131737,6 +133263,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botVerification: {
+		237: -147976487, // f72e0ed9
 		236: -147976487, // f72e0ed9
 		235: -147976487, // f72e0ed9
 		234: -147976487, // f72e0ed9
@@ -131781,6 +133308,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeModel: {
+		237: 1448235490, // 565251e2
 		236: 1448235490, // 565251e2
 		235: 1448235490, // 565251e2
 		234: 1448235490, // 565251e2
@@ -131825,6 +133353,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributePattern: {
+		237: 1315997162, // 4e7085ea
 		236: 1315997162, // 4e7085ea
 		235: 1315997162, // 4e7085ea
 		234: 1315997162, // 4e7085ea
@@ -131869,6 +133398,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeBackdrop: {
+		237: -1624963868, // 9f2504e4
 		236: -1624963868, // 9f2504e4
 		235: -1624963868, // 9f2504e4
 		234: -1624963868, // 9f2504e4
@@ -131913,6 +133443,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeOriginalDetails: {
+		237: -524291476,  // e0bff26c
 		236: -524291476,  // e0bff26c
 		235: -524291476,  // e0bff26c
 		234: -524291476,  // e0bff26c
@@ -131957,6 +133488,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftUpgradePreview: {
+		237: 1038213101, // 3de1dfed
 		236: 1038213101, // 3de1dfed
 		235: 1038213101, // 3de1dfed
 		234: 1038213101, // 3de1dfed
@@ -132001,6 +133533,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_users: {
+		237: 1658259128, // 62d706b8
 		236: 1658259128, // 62d706b8
 		235: 1658259128, // 62d706b8
 		234: 1658259128, // 62d706b8
@@ -132045,6 +133578,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_usersSlice: {
+		237: 828000628, // 315a4974
 		236: 828000628, // 315a4974
 		235: 828000628, // 315a4974
 		234: 828000628, // 315a4974
@@ -132089,6 +133623,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_uniqueStarGift: {
+		237: 1097619176, // 416c56e8
 		236: 1097619176, // 416c56e8
 		235: 1097619176, // 416c56e8
 		234: 1097619176, // 416c56e8
@@ -132132,6 +133667,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_webPagePreview: {
+		237: -1936029524, // 8c9a88ac
 		236: -1936029524, // 8c9a88ac
 		235: -1936029524, // 8c9a88ac
 		234: -1936029524, // 8c9a88ac
@@ -132175,6 +133711,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_savedStarGift: {
+		237: 1105150972,  // 41df43fc
 		236: 1105150972,  // 41df43fc
 		235: 1105150972,  // 41df43fc
 		234: 1105150972,  // 41df43fc
@@ -132217,6 +133754,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_savedStarGifts: {
+		237: -1779201615, // 95f389b1
 		236: -1779201615, // 95f389b1
 		235: -1779201615, // 95f389b1
 		234: -1779201615, // 95f389b1
@@ -132259,6 +133797,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSavedStarGiftUser: {
+		237: 1764202389, // 69279795
 		236: 1764202389, // 69279795
 		235: 1764202389, // 69279795
 		234: 1764202389, // 69279795
@@ -132301,6 +133840,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSavedStarGiftChat: {
+		237: -251549057, // f101aa7f
 		236: -251549057, // f101aa7f
 		235: -251549057, // f101aa7f
 		234: -251549057, // f101aa7f
@@ -132343,6 +133883,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputSavedStarGiftSlug: {
+		237: 545636920, // 2085c238
 		236: 545636920, // 2085c238
 		235: 545636920, // 2085c238
 		234: 545636920, // 2085c238
@@ -132380,6 +133921,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftWithdrawalUrl: {
+		237: -2069218660, // 84aa3a9c
 		236: -2069218660, // 84aa3a9c
 		235: -2069218660, // 84aa3a9c
 		234: -2069218660, // 84aa3a9c
@@ -132422,6 +133964,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_paidReactionPrivacyDefault: {
+		237: 543872158, // 206ad49e
 		236: 543872158, // 206ad49e
 		235: 543872158, // 206ad49e
 		234: 543872158, // 206ad49e
@@ -132463,6 +134006,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_paidReactionPrivacyAnonymous: {
+		237: 520887001, // 1f0c1ad9
 		236: 520887001, // 1f0c1ad9
 		235: 520887001, // 1f0c1ad9
 		234: 520887001, // 1f0c1ad9
@@ -132504,6 +134048,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_paidReactionPrivacyPeer: {
+		237: -596837136, // dc6cfcf0
 		236: -596837136, // dc6cfcf0
 		235: -596837136, // dc6cfcf0
 		234: -596837136, // dc6cfcf0
@@ -132545,6 +134090,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_paidMessagesRevenue: {
+		237: 504403720, // 1e109708
 		236: 504403720, // 1e109708
 		235: 504403720, // 1e109708
 		234: 504403720, // 1e109708
@@ -132585,6 +134131,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requirementToContactEmpty: {
+		237: 84580409, // 050a9839
 		236: 84580409, // 050a9839
 		235: 84580409, // 050a9839
 		234: 84580409, // 050a9839
@@ -132625,6 +134172,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requirementToContactPremium: {
+		237: -444472087, // e581e4e9
 		236: -444472087, // e581e4e9
 		235: -444472087, // e581e4e9
 		234: -444472087, // e581e4e9
@@ -132665,6 +134213,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_requirementToContactPaidMessages: {
+		237: -1258914157, // b4f67e93
 		236: -1258914157, // b4f67e93
 		235: -1258914157, // b4f67e93
 		234: -1258914157, // b4f67e93
@@ -132705,6 +134254,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_businessBotRights: {
+		237: -1604170505, // a0624cf7
 		236: -1604170505, // a0624cf7
 		235: -1604170505, // a0624cf7
 		234: -1604170505, // a0624cf7
@@ -132744,6 +134294,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_disallowedGiftsSettings: {
+		237: 1911715524, // 71f276c4
 		236: 1911715524, // 71f276c4
 		235: 1911715524, // 71f276c4
 		234: 1911715524, // 71f276c4
@@ -132783,6 +134334,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_sponsoredPeer: {
+		237: -963180333, // c69708d3
 		236: -963180333, // c69708d3
 		235: -963180333, // c69708d3
 		234: -963180333, // c69708d3
@@ -132822,6 +134374,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_sponsoredPeersEmpty: {
+		237: -365775695, // ea32b4b1
 		236: -365775695, // ea32b4b1
 		235: -365775695, // ea32b4b1
 		234: -365775695, // ea32b4b1
@@ -132861,6 +134414,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_sponsoredPeers: {
+		237: -352114556, // eb032884
 		236: -352114556, // eb032884
 		235: -352114556, // eb032884
 		234: -352114556, // eb032884
@@ -132900,6 +134454,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeIdModel: {
+		237: 1219145276, // 48aaae3c
 		236: 1219145276, // 48aaae3c
 		235: 1219145276, // 48aaae3c
 		234: 1219145276, // 48aaae3c
@@ -132937,6 +134492,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeIdPattern: {
+		237: 1242965043, // 4a162433
 		236: 1242965043, // 4a162433
 		235: 1242965043, // 4a162433
 		234: 1242965043, // 4a162433
@@ -132974,6 +134530,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeIdBackdrop: {
+		237: 520210263, // 1f01c757
 		236: 520210263, // 1f01c757
 		235: 520210263, // 1f01c757
 		234: 520210263, // 1f01c757
@@ -133011,6 +134568,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeCounter: {
+		237: 783398488, // 2eb1b658
 		236: 783398488, // 2eb1b658
 		235: 783398488, // 2eb1b658
 		234: 783398488, // 2eb1b658
@@ -133048,6 +134606,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_resaleStarGifts: {
+		237: -1803939105, // 947a12df
 		236: -1803939105, // 947a12df
 		235: -1803939105, // 947a12df
 		234: -1803939105, // 947a12df
@@ -133085,6 +134644,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_canSendStoryCount: {
+		237: -1014513586, // c387c04e
 		236: -1014513586, // c387c04e
 		235: -1014513586, // c387c04e
 		234: -1014513586, // c387c04e
@@ -133122,6 +134682,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pendingSuggestion: {
+		237: -404214254, // e7e82e12
 		236: -404214254, // e7e82e12
 		235: -404214254, // e7e82e12
 		234: -404214254, // e7e82e12
@@ -133159,6 +134720,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_todoItem: {
+		237: -878074577, // cba9a52f
 		236: -878074577, // cba9a52f
 		235: -878074577, // cba9a52f
 		234: -878074577, // cba9a52f
@@ -133194,6 +134756,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_todoList: {
+		237: 1236871718, // 49b92a26
 		236: 1236871718, // 49b92a26
 		235: 1236871718, // 49b92a26
 		234: 1236871718, // 49b92a26
@@ -133229,6 +134792,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_todoCompletion: {
+		237: 572241380,  // 221bb5e4
 		236: 572241380,  // 221bb5e4
 		235: 572241380,  // 221bb5e4
 		234: 572241380,  // 221bb5e4
@@ -133264,6 +134828,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_suggestedPost: {
+		237: 244201445, // 0e8e37e5
 		236: 244201445, // 0e8e37e5
 		235: 244201445, // 0e8e37e5
 		234: 244201445, // 0e8e37e5
@@ -133298,6 +134863,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starsRating: {
+		237: 453922567, // 1b0e4f07
 		236: 453922567, // 1b0e4f07
 		235: 453922567, // 1b0e4f07
 		234: 453922567, // 1b0e4f07
@@ -133328,6 +134894,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftCollection: {
+		237: -1653926992, // 9d6b13b0
 		236: -1653926992, // 9d6b13b0
 		235: -1653926992, // 9d6b13b0
 		234: -1653926992, // 9d6b13b0
@@ -133358,6 +134925,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftCollectionsNotModified: {
+		237: -1598402793, // a0ba4f17
 		236: -1598402793, // a0ba4f17
 		235: -1598402793, // a0ba4f17
 		234: -1598402793, // a0ba4f17
@@ -133388,6 +134956,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftCollections: {
+		237: -1977011469, // 8a2932f3
 		236: -1977011469, // 8a2932f3
 		235: -1977011469, // 8a2932f3
 		234: -1977011469, // 8a2932f3
@@ -133418,6 +134987,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_storyAlbum: {
+		237: -1826262950, // 9325705a
 		236: -1826262950, // 9325705a
 		235: -1826262950, // 9325705a
 		234: -1826262950, // 9325705a
@@ -133447,6 +135017,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_albumsNotModified: {
+		237: 1448008427, // 564edaeb
 		236: 1448008427, // 564edaeb
 		235: 1448008427, // 564edaeb
 		234: 1448008427, // 564edaeb
@@ -133476,6 +135047,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_albums: {
+		237: -1013417414, // c3987a3a
 		236: -1013417414, // c3987a3a
 		235: -1013417414, // c3987a3a
 		234: -1013417414, // c3987a3a
@@ -133505,6 +135077,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_searchPostsFlood: {
+		237: 1040931690, // 3e0b5b6a
 		236: 1040931690, // 3e0b5b6a
 		235: 1040931690, // 3e0b5b6a
 		234: 1040931690, // 3e0b5b6a
@@ -133534,6 +135107,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_uniqueStarGiftValueInfo: {
+		237: 1362093126, // 512fe446
 		236: 1362093126, // 512fe446
 		235: 1362093126, // 512fe446
 		234: 1362093126, // 512fe446
@@ -133562,6 +135136,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_profileTabPosts: {
+		237: -1181952362, // b98cd696
 		236: -1181952362, // b98cd696
 		235: -1181952362, // b98cd696
 		234: -1181952362, // b98cd696
@@ -133589,6 +135164,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_profileTabGifts: {
+		237: 1296815210, // 4d4bd46a
 		236: 1296815210, // 4d4bd46a
 		235: 1296815210, // 4d4bd46a
 		234: 1296815210, // 4d4bd46a
@@ -133616,6 +135192,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_profileTabMedia: {
+		237: 1925597525, // 72c64955
 		236: 1925597525, // 72c64955
 		235: 1925597525, // 72c64955
 		234: 1925597525, // 72c64955
@@ -133643,6 +135220,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_profileTabFiles: {
+		237: -1422681088, // ab339c00
 		236: -1422681088, // ab339c00
 		235: -1422681088, // ab339c00
 		234: -1422681088, // ab339c00
@@ -133670,6 +135248,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_profileTabMusic: {
+		237: -1624780178, // 9f27d26e
 		236: -1624780178, // 9f27d26e
 		235: -1624780178, // 9f27d26e
 		234: -1624780178, // 9f27d26e
@@ -133697,6 +135276,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_profileTabVoice: {
+		237: -461960914, // e477092e
 		236: -461960914, // e477092e
 		235: -461960914, // e477092e
 		234: -461960914, // e477092e
@@ -133724,6 +135304,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_profileTabLinks: {
+		237: -748329831, // d3656499
 		236: -748329831, // d3656499
 		235: -748329831, // d3656499
 		234: -748329831, // d3656499
@@ -133751,6 +135332,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_profileTabGifs: {
+		237: -1564412267, // a2c0f695
 		236: -1564412267, // a2c0f695
 		235: -1564412267, // a2c0f695
 		234: -1564412267, // a2c0f695
@@ -133778,6 +135360,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_savedMusicNotModified: {
+		237: -477656412, // e3878aa4
 		236: -477656412, // e3878aa4
 		235: -477656412, // e3878aa4
 		234: -477656412, // e3878aa4
@@ -133805,6 +135388,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_savedMusic: {
+		237: 883094167, // 34a2f297
 		236: 883094167, // 34a2f297
 		235: 883094167, // 34a2f297
 		234: 883094167, // 34a2f297
@@ -133832,6 +135416,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_savedMusicIdsNotModified: {
+		237: 1338514798, // 4fc81d6e
 		236: 1338514798, // 4fc81d6e
 		235: 1338514798, // 4fc81d6e
 		234: 1338514798, // 4fc81d6e
@@ -133859,6 +135444,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_savedMusicIds: {
+		237: -1718786506, // 998d6636
 		236: -1718786506, // 998d6636
 		235: -1718786506, // 998d6636
 		234: -1718786506, // 998d6636
@@ -133886,6 +135472,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_checkCanSendGiftResultOk: {
+		237: 927967149, // 374fa7ad
 		236: 927967149, // 374fa7ad
 		235: 927967149, // 374fa7ad
 		234: 927967149, // 374fa7ad
@@ -133913,6 +135500,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_checkCanSendGiftResultFail: {
+		237: -706379148, // d5e58274
 		236: -706379148, // d5e58274
 		235: -706379148, // d5e58274
 		234: -706379148, // d5e58274
@@ -133940,6 +135528,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChatThemeEmpty: {
+		237: -2094627709, // 83268483
 		236: -2094627709, // 83268483
 		235: -2094627709, // 83268483
 		234: -2094627709, // 83268483
@@ -133966,6 +135555,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChatTheme: {
+		237: -918689444, // c93de95c
 		236: -918689444, // c93de95c
 		235: -918689444, // c93de95c
 		234: -918689444, // c93de95c
@@ -133992,6 +135582,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputChatThemeUniqueGift: {
+		237: -2014978076, // 87e5dfe4
 		236: -2014978076, // 87e5dfe4
 		235: -2014978076, // 87e5dfe4
 		234: -2014978076, // 87e5dfe4
@@ -134018,6 +135609,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftUpgradePrice: {
+		237: -1712704739, // 99ea331d
 		236: -1712704739, // 99ea331d
 		235: -1712704739, // 99ea331d
 		234: -1712704739, // 99ea331d
@@ -134043,6 +135635,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_groupCallMessage: {
+		237: 445316222, // 1a8afc7e
 		236: 445316222, // 1a8afc7e
 		235: 445316222, // 1a8afc7e
 		234: 445316222, // 1a8afc7e
@@ -134066,6 +135659,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_groupCallDonor: {
+		237: -297595771, // ee430c85
 		236: -297595771, // ee430c85
 		235: -297595771, // ee430c85
 		234: -297595771, // ee430c85
@@ -134089,6 +135683,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_groupCallStars: {
+		237: -1658995418, // 9d1dbd26
 		236: -1658995418, // 9d1dbd26
 		235: -1658995418, // 9d1dbd26
 		234: -1658995418, // 9d1dbd26
@@ -134112,6 +135707,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_recentStory: {
+		237: 1897752877, // 711d692d
 		236: 1897752877, // 711d692d
 		235: 1897752877, // 711d692d
 		234: 1897752877, // 711d692d
@@ -134135,6 +135731,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auctionBidLevel: {
+		237: 822231244, // 310240cc
 		236: 822231244, // 310240cc
 		235: 822231244, // 310240cc
 		234: 822231244, // 310240cc
@@ -134157,6 +135754,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAuctionStateNotModified: {
+		237: -30197422, // fe333952
 		236: -30197422, // fe333952
 		235: -30197422, // fe333952
 		234: -30197422, // fe333952
@@ -134179,6 +135777,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAuctionState: {
+		237: 1998212710, // 771a4e66
 		236: 1998212710, // 771a4e66
 		235: 1998212710, // 771a4e66
 		234: 1998212710, // 771a4e66
@@ -134201,6 +135800,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAuctionStateFinished: {
+		237: -1758614593, // 972dabbf
 		236: -1758614593, // 972dabbf
 		235: -1758614593, // 972dabbf
 		234: -1758614593, // 972dabbf
@@ -134223,6 +135823,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAuctionUserState: {
+		237: 787403204, // 2eeed1c4
 		236: 787403204, // 2eeed1c4
 		235: 787403204, // 2eeed1c4
 		234: 787403204, // 2eeed1c4
@@ -134245,6 +135846,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftAuctionState: {
+		237: 1798960364, // 6b39f4ec
 		236: 1798960364, // 6b39f4ec
 		235: 1798960364, // 6b39f4ec
 		234: 1798960364, // 6b39f4ec
@@ -134267,6 +135869,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAuctionAcquiredGift: {
+		237: 1118831432,  // 42b00348
 		236: 1118831432,  // 42b00348
 		235: 1118831432,  // 42b00348
 		234: 1118831432,  // 42b00348
@@ -134289,6 +135892,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftAuctionAcquiredGifts: {
+		237: 2103169520, // 7d5bd1f0
 		236: 2103169520, // 7d5bd1f0
 		235: 2103169520, // 7d5bd1f0
 		234: 2103169520, // 7d5bd1f0
@@ -134311,6 +135915,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftActiveAuctionState: {
+		237: -753154979, // d31bc45d
 		236: -753154979, // d31bc45d
 		235: -753154979, // d31bc45d
 		234: -753154979, // d31bc45d
@@ -134333,6 +135938,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftActiveAuctionsNotModified: {
+		237: -617358640, // db33dad0
 		236: -617358640, // db33dad0
 		235: -617358640, // db33dad0
 		234: -617358640, // db33dad0
@@ -134355,6 +135961,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftActiveAuctions: {
+		237: -1359565892, // aef6abbc
 		236: -1359565892, // aef6abbc
 		235: -1359565892, // aef6abbc
 		234: -1359565892, // aef6abbc
@@ -134377,6 +135984,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStarGiftAuction: {
+		237: 48327832, // 02e16c98
 		236: 48327832, // 02e16c98
 		235: 48327832, // 02e16c98
 		234: 48327832, // 02e16c98
@@ -134399,6 +136007,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputStarGiftAuctionSlug: {
+		237: 2058715912, // 7ab58308
 		236: 2058715912, // 7ab58308
 		235: 2058715912, // 7ab58308
 		234: 2058715912, // 7ab58308
@@ -134421,6 +136030,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_passkey: {
+		237: -1738457409, // 98613ebf
 		236: -1738457409, // 98613ebf
 		235: -1738457409, // 98613ebf
 		234: -1738457409, // 98613ebf
@@ -134442,6 +136052,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_passkeys: {
+		237: -119494116, // f8e0aa1c
 		236: -119494116, // f8e0aa1c
 		235: -119494116, // f8e0aa1c
 		234: -119494116, // f8e0aa1c
@@ -134463,6 +136074,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_passkeyRegistrationOptions: {
+		237: -513057567, // e16b5ce1
 		236: -513057567, // e16b5ce1
 		235: -513057567, // e16b5ce1
 		234: -513057567, // e16b5ce1
@@ -134484,6 +136096,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_passkeyLoginOptions: {
+		237: -503089271, // e2037789
 		236: -503089271, // e2037789
 		235: -503089271, // e2037789
 		234: -503089271, // e2037789
@@ -134505,6 +136118,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPasskeyResponseRegister: {
+		237: 1046713180, // 3e63935c
 		236: 1046713180, // 3e63935c
 		235: 1046713180, // 3e63935c
 		234: 1046713180, // 3e63935c
@@ -134526,6 +136140,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPasskeyResponseLogin: {
+		237: -1021329078, // c31fc14a
 		236: -1021329078, // c31fc14a
 		235: -1021329078, // c31fc14a
 		234: -1021329078, // c31fc14a
@@ -134547,6 +136162,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputPasskeyCredentialPublicKey: {
+		237: 1009235855, // 3c27b78f
 		236: 1009235855, // 3c27b78f
 		235: 1009235855, // 3c27b78f
 		234: 1009235855, // 3c27b78f
@@ -134568,6 +136184,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftBackground: {
+		237: -1342872680, // aff56398
 		236: -1342872680, // aff56398
 		235: -1342872680, // aff56398
 		234: -1342872680, // aff56398
@@ -134588,6 +136205,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAuctionRound: {
+		237: 984483112, // 3aae0528
 		236: 984483112, // 3aae0528
 		235: 984483112, // 3aae0528
 		234: 984483112, // 3aae0528
@@ -134608,6 +136226,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAuctionRoundExtendable: {
+		237: 178266597, // 0aa021e5
 		236: 178266597, // 0aa021e5
 		235: 178266597, // 0aa021e5
 		234: 178266597, // 0aa021e5
@@ -134628,6 +136247,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_starGiftUpgradeAttributes: {
+		237: 1187439471, // 46c6e36f
 		236: 1187439471, // 46c6e36f
 		235: 1187439471, // 46c6e36f
 		234: 1187439471, // 46c6e36f
@@ -134648,6 +136268,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_emojiGameOutcome: {
+		237: -634726841, // da2ad647
 		236: -634726841, // da2ad647
 		235: -634726841, // da2ad647
 		234: -634726841, // da2ad647
@@ -134667,6 +136288,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_emojiGameUnavailable: {
+		237: 1508266805, // 59e65335
 		236: 1508266805, // 59e65335
 		235: 1508266805, // 59e65335
 		234: 1508266805, // 59e65335
@@ -134686,6 +136308,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_emojiGameDiceInfo: {
+		237: 1155883043, // 44e56023
 		236: 1155883043, // 44e56023
 		235: 1155883043, // 44e56023
 		234: 1155883043, // 44e56023
@@ -134705,6 +136328,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeRarity: {
+		237: 910391095, // 36437737
 		236: 910391095, // 36437737
 		235: 910391095, // 36437737
 		234: 910391095, // 36437737
@@ -134723,6 +136347,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeRarityUncommon: {
+		237: -607231095, // dbce6389
 		236: -607231095, // dbce6389
 		235: -607231095, // dbce6389
 		234: -607231095, // dbce6389
@@ -134741,6 +136366,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeRarityRare: {
+		237: -259174037, // f08d516b
 		236: -259174037, // f08d516b
 		235: -259174037, // f08d516b
 		234: -259174037, // f08d516b
@@ -134759,6 +136385,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeRarityEpic: {
+		237: 2029777832, // 78fbf3a8
 		236: 2029777832, // 78fbf3a8
 		235: 2029777832, // 78fbf3a8
 		234: 2029777832, // 78fbf3a8
@@ -134777,6 +136404,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_starGiftAttributeRarityLegendary: {
+		237: -822614104, // cef7e7a8
 		236: -822614104, // cef7e7a8
 		235: -822614104, // cef7e7a8
 		234: -822614104, // cef7e7a8
@@ -134795,6 +136423,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_keyboardButtonStyle: {
+		237: 1339896880, // 4fdd3430
 		236: 1339896880, // 4fdd3430
 		235: 1339896880, // 4fdd3430
 		234: 1339896880, // 4fdd3430
@@ -134813,6 +136442,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputMessageReadMetric: {
+		237: -359676915, // ea8fc40d
 		236: -359676915, // ea8fc40d
 		235: -359676915, // ea8fc40d
 		234: 1076577429, // 402b4495
@@ -134829,6 +136459,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_exportedBotToken: {
+		237: 1012971041, // 3c60b621
 		236: 1012971041, // 3c60b621
 		235: 1012971041, // 3c60b621
 		234: 1012971041, // 3c60b621
@@ -134845,6 +136476,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_requestedButton: {
+		237: -247743273, // f13bbcd7
 		236: -247743273, // f13bbcd7
 		235: -247743273, // f13bbcd7
 		234: -247743273, // f13bbcd7
@@ -134861,6 +136493,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_composedMessageWithAI: {
+		237: -1864913414, // 90d7adfa
 		236: -1864913414, // 90d7adfa
 		235: -1864913414, // 90d7adfa
 		234: -1864913414, // 90d7adfa
@@ -134877,6 +136510,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_pollStats: {
+		237: 697941741, // 2999beed
 		236: 697941741, // 2999beed
 		235: 697941741, // 2999beed
 		234: 697941741, // 2999beed
@@ -134892,6 +136526,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputAiComposeToneDefault: {
+		237: 535407039, // 1fe9a9bf
 		236: 535407039, // 1fe9a9bf
 		235: 535407039, // 1fe9a9bf
 		234: 535407039, // 1fe9a9bf
@@ -134907,6 +136542,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputAiComposeToneID: {
+		237: 125026432, // 0773c080
 		236: 125026432, // 0773c080
 		235: 125026432, // 0773c080
 		234: 125026432, // 0773c080
@@ -134922,6 +136558,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputAiComposeToneSlug: {
+		237: 530584407, // 1fa01357
 		236: 530584407, // 1fa01357
 		235: 530584407, // 1fa01357
 		234: 530584407, // 1fa01357
@@ -134937,6 +136574,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputAiComposeToneSingleUse: {
+		237: 235681199, // 0e0c35af
 		236: 235681199, // 0e0c35af
 		235: 235681199, // 0e0c35af
 		234: 235681199, // 0e0c35af
@@ -134949,6 +136587,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aiComposeTone: {
+		237: -805945687, // cff63ea9
 		236: -805945687, // cff63ea9
 		235: -805945687, // cff63ea9
 		234: -805945687, // cff63ea9
@@ -134964,6 +136603,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aiComposeToneDefault: {
+		237: -1683135468, // 9bad6414
 		236: -1683135468, // 9bad6414
 		235: -1683135468, // 9bad6414
 		234: -1683135468, // 9bad6414
@@ -134979,6 +136619,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_tonesNotModified: {
+		237: -1040948989, // c1f46103
 		236: -1040948989, // c1f46103
 		235: -1040948989, // c1f46103
 		234: -1040948989, // c1f46103
@@ -134994,6 +136635,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_tones: {
+		237: 1822232318, // 6c9d0efe
 		236: 1822232318, // 6c9d0efe
 		235: 1822232318, // 6c9d0efe
 		234: 1822232318, // 6c9d0efe
@@ -135009,6 +136651,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aiComposeToneExample: {
+		237: -237623060, // f1d628ec
 		236: -237623060, // f1d628ec
 		235: -237623060, // f1d628ec
 		234: -237623060, // f1d628ec
@@ -135024,6 +136667,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_accessSettings: {
+		237: -585121901, // dd1fbf93
 		236: -585121901, // dd1fbf93
 		235: -585121901, // dd1fbf93
 		234: -585121901, // dd1fbf93
@@ -135039,6 +136683,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_chatInviteJoinResultOk: {
+		237: 1146512295, // 445663a7
 		236: 1146512295, // 445663a7
 		235: 1146512295, // 445663a7
 		234: 1146512295, // 445663a7
@@ -135053,6 +136698,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_chatInviteJoinResultWebView: {
+		237: 1640638931, // 61ca29d3
 		236: 1640638931, // 61ca29d3
 		235: 1640638931, // 61ca29d3
 		234: 1640638931, // 61ca29d3
@@ -135067,6 +136713,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_joinChatBotResultApproved: {
+		237: -1374344599, // ae152a69
 		236: -1374344599, // ae152a69
 		235: -1374344599, // ae152a69
 		234: -1374344599, // ae152a69
@@ -135081,6 +136728,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_joinChatBotResultDeclined: {
+		237: 251265428, // 0efa0194
 		236: 251265428, // 0efa0194
 		235: 251265428, // 0efa0194
 		234: 251265428, // 0efa0194
@@ -135095,6 +136743,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_joinChatBotResultQueued: {
+		237: -1734105024, // 98a3a840
 		236: -1734105024, // 98a3a840
 		235: -1734105024, // 98a3a840
 		234: -1734105024, // 98a3a840
@@ -135109,6 +136758,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_joinChatBotResultWebView: {
+		237: -689719277, // d6e3b813
 		236: -689719277, // d6e3b813
 		235: -689719277, // d6e3b813
 		234: -689719277, // d6e3b813
@@ -135123,6 +136773,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_webDomainException: {
+		237: -1824741993, // 933ca597
 		236: -1824741993, // 933ca597
 		235: -1824741993, // 933ca597
 		234: -1824741993, // 933ca597
@@ -135137,6 +136788,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_webBrowserSettingsNotModified: {
+		237: -1021538482, // c31c8f4e
 		236: -1021538482, // c31c8f4e
 		235: -1021538482, // c31c8f4e
 		234: -1021538482, // c31c8f4e
@@ -135151,6 +136803,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_webBrowserSettings: {
+		237: 2045480115, // 79eb8cb3
 		236: 2045480115, // 79eb8cb3
 		235: 2045480115, // 79eb8cb3
 		234: 2045480115, // 79eb8cb3
@@ -135165,6 +136818,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputRichFilePhoto: {
+		237: -1694473685, // 9b00622b
 		236: -1694473685, // 9b00622b
 		235: -1694473685, // 9b00622b
 		234: -1694473685, // 9b00622b
@@ -135177,6 +136831,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputRichFileDocument: {
+		237: -2094522947, // 83281dbd
 		236: -2094522947, // 83281dbd
 		235: -2094522947, // 83281dbd
 		234: -2094522947, // 83281dbd
@@ -135189,6 +136844,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputRichMessage: {
+		237: -456898052, // e4c449fc
 		236: -456898052, // e4c449fc
 		235: -456898052, // e4c449fc
 		234: -456898052, // e4c449fc
@@ -135202,6 +136858,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputRichMessageHTML: {
+		237: -624196758, // dacb836a
 		236: -624196758, // dacb836a
 		235: -624196758, // dacb836a
 		234: -624196758, // dacb836a
@@ -135215,6 +136872,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputRichMessageMarkdown: {
+		237: 4937516,   // 004b572c
 		236: 4937516,   // 004b572c
 		235: 4937516,   // 004b572c
 		234: 4937516,   // 004b572c
@@ -135228,6 +136886,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_richMessage: {
+		237: -1158439541, // baf39d8b
 		236: -1158439541, // baf39d8b
 		235: -1158439541, // baf39d8b
 		234: -1158439541, // baf39d8b
@@ -135241,6 +136900,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communityPeer: {
+		237: 1981030077, // 76141ebd
 		236: 1981030077, // 76141ebd
 		235: 1981030077, // 76141ebd
 		234: 1981030077, // 76141ebd
@@ -135253,6 +136913,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communityPeerRequest: {
+		237: 2078997125, // 7beafa85
 		236: 2078997125, // 7beafa85
 		235: 2078997125, // 7beafa85
 		234: 2078997125, // 7beafa85
@@ -135265,6 +136926,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_peerLinkRequests: {
+		237: 574926765, // 2244afad
 		236: 574926765, // 2244afad
 		235: 574926765, // 2244afad
 		234: 574926765, // 2244afad
@@ -135277,6 +136939,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeralMessage: {
+		237: -584597783, // dd27bee9
 		236: -584597783, // dd27bee9
 		235: -584597783, // dd27bee9
 		234: -584597783, // dd27bee9
@@ -135289,6 +136952,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_participantJoinedChats: {
+		237: -1921494742, // 8d78512a
 		236: -1921494742, // 8d78512a
 		235: -1921494742, // 8d78512a
 		234: -1921494742, // 8d78512a
@@ -135301,6 +136965,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_translatedRichMessage: {
+		237: 1107532175, // 4203998f
 		236: 1107532175, // 4203998f
 		235: 1107532175, // 4203998f
 		234: 1107532175, // 4203998f
@@ -135313,6 +136978,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_composedRichMessageWithAI: {
+		237: 1279604680, // 4c4537c8
 		236: 1279604680, // 4c4537c8
 		235: 1279604680, // 4c4537c8
 		234: 1279604680, // 4c4537c8
@@ -135325,6 +136991,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_buttonTypeDefault: {
+		237: -908226327, // c9dd90e9
 		236: -908226327, // c9dd90e9
 		235: -908226327, // c9dd90e9
 		234: -908226327, // c9dd90e9
@@ -135336,6 +137003,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_buttonTypeRequestPhone: {
+		237: -549636359, // df3d36f9
 		236: -549636359, // df3d36f9
 		235: -549636359, // df3d36f9
 		234: -549636359, // df3d36f9
@@ -135347,6 +137015,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_buttonTypeRequestGeoLocation: {
+		237: -1678843584, // 9beee140
 		236: -1678843584, // 9beee140
 		235: -1678843584, // 9beee140
 		234: -1678843584, // 9beee140
@@ -135358,6 +137027,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_buttonTypeRequestPoll: {
+		237: -1429209212, // aacfff84
 		236: -1429209212, // aacfff84
 		235: -1429209212, // aacfff84
 		234: -1429209212, // aacfff84
@@ -135369,6 +137039,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_buttonTypeRequestPeer: {
+		237: 1331208759, // 4f58a237
 		236: 1331208759, // 4f58a237
 		235: 1331208759, // 4f58a237
 		234: 1331208759, // 4f58a237
@@ -135380,6 +137051,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputButtonTypeRequestPeer: {
+		237: 1071802622, // 3fe268fe
 		236: 1071802622, // 3fe268fe
 		235: 1071802622, // 3fe268fe
 		234: 1071802622, // 3fe268fe
@@ -135391,6 +137063,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_buttonTypeSimpleWebView: {
+		237: -1072014982, // c01a597a
 		236: -1072014982, // c01a597a
 		235: -1072014982, // c01a597a
 		234: -1072014982, // c01a597a
@@ -135402,6 +137075,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeUrl: {
+		237: -324732716, // eca4f8d4
 		236: -324732716, // eca4f8d4
 		235: -324732716, // eca4f8d4
 		234: -324732716, // eca4f8d4
@@ -135413,6 +137087,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeUrlAuth: {
+		237: -1076875870, // bfd02da2
 		236: -1076875870, // bfd02da2
 		235: -1076875870, // bfd02da2
 		234: -1076875870, // bfd02da2
@@ -135424,6 +137099,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInlineButtonTypeUrlAuth: {
+		237: -1721647948, // 9961bcb4
 		236: -1721647948, // 9961bcb4
 		235: -1721647948, // 9961bcb4
 		234: -1721647948, // 9961bcb4
@@ -135435,6 +137111,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeWebView: {
+		237: 1003140532, // 3bcab5b4
 		236: 1003140532, // 3bcab5b4
 		235: 1003140532, // 3bcab5b4
 		234: 1003140532, // 3bcab5b4
@@ -135446,6 +137123,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeCallback: {
+		237: 693484600, // 2955bc38
 		236: 693484600, // 2955bc38
 		235: 693484600, // 2955bc38
 		234: 693484600, // 2955bc38
@@ -135457,6 +137135,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeGame: {
+		237: 1557360797, // 5cd3709d
 		236: 1557360797, // 5cd3709d
 		235: 1557360797, // 5cd3709d
 		234: 1557360797, // 5cd3709d
@@ -135468,6 +137147,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeBuy: {
+		237: 1220204453, // 48bad7a5
 		236: 1220204453, // 48bad7a5
 		235: 1220204453, // 48bad7a5
 		234: 1220204453, // 48bad7a5
@@ -135479,6 +137159,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeSwitchInline: {
+		237: -1820901387, // 93773ff5
 		236: -1820901387, // 93773ff5
 		235: -1820901387, // 93773ff5
 		234: -1820901387, // 93773ff5
@@ -135490,6 +137171,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeUserProfile: {
+		237: 1067663311, // 3fa33fcf
 		236: 1067663311, // 3fa33fcf
 		235: 1067663311, // 3fa33fcf
 		234: 1067663311, // 3fa33fcf
@@ -135501,6 +137183,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputInlineButtonTypeUserProfile: {
+		237: 1408487002, // 53f3ce5a
 		236: 1408487002, // 53f3ce5a
 		235: 1408487002, // 53f3ce5a
 		234: 1408487002, // 53f3ce5a
@@ -135512,6 +137195,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeCopy: {
+		237: -1273154958, // b41d3272
 		236: -1273154958, // b41d3272
 		235: -1273154958, // b41d3272
 		234: -1273154958, // b41d3272
@@ -135523,6 +137207,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inlineButtonTypeDisabled: {
+		237: -1539808867, // a438619d
 		236: -1539808867, // a438619d
 		235: -1539808867, // a438619d
 		234: -1539808867, // a438619d
@@ -135534,6 +137219,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_keyboardInlineButton: {
+		237: 297902882, // 11c1a322
 		236: 297902882, // 11c1a322
 		235: 297902882, // 11c1a322
 		234: 297902882, // 11c1a322
@@ -135545,6 +137231,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_keyboardInlineButtonRow: {
+		237: 423758582, // 19420af6
 		236: 423758582, // 19420af6
 		235: 423758582, // 19420af6
 		234: 423758582, // 19420af6
@@ -135556,6 +137243,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_richButtonStyle: {
+		237: 63312061, // 03c610bd
 		236: 63312061, // 03c610bd
 		235: 63312061, // 03c610bd
 		234: 63312061, // 03c610bd
@@ -135567,6 +137255,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_pageButton: {
+		237: 1764381832, // 692a5488
 		236: 1764381832, // 692a5488
 		235: 1764381832, // 692a5488
 		234: 1764381832, // 692a5488
@@ -135578,6 +137267,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_welcomeMessagesNotModified: {
+		237: 1509940017, // 59ffdb31
 		236: 1509940017, // 59ffdb31
 		235: 1509940017, // 59ffdb31
 		234: 1509940017, // 59ffdb31
@@ -135589,6 +137279,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_welcomeMessages: {
+		237: 273664114, // 104fc872
 		236: 273664114, // 104fc872
 		235: 273664114, // 104fc872
 		234: 273664114, // 104fc872
@@ -135600,6 +137291,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_currencyRate: {
+		237: 819557436, // 30d9743c
 		236: 819557436, // 30d9743c
 		235: 819557436, // 30d9743c
 		234: 819557436, // 30d9743c
@@ -135610,6 +137302,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_currencyRates: {
+		237: -1144199998, // bbcce4c2
 		236: -1144199998, // bbcce4c2
 		235: -1144199998, // bbcce4c2
 		234: -1144199998, // bbcce4c2
@@ -135620,6 +137313,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_toncenter_apiResponse: {
+		237: -1399980519, // ac8dfe19
 		236: -1399980519, // ac8dfe19
 		235: -1399980519, // ac8dfe19
 		234: -1399980519, // ac8dfe19
@@ -135630,6 +137324,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_toncenter_streamingUrl: {
+		237: 428373505, // 19887601
 		236: 428373505, // 19887601
 		235: 428373505, // 19887601
 		234: 428373505, // 19887601
@@ -135640,6 +137335,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_onrampMethodAvailability: {
+		237: -1631009112, // 9ec8c6a8
 		236: -1631009112, // 9ec8c6a8
 		235: -1631009112, // 9ec8c6a8
 		234: -1631009112, // 9ec8c6a8
@@ -135650,6 +137346,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_onrampProviderInfo: {
+		237: 230847874, // 0dc27582
 		236: 230847874, // 0dc27582
 		235: 230847874, // 0dc27582
 		234: 230847874, // 0dc27582
@@ -135660,6 +137357,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_onrampAvailability: {
+		237: -104314509, // f9c84973
 		236: -104314509, // f9c84973
 		235: -104314509, // f9c84973
 		234: -104314509, // f9c84973
@@ -135670,6 +137368,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_onrampLimits: {
+		237: 2078435198, // 7be2677e
 		236: 2078435198, // 7be2677e
 		235: 2078435198, // 7be2677e
 		234: 2078435198, // 7be2677e
@@ -135680,6 +137379,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_onrampQuote: {
+		237: 2055213545, // 7a8011e9
 		236: 2055213545, // 7a8011e9
 		235: 2055213545, // 7a8011e9
 		234: 2055213545, // 7a8011e9
@@ -135690,6 +137390,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_onrampSession: {
+		237: -773575132, // d1e42e24
 		236: -773575132, // d1e42e24
 		235: -773575132, // d1e42e24
 		234: -773575132, // d1e42e24
@@ -135700,6 +137401,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletStateEmpty: {
+		237: -1665551636, // 9cb9b2ec
 		236: -1665551636, // 9cb9b2ec
 		235: -1665551636, // 9cb9b2ec
 		234: -1665551636, // 9cb9b2ec
@@ -135710,6 +137412,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletState: {
+		237: -1782238101, // 95c5346b
 		236: -1782238101, // 95c5346b
 		235: -1782238101, // 95c5346b
 		234: -1782238101, // 95c5346b
@@ -135720,6 +137423,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletUserAddress: {
+		237: -25628980, // fe78eecc
 		236: -25628980, // fe78eecc
 		235: -25628980, // fe78eecc
 		234: -25628980, // fe78eecc
@@ -135730,6 +137434,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_userAddresses: {
+		237: -1836156075, // 928e7b55
 		236: -1836156075, // 928e7b55
 		235: -1836156075, // 928e7b55
 		234: -1836156075, // 928e7b55
@@ -135740,6 +137445,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletTransactionPeerUser: {
+		237: -722833299, // d4ea706d
 		236: -722833299, // d4ea706d
 		235: -722833299, // d4ea706d
 		234: -722833299, // d4ea706d
@@ -135750,6 +137456,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletTransactionPeerAddress: {
+		237: 103596476, // 062cc1bc
 		236: 103596476, // 062cc1bc
 		235: 103596476, // 062cc1bc
 		234: 103596476, // 062cc1bc
@@ -135760,6 +137467,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletTransactionPeerOnramp: {
+		237: -443213714, // e595186e
 		236: -443213714, // e595186e
 		235: -443213714, // e595186e
 		234: -443213714, // e595186e
@@ -135770,6 +137478,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletTransactionPeerUnsupported: {
+		237: 1921772890, // 728bed5a
 		236: 1921772890, // 728bed5a
 		235: 1921772890, // 728bed5a
 		234: 1921772890, // 728bed5a
@@ -135780,6 +137489,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletTransaction: {
+		237: -1792163517, // 952dc143
 		236: -1792163517, // 952dc143
 		235: -1792163517, // 952dc143
 		234: -1792163517, // 952dc143
@@ -135790,6 +137500,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_transactions: {
+		237: 1126356389, // 4322d5a5
 		236: 1126356389, // 4322d5a5
 		235: 1126356389, // 4322d5a5
 		234: 1126356389, // 4322d5a5
@@ -135800,6 +137511,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_secretPhraseParts: {
+		237: -422514943, // e6d0ef01
 		236: -422514943, // e6d0ef01
 		235: -422514943, // e6d0ef01
 		234: -422514943, // e6d0ef01
@@ -135810,6 +137522,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_encryptedSecretPhrasePart: {
+		237: 417867063, // 18e82537
 		236: 417867063, // 18e82537
 		235: 417867063, // 18e82537
 		234: 417867063, // 18e82537
@@ -135820,6 +137533,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_holderDc: {
+		237: -103410961, // f9d612ef
 		236: -103410961, // f9d612ef
 		235: -103410961, // f9d612ef
 		234: -103410961, // f9d612ef
@@ -135830,6 +137544,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_proofChallenge: {
+		237: -1713105145, // 99e41707
 		236: -1713105145, // 99e41707
 		235: -1713105145, // 99e41707
 		234: -1713105145, // 99e41707
@@ -135840,6 +137555,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_walletOwnershipProof: {
+		237: 1622985485, // 60bccb0d
 		236: 1622985485, // 60bccb0d
 		235: 1622985485, // 60bccb0d
 		234: 1622985485, // 60bccb0d
@@ -135850,6 +137566,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWalletNew: {
+		237: 1671708892, // 63a440dc
 		236: 1671708892, // 63a440dc
 		235: 1671708892, // 63a440dc
 		234: 1671708892, // 63a440dc
@@ -135860,6 +137577,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputWalletImported: {
+		237: 1722182203, // 66a66a3b
 		236: 1722182203, // 66a66a3b
 		235: 1722182203, // 66a66a3b
 		234: 1722182203, // 66a66a3b
@@ -135870,6 +137588,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_tonConnectManifest: {
+		237: 304255588, // 12229264
 		236: 304255588, // 12229264
 		235: 304255588, // 12229264
 		234: 304255588, // 12229264
@@ -135880,6 +137599,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_tonConnectSession: {
+		237: 308631238, // 126556c6
 		236: 308631238, // 126556c6
 		235: 308631238, // 126556c6
 		234: 308631238, // 126556c6
@@ -135890,6 +137610,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectChallenge: {
+		237: 1271436947, // 4bc89693
 		236: 1271436947, // 4bc89693
 		235: 1271436947, // 4bc89693
 		234: 1271436947, // 4bc89693
@@ -135900,6 +137621,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_tonConnectNextEventId: {
+		237: 1478780131, // 582464e3
 		236: 1478780131, // 582464e3
 		235: 1478780131, // 582464e3
 		234: 1478780131, // 582464e3
@@ -135910,6 +137632,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_tonConnectRequest: {
+		237: -1587575533, // a15f8513
 		236: -1587575533, // a15f8513
 		235: -1587575533, // a15f8513
 		234: -1587575533, // a15f8513
@@ -135920,6 +137643,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectPending: {
+		237: -2050952924, // 85c0f124
 		236: -2050952924, // 85c0f124
 		235: -2050952924, // 85c0f124
 		234: -2050952924, // 85c0f124
@@ -135930,6 +137654,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectSessions: {
+		237: 236939414, // 0e1f6896
 		236: 236939414, // 0e1f6896
 		235: 236939414, // 0e1f6896
 		234: 236939414, // 0e1f6896
@@ -135940,6 +137665,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_existingBalance: {
+		237: -1108800883, // bde90a8d
 		236: -1108800883, // bde90a8d
 		235: -1108800883, // bde90a8d
 		234: -1108800883, // bde90a8d
@@ -135950,6 +137676,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_nftAttribute: {
+		237: 1277096206, // 4c1ef10e
 		236: 1277096206, // 4c1ef10e
 		235: 1277096206, // 4c1ef10e
 		234: 1277096206, // 4c1ef10e
@@ -135960,6 +137687,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_nftItem: {
+		237: 389937907, // 173dfaf3
 		236: 389937907, // 173dfaf3
 		235: 389937907, // 173dfaf3
 		234: 389937907, // 173dfaf3
@@ -135970,6 +137698,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_nftItems: {
+		237: 2035107951, // 794d486f
 		236: 2035107951, // 794d486f
 		235: 2035107951, // 794d486f
 		234: 2035107951, // 794d486f
@@ -135980,6 +137709,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_firebasePnvIntent: {
+		237: -547700724, // df5ac00c
 		236: -547700724, // df5ac00c
 		235: -547700724, // df5ac00c
 		234: -547700724, // df5ac00c
@@ -135991,6 +137721,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_inputTonConnectOauthSession: {
+		237: 1654613710, // 629f66ce
 		236: 1654613710, // 629f66ce
 		235: 1654613710, // 629f66ce
 		234: 1654613710, // 629f66ce
@@ -136000,6 +137731,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeAfterMsg: {
+		237: -878758099, // cb9f372d
 		236: -878758099, // cb9f372d
 		235: -878758099, // cb9f372d
 		234: -878758099, // cb9f372d
@@ -136101,6 +137833,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeAfterMsgs: {
+		237: 1036301552, // 3dc4b4f0
 		236: 1036301552, // 3dc4b4f0
 		235: 1036301552, // 3dc4b4f0
 		234: 1036301552, // 3dc4b4f0
@@ -136202,6 +137935,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_initConnection: {
+		237: -1043505495, // c1cd5ea9
 		236: -1043505495, // c1cd5ea9
 		235: -1043505495, // c1cd5ea9
 		234: -1043505495, // c1cd5ea9
@@ -136304,6 +138038,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeWithLayer: {
+		237: -627372787, // da9b0d0d
 		236: -627372787, // da9b0d0d
 		235: -627372787, // da9b0d0d
 		234: -627372787, // da9b0d0d
@@ -136405,6 +138140,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeWithoutUpdates: {
+		237: -1080796745, // bf9459b7
 		236: -1080796745, // bf9459b7
 		235: -1080796745, // bf9459b7
 		234: -1080796745, // bf9459b7
@@ -136506,6 +138242,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeWithMessagesRange: {
+		237: 911373810, // 365275f2
 		236: 911373810, // 365275f2
 		235: 911373810, // 365275f2
 		234: 911373810, // 365275f2
@@ -136607,6 +138344,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeWithTakeout: {
+		237: -1398145746, // aca9fd2e
 		236: -1398145746, // aca9fd2e
 		235: -1398145746, // aca9fd2e
 		234: -1398145746, // aca9fd2e
@@ -136708,6 +138446,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeWithBusinessConnection: {
+		237: -584540274, // dd289f8e
 		236: -584540274, // dd289f8e
 		235: -584540274, // dd289f8e
 		234: -584540274, // dd289f8e
@@ -136771,6 +138510,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeWithGooglePlayIntegrity: {
+		237: 502868356, // 1df92984
 		236: 502868356, // 1df92984
 		235: 502868356, // 1df92984
 		234: 502868356, // 1df92984
@@ -136831,6 +138571,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeWithApnsSecret: {
+		237: 229528824, // 0dae54f8
 		236: 229528824, // 0dae54f8
 		235: 229528824, // 0dae54f8
 		234: 229528824, // 0dae54f8
@@ -136891,6 +138632,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_invokeWithReCaptcha: {
+		237: -1380249708, // adbb0f94
 		236: -1380249708, // adbb0f94
 		235: -1380249708, // adbb0f94
 		234: -1380249708, // adbb0f94
@@ -136932,6 +138674,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_sendCode: {
+		237: -1502141361, // a677244f
 		236: -1502141361, // a677244f
 		235: -1502141361, // a677244f
 		234: -1502141361, // a677244f
@@ -137033,6 +138776,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_signUp: {
+		237: -1429752041, // aac7b717
 		236: -1429752041, // aac7b717
 		235: -1429752041, // aac7b717
 		234: -1429752041, // aac7b717
@@ -137134,6 +138878,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_signIn: {
+		237: -1923962543, // 8d52a951
 		236: -1923962543, // 8d52a951
 		235: -1923962543, // 8d52a951
 		234: -1923962543, // 8d52a951
@@ -137235,6 +138980,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_logOut: {
+		237: 1047706137, // 3e72ba19
 		236: 1047706137, // 3e72ba19
 		235: 1047706137, // 3e72ba19
 		234: 1047706137, // 3e72ba19
@@ -137336,6 +139082,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_resetAuthorizations: {
+		237: -1616179942, // 9fab0d1a
 		236: -1616179942, // 9fab0d1a
 		235: -1616179942, // 9fab0d1a
 		234: -1616179942, // 9fab0d1a
@@ -137437,6 +139184,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_exportAuthorization: {
+		237: -440401971, // e5bfffcd
 		236: -440401971, // e5bfffcd
 		235: -440401971, // e5bfffcd
 		234: -440401971, // e5bfffcd
@@ -137538,6 +139286,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_importAuthorization: {
+		237: -1518699091, // a57a7dad
 		236: -1518699091, // a57a7dad
 		235: -1518699091, // a57a7dad
 		234: -1518699091, // a57a7dad
@@ -137639,6 +139388,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_bindTempAuthKey: {
+		237: -841733627, // cdd42a05
 		236: -841733627, // cdd42a05
 		235: -841733627, // cdd42a05
 		234: -841733627, // cdd42a05
@@ -137740,6 +139490,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_importBotAuthorization: {
+		237: 1738800940, // 67a3ff2c
 		236: 1738800940, // 67a3ff2c
 		235: 1738800940, // 67a3ff2c
 		234: 1738800940, // 67a3ff2c
@@ -137841,6 +139592,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_checkPassword: {
+		237: -779399914, // d18b4d16
 		236: -779399914, // d18b4d16
 		235: -779399914, // d18b4d16
 		234: -779399914, // d18b4d16
@@ -137942,6 +139694,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_requestPasswordRecovery: {
+		237: -661144474, // d897bc66
 		236: -661144474, // d897bc66
 		235: -661144474, // d897bc66
 		234: -661144474, // d897bc66
@@ -138043,6 +139796,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_recoverPassword: {
+		237: 923364464, // 37096c70
 		236: 923364464, // 37096c70
 		235: 923364464, // 37096c70
 		234: 923364464, // 37096c70
@@ -138144,6 +139898,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_resendCode: {
+		237: -890997469, // cae47523
 		236: -890997469, // cae47523
 		235: -890997469, // cae47523
 		234: -890997469, // cae47523
@@ -138245,6 +140000,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_cancelCode: {
+		237: 520357240, // 1f040578
 		236: 520357240, // 1f040578
 		235: 520357240, // 1f040578
 		234: 520357240, // 1f040578
@@ -138346,6 +140102,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_dropTempAuthKeys: {
+		237: -1907842680, // 8e48a188
 		236: -1907842680, // 8e48a188
 		235: -1907842680, // 8e48a188
 		234: -1907842680, // 8e48a188
@@ -138447,6 +140204,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_exportLoginToken: {
+		237: -1210022402, // b7e085fe
 		236: -1210022402, // b7e085fe
 		235: -1210022402, // b7e085fe
 		234: -1210022402, // b7e085fe
@@ -138548,6 +140306,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_importLoginToken: {
+		237: -1783866140, // 95ac5ce4
 		236: -1783866140, // 95ac5ce4
 		235: -1783866140, // 95ac5ce4
 		234: -1783866140, // 95ac5ce4
@@ -138649,6 +140408,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_acceptLoginToken: {
+		237: -392909491, // e894ad4d
 		236: -392909491, // e894ad4d
 		235: -392909491, // e894ad4d
 		234: -392909491, // e894ad4d
@@ -138750,6 +140510,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_checkRecoveryPassword: {
+		237: 221691769, // 0d36bf79
 		236: 221691769, // 0d36bf79
 		235: 221691769, // 0d36bf79
 		234: 221691769, // 0d36bf79
@@ -138851,6 +140612,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_importWebTokenAuthorization: {
+		237: 767062953, // 2db873a9
 		236: 767062953, // 2db873a9
 		235: 767062953, // 2db873a9
 		234: 767062953, // 2db873a9
@@ -138941,6 +140703,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_requestFirebaseSms: {
+		237: -1908857314, // 8e39261e
 		236: -1908857314, // 8e39261e
 		235: -1908857314, // 8e39261e
 		234: -1908857314, // 8e39261e
@@ -139029,6 +140792,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_resetLoginEmail: {
+		237: 2123760019, // 7e960193
 		236: 2123760019, // 7e960193
 		235: 2123760019, // 7e960193
 		234: 2123760019, // 7e960193
@@ -139113,6 +140877,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_reportMissingCode: {
+		237: -878841866, // cb9deff6
 		236: -878841866, // cb9deff6
 		235: -878841866, // cb9deff6
 		234: -878841866, // cb9deff6
@@ -139174,6 +140939,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_checkPaidAuth: {
+		237: 1457889180, // 56e59f9c
 		236: 1457889180, // 56e59f9c
 		235: 1457889180, // 56e59f9c
 		234: 1457889180, // 56e59f9c
@@ -139199,6 +140965,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_initPasskeyLogin: {
+		237: 1368051895, // 518ad0b7
 		236: 1368051895, // 518ad0b7
 		235: 1368051895, // 518ad0b7
 		234: 1368051895, // 518ad0b7
@@ -139220,6 +140987,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_finishPasskeyLogin: {
+		237: -1739084537, // 9857ad07
 		236: -1739084537, // 9857ad07
 		235: -1739084537, // 9857ad07
 		234: -1739084537, // 9857ad07
@@ -139241,6 +141009,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_cancelWebTokenAuthorization: {
+		237: 1225633185, // 490dada1
 		236: 1225633185, // 490dada1
 		235: 1225633185, // 490dada1
 		234: 1225633185, // 490dada1
@@ -139251,6 +141020,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_initFirebasePnvLogin: {
+		237: 1682904512, // 644f15c0
 		236: 1682904512, // 644f15c0
 		235: 1682904512, // 644f15c0
 		234: 1682904512, // 644f15c0
@@ -139262,6 +141032,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_finishFirebasePnvLogin: {
+		237: 746916172, // 2c85094c
 		236: 746916172, // 2c85094c
 		235: 746916172, // 2c85094c
 		234: 746916172, // 2c85094c
@@ -139273,6 +141044,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_auth_firebasePnvSignUp: {
+		237: 2017422166, // 783f6b56
 		236: 2017422166, // 783f6b56
 		235: 2017422166, // 783f6b56
 		234: 2017422166, // 783f6b56
@@ -139284,6 +141056,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_registerDevice: {
+		237: -326762118, // ec86017a
 		236: -326762118, // ec86017a
 		235: -326762118, // ec86017a
 		234: -326762118, // ec86017a
@@ -139386,6 +141159,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_unregisterDevice: {
+		237: 1779249670, // 6a0d3206
 		236: 1779249670, // 6a0d3206
 		235: 1779249670, // 6a0d3206
 		234: 1779249670, // 6a0d3206
@@ -139488,6 +141262,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateNotifySettings: {
+		237: -2067899501, // 84be5b93
 		236: -2067899501, // 84be5b93
 		235: -2067899501, // 84be5b93
 		234: -2067899501, // 84be5b93
@@ -139589,6 +141364,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getNotifySettings: {
+		237: 313765169, // 12b3ad31
 		236: 313765169, // 12b3ad31
 		235: 313765169, // 12b3ad31
 		234: 313765169, // 12b3ad31
@@ -139690,6 +141466,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetNotifySettings: {
+		237: -612493497, // db7e1747
 		236: -612493497, // db7e1747
 		235: -612493497, // db7e1747
 		234: -612493497, // db7e1747
@@ -139791,6 +141568,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateProfile: {
+		237: 2018596725, // 78515775
 		236: 2018596725, // 78515775
 		235: 2018596725, // 78515775
 		234: 2018596725, // 78515775
@@ -139892,6 +141670,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateStatus: {
+		237: 1713919532, // 6628562c
 		236: 1713919532, // 6628562c
 		235: 1713919532, // 6628562c
 		234: 1713919532, // 6628562c
@@ -139993,6 +141772,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getWallPapers: {
+		237: 127302966, // 07967d36
 		236: 127302966, // 07967d36
 		235: 127302966, // 07967d36
 		234: 127302966, // 07967d36
@@ -140094,6 +141874,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_reportPeer: {
+		237: -977650298, // c5ba3d86
 		236: -977650298, // c5ba3d86
 		235: -977650298, // c5ba3d86
 		234: -977650298, // c5ba3d86
@@ -140195,6 +141976,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_checkUsername: {
+		237: 655677548, // 2714d86c
 		236: 655677548, // 2714d86c
 		235: 655677548, // 2714d86c
 		234: 655677548, // 2714d86c
@@ -140296,6 +142078,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateUsername: {
+		237: 1040964988, // 3e0bdd7c
 		236: 1040964988, // 3e0bdd7c
 		235: 1040964988, // 3e0bdd7c
 		234: 1040964988, // 3e0bdd7c
@@ -140397,6 +142180,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getPrivacy: {
+		237: -623130288, // dadbc950
 		236: -623130288, // dadbc950
 		235: -623130288, // dadbc950
 		234: -623130288, // dadbc950
@@ -140498,6 +142282,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_setPrivacy: {
+		237: -906486552, // c9f81ce8
 		236: -906486552, // c9f81ce8
 		235: -906486552, // c9f81ce8
 		234: -906486552, // c9f81ce8
@@ -140599,6 +142384,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_deleteAccount: {
+		237: -1564422284, // a2c0cf74
 		236: -1564422284, // a2c0cf74
 		235: -1564422284, // a2c0cf74
 		234: -1564422284, // a2c0cf74
@@ -140700,6 +142486,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getAccountTTL: {
+		237: 150761757, // 08fc711d
 		236: 150761757, // 08fc711d
 		235: 150761757, // 08fc711d
 		234: 150761757, // 08fc711d
@@ -140801,6 +142588,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_setAccountTTL: {
+		237: 608323678, // 2442485e
 		236: 608323678, // 2442485e
 		235: 608323678, // 2442485e
 		234: 608323678, // 2442485e
@@ -140902,6 +142690,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_sendChangePhoneCode: {
+		237: -2108208411, // 82574ae5
 		236: -2108208411, // 82574ae5
 		235: -2108208411, // 82574ae5
 		234: -2108208411, // 82574ae5
@@ -141003,6 +142792,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_changePhone: {
+		237: 1891839707, // 70c32edb
 		236: 1891839707, // 70c32edb
 		235: 1891839707, // 70c32edb
 		234: 1891839707, // 70c32edb
@@ -141104,6 +142894,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateDeviceLocked: {
+		237: 954152242, // 38df3532
 		236: 954152242, // 38df3532
 		235: 954152242, // 38df3532
 		234: 954152242, // 38df3532
@@ -141205,6 +142996,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getAuthorizations: {
+		237: -484392616, // e320c158
 		236: -484392616, // e320c158
 		235: -484392616, // e320c158
 		234: -484392616, // e320c158
@@ -141306,6 +143098,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetAuthorization: {
+		237: -545786948, // df77f3bc
 		236: -545786948, // df77f3bc
 		235: -545786948, // df77f3bc
 		234: -545786948, // df77f3bc
@@ -141407,6 +143200,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getPassword: {
+		237: 1418342645, // 548a30f5
 		236: 1418342645, // 548a30f5
 		235: 1418342645, // 548a30f5
 		234: 1418342645, // 548a30f5
@@ -141508,6 +143302,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getPasswordSettings: {
+		237: -1663767815, // 9cd4eaf9
 		236: -1663767815, // 9cd4eaf9
 		235: -1663767815, // 9cd4eaf9
 		234: -1663767815, // 9cd4eaf9
@@ -141609,6 +143404,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updatePasswordSettings: {
+		237: -1516564433, // a59b102f
 		236: -1516564433, // a59b102f
 		235: -1516564433, // a59b102f
 		234: -1516564433, // a59b102f
@@ -141710,6 +143506,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_sendConfirmPhoneCode: {
+		237: 457157256, // 1b3faa88
 		236: 457157256, // 1b3faa88
 		235: 457157256, // 1b3faa88
 		234: 457157256, // 1b3faa88
@@ -141811,6 +143608,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_confirmPhone: {
+		237: 1596029123, // 5f2178c3
 		236: 1596029123, // 5f2178c3
 		235: 1596029123, // 5f2178c3
 		234: 1596029123, // 5f2178c3
@@ -141912,6 +143710,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getTmpPassword: {
+		237: 1151208273, // 449e0b51
 		236: 1151208273, // 449e0b51
 		235: 1151208273, // 449e0b51
 		234: 1151208273, // 449e0b51
@@ -142013,6 +143812,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getWebAuthorizations: {
+		237: 405695855, // 182e6d6f
 		236: 405695855, // 182e6d6f
 		235: 405695855, // 182e6d6f
 		234: 405695855, // 182e6d6f
@@ -142114,6 +143914,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetWebAuthorization: {
+		237: 755087855, // 2d01b9ef
 		236: 755087855, // 2d01b9ef
 		235: 755087855, // 2d01b9ef
 		234: 755087855, // 2d01b9ef
@@ -142215,6 +144016,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetWebAuthorizations: {
+		237: 1747789204, // 682d2594
 		236: 1747789204, // 682d2594
 		235: 1747789204, // 682d2594
 		234: 1747789204, // 682d2594
@@ -142316,6 +144118,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getAllSecureValues: {
+		237: -1299661699, // b288bc7d
 		236: -1299661699, // b288bc7d
 		235: -1299661699, // b288bc7d
 		234: -1299661699, // b288bc7d
@@ -142417,6 +144220,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getSecureValue: {
+		237: 1936088002, // 73665bc2
 		236: 1936088002, // 73665bc2
 		235: 1936088002, // 73665bc2
 		234: 1936088002, // 73665bc2
@@ -142518,6 +144322,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_saveSecureValue: {
+		237: -1986010339, // 899fe31d
 		236: -1986010339, // 899fe31d
 		235: -1986010339, // 899fe31d
 		234: -1986010339, // 899fe31d
@@ -142619,6 +144424,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_deleteSecureValue: {
+		237: -1199522741, // b880bc4b
 		236: -1199522741, // b880bc4b
 		235: -1199522741, // b880bc4b
 		234: -1199522741, // b880bc4b
@@ -142720,6 +144526,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getAuthorizationForm: {
+		237: -1456907910, // a929597a
 		236: -1456907910, // a929597a
 		235: -1456907910, // a929597a
 		234: -1456907910, // a929597a
@@ -142821,6 +144628,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_acceptAuthorization: {
+		237: -202552205, // f3ed4c73
 		236: -202552205, // f3ed4c73
 		235: -202552205, // f3ed4c73
 		234: -202552205, // f3ed4c73
@@ -142922,6 +144730,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_sendVerifyPhoneCode: {
+		237: -1516022023, // a5a356f9
 		236: -1516022023, // a5a356f9
 		235: -1516022023, // a5a356f9
 		234: -1516022023, // a5a356f9
@@ -143023,6 +144832,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_verifyPhone: {
+		237: 1305716726, // 4dd3a7f6
 		236: 1305716726, // 4dd3a7f6
 		235: 1305716726, // 4dd3a7f6
 		234: 1305716726, // 4dd3a7f6
@@ -143124,6 +144934,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_sendVerifyEmailCode: {
+		237: -1730136133, // 98e037bb
 		236: -1730136133, // 98e037bb
 		235: -1730136133, // 98e037bb
 		234: -1730136133, // 98e037bb
@@ -143225,6 +145036,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_verifyEmail32DA4CF: {
+		237: 53322959, // 032da4cf
 		236: 53322959, // 032da4cf
 		235: 53322959, // 032da4cf
 		234: 53322959, // 032da4cf
@@ -143320,6 +145132,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_initTakeoutSession: {
+		237: -1896617296, // 8ef3eab0
 		236: -1896617296, // 8ef3eab0
 		235: -1896617296, // 8ef3eab0
 		234: -1896617296, // 8ef3eab0
@@ -143421,6 +145234,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_finishTakeoutSession: {
+		237: 489050862, // 1d2652ee
 		236: 489050862, // 1d2652ee
 		235: 489050862, // 1d2652ee
 		234: 489050862, // 1d2652ee
@@ -143522,6 +145336,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_confirmPasswordEmail: {
+		237: -1881204448, // 8fdf1920
 		236: -1881204448, // 8fdf1920
 		235: -1881204448, // 8fdf1920
 		234: -1881204448, // 8fdf1920
@@ -143623,6 +145438,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resendPasswordEmail: {
+		237: 2055154197, // 7a7f2a15
 		236: 2055154197, // 7a7f2a15
 		235: 2055154197, // 7a7f2a15
 		234: 2055154197, // 7a7f2a15
@@ -143724,6 +145540,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_cancelPasswordEmail: {
+		237: -1043606090, // c1cbd5b6
 		236: -1043606090, // c1cbd5b6
 		235: -1043606090, // c1cbd5b6
 		234: -1043606090, // c1cbd5b6
@@ -143825,6 +145642,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getContactSignUpNotification: {
+		237: -1626880216, // 9f07c728
 		236: -1626880216, // 9f07c728
 		235: -1626880216, // 9f07c728
 		234: -1626880216, // 9f07c728
@@ -143926,6 +145744,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_setContactSignUpNotification: {
+		237: -806076575, // cff43f61
 		236: -806076575, // cff43f61
 		235: -806076575, // cff43f61
 		234: -806076575, // cff43f61
@@ -144027,6 +145846,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getNotifyExceptions: {
+		237: 1398240377, // 53577479
 		236: 1398240377, // 53577479
 		235: 1398240377, // 53577479
 		234: 1398240377, // 53577479
@@ -144128,6 +145948,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getWallPaper: {
+		237: -57811990, // fc8ddbea
 		236: -57811990, // fc8ddbea
 		235: -57811990, // fc8ddbea
 		234: -57811990, // fc8ddbea
@@ -144229,6 +146050,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_uploadWallPaper: {
+		237: -476410109, // e39a8f03
 		236: -476410109, // e39a8f03
 		235: -476410109, // e39a8f03
 		234: -476410109, // e39a8f03
@@ -144330,6 +146152,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_saveWallPaper: {
+		237: 1817860919, // 6c5a5b37
 		236: 1817860919, // 6c5a5b37
 		235: 1817860919, // 6c5a5b37
 		234: 1817860919, // 6c5a5b37
@@ -144431,6 +146254,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_installWallPaper: {
+		237: -18000023, // feed5769
 		236: -18000023, // feed5769
 		235: -18000023, // feed5769
 		234: -18000023, // feed5769
@@ -144532,6 +146356,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetWallPapers: {
+		237: -1153722364, // bb3b9804
 		236: -1153722364, // bb3b9804
 		235: -1153722364, // bb3b9804
 		234: -1153722364, // bb3b9804
@@ -144633,6 +146458,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getAutoDownloadSettings: {
+		237: 1457130303, // 56da0b3f
 		236: 1457130303, // 56da0b3f
 		235: 1457130303, // 56da0b3f
 		234: 1457130303, // 56da0b3f
@@ -144734,6 +146560,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_saveAutoDownloadSettings: {
+		237: 1995661875, // 76f36233
 		236: 1995661875, // 76f36233
 		235: 1995661875, // 76f36233
 		234: 1995661875, // 76f36233
@@ -144835,6 +146662,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_uploadTheme: {
+		237: 473805619, // 1c3db333
 		236: 473805619, // 1c3db333
 		235: 473805619, // 1c3db333
 		234: 473805619, // 1c3db333
@@ -144936,6 +146764,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_createTheme: {
+		237: 1697530880, // 652e4400
 		236: 1697530880, // 652e4400
 		235: 1697530880, // 652e4400
 		234: 1697530880, // 652e4400
@@ -145037,6 +146866,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateTheme: {
+		237: 737414348, // 2bf40ccc
 		236: 737414348, // 2bf40ccc
 		235: 737414348, // 2bf40ccc
 		234: 737414348, // 2bf40ccc
@@ -145138,6 +146968,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_saveTheme: {
+		237: -229175188, // f257106c
 		236: -229175188, // f257106c
 		235: -229175188, // f257106c
 		234: -229175188, // f257106c
@@ -145239,6 +147070,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_installTheme: {
+		237: -953697477, // c727bb3b
 		236: -953697477, // c727bb3b
 		235: -953697477, // c727bb3b
 		234: -953697477, // c727bb3b
@@ -145341,6 +147173,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getTheme: {
+		237: 978872812,   // 3a5869ec
 		236: 978872812,   // 3a5869ec
 		235: 978872812,   // 3a5869ec
 		234: 978872812,   // 3a5869ec
@@ -145442,6 +147275,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getThemes: {
+		237: 1913054296, // 7206e458
 		236: 1913054296, // 7206e458
 		235: 1913054296, // 7206e458
 		234: 1913054296, // 7206e458
@@ -145543,6 +147377,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_setContentSettings: {
+		237: -1250643605, // b574b16b
 		236: -1250643605, // b574b16b
 		235: -1250643605, // b574b16b
 		234: -1250643605, // b574b16b
@@ -145644,6 +147479,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getContentSettings: {
+		237: -1952756306, // 8b9b4dae
 		236: -1952756306, // 8b9b4dae
 		235: -1952756306, // 8b9b4dae
 		234: -1952756306, // 8b9b4dae
@@ -145745,6 +147581,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getMultiWallPapers: {
+		237: 1705865692, // 65ad71dc
 		236: 1705865692, // 65ad71dc
 		235: 1705865692, // 65ad71dc
 		234: 1705865692, // 65ad71dc
@@ -145846,6 +147683,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getGlobalPrivacySettings: {
+		237: -349483786, // eb2b4cf6
 		236: -349483786, // eb2b4cf6
 		235: -349483786, // eb2b4cf6
 		234: -349483786, // eb2b4cf6
@@ -145947,6 +147785,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_setGlobalPrivacySettings: {
+		237: 517647042, // 1edaaac2
 		236: 517647042, // 1edaaac2
 		235: 517647042, // 1edaaac2
 		234: 517647042, // 1edaaac2
@@ -146048,6 +147887,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_reportProfilePhoto: {
+		237: -91437323, // fa8cc6f5
 		236: -91437323, // fa8cc6f5
 		235: -91437323, // fa8cc6f5
 		234: -91437323, // fa8cc6f5
@@ -146149,6 +147989,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resetPassword: {
+		237: -1828139493, // 9308ce1b
 		236: -1828139493, // 9308ce1b
 		235: -1828139493, // 9308ce1b
 		234: -1828139493, // 9308ce1b
@@ -146250,6 +148091,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_declinePasswordReset: {
+		237: 1284770294, // 4c9409f6
 		236: 1284770294, // 4c9409f6
 		235: 1284770294, // 4c9409f6
 		234: 1284770294, // 4c9409f6
@@ -146351,6 +148193,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getChatThemes: {
+		237: -700916087, // d638de89
 		236: -700916087, // d638de89
 		235: -700916087, // d638de89
 		234: -700916087, // d638de89
@@ -146452,6 +148295,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_setAuthorizationTTL: {
+		237: -1081501024, // bf899aa0
 		236: -1081501024, // bf899aa0
 		235: -1081501024, // bf899aa0
 		234: -1081501024, // bf899aa0
@@ -146553,6 +148397,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_changeAuthorizationSettings: {
+		237: 1089766498, // 40f48462
 		236: 1089766498, // 40f48462
 		235: 1089766498, // 40f48462
 		234: 1089766498, // 40f48462
@@ -146654,6 +148499,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getSavedRingtones: {
+		237: -510647672, // e1902288
 		236: -510647672, // e1902288
 		235: -510647672, // e1902288
 		234: -510647672, // e1902288
@@ -146754,6 +148600,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_saveRingtone: {
+		237: 1038768899, // 3dea5b03
 		236: 1038768899, // 3dea5b03
 		235: 1038768899, // 3dea5b03
 		234: 1038768899, // 3dea5b03
@@ -146854,6 +148701,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_uploadRingtone: {
+		237: -2095414366, // 831a83a2
 		236: -2095414366, // 831a83a2
 		235: -2095414366, // 831a83a2
 		234: -2095414366, // 831a83a2
@@ -146954,6 +148802,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateEmojiStatus: {
+		237: -70001045, // fbd3de6b
 		236: -70001045, // fbd3de6b
 		235: -70001045, // fbd3de6b
 		234: -70001045, // fbd3de6b
@@ -147049,6 +148898,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getDefaultEmojiStatuses: {
+		237: -696962170, // d6753386
 		236: -696962170, // d6753386
 		235: -696962170, // d6753386
 		234: -696962170, // d6753386
@@ -147144,6 +148994,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getRecentEmojiStatuses: {
+		237: 257392901, // 0f578105
 		236: 257392901, // 0f578105
 		235: 257392901, // 0f578105
 		234: 257392901, // 0f578105
@@ -147239,6 +149090,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_clearRecentEmojiStatuses: {
+		237: 404757166, // 18201aae
 		236: 404757166, // 18201aae
 		235: 404757166, // 18201aae
 		234: 404757166, // 18201aae
@@ -147334,6 +149186,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_reorderUsernames: {
+		237: -279966037, // ef500eab
 		236: -279966037, // ef500eab
 		235: -279966037, // ef500eab
 		234: -279966037, // ef500eab
@@ -147426,6 +149279,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_toggleUsername: {
+		237: 1490465654, // 58d6b376
 		236: 1490465654, // 58d6b376
 		235: 1490465654, // 58d6b376
 		234: 1490465654, // 58d6b376
@@ -147518,6 +149372,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getDefaultProfilePhotoEmojis: {
+		237: -495647960, // e2750328
 		236: -495647960, // e2750328
 		235: -495647960, // e2750328
 		234: -495647960, // e2750328
@@ -147606,6 +149461,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getDefaultGroupPhotoEmojis: {
+		237: -1856479058, // 915860ae
 		236: -1856479058, // 915860ae
 		235: -1856479058, // 915860ae
 		234: -1856479058, // 915860ae
@@ -147694,6 +149550,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getAutoSaveSettings: {
+		237: -1379156774, // adcbbcda
 		236: -1379156774, // adcbbcda
 		235: -1379156774, // adcbbcda
 		234: -1379156774, // adcbbcda
@@ -147782,6 +149639,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_saveAutoSaveSettings: {
+		237: -694451359, // d69b8361
 		236: -694451359, // d69b8361
 		235: -694451359, // d69b8361
 		234: -694451359, // d69b8361
@@ -147870,6 +149728,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_deleteAutoSaveExceptions: {
+		237: 1404829728, // 53bc0020
 		236: 1404829728, // 53bc0020
 		235: 1404829728, // 53bc0020
 		234: 1404829728, // 53bc0020
@@ -147958,6 +149817,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_invalidateSignInCodes: {
+		237: -896866118, // ca8ae8ba
 		236: -896866118, // ca8ae8ba
 		235: -896866118, // ca8ae8ba
 		234: -896866118, // ca8ae8ba
@@ -148039,6 +149899,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateColor: {
+		237: 1749885262,  // 684d214e
 		236: 1749885262,  // 684d214e
 		235: 1749885262,  // 684d214e
 		234: 1749885262,  // 684d214e
@@ -148113,6 +149974,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getDefaultBackgroundEmojis: {
+		237: -1509246514, // a60ab9ce
 		236: -1509246514, // a60ab9ce
 		235: -1509246514, // a60ab9ce
 		234: -1509246514, // a60ab9ce
@@ -148187,6 +150049,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getChannelDefaultEmojiStatuses: {
+		237: 1999087573, // 7727a7d5
 		236: 1999087573, // 7727a7d5
 		235: 1999087573, // 7727a7d5
 		234: 1999087573, // 7727a7d5
@@ -148258,6 +150121,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getChannelRestrictedStatusEmojis: {
+		237: 900325589, // 35a9e0d5
 		236: 900325589, // 35a9e0d5
 		235: 900325589, // 35a9e0d5
 		234: 900325589, // 35a9e0d5
@@ -148330,6 +150194,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateBusinessWorkHours: {
+		237: 1258348646, // 4b00e066
 		236: 1258348646, // 4b00e066
 		235: 1258348646, // 4b00e066
 		234: 1258348646, // 4b00e066
@@ -148394,6 +150259,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateBusinessLocation: {
+		237: -1637149926, // 9e6b131a
 		236: -1637149926, // 9e6b131a
 		235: -1637149926, // 9e6b131a
 		234: -1637149926, // 9e6b131a
@@ -148458,6 +150324,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateBusinessGreetingMessage: {
+		237: 1724755908, // 66cdafc4
 		236: 1724755908, // 66cdafc4
 		235: 1724755908, // 66cdafc4
 		234: 1724755908, // 66cdafc4
@@ -148522,6 +150389,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateBusinessAwayMessage: {
+		237: -1570078811, // a26a7fa5
 		236: -1570078811, // a26a7fa5
 		235: -1570078811, // a26a7fa5
 		234: -1570078811, // a26a7fa5
@@ -148586,6 +150454,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateConnectedBot: {
+		237: 1721797758,  // 66a08c7e
 		236: 1721797758,  // 66a08c7e
 		235: 1721797758,  // 66a08c7e
 		234: 1721797758,  // 66a08c7e
@@ -148650,6 +150519,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getConnectedBots: {
+		237: 1319421967, // 4ea4c80f
 		236: 1319421967, // 4ea4c80f
 		235: 1319421967, // 4ea4c80f
 		234: 1319421967, // 4ea4c80f
@@ -148714,6 +150584,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getBotBusinessConnection: {
+		237: 1990746736, // 76a86270
 		236: 1990746736, // 76a86270
 		235: 1990746736, // 76a86270
 		234: 1990746736, // 76a86270
@@ -148777,6 +150648,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateBusinessIntro: {
+		237: -1508585420, // a614d034
 		236: -1508585420, // a614d034
 		235: -1508585420, // a614d034
 		234: -1508585420, // a614d034
@@ -148840,6 +150712,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_toggleConnectedBotPaused: {
+		237: 1684934807, // 646e1097
 		236: 1684934807, // 646e1097
 		235: 1684934807, // 646e1097
 		234: 1684934807, // 646e1097
@@ -148903,6 +150776,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_disablePeerConnectedBot: {
+		237: 1581481689, // 5e437ed9
 		236: 1581481689, // 5e437ed9
 		235: 1581481689, // 5e437ed9
 		234: 1581481689, // 5e437ed9
@@ -148966,6 +150840,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateBirthday: {
+		237: -865203183, // cc6e0c11
 		236: -865203183, // cc6e0c11
 		235: -865203183, // cc6e0c11
 		234: -865203183, // cc6e0c11
@@ -149029,6 +150904,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_createBusinessChatLink: {
+		237: -2007898482, // 8851e68e
 		236: -2007898482, // 8851e68e
 		235: -2007898482, // 8851e68e
 		234: -2007898482, // 8851e68e
@@ -149092,6 +150968,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_editBusinessChatLink: {
+		237: -1942744913, // 8c3410af
 		236: -1942744913, // 8c3410af
 		235: -1942744913, // 8c3410af
 		234: -1942744913, // 8c3410af
@@ -149155,6 +151032,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_deleteBusinessChatLink: {
+		237: 1611085428, // 60073674
 		236: 1611085428, // 60073674
 		235: 1611085428, // 60073674
 		234: 1611085428, // 60073674
@@ -149218,6 +151096,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getBusinessChatLinks: {
+		237: 1869667809, // 6f70dde1
 		236: 1869667809, // 6f70dde1
 		235: 1869667809, // 6f70dde1
 		234: 1869667809, // 6f70dde1
@@ -149281,6 +151160,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_resolveBusinessChatLink: {
+		237: 1418913262, // 5492e5ee
 		236: 1418913262, // 5492e5ee
 		235: 1418913262, // 5492e5ee
 		234: 1418913262, // 5492e5ee
@@ -149344,6 +151224,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updatePersonalChannel: {
+		237: -649919008, // d94305e0
 		236: -649919008, // d94305e0
 		235: -649919008, // d94305e0
 		234: -649919008, // d94305e0
@@ -149407,6 +151288,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_toggleSponsoredMessages: {
+		237: -1176919155, // b9d9a38d
 		236: -1176919155, // b9d9a38d
 		235: -1176919155, // b9d9a38d
 		234: -1176919155, // b9d9a38d
@@ -149469,6 +151351,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getReactionsNotifySettings: {
+		237: 115172684, // 06dd654c
 		236: 115172684, // 06dd654c
 		235: 115172684, // 06dd654c
 		234: 115172684, // 06dd654c
@@ -149531,6 +151414,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_setReactionsNotifySettings: {
+		237: 829220168, // 316ce548
 		236: 829220168, // 316ce548
 		235: 829220168, // 316ce548
 		234: 829220168, // 316ce548
@@ -149593,6 +151477,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getCollectibleEmojiStatuses: {
+		237: 779830595, // 2e7b4543
 		236: 779830595, // 2e7b4543
 		235: 779830595, // 2e7b4543
 		234: 779830595, // 2e7b4543
@@ -149635,6 +151520,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getPaidMessagesRevenue: {
+		237: 431639143,  // 19ba4a67
 		236: 431639143,  // 19ba4a67
 		235: 431639143,  // 19ba4a67
 		234: 431639143,  // 19ba4a67
@@ -149675,6 +151561,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_toggleNoPaidMessagesException: {
+		237: -30483850, // fe2eda76
 		236: -30483850, // fe2eda76
 		235: -30483850, // fe2eda76
 		234: -30483850, // fe2eda76
@@ -149710,6 +151597,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_setMainProfileTab: {
+		237: 1575909552, // 5dee78b0
 		236: 1575909552, // 5dee78b0
 		235: 1575909552, // 5dee78b0
 		234: 1575909552, // 5dee78b0
@@ -149737,6 +151625,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_saveMusic: {
+		237: -1301859671, // b26732a9
 		236: -1301859671, // b26732a9
 		235: -1301859671, // b26732a9
 		234: -1301859671, // b26732a9
@@ -149764,6 +151653,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getSavedMusicIds: {
+		237: -526557265, // e09d5faf
 		236: -526557265, // e09d5faf
 		235: -526557265, // e09d5faf
 		234: -526557265, // e09d5faf
@@ -149791,6 +151681,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getUniqueGiftChatThemes: {
+		237: -466818615, // e42ce9c9
 		236: -466818615, // e42ce9c9
 		235: -466818615, // e42ce9c9
 		234: -466818615, // e42ce9c9
@@ -149817,6 +151708,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_initPasskeyRegistration: {
+		237: 1117079528, // 429547e8
 		236: 1117079528, // 429547e8
 		235: 1117079528, // 429547e8
 		234: 1117079528, // 429547e8
@@ -149838,6 +151730,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_registerPasskey: {
+		237: 1437867990, // 55b41fd6
 		236: 1437867990, // 55b41fd6
 		235: 1437867990, // 55b41fd6
 		234: 1437867990, // 55b41fd6
@@ -149859,6 +151752,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getPasskeys: {
+		237: -367063982, // ea1f0c52
 		236: -367063982, // ea1f0c52
 		235: -367063982, // ea1f0c52
 		234: -367063982, // ea1f0c52
@@ -149880,6 +151774,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_deletePasskey: {
+		237: -172665281, // f5b5563f
 		236: -172665281, // f5b5563f
 		235: -172665281, // f5b5563f
 		234: -172665281, // f5b5563f
@@ -149901,6 +151796,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_confirmBotConnection: {
+		237: 1743593320, // 67ed1f68
 		236: 1743593320, // 67ed1f68
 		235: 1743593320, // 67ed1f68
 		234: 1743593320, // 67ed1f68
@@ -149915,6 +151811,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_getWebBrowserSettings: {
+		237: 1449482088, // 56655768
 		236: 1449482088, // 56655768
 		235: 1449482088, // 56655768
 		234: 1449482088, // 56655768
@@ -149929,6 +151826,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_updateWebBrowserSettings: {
+		237: -1696627970, // 9adf82fe
 		236: -1696627970, // 9adf82fe
 		235: -1696627970, // 9adf82fe
 		234: -1696627970, // 9adf82fe
@@ -149943,6 +151841,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_toggleWebBrowserSettingsException60ED4229: {
+		237: 1626161705, // 60ed4229
 		236: 1626161705, // 60ed4229
 		235: 1626161705, // 60ed4229
 		234: 1626161705, // 60ed4229
@@ -149956,6 +151855,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_account_deleteWebBrowserSettingsExceptions: {
+		237: -2036304291, // 86a0765d
 		236: -2036304291, // 86a0765d
 		235: -2036304291, // 86a0765d
 		234: -2036304291, // 86a0765d
@@ -149970,6 +151870,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_getUsers: {
+		237: 227648840, // 0d91a548
 		236: 227648840, // 0d91a548
 		235: 227648840, // 0d91a548
 		234: 227648840, // 0d91a548
@@ -150071,6 +151972,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_getFullUser: {
+		237: -1240508136, // b60f5918
 		236: -1240508136, // b60f5918
 		235: -1240508136, // b60f5918
 		234: -1240508136, // b60f5918
@@ -150172,6 +152074,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_setSecureValueErrors: {
+		237: -1865902923, // 90c894b5
 		236: -1865902923, // 90c894b5
 		235: -1865902923, // 90c894b5
 		234: -1865902923, // 90c894b5
@@ -150273,6 +152176,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_getRequirementsToContact: {
+		237: -660962397, // d89a83a3
 		236: -660962397, // d89a83a3
 		235: -660962397, // d89a83a3
 		234: -660962397, // d89a83a3
@@ -150313,6 +152217,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_getSavedMusic: {
+		237: 2022539235, // 788d7fe3
 		236: 2022539235, // 788d7fe3
 		235: 2022539235, // 788d7fe3
 		234: 2022539235, // 788d7fe3
@@ -150340,6 +152245,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_getSavedMusicByID: {
+		237: 1970513129, // 7573a4e9
 		236: 1970513129, // 7573a4e9
 		235: 1970513129, // 7573a4e9
 		234: 1970513129, // 7573a4e9
@@ -150367,6 +152273,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_users_suggestBirthday: {
+		237: -61656206, // fc533372
 		236: -61656206, // fc533372
 		235: -61656206, // fc533372
 		234: -61656206, // fc533372
@@ -150391,6 +152298,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getContactIDs: {
+		237: 2061264541, // 7adc669d
 		236: 2061264541, // 7adc669d
 		235: 2061264541, // 7adc669d
 		234: 2061264541, // 7adc669d
@@ -150492,6 +152400,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getStatuses: {
+		237: -995929106, // c4a353ee
 		236: -995929106, // c4a353ee
 		235: -995929106, // c4a353ee
 		234: -995929106, // c4a353ee
@@ -150593,6 +152502,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getContacts: {
+		237: 1574346258, // 5dd69e12
 		236: 1574346258, // 5dd69e12
 		235: 1574346258, // 5dd69e12
 		234: 1574346258, // 5dd69e12
@@ -150694,6 +152604,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_importContacts: {
+		237: 746589157, // 2c800be5
 		236: 746589157, // 2c800be5
 		235: 746589157, // 2c800be5
 		234: 746589157, // 2c800be5
@@ -150795,6 +152706,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_deleteContacts: {
+		237: 157945344, // 096a0e00
 		236: 157945344, // 096a0e00
 		235: 157945344, // 096a0e00
 		234: 157945344, // 096a0e00
@@ -150896,6 +152808,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_deleteByPhones: {
+		237: 269745566, // 1013fd9e
 		236: 269745566, // 1013fd9e
 		235: 269745566, // 1013fd9e
 		234: 269745566, // 1013fd9e
@@ -150997,6 +152910,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_block: {
+		237: 774801204,  // 2e2e8734
 		236: 774801204,  // 2e2e8734
 		235: 774801204,  // 2e2e8734
 		234: 774801204,  // 2e2e8734
@@ -151098,6 +153012,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_unblock: {
+		237: -1252994264, // b550d328
 		236: -1252994264, // b550d328
 		235: -1252994264, // b550d328
 		234: -1252994264, // b550d328
@@ -151199,6 +153114,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getBlocked: {
+		237: -1702457472, // 9a868f80
 		236: -1702457472, // 9a868f80
 		235: -1702457472, // 9a868f80
 		234: -1702457472, // 9a868f80
@@ -151300,6 +153216,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_search: {
+		237: 99978511,  // 05f58d0f
 		236: 99978511,  // 05f58d0f
 		235: 99978511,  // 05f58d0f
 		234: 99978511,  // 05f58d0f
@@ -151401,6 +153318,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_resolveUsername: {
+		237: 1918565308, // 725afbbc
 		236: 1918565308, // 725afbbc
 		235: 1918565308, // 725afbbc
 		234: 1918565308, // 725afbbc
@@ -151502,6 +153420,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getTopPeers: {
+		237: -1758168906, // 973478b6
 		236: -1758168906, // 973478b6
 		235: -1758168906, // 973478b6
 		234: -1758168906, // 973478b6
@@ -151603,6 +153522,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_resetTopPeerRating: {
+		237: 451113900, // 1ae373ac
 		236: 451113900, // 1ae373ac
 		235: 451113900, // 1ae373ac
 		234: 451113900, // 1ae373ac
@@ -151704,6 +153624,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_resetSaved: {
+		237: -2020263951, // 879537f1
 		236: -2020263951, // 879537f1
 		235: -2020263951, // 879537f1
 		234: -2020263951, // 879537f1
@@ -151805,6 +153726,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getSaved: {
+		237: -2098076769, // 82f1e39f
 		236: -2098076769, // 82f1e39f
 		235: -2098076769, // 82f1e39f
 		234: -2098076769, // 82f1e39f
@@ -151906,6 +153828,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_toggleTopPeers: {
+		237: -2062238246, // 8514bdda
 		236: -2062238246, // 8514bdda
 		235: -2062238246, // 8514bdda
 		234: -2062238246, // 8514bdda
@@ -152007,6 +153930,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_addContact: {
+		237: -642109868, // d9ba2e54
 		236: -642109868, // d9ba2e54
 		235: -642109868, // d9ba2e54
 		234: -642109868, // d9ba2e54
@@ -152108,6 +154032,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_acceptContact: {
+		237: -130964977, // f831a20f
 		236: -130964977, // f831a20f
 		235: -130964977, // f831a20f
 		234: -130964977, // f831a20f
@@ -152209,6 +154134,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getLocated: {
+		237: -750207932, // d348bc44
 		236: -750207932, // d348bc44
 		235: -750207932, // d348bc44
 		234: -750207932, // d348bc44
@@ -152310,6 +154236,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_blockFromReplies: {
+		237: 698914348, // 29a8962c
 		236: 698914348, // 29a8962c
 		235: 698914348, // 29a8962c
 		234: 698914348, // 29a8962c
@@ -152411,6 +154338,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_resolvePhone: {
+		237: -1963375804, // 8af94344
 		236: -1963375804, // 8af94344
 		235: -1963375804, // 8af94344
 		234: -1963375804, // 8af94344
@@ -152512,6 +154440,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_exportContactToken: {
+		237: -127582169, // f8654027
 		236: -127582169, // f8654027
 		235: -127582169, // f8654027
 		234: -127582169, // f8654027
@@ -152602,6 +154531,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_importContactToken: {
+		237: 318789512, // 13005788
 		236: 318789512, // 13005788
 		235: 318789512, // 13005788
 		234: 318789512, // 13005788
@@ -152692,6 +154622,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_editCloseFriends: {
+		237: -1167653392, // ba6705f0
 		236: -1167653392, // ba6705f0
 		235: -1167653392, // ba6705f0
 		234: -1167653392, // ba6705f0
@@ -152772,6 +154703,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_setBlocked: {
+		237: -1798939530, // 94c65c76
 		236: -1798939530, // 94c65c76
 		235: -1798939530, // 94c65c76
 		234: -1798939530, // 94c65c76
@@ -152851,6 +154783,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getBirthdays: {
+		237: -621959068, // daeda864
 		236: -621959068, // daeda864
 		235: -621959068, // daeda864
 		234: -621959068, // daeda864
@@ -152914,6 +154847,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_getSponsoredPeers: {
+		237: -1228356717, // b6c8c393
 		236: -1228356717, // b6c8c393
 		235: -1228356717, // b6c8c393
 		234: -1228356717, // b6c8c393
@@ -152953,6 +154887,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_contacts_updateContactNote: {
+		237: 329212923, // 139f63fb
 		236: 329212923, // 139f63fb
 		235: 329212923, // 139f63fb
 		234: 329212923, // 139f63fb
@@ -152977,6 +154912,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getMessages: {
+		237: 1673946374, // 63c66506
 		236: 1673946374, // 63c66506
 		235: 1673946374, // 63c66506
 		234: 1673946374, // 63c66506
@@ -153079,6 +155015,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getDialogs: {
+		237: -1594569905, // a0f4cb4f
 		236: -1594569905, // a0f4cb4f
 		235: -1594569905, // a0f4cb4f
 		234: -1594569905, // a0f4cb4f
@@ -153180,6 +155117,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getHistory: {
+		237: 1143203525, // 4423e6c5
 		236: 1143203525, // 4423e6c5
 		235: 1143203525, // 4423e6c5
 		234: 1143203525, // 4423e6c5
@@ -153281,6 +155219,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_search: {
+		237: 703497338,   // 29ee847a
 		236: 703497338,   // 29ee847a
 		235: 703497338,   // 29ee847a
 		234: 703497338,   // 29ee847a
@@ -153382,6 +155321,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readHistory: {
+		237: 238054714, // 0e306d3a
 		236: 238054714, // 0e306d3a
 		235: 238054714, // 0e306d3a
 		234: 238054714, // 0e306d3a
@@ -153483,6 +155423,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteHistory: {
+		237: -1332768214, // b08f922a
 		236: -1332768214, // b08f922a
 		235: -1332768214, // b08f922a
 		234: -1332768214, // b08f922a
@@ -153584,6 +155525,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteMessages: {
+		237: -443640366, // e58e95d2
 		236: -443640366, // e58e95d2
 		235: -443640366, // e58e95d2
 		234: -443640366, // e58e95d2
@@ -153685,6 +155627,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_receivedMessages: {
+		237: 94983360, // 05a954c0
 		236: 94983360, // 05a954c0
 		235: 94983360, // 05a954c0
 		234: 94983360, // 05a954c0
@@ -153786,6 +155729,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setTyping: {
+		237: 1486110434, // 58943ee2
 		236: 1486110434, // 58943ee2
 		235: 1486110434, // 58943ee2
 		234: 1486110434, // 58943ee2
@@ -153887,6 +155831,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendMessage: {
+		237: -17526942,   // fef48f62
 		236: -17526942,   // fef48f62
 		235: -17526942,   // fef48f62
 		234: -17526942,   // fef48f62
@@ -153988,6 +155933,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendMedia: {
+		237: 53536639,    // 0330e77f
 		236: 53536639,    // 0330e77f
 		235: 53536639,    // 0330e77f
 		234: 53536639,    // 0330e77f
@@ -154089,6 +156035,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_forwardMessages: {
+		237: 326126204,   // 13704a7c
 		236: 326126204,   // 13704a7c
 		235: 326126204,   // 13704a7c
 		234: 326126204,   // 13704a7c
@@ -154190,6 +156137,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reportSpam: {
+		237: -820669733, // cf1592db
 		236: -820669733, // cf1592db
 		235: -820669733, // cf1592db
 		234: -820669733, // cf1592db
@@ -154291,6 +156239,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPeerSettings: {
+		237: -270948702, // efd9a6a2
 		236: -270948702, // efd9a6a2
 		235: -270948702, // efd9a6a2
 		234: -270948702, // efd9a6a2
@@ -154392,6 +156341,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reportFC78AF9B: {
+		237: -59199589, // fc78af9b
 		236: -59199589, // fc78af9b
 		235: -59199589, // fc78af9b
 		234: -59199589, // fc78af9b
@@ -154443,6 +156393,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getChats: {
+		237: 1240027791, // 49e9528f
 		236: 1240027791, // 49e9528f
 		235: 1240027791, // 49e9528f
 		234: 1240027791, // 49e9528f
@@ -154544,6 +156495,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getFullChat: {
+		237: -1364194508, // aeb00b34
 		236: -1364194508, // aeb00b34
 		235: -1364194508, // aeb00b34
 		234: -1364194508, // aeb00b34
@@ -154645,6 +156597,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editChatTitle: {
+		237: 1937260541, // 73783ffd
 		236: 1937260541, // 73783ffd
 		235: 1937260541, // 73783ffd
 		234: 1937260541, // 73783ffd
@@ -154746,6 +156699,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editChatPhoto: {
+		237: 903730804, // 35ddd674
 		236: 903730804, // 35ddd674
 		235: 903730804, // 35ddd674
 		234: 903730804, // 35ddd674
@@ -154847,6 +156801,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_addChatUserCBC6D107: {
+		237: -876162809, // cbc6d107
 		236: -876162809, // cbc6d107
 		235: -876162809, // cbc6d107
 		234: -876162809, // cbc6d107
@@ -154910,6 +156865,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteChatUser: {
+		237: -1575461717, // a2185cab
 		236: -1575461717, // a2185cab
 		235: -1575461717, // a2185cab
 		234: -1575461717, // a2185cab
@@ -155011,6 +156967,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_createChat92CEDDD4: {
+		237: -1831936556, // 92ceddd4
 		236: -1831936556, // 92ceddd4
 		235: -1831936556, // 92ceddd4
 		234: -1831936556, // 92ceddd4
@@ -155074,6 +157031,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getDhConfig: {
+		237: 651135312, // 26cf8950
 		236: 651135312, // 26cf8950
 		235: 651135312, // 26cf8950
 		234: 651135312, // 26cf8950
@@ -155175,6 +157133,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_requestEncryption: {
+		237: -162681021, // f64daf43
 		236: -162681021, // f64daf43
 		235: -162681021, // f64daf43
 		234: -162681021, // f64daf43
@@ -155276,6 +157235,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_acceptEncryption: {
+		237: 1035731989, // 3dbc0415
 		236: 1035731989, // 3dbc0415
 		235: 1035731989, // 3dbc0415
 		234: 1035731989, // 3dbc0415
@@ -155377,6 +157337,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_discardEncryption: {
+		237: -208425312, // f393aea0
 		236: -208425312, // f393aea0
 		235: -208425312, // f393aea0
 		234: -208425312, // f393aea0
@@ -155478,6 +157439,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setEncryptedTyping: {
+		237: 2031374829, // 791451ed
 		236: 2031374829, // 791451ed
 		235: 2031374829, // 791451ed
 		234: 2031374829, // 791451ed
@@ -155579,6 +157541,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readEncryptedHistory: {
+		237: 2135648522, // 7f4b690a
 		236: 2135648522, // 7f4b690a
 		235: 2135648522, // 7f4b690a
 		234: 2135648522, // 7f4b690a
@@ -155680,6 +157643,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendEncrypted: {
+		237: 1157265941, // 44fa7a15
 		236: 1157265941, // 44fa7a15
 		235: 1157265941, // 44fa7a15
 		234: 1157265941, // 44fa7a15
@@ -155781,6 +157745,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendEncryptedFile: {
+		237: 1431914525, // 5559481d
 		236: 1431914525, // 5559481d
 		235: 1431914525, // 5559481d
 		234: 1431914525, // 5559481d
@@ -155882,6 +157847,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendEncryptedService: {
+		237: 852769188, // 32d439a4
 		236: 852769188, // 32d439a4
 		235: 852769188, // 32d439a4
 		234: 852769188, // 32d439a4
@@ -155983,6 +157949,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_receivedQueue: {
+		237: 1436924774, // 55a5bb66
 		236: 1436924774, // 55a5bb66
 		235: 1436924774, // 55a5bb66
 		234: 1436924774, // 55a5bb66
@@ -156084,6 +158051,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reportEncryptedSpam: {
+		237: 1259113487, // 4b0c8c0f
 		236: 1259113487, // 4b0c8c0f
 		235: 1259113487, // 4b0c8c0f
 		234: 1259113487, // 4b0c8c0f
@@ -156185,6 +158153,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readMessageContents: {
+		237: 916930423, // 36a73f77
 		236: 916930423, // 36a73f77
 		235: 916930423, // 36a73f77
 		234: 916930423, // 36a73f77
@@ -156286,6 +158255,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getStickers: {
+		237: -710552671, // d5a5d3a1
 		236: -710552671, // d5a5d3a1
 		235: -710552671, // d5a5d3a1
 		234: -710552671, // d5a5d3a1
@@ -156387,6 +158357,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getAllStickers: {
+		237: -1197432408, // b8a0a1a8
 		236: -1197432408, // b8a0a1a8
 		235: -1197432408, // b8a0a1a8
 		234: -1197432408, // b8a0a1a8
@@ -156488,6 +158459,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getWebPagePreview570D6F6F: {
+		237: 1460498287, // 570d6f6f
 		236: 1460498287, // 570d6f6f
 		235: 1460498287, // 570d6f6f
 		234: 1460498287, // 570d6f6f
@@ -156531,6 +158503,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_exportChatInvite: {
+		237: -1537876336, // a455de90
 		236: -1537876336, // a455de90
 		235: -1537876336, // a455de90
 		234: -1537876336, // a455de90
@@ -156632,6 +158605,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_checkChatInvite: {
+		237: 1051570619, // 3eadb1bb
 		236: 1051570619, // 3eadb1bb
 		235: 1051570619, // 3eadb1bb
 		234: 1051570619, // 3eadb1bb
@@ -156733,6 +158707,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_importChatInviteDE91436E: {
+		237: -560905362, // de91436e
 		236: -560905362, // de91436e
 		235: -560905362, // de91436e
 		234: -560905362, // de91436e
@@ -156747,6 +158722,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getStickerSet: {
+		237: -928977804, // c8a0ec74
 		236: -928977804, // c8a0ec74
 		235: -928977804, // c8a0ec74
 		234: -928977804, // c8a0ec74
@@ -156849,6 +158825,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_installStickerSet: {
+		237: -946871200, // c78fe460
 		236: -946871200, // c78fe460
 		235: -946871200, // c78fe460
 		234: -946871200, // c78fe460
@@ -156950,6 +158927,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_uninstallStickerSet: {
+		237: -110209570, // f96e55de
 		236: -110209570, // f96e55de
 		235: -110209570, // f96e55de
 		234: -110209570, // f96e55de
@@ -157051,6 +159029,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_startBot: {
+		237: -421563528, // e6df7378
 		236: -421563528, // e6df7378
 		235: -421563528, // e6df7378
 		234: -421563528, // e6df7378
@@ -157152,6 +159131,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getMessagesViews: {
+		237: 1468322785, // 5784d3e1
 		236: 1468322785, // 5784d3e1
 		235: 1468322785, // 5784d3e1
 		234: 1468322785, // 5784d3e1
@@ -157253,6 +159233,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editChatAdmin: {
+		237: -1470377534, // a85bd1c2
 		236: -1470377534, // a85bd1c2
 		235: -1470377534, // a85bd1c2
 		234: -1470377534, // a85bd1c2
@@ -157354,6 +159335,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_migrateChat: {
+		237: -1568189671, // a2875319
 		236: -1568189671, // a2875319
 		235: -1568189671, // a2875319
 		234: -1568189671, // a2875319
@@ -157455,6 +159437,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchGlobal: {
+		237: 1629922364, // 6126a43c
 		236: 1629922364, // 6126a43c
 		235: 1629922364, // 6126a43c
 		234: 1629922364, // 6126a43c
@@ -157556,6 +159539,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reorderStickerSets: {
+		237: 2016638777, // 78337739
 		236: 2016638777, // 78337739
 		235: 2016638777, // 78337739
 		234: 2016638777, // 78337739
@@ -157657,6 +159641,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getDocumentByHash: {
+		237: -1309538785, // b1f2061f
 		236: -1309538785, // b1f2061f
 		235: -1309538785, // b1f2061f
 		234: -1309538785, // b1f2061f
@@ -157758,6 +159743,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSavedGifs: {
+		237: 1559270965, // 5cf09635
 		236: 1559270965, // 5cf09635
 		235: 1559270965, // 5cf09635
 		234: 1559270965, // 5cf09635
@@ -157859,6 +159845,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_saveGif: {
+		237: 846868683, // 327a30cb
 		236: 846868683, // 327a30cb
 		235: 846868683, // 327a30cb
 		234: 846868683, // 327a30cb
@@ -157960,6 +159947,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getInlineBotResults: {
+		237: 1364105629, // 514e999d
 		236: 1364105629, // 514e999d
 		235: 1364105629, // 514e999d
 		234: 1364105629, // 514e999d
@@ -158061,6 +160049,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setInlineBotResults: {
+		237: -1156406247, // bb12a419
 		236: -1156406247, // bb12a419
 		235: -1156406247, // bb12a419
 		234: -1156406247, // bb12a419
@@ -158162,6 +160151,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendInlineBotResult: {
+		237: -1060145594, // c0cf7646
 		236: -1060145594, // c0cf7646
 		235: -1060145594, // c0cf7646
 		234: -1060145594, // c0cf7646
@@ -158263,6 +160253,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getMessageEditData: {
+		237: -39416522, // fda68d36
 		236: -39416522, // fda68d36
 		235: -39416522, // fda68d36
 		234: -39416522, // fda68d36
@@ -158364,6 +160355,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editMessage: {
+		237: -1324947860, // b106e66c
 		236: -1324947860, // b106e66c
 		235: -1324947860, // b106e66c
 		234: -1324947860, // b106e66c
@@ -158465,6 +160457,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editInlineBotMessage: {
+		237: -1541162159, // a423bb51
 		236: -1541162159, // a423bb51
 		235: -1541162159, // a423bb51
 		234: -1541162159, // a423bb51
@@ -158566,6 +160559,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getBotCallbackAnswer: {
+		237: -1824339449, // 9342ca07
 		236: -1824339449, // 9342ca07
 		235: -1824339449, // 9342ca07
 		234: -1824339449, // 9342ca07
@@ -158667,6 +160661,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setBotCallbackAnswer: {
+		237: -712043766, // d58f130a
 		236: -712043766, // d58f130a
 		235: -712043766, // d58f130a
 		234: -712043766, // d58f130a
@@ -158768,6 +160763,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPeerDialogs: {
+		237: -462373635, // e470bcfd
 		236: -462373635, // e470bcfd
 		235: -462373635, // e470bcfd
 		234: -462373635, // e470bcfd
@@ -158869,6 +160865,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_saveDraft: {
+		237: -1391484580, // ad0fa15c
 		236: -1391484580, // ad0fa15c
 		235: -1391484580, // ad0fa15c
 		234: -1391484580, // ad0fa15c
@@ -158970,6 +160967,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getAllDrafts: {
+		237: 1782549861, // 6a3f8d65
 		236: 1782549861, // 6a3f8d65
 		235: 1782549861, // 6a3f8d65
 		234: 1782549861, // 6a3f8d65
@@ -159071,6 +161069,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getFeaturedStickers: {
+		237: 1685588756, // 64780b14
 		236: 1685588756, // 64780b14
 		235: 1685588756, // 64780b14
 		234: 1685588756, // 64780b14
@@ -159172,6 +161171,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readFeaturedStickers: {
+		237: 1527873830, // 5b118126
 		236: 1527873830, // 5b118126
 		235: 1527873830, // 5b118126
 		234: 1527873830, // 5b118126
@@ -159273,6 +161273,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getRecentStickers: {
+		237: -1649852357, // 9da9403b
 		236: -1649852357, // 9da9403b
 		235: -1649852357, // 9da9403b
 		234: -1649852357, // 9da9403b
@@ -159374,6 +161375,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_saveRecentSticker: {
+		237: 958863608, // 392718f8
 		236: 958863608, // 392718f8
 		235: 958863608, // 392718f8
 		234: 958863608, // 392718f8
@@ -159475,6 +161477,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_clearRecentStickers: {
+		237: -1986437075, // 8999602d
 		236: -1986437075, // 8999602d
 		235: -1986437075, // 8999602d
 		234: -1986437075, // 8999602d
@@ -159576,6 +161579,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getArchivedStickers: {
+		237: 1475442322, // 57f17692
 		236: 1475442322, // 57f17692
 		235: 1475442322, // 57f17692
 		234: 1475442322, // 57f17692
@@ -159677,6 +161681,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getMaskStickers: {
+		237: 1678738104, // 640f82b8
 		236: 1678738104, // 640f82b8
 		235: 1678738104, // 640f82b8
 		234: 1678738104, // 640f82b8
@@ -159778,6 +161783,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getAttachedStickers: {
+		237: -866424884, // cc5b67cc
 		236: -866424884, // cc5b67cc
 		235: -866424884, // cc5b67cc
 		234: -866424884, // cc5b67cc
@@ -159879,6 +161885,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setGameScore: {
+		237: -1896289088, // 8ef8ecc0
 		236: -1896289088, // 8ef8ecc0
 		235: -1896289088, // 8ef8ecc0
 		234: -1896289088, // 8ef8ecc0
@@ -159980,6 +161987,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setInlineGameScore: {
+		237: 363700068, // 15ad9f64
 		236: 363700068, // 15ad9f64
 		235: 363700068, // 15ad9f64
 		234: 363700068, // 15ad9f64
@@ -160081,6 +162089,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getGameHighScores: {
+		237: -400399203, // e822649d
 		236: -400399203, // e822649d
 		235: -400399203, // e822649d
 		234: -400399203, // e822649d
@@ -160182,6 +162191,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getInlineGameHighScores: {
+		237: 258170395, // 0f635e1b
 		236: 258170395, // 0f635e1b
 		235: 258170395, // 0f635e1b
 		234: 258170395, // 0f635e1b
@@ -160283,6 +162293,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getCommonChats: {
+		237: -468934396, // e40ca104
 		236: -468934396, // e40ca104
 		235: -468934396, // e40ca104
 		234: -468934396, // e40ca104
@@ -160384,6 +162395,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getWebPage8D9692A3: {
+		237: -1919511901, // 8d9692a3
 		236: -1919511901, // 8d9692a3
 		235: -1919511901, // 8d9692a3
 		234: -1919511901, // 8d9692a3
@@ -160459,6 +162471,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_toggleDialogPin: {
+		237: -1489903017, // a731e257
 		236: -1489903017, // a731e257
 		235: -1489903017, // a731e257
 		234: -1489903017, // a731e257
@@ -160560,6 +162573,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reorderPinnedDialogs: {
+		237: 991616823, // 3b1adf37
 		236: 991616823, // 3b1adf37
 		235: 991616823, // 3b1adf37
 		234: 991616823, // 3b1adf37
@@ -160661,6 +162675,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPinnedDialogs: {
+		237: -692498958, // d6b94df2
 		236: -692498958, // d6b94df2
 		235: -692498958, // d6b94df2
 		234: -692498958, // d6b94df2
@@ -160762,6 +162777,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setBotShippingResults: {
+		237: -436833542, // e5f672fa
 		236: -436833542, // e5f672fa
 		235: -436833542, // e5f672fa
 		234: -436833542, // e5f672fa
@@ -160863,6 +162879,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setBotPrecheckoutResults: {
+		237: 163765653, // 09c2dd95
 		236: 163765653, // 09c2dd95
 		235: 163765653, // 09c2dd95
 		234: 163765653, // 09c2dd95
@@ -160964,6 +162981,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_uploadMedia: {
+		237: 345405816,  // 14967978
 		236: 345405816,  // 14967978
 		235: 345405816,  // 14967978
 		234: 345405816,  // 14967978
@@ -161065,6 +163083,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendScreenshotNotification: {
+		237: -1589618665, // a1405817
 		236: -1589618665, // a1405817
 		235: -1589618665, // a1405817
 		234: -1589618665, // a1405817
@@ -161166,6 +163185,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getFavedStickers: {
+		237: 82946729, // 04f1aaa9
 		236: 82946729, // 04f1aaa9
 		235: 82946729, // 04f1aaa9
 		234: 82946729, // 04f1aaa9
@@ -161267,6 +163287,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_faveSticker: {
+		237: -1174420133, // b9ffc55b
 		236: -1174420133, // b9ffc55b
 		235: -1174420133, // b9ffc55b
 		234: -1174420133, // b9ffc55b
@@ -161368,6 +163389,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getUnreadMentions: {
+		237: -251140208, // f107e790
 		236: -251140208, // f107e790
 		235: -251140208, // f107e790
 		234: -251140208, // f107e790
@@ -161469,6 +163491,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readMentions: {
+		237: 921026381, // 36e5bf4d
 		236: 921026381, // 36e5bf4d
 		235: 921026381, // 36e5bf4d
 		234: 921026381, // 36e5bf4d
@@ -161570,6 +163593,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getRecentLocations: {
+		237: 1881817312, // 702a40e0
 		236: 1881817312, // 702a40e0
 		235: 1881817312, // 702a40e0
 		234: 1881817312, // 702a40e0
@@ -161671,6 +163695,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendMultiMedia: {
+		237: 469278068,   // 1bf89d74
 		236: 469278068,   // 1bf89d74
 		235: 469278068,   // 1bf89d74
 		234: 469278068,   // 1bf89d74
@@ -161772,6 +163797,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_uploadEncryptedFile: {
+		237: 1347929239, // 5057c497
 		236: 1347929239, // 5057c497
 		235: 1347929239, // 5057c497
 		234: 1347929239, // 5057c497
@@ -161873,6 +163899,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchStickerSets: {
+		237: 896555914, // 35705b8a
 		236: 896555914, // 35705b8a
 		235: 896555914, // 35705b8a
 		234: 896555914, // 35705b8a
@@ -161974,6 +164001,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSplitRanges: {
+		237: 486505992, // 1cff7e08
 		236: 486505992, // 1cff7e08
 		235: 486505992, // 1cff7e08
 		234: 486505992, // 1cff7e08
@@ -162075,6 +164103,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_markDialogUnread: {
+		237: -1940912392, // 8c5006f8
 		236: -1940912392, // 8c5006f8
 		235: -1940912392, // 8c5006f8
 		234: -1940912392, // 8c5006f8
@@ -162176,6 +164205,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getDialogUnreadMarks: {
+		237: 555754018, // 21202222
 		236: 555754018, // 21202222
 		235: 555754018, // 21202222
 		234: 555754018, // 21202222
@@ -162277,6 +164307,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_clearAllDrafts: {
+		237: 2119757468, // 7e58ee9c
 		236: 2119757468, // 7e58ee9c
 		235: 2119757468, // 7e58ee9c
 		234: 2119757468, // 7e58ee9c
@@ -162378,6 +164409,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_updatePinnedMessage: {
+		237: -760547348, // d2aaf7ec
 		236: -760547348, // d2aaf7ec
 		235: -760547348, // d2aaf7ec
 		234: -760547348, // d2aaf7ec
@@ -162479,6 +164511,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendVote: {
+		237: 283795844, // 10ea6184
 		236: 283795844, // 10ea6184
 		235: 283795844, // 10ea6184
 		234: 283795844, // 10ea6184
@@ -162580,6 +164613,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPollResults: {
+		237: -308026565, // eda3e33b
 		236: -308026565, // eda3e33b
 		235: -308026565, // eda3e33b
 		234: -308026565, // eda3e33b
@@ -162681,6 +164715,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getOnlines: {
+		237: 1848369232, // 6e2be050
 		236: 1848369232, // 6e2be050
 		235: 1848369232, // 6e2be050
 		234: 1848369232, // 6e2be050
@@ -162782,6 +164817,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editChatAbout: {
+		237: -554301545, // def60797
 		236: -554301545, // def60797
 		235: -554301545, // def60797
 		234: -554301545, // def60797
@@ -162883,6 +164919,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editChatDefaultBannedRights: {
+		237: -1517917375, // a5866b41
 		236: -1517917375, // a5866b41
 		235: -1517917375, // a5866b41
 		234: -1517917375, // a5866b41
@@ -162984,6 +165021,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiKeywords: {
+		237: 899735650, // 35a0e062
 		236: 899735650, // 35a0e062
 		235: 899735650, // 35a0e062
 		234: 899735650, // 35a0e062
@@ -163085,6 +165123,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiKeywordsDifference: {
+		237: 352892591, // 1508b6af
 		236: 352892591, // 1508b6af
 		235: 352892591, // 1508b6af
 		234: 352892591, // 1508b6af
@@ -163186,6 +165225,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiKeywordsLanguages: {
+		237: 1318675378, // 4e9963b2
 		236: 1318675378, // 4e9963b2
 		235: 1318675378, // 4e9963b2
 		234: 1318675378, // 4e9963b2
@@ -163287,6 +165327,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiURL: {
+		237: -709817306, // d5b10c26
 		236: -709817306, // d5b10c26
 		235: -709817306, // d5b10c26
 		234: -709817306, // d5b10c26
@@ -163388,6 +165429,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSearchCounters: {
+		237: 465367808,  // 1bbcf300
 		236: 465367808,  // 1bbcf300
 		235: 465367808,  // 1bbcf300
 		234: 465367808,  // 1bbcf300
@@ -163489,6 +165531,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_requestUrlAuth: {
+		237: -1991456356, // 894cc99c
 		236: -1991456356, // 894cc99c
 		235: -1991456356, // 894cc99c
 		234: -1991456356, // 894cc99c
@@ -163590,6 +165633,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_acceptUrlAuth: {
+		237: 417156754,   // 18dd4e92
 		236: 417156754,   // 18dd4e92
 		235: 417156754,   // 18dd4e92
 		234: 417156754,   // 18dd4e92
@@ -163691,6 +165735,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_hidePeerSettingsBar: {
+		237: 1336717624, // 4facb138
 		236: 1336717624, // 4facb138
 		235: 1336717624, // 4facb138
 		234: 1336717624, // 4facb138
@@ -163792,6 +165837,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getScheduledHistory: {
+		237: -183077365, // f516760b
 		236: -183077365, // f516760b
 		235: -183077365, // f516760b
 		234: -183077365, // f516760b
@@ -163893,6 +165939,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getScheduledMessages: {
+		237: -1111817116, // bdbb0464
 		236: -1111817116, // bdbb0464
 		235: -1111817116, // bdbb0464
 		234: -1111817116, // bdbb0464
@@ -163994,6 +166041,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendScheduledMessages: {
+		237: -1120369398, // bd38850a
 		236: -1120369398, // bd38850a
 		235: -1120369398, // bd38850a
 		234: -1120369398, // bd38850a
@@ -164095,6 +166143,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteScheduledMessages: {
+		237: 1504586518, // 59ae2b16
 		236: 1504586518, // 59ae2b16
 		235: 1504586518, // 59ae2b16
 		234: 1504586518, // 59ae2b16
@@ -164196,6 +166245,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPollVotes: {
+		237: -1200736242, // b86e380e
 		236: -1200736242, // b86e380e
 		235: -1200736242, // b86e380e
 		234: -1200736242, // b86e380e
@@ -164297,6 +166347,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_toggleStickerSets: {
+		237: -1257951254, // b5052fea
 		236: -1257951254, // b5052fea
 		235: -1257951254, // b5052fea
 		234: -1257951254, // b5052fea
@@ -164398,6 +166449,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getDialogFiltersEFD48C89: {
+		237: -271283063, // efd48c89
 		236: -271283063, // efd48c89
 		235: -271283063, // efd48c89
 		234: -271283063, // efd48c89
@@ -164462,6 +166514,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSuggestedDialogFilters: {
+		237: -1566780372, // a29cd42c
 		236: -1566780372, // a29cd42c
 		235: -1566780372, // a29cd42c
 		234: -1566780372, // a29cd42c
@@ -164563,6 +166616,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_updateDialogFilter: {
+		237: 450142282, // 1ad4a04a
 		236: 450142282, // 1ad4a04a
 		235: 450142282, // 1ad4a04a
 		234: 450142282, // 1ad4a04a
@@ -164664,6 +166718,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_updateDialogFiltersOrder: {
+		237: -983318044, // c563c1e4
 		236: -983318044, // c563c1e4
 		235: -983318044, // c563c1e4
 		234: -983318044, // c563c1e4
@@ -164765,6 +166820,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getOldFeaturedStickers: {
+		237: 2127598753, // 7ed094a1
 		236: 2127598753, // 7ed094a1
 		235: 2127598753, // 7ed094a1
 		234: 2127598753, // 7ed094a1
@@ -164866,6 +166922,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getReplies: {
+		237: 584962828, // 22ddd30c
 		236: 584962828, // 22ddd30c
 		235: 584962828, // 22ddd30c
 		234: 584962828, // 22ddd30c
@@ -164967,6 +167024,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getDiscussionMessage: {
+		237: 1147761405, // 446972fd
 		236: 1147761405, // 446972fd
 		235: 1147761405, // 446972fd
 		234: 1147761405, // 446972fd
@@ -165068,6 +167126,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readDiscussion: {
+		237: -147740172, // f731a9f4
 		236: -147740172, // f731a9f4
 		235: -147740172, // f731a9f4
 		234: -147740172, // f731a9f4
@@ -165169,6 +167228,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_unpinAllMessages: {
+		237: 103667527,  // 062dd747
 		236: 103667527,  // 062dd747
 		235: 103667527,  // 062dd747
 		234: 103667527,  // 062dd747
@@ -165270,6 +167330,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteChat: {
+		237: 1540419152, // 5bd0ee50
 		236: 1540419152, // 5bd0ee50
 		235: 1540419152, // 5bd0ee50
 		234: 1540419152, // 5bd0ee50
@@ -165371,6 +167432,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deletePhoneCallHistory: {
+		237: -104078327, // f9cbe409
 		236: -104078327, // f9cbe409
 		235: -104078327, // f9cbe409
 		234: -104078327, // f9cbe409
@@ -165472,6 +167534,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_checkHistoryImport: {
+		237: 1140726259, // 43fe19f3
 		236: 1140726259, // 43fe19f3
 		235: 1140726259, // 43fe19f3
 		234: 1140726259, // 43fe19f3
@@ -165573,6 +167636,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_initHistoryImport: {
+		237: 873008187, // 34090c3b
 		236: 873008187, // 34090c3b
 		235: 873008187, // 34090c3b
 		234: 873008187, // 34090c3b
@@ -165674,6 +167738,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_uploadImportedMedia: {
+		237: 713433234, // 2a862092
 		236: 713433234, // 2a862092
 		235: 713433234, // 2a862092
 		234: 713433234, // 2a862092
@@ -165775,6 +167840,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_startHistoryImport: {
+		237: -1271008444, // b43df344
 		236: -1271008444, // b43df344
 		235: -1271008444, // b43df344
 		234: -1271008444, // b43df344
@@ -165876,6 +167942,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getExportedChatInvites: {
+		237: -1565154314, // a2b5a3f6
 		236: -1565154314, // a2b5a3f6
 		235: -1565154314, // a2b5a3f6
 		234: -1565154314, // a2b5a3f6
@@ -165977,6 +168044,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getExportedChatInvite: {
+		237: 1937010524, // 73746f5c
 		236: 1937010524, // 73746f5c
 		235: 1937010524, // 73746f5c
 		234: 1937010524, // 73746f5c
@@ -166078,6 +168146,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editExportedChatInvite: {
+		237: -1110823051, // bdca2f75
 		236: -1110823051, // bdca2f75
 		235: -1110823051, // bdca2f75
 		234: -1110823051, // bdca2f75
@@ -166179,6 +168248,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteRevokedExportedChatInvites: {
+		237: 1452833749, // 56987bd5
 		236: 1452833749, // 56987bd5
 		235: 1452833749, // 56987bd5
 		234: 1452833749, // 56987bd5
@@ -166280,6 +168350,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteExportedChatInvite: {
+		237: -731601877, // d464a42b
 		236: -731601877, // d464a42b
 		235: -731601877, // d464a42b
 		234: -731601877, // d464a42b
@@ -166381,6 +168452,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getAdminsWithInvites: {
+		237: 958457583, // 3920e6ef
 		236: 958457583, // 3920e6ef
 		235: 958457583, // 3920e6ef
 		234: 958457583, // 3920e6ef
@@ -166482,6 +168554,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getChatInviteImporters: {
+		237: -553329330, // df04dd4e
 		236: -553329330, // df04dd4e
 		235: -553329330, // df04dd4e
 		234: -553329330, // df04dd4e
@@ -166583,6 +168656,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setHistoryTTL: {
+		237: -1207017500, // b80e5fe4
 		236: -1207017500, // b80e5fe4
 		235: -1207017500, // b80e5fe4
 		234: -1207017500, // b80e5fe4
@@ -166684,6 +168758,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_checkHistoryImportPeer: {
+		237: 1573261059, // 5dc60f03
 		236: 1573261059, // 5dc60f03
 		235: 1573261059, // 5dc60f03
 		234: 1573261059, // 5dc60f03
@@ -166785,6 +168860,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setChatTheme: {
+		237: 135398089,  // 081202c9
 		236: 135398089,  // 081202c9
 		235: 135398089,  // 081202c9
 		234: 135398089,  // 081202c9
@@ -166886,6 +168962,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getMessageReadParticipants31C1C44F: {
+		237: 834782287, // 31c1c44f
 		236: 834782287, // 31c1c44f
 		235: 834782287, // 31c1c44f
 		234: 834782287, // 31c1c44f
@@ -166972,6 +169049,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSearchResultsCalendar: {
+		237: 1789130429, // 6aa3f6bd
 		236: 1789130429, // 6aa3f6bd
 		235: 1789130429, // 6aa3f6bd
 		234: 1789130429, // 6aa3f6bd
@@ -167073,6 +169151,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSearchResultsPositions: {
+		237: -1669386480, // 9c7f2f10
 		236: -1669386480, // 9c7f2f10
 		235: -1669386480, // 9c7f2f10
 		234: -1669386480, // 9c7f2f10
@@ -167174,6 +169253,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_hideChatJoinRequest: {
+		237: 2145904661, // 7fe7e815
 		236: 2145904661, // 7fe7e815
 		235: 2145904661, // 7fe7e815
 		234: 2145904661, // 7fe7e815
@@ -167275,6 +169355,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_hideAllChatJoinRequests: {
+		237: -528091926, // e085f4ea
 		236: -528091926, // e085f4ea
 		235: -528091926, // e085f4ea
 		234: -528091926, // e085f4ea
@@ -167376,6 +169457,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_toggleNoForwards: {
+		237: -1308091851, // b2081a35
 		236: -1308091851, // b2081a35
 		235: -1308091851, // b2081a35
 		234: -1308091851, // b2081a35
@@ -167477,6 +169559,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_saveDefaultSendAs: {
+		237: -855777386, // ccfddf96
 		236: -855777386, // ccfddf96
 		235: -855777386, // ccfddf96
 		234: -855777386, // ccfddf96
@@ -167578,6 +169661,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendReaction: {
+		237: -754091820, // d30d78d4
 		236: -754091820, // d30d78d4
 		235: -754091820, // d30d78d4
 		234: -754091820, // d30d78d4
@@ -167679,6 +169763,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getMessagesReactions: {
+		237: -1950707482, // 8bba90e6
 		236: -1950707482, // 8bba90e6
 		235: -1950707482, // 8bba90e6
 		234: -1950707482, // 8bba90e6
@@ -167780,6 +169865,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getMessageReactionsList: {
+		237: 1176190792, // 461b3f48
 		236: 1176190792, // 461b3f48
 		235: 1176190792, // 461b3f48
 		234: 1176190792, // 461b3f48
@@ -167881,6 +169967,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setChatAvailableReactions: {
+		237: -2041895551, // 864b2581
 		236: -2041895551, // 864b2581
 		235: -2041895551, // 864b2581
 		234: -2041895551, // 864b2581
@@ -167982,6 +170069,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getAvailableReactions: {
+		237: 417243308, // 18dea0ac
 		236: 417243308, // 18dea0ac
 		235: 417243308, // 18dea0ac
 		234: 417243308, // 18dea0ac
@@ -168083,6 +170171,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setDefaultReaction: {
+		237: 1330094102, // 4f47a016
 		236: 1330094102, // 4f47a016
 		235: 1330094102, // 4f47a016
 		234: 1330094102, // 4f47a016
@@ -168184,6 +170273,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_translateText: {
+		237: -1511079099, // a5eec345
 		236: -1511079099, // a5eec345
 		235: -1511079099, // a5eec345
 		234: -1511079099, // a5eec345
@@ -168285,6 +170375,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getUnreadReactions: {
+		237: -1115713364, // bd7f90ac
 		236: -1115713364, // bd7f90ac
 		235: -1115713364, // bd7f90ac
 		234: -1115713364, // bd7f90ac
@@ -168386,6 +170477,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readReactions: {
+		237: -1631301741, // 9ec44f93
 		236: -1631301741, // 9ec44f93
 		235: -1631301741, // 9ec44f93
 		234: -1631301741, // 9ec44f93
@@ -168487,6 +170579,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchSentMedia: {
+		237: 276705696, // 107e31a0
 		236: 276705696, // 107e31a0
 		235: 276705696, // 107e31a0
 		234: 276705696, // 107e31a0
@@ -168588,6 +170681,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getAttachMenuBots: {
+		237: 385663691, // 16fcc2cb
 		236: 385663691, // 16fcc2cb
 		235: 385663691, // 16fcc2cb
 		234: 385663691, // 16fcc2cb
@@ -168688,6 +170782,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getAttachMenuBot: {
+		237: 1998676370, // 77216192
 		236: 1998676370, // 77216192
 		235: 1998676370, // 77216192
 		234: 1998676370, // 77216192
@@ -168788,6 +170883,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_toggleBotInAttachMenu: {
+		237: 1777704297, // 69f59d69
 		236: 1777704297, // 69f59d69
 		235: 1777704297, // 69f59d69
 		234: 1777704297, // 69f59d69
@@ -168888,6 +170984,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_requestWebView: {
+		237: 647873217,   // 269dc2c1
 		236: 647873217,   // 269dc2c1
 		235: 647873217,   // 269dc2c1
 		234: 647873217,   // 269dc2c1
@@ -168988,6 +171085,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_prolongWebView: {
+		237: -1328014717, // b0d81a83
 		236: -1328014717, // b0d81a83
 		235: -1328014717, // b0d81a83
 		234: -1328014717, // b0d81a83
@@ -169088,6 +171186,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_requestSimpleWebView413A3E73: {
+		237: 1094336115, // 413a3e73
 		236: 1094336115, // 413a3e73
 		235: 1094336115, // 413a3e73
 		234: 1094336115, // 413a3e73
@@ -169145,6 +171244,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendWebViewResultMessage: {
+		237: 172168437, // 0a4314f5
 		236: 172168437, // 0a4314f5
 		235: 172168437, // 0a4314f5
 		234: 172168437, // 0a4314f5
@@ -169245,6 +171345,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendWebViewData: {
+		237: -603831608, // dc0242c8
 		236: -603831608, // dc0242c8
 		235: -603831608, // dc0242c8
 		234: -603831608, // dc0242c8
@@ -169345,6 +171446,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_transcribeAudio: {
+		237: 647928393, // 269e9a49
 		236: 647928393, // 269e9a49
 		235: 647928393, // 269e9a49
 		234: 647928393, // 269e9a49
@@ -169442,6 +171544,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_rateTranscribedAudio: {
+		237: 2132608815, // 7f1d072f
 		236: 2132608815, // 7f1d072f
 		235: 2132608815, // 7f1d072f
 		234: 2132608815, // 7f1d072f
@@ -169539,6 +171642,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getCustomEmojiDocuments: {
+		237: -643100844, // d9ab0f54
 		236: -643100844, // d9ab0f54
 		235: -643100844, // d9ab0f54
 		234: -643100844, // d9ab0f54
@@ -169635,6 +171739,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiStickers: {
+		237: -67329649, // fbfca18f
 		236: -67329649, // fbfca18f
 		235: -67329649, // fbfca18f
 		234: -67329649, // fbfca18f
@@ -169731,6 +171836,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getFeaturedEmojiStickers: {
+		237: 248473398, // 0ecf6736
 		236: 248473398, // 0ecf6736
 		235: 248473398, // 0ecf6736
 		234: 248473398, // 0ecf6736
@@ -169827,6 +171933,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reportReaction: {
+		237: 1063567478, // 3f64c076
 		236: 1063567478, // 3f64c076
 		235: 1063567478, // 3f64c076
 		234: 1063567478, // 3f64c076
@@ -169922,6 +172029,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getTopReactions: {
+		237: -1149164102, // bb8125ba
 		236: -1149164102, // bb8125ba
 		235: -1149164102, // bb8125ba
 		234: -1149164102, // bb8125ba
@@ -170017,6 +172125,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getRecentReactions: {
+		237: 960896434, // 39461db2
 		236: 960896434, // 39461db2
 		235: 960896434, // 39461db2
 		234: 960896434, // 39461db2
@@ -170112,6 +172221,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_clearRecentReactions: {
+		237: -1644236876, // 9dfeefb4
 		236: -1644236876, // 9dfeefb4
 		235: -1644236876, // 9dfeefb4
 		234: -1644236876, // 9dfeefb4
@@ -170207,6 +172317,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getExtendedMedia: {
+		237: -2064119788, // 84f80814
 		236: -2064119788, // 84f80814
 		235: -2064119788, // 84f80814
 		234: -2064119788, // 84f80814
@@ -170301,6 +172412,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setDefaultHistoryTTL: {
+		237: -1632299963, // 9eb51445
 		236: -1632299963, // 9eb51445
 		235: -1632299963, // 9eb51445
 		234: -1632299963, // 9eb51445
@@ -170391,6 +172503,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getDefaultHistoryTTL: {
+		237: 1703637384, // 658b7188
 		236: 1703637384, // 658b7188
 		235: 1703637384, // 658b7188
 		234: 1703637384, // 658b7188
@@ -170481,6 +172594,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendBotRequestedPeer: {
+		237: 1818030759,  // 6c5cf2a7
 		236: 1818030759,  // 6c5cf2a7
 		235: 1818030759,  // 6c5cf2a7
 		234: 1818030759,  // 6c5cf2a7
@@ -170569,6 +172683,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiGroups: {
+		237: 1955122779, // 7488ce5b
 		236: 1955122779, // 7488ce5b
 		235: 1955122779, // 7488ce5b
 		234: 1955122779, // 7488ce5b
@@ -170657,6 +172772,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiStatusGroups: {
+		237: 785209037, // 2ecd56cd
 		236: 785209037, // 2ecd56cd
 		235: 785209037, // 2ecd56cd
 		234: 785209037, // 2ecd56cd
@@ -170745,6 +172861,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiProfilePhotoGroups: {
+		237: 564480243, // 21a548f3
 		236: 564480243, // 21a548f3
 		235: 564480243, // 21a548f3
 		234: 564480243, // 21a548f3
@@ -170833,6 +172950,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchCustomEmoji: {
+		237: 739360983, // 2c11c0d7
 		236: 739360983, // 2c11c0d7
 		235: 739360983, // 2c11c0d7
 		234: 739360983, // 2c11c0d7
@@ -170921,6 +173039,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_togglePeerTranslations: {
+		237: -461589127, // e47cb579
 		236: -461589127, // e47cb579
 		235: -461589127, // e47cb579
 		234: -461589127, // e47cb579
@@ -171009,6 +173128,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getBotApp: {
+		237: 889046467, // 34fdc5c3
 		236: 889046467, // 34fdc5c3
 		235: 889046467, // 34fdc5c3
 		234: 889046467, // 34fdc5c3
@@ -171095,6 +173215,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_requestAppWebView53618BCE: {
+		237: 1398901710, // 53618bce
 		236: 1398901710, // 53618bce
 		235: 1398901710, // 53618bce
 		234: 1398901710, // 53618bce
@@ -171152,6 +173273,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setChatWallPaper: {
+		237: -1879389471, // 8ffacae1
 		236: -1879389471, // 8ffacae1
 		235: -1879389471, // 8ffacae1
 		234: -1879389471, // 8ffacae1
@@ -171234,6 +173356,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchEmojiStickerSets: {
+		237: -1833678516, // 92b4494c
 		236: -1833678516, // 92b4494c
 		235: -1833678516, // 92b4494c
 		234: -1833678516, // 92b4494c
@@ -171307,6 +173430,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSavedDialogs: {
+		237: 512883865,  // 1e91fc99
 		236: 512883865,  // 1e91fc99
 		235: 512883865,  // 1e91fc99
 		234: 512883865,  // 1e91fc99
@@ -171377,6 +173501,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSavedHistory: {
+		237: -1718964215, // 998ab009
 		236: -1718964215, // 998ab009
 		235: -1718964215, // 998ab009
 		234: -1718964215, // 998ab009
@@ -171447,6 +173572,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteSavedHistory: {
+		237: 1304758367, // 4dc5085f
 		236: 1304758367, // 4dc5085f
 		235: 1304758367, // 4dc5085f
 		234: 1304758367, // 4dc5085f
@@ -171517,6 +173643,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPinnedSavedDialogs: {
+		237: -700607264, // d63d94e0
 		236: -700607264, // d63d94e0
 		235: -700607264, // d63d94e0
 		234: -700607264, // d63d94e0
@@ -171587,6 +173714,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_toggleSavedDialogPin: {
+		237: -1400783906, // ac81bbde
 		236: -1400783906, // ac81bbde
 		235: -1400783906, // ac81bbde
 		234: -1400783906, // ac81bbde
@@ -171657,6 +173785,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reorderPinnedSavedDialogs: {
+		237: -1955502713, // 8b716587
 		236: -1955502713, // 8b716587
 		235: -1955502713, // 8b716587
 		234: -1955502713, // 8b716587
@@ -171727,6 +173856,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSavedReactionTags: {
+		237: 909631579,  // 3637e05b
 		236: 909631579,  // 3637e05b
 		235: 909631579,  // 3637e05b
 		234: 909631579,  // 3637e05b
@@ -171796,6 +173926,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_updateSavedReactionTag: {
+		237: 1613331948, // 60297dec
 		236: 1613331948, // 60297dec
 		235: 1613331948, // 60297dec
 		234: 1613331948, // 60297dec
@@ -171865,6 +173996,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getDefaultTagReactions: {
+		237: -1107741656, // bdf93428
 		236: -1107741656, // bdf93428
 		235: -1107741656, // bdf93428
 		234: -1107741656, // bdf93428
@@ -171934,6 +174066,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getOutboxReadDate: {
+		237: -1941176739, // 8c4bfe5d
 		236: -1941176739, // 8c4bfe5d
 		235: -1941176739, // 8c4bfe5d
 		234: -1941176739, // 8c4bfe5d
@@ -172002,6 +174135,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getQuickReplies: {
+		237: -729550168, // d483f2a8
 		236: -729550168, // d483f2a8
 		235: -729550168, // d483f2a8
 		234: -729550168, // d483f2a8
@@ -172066,6 +174200,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reorderQuickReplies: {
+		237: 1613961479, // 60331907
 		236: 1613961479, // 60331907
 		235: 1613961479, // 60331907
 		234: 1613961479, // 60331907
@@ -172130,6 +174265,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_checkQuickReplyShortcut: {
+		237: -237962285, // f1d0fbd3
 		236: -237962285, // f1d0fbd3
 		235: -237962285, // f1d0fbd3
 		234: -237962285, // f1d0fbd3
@@ -172194,6 +174330,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editQuickReplyShortcut: {
+		237: 1543519471, // 5c003cef
 		236: 1543519471, // 5c003cef
 		235: 1543519471, // 5c003cef
 		234: 1543519471, // 5c003cef
@@ -172258,6 +174395,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteQuickReplyShortcut: {
+		237: 1019234112, // 3cc04740
 		236: 1019234112, // 3cc04740
 		235: 1019234112, // 3cc04740
 		234: 1019234112, // 3cc04740
@@ -172322,6 +174460,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getQuickReplyMessages: {
+		237: -1801153085, // 94a495c3
 		236: -1801153085, // 94a495c3
 		235: -1801153085, // 94a495c3
 		234: -1801153085, // 94a495c3
@@ -172386,6 +174525,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendQuickReplyMessages: {
+		237: 1819610593, // 6c750de1
 		236: 1819610593, // 6c750de1
 		235: 1819610593, // 6c750de1
 		234: 1819610593, // 6c750de1
@@ -172450,6 +174590,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteQuickReplyMessages: {
+		237: -519706352, // e105e910
 		236: -519706352, // e105e910
 		235: -519706352, // e105e910
 		234: -519706352, // e105e910
@@ -172514,6 +174655,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_toggleDialogFilterTags: {
+		237: -47326647, // fd2dda49
 		236: -47326647, // fd2dda49
 		235: -47326647, // fd2dda49
 		234: -47326647, // fd2dda49
@@ -172578,6 +174720,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getMyStickers: {
+		237: -793386500, // d0b5e1fc
 		236: -793386500, // d0b5e1fc
 		235: -793386500, // d0b5e1fc
 		234: -793386500, // d0b5e1fc
@@ -172641,6 +174784,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiStickerGroups: {
+		237: 500711669, // 1dd840f5
 		236: 500711669, // 1dd840f5
 		235: 500711669, // 1dd840f5
 		234: 500711669, // 1dd840f5
@@ -172702,6 +174846,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getAvailableEffects: {
+		237: -559805895, // dea20a39
 		236: -559805895, // dea20a39
 		235: -559805895, // dea20a39
 		234: -559805895, // dea20a39
@@ -172762,6 +174907,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editFactCheck: {
+		237: 92925557, // 0589ee75
 		236: 92925557, // 0589ee75
 		235: 92925557, // 0589ee75
 		234: 92925557, // 0589ee75
@@ -172821,6 +174967,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteFactCheck: {
+		237: -774204404, // d1da940c
 		236: -774204404, // d1da940c
 		235: -774204404, // d1da940c
 		234: -774204404, // d1da940c
@@ -172880,6 +175027,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getFactCheck: {
+		237: -1177696786, // b9cdc5ee
 		236: -1177696786, // b9cdc5ee
 		235: -1177696786, // b9cdc5ee
 		234: -1177696786, // b9cdc5ee
@@ -172939,6 +175087,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_requestMainWebView: {
+		237: -908059013, // c9e01e7b
 		236: -908059013, // c9e01e7b
 		235: -908059013, // c9e01e7b
 		234: -908059013, // c9e01e7b
@@ -172994,6 +175143,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_sendPaidReaction: {
+		237: 1488702288,  // 58bbcb50
 		236: 1488702288,  // 58bbcb50
 		235: 1488702288,  // 58bbcb50
 		234: 1488702288,  // 58bbcb50
@@ -173048,6 +175198,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_togglePaidReactionPrivacy: {
+		237: 1129874869,  // 435885b5
 		236: 1129874869,  // 435885b5
 		235: 1129874869,  // 435885b5
 		234: 1129874869,  // 435885b5
@@ -173102,6 +175253,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPaidReactionPrivacy: {
+		237: 1193563562, // 472455aa
 		236: 1193563562, // 472455aa
 		235: 1193563562, // 472455aa
 		234: 1193563562, // 472455aa
@@ -173155,6 +175307,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_viewSponsoredMessage: {
+		237: 647902787,  // 269e3643
 		236: 647902787,  // 269e3643
 		235: 647902787,  // 269e3643
 		234: 647902787,  // 269e3643
@@ -173203,6 +175356,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_clickSponsoredMessage: {
+		237: -2110454402, // 8235057e
 		236: -2110454402, // 8235057e
 		235: -2110454402, // 8235057e
 		234: -2110454402, // 8235057e
@@ -173251,6 +175405,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reportSponsoredMessage: {
+		237: 315355332, // 12cbf0c4
 		236: 315355332, // 12cbf0c4
 		235: 315355332, // 12cbf0c4
 		234: 315355332, // 12cbf0c4
@@ -173299,6 +175454,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSponsoredMessages: {
+		237: 1030547536,  // 3d6ce850
 		236: 1030547536,  // 3d6ce850
 		235: 1030547536,  // 3d6ce850
 		234: 1030547536,  // 3d6ce850
@@ -173347,6 +175503,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_savePreparedInlineMessage: {
+		237: -232816849, // f21f7f2f
 		236: -232816849, // f21f7f2f
 		235: -232816849, // f21f7f2f
 		234: -232816849, // f21f7f2f
@@ -173394,6 +175551,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPreparedInlineMessage: {
+		237: -2055291464, // 857ebdb8
 		236: -2055291464, // 857ebdb8
 		235: -2055291464, // 857ebdb8
 		234: -2055291464, // 857ebdb8
@@ -173441,6 +175599,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_searchStickers: {
+		237: 699516522, // 29b1c66a
 		236: 699516522, // 29b1c66a
 		235: 699516522, // 29b1c66a
 		234: 699516522, // 29b1c66a
@@ -173486,6 +175645,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reportMessagesDelivery: {
+		237: 1517122453, // 5a6d7395
 		236: 1517122453, // 5a6d7395
 		235: 1517122453, // 5a6d7395
 		234: 1517122453, // 5a6d7395
@@ -173530,6 +175690,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getSavedDialogsByID: {
+		237: 1869585558, // 6f6f9c96
 		236: 1869585558, // 6f6f9c96
 		235: 1869585558, // 6f6f9c96
 		234: 1869585558, // 6f6f9c96
@@ -173566,6 +175727,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readSavedHistory: {
+		237: -1169540261, // ba4a3b5b
 		236: -1169540261, // ba4a3b5b
 		235: -1169540261, // ba4a3b5b
 		234: -1169540261, // ba4a3b5b
@@ -173602,6 +175764,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_toggleTodoCompleted: {
+		237: -740282076, // d3e03124
 		236: -740282076, // d3e03124
 		235: -740282076, // d3e03124
 		234: -740282076, // d3e03124
@@ -173637,6 +175800,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_appendTodoList: {
+		237: 564531287, // 21a61057
 		236: 564531287, // 21a61057
 		235: 564531287, // 21a61057
 		234: 564531287, // 21a61057
@@ -173672,6 +175836,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_toggleSuggestedPostApproval: {
+		237: -2130229924, // 8107455c
 		236: -2130229924, // 8107455c
 		235: -2130229924, // 8107455c
 		234: -2130229924, // 8107455c
@@ -173706,6 +175871,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getForumTopics: {
+		237: -963894886, // c68c219a
 		236: -963894886, // c68c219a
 		235: -963894886, // c68c219a
 		234: -963894886, // c68c219a
@@ -173730,6 +175896,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getForumTopicsByID: {
+		237: -1358280184, // af0a4a08
 		236: -1358280184, // af0a4a08
 		235: -1358280184, // af0a4a08
 		234: -1358280184, // af0a4a08
@@ -173754,6 +175921,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editForumTopic: {
+		237: -825487052, // cecc1134
 		236: -825487052, // cecc1134
 		235: -825487052, // cecc1134
 		234: -825487052, // cecc1134
@@ -173778,6 +175946,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_updatePinnedForumTopic: {
+		237: 392032849, // 175df251
 		236: 392032849, // 175df251
 		235: 392032849, // 175df251
 		234: 392032849, // 175df251
@@ -173802,6 +175971,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reorderPinnedForumTopics: {
+		237: 242762224, // 0e7841f0
 		236: 242762224, // 0e7841f0
 		235: 242762224, // 0e7841f0
 		234: 242762224, // 0e7841f0
@@ -173826,6 +175996,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_createForumTopic: {
+		237: 798540757, // 2f98c3d5
 		236: 798540757, // 2f98c3d5
 		235: 798540757, // 2f98c3d5
 		234: 798540757, // 2f98c3d5
@@ -173850,6 +176021,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteTopicHistory: {
+		237: -763269360, // d2816f10
 		236: -763269360, // d2816f10
 		235: -763269360, // d2816f10
 		234: -763269360, // d2816f10
@@ -173874,6 +176046,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getEmojiGameInfo: {
+		237: -75592537, // fb7e8ca7
 		236: -75592537, // fb7e8ca7
 		235: -75592537, // fb7e8ca7
 		234: -75592537, // fb7e8ca7
@@ -173893,6 +176066,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_summarizeText: {
+		237: -1413754042, // abbbd346
 		236: -1413754042, // abbbd346
 		235: -1413754042, // abbbd346
 		234: -1413754042, // abbbd346
@@ -173912,6 +176086,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editChatCreator: {
+		237: -146556841, // f743b857
 		236: -146556841, // f743b857
 		235: -146556841, // f743b857
 		234: -146556841, // f743b857
@@ -173929,6 +176104,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getFutureChatCreatorAfterLeave: {
+		237: 998051494, // 3b7d0ea6
 		236: 998051494, // 3b7d0ea6
 		235: 998051494, // 3b7d0ea6
 		234: 998051494, // 3b7d0ea6
@@ -173946,6 +176122,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_editChatParticipantRank: {
+		237: -1609616720, // a00f32b0
 		236: -1609616720, // a00f32b0
 		235: -1609616720, // a00f32b0
 		234: -1609616720, // a00f32b0
@@ -173963,6 +176140,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_declineUrlAuth: {
+		237: 893610940, // 35436bbc
 		236: 893610940, // 35436bbc
 		235: 893610940, // 35436bbc
 		234: 893610940, // 35436bbc
@@ -173980,6 +176158,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_checkUrlAuthMatchCode: {
+		237: -911967477, // c9a47b0b
 		236: -911967477, // c9a47b0b
 		235: -911967477, // c9a47b0b
 		234: -911967477, // c9a47b0b
@@ -173997,6 +176176,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_composeMessageWithAI: {
+		237: -622017143, // daecc589
 		236: -622017143, // daecc589
 		235: -622017143, // daecc589
 		234: -622017143, // daecc589
@@ -174013,6 +176193,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reportReadMetrics: {
+		237: 1080542694, // 4067c5e6
 		236: 1080542694, // 4067c5e6
 		235: 1080542694, // 4067c5e6
 		234: 1080542694, // 4067c5e6
@@ -174029,6 +176210,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_reportMusicListen: {
+		237: -574826471, // ddbcd819
 		236: -574826471, // ddbcd819
 		235: -574826471, // ddbcd819
 		234: -574826471, // ddbcd819
@@ -174045,6 +176227,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_addPollAnswer: {
+		237: 431770477, // 19bc4b6d
 		236: 431770477, // 19bc4b6d
 		235: 431770477, // 19bc4b6d
 		234: 431770477, // 19bc4b6d
@@ -174061,6 +176244,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deletePollAnswer: {
+		237: -1400568411, // ac8505a5
 		236: -1400568411, // ac8505a5
 		235: -1400568411, // ac8505a5
 		234: -1400568411, // ac8505a5
@@ -174077,6 +176261,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getUnreadPollVotes: {
+		237: 1126722802, // 43286cf2
 		236: 1126722802, // 43286cf2
 		235: 1126722802, // 43286cf2
 		234: 1126722802, // 43286cf2
@@ -174093,6 +176278,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_readPollVotes: {
+		237: 388019416, // 1720b4d8
 		236: 388019416, // 1720b4d8
 		235: 388019416, // 1720b4d8
 		234: 388019416, // 1720b4d8
@@ -174109,6 +176295,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_setBotGuestChatResult: {
+		237: -1192163613, // b8f106e3
 		236: -1192163613, // b8f106e3
 		235: -1192163613, // b8f106e3
 		234: -1192163613, // b8f106e3
@@ -174124,6 +176311,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteParticipantReactions: {
+		237: -1598550792, // a0b80cf8
 		236: -1598550792, // a0b80cf8
 		235: -1598550792, // a0b80cf8
 		234: -1598550792, // a0b80cf8
@@ -174139,6 +176327,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_deleteParticipantReaction: {
+		237: -474482644, // e3b7f82c
 		236: -474482644, // e3b7f82c
 		235: -474482644, // e3b7f82c
 		234: -474482644, // e3b7f82c
@@ -174154,6 +176343,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getPersonalChannelHistory: {
+		237: 1442515350, // 55fb0996
 		236: 1442515350, // 55fb0996
 		235: 1442515350, // 55fb0996
 		234: 1442515350, // 55fb0996
@@ -174169,6 +176359,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_getRichMessage: {
+		237: 1343580623, // 501569cf
 		236: 1343580623, // 501569cf
 		235: 1343580623, // 501569cf
 		234: 1343580623, // 501569cf
@@ -174182,6 +176373,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_translateRichMessage: {
+		237: 441720836, // 1a542004
 		236: 441720836, // 1a542004
 		235: 441720836, // 1a542004
 		234: 441720836, // 1a542004
@@ -174194,6 +176386,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_composeRichMessageWithAI: {
+		237: -1921325393, // 8d7ae6af
 		236: -1921325393, // 8d7ae6af
 		235: -1921325393, // 8d7ae6af
 		234: -1921325393, // 8d7ae6af
@@ -174206,6 +176399,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_messages_requestChatJoinWebView: {
+		237: -1163991431, // ba9ee679
 		236: -1163991431, // ba9ee679
 		235: -1163991431, // ba9ee679
 		234: -1163991431, // ba9ee679
@@ -174218,6 +176412,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_getState: {
+		237: -304838614, // edd4882a
 		236: -304838614, // edd4882a
 		235: -304838614, // edd4882a
 		234: -304838614, // edd4882a
@@ -174319,6 +176514,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_getDifference: {
+		237: 432207715, // 19c2f763
 		236: 432207715, // 19c2f763
 		235: 432207715, // 19c2f763
 		234: 432207715, // 19c2f763
@@ -174420,6 +176616,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_updates_getChannelDifference: {
+		237: 51854712, // 03173d78
 		236: 51854712, // 03173d78
 		235: 51854712, // 03173d78
 		234: 51854712, // 03173d78
@@ -174521,6 +176718,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photos_updateProfilePhoto: {
+		237: 166207545,  // 09e82039
 		236: 166207545,  // 09e82039
 		235: 166207545,  // 09e82039
 		234: 166207545,  // 09e82039
@@ -174622,6 +176820,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photos_uploadProfilePhoto: {
+		237: 59286453,    // 0388a3b5
 		236: 59286453,    // 0388a3b5
 		235: 59286453,    // 0388a3b5
 		234: 59286453,    // 0388a3b5
@@ -174723,6 +176922,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photos_deletePhotos: {
+		237: -2016444625, // 87cf7f2f
 		236: -2016444625, // 87cf7f2f
 		235: -2016444625, // 87cf7f2f
 		234: -2016444625, // 87cf7f2f
@@ -174824,6 +177024,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photos_getUserPhotos: {
+		237: -1848823128, // 91cd32a8
 		236: -1848823128, // 91cd32a8
 		235: -1848823128, // 91cd32a8
 		234: -1848823128, // 91cd32a8
@@ -174925,6 +177126,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_photos_uploadContactProfilePhoto: {
+		237: -515093903,  // e14c4a71
 		236: -515093903,  // e14c4a71
 		235: -515093903,  // e14c4a71
 		234: -515093903,  // e14c4a71
@@ -175014,6 +177216,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_saveFilePart: {
+		237: -1291540959, // b304a621
 		236: -1291540959, // b304a621
 		235: -1291540959, // b304a621
 		234: -1291540959, // b304a621
@@ -175115,6 +177318,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_getFile: {
+		237: -1101843010, // be5335be
 		236: -1101843010, // be5335be
 		235: -1101843010, // be5335be
 		234: -1101843010, // be5335be
@@ -175216,6 +177420,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_saveBigFilePart: {
+		237: -562337987, // de7b673d
 		236: -562337987, // de7b673d
 		235: -562337987, // de7b673d
 		234: -562337987, // de7b673d
@@ -175317,6 +177522,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_getWebFile: {
+		237: 619086221, // 24e6818d
 		236: 619086221, // 24e6818d
 		235: 619086221, // 24e6818d
 		234: 619086221, // 24e6818d
@@ -175418,6 +177624,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_getCdnFile: {
+		237: 962554330, // 395f69da
 		236: 962554330, // 395f69da
 		235: 962554330, // 395f69da
 		234: 962554330, // 395f69da
@@ -175519,6 +177726,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_reuploadCdnFile: {
+		237: -1691921240, // 9b2754a8
 		236: -1691921240, // 9b2754a8
 		235: -1691921240, // 9b2754a8
 		234: -1691921240, // 9b2754a8
@@ -175620,6 +177828,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_getCdnFileHashes: {
+		237: -1847836879, // 91dc3f31
 		236: -1847836879, // 91dc3f31
 		235: -1847836879, // 91dc3f31
 		234: -1847836879, // 91dc3f31
@@ -175721,6 +177930,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_upload_getFileHashes: {
+		237: -1856595926, // 9156982a
 		236: -1856595926, // 9156982a
 		235: -1856595926, // 9156982a
 		234: -1856595926, // 9156982a
@@ -175822,6 +178032,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getConfig: {
+		237: -990308245, // c4f9186b
 		236: -990308245, // c4f9186b
 		235: -990308245, // c4f9186b
 		234: -990308245, // c4f9186b
@@ -175923,6 +178134,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getNearestDc: {
+		237: 531836966, // 1fb33026
 		236: 531836966, // 1fb33026
 		235: 531836966, // 1fb33026
 		234: 531836966, // 1fb33026
@@ -176024,6 +178236,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getAppUpdate: {
+		237: 1378703997, // 522d5a7d
 		236: 1378703997, // 522d5a7d
 		235: 1378703997, // 522d5a7d
 		234: 1378703997, // 522d5a7d
@@ -176125,6 +178338,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getInviteText: {
+		237: 1295590211, // 4d392343
 		236: 1295590211, // 4d392343
 		235: 1295590211, // 4d392343
 		234: 1295590211, // 4d392343
@@ -176226,6 +178440,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getSupport: {
+		237: -1663104819, // 9cdf08cd
 		236: -1663104819, // 9cdf08cd
 		235: -1663104819, // 9cdf08cd
 		234: -1663104819, // 9cdf08cd
@@ -176327,6 +178542,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_setBotUpdatesStatus: {
+		237: -333262899, // ec22cfcd
 		236: -333262899, // ec22cfcd
 		235: -333262899, // ec22cfcd
 		234: -333262899, // ec22cfcd
@@ -176428,6 +178644,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getCdnConfig: {
+		237: 1375900482, // 52029342
 		236: 1375900482, // 52029342
 		235: 1375900482, // 52029342
 		234: 1375900482, // 52029342
@@ -176529,6 +178746,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getRecentMeUrls: {
+		237: 1036054804, // 3dc0f114
 		236: 1036054804, // 3dc0f114
 		235: 1036054804, // 3dc0f114
 		234: 1036054804, // 3dc0f114
@@ -176630,6 +178848,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getTermsOfServiceUpdate: {
+		237: 749019089, // 2ca51fd1
 		236: 749019089, // 2ca51fd1
 		235: 749019089, // 2ca51fd1
 		234: 749019089, // 2ca51fd1
@@ -176731,6 +178950,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_acceptTermsOfService: {
+		237: -294455398, // ee72f79a
 		236: -294455398, // ee72f79a
 		235: -294455398, // ee72f79a
 		234: -294455398, // ee72f79a
@@ -176832,6 +179052,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getDeepLinkInfo: {
+		237: 1072547679, // 3fedc75f
 		236: 1072547679, // 3fedc75f
 		235: 1072547679, // 3fedc75f
 		234: 1072547679, // 3fedc75f
@@ -176933,6 +179154,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getAppConfig61E3F854: {
+		237: 1642330196, // 61e3f854
 		236: 1642330196, // 61e3f854
 		235: 1642330196, // 61e3f854
 		234: 1642330196, // 61e3f854
@@ -177020,6 +179242,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_saveAppLog: {
+		237: 1862465352, // 6f02f748
 		236: 1862465352, // 6f02f748
 		235: 1862465352, // 6f02f748
 		234: 1862465352, // 6f02f748
@@ -177121,6 +179344,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getPassportConfig: {
+		237: -966677240, // c661ad08
 		236: -966677240, // c661ad08
 		235: -966677240, // c661ad08
 		234: -966677240, // c661ad08
@@ -177222,6 +179446,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getSupportName: {
+		237: -748624084, // d360e72c
 		236: -748624084, // d360e72c
 		235: -748624084, // d360e72c
 		234: -748624084, // d360e72c
@@ -177323,6 +179548,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getUserInfo: {
+		237: 59377875, // 038a08d3
 		236: 59377875, // 038a08d3
 		235: 59377875, // 038a08d3
 		234: 59377875, // 038a08d3
@@ -177424,6 +179650,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_editUserInfo: {
+		237: 1723407216, // 66b91b70
 		236: 1723407216, // 66b91b70
 		235: 1723407216, // 66b91b70
 		234: 1723407216, // 66b91b70
@@ -177525,6 +179752,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getPromoData: {
+		237: -1063816159, // c0977421
 		236: -1063816159, // c0977421
 		235: -1063816159, // c0977421
 		234: -1063816159, // c0977421
@@ -177626,6 +179854,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_hidePromoData: {
+		237: 505748629, // 1e251c95
 		236: 505748629, // 1e251c95
 		235: 505748629, // 1e251c95
 		234: 505748629, // 1e251c95
@@ -177727,6 +179956,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_dismissSuggestion: {
+		237: -183649631, // f50dbaa1
 		236: -183649631, // f50dbaa1
 		235: -183649631, // f50dbaa1
 		234: -183649631, // f50dbaa1
@@ -177828,6 +180058,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getCountriesList: {
+		237: 1935116200, // 735787a8
 		236: 1935116200, // 735787a8
 		235: 1935116200, // 735787a8
 		234: 1935116200, // 735787a8
@@ -177929,6 +180160,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getPremiumPromo: {
+		237: -1206152236, // b81b93d4
 		236: -1206152236, // b81b93d4
 		235: -1206152236, // b81b93d4
 		234: -1206152236, // b81b93d4
@@ -178026,6 +180258,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getPeerColors: {
+		237: -629083089, // da80f42f
 		236: -629083089, // da80f42f
 		235: -629083089, // da80f42f
 		234: -629083089, // da80f42f
@@ -178099,6 +180332,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getPeerProfileColors: {
+		237: -1412453891, // abcfa9fd
 		236: -1412453891, // abcfa9fd
 		235: -1412453891, // abcfa9fd
 		234: -1412453891, // abcfa9fd
@@ -178172,6 +180406,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_help_getTimezonesList: {
+		237: 1236468288, // 49b30240
 		236: 1236468288, // 49b30240
 		235: 1236468288, // 49b30240
 		234: 1236468288, // 49b30240
@@ -178236,6 +180471,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_readHistory: {
+		237: -871347913, // cc104937
 		236: -871347913, // cc104937
 		235: -871347913, // cc104937
 		234: -871347913, // cc104937
@@ -178337,6 +180573,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_deleteMessages: {
+		237: -2067661490, // 84c1fd4e
 		236: -2067661490, // 84c1fd4e
 		235: -2067661490, // 84c1fd4e
 		234: -2067661490, // 84c1fd4e
@@ -178438,6 +180675,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_reportSpam: {
+		237: -196443371, // f44a8315
 		236: -196443371, // f44a8315
 		235: -196443371, // f44a8315
 		234: -196443371, // f44a8315
@@ -178539,6 +180777,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getMessages: {
+		237: -1383294429, // ad8c9a23
 		236: -1383294429, // ad8c9a23
 		235: -1383294429, // ad8c9a23
 		234: -1383294429, // ad8c9a23
@@ -178641,6 +180880,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getParticipants: {
+		237: 2010044880, // 77ced9d0
 		236: 2010044880, // 77ced9d0
 		235: 2010044880, // 77ced9d0
 		234: 2010044880, // 77ced9d0
@@ -178742,6 +180982,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getParticipant: {
+		237: -1599378234, // a0ab6cc6
 		236: -1599378234, // a0ab6cc6
 		235: -1599378234, // a0ab6cc6
 		234: -1599378234, // a0ab6cc6
@@ -178843,6 +181084,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getChannels: {
+		237: 176122811, // 0a7f6bbb
 		236: 176122811, // 0a7f6bbb
 		235: 176122811, // 0a7f6bbb
 		234: 176122811, // 0a7f6bbb
@@ -178944,6 +181186,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getFullChannel: {
+		237: 141781513, // 08736a09
 		236: 141781513, // 08736a09
 		235: 141781513, // 08736a09
 		234: 141781513, // 08736a09
@@ -179045,6 +181288,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_createChannel: {
+		237: -1862244601, // 91006707
 		236: -1862244601, // 91006707
 		235: -1862244601, // 91006707
 		234: -1862244601, // 91006707
@@ -179146,6 +181390,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_editAdmin: {
+		237: -1701270168, // 9a98ad68
 		236: -1701270168, // 9a98ad68
 		235: -1701270168, // 9a98ad68
 		234: -1701270168, // 9a98ad68
@@ -179247,6 +181492,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_editTitle: {
+		237: 1450044624, // 566decd0
 		236: 1450044624, // 566decd0
 		235: 1450044624, // 566decd0
 		234: 1450044624, // 566decd0
@@ -179348,6 +181594,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_editPhoto: {
+		237: -248621111, // f12e57c9
 		236: -248621111, // f12e57c9
 		235: -248621111, // f12e57c9
 		234: -248621111, // f12e57c9
@@ -179449,6 +181696,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_checkUsername: {
+		237: 283557164, // 10e6bd2c
 		236: 283557164, // 10e6bd2c
 		235: 283557164, // 10e6bd2c
 		234: 283557164, // 10e6bd2c
@@ -179550,6 +181798,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_updateUsername: {
+		237: 890549214, // 3514b3de
 		236: 890549214, // 3514b3de
 		235: 890549214, // 3514b3de
 		234: 890549214, // 3514b3de
@@ -179663,6 +181912,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_leaveChannel: {
+		237: -130635115, // f836aa95
 		236: -130635115, // f836aa95
 		235: -130635115, // f836aa95
 		234: -130635115, // f836aa95
@@ -179764,6 +182014,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_inviteToChannelC9E33D54: {
+		237: -907854508, // c9e33d54
 		236: -907854508, // c9e33d54
 		235: -907854508, // c9e33d54
 		234: -907854508, // c9e33d54
@@ -179827,6 +182078,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_deleteChannel: {
+		237: -1072619549, // c0111fe3
 		236: -1072619549, // c0111fe3
 		235: -1072619549, // c0111fe3
 		234: -1072619549, // c0111fe3
@@ -179928,6 +182180,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_exportMessageLink: {
+		237: -432034325, // e63fadeb
 		236: -432034325, // e63fadeb
 		235: -432034325, // e63fadeb
 		234: -432034325, // e63fadeb
@@ -180029,6 +182282,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleSignatures: {
+		237: 1099781276, // 418d549c
 		236: 1099781276, // 418d549c
 		235: 1099781276, // 418d549c
 		234: 1099781276, // 418d549c
@@ -180130,6 +182384,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getAdminedPublicChannels: {
+		237: -122669393, // f8b036af
 		236: -122669393, // f8b036af
 		235: -122669393, // f8b036af
 		234: -122669393, // f8b036af
@@ -180231,6 +182486,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_editBanned: {
+		237: -1763259007, // 96e6cd81
 		236: -1763259007, // 96e6cd81
 		235: -1763259007, // 96e6cd81
 		234: -1763259007, // 96e6cd81
@@ -180332,6 +182588,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getAdminLog: {
+		237: 870184064, // 33ddf480
 		236: 870184064, // 33ddf480
 		235: 870184064, // 33ddf480
 		234: 870184064, // 33ddf480
@@ -180433,6 +182690,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_setStickers: {
+		237: -359881479, // ea8ca4f9
 		236: -359881479, // ea8ca4f9
 		235: -359881479, // ea8ca4f9
 		234: -359881479, // ea8ca4f9
@@ -180534,6 +182792,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_readMessageContents: {
+		237: -357180360, // eab5dc38
 		236: -357180360, // eab5dc38
 		235: -357180360, // eab5dc38
 		234: -357180360, // eab5dc38
@@ -180635,6 +182894,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_deleteHistory9BAA9647: {
+		237: -1683319225, // 9baa9647
 		236: -1683319225, // 9baa9647
 		235: -1683319225, // 9baa9647
 		234: -1683319225, // 9baa9647
@@ -180735,6 +182995,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_togglePreHistoryHidden: {
+		237: -356796084, // eabbb94c
 		236: -356796084, // eabbb94c
 		235: -356796084, // eabbb94c
 		234: -356796084, // eabbb94c
@@ -180836,6 +183097,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getLeftChannels: {
+		237: -2092831552, // 8341ecc0
 		236: -2092831552, // 8341ecc0
 		235: -2092831552, // 8341ecc0
 		234: -2092831552, // 8341ecc0
@@ -180937,6 +183199,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getGroupsForDiscussion: {
+		237: -170208392, // f5dad378
 		236: -170208392, // f5dad378
 		235: -170208392, // f5dad378
 		234: -170208392, // f5dad378
@@ -181038,6 +183301,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_setDiscussionGroup: {
+		237: 1079520178, // 40582bb2
 		236: 1079520178, // 40582bb2
 		235: 1079520178, // 40582bb2
 		234: 1079520178, // 40582bb2
@@ -181139,6 +183403,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_editLocation: {
+		237: 1491484525, // 58e63f6d
 		236: 1491484525, // 58e63f6d
 		235: 1491484525, // 58e63f6d
 		234: 1491484525, // 58e63f6d
@@ -181240,6 +183505,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleSlowMode: {
+		237: -304832784, // edd49ef0
 		236: -304832784, // edd49ef0
 		235: -304832784, // edd49ef0
 		234: -304832784, // edd49ef0
@@ -181341,6 +183607,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getInactiveChannels: {
+		237: 300429806, // 11e831ee
 		236: 300429806, // 11e831ee
 		235: 300429806, // 11e831ee
 		234: 300429806, // 11e831ee
@@ -181442,6 +183709,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_convertToGigagroup: {
+		237: 187239529, // 0b290c69
 		236: 187239529, // 0b290c69
 		235: 187239529, // 0b290c69
 		234: 187239529, // 0b290c69
@@ -181543,6 +183811,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getSendAs: {
+		237: -410672065, // e785a43f
 		236: -410672065, // e785a43f
 		235: -410672065, // e785a43f
 		234: -410672065, // e785a43f
@@ -181644,6 +183913,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_deleteParticipantHistory: {
+		237: 913655003, // 367544db
 		236: 913655003, // 367544db
 		235: 913655003, // 367544db
 		234: 913655003, // 367544db
@@ -181745,6 +184015,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleJoinToSend: {
+		237: -456419968, // e4cb9580
 		236: -456419968, // e4cb9580
 		235: -456419968, // e4cb9580
 		234: -456419968, // e4cb9580
@@ -181843,6 +184114,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleJoinRequest: {
+		237: 248260120,  // 0ecc2618
 		236: 248260120,  // 0ecc2618
 		235: 248260120,  // 0ecc2618
 		234: 248260120,  // 0ecc2618
@@ -181941,6 +184213,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_reorderUsernames: {
+		237: -1268978403, // b45ced1d
 		236: -1268978403, // b45ced1d
 		235: -1268978403, // b45ced1d
 		234: -1268978403, // b45ced1d
@@ -182033,6 +184306,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleUsername: {
+		237: 1358053637, // 50f24105
 		236: 1358053637, // 50f24105
 		235: 1358053637, // 50f24105
 		234: 1358053637, // 50f24105
@@ -182125,6 +184399,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_deactivateAllUsernames: {
+		237: 170155475, // 0a245dd3
 		236: 170155475, // 0a245dd3
 		235: 170155475, // 0a245dd3
 		234: 170155475, // 0a245dd3
@@ -182217,6 +184492,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleForum: {
+		237: -1567282348, // a2952b54
 		236: -1567282348, // a2952b54
 		235: -1567282348, // a2952b54
 		234: -1567282348, // a2952b54
@@ -182309,6 +184585,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleAntiSpam: {
+		237: 1760814315, // 68f3e4eb
 		236: 1760814315, // 68f3e4eb
 		235: 1760814315, // 68f3e4eb
 		234: 1760814315, // 68f3e4eb
@@ -182399,6 +184676,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_reportAntiSpamFalsePositive: {
+		237: -1471109485, // a850a693
 		236: -1471109485, // a850a693
 		235: -1471109485, // a850a693
 		234: -1471109485, // a850a693
@@ -182489,6 +184767,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleParticipantsHidden: {
+		237: 1785624660, // 6a6e7854
 		236: 1785624660, // 6a6e7854
 		235: 1785624660, // 6a6e7854
 		234: 1785624660, // 6a6e7854
@@ -182578,6 +184857,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_updateColor: {
+		237: -659933583, // d8aa3671
 		236: -659933583, // d8aa3671
 		235: -659933583, // d8aa3671
 		234: -659933583, // d8aa3671
@@ -182652,6 +184932,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleViewForumAsMessages: {
+		237: -1757889771, // 9738bb15
 		236: -1757889771, // 9738bb15
 		235: -1757889771, // 9738bb15
 		234: -1757889771, // 9738bb15
@@ -182725,6 +185006,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getChannelRecommendations: {
+		237: 631707458,   // 25a71742
 		236: 631707458,   // 25a71742
 		235: 631707458,   // 25a71742
 		234: 631707458,   // 25a71742
@@ -182798,6 +185080,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_updateEmojiStatus: {
+		237: -254548312, // f0d3e6a8
 		236: -254548312, // f0d3e6a8
 		235: -254548312, // f0d3e6a8
 		234: -254548312, // f0d3e6a8
@@ -182870,6 +185153,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_setBoostsToUnblockRestrictions: {
+		237: -1388733202, // ad399cee
 		236: -1388733202, // ad399cee
 		235: -1388733202, // ad399cee
 		234: -1388733202, // ad399cee
@@ -182936,6 +185220,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_setEmojiStickers: {
+		237: 1020866743, // 3cd930b7
 		236: 1020866743, // 3cd930b7
 		235: 1020866743, // 3cd930b7
 		234: 1020866743, // 3cd930b7
@@ -183002,6 +185287,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_restrictSponsoredMessages: {
+		237: -1696000743, // 9ae91519
 		236: -1696000743, // 9ae91519
 		235: -1696000743, // 9ae91519
 		234: -1696000743, // 9ae91519
@@ -183065,6 +185351,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_searchPosts: {
+		237: -221973939, // f2c4f24d
 		236: -221973939, // f2c4f24d
 		235: -221973939, // f2c4f24d
 		234: -221973939, // f2c4f24d
@@ -183125,6 +185412,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_updatePaidMessagesPrice: {
+		237: 1259483771, // 4b12327b
 		236: 1259483771, // 4b12327b
 		235: 1259483771, // 4b12327b
 		234: 1259483771, // 4b12327b
@@ -183165,6 +185453,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_toggleAutotranslation: {
+		237: 377471137, // 167fc0a1
 		236: 377471137, // 167fc0a1
 		235: 377471137, // 167fc0a1
 		234: 377471137, // 167fc0a1
@@ -183202,6 +185491,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_getMessageAuthor: {
+		237: -320691994, // ece2a0e6
 		236: -320691994, // ece2a0e6
 		235: -320691994, // ece2a0e6
 		234: -320691994, // ece2a0e6
@@ -183238,6 +185528,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_checkSearchPostsFlood: {
+		237: 576090389, // 22567115
 		236: 576090389, // 22567115
 		235: 576090389, // 22567115
 		234: 576090389, // 22567115
@@ -183267,6 +185558,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_channels_setMainProfileTab: {
+		237: 897842353, // 3583fcb1
 		236: 897842353, // 3583fcb1
 		235: 897842353, // 3583fcb1
 		234: 897842353, // 3583fcb1
@@ -183294,6 +185586,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_sendCustomRequest: {
+		237: -1440257555, // aa2769ed
 		236: -1440257555, // aa2769ed
 		235: -1440257555, // aa2769ed
 		234: -1440257555, // aa2769ed
@@ -183395,6 +185688,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_answerWebhookJSONQuery: {
+		237: -434028723, // e6213f4d
 		236: -434028723, // e6213f4d
 		235: -434028723, // e6213f4d
 		234: -434028723, // e6213f4d
@@ -183496,6 +185790,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_setBotCommands: {
+		237: 85399130, // 0517165a
 		236: 85399130, // 0517165a
 		235: 85399130, // 0517165a
 		234: 85399130, // 0517165a
@@ -183597,6 +185892,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_resetBotCommands: {
+		237: 1032708345, // 3d8de0f9
 		236: 1032708345, // 3d8de0f9
 		235: 1032708345, // 3d8de0f9
 		234: 1032708345, // 3d8de0f9
@@ -183698,6 +185994,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getBotCommands: {
+		237: -481554986, // e34c0dd6
 		236: -481554986, // e34c0dd6
 		235: -481554986, // e34c0dd6
 		234: -481554986, // e34c0dd6
@@ -183799,6 +186096,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_setBotMenuButton: {
+		237: 1157944655, // 4504d54f
 		236: 1157944655, // 4504d54f
 		235: 1157944655, // 4504d54f
 		234: 1157944655, // 4504d54f
@@ -183899,6 +186197,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getBotMenuButton: {
+		237: -1671369944, // 9c60eb28
 		236: -1671369944, // 9c60eb28
 		235: -1671369944, // 9c60eb28
 		234: -1671369944, // 9c60eb28
@@ -183999,6 +186298,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_setBotBroadcastDefaultAdminRights: {
+		237: 2021942497, // 788464e1
 		236: 2021942497, // 788464e1
 		235: 2021942497, // 788464e1
 		234: 2021942497, // 788464e1
@@ -184099,6 +186399,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_setBotGroupDefaultAdminRights: {
+		237: -1839281686, // 925ec9ea
 		236: -1839281686, // 925ec9ea
 		235: -1839281686, // 925ec9ea
 		234: -1839281686, // 925ec9ea
@@ -184199,6 +186500,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_setBotInfo: {
+		237: 282013987,   // 10cf3123
 		236: 282013987,   // 10cf3123
 		235: 282013987,   // 10cf3123
 		234: 282013987,   // 10cf3123
@@ -184285,6 +186587,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getBotInfoDCD914FD: {
+		237: -589753091, // dcd914fd
 		236: -589753091, // dcd914fd
 		235: -589753091, // dcd914fd
 		234: -589753091, // dcd914fd
@@ -184367,6 +186670,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_reorderUsernames: {
+		237: -1760972350, // 9709b1c2
 		236: -1760972350, // 9709b1c2
 		235: -1760972350, // 9709b1c2
 		234: -1760972350, // 9709b1c2
@@ -184449,6 +186753,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_toggleUsername: {
+		237: 87861619, // 053ca973
 		236: 87861619, // 053ca973
 		235: 87861619, // 053ca973
 		234: 87861619, // 053ca973
@@ -184531,6 +186836,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_canSendMessage: {
+		237: 324662502, // 1359f4e6
 		236: 324662502, // 1359f4e6
 		235: 324662502, // 1359f4e6
 		234: 324662502, // 1359f4e6
@@ -184609,6 +186915,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_allowSendMessage: {
+		237: -248323089, // f132e3ef
 		236: -248323089, // f132e3ef
 		235: -248323089, // f132e3ef
 		234: -248323089, // f132e3ef
@@ -184687,6 +186994,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_invokeWebViewCustomMethod: {
+		237: 142591463, // 087fc5e7
 		236: 142591463, // 087fc5e7
 		235: 142591463, // 087fc5e7
 		234: 142591463, // 087fc5e7
@@ -184765,6 +187073,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getPopularAppBots: {
+		237: -1034878574, // c2510192
 		236: -1034878574, // c2510192
 		235: -1034878574, // c2510192
 		234: -1034878574, // c2510192
@@ -184820,6 +187129,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_addPreviewMedia: {
+		237: 397326170, // 17aeb75a
 		236: 397326170, // 17aeb75a
 		235: 397326170, // 17aeb75a
 		234: 397326170, // 17aeb75a
@@ -184875,6 +187185,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_editPreviewMedia: {
+		237: -2061148049, // 8525606f
 		236: -2061148049, // 8525606f
 		235: -2061148049, // 8525606f
 		234: -2061148049, // 8525606f
@@ -184930,6 +187241,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_deletePreviewMedia: {
+		237: 755054003, // 2d0135b3
 		236: 755054003, // 2d0135b3
 		235: 755054003, // 2d0135b3
 		234: 755054003, // 2d0135b3
@@ -184985,6 +187297,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_reorderPreviewMedias: {
+		237: -1238895702, // b627f3aa
 		236: -1238895702, // b627f3aa
 		235: -1238895702, // b627f3aa
 		234: -1238895702, // b627f3aa
@@ -185040,6 +187353,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getPreviewInfo: {
+		237: 1111143341, // 423ab3ad
 		236: 1111143341, // 423ab3ad
 		235: 1111143341, // 423ab3ad
 		234: 1111143341, // 423ab3ad
@@ -185095,6 +187409,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getPreviewMedias: {
+		237: -1566222003, // a2a5594d
 		236: -1566222003, // a2a5594d
 		235: -1566222003, // a2a5594d
 		234: -1566222003, // a2a5594d
@@ -185150,6 +187465,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_updateUserEmojiStatus: {
+		237: -308334395, // ed9f30c5
 		236: -308334395, // ed9f30c5
 		235: -308334395, // ed9f30c5
 		234: -308334395, // ed9f30c5
@@ -185197,6 +187513,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_toggleUserEmojiStatusPermission: {
+		237: 115237778, // 06de6392
 		236: 115237778, // 06de6392
 		235: 115237778, // 06de6392
 		234: 115237778, // 06de6392
@@ -185244,6 +187561,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_checkDownloadFileParams: {
+		237: 1342666121, // 50077589
 		236: 1342666121, // 50077589
 		235: 1342666121, // 50077589
 		234: 1342666121, // 50077589
@@ -185291,6 +187609,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getAdminedBots: {
+		237: -1334764157, // b0711d83
 		236: -1334764157, // b0711d83
 		235: -1334764157, // b0711d83
 		234: -1334764157, // b0711d83
@@ -185336,6 +187655,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_updateStarRefProgram: {
+		237: 2005621427, // 778b5ab3
 		236: 2005621427, // 778b5ab3
 		235: 2005621427, // 778b5ab3
 		234: 2005621427, // 778b5ab3
@@ -185381,6 +187701,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_setCustomVerification: {
+		237: -191600809,  // f4946757
 		236: -191600809,  // f4946757
 		235: -191600809,  // f4946757
 		234: -191600809,  // f4946757
@@ -185425,6 +187746,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getBotRecommendations: {
+		237: -1581840363, // a1b70815
 		236: -1581840363, // a1b70815
 		235: -1581840363, // a1b70815
 		234: -1581840363, // a1b70815
@@ -185469,6 +187791,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_checkUsername: {
+		237: -475247519,  // e3ac4c61
 		236: -475247519,  // e3ac4c61
 		235: -475247519,  // e3ac4c61
 		234: -475247519,  // e3ac4c61
@@ -185485,6 +187808,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_createBot: {
+		237: -441352405, // e5b17f2b
 		236: -441352405, // e5b17f2b
 		235: -441352405, // e5b17f2b
 		234: -441352405, // e5b17f2b
@@ -185501,6 +187825,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_exportBotToken: {
+		237: -1123182101, // bd0d99eb
 		236: -1123182101, // bd0d99eb
 		235: -1123182101, // bd0d99eb
 		234: -1123182101, // bd0d99eb
@@ -185517,6 +187842,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_requestWebViewButton: {
+		237: 832742238, // 31a2a35e
 		236: 832742238, // 31a2a35e
 		235: 832742238, // 31a2a35e
 		234: 832742238, // 31a2a35e
@@ -185533,6 +187859,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getRequestedWebViewButton: {
+		237: -1088047117, // bf25b7f3
 		236: -1088047117, // bf25b7f3
 		235: -1088047117, // bf25b7f3
 		234: -1088047117, // bf25b7f3
@@ -185549,6 +187876,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_getAccessSettings: {
+		237: 557339555, // 213853a3
 		236: 557339555, // 213853a3
 		235: 557339555, // 213853a3
 		234: 557339555, // 213853a3
@@ -185564,6 +187892,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_editAccessSettings: {
+		237: 830553304, // 31813cd8
 		236: 830553304, // 31813cd8
 		235: 830553304, // 31813cd8
 		234: 830553304, // 31813cd8
@@ -185579,6 +187908,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_setJoinChatResults: {
+		237: -417708016, // e71a4810
 		236: -417708016, // e71a4810
 		235: -417708016, // e71a4810
 		234: -417708016, // e71a4810
@@ -185593,6 +187923,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_addUsername: {
+		237: 889307274, // 3501c08a
 		236: 889307274, // 3501c08a
 		235: 889307274, // 3501c08a
 		234: 889307274, // 3501c08a
@@ -185603,6 +187934,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_bots_removeUsername: {
+		237: -956033923, // c704147d
 		236: -956033923, // c704147d
 		235: -956033923, // c704147d
 		234: -956033923, // c704147d
@@ -185613,6 +187945,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getPaymentForm: {
+		237: 924093883,   // 37148dbb
 		236: 924093883,   // 37148dbb
 		235: 924093883,   // 37148dbb
 		234: 924093883,   // 37148dbb
@@ -185714,6 +188047,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getPaymentReceipt: {
+		237: 611897804, // 2478d1cc
 		236: 611897804, // 2478d1cc
 		235: 611897804, // 2478d1cc
 		234: 611897804, // 2478d1cc
@@ -185815,6 +188149,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_validateRequestedInfo: {
+		237: -1228345045, // b6c8f12b
 		236: -1228345045, // b6c8f12b
 		235: -1228345045, // b6c8f12b
 		234: -1228345045, // b6c8f12b
@@ -185916,6 +188251,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_sendPaymentForm: {
+		237: 755192367, // 2d03522f
 		236: 755192367, // 2d03522f
 		235: 755192367, // 2d03522f
 		234: 755192367, // 2d03522f
@@ -186017,6 +188353,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getSavedInfo: {
+		237: 578650699, // 227d824b
 		236: 578650699, // 227d824b
 		235: 578650699, // 227d824b
 		234: 578650699, // 227d824b
@@ -186118,6 +188455,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_clearSavedInfo: {
+		237: -667062079, // d83d70c1
 		236: -667062079, // d83d70c1
 		235: -667062079, // d83d70c1
 		234: -667062079, // d83d70c1
@@ -186219,6 +188557,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getBankCardData: {
+		237: 779736953, // 2e79d779
 		236: 779736953, // 2e79d779
 		235: 779736953, // 2e79d779
 		234: 779736953, // 2e79d779
@@ -186320,6 +188659,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_exportInvoice: {
+		237: 261206117, // 0f91b065
 		236: 261206117, // 0f91b065
 		235: 261206117, // 0f91b065
 		234: 261206117, // 0f91b065
@@ -186418,6 +188758,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_assignAppStoreTransaction: {
+		237: -2131921795, // 80ed747d
 		236: -2131921795, // 80ed747d
 		235: -2131921795, // 80ed747d
 		234: -2131921795, // 80ed747d
@@ -186515,6 +188856,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_assignPlayMarketTransaction: {
+		237: -537046829, // dffd50d3
 		236: -537046829, // dffd50d3
 		235: -537046829, // dffd50d3
 		234: -537046829, // dffd50d3
@@ -186612,6 +188954,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getPremiumGiftCodeOptions: {
+		237: 660060756, // 2757ba54
 		236: 660060756, // 2757ba54
 		235: 660060756, // 2757ba54
 		234: 660060756, // 2757ba54
@@ -186686,6 +189029,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_checkGiftCode: {
+		237: -1907247935, // 8e51b4c1
 		236: -1907247935, // 8e51b4c1
 		235: -1907247935, // 8e51b4c1
 		234: -1907247935, // 8e51b4c1
@@ -186760,6 +189104,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_applyGiftCode: {
+		237: -152934316, // f6e26854
 		236: -152934316, // f6e26854
 		235: -152934316, // f6e26854
 		234: -152934316, // f6e26854
@@ -186834,6 +189179,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getGiveawayInfo: {
+		237: -198994907, // f4239425
 		236: -198994907, // f4239425
 		235: -198994907, // f4239425
 		234: -198994907, // f4239425
@@ -186908,6 +189254,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_launchPrepaidGiveaway: {
+		237: 1609928480, // 5ff58f20
 		236: 1609928480, // 5ff58f20
 		235: 1609928480, // 5ff58f20
 		234: 1609928480, // 5ff58f20
@@ -186982,6 +189329,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsTopupOptions: {
+		237: -1072773165, // c00ec7d3
 		236: -1072773165, // c00ec7d3
 		235: -1072773165, // c00ec7d3
 		234: -1072773165, // c00ec7d3
@@ -187041,6 +189389,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsStatus: {
+		237: 1319744447, // 4ea9b3bf
 		236: 1319744447, // 4ea9b3bf
 		235: 1319744447, // 4ea9b3bf
 		234: 1319744447, // 4ea9b3bf
@@ -187100,6 +189449,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsTransactions: {
+		237: 1775912279,  // 69da4557
 		236: 1775912279,  // 69da4557
 		235: 1775912279,  // 69da4557
 		234: 1775912279,  // 69da4557
@@ -187159,6 +189509,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_sendStarsForm: {
+		237: 2040056084, // 7998c914
 		236: 2040056084, // 7998c914
 		235: 2040056084, // 7998c914
 		234: 2040056084, // 7998c914
@@ -187218,6 +189569,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_refundStarsCharge: {
+		237: 632196938, // 25ae8f4a
 		236: 632196938, // 25ae8f4a
 		235: 632196938, // 25ae8f4a
 		234: 632196938, // 25ae8f4a
@@ -187277,6 +189629,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsRevenueStats: {
+		237: -652215594, // d91ffad6
 		236: -652215594, // d91ffad6
 		235: -652215594, // d91ffad6
 		234: -652215594, // d91ffad6
@@ -187335,6 +189688,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsRevenueWithdrawalUrl: {
+		237: 607378578, // 2433dc92
 		236: 607378578, // 2433dc92
 		235: 607378578, // 2433dc92
 		234: 607378578, // 2433dc92
@@ -187393,6 +189747,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsRevenueAdsAccountUrl: {
+		237: -774377531, // d1d7efc5
 		236: -774377531, // d1d7efc5
 		235: -774377531, // d1d7efc5
 		234: -774377531, // d1d7efc5
@@ -187450,6 +189805,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsTransactionsByID: {
+		237: 768218808, // 2dca16b8
 		236: 768218808, // 2dca16b8
 		235: 768218808, // 2dca16b8
 		234: 768218808, // 2dca16b8
@@ -187507,6 +189863,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsGiftOptions: {
+		237: -741774392, // d3c96bc8
 		236: -741774392, // d3c96bc8
 		235: -741774392, // d3c96bc8
 		234: -741774392, // d3c96bc8
@@ -187562,6 +189919,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsSubscriptions: {
+		237: 52761285, // 032512c5
 		236: 52761285, // 032512c5
 		235: 52761285, // 032512c5
 		234: 52761285, // 032512c5
@@ -187616,6 +189974,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_changeStarsSubscription: {
+		237: -948500360, // c7770878
 		236: -948500360, // c7770878
 		235: -948500360, // c7770878
 		234: -948500360, // c7770878
@@ -187670,6 +190029,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_fulfillStarsSubscription: {
+		237: -866391117, // cc5bebb3
 		236: -866391117, // cc5bebb3
 		235: -866391117, // cc5bebb3
 		234: -866391117, // cc5bebb3
@@ -187724,6 +190084,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarsGiveawayOptions: {
+		237: -1122042562, // bd1efd3e
 		236: -1122042562, // bd1efd3e
 		235: -1122042562, // bd1efd3e
 		234: -1122042562, // bd1efd3e
@@ -187777,6 +190138,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarGifts: {
+		237: -1000983152, // c4563590
 		236: -1000983152, // c4563590
 		235: -1000983152, // c4563590
 		234: -1000983152, // c4563590
@@ -187828,6 +190190,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_saveStarGift: {
+		237: 707422588,   // 2a2a697c
 		236: 707422588,   // 2a2a697c
 		235: 707422588,   // 2a2a697c
 		234: 707422588,   // 2a2a697c
@@ -187879,6 +190242,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_convertStarGift: {
+		237: 1958676331, // 74bf076b
 		236: 1958676331, // 74bf076b
 		235: 1958676331, // 74bf076b
 		234: 1958676331, // 74bf076b
@@ -187930,6 +190294,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_botCancelStarsSubscription: {
+		237: 1845102114, // 6dfa0622
 		236: 1845102114, // 6dfa0622
 		235: 1845102114, // 6dfa0622
 		234: 1845102114, // 6dfa0622
@@ -187977,6 +190342,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getConnectedStarRefBots: {
+		237: 1483318611, // 5869a553
 		236: 1483318611, // 5869a553
 		235: 1483318611, // 5869a553
 		234: 1483318611, // 5869a553
@@ -188022,6 +190388,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getConnectedStarRefBot: {
+		237: -1210476304, // b7d998f0
 		236: -1210476304, // b7d998f0
 		235: -1210476304, // b7d998f0
 		234: -1210476304, // b7d998f0
@@ -188067,6 +190434,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getSuggestedStarRefBots: {
+		237: 225134839, // 0d6b48f7
 		236: 225134839, // 0d6b48f7
 		235: 225134839, // 0d6b48f7
 		234: 225134839, // 0d6b48f7
@@ -188112,6 +190480,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_connectStarRefBot: {
+		237: 2127901834, // 7ed5348a
 		236: 2127901834, // 7ed5348a
 		235: 2127901834, // 7ed5348a
 		234: 2127901834, // 7ed5348a
@@ -188157,6 +190526,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_editConnectedStarRefBot: {
+		237: -453204829, // e4fca4a3
 		236: -453204829, // e4fca4a3
 		235: -453204829, // e4fca4a3
 		234: -453204829, // e4fca4a3
@@ -188202,6 +190572,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarGiftUpgradePreview: {
+		237: -1667580751, // 9c9abcb1
 		236: -1667580751, // 9c9abcb1
 		235: -1667580751, // 9c9abcb1
 		234: -1667580751, // 9c9abcb1
@@ -188246,6 +190617,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_upgradeStarGift: {
+		237: -1361648395, // aed6e4f5
 		236: -1361648395, // aed6e4f5
 		235: -1361648395, // aed6e4f5
 		234: -1361648395, // aed6e4f5
@@ -188290,6 +190662,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_transferStarGift: {
+		237: 2132285290, // 7f18176a
 		236: 2132285290, // 7f18176a
 		235: 2132285290, // 7f18176a
 		234: 2132285290, // 7f18176a
@@ -188334,6 +190707,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getUniqueStarGift: {
+		237: -1583919758, // a1974d72
 		236: -1583919758, // a1974d72
 		235: -1583919758, // a1974d72
 		234: -1583919758, // a1974d72
@@ -188377,6 +190751,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getSavedStarGifts: {
+		237: -1558583959, // a319e569
 		236: -1558583959, // a319e569
 		235: -1558583959, // a319e569
 		234: -1558583959, // a319e569
@@ -188419,6 +190794,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getSavedStarGift: {
+		237: -1269456634, // b455a106
 		236: -1269456634, // b455a106
 		235: -1269456634, // b455a106
 		234: -1269456634, // b455a106
@@ -188461,6 +190837,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarGiftWithdrawalUrl: {
+		237: -926252677, // c8ca817b
 		236: -926252677, // c8ca817b
 		235: -926252677, // c8ca817b
 		234: -926252677, // c8ca817b
@@ -188503,6 +190880,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_toggleChatStarGiftNotifications: {
+		237: 1626009505, // 60eaefa1
 		236: 1626009505, // 60eaefa1
 		235: 1626009505, // 60eaefa1
 		234: 1626009505, // 60eaefa1
@@ -188545,6 +190923,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_toggleStarGiftsPinnedToTop: {
+		237: 353626032, // 1513e7b0
 		236: 353626032, // 1513e7b0
 		235: 353626032, // 1513e7b0
 		234: 353626032, // 1513e7b0
@@ -188585,6 +190964,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_canPurchaseStore: {
+		237: 1339842215, // 4fdc5ea7
 		236: 1339842215, // 4fdc5ea7
 		235: 1339842215, // 4fdc5ea7
 		234: 1339842215, // 4fdc5ea7
@@ -188624,6 +191004,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getResaleStarGifts: {
+		237: 2053087798, // 7a5fa236
 		236: 2053087798, // 7a5fa236
 		235: 2053087798, // 7a5fa236
 		234: 2053087798, // 7a5fa236
@@ -188661,6 +191042,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_updateStarGiftPrice: {
+		237: -306287413, // edbe6ccb
 		236: -306287413, // edbe6ccb
 		235: -306287413, // edbe6ccb
 		234: -306287413, // edbe6ccb
@@ -188698,6 +191080,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_createStarGiftCollection: {
+		237: 524947079, // 1f4a0e87
 		236: 524947079, // 1f4a0e87
 		235: 524947079, // 1f4a0e87
 		234: 524947079, // 1f4a0e87
@@ -188728,6 +191111,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_updateStarGiftCollection: {
+		237: 1339932391, // 4fddbee7
 		236: 1339932391, // 4fddbee7
 		235: 1339932391, // 4fddbee7
 		234: 1339932391, // 4fddbee7
@@ -188758,6 +191142,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_reorderStarGiftCollections: {
+		237: -1020594996, // c32af4cc
 		236: -1020594996, // c32af4cc
 		235: -1020594996, // c32af4cc
 		234: -1020594996, // c32af4cc
@@ -188788,6 +191173,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_deleteStarGiftCollection: {
+		237: -1386854168, // ad5648e8
 		236: -1386854168, // ad5648e8
 		235: -1386854168, // ad5648e8
 		234: -1386854168, // ad5648e8
@@ -188818,6 +191204,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarGiftCollections: {
+		237: -1743023651, // 981b91dd
 		236: -1743023651, // 981b91dd
 		235: -1743023651, // 981b91dd
 		234: -1743023651, // 981b91dd
@@ -188848,6 +191235,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getUniqueStarGiftValueInfo: {
+		237: 1130737515, // 4365af6b
 		236: 1130737515, // 4365af6b
 		235: 1130737515, // 4365af6b
 		234: 1130737515, // 4365af6b
@@ -188876,6 +191264,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_checkCanSendGift: {
+		237: -1060835895, // c0c4edc9
 		236: -1060835895, // c0c4edc9
 		235: -1060835895, // c0c4edc9
 		234: -1060835895, // c0c4edc9
@@ -188903,6 +191292,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarGiftAuctionState: {
+		237: 1553986774, // 5c9ff4d6
 		236: 1553986774, // 5c9ff4d6
 		235: 1553986774, // 5c9ff4d6
 		234: 1553986774, // 5c9ff4d6
@@ -188925,6 +191315,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarGiftAuctionAcquiredGifts: {
+		237: 1805831148, // 6ba2cbec
 		236: 1805831148, // 6ba2cbec
 		235: 1805831148, // 6ba2cbec
 		234: 1805831148, // 6ba2cbec
@@ -188947,6 +191338,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarGiftActiveAuctions: {
+		237: -1513074355, // a5d0514d
 		236: -1513074355, // a5d0514d
 		235: -1513074355, // a5d0514d
 		234: -1513074355, // a5d0514d
@@ -188969,6 +191361,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_resolveStarGiftOffer: {
+		237: -372344804, // e9ce781c
 		236: -372344804, // e9ce781c
 		235: -372344804, // e9ce781c
 		234: -372344804, // e9ce781c
@@ -188989,6 +191382,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_sendStarGiftOffer: {
+		237: -1883739327, // 8fb86b41
 		236: -1883739327, // 8fb86b41
 		235: -1883739327, // 8fb86b41
 		234: -1883739327, // 8fb86b41
@@ -189009,6 +191403,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getStarGiftUpgradeAttributes: {
+		237: 1828948824, // 6d038b58
 		236: 1828948824, // 6d038b58
 		235: 1828948824, // 6d038b58
 		234: 1828948824, // 6d038b58
@@ -189029,6 +191424,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getCraftStarGifts: {
+		237: -49947392, // fd05dd00
 		236: -49947392, // fd05dd00
 		235: -49947392, // fd05dd00
 		234: -49947392, // fd05dd00
@@ -189047,6 +191443,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_craftStarGift: {
+		237: -1325832113, // b0f9684f
 		236: -1325832113, // b0f9684f
 		235: -1325832113, // b0f9684f
 		234: -1325832113, // b0f9684f
@@ -189065,6 +191462,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getCurrencyRates: {
+		237: -749108248, // d35983e8
 		236: -749108248, // d35983e8
 		235: -749108248, // d35983e8
 		234: -749108248, // d35983e8
@@ -189075,6 +191473,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getOnrampProviders: {
+		237: 1061028060, // 3f3e00dc
 		236: 1061028060, // 3f3e00dc
 		235: 1061028060, // 3f3e00dc
 		234: 1061028060, // 3f3e00dc
@@ -189085,6 +191484,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getOnrampBaseCurrencies: {
+		237: 478932467, // 1c8bedf3
 		236: 478932467, // 1c8bedf3
 		235: 478932467, // 1c8bedf3
 		234: 478932467, // 1c8bedf3
@@ -189095,6 +191495,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getOnrampAvailability: {
+		237: 784505169, // 2ec29951
 		236: 784505169, // 2ec29951
 		235: 784505169, // 2ec29951
 		234: 784505169, // 2ec29951
@@ -189105,6 +191506,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getOnrampLimits: {
+		237: -2132258307, // 80e851fd
 		236: -2132258307, // 80e851fd
 		235: -2132258307, // 80e851fd
 		234: -2132258307, // 80e851fd
@@ -189115,6 +191517,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_getOnrampQuote: {
+		237: -530168326, // e06645fa
 		236: -530168326, // e06645fa
 		235: -530168326, // e06645fa
 		234: -530168326, // e06645fa
@@ -189125,6 +191528,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_payments_createOnrampSession: {
+		237: -1575387914, // a2197cf6
 		236: -1575387914, // a2197cf6
 		235: -1575387914, // a2197cf6
 		234: -1575387914, // a2197cf6
@@ -189135,6 +191539,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_createStickerSet: {
+		237: -1876841625, // 9021ab67
 		236: -1876841625, // 9021ab67
 		235: -1876841625, // 9021ab67
 		234: -1876841625, // 9021ab67
@@ -189236,6 +191641,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_removeStickerFromSet: {
+		237: -143257775, // f7760f51
 		236: -143257775, // f7760f51
 		235: -143257775, // f7760f51
 		234: -143257775, // f7760f51
@@ -189337,6 +191743,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_changeStickerPosition: {
+		237: -4795190, // ffb6d4ca
 		236: -4795190, // ffb6d4ca
 		235: -4795190, // ffb6d4ca
 		234: -4795190, // ffb6d4ca
@@ -189438,6 +191845,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_addStickerToSet: {
+		237: -2041315650, // 8653febe
 		236: -2041315650, // 8653febe
 		235: -2041315650, // 8653febe
 		234: -2041315650, // 8653febe
@@ -189539,6 +191947,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_setStickerSetThumb: {
+		237: -1486204014, // a76a5392
 		236: -1486204014, // a76a5392
 		235: -1486204014, // a76a5392
 		234: -1486204014, // a76a5392
@@ -189640,6 +192049,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_checkShortName: {
+		237: 676017721, // 284b3639
 		236: 676017721, // 284b3639
 		235: 676017721, // 284b3639
 		234: 676017721, // 284b3639
@@ -189741,6 +192151,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_suggestShortName: {
+		237: 1303364867, // 4dafc503
 		236: 1303364867, // 4dafc503
 		235: 1303364867, // 4dafc503
 		234: 1303364867, // 4dafc503
@@ -189842,6 +192253,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_changeSticker: {
+		237: -179077444, // f5537ebc
 		236: -179077444, // f5537ebc
 		235: -179077444, // f5537ebc
 		234: -179077444, // f5537ebc
@@ -189929,6 +192341,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_renameStickerSet: {
+		237: 306912256, // 124b1c00
 		236: 306912256, // 124b1c00
 		235: 306912256, // 124b1c00
 		234: 306912256, // 124b1c00
@@ -190016,6 +192429,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_deleteStickerSet: {
+		237: -2022685804, // 87704394
 		236: -2022685804, // 87704394
 		235: -2022685804, // 87704394
 		234: -2022685804, // 87704394
@@ -190103,6 +192517,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stickers_replaceSticker: {
+		237: 1184253338, // 4696459a
 		236: 1184253338, // 4696459a
 		235: 1184253338, // 4696459a
 		234: 1184253338, // 4696459a
@@ -190166,6 +192581,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_getCallConfig: {
+		237: 1430593449, // 55451fa9
 		236: 1430593449, // 55451fa9
 		235: 1430593449, // 55451fa9
 		234: 1430593449, // 55451fa9
@@ -190267,6 +192683,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_requestCall: {
+		237: 1124046573,  // 42ff96ed
 		236: 1124046573,  // 42ff96ed
 		235: 1124046573,  // 42ff96ed
 		234: 1124046573,  // 42ff96ed
@@ -190368,6 +192785,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_acceptCall: {
+		237: 1003664544, // 3bd2b4a0
 		236: 1003664544, // 3bd2b4a0
 		235: 1003664544, // 3bd2b4a0
 		234: 1003664544, // 3bd2b4a0
@@ -190469,6 +192887,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_confirmCall: {
+		237: 788404002, // 2efe1722
 		236: 788404002, // 2efe1722
 		235: 788404002, // 2efe1722
 		234: 788404002, // 2efe1722
@@ -190570,6 +192989,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_receivedCall: {
+		237: 399855457, // 17d54f61
 		236: 399855457, // 17d54f61
 		235: 399855457, // 17d54f61
 		234: 399855457, // 17d54f61
@@ -190671,6 +193091,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_discardCall: {
+		237: -1295269440, // b2cbc1c0
 		236: -1295269440, // b2cbc1c0
 		235: -1295269440, // b2cbc1c0
 		234: -1295269440, // b2cbc1c0
@@ -190772,6 +193193,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_setCallRating: {
+		237: 1508562471, // 59ead627
 		236: 1508562471, // 59ead627
 		235: 1508562471, // 59ead627
 		234: 1508562471, // 59ead627
@@ -190873,6 +193295,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_saveCallDebug: {
+		237: 662363518, // 277add7e
 		236: 662363518, // 277add7e
 		235: 662363518, // 277add7e
 		234: 662363518, // 277add7e
@@ -190974,6 +193397,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_sendSignalingData: {
+		237: -8744061, // ff7a9383
 		236: -8744061, // ff7a9383
 		235: -8744061, // ff7a9383
 		234: -8744061, // ff7a9383
@@ -191075,6 +193499,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_createGroupCall: {
+		237: 1221445336, // 48cdc6d8
 		236: 1221445336, // 48cdc6d8
 		235: 1221445336, // 48cdc6d8
 		234: 1221445336, // 48cdc6d8
@@ -191176,6 +193601,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_joinGroupCall: {
+		237: -1883951017, // 8fb53057
 		236: -1883951017, // 8fb53057
 		235: -1883951017, // 8fb53057
 		234: -1883951017, // 8fb53057
@@ -191277,6 +193703,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_leaveGroupCall: {
+		237: 1342404601, // 500377f9
 		236: 1342404601, // 500377f9
 		235: 1342404601, // 500377f9
 		234: 1342404601, // 500377f9
@@ -191378,6 +193805,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_inviteToGroupCall: {
+		237: 2067345760, // 7b393160
 		236: 2067345760, // 7b393160
 		235: 2067345760, // 7b393160
 		234: 2067345760, // 7b393160
@@ -191479,6 +193907,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_discardGroupCall: {
+		237: 2054648117, // 7a777135
 		236: 2054648117, // 7a777135
 		235: 2054648117, // 7a777135
 		234: 2054648117, // 7a777135
@@ -191580,6 +194009,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_toggleGroupCallSettings: {
+		237: -1757179150, // 974392f2
 		236: -1757179150, // 974392f2
 		235: -1757179150, // 974392f2
 		234: -1757179150, // 974392f2
@@ -191681,6 +194111,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_getGroupCall: {
+		237: 68699611, // 041845db
 		236: 68699611, // 041845db
 		235: 68699611, // 041845db
 		234: 68699611, // 041845db
@@ -191782,6 +194213,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_getGroupParticipants: {
+		237: -984033109, // c558d8ab
 		236: -984033109, // c558d8ab
 		235: -984033109, // c558d8ab
 		234: -984033109, // c558d8ab
@@ -191883,6 +194315,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_checkGroupCall: {
+		237: -1248003721, // b59cf977
 		236: -1248003721, // b59cf977
 		235: -1248003721, // b59cf977
 		234: -1248003721, // b59cf977
@@ -191984,6 +194417,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_toggleGroupCallRecord: {
+		237: -248985848, // f128c708
 		236: -248985848, // f128c708
 		235: -248985848, // f128c708
 		234: -248985848, // f128c708
@@ -192085,6 +194519,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_editGroupCallParticipant: {
+		237: -1524155713, // a5273abf
 		236: -1524155713, // a5273abf
 		235: -1524155713, // a5273abf
 		234: -1524155713, // a5273abf
@@ -192186,6 +194621,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_editGroupCallTitle: {
+		237: 480685066, // 1ca6ac0a
 		236: 480685066, // 1ca6ac0a
 		235: 480685066, // 1ca6ac0a
 		234: 480685066, // 1ca6ac0a
@@ -192287,6 +194723,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_getGroupCallJoinAs: {
+		237: -277077702, // ef7c213a
 		236: -277077702, // ef7c213a
 		235: -277077702, // ef7c213a
 		234: -277077702, // ef7c213a
@@ -192388,6 +194825,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_exportGroupCallInvite: {
+		237: -425040769, // e6aa647f
 		236: -425040769, // e6aa647f
 		235: -425040769, // e6aa647f
 		234: -425040769, // e6aa647f
@@ -192489,6 +194927,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_toggleGroupCallStartSubscription: {
+		237: 563885286, // 219c34e6
 		236: 563885286, // 219c34e6
 		235: 563885286, // 219c34e6
 		234: 563885286, // 219c34e6
@@ -192590,6 +195029,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_startScheduledGroupCall: {
+		237: 1451287362, // 5680e342
 		236: 1451287362, // 5680e342
 		235: 1451287362, // 5680e342
 		234: 1451287362, // 5680e342
@@ -192691,6 +195131,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_saveDefaultGroupCallJoinAs: {
+		237: 1465786252, // 575e1f8c
 		236: 1465786252, // 575e1f8c
 		235: 1465786252, // 575e1f8c
 		234: 1465786252, // 575e1f8c
@@ -192792,6 +195233,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_joinGroupCallPresentation: {
+		237: -873829436, // cbea6bc4
 		236: -873829436, // cbea6bc4
 		235: -873829436, // cbea6bc4
 		234: -873829436, // cbea6bc4
@@ -192893,6 +195335,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_leaveGroupCallPresentation: {
+		237: 475058500, // 1c50d144
 		236: 475058500, // 1c50d144
 		235: 475058500, // 1c50d144
 		234: 475058500, // 1c50d144
@@ -192994,6 +195437,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_getGroupCallStreamChannels: {
+		237: 447879488, // 1ab21940
 		236: 447879488, // 1ab21940
 		235: 447879488, // 1ab21940
 		234: 447879488, // 1ab21940
@@ -193095,6 +195539,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_getGroupCallStreamRtmpUrl: {
+		237: 1525991226, // 5af4c73a
 		236: 1525991226, // 5af4c73a
 		235: 1525991226, // 5af4c73a
 		234: 1525991226, // 5af4c73a
@@ -193196,6 +195641,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_saveCallLog: {
+		237: 1092913030, // 41248786
 		236: 1092913030, // 41248786
 		235: 1092913030, // 41248786
 		234: 1092913030, // 41248786
@@ -193294,6 +195740,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_createConferenceCall7D0444BB: {
+		237: 2097431739, // 7d0444bb
 		236: 2097431739, // 7d0444bb
 		235: 2097431739, // 7d0444bb
 		234: 2097431739, // 7d0444bb
@@ -193332,6 +195779,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_deleteConferenceCallParticipants: {
+		237: -1935276763, // 8ca60525
 		236: -1935276763, // 8ca60525
 		235: -1935276763, // 8ca60525
 		234: -1935276763, // 8ca60525
@@ -193370,6 +195818,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_sendConferenceCallBroadcast: {
+		237: -965732096, // c6701900
 		236: -965732096, // c6701900
 		235: -965732096, // c6701900
 		234: -965732096, // c6701900
@@ -193408,6 +195857,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_inviteConferenceCallParticipant: {
+		237: -1124981115, // bcf22685
 		236: -1124981115, // bcf22685
 		235: -1124981115, // bcf22685
 		234: -1124981115, // bcf22685
@@ -193446,6 +195896,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_declineConferenceCallInvite: {
+		237: 1011325297, // 3c479971
 		236: 1011325297, // 3c479971
 		235: 1011325297, // 3c479971
 		234: 1011325297, // 3c479971
@@ -193484,6 +195935,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_getGroupCallChainBlocks: {
+		237: -291534682, // ee9f88a6
 		236: -291534682, // ee9f88a6
 		235: -291534682, // ee9f88a6
 		234: -291534682, // ee9f88a6
@@ -193522,6 +195974,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_sendGroupCallMessageB1D11410: {
+		237: -1311697904, // b1d11410
 		236: -1311697904, // b1d11410
 		235: -1311697904, // b1d11410
 		234: -1311697904, // b1d11410
@@ -193545,6 +195998,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_sendGroupCallEncryptedMessage: {
+		237: -441473683, // e5afa56d
 		236: -441473683, // e5afa56d
 		235: -441473683, // e5afa56d
 		234: -441473683, // e5afa56d
@@ -193569,6 +196023,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_deleteGroupCallMessages: {
+		237: -162573065, // f64f54f7
 		236: -162573065, // f64f54f7
 		235: -162573065, // f64f54f7
 		234: -162573065, // f64f54f7
@@ -193592,6 +196047,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_deleteGroupCallParticipantMessages: {
+		237: 499117216, // 1dbfeca0
 		236: 499117216, // 1dbfeca0
 		235: 499117216, // 1dbfeca0
 		234: 499117216, // 1dbfeca0
@@ -193615,6 +196071,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_getGroupCallStars: {
+		237: 1868784386, // 6f636302
 		236: 1868784386, // 6f636302
 		235: 1868784386, // 6f636302
 		234: 1868784386, // 6f636302
@@ -193638,6 +196095,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_phone_saveDefaultSendAs: {
+		237: 1097313745, // 4167add1
 		236: 1097313745, // 4167add1
 		235: 1097313745, // 4167add1
 		234: 1097313745, // 4167add1
@@ -193661,6 +196119,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langpack_getLangPack: {
+		237: -219008246,  // f2f2330a
 		236: -219008246,  // f2f2330a
 		235: -219008246,  // f2f2330a
 		234: -219008246,  // f2f2330a
@@ -193763,6 +196222,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langpack_getStrings: {
+		237: -269862909, // efea3803
 		236: -269862909, // efea3803
 		235: -269862909, // efea3803
 		234: -269862909, // efea3803
@@ -193865,6 +196325,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langpack_getDifference: {
+		237: -845657435, // cd984aa5
 		236: -845657435, // cd984aa5
 		235: -845657435, // cd984aa5
 		234: -845657435, // cd984aa5
@@ -193966,6 +196427,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langpack_getLanguages: {
+		237: 1120311183,  // 42c6978f
 		236: 1120311183,  // 42c6978f
 		235: 1120311183,  // 42c6978f
 		234: 1120311183,  // 42c6978f
@@ -194068,6 +196530,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_langpack_getLanguage: {
+		237: 1784243458, // 6a596502
 		236: 1784243458, // 6a596502
 		235: 1784243458, // 6a596502
 		234: 1784243458, // 6a596502
@@ -194169,6 +196632,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_folders_editPeerFolders: {
+		237: 1749536939, // 6847d0ab
 		236: 1749536939, // 6847d0ab
 		235: 1749536939, // 6847d0ab
 		234: 1749536939, // 6847d0ab
@@ -194270,6 +196734,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_getBroadcastStats: {
+		237: -1421720550, // ab42441a
 		236: -1421720550, // ab42441a
 		235: -1421720550, // ab42441a
 		234: -1421720550, // ab42441a
@@ -194371,6 +196836,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_loadAsyncGraph: {
+		237: 1646092192, // 621d5fa0
 		236: 1646092192, // 621d5fa0
 		235: 1646092192, // 621d5fa0
 		234: 1646092192, // 621d5fa0
@@ -194472,6 +196938,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_getMegagroupStats: {
+		237: -589330937, // dcdf8607
 		236: -589330937, // dcdf8607
 		235: -589330937, // dcdf8607
 		234: -589330937, // dcdf8607
@@ -194573,6 +197040,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_getMessagePublicForwards5F150144: {
+		237: 1595212100, // 5f150144
 		236: 1595212100, // 5f150144
 		235: 1595212100, // 5f150144
 		234: 1595212100, // 5f150144
@@ -194645,6 +197113,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_getMessageStats: {
+		237: -1226791947, // b6e0a3f5
 		236: -1226791947, // b6e0a3f5
 		235: -1226791947, // b6e0a3f5
 		234: -1226791947, // b6e0a3f5
@@ -194746,6 +197215,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_getStoryStats: {
+		237: 927985472, // 374fef40
 		236: 927985472, // 374fef40
 		235: 927985472, // 374fef40
 		234: 927985472, // 374fef40
@@ -194819,6 +197289,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_getStoryPublicForwards: {
+		237: -1505526026, // a6437ef6
 		236: -1505526026, // a6437ef6
 		235: -1505526026, // a6437ef6
 		234: -1505526026, // a6437ef6
@@ -194892,6 +197363,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stats_getPollStats: {
+		237: -1031931288, // c27dfa68
 		236: -1031931288, // c27dfa68
 		235: -1031931288, // c27dfa68
 		234: -1031931288, // c27dfa68
@@ -194907,6 +197379,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_exportChatlistInvite: {
+		237: -2072885362, // 8472478e
 		236: -2072885362, // 8472478e
 		235: -2072885362, // 8472478e
 		234: -2072885362, // 8472478e
@@ -194989,6 +197462,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_deleteExportedInvite: {
+		237: 1906072670, // 719c5c5e
 		236: 1906072670, // 719c5c5e
 		235: 1906072670, // 719c5c5e
 		234: 1906072670, // 719c5c5e
@@ -195071,6 +197545,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_editExportedInvite: {
+		237: 1698543165, // 653db63d
 		236: 1698543165, // 653db63d
 		235: 1698543165, // 653db63d
 		234: 1698543165, // 653db63d
@@ -195153,6 +197628,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_getExportedInvites: {
+		237: -838608253, // ce03da83
 		236: -838608253, // ce03da83
 		235: -838608253, // ce03da83
 		234: -838608253, // ce03da83
@@ -195235,6 +197711,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_checkChatlistInvite: {
+		237: 1103171583, // 41c10fff
 		236: 1103171583, // 41c10fff
 		235: 1103171583, // 41c10fff
 		234: 1103171583, // 41c10fff
@@ -195317,6 +197794,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_joinChatlistInvite: {
+		237: -1498291302, // a6b1e39a
 		236: -1498291302, // a6b1e39a
 		235: -1498291302, // a6b1e39a
 		234: -1498291302, // a6b1e39a
@@ -195399,6 +197877,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_getChatlistUpdates: {
+		237: -1992190687, // 89419521
 		236: -1992190687, // 89419521
 		235: -1992190687, // 89419521
 		234: -1992190687, // 89419521
@@ -195481,6 +197960,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_joinChatlistUpdates: {
+		237: -527828747, // e089f8f5
 		236: -527828747, // e089f8f5
 		235: -527828747, // e089f8f5
 		234: -527828747, // e089f8f5
@@ -195563,6 +198043,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_hideChatlistUpdates: {
+		237: 1726252795, // 66e486fb
 		236: 1726252795, // 66e486fb
 		235: 1726252795, // 66e486fb
 		234: 1726252795, // 66e486fb
@@ -195645,6 +198126,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_getLeaveChatlistSuggestions: {
+		237: -37955820, // fdbcd714
 		236: -37955820, // fdbcd714
 		235: -37955820, // fdbcd714
 		234: -37955820, // fdbcd714
@@ -195727,6 +198209,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_chatlists_leaveChatlist: {
+		237: 1962598714, // 74fae13a
 		236: 1962598714, // 74fae13a
 		235: 1962598714, // 74fae13a
 		234: 1962598714, // 74fae13a
@@ -195809,6 +198292,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_canSendStory30EB63F0: {
+		237: 820732912, // 30eb63f0
 		236: 820732912, // 30eb63f0
 		235: 820732912, // 30eb63f0
 		234: 820732912, // 30eb63f0
@@ -195846,6 +198330,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_sendStory: {
+		237: -1885443944, // 8f9e6898
 		236: -1885443944, // 8f9e6898
 		235: -1885443944, // 8f9e6898
 		234: -1885443944, // 8f9e6898
@@ -195926,6 +198411,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_editStory: {
+		237: 744728363,   // 2c63a72b
 		236: 744728363,   // 2c63a72b
 		235: 744728363,   // 2c63a72b
 		234: 744728363,   // 2c63a72b
@@ -196006,6 +198492,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_deleteStories: {
+		237: -1369842849, // ae59db5f
 		236: -1369842849, // ae59db5f
 		235: -1369842849, // ae59db5f
 		234: -1369842849, // ae59db5f
@@ -196086,6 +198573,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_togglePinned: {
+		237: -1703566865, // 9a75a1ef
 		236: -1703566865, // 9a75a1ef
 		235: -1703566865, // 9a75a1ef
 		234: -1703566865, // 9a75a1ef
@@ -196166,6 +198654,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getAllStories: {
+		237: -290400731, // eeb0d625
 		236: -290400731, // eeb0d625
 		235: -290400731, // eeb0d625
 		234: -290400731, // eeb0d625
@@ -196246,6 +198735,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getPinnedStories: {
+		237: 1478600156, // 5821a5dc
 		236: 1478600156, // 5821a5dc
 		235: 1478600156, // 5821a5dc
 		234: 1478600156, // 5821a5dc
@@ -196326,6 +198816,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getStoriesArchive: {
+		237: -1271586794, // b4352016
 		236: -1271586794, // b4352016
 		235: -1271586794, // b4352016
 		234: -1271586794, // b4352016
@@ -196406,6 +198897,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getStoriesByID: {
+		237: 1467271796, // 5774ca74
 		236: 1467271796, // 5774ca74
 		235: 1467271796, // 5774ca74
 		234: 1467271796, // 5774ca74
@@ -196486,6 +198978,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_toggleAllStoriesHidden: {
+		237: 2082822084, // 7c2557c4
 		236: 2082822084, // 7c2557c4
 		235: 2082822084, // 7c2557c4
 		234: 2082822084, // 7c2557c4
@@ -196566,6 +199059,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_readStories: {
+		237: -1521034552, // a556dac8
 		236: -1521034552, // a556dac8
 		235: -1521034552, // a556dac8
 		234: -1521034552, // a556dac8
@@ -196646,6 +199140,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_incrementStoryViews: {
+		237: -1308456197, // b2028afb
 		236: -1308456197, // b2028afb
 		235: -1308456197, // b2028afb
 		234: -1308456197, // b2028afb
@@ -196726,6 +199221,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getStoryViewsList: {
+		237: 2127707223, // 7ed23c57
 		236: 2127707223, // 7ed23c57
 		235: 2127707223, // 7ed23c57
 		234: 2127707223, // 7ed23c57
@@ -196806,6 +199302,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getStoriesViews: {
+		237: 685862088,   // 28e16cc8
 		236: 685862088,   // 28e16cc8
 		235: 685862088,   // 28e16cc8
 		234: 685862088,   // 28e16cc8
@@ -196886,6 +199383,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_exportStoryLink: {
+		237: 2072899360, // 7b8def20
 		236: 2072899360, // 7b8def20
 		235: 2072899360, // 7b8def20
 		234: 2072899360, // 7b8def20
@@ -196966,6 +199464,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_report19D8EB45: {
+		237: 433646405, // 19d8eb45
 		236: 433646405, // 19d8eb45
 		235: 433646405, // 19d8eb45
 		234: 433646405, // 19d8eb45
@@ -197017,6 +199516,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_activateStealthMode: {
+		237: 1471926630, // 57bbd166
 		236: 1471926630, // 57bbd166
 		235: 1471926630, // 57bbd166
 		234: 1471926630, // 57bbd166
@@ -197096,6 +199596,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_sendReaction: {
+		237: 2144810674, // 7fd736b2
 		236: 2144810674, // 7fd736b2
 		235: 2144810674, // 7fd736b2
 		234: 2144810674, // 7fd736b2
@@ -197175,6 +199676,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getPeerStories: {
+		237: 743103056, // 2c4ada50
 		236: 743103056, // 2c4ada50
 		235: 743103056, // 2c4ada50
 		234: 743103056, // 2c4ada50
@@ -197251,6 +199753,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getAllReadPeerStories: {
+		237: -1688541191, // 9b5ae7f9
 		236: -1688541191, // 9b5ae7f9
 		235: -1688541191, // 9b5ae7f9
 		234: -1688541191, // 9b5ae7f9
@@ -197327,6 +199830,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getPeerMaxIDs78499170: {
+		237: 2018087280, // 78499170
 		236: 2018087280, // 78499170
 		235: 2018087280, // 78499170
 		234: 2018087280, // 78499170
@@ -197350,6 +199854,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getChatsToSend: {
+		237: -1519744160, // a56a8b60
 		236: -1519744160, // a56a8b60
 		235: -1519744160, // a56a8b60
 		234: -1519744160, // a56a8b60
@@ -197426,6 +199931,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_togglePeerStoriesHidden: {
+		237: -1123805756, // bd0415c4
 		236: -1123805756, // bd0415c4
 		235: -1123805756, // bd0415c4
 		234: -1123805756, // bd0415c4
@@ -197502,6 +200008,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getStoryReactionsList: {
+		237: -1179482081, // b9b2881f
 		236: -1179482081, // b9b2881f
 		235: -1179482081, // b9b2881f
 		234: -1179482081, // b9b2881f
@@ -197574,6 +200081,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_togglePinnedToTop: {
+		237: 187268763, // 0b297e9b
 		236: 187268763, // 0b297e9b
 		235: 187268763, // 0b297e9b
 		234: 187268763, // 0b297e9b
@@ -197636,6 +200144,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_searchPosts: {
+		237: -780072697, // d1810907
 		236: -780072697, // d1810907
 		235: -780072697, // d1810907
 		234: -780072697, // d1810907
@@ -197694,6 +200203,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_createAlbum: {
+		237: -1553754395, // a36396e5
 		236: -1553754395, // a36396e5
 		235: -1553754395, // a36396e5
 		234: -1553754395, // a36396e5
@@ -197723,6 +200233,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_updateAlbum: {
+		237: 1582455222, // 5e5259b6
 		236: 1582455222, // 5e5259b6
 		235: 1582455222, // 5e5259b6
 		234: 1582455222, // 5e5259b6
@@ -197752,6 +200263,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_reorderAlbums: {
+		237: -2060059687, // 8535fbd9
 		236: -2060059687, // 8535fbd9
 		235: -2060059687, // 8535fbd9
 		234: -2060059687, // 8535fbd9
@@ -197781,6 +200293,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_deleteAlbum: {
+		237: -1925949744, // 8d3456d0
 		236: -1925949744, // 8d3456d0
 		235: -1925949744, // 8d3456d0
 		234: -1925949744, // 8d3456d0
@@ -197810,6 +200323,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getAlbums: {
+		237: 632548039, // 25b3eac7
 		236: 632548039, // 25b3eac7
 		235: 632548039, // 25b3eac7
 		234: 632548039, // 25b3eac7
@@ -197839,6 +200353,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_getAlbumStories: {
+		237: -1400869535, // ac806d61
 		236: -1400869535, // ac806d61
 		235: -1400869535, // ac806d61
 		234: -1400869535, // ac806d61
@@ -197868,6 +200383,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_stories_startLive: {
+		237: -798372642, // d069ccde
 		236: -798372642, // d069ccde
 		235: -798372642, // d069ccde
 		234: -798372642, // d069ccde
@@ -197891,6 +200407,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premium_getBoostsList: {
+		237: 1626764896, // 60f67660
 		236: 1626764896, // 60f67660
 		235: 1626764896, // 60f67660
 		234: 1626764896, // 60f67660
@@ -197965,6 +200482,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premium_getMyBoosts: {
+		237: 199719754, // 0be77b4a
 		236: 199719754, // 0be77b4a
 		235: 199719754, // 0be77b4a
 		234: 199719754, // 0be77b4a
@@ -198039,6 +200557,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premium_applyBoost: {
+		237: 1803396934, // 6b7da746
 		236: 1803396934, // 6b7da746
 		235: 1803396934, // 6b7da746
 		234: 1803396934, // 6b7da746
@@ -198113,6 +200632,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premium_getBoostsStatus: {
+		237: 70197089, // 042f1f61
 		236: 70197089, // 042f1f61
 		235: 70197089, // 042f1f61
 		234: 70197089, // 042f1f61
@@ -198187,6 +200707,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_premium_getUserBoosts: {
+		237: 965037343, // 39854d1f
 		236: 965037343, // 39854d1f
 		235: 965037343, // 39854d1f
 		234: 965037343, // 39854d1f
@@ -198260,6 +200781,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_isEligibleToJoin: {
+		237: 249313744, // 0edc39d0
 		236: 249313744, // 0edc39d0
 		235: 249313744, // 0edc39d0
 		234: 249313744, // 0edc39d0
@@ -198325,6 +200847,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_join: {
+		237: -1488007635, // a74ece2d
 		236: -1488007635, // a74ece2d
 		235: -1488007635, // a74ece2d
 		234: -1488007635, // a74ece2d
@@ -198390,6 +200913,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_leave: {
+		237: -1734824589, // 9898ad73
 		236: -1734824589, // 9898ad73
 		235: -1734824589, // 9898ad73
 		234: -1734824589, // 9898ad73
@@ -198455,6 +200979,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_updateSettings: {
+		237: 155164863, // 093fa0bf
 		236: 155164863, // 093fa0bf
 		235: 155164863, // 093fa0bf
 		234: 155164863, // 093fa0bf
@@ -198520,6 +201045,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_getStatus: {
+		237: 279353576, // 10a698e8
 		236: 279353576, // 10a698e8
 		235: 279353576, // 10a698e8
 		234: 279353576, // 10a698e8
@@ -198585,6 +201111,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_getSmsJob: {
+		237: 2005766191, // 778d902f
 		236: 2005766191, // 778d902f
 		235: 2005766191, // 778d902f
 		234: 2005766191, // 778d902f
@@ -198650,6 +201177,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_smsjobs_finishJob: {
+		237: 1327415076, // 4f1ebf24
 		236: 1327415076, // 4f1ebf24
 		235: 1327415076, // 4f1ebf24
 		234: 1327415076, // 4f1ebf24
@@ -198715,6 +201243,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_fragment_getCollectibleInfo: {
+		237: -1105295942, // be1e85ba
 		236: -1105295942, // be1e85ba
 		235: -1105295942, // be1e85ba
 		234: -1105295942, // be1e85ba
@@ -198778,6 +201307,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_createTone: {
+		237: 1252538643, // 4aa83913
 		236: 1252538643, // 4aa83913
 		235: 1252538643, // 4aa83913
 		234: 1252538643, // 4aa83913
@@ -198793,6 +201323,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_updateTone: {
+		237: -1875128487, // 903bcf59
 		236: -1875128487, // 903bcf59
 		235: -1875128487, // 903bcf59
 		234: -1875128487, // 903bcf59
@@ -198808,6 +201339,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_saveTone: {
+		237: 394447793, // 1782cbb1
 		236: 394447793, // 1782cbb1
 		235: 394447793, // 1782cbb1
 		234: 394447793, // 1782cbb1
@@ -198823,6 +201355,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_deleteTone: {
+		237: -583454358, // dd39316a
 		236: -583454358, // dd39316a
 		235: -583454358, // dd39316a
 		234: -583454358, // dd39316a
@@ -198838,6 +201371,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_getTone: {
+		237: -1293370877, // b2e8ba03
 		236: -1293370877, // b2e8ba03
 		235: -1293370877, // b2e8ba03
 		234: -1293370877, // b2e8ba03
@@ -198853,6 +201387,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_getTones: {
+		237: -1412066815, // abd59201
 		236: -1412066815, // abd59201
 		235: -1412066815, // abd59201
 		234: -1412066815, // abd59201
@@ -198868,6 +201403,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_aicompose_getToneExample: {
+		237: -776688876, // d1b4ab14
 		236: -776688876, // d1b4ab14
 		235: -776688876, // d1b4ab14
 		234: -776688876, // d1b4ab14
@@ -198883,6 +201419,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_create: {
+		237: -1506256404, // a63859ec
 		236: -1506256404, // a63859ec
 		235: -1506256404, // a63859ec
 		234: -1506256404, // a63859ec
@@ -198895,6 +201432,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_togglePeerLink: {
+		237: 1936576490, // 736dcfea
 		236: 1936576490, // 736dcfea
 		235: 1936576490, // 736dcfea
 		234: 1936576490, // 736dcfea
@@ -198907,6 +201445,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_getJoinedCommunities: {
+		237: -1503401936, // a663e830
 		236: -1503401936, // a663e830
 		235: -1503401936, // a663e830
 		234: -1503401936, // a663e830
@@ -198919,6 +201458,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_toggleCommunityCollapsedInDialogs: {
+		237: -681122838, // d766e3ea
 		236: -681122838, // d766e3ea
 		235: -681122838, // d766e3ea
 		234: -681122838, // d766e3ea
@@ -198931,6 +201471,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_getPeerLinkRequests: {
+		237: -1820904636, // 93773344
 		236: -1820904636, // 93773344
 		235: -1820904636, // 93773344
 		234: -1820904636, // 93773344
@@ -198943,6 +201484,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_togglePeerLinkRequestApproval: {
+		237: -1937630808, // 8c8219a8
 		236: -1937630808, // 8c8219a8
 		235: -1937630808, // 8c8219a8
 		234: -1937630808, // 8c8219a8
@@ -198955,6 +201497,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_toggleAllPeerLinkRequestApproval: {
+		237: -1075585731, // bfe3dd3d
 		236: -1075585731, // bfe3dd3d
 		235: -1075585731, // bfe3dd3d
 		234: -1075585731, // bfe3dd3d
@@ -198967,6 +201510,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_toggleParticipantBanned: {
+		237: -1721258737, // 9967ad0f
 		236: -1721258737, // 9967ad0f
 		235: -1721258737, // 9967ad0f
 		234: -1721258737, // 9967ad0f
@@ -198979,6 +201523,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_communities_getParticipantJoinedChats: {
+		237: -125916245, // f87eabab
 		236: -125916245, // f87eabab
 		235: -125916245, // f87eabab
 		234: -125916245, // f87eabab
@@ -198991,6 +201536,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_sendMessage: {
+		237: -1165140171, // ba8d5f35
 		236: -1165140171, // ba8d5f35
 		235: -1165140171, // ba8d5f35
 		234: -1165140171, // ba8d5f35
@@ -199003,6 +201549,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_deleteMessage: {
+		237: -1829312617, // 92f6e797
 		236: -1829312617, // 92f6e797
 		235: -1829312617, // 92f6e797
 		234: -1829312617, // 92f6e797
@@ -199015,6 +201562,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_reportMessage: {
+		237: -2029718849, // 8704f2bf
 		236: -2029718849, // 8704f2bf
 		235: -2029718849, // 8704f2bf
 		234: -2029718849, // 8704f2bf
@@ -199027,6 +201575,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_getCallbackAnswer: {
+		237: 1067738312, // 3fa464c8
 		236: 1067738312, // 3fa464c8
 		235: 1067738312, // 3fa464c8
 		234: 1067738312, // 3fa464c8
@@ -199039,6 +201588,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_editMessage: {
+		237: -811830693, // cf9c725b
 		236: -811830693, // cf9c725b
 		235: -811830693, // cf9c725b
 		234: -811830693, // cf9c725b
@@ -199050,6 +201600,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_deleteWelcomeMessage: {
+		237: -394090015, // e882a9e1
 		236: -394090015, // e882a9e1
 		235: -394090015, // e882a9e1
 		234: -394090015, // e882a9e1
@@ -199061,6 +201612,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_deleteAllWelcomeMessages: {
+		237: 1934595873, // 734f9721
 		236: 1934595873, // 734f9721
 		235: 1934595873, // 734f9721
 		234: 1934595873, // 734f9721
@@ -199072,6 +201624,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_ephemeral_getWelcomeMessages: {
+		237: -610614899, // db9ac18d
 		236: -610614899, // db9ac18d
 		235: -610614899, // db9ac18d
 		234: -610614899, // db9ac18d
@@ -199083,6 +201636,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_toncenter_performApiRequest: {
+		237: -1921262239, // 8d7bdd61
 		236: -1921262239, // 8d7bdd61
 		235: -1921262239, // 8d7bdd61
 		234: -1921262239, // 8d7bdd61
@@ -199093,6 +201647,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_toncenter_getStreamingUrl: {
+		237: -844143673, // cdaf63c7
 		236: -844143673, // cdaf63c7
 		235: -844143673, // cdaf63c7
 		234: -844143673, // cdaf63c7
@@ -199103,6 +201658,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getState: {
+		237: -1417432262, // ab83b33a
 		236: -1417432262, // ab83b33a
 		235: -1417432262, // ab83b33a
 		234: -1417432262, // ab83b33a
@@ -199113,6 +201669,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getUserAddresses: {
+		237: 1383456733, // 5275dfdd
 		236: 1383456733, // 5275dfdd
 		235: 1383456733, // 5275dfdd
 		234: 1383456733, // 5275dfdd
@@ -199123,6 +201680,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getTransactions: {
+		237: -1467807101, // a8830a83
 		236: -1467807101, // a8830a83
 		235: -1467807101, // a8830a83
 		234: -1467807101, // a8830a83
@@ -199133,6 +201691,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getTransactionsByIDs: {
+		237: -2128811338, // 811ceab6
 		236: -2128811338, // 811ceab6
 		235: -2128811338, // 811ceab6
 		234: -2128811338, // 811ceab6
@@ -199143,6 +201702,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getTransactionsByMsgHash: {
+		237: -1497663139, // a6bb795d
 		236: -1497663139, // a6bb795d
 		235: -1497663139, // a6bb795d
 		234: -1497663139, // a6bb795d
@@ -199153,6 +201713,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_exportSecretPhrase: {
+		237: -1871197780, // 9077c9ac
 		236: -1871197780, // 9077c9ac
 		235: -1871197780, // 9077c9ac
 		234: -1871197780, // 9077c9ac
@@ -199163,6 +201724,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_fetchEncryptedSecretPhrasePart: {
+		237: -180804145, // f53925cf
 		236: -180804145, // f53925cf
 		235: -180804145, // f53925cf
 		234: -180804145, // f53925cf
@@ -199173,6 +201735,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_replaceWallet: {
+		237: -658034964, // d8c72eec
 		236: -658034964, // d8c72eec
 		235: -658034964, // d8c72eec
 		234: -658034964, // d8c72eec
@@ -199183,6 +201746,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_disableBackup: {
+		237: 185331930, // 0b0bf0da
 		236: 185331930, // 0b0bf0da
 		235: 185331930, // 0b0bf0da
 		234: 185331930, // 0b0bf0da
@@ -199193,6 +201757,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getBackupHolderDcs: {
+		237: -780544876, // d179d494
 		236: -780544876, // d179d494
 		235: -780544876, // d179d494
 		234: -780544876, // d179d494
@@ -199203,6 +201768,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_enableBackup: {
+		237: 1157678373, // 4500c525
 		236: 1157678373, // 4500c525
 		235: 1157678373, // 4500c525
 		234: 1157678373, // 4500c525
@@ -199213,6 +201779,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getProofChallenge: {
+		237: 539354775, // 2025e697
 		236: 539354775, // 2025e697
 		235: 539354775, // 2025e697
 		234: 539354775, // 2025e697
@@ -199223,6 +201790,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_sendTransfer: {
+		237: -639247902, // d9e5d9e2
 		236: -639247902, // d9e5d9e2
 		235: -639247902, // d9e5d9e2
 		234: -639247902, // d9e5d9e2
@@ -199233,6 +201801,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getGaslessInfo: {
+		237: 1949167777, // 742df0a1
 		236: 1949167777, // 742df0a1
 		235: 1949167777, // 742df0a1
 		234: 1949167777, // 742df0a1
@@ -199243,6 +201812,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getExistingWaltBalance: {
+		237: 1763656544, // 691f4360
 		236: 1763656544, // 691f4360
 		235: 1763656544, // 691f4360
 		234: 1763656544, // 691f4360
@@ -199253,6 +201823,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_getNfts: {
+		237: -1944915036, // 8c12f3a4
 		236: -1944915036, // 8c12f3a4
 		235: -1944915036, // 8c12f3a4
 		234: -1944915036, // 8c12f3a4
@@ -199263,6 +201834,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectCreateSession: {
+		237: -862777274, // cc931046
 		236: -862777274, // cc931046
 		235: -862777274, // cc931046
 		234: -862777274, // cc931046
@@ -199273,6 +201845,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectRegisterKey: {
+		237: 864800540, // 338bcf1c
 		236: 864800540, // 338bcf1c
 		235: 864800540, // 338bcf1c
 		234: 864800540, // 338bcf1c
@@ -199283,6 +201856,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectSubmitConnectResult: {
+		237: -1027602567, // c2c00779
 		236: -1027602567, // c2c00779
 		235: -1027602567, // c2c00779
 		234: -1027602567, // c2c00779
@@ -199293,6 +201867,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectGetPending: {
+		237: 296673381, // 11aee065
 		236: 296673381, // 11aee065
 		235: 296673381, // 11aee065
 		234: 296673381, // 11aee065
@@ -199303,6 +201878,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectClaimRequest: {
+		237: 1723169601, // 66b57b41
 		236: 1723169601, // 66b57b41
 		235: 1723169601, // 66b57b41
 		234: 1723169601, // 66b57b41
@@ -199313,6 +201889,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectSubmitResponse: {
+		237: -87655108, // fac67d3c
 		236: -87655108, // fac67d3c
 		235: -87655108, // fac67d3c
 		234: -87655108, // fac67d3c
@@ -199323,6 +201900,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectNextEventId: {
+		237: 2002612804, // 775d7244
 		236: 2002612804, // 775d7244
 		235: 2002612804, // 775d7244
 		234: 2002612804, // 775d7244
@@ -199333,6 +201911,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectCloseSession: {
+		237: -700489266, // d63f61ce
 		236: -700489266, // d63f61ce
 		235: -700489266, // d63f61ce
 		234: -700489266, // d63f61ce
@@ -199343,6 +201922,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_wallet_tonConnectGetSessions: {
+		237: -1476414098, // a7ffb56e
 		236: -1476414098, // a7ffb56e
 		235: -1476414098, // a7ffb56e
 		234: -1476414098, // a7ffb56e
@@ -204057,12 +206637,14 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 
 	},
 	Predicate_botInlineMessageWidget: {
+		237: -1163823052, // baa17834
 		236: -1163823052, // baa17834
 		235: -1163823052, // baa17834
 		234: -1163823052, // baa17834
 		233: -1163823052, // baa17834
 	},
 	Predicate_contacts_exportNoPaidMessagesToken: {
+		237: -2084206930, // 83c586ae
 		236: -2084206930, // 83c586ae
 		235: -2084206930, // 83c586ae
 		234: -2084206930, // 83c586ae
@@ -204070,6 +206652,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -2084206930, // 83c586ae
 	},
 	Predicate_contacts_importNoPaidMessagesToken: {
+		237: 900187850, // 35a7c6ca
 		236: 900187850, // 35a7c6ca
 		235: 900187850, // 35a7c6ca
 		234: 900187850, // 35a7c6ca
@@ -204077,6 +206660,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 900187850, // 35a7c6ca
 	},
 	Predicate_exportedNoPaidMessagesToken: {
+		237: 1767755842, // 695dd042
 		236: 1767755842, // 695dd042
 		235: 1767755842, // 695dd042
 		234: 1767755842, // 695dd042
@@ -204084,30 +206668,35 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1767755842, // 695dd042
 	},
 	Predicate_inputBotInlineMessageWidget: {
+		237: -174611472, // f597a3f0
 		236: -174611472, // f597a3f0
 		235: -174611472, // f597a3f0
 		234: -174611472, // f597a3f0
 		233: -174611472, // f597a3f0
 	},
 	Predicate_inputBotInlineMessageWidgetId: {
+		237: -24413909, // fe8b792b
 		236: -24413909, // fe8b792b
 		235: -24413909, // fe8b792b
 		234: -24413909, // fe8b792b
 		233: -24413909, // fe8b792b
 	},
 	Predicate_inputMediaWidget: {
+		237: 1157021774, // 44f6c04e
 		236: 1157021774, // 44f6c04e
 		235: 1157021774, // 44f6c04e
 		234: 1157021774, // 44f6c04e
 		233: 1157021774, // 44f6c04e
 	},
 	Predicate_inputMediaWidgetId: {
+		237: 2089114805, // 7c855cb5
 		236: 2089114805, // 7c855cb5
 		235: 2089114805, // 7c855cb5
 		234: 2089114805, // 7c855cb5
 		233: 2089114805, // 7c855cb5
 	},
 	Predicate_inputShareThemeGift: {
+		237: 1069099867, // 3fb92b5b
 		236: 1069099867, // 3fb92b5b
 		235: 1069099867, // 3fb92b5b
 		234: 1069099867, // 3fb92b5b
@@ -204115,6 +206704,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1069099867, // 3fb92b5b
 	},
 	Predicate_inputWalletCardSticker: {
+		237: 1474250151, // 57df45a7
 		236: 1474250151, // 57df45a7
 		235: 1474250151, // 57df45a7
 		234: 1474250151, // 57df45a7
@@ -204122,6 +206712,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1474250151, // 57df45a7
 	},
 	Predicate_messageActionNoPaidMessagesTokenUsed: {
+		237: -1043140154, // c1d2f1c6
 		236: -1043140154, // c1d2f1c6
 		235: -1043140154, // c1d2f1c6
 		234: -1043140154, // c1d2f1c6
@@ -204129,42 +206720,49 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -1043140154, // c1d2f1c6
 	},
 	Predicate_messageMediaWidget: {
+		237: 574157332, // 2238f214
 		236: 574157332, // 2238f214
 		235: 574157332, // 2238f214
 		234: 574157332, // 2238f214
 		233: 574157332, // 2238f214
 	},
 	Predicate_messages_botWidgetQueryAnswer: {
+		237: -1783156701, // 95b73023
 		236: -1783156701, // 95b73023
 		235: -1783156701, // 95b73023
 		234: -1783156701, // 95b73023
 		233: -1783156701, // 95b73023
 	},
 	Predicate_messages_editInlineBotMessageWidgetData: {
+		237: 1670827563, // 6396ce2b
 		236: 1670827563, // 6396ce2b
 		235: 1670827563, // 6396ce2b
 		234: 1670827563, // 6396ce2b
 		233: 1670827563, // 6396ce2b
 	},
 	Predicate_messages_editMessageWidgetData: {
+		237: -165364706, // f624bc1e
 		236: -165364706, // f624bc1e
 		235: -165364706, // f624bc1e
 		234: -165364706, // f624bc1e
 		233: -165364706, // f624bc1e
 	},
 	Predicate_messages_editWidgetData: {
+		237: -356301888, // eac343c0
 		236: -356301888, // eac343c0
 		235: -356301888, // eac343c0
 		234: -356301888, // eac343c0
 		233: -356301888, // eac343c0
 	},
 	Predicate_messages_getBotWidgetQueryAnswer: {
+		237: 1549075833, // 5c550579
 		236: 1549075833, // 5c550579
 		235: 1549075833, // 5c550579
 		234: 1549075833, // 5c550579
 		233: 1549075833, // 5c550579
 	},
 	Predicate_messages_getShareThemeBackdrops: {
+		237: -195453198, // f4599ef2
 		236: -195453198, // f4599ef2
 		235: -195453198, // f4599ef2
 		234: -195453198, // f4599ef2
@@ -204172,24 +206770,28 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -195453198, // f4599ef2
 	},
 	Predicate_messages_getTranscriptionLangs: {
+		237: -1167271510, // ba6cd9aa
 		236: -1167271510, // ba6cd9aa
 		235: -1167271510, // ba6cd9aa
 		234: -1167271510, // ba6cd9aa
 		233: -1167271510, // ba6cd9aa
 	},
 	Predicate_messages_getWidgetPublicData: {
+		237: 1875194241, // 6fc53181
 		236: 1875194241, // 6fc53181
 		235: 1875194241, // 6fc53181
 		234: 1875194241, // 6fc53181
 		233: 1875194241, // 6fc53181
 	},
 	Predicate_messages_setBotWidgetQueryAnswer: {
+		237: -120722326, // f8cdec6a
 		236: -120722326, // f8cdec6a
 		235: -120722326, // f8cdec6a
 		234: -120722326, // f8cdec6a
 		233: -120722326, // f8cdec6a
 	},
 	Predicate_messages_setShareTheme: {
+		237: 1770691354, // 698a9b1a
 		236: 1770691354, // 698a9b1a
 		235: 1770691354, // 698a9b1a
 		234: 1770691354, // 698a9b1a
@@ -204197,24 +206799,28 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1770691354, // 698a9b1a
 	},
 	Predicate_messages_transcribeAudioFile: {
+		237: 120401655, // 072d2ef7
 		236: 120401655, // 072d2ef7
 		235: 120401655, // 072d2ef7
 		234: 120401655, // 072d2ef7
 		233: 120401655, // 072d2ef7
 	},
 	Predicate_messages_widgetPublicData: {
+		237: 71908351, // 04493bff
 		236: 71908351, // 04493bff
 		235: 71908351, // 04493bff
 		234: 71908351, // 04493bff
 		233: 71908351, // 04493bff
 	},
 	Predicate_messages_widgetPublicDataNotModified: {
+		237: -1189515689, // b9196e57
 		236: -1189515689, // b9196e57
 		235: -1189515689, // b9196e57
 		234: -1189515689, // b9196e57
 		233: -1189515689, // b9196e57
 	},
 	Predicate_payments_deleteStarGift: {
+		237: 1020983466, // 3cdaf8aa
 		236: 1020983466, // 3cdaf8aa
 		235: 1020983466, // 3cdaf8aa
 		234: 1020983466, // 3cdaf8aa
@@ -204222,6 +206828,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1020983466, // 3cdaf8aa
 	},
 	Predicate_payments_depositStarGift: {
+		237: -1063064929, // c0a2ea9f
 		236: -1063064929, // c0a2ea9f
 		235: -1063064929, // c0a2ea9f
 		234: -1063064929, // c0a2ea9f
@@ -204229,6 +206836,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -1063064929, // c0a2ea9f
 	},
 	Predicate_payments_displayStarGift: {
+		237: 1252389118, // 4aa5f0fe
 		236: 1252389118, // 4aa5f0fe
 		235: 1252389118, // 4aa5f0fe
 		234: 1252389118, // 4aa5f0fe
@@ -204236,6 +206844,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1252389118, // 4aa5f0fe
 	},
 	Predicate_payments_starGiftDepositPayload: {
+		237: 1918612715, // 725bb4eb
 		236: 1918612715, // 725bb4eb
 		235: 1918612715, // 725bb4eb
 		234: 1918612715, // 725bb4eb
@@ -204243,6 +206852,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1918612715, // 725bb4eb
 	},
 	Predicate_payments_withdrawStarGift: {
+		237: -333434706, // ec2030ae
 		236: -333434706, // ec2030ae
 		235: -333434706, // ec2030ae
 		234: -333434706, // ec2030ae
@@ -204250,6 +206860,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -333434706, // ec2030ae
 	},
 	Predicate_shareThemeBackdropOption: {
+		237: 1170331218, // 45c1d652
 		236: 1170331218, // 45c1d652
 		235: 1170331218, // 45c1d652
 		234: 1170331218, // 45c1d652
@@ -204257,6 +206868,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1170331218, // 45c1d652
 	},
 	Predicate_shareThemeBackdrops: {
+		237: -1427448608, // aaeadce0
 		236: -1427448608, // aaeadce0
 		235: -1427448608, // aaeadce0
 		234: -1427448608, // aaeadce0
@@ -204264,6 +206876,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -1427448608, // aaeadce0
 	},
 	Predicate_shareThemeBackdropsNotModified: {
+		237: 2050977279, // 7a3f6dff
 		236: 2050977279, // 7a3f6dff
 		235: 2050977279, // 7a3f6dff
 		234: 2050977279, // 7a3f6dff
@@ -204271,6 +206884,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 2050977279, // 7a3f6dff
 	},
 	Predicate_shareThemeDefault: {
+		237: -1783830449, // 95ace84f
 		236: -1783830449, // 95ace84f
 		235: -1783830449, // 95ace84f
 		234: -1783830449, // 95ace84f
@@ -204278,6 +206892,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -1783830449, // 95ace84f
 	},
 	Predicate_shareThemeEmojiBackdrop: {
+		237: 1689466081, // 64b334e1
 		236: 1689466081, // 64b334e1
 		235: 1689466081, // 64b334e1
 		234: 1689466081, // 64b334e1
@@ -204285,6 +206900,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1689466081, // 64b334e1
 	},
 	Predicate_shareThemeGift: {
+		237: -336796051, // ebece66d
 		236: -336796051, // ebece66d
 		235: -336796051, // ebece66d
 		234: -336796051, // ebece66d
@@ -204292,48 +206908,56 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -336796051, // ebece66d
 	},
 	Predicate_updateBotWidgetCopyQuery: {
+		237: -91635977, // fa89bef7
 		236: -91635977, // fa89bef7
 		235: -91635977, // fa89bef7
 		234: -91635977, // fa89bef7
 		233: -91635977, // fa89bef7
 	},
 	Predicate_updateBotWidgetQuery: {
+		237: -1284243864, // b373fe68
 		236: -1284243864, // b373fe68
 		235: -1284243864, // b373fe68
 		234: -1284243864, // b373fe68
 		233: -1284243864, // b373fe68
 	},
 	Predicate_updateEditForumTopic: {
+		237: 593913436, // 2366665c
 		236: 593913436, // 2366665c
 		235: 593913436, // 2366665c
 		234: 593913436, // 2366665c
 		233: 593913436, // 2366665c
 	},
 	Predicate_updateInlineBotWidgetQuery: {
+		237: -1510965752, // a5f07e08
 		236: -1510965752, // a5f07e08
 		235: -1510965752, // a5f07e08
 		234: -1510965752, // a5f07e08
 		233: -1510965752, // a5f07e08
 	},
 	Predicate_updateMessageWidgetData: {
+		237: -1146062627, // bbb078dd
 		236: -1146062627, // bbb078dd
 		235: -1146062627, // bbb078dd
 		234: -1146062627, // bbb078dd
 		233: -1146062627, // bbb078dd
 	},
 	Predicate_updateTranscribedAudioFile: {
+		237: 1934372475, // 734c2e7b
 		236: 1934372475, // 734c2e7b
 		235: 1934372475, // 734c2e7b
 		234: 1934372475, // 734c2e7b
 		233: 1934372475, // 734c2e7b
 	},
 	Predicate_userWallet: {
+		237: 1162684215, // 454d2737
 		236: 1162684215, // 454d2737
 		235: 1162684215, // 454d2737
 		234: 1162684215, // 454d2737
 		233: 1162684215, // 454d2737
 	},
 	Predicate_walletTransactionPeerChannel: {
+		237: 1424428081, // 54e70c31
 		236: 1424428081, // 54e70c31
 		235: 1424428081, // 54e70c31
 		234: 1424428081, // 54e70c31
@@ -204341,6 +206965,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 1424428081, // 54e70c31
 	},
 	Predicate_walletTransactionPeerTelegramGift: {
+		237: -193817447, // f4729499
 		236: -193817447, // f4729499
 		235: -193817447, // f4729499
 		234: -193817447, // f4729499
@@ -204348,6 +206973,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -193817447, // f4729499
 	},
 	Predicate_wallet_card: {
+		237: -1898953807, // 8ed043b1
 		236: -1898953807, // 8ed043b1
 		235: -1898953807, // 8ed043b1
 		234: -1898953807, // 8ed043b1
@@ -204355,6 +206981,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -1898953807, // 8ed043b1
 	},
 	Predicate_wallet_cardSticker: {
+		237: -218035014, // f3010cba
 		236: -218035014, // f3010cba
 		235: -218035014, // f3010cba
 		234: -218035014, // f3010cba
@@ -204362,6 +206989,7 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: -218035014, // f3010cba
 	},
 	Predicate_wallet_setCardStickers: {
+		237: 109382060, // 068509ac
 		236: 109382060, // 068509ac
 		235: 109382060, // 068509ac
 		234: 109382060, // 068509ac
@@ -204369,337 +206997,495 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		232: 109382060, // 068509ac
 	},
 	Predicate_widgetQueryTypeData: {
+		237: 383307531, // 16d8cf0b
 		236: 383307531, // 16d8cf0b
 		235: 383307531, // 16d8cf0b
 		234: 383307531, // 16d8cf0b
 		233: 383307531, // 16d8cf0b
 	},
 	Predicate_widgetQueryTypeSentTransaction: {
+		237: -12897356, // ff3b33b4
 		236: -12897356, // ff3b33b4
 		235: -12897356, // ff3b33b4
 		234: -12897356, // ff3b33b4
 		233: -12897356, // ff3b33b4
 	},
 	Predicate_widgetQueryTypeSignData: {
+		237: 421545948, // 192047dc
 		236: 421545948, // 192047dc
 		235: 421545948, // 192047dc
 		234: 421545948, // 192047dc
 		233: 421545948, // 192047dc
 	},
 	Predicate_aicompose_setChatStyle: {
+		237: 1570322880, // 5d9939c0
 		236: 1570322880, // 5d9939c0
 		235: 1570322880, // 5d9939c0
 		234: 1570322880, // 5d9939c0
 	},
 	Predicate_botProfileWidget: {
+		237: 2082111522, // 7c1a8022
 		236: 2082111522, // 7c1a8022
 		235: 2082111522, // 7c1a8022
 	},
 	Predicate_bots_editProfileWidgetChatData: {
+		237: -54385831, // fcc22359
 		236: -54385831, // fcc22359
 		235: -54385831, // fcc22359
 	},
 	Predicate_bots_editProfileWidgetData: {
+		237: 905942386, // 35ff9572
 		236: 905942386, // 35ff9572
 		235: 905942386, // 35ff9572
 	},
 	Predicate_bots_getProfileWidgetPublicData: {
+		237: 1923143539, // 72a0d773
 		236: 1923143539, // 72a0d773
 		235: 1923143539, // 72a0d773
 	},
 	Predicate_bots_getProfileWidgetQueryAnswer: {
+		237: -2055962508, // 85748074
 		236: -2055962508, // 85748074
 		235: -2055962508, // 85748074
 	},
 	Predicate_bots_setBotSettings: {
+		237: 2093007050, // 7cc0c0ca
 		236: 2093007050, // 7cc0c0ca
 		235: 2093007050, // 7cc0c0ca
 	},
 	Predicate_channels_editChannelNews: {
+		237: -687539835, // d704f985
 		236: -687539835, // d704f985
 		235: -687539835, // d704f985
 	},
 	Predicate_channels_joinChannel: {
+		237: 1097643276, // 416cb50c
 		236: 1097643276, // 416cb50c
 		235: 1097643276, // 416cb50c
 	},
 	Predicate_feedItemInterestCategories: {
+		237: 1810307195, // 6be7187b
 		236: 1810307195, // 6be7187b
 		235: 1810307195, // 6be7187b
 	},
 	Predicate_feedItemMessage: {
+		237: 2121511845, // 7e73b3a5
 		236: 2121511845, // 7e73b3a5
 		235: 2121511845, // 7e73b3a5
 	},
 	Predicate_feedItemMessageGroup: {
+		237: 1697598577, // 652f4c71
 		236: 1697598577, // 652f4c71
 		235: 1697598577, // 652f4c71
 	},
 	Predicate_feedPosition: {
+		237: 1348066419, // 5059dc73
 		236: 1348066419, // 5059dc73
 		235: 1348066419, // 5059dc73
 	},
 	Predicate_feed_dislikePost: {
+		237: 1299191644, // 4d70175c
 		236: 1299191644, // 4d70175c
 		235: 1299191644, // 4d70175c
 	},
 	Predicate_feed_feedMessages: {
-		236: -587770695, // dcf754b9
-		235: -587770695, // dcf754b9
+		237: -1250931436, // b5704d14
+		236: -587770695,  // dcf754b9
+		235: -587770695,  // dcf754b9
 	},
 	Predicate_feed_feedMessagesNotModified: {
+		237: -945711390, // c7a196e2
 		236: -619039485, // db1a3503
 		235: -619039485, // db1a3503
 	},
 	Predicate_feed_forYouFeed: {
+		237: -1096716611, // bea16ebd
 		236: -1096716611, // bea16ebd
 		235: -1096716611, // bea16ebd
 	},
 	Predicate_feed_getFeed: {
-		236: 2121717715, // 7e76d7d3
-		235: 2121717715, // 7e76d7d3
+		237: -1679650959, // 9be28f71
+		236: 2121717715,  // 7e76d7d3
+		235: 2121717715,  // 7e76d7d3
 	},
 	Predicate_feed_getForYou: {
+		237: 867755499, // 33b8e5eb
 		236: 867755499, // 33b8e5eb
 		235: 867755499, // 33b8e5eb
 	},
 	Predicate_feed_getInterestCategories: {
+		237: -1166402118, // ba7a1dba
 		236: -1166402118, // ba7a1dba
 		235: -1166402118, // ba7a1dba
 	},
 	Predicate_feed_getSponsoredMessages: {
+		237: -2018568492, // 87af16d4
 		236: -2018568492, // 87af16d4
 	},
 	Predicate_feed_interestCategories: {
+		237: -323604576, // ecb62fa0
 		236: -323604576, // ecb62fa0
 		235: -323604576, // ecb62fa0
 	},
 	Predicate_feed_interestCategoriesNotModified: {
+		237: 2043617685, // 79cf2195
 		236: 2043617685, // 79cf2195
 		235: 2043617685, // 79cf2195
 	},
 	Predicate_feed_interestCategory: {
+		237: 1816553187, // 6c4666e3
 		236: 1816553187, // 6c4666e3
 		235: 1816553187, // 6c4666e3
 	},
 	Predicate_feed_likePost: {
+		237: 457925246, // 1b4b627e
 		236: 457925246, // 1b4b627e
 		235: 457925246, // 1b4b627e
 	},
 	Predicate_feed_readFeed: {
+		237: -1271479809, // b436c1ff
 		236: -1271479809, // b436c1ff
 		235: -1271479809, // b436c1ff
 	},
 	Predicate_feed_setInterestCategories: {
+		237: -1624680228, // 9f2958dc
 		236: -1624680228, // 9f2958dc
 		235: -1624680228, // 9f2958dc
 	},
 	Predicate_inputAiComposeStyle: {
+		237: -1474231824, // a82101f0
 		236: -1474231824, // a82101f0
 		235: -1474231824, // a82101f0
 		234: -1474231824, // a82101f0
 	},
 	Predicate_inputFeedEvent: {
+		237: 1871255310, // 6f89170e
 		236: 1871255310, // 6f89170e
 		235: 1871255310, // 6f89170e
 	},
 	Predicate_messageActionBotInvite: {
+		237: -452349573, // e509b17b
 		236: -452349573, // e509b17b
 		235: -452349573, // e509b17b
 		234: -452349573, // e509b17b
 	},
 	Predicate_messageActionStarGiftOnchainOffer: {
+		237: 1145726312, // 444a6568
 		236: 1145726312, // 444a6568
 		235: 1145726312, // 444a6568
 		234: 1145726312, // 444a6568
 	},
 	Predicate_messages_getTranscriptionModels: {
+		237: 136274721, // 081f6321
 		236: 136274721, // 081f6321
 		235: 136274721, // 081f6321
 		234: 136274721, // 081f6321
 	},
 	Predicate_messages_getVoipModels: {
+		237: 546169867, // 208de40b
 		236: 546169867, // 208de40b
 		235: 546169867, // 208de40b
 	},
 	Predicate_messages_inviteUsersToBot: {
+		237: 498593787, // 1db7effb
 		236: 498593787, // 1db7effb
 		235: 498593787, // 1db7effb
 		234: 498593787, // 1db7effb
 	},
 	Predicate_messages_reportFeedEvents: {
+		237: -459090480, // e4a2d5d0
 		236: -459090480, // e4a2d5d0
 		235: -459090480, // e4a2d5d0
 	},
 	Predicate_messages_reportNotSpam: {
+		237: -876570693, // cbc097bb
 		236: -876570693, // cbc097bb
 		235: -876570693, // cbc097bb
 	},
 	Predicate_payments_acceptStarGiftOnchainOffer: {
+		237: -71655714, // fbba9ede
 		236: -71655714, // fbba9ede
 		235: -71655714, // fbba9ede
 		234: -71655714, // fbba9ede
 	},
 	Predicate_payments_buyStarGiftOnchain: {
+		237: 1551278953, // 5c76a369
 		236: 1551278953, // 5c76a369
 		235: 1551278953, // 5c76a369
 		234: 1551278953, // 5c76a369
 	},
 	Predicate_payments_cancelStarGiftOnchainOffer: {
+		237: 470989500, // 1c12babc
 		236: 470989500, // 1c12babc
 		235: 470989500, // 1c12babc
 		234: 470989500, // 1c12babc
 	},
 	Predicate_payments_cancelStarGiftOnchainSale: {
+		237: -1571862214, // a24f493a
 		236: -1571862214, // a24f493a
 		235: -1571862214, // a24f493a
 		234: -1571862214, // a24f493a
 	},
 	Predicate_payments_declineStarGiftOnchainOffer: {
+		237: 1511098022, // 5a1186a6
 		236: 1511098022, // 5a1186a6
 		235: 1511098022, // 5a1186a6
 		234: 1511098022, // 5a1186a6
 	},
 	Predicate_payments_getResaleStarGiftsMerged: {
+		237: 1831727789, // 6d2df2ad
 		236: 1831727789, // 6d2df2ad
 		235: 1831727789, // 6d2df2ad
 	},
 	Predicate_payments_sendStarGiftOnchainOffer: {
+		237: -1250062274, // b57d903e
 		236: -1250062274, // b57d903e
 		235: -1250062274, // b57d903e
 		234: -1250062274, // b57d903e
 	},
 	Predicate_payments_starGiftOnchainFixedSalePayload: {
+		237: -2097560905, // 82f9c2b7
 		236: -2097560905, // 82f9c2b7
 		235: -2097560905, // 82f9c2b7
 		234: -2097560905, // 82f9c2b7
 	},
 	Predicate_payments_starGiftOnchainOfferTx: {
+		237: -27885105, // fe5681cf
 		236: -27885105, // fe5681cf
 		235: -27885105, // fe5681cf
 		234: -27885105, // fe5681cf
 	},
 	Predicate_payments_starGiftOnchainOfferTxInitState: {
+		237: 148300917, // 08d6e475
 		236: 148300917, // 08d6e475
 		235: 148300917, // 08d6e475
 		234: 148300917, // 08d6e475
 	},
 	Predicate_payments_starGiftOnchainOfferTxMessage: {
+		237: -2003007979, // 889c8615
 		236: -2003007979, // 889c8615
 		235: -2003007979, // 889c8615
 		234: -2003007979, // 889c8615
 	},
 	Predicate_payments_starGiftOnchainSalePayload: {
+		237: 1024677616, // 3d1356f0
 		236: 1024677616, // 3d1356f0
 		235: 1024677616, // 3d1356f0
 		234: 1024677616, // 3d1356f0
 	},
 	Predicate_payments_updateStarGiftOnchainPrice: {
+		237: -1035934769, // c240e3cf
 		236: -1035934769, // c240e3cf
 		235: -1035934769, // c240e3cf
 		234: -1035934769, // c240e3cf
 	},
 	Predicate_payments_withdrawStarsRevenueToWallet: {
+		237: 1461184265, // 5717e709
 		236: 1461184265, // 5717e709
 		235: 1461184265, // 5717e709
 		234: 1461184265, // 5717e709
 	},
 	Predicate_transcriptionModel: {
+		237: 12676885, // 00c16f15
 		236: 12676885, // 00c16f15
 		235: 12676885, // 00c16f15
 		234: 12676885, // 00c16f15
 	},
 	Predicate_updateBotProfileWidget: {
+		237: -1899234323, // 8ecbfbed
 		236: -1899234323, // 8ecbfbed
 		235: -1899234323, // 8ecbfbed
 	},
 	Predicate_updateBotProfileWidgetData: {
+		237: -389670232, // e8c61aa8
 		236: -389670232, // e8c61aa8
 		235: -389670232, // e8c61aa8
 	},
 	Predicate_updateBotProfileWidgetQuery: {
+		237: -1444874970, // a9e0f526
 		236: -1444874970, // a9e0f526
 		235: -1444874970, // a9e0f526
 	},
 	Predicate_updateReadFeed: {
+		237: 1951948721, // 74585fb1
 		236: 1951948721, // 74585fb1
 		235: 1951948721, // 74585fb1
 	},
 	Predicate_voipModel: {
+		237: 389459662, // 1736aece
 		236: 389459662, // 1736aece
 		235: 389459662, // 1736aece
 	},
 	Predicate_walletOnchainGiftActionBuy: {
+		237: -114117331, // f932b52d
 		236: -114117331, // f932b52d
 		235: -114117331, // f932b52d
 		234: -114117331, // f932b52d
 	},
 	Predicate_walletOnchainGiftActionChangePrice: {
+		237: 1208637885, // 480a59bd
 		236: 1208637885, // 480a59bd
 		235: 1208637885, // 480a59bd
 		234: 1208637885, // 480a59bd
 	},
 	Predicate_walletOnchainGiftActionDelist: {
+		237: -1710739570, // 9a082f8e
 		236: -1710739570, // 9a082f8e
 		235: -1710739570, // 9a082f8e
 		234: -1710739570, // 9a082f8e
 	},
 	Predicate_walletOnchainGiftActionOfferAccept: {
+		237: -187298232, // f4d60e48
 		236: -187298232, // f4d60e48
 		235: -187298232, // f4d60e48
 		234: -187298232, // f4d60e48
 	},
 	Predicate_walletOnchainGiftActionOfferCancel: {
+		237: 1707653005, // 65c8b78d
 		236: 1707653005, // 65c8b78d
 		235: 1707653005, // 65c8b78d
 		234: 1707653005, // 65c8b78d
 	},
 	Predicate_walletOnchainGiftActionOfferCreate: {
+		237: -451948018, // e50fd20e
 		236: -451948018, // e50fd20e
 		235: -451948018, // e50fd20e
 		234: -451948018, // e50fd20e
 	},
 	Predicate_walletOnchainGiftActionOfferDecline: {
+		237: -978823956, // c5a854ec
 		236: -978823956, // c5a854ec
 		235: -978823956, // c5a854ec
 		234: -978823956, // c5a854ec
 	},
 	Predicate_walletOnchainGiftActionOfferExpire: {
+		237: -628781360, // da858ed0
 		236: -628781360, // da858ed0
 		235: -628781360, // da858ed0
 		234: -628781360, // da858ed0
 	},
 	Predicate_walletStakingActionDeposit: {
+		237: 1438248251, // 55b9ed3b
 		236: 1438248251, // 55b9ed3b
 	},
 	Predicate_walletStakingActionWithdraw: {
+		237: 253279603, // 0f18bd73
 		236: 253279603, // 0f18bd73
 	},
 	Predicate_walletStakingActionWithdrawPending: {
+		237: 887385256, // 34e46ca8
 		236: 887385256, // 34e46ca8
 	},
 	Predicate_walletStakingInfo: {
+		237: 2012441587, // 77f36bf3
 		236: 2012441587, // 77f36bf3
 	},
 	Predicate_walletStakingPrepared: {
+		237: 1050820527, // 3ea23faf
 		236: 1050820527, // 3ea23faf
 	},
 	Predicate_walletTransactionPeerOnchainGift: {
+		237: 1257549816, // 4af4aff8
 		236: 1257549816, // 4af4aff8
 		235: 1257549816, // 4af4aff8
 		234: 1257549816, // 4af4aff8
 	},
 	Predicate_walletTransactionPeerStaking: {
+		237: -1619557385, // 9f7783f7
 		236: -1619557385, // 9f7783f7
 	},
 	Predicate_wallet_getStakingInfo: {
+		237: -1487040261, // a75d90fb
 		236: -1487040261, // a75d90fb
 	},
 	Predicate_wallet_stake: {
+		237: 840788815, // 321d6b4f
 		236: 840788815, // 321d6b4f
 	},
 	Predicate_wallet_unstake: {
+		237: -194034900, // f46f432c
 		236: -194034900, // f46f432c
+	},
+	Predicate_account_confirmSimBind: {
+		237: 1840987710, // 6dbb3e3e
+	},
+	Predicate_account_confirmSimBindOutbound: {
+		237: -169499005, // f5e5a683
+	},
+	Predicate_account_getSimBindState: {
+		237: 1317694125, // 4e8a6aad
+	},
+	Predicate_account_reportSimBindDiagnostics: {
+		237: 19231714, // 012573e2
+	},
+	Predicate_account_reportSimState: {
+		237: 65628344, // 03e968b8
+	},
+	Predicate_account_requestSimBind: {
+		237: -1882636409, // 8fc93f87
+	},
+	Predicate_account_requestSimBindOutbound: {
+		237: -456532258, // e4c9dede
+	},
+	Predicate_account_simBindChallenge: {
+		237: 2047481077, // 7a0a14f5
+	},
+	Predicate_account_simBindState: {
+		237: 245892240, // 0ea80490
+	},
+	Predicate_feedSettings: {
+		237: 1913803262, // 721251fe
+	},
+	Predicate_feedSourcesSettings: {
+		237: 333913276, // 13e71cbc
+	},
+	Predicate_feed_getHiddenChannels: {
+		237: -310642645, // ed7bf82b
+	},
+	Predicate_feed_getSettings: {
+		237: -935281209, // c840bdc7
+	},
+	Predicate_feed_hiddenChannel: {
+		237: -1310347068, // b1e5b0c4
+	},
+	Predicate_feed_hiddenChannels: {
+		237: 173820154, // 0a5c48fa
+	},
+	Predicate_feed_setChannelHidden: {
+		237: 513165041, // 1e9646f1
+	},
+	Predicate_feed_setExpandedView: {
+		237: -795084361, // d09bf9b7
+	},
+	Predicate_feed_setForYouSettings: {
+		237: -567868313, // de270467
+	},
+	Predicate_feed_setSelectedTab: {
+		237: -64824360, // fc22dbd8
+	},
+	Predicate_feed_translatePosts: {
+		237: -422086306, // e6d7795e
+	},
+	Predicate_inputFeedPost: {
+		237: -2046282663, // 86083459
+	},
+	Predicate_inputFeedPostText: {
+		237: -339947570, // ebbccfce
+	},
+	Predicate_inputSimBindDiagnosticEvent: {
+		237: -900221194, // ca57b6f6
+	},
+	Predicate_inputSimBindDiagnosticSubscription: {
+		237: 619505180, // 24ece61c
+	},
+	Predicate_inputSimInfo: {
+		237: -1435250689, // aa73cfff
+	},
+	Predicate_updateForYouSettings: {
+		237: -1239997010, // b61725ae
+	},
+	Predicate_updateSimBindState: {
+		237: -978470203, // c5adbac5
 	},
 }
 
@@ -208280,6 +211066,36 @@ var clazzIdNameRegisters2 = map[int32]string{
 	840788815:   Predicate_wallet_stake,                             // 321d6b4f
 	-194034900:  Predicate_wallet_unstake,                           // f46f432c
 	-2018568492: Predicate_feed_getSponsoredMessages,                // 87af16d4
+	-978470203:  Predicate_updateSimBindState,                       // c5adbac5
+	-1239997010: Predicate_updateForYouSettings,                     // b61725ae
+	-945711390:  Predicate_feed_feedMessagesNotModified,             // c7a196e2
+	-1250931436: Predicate_feed_feedMessages,                        // b5704d14
+	-1435250689: Predicate_inputSimInfo,                             // aa73cfff
+	619505180:   Predicate_inputSimBindDiagnosticSubscription,       // 24ece61c
+	-900221194:  Predicate_inputSimBindDiagnosticEvent,              // ca57b6f6
+	245892240:   Predicate_account_simBindState,                     // 0ea80490
+	2047481077:  Predicate_account_simBindChallenge,                 // 7a0a14f5
+	333913276:   Predicate_feedSourcesSettings,                      // 13e71cbc
+	1913803262:  Predicate_feedSettings,                             // 721251fe
+	-2046282663: Predicate_inputFeedPost,                            // 86083459
+	-339947570:  Predicate_inputFeedPostText,                        // ebbccfce
+	-1310347068: Predicate_feed_hiddenChannel,                       // b1e5b0c4
+	173820154:   Predicate_feed_hiddenChannels,                      // 0a5c48fa
+	-1882636409: Predicate_account_requestSimBind,                   // 8fc93f87
+	1840987710:  Predicate_account_confirmSimBind,                   // 6dbb3e3e
+	-456532258:  Predicate_account_requestSimBindOutbound,           // e4c9dede
+	-169499005:  Predicate_account_confirmSimBindOutbound,           // f5e5a683
+	1317694125:  Predicate_account_getSimBindState,                  // 4e8a6aad
+	65628344:    Predicate_account_reportSimState,                   // 03e968b8
+	19231714:    Predicate_account_reportSimBindDiagnostics,         // 012573e2
+	-1679650959: Predicate_feed_getFeed,                             // 9be28f71
+	-935281209:  Predicate_feed_getSettings,                         // c840bdc7
+	-64824360:   Predicate_feed_setSelectedTab,                      // fc22dbd8
+	-795084361:  Predicate_feed_setExpandedView,                     // d09bf9b7
+	-567868313:  Predicate_feed_setForYouSettings,                   // de270467
+	-422086306:  Predicate_feed_translatePosts,                      // e6d7795e
+	-310642645:  Predicate_feed_getHiddenChannels,                   // ed7bf82b
+	513165041:   Predicate_feed_setChannelHidden,                    // 1e9646f1
 }
 
 func GetClazzID(clazzName string, layer int) int32 {

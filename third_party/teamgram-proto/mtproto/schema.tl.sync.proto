@@ -281,6 +281,7 @@ message Authorization {
   string ip = 18;
   string country = 19;
   string region = 20;
+  bool sim_bind_primary = 21;
 }
 
 // TL_authorization
@@ -13843,6 +13844,8 @@ message Update {
   FeedPosition max_position = 250;
   google.protobuf.Int32Value unread_count = 251;
   google.protobuf.Int32Value unread_muted_count = 252;
+  account_SimBindState state = 253;
+  FeedSettings settings_FEEDSETTINGS = 254;
 }
 
 // TL_updateNewMessage
@@ -20937,6 +20940,7 @@ message feed_FeedMessages {
   repeated Message messages = 6;
   repeated Chat chats = 7;
   repeated User users = 8;
+  FeedSettings settings = 9;
 }
 
 message FeedItem {
@@ -21222,4 +21226,174 @@ message TL_walletStakingActionWithdraw {
 // walletStakingActionWithdrawPending
 message TL_walletStakingActionWithdrawPending {
   WalletStakingAction data2 = 1;
+}
+
+message InputSimInfo {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  bool ambiguous = 3;
+  google.protobuf.Int32Value subscription_id = 4;
+  google.protobuf.StringValue carrier = 5;
+  google.protobuf.StringValue ios_token = 6;
+}
+
+message InputSimBindDiagnosticSubscription {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  int32 subscription_id = 3;
+  google.protobuf.Int32Value slot_index = 4;
+  google.protobuf.Int32Value sim_state = 5;
+  google.protobuf.StringValue home_mcc_mnc = 6;
+}
+
+message InputSimBindDiagnosticEvent {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  bool sim_present = 3;
+  bool sim_changed = 4;
+  string event_id = 5;
+  google.protobuf.StringValue correlation_id = 6;
+  string trigger = 7;
+  string network = 8;
+  int32 client_date = 9;
+  repeated InputSimBindDiagnosticSubscription subscriptions = 10;
+  google.protobuf.Int32Value active_subscription_count = 11;
+  google.protobuf.Int32Value background_seconds = 12;
+  google.protobuf.Int32Value check_duration_ms = 13;
+  google.protobuf.StringValue reason = 14;
+  google.protobuf.StringValue ui_event = 15;
+  google.protobuf.Int32Value local_bound_subscription_id = 16;
+  google.protobuf.StringValue code_entry = 17;
+  google.protobuf.StringValue retriever_result = 18;
+  google.protobuf.StringValue retriever_error = 19;
+  google.protobuf.Int32Value cached_state_age_seconds = 20;
+  google.protobuf.StringValue last_server_outcome = 21;
+  InputSimInfo sim = 22;
+}
+
+message account_SimBindState {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  bool bound = 3;
+  bool primary = 4;
+  bool weak = 5;
+  bool required = 6;
+  bool restricted = 7;
+  google.protobuf.Int32Value until_date = 8;
+}
+
+message account_SimBindChallenge {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  string token = 3;
+  int32 expires = 4;
+  repeated string numbers = 5;
+}
+
+message FeedSourcesSettings {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  bool exclude_archive = 3;
+  repeated int32 filter_ids = 4;
+}
+
+message FeedSettings {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  bool exclude_archive = 3;
+  bool open_added = 4;
+  bool expanded_view = 5;
+  repeated int32 filter_ids = 6;
+  google.protobuf.StringValue for_you_translate_to_lang = 7;
+  repeated string for_you_do_not_translate_langs = 8;
+}
+
+message InputFeedPost {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  InputPeer peer = 3;
+  int32 msg_id = 4;
+  TextWithEntities text = 5;
+}
+
+message feed_HiddenChannel {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  Peer peer = 3;
+  int32 hidden_at = 4;
+}
+
+message feed_HiddenChannels {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  int32 count = 3;
+  repeated feed_HiddenChannel items = 4;
+  repeated Chat chats = 5;
+  repeated User users = 6;
+  string next_offset = 7;
+}
+
+// updateSimBindState
+message TL_updateSimBindState {
+  Update data2 = 1;
+}
+
+// updateForYouSettings
+message TL_updateForYouSettings {
+  Update data2 = 1;
+}
+
+// inputSimInfo
+message TL_inputSimInfo {
+  InputSimInfo data2 = 1;
+}
+
+// inputSimBindDiagnosticSubscription
+message TL_inputSimBindDiagnosticSubscription {
+  InputSimBindDiagnosticSubscription data2 = 1;
+}
+
+// inputSimBindDiagnosticEvent
+message TL_inputSimBindDiagnosticEvent {
+  InputSimBindDiagnosticEvent data2 = 1;
+}
+
+// account.simBindState
+message TL_account_simBindState {
+  account_SimBindState data2 = 1;
+}
+
+// account.simBindChallenge
+message TL_account_simBindChallenge {
+  account_SimBindChallenge data2 = 1;
+}
+
+// feedSourcesSettings
+message TL_feedSourcesSettings {
+  FeedSourcesSettings data2 = 1;
+}
+
+// feedSettings
+message TL_feedSettings {
+  FeedSettings data2 = 1;
+}
+
+// inputFeedPost
+message TL_inputFeedPost {
+  InputFeedPost data2 = 1;
+}
+
+// inputFeedPostText
+message TL_inputFeedPostText {
+  InputFeedPost data2 = 1;
+}
+
+// feed.hiddenChannel
+message TL_feed_hiddenChannel {
+  feed_HiddenChannel data2 = 1;
+}
+
+// feed.hiddenChannels
+message TL_feed_hiddenChannels {
+  feed_HiddenChannels data2 = 1;
 }
