@@ -34,7 +34,9 @@ func (c *DialogCore) DialogGetDialogFilter(in *dialog.TLDialogGetDialogFilter) (
 		dialogFilterExtList []*dialog.DialogFilterExt
 	)
 
-	err := c.svcCtx.Dao.CachedConn.QueryRow(
+	// Leased, as dialog.getDialogFilters: the readers of one key take it
+	// the same way.
+	err := c.svcCtx.Dao.CachedConn.QueryRowLeased(
 		c.ctx,
 		&dialogFilterExtList,
 		dialog.GetDialogFilterCacheKey(in.UserId),
