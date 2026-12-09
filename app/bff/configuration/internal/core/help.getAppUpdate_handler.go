@@ -30,7 +30,9 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/iosupdate"
 )
 
-// The api_id of each client app of Pluma (their config/app.env).
+// The api_id of each client app of Pluma (their config/app.env). Desktop
+// (10003), Web (10004) and the native macOS app (10005, Sparkle) update
+// themselves another way and get help.noAppUpdate (ADR 0035).
 const (
 	apiIdAndroid = 10001
 	apiIdIOS     = 10002

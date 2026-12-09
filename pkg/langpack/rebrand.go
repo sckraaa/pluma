@@ -113,6 +113,30 @@ var linkRules = map[string]map[string]func(string) string{
 		"lng_premium_double_limits_about_links": replaceLinkHost,
 		"lng_factcheck_links":                   replaceLinkHost,
 	},
+	// The native macOS app (task 122): the texts its patch gives Pluma's
+	// links (area_brand.py of pluma-macos), and the address of its downloads,
+	// macos.telegram.org, in the texts of an unsupported message and of the
+	// crash-recovery window.
+	"macos": {
+		"EmptyGroupInfo.Line3":                     replaceLinkHost,
+		"Premium.Boarding.Double.PublicLinks.Info": replaceLinkHost,
+		"ProxySettings.ExportDescription":          replaceLinkHost,
+		"TranslateModal.StyleByAuthor":             replaceLinkHost,
+		"Chat.Message.Unsupported":                 macSiteLinks,
+		"CrashRecovery.FailedDetail":               macSiteLinks,
+		"CrashRecovery.OpenWebsite":                macSiteLinks,
+		"CrashRecovery.WebsiteDetail":              macSiteLinks,
+		"CrashRecovery.WebsiteLink":                macSiteLinks,
+	},
+}
+
+// macSite is the site of Telegram's macOS app, in any case.
+var macSite = regexp.MustCompile(`(?i)macos\.telegram\.org`)
+
+// macSiteLinks replaces the site of Telegram's macOS app with Pluma's site,
+// which has the downloads of the macOS app.
+func macSiteLinks(value string) string {
+	return macSite.ReplaceAllString(value, linkHost)
 }
 
 // clientSite is an address of Telegram's desktop or web client, in any
