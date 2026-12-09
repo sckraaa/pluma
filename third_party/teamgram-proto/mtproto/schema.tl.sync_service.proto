@@ -6476,14 +6476,7 @@ service RPCBotWidgets {
 // pluma: task 121. The News feed (layers 235, 236): every method is refused
 // while news_feed of the app config is disabled.
 service RPCFeed {
-  rpc messages_reportFeedEvents(TL_messages_reportFeedEvents) returns (Bool) {  rpc feed_getSettings(TL_feed_getSettings) returns (FeedSettings) {}
-  rpc feed_setSelectedTab(TL_feed_setSelectedTab) returns (FeedSettings) {}
-  rpc feed_setExpandedView(TL_feed_setExpandedView) returns (FeedSettings) {}
-  rpc feed_setForYouSettings(TL_feed_setForYouSettings) returns (FeedSettings) {}
-  rpc feed_translatePosts(TL_feed_translatePosts) returns (messages_TranslatedText) {}
-  rpc feed_getHiddenChannels(TL_feed_getHiddenChannels) returns (feed_HiddenChannels) {}
-  rpc feed_setChannelHidden(TL_feed_setChannelHidden) returns (Bool) {}
-}
+  rpc messages_reportFeedEvents(TL_messages_reportFeedEvents) returns (Bool) {}
   rpc channels_editChannelNews(TL_channels_editChannelNews) returns (Updates) {}
   rpc feed_getFeed(TL_feed_getFeed) returns (feed_FeedMessages) {}
   rpc feed_readFeed(TL_feed_readFeed) returns (Updates) {}
@@ -6493,6 +6486,13 @@ service RPCFeed {
   rpc feed_likePost(TL_feed_likePost) returns (Bool) {}
   rpc feed_dislikePost(TL_feed_dislikePost) returns (Bool) {}
   rpc feed_getSponsoredMessages(TL_feed_getSponsoredMessages) returns (messages_SponsoredMessages) {}
+  rpc feed_getSettings(TL_feed_getSettings) returns (FeedSettings) {}
+  rpc feed_setSelectedTab(TL_feed_setSelectedTab) returns (FeedSettings) {}
+  rpc feed_setExpandedView(TL_feed_setExpandedView) returns (FeedSettings) {}
+  rpc feed_setForYouSettings(TL_feed_setForYouSettings) returns (FeedSettings) {}
+  rpc feed_translatePosts(TL_feed_translatePosts) returns (messages_TranslatedText) {}
+  rpc feed_getHiddenChannels(TL_feed_getHiddenChannels) returns (feed_HiddenChannels) {}
+  rpc feed_setChannelHidden(TL_feed_setChannelHidden) returns (Bool) {}
 }
 
 // pluma: task 121. The models the clients run themselves: speech recognition

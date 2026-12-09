@@ -4446,6 +4446,13 @@ const (
 	RPCFeed_FeedLikePost_FullMethodName              = "/mtproto.RPCFeed/feed_likePost"
 	RPCFeed_FeedDislikePost_FullMethodName           = "/mtproto.RPCFeed/feed_dislikePost"
 	RPCFeed_FeedGetSponsoredMessages_FullMethodName  = "/mtproto.RPCFeed/feed_getSponsoredMessages"
+	RPCFeed_FeedGetSettings_FullMethodName           = "/mtproto.RPCFeed/feed_getSettings"
+	RPCFeed_FeedSetSelectedTab_FullMethodName        = "/mtproto.RPCFeed/feed_setSelectedTab"
+	RPCFeed_FeedSetExpandedView_FullMethodName       = "/mtproto.RPCFeed/feed_setExpandedView"
+	RPCFeed_FeedSetForYouSettings_FullMethodName     = "/mtproto.RPCFeed/feed_setForYouSettings"
+	RPCFeed_FeedTranslatePosts_FullMethodName        = "/mtproto.RPCFeed/feed_translatePosts"
+	RPCFeed_FeedGetHiddenChannels_FullMethodName     = "/mtproto.RPCFeed/feed_getHiddenChannels"
+	RPCFeed_FeedSetChannelHidden_FullMethodName      = "/mtproto.RPCFeed/feed_setChannelHidden"
 )
 
 // RPCFeedClient is the client API for RPCFeed service.
@@ -4465,6 +4472,13 @@ type RPCFeedClient interface {
 	FeedLikePost(ctx context.Context, in *TLFeedLikePost, opts ...grpc.CallOption) (*Bool, error)
 	FeedDislikePost(ctx context.Context, in *TLFeedDislikePost, opts ...grpc.CallOption) (*Bool, error)
 	FeedGetSponsoredMessages(ctx context.Context, in *TLFeedGetSponsoredMessages, opts ...grpc.CallOption) (*Messages_SponsoredMessages, error)
+	FeedGetSettings(ctx context.Context, in *TLFeedGetSettings, opts ...grpc.CallOption) (*FeedSettings, error)
+	FeedSetSelectedTab(ctx context.Context, in *TLFeedSetSelectedTab, opts ...grpc.CallOption) (*FeedSettings, error)
+	FeedSetExpandedView(ctx context.Context, in *TLFeedSetExpandedView, opts ...grpc.CallOption) (*FeedSettings, error)
+	FeedSetForYouSettings(ctx context.Context, in *TLFeedSetForYouSettings, opts ...grpc.CallOption) (*FeedSettings, error)
+	FeedTranslatePosts(ctx context.Context, in *TLFeedTranslatePosts, opts ...grpc.CallOption) (*Messages_TranslatedText, error)
+	FeedGetHiddenChannels(ctx context.Context, in *TLFeedGetHiddenChannels, opts ...grpc.CallOption) (*Feed_HiddenChannels, error)
+	FeedSetChannelHidden(ctx context.Context, in *TLFeedSetChannelHidden, opts ...grpc.CallOption) (*Bool, error)
 }
 
 type rPCFeedClient struct {
@@ -4575,6 +4589,76 @@ func (c *rPCFeedClient) FeedGetSponsoredMessages(ctx context.Context, in *TLFeed
 	return out, nil
 }
 
+func (c *rPCFeedClient) FeedGetSettings(ctx context.Context, in *TLFeedGetSettings, opts ...grpc.CallOption) (*FeedSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedSettings)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedGetSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedSetSelectedTab(ctx context.Context, in *TLFeedSetSelectedTab, opts ...grpc.CallOption) (*FeedSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedSettings)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedSetSelectedTab_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedSetExpandedView(ctx context.Context, in *TLFeedSetExpandedView, opts ...grpc.CallOption) (*FeedSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedSettings)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedSetExpandedView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedSetForYouSettings(ctx context.Context, in *TLFeedSetForYouSettings, opts ...grpc.CallOption) (*FeedSettings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FeedSettings)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedSetForYouSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedTranslatePosts(ctx context.Context, in *TLFeedTranslatePosts, opts ...grpc.CallOption) (*Messages_TranslatedText, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Messages_TranslatedText)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedTranslatePosts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedGetHiddenChannels(ctx context.Context, in *TLFeedGetHiddenChannels, opts ...grpc.CallOption) (*Feed_HiddenChannels, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Feed_HiddenChannels)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedGetHiddenChannels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCFeedClient) FeedSetChannelHidden(ctx context.Context, in *TLFeedSetChannelHidden, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCFeed_FeedSetChannelHidden_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RPCFeedServer is the server API for RPCFeed service.
 // All implementations should embed UnimplementedRPCFeedServer
 // for forward compatibility.
@@ -4592,6 +4676,13 @@ type RPCFeedServer interface {
 	FeedLikePost(context.Context, *TLFeedLikePost) (*Bool, error)
 	FeedDislikePost(context.Context, *TLFeedDislikePost) (*Bool, error)
 	FeedGetSponsoredMessages(context.Context, *TLFeedGetSponsoredMessages) (*Messages_SponsoredMessages, error)
+	FeedGetSettings(context.Context, *TLFeedGetSettings) (*FeedSettings, error)
+	FeedSetSelectedTab(context.Context, *TLFeedSetSelectedTab) (*FeedSettings, error)
+	FeedSetExpandedView(context.Context, *TLFeedSetExpandedView) (*FeedSettings, error)
+	FeedSetForYouSettings(context.Context, *TLFeedSetForYouSettings) (*FeedSettings, error)
+	FeedTranslatePosts(context.Context, *TLFeedTranslatePosts) (*Messages_TranslatedText, error)
+	FeedGetHiddenChannels(context.Context, *TLFeedGetHiddenChannels) (*Feed_HiddenChannels, error)
+	FeedSetChannelHidden(context.Context, *TLFeedSetChannelHidden) (*Bool, error)
 }
 
 // UnimplementedRPCFeedServer should be embedded to have
@@ -4630,6 +4721,27 @@ func (UnimplementedRPCFeedServer) FeedDislikePost(context.Context, *TLFeedDislik
 }
 func (UnimplementedRPCFeedServer) FeedGetSponsoredMessages(context.Context, *TLFeedGetSponsoredMessages) (*Messages_SponsoredMessages, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FeedGetSponsoredMessages not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedGetSettings(context.Context, *TLFeedGetSettings) (*FeedSettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedGetSettings not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedSetSelectedTab(context.Context, *TLFeedSetSelectedTab) (*FeedSettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetSelectedTab not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedSetExpandedView(context.Context, *TLFeedSetExpandedView) (*FeedSettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetExpandedView not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedSetForYouSettings(context.Context, *TLFeedSetForYouSettings) (*FeedSettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetForYouSettings not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedTranslatePosts(context.Context, *TLFeedTranslatePosts) (*Messages_TranslatedText, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedTranslatePosts not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedGetHiddenChannels(context.Context, *TLFeedGetHiddenChannels) (*Feed_HiddenChannels, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedGetHiddenChannels not implemented")
+}
+func (UnimplementedRPCFeedServer) FeedSetChannelHidden(context.Context, *TLFeedSetChannelHidden) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method FeedSetChannelHidden not implemented")
 }
 func (UnimplementedRPCFeedServer) testEmbeddedByValue() {}
 
@@ -4831,6 +4943,132 @@ func _RPCFeed_FeedGetSponsoredMessages_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RPCFeed_FeedGetSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedGetSettings)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedGetSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedGetSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedGetSettings(ctx, req.(*TLFeedGetSettings))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedSetSelectedTab_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetSelectedTab)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedSetSelectedTab(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedSetSelectedTab_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedSetSelectedTab(ctx, req.(*TLFeedSetSelectedTab))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedSetExpandedView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetExpandedView)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedSetExpandedView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedSetExpandedView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedSetExpandedView(ctx, req.(*TLFeedSetExpandedView))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedSetForYouSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetForYouSettings)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedSetForYouSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedSetForYouSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedSetForYouSettings(ctx, req.(*TLFeedSetForYouSettings))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedTranslatePosts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedTranslatePosts)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedTranslatePosts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedTranslatePosts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedTranslatePosts(ctx, req.(*TLFeedTranslatePosts))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedGetHiddenChannels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedGetHiddenChannels)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedGetHiddenChannels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedGetHiddenChannels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedGetHiddenChannels(ctx, req.(*TLFeedGetHiddenChannels))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCFeed_FeedSetChannelHidden_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLFeedSetChannelHidden)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCFeedServer).FeedSetChannelHidden(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCFeed_FeedSetChannelHidden_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCFeedServer).FeedSetChannelHidden(ctx, req.(*TLFeedSetChannelHidden))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RPCFeed_ServiceDesc is the grpc.ServiceDesc for RPCFeed service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -4877,6 +5115,34 @@ var RPCFeed_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "feed_getSponsoredMessages",
 			Handler:    _RPCFeed_FeedGetSponsoredMessages_Handler,
+		},
+		{
+			MethodName: "feed_getSettings",
+			Handler:    _RPCFeed_FeedGetSettings_Handler,
+		},
+		{
+			MethodName: "feed_setSelectedTab",
+			Handler:    _RPCFeed_FeedSetSelectedTab_Handler,
+		},
+		{
+			MethodName: "feed_setExpandedView",
+			Handler:    _RPCFeed_FeedSetExpandedView_Handler,
+		},
+		{
+			MethodName: "feed_setForYouSettings",
+			Handler:    _RPCFeed_FeedSetForYouSettings_Handler,
+		},
+		{
+			MethodName: "feed_translatePosts",
+			Handler:    _RPCFeed_FeedTranslatePosts_Handler,
+		},
+		{
+			MethodName: "feed_getHiddenChannels",
+			Handler:    _RPCFeed_FeedGetHiddenChannels_Handler,
+		},
+		{
+			MethodName: "feed_setChannelHidden",
+			Handler:    _RPCFeed_FeedSetChannelHidden_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -42754,13 +43020,6 @@ const (
 	RPCNotServed_AccountGetSimBindState_FullMethodName               = "/mtproto.RPCNotServed/account_getSimBindState"
 	RPCNotServed_AccountReportSimState_FullMethodName                = "/mtproto.RPCNotServed/account_reportSimState"
 	RPCNotServed_AccountReportSimBindDiagnostics_FullMethodName      = "/mtproto.RPCNotServed/account_reportSimBindDiagnostics"
-	RPCNotServed_FeedGetSettings_FullMethodName                      = "/mtproto.RPCNotServed/feed_getSettings"
-	RPCNotServed_FeedSetSelectedTab_FullMethodName                   = "/mtproto.RPCNotServed/feed_setSelectedTab"
-	RPCNotServed_FeedSetExpandedView_FullMethodName                  = "/mtproto.RPCNotServed/feed_setExpandedView"
-	RPCNotServed_FeedSetForYouSettings_FullMethodName                = "/mtproto.RPCNotServed/feed_setForYouSettings"
-	RPCNotServed_FeedTranslatePosts_FullMethodName                   = "/mtproto.RPCNotServed/feed_translatePosts"
-	RPCNotServed_FeedGetHiddenChannels_FullMethodName                = "/mtproto.RPCNotServed/feed_getHiddenChannels"
-	RPCNotServed_FeedSetChannelHidden_FullMethodName                 = "/mtproto.RPCNotServed/feed_setChannelHidden"
 )
 
 // RPCNotServedClient is the client API for RPCNotServed service.
@@ -42808,13 +43067,6 @@ type RPCNotServedClient interface {
 	AccountGetSimBindState(ctx context.Context, in *TLAccountGetSimBindState, opts ...grpc.CallOption) (*Updates, error)
 	AccountReportSimState(ctx context.Context, in *TLAccountReportSimState, opts ...grpc.CallOption) (*Updates, error)
 	AccountReportSimBindDiagnostics(ctx context.Context, in *TLAccountReportSimBindDiagnostics, opts ...grpc.CallOption) (*Updates, error)
-	FeedGetSettings(ctx context.Context, in *TLFeedGetSettings, opts ...grpc.CallOption) (*FeedSettings, error)
-	FeedSetSelectedTab(ctx context.Context, in *TLFeedSetSelectedTab, opts ...grpc.CallOption) (*FeedSettings, error)
-	FeedSetExpandedView(ctx context.Context, in *TLFeedSetExpandedView, opts ...grpc.CallOption) (*FeedSettings, error)
-	FeedSetForYouSettings(ctx context.Context, in *TLFeedSetForYouSettings, opts ...grpc.CallOption) (*FeedSettings, error)
-	FeedTranslatePosts(ctx context.Context, in *TLFeedTranslatePosts, opts ...grpc.CallOption) (*Messages_TranslatedText, error)
-	FeedGetHiddenChannels(ctx context.Context, in *TLFeedGetHiddenChannels, opts ...grpc.CallOption) (*Feed_HiddenChannels, error)
-	FeedSetChannelHidden(ctx context.Context, in *TLFeedSetChannelHidden, opts ...grpc.CallOption) (*Bool, error)
 }
 
 type rPCNotServedClient struct {
@@ -43205,76 +43457,6 @@ func (c *rPCNotServedClient) AccountReportSimBindDiagnostics(ctx context.Context
 	return out, nil
 }
 
-func (c *rPCNotServedClient) FeedGetSettings(ctx context.Context, in *TLFeedGetSettings, opts ...grpc.CallOption) (*FeedSettings, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FeedSettings)
-	err := c.cc.Invoke(ctx, RPCNotServed_FeedGetSettings_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *rPCNotServedClient) FeedSetSelectedTab(ctx context.Context, in *TLFeedSetSelectedTab, opts ...grpc.CallOption) (*FeedSettings, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FeedSettings)
-	err := c.cc.Invoke(ctx, RPCNotServed_FeedSetSelectedTab_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *rPCNotServedClient) FeedSetExpandedView(ctx context.Context, in *TLFeedSetExpandedView, opts ...grpc.CallOption) (*FeedSettings, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FeedSettings)
-	err := c.cc.Invoke(ctx, RPCNotServed_FeedSetExpandedView_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *rPCNotServedClient) FeedSetForYouSettings(ctx context.Context, in *TLFeedSetForYouSettings, opts ...grpc.CallOption) (*FeedSettings, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FeedSettings)
-	err := c.cc.Invoke(ctx, RPCNotServed_FeedSetForYouSettings_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *rPCNotServedClient) FeedTranslatePosts(ctx context.Context, in *TLFeedTranslatePosts, opts ...grpc.CallOption) (*Messages_TranslatedText, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Messages_TranslatedText)
-	err := c.cc.Invoke(ctx, RPCNotServed_FeedTranslatePosts_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *rPCNotServedClient) FeedGetHiddenChannels(ctx context.Context, in *TLFeedGetHiddenChannels, opts ...grpc.CallOption) (*Feed_HiddenChannels, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Feed_HiddenChannels)
-	err := c.cc.Invoke(ctx, RPCNotServed_FeedGetHiddenChannels_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *rPCNotServedClient) FeedSetChannelHidden(ctx context.Context, in *TLFeedSetChannelHidden, opts ...grpc.CallOption) (*Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Bool)
-	err := c.cc.Invoke(ctx, RPCNotServed_FeedSetChannelHidden_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // RPCNotServedServer is the server API for RPCNotServed service.
 // All implementations should embed UnimplementedRPCNotServedServer
 // for forward compatibility.
@@ -43320,13 +43502,6 @@ type RPCNotServedServer interface {
 	AccountGetSimBindState(context.Context, *TLAccountGetSimBindState) (*Updates, error)
 	AccountReportSimState(context.Context, *TLAccountReportSimState) (*Updates, error)
 	AccountReportSimBindDiagnostics(context.Context, *TLAccountReportSimBindDiagnostics) (*Updates, error)
-	FeedGetSettings(context.Context, *TLFeedGetSettings) (*FeedSettings, error)
-	FeedSetSelectedTab(context.Context, *TLFeedSetSelectedTab) (*FeedSettings, error)
-	FeedSetExpandedView(context.Context, *TLFeedSetExpandedView) (*FeedSettings, error)
-	FeedSetForYouSettings(context.Context, *TLFeedSetForYouSettings) (*FeedSettings, error)
-	FeedTranslatePosts(context.Context, *TLFeedTranslatePosts) (*Messages_TranslatedText, error)
-	FeedGetHiddenChannels(context.Context, *TLFeedGetHiddenChannels) (*Feed_HiddenChannels, error)
-	FeedSetChannelHidden(context.Context, *TLFeedSetChannelHidden) (*Bool, error)
 }
 
 // UnimplementedRPCNotServedServer should be embedded to have
@@ -43449,27 +43624,6 @@ func (UnimplementedRPCNotServedServer) AccountReportSimState(context.Context, *T
 }
 func (UnimplementedRPCNotServedServer) AccountReportSimBindDiagnostics(context.Context, *TLAccountReportSimBindDiagnostics) (*Updates, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AccountReportSimBindDiagnostics not implemented")
-}
-func (UnimplementedRPCNotServedServer) FeedGetSettings(context.Context, *TLFeedGetSettings) (*FeedSettings, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FeedGetSettings not implemented")
-}
-func (UnimplementedRPCNotServedServer) FeedSetSelectedTab(context.Context, *TLFeedSetSelectedTab) (*FeedSettings, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FeedSetSelectedTab not implemented")
-}
-func (UnimplementedRPCNotServedServer) FeedSetExpandedView(context.Context, *TLFeedSetExpandedView) (*FeedSettings, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FeedSetExpandedView not implemented")
-}
-func (UnimplementedRPCNotServedServer) FeedSetForYouSettings(context.Context, *TLFeedSetForYouSettings) (*FeedSettings, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FeedSetForYouSettings not implemented")
-}
-func (UnimplementedRPCNotServedServer) FeedTranslatePosts(context.Context, *TLFeedTranslatePosts) (*Messages_TranslatedText, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FeedTranslatePosts not implemented")
-}
-func (UnimplementedRPCNotServedServer) FeedGetHiddenChannels(context.Context, *TLFeedGetHiddenChannels) (*Feed_HiddenChannels, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FeedGetHiddenChannels not implemented")
-}
-func (UnimplementedRPCNotServedServer) FeedSetChannelHidden(context.Context, *TLFeedSetChannelHidden) (*Bool, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FeedSetChannelHidden not implemented")
 }
 func (UnimplementedRPCNotServedServer) testEmbeddedByValue() {}
 
@@ -44175,132 +44329,6 @@ func _RPCNotServed_AccountReportSimBindDiagnostics_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _RPCNotServed_FeedGetSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TLFeedGetSettings)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RPCNotServedServer).FeedGetSettings(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RPCNotServed_FeedGetSettings_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RPCNotServedServer).FeedGetSettings(ctx, req.(*TLFeedGetSettings))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _RPCNotServed_FeedSetSelectedTab_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TLFeedSetSelectedTab)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RPCNotServedServer).FeedSetSelectedTab(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RPCNotServed_FeedSetSelectedTab_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RPCNotServedServer).FeedSetSelectedTab(ctx, req.(*TLFeedSetSelectedTab))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _RPCNotServed_FeedSetExpandedView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TLFeedSetExpandedView)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RPCNotServedServer).FeedSetExpandedView(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RPCNotServed_FeedSetExpandedView_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RPCNotServedServer).FeedSetExpandedView(ctx, req.(*TLFeedSetExpandedView))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _RPCNotServed_FeedSetForYouSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TLFeedSetForYouSettings)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RPCNotServedServer).FeedSetForYouSettings(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RPCNotServed_FeedSetForYouSettings_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RPCNotServedServer).FeedSetForYouSettings(ctx, req.(*TLFeedSetForYouSettings))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _RPCNotServed_FeedTranslatePosts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TLFeedTranslatePosts)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RPCNotServedServer).FeedTranslatePosts(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RPCNotServed_FeedTranslatePosts_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RPCNotServedServer).FeedTranslatePosts(ctx, req.(*TLFeedTranslatePosts))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _RPCNotServed_FeedGetHiddenChannels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TLFeedGetHiddenChannels)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RPCNotServedServer).FeedGetHiddenChannels(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RPCNotServed_FeedGetHiddenChannels_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RPCNotServedServer).FeedGetHiddenChannels(ctx, req.(*TLFeedGetHiddenChannels))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _RPCNotServed_FeedSetChannelHidden_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TLFeedSetChannelHidden)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RPCNotServedServer).FeedSetChannelHidden(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RPCNotServed_FeedSetChannelHidden_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RPCNotServedServer).FeedSetChannelHidden(ctx, req.(*TLFeedSetChannelHidden))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // RPCNotServed_ServiceDesc is the grpc.ServiceDesc for RPCNotServed service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -44459,34 +44487,6 @@ var RPCNotServed_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "account_reportSimBindDiagnostics",
 			Handler:    _RPCNotServed_AccountReportSimBindDiagnostics_Handler,
-		},
-		{
-			MethodName: "feed_getSettings",
-			Handler:    _RPCNotServed_FeedGetSettings_Handler,
-		},
-		{
-			MethodName: "feed_setSelectedTab",
-			Handler:    _RPCNotServed_FeedSetSelectedTab_Handler,
-		},
-		{
-			MethodName: "feed_setExpandedView",
-			Handler:    _RPCNotServed_FeedSetExpandedView_Handler,
-		},
-		{
-			MethodName: "feed_setForYouSettings",
-			Handler:    _RPCNotServed_FeedSetForYouSettings_Handler,
-		},
-		{
-			MethodName: "feed_translatePosts",
-			Handler:    _RPCNotServed_FeedTranslatePosts_Handler,
-		},
-		{
-			MethodName: "feed_getHiddenChannels",
-			Handler:    _RPCNotServed_FeedGetHiddenChannels_Handler,
-		},
-		{
-			MethodName: "feed_setChannelHidden",
-			Handler:    _RPCNotServed_FeedSetChannelHidden_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
