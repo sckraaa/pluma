@@ -1514,3 +1514,54 @@
   - Новые пути вставки упоминаний вне `ChatActivity`.
 - **Не проверено.** Сборка Gradle и поведение на устройстве.
 - **После проверки кода (2026-12-04):** строка в «Недавних действиях» и в списке исключений, срок ограничения только на @all, ответы на комментарии поста.
+
+### A-136. Обновление до 13.4.6 (слои 236 и 237): новые места (задача 121)
+
+- **Статус.** Ветка `task/121-android-upstream`, PR sckraaa/pluma-android#27, не влита, не выпущена (2026-12-09).
+- **Апстрим.** 13.2.1 → 13.4.3 (`ac44f6f2`) → 13.4.6 (`4a0740dc`, слой 237, 2026-12-09). 28 субмодулей вместо 19, в их числе tgcalls `acbf59f0` и WebRTC M159; Gradle 9.9.2, AGP 9.5.2. Модулю media нужен второй NDK 28.2.13676358 (`MEDIA_NDK_VERSION`), build-tools 35 больше не нужны.
+- **Перенесённые якоря.**
+  - A-115: tgcalls на WebRTC M159. Пространство имён `webrtc::`, полевые испытания через `DeprecatedGlobalFieldTrials::Set`, обработка звука через `BuiltinAudioProcessingBuilder`.
+  - A-117, A-121: `makeGroup` и JNI с новыми параметрами, `GroupInstanceInterface`.
+  - A-053…A-059: список получателей подарка теперь `GiftRecipientSheet`.
+  - A-086, A-092: поля `MessagesController` переехали в `AppGlobalConfig`.
+  - A-113, A-122, A-124: новые якоря; в A-122 добавлены цвета `LiveCaptionsView`.
+  - A-125, A-135 (`@all`, задача 119): ключи конфига объявляются через `ConfigInt/ConfigString.builder()`; в `PlumaMapsProvider` `setRotation(float)`.
+  - A-011: 537 имён вместо 534. A-016: добавлены `FeedTelemetry`, `NewsLinks`, `GiftRecipientSheet`. A-099: `WidgetGate`. A-105: путь `/botinvite/`.
+  - A-065: ABI задаются и модулю библиотеки, иначе WebRTC собирается для всех четырёх.
+  - A-067: `fetch-upstream.sh` не считает пропущенными два набора test262 (`update = none`).
+- **A-013, новые тексты.** `SpeechToTextPrivacyModels`, `SpeechToTextPrivacyModelsText` (модели не наши), `SpeechToTextTranscriptionInfo` (без «Premium only»). На сервере нужны те же переопределения в `override.json`.
+- **Проверка.** 177 тестов на новом апстриме, `shellcheck`; полная release-сборка APK (arm64, около 50 МБ) на CachyOS, R8 и с 6 ГБ кучи. На эмуляторе без сети: обновление поверх 13.2.1 с сохранением данных, чаты, настройки, запись голосового; чистая установка доходит до экрана номера.
+- **Не проверено.** Работа с сервером слоя 236, живые звонки, распознавание на устройстве, карта, сборка на GitHub.
+
+### A-137. Новости видны только по конфигу сервера, распознавание голосовых на устройстве по умолчанию (задача 121, решения владельца)
+
+- **Что и зачем.** `FEATURE_DEFAULT_EDITS`: значение `news_feed` до прихода конфига `disabled` (у апстрима `premium`, то есть у нас для всех); `asr_local_premium` по умолчанию `true` (у апстрима Premium распознаёт на сервере).
+- **Где.** `messenger/AppGlobalConfig.java`, `ui/Dictation/DictationAsr.java`.
+- **Проверка.** `verify_feature_defaults` (ключ читается в одном месте), `FeatureDefaultsTest`.
+
+### A-138. Свет вокруг поля записи в шалфее (задача 121)
+
+- **Что и зачем.** Ночью апстрим оставляет синий свет Telegram для тем с бледным акцентом, а у Pluma он именно такой. `VOICE_COLOUR_EDITS` поворачивает свет к шалфею и делает его бледнее; волны `VoiceRimWaves` перекрашены.
+- **Где.** `ui/Dictation/DictationGlow.java`, `ui/Components/voice/VoiceRimWaves.java`.
+- **Проверка.** `verify_voice_colours`, `VoiceColoursTest`, эмулятор.
+
+### A-139. Движок групповых звонков «custom» по умолчанию (задача 121)
+
+- **Что и зачем.** С 13.3 апстрим ведёт групповые звонки на движке поверх PeerConnection (`reference`). SFU Pluma проверен с прежним (`custom`), он же шлёт `PlumaE2EStatus`. `GROUP_ENGINE_EDITS` меняет умолчание `android_group_call_engine`; сервер может выбрать другой.
+- **Проверка.** `verify_group_calls_e2e`.
+
+### Дополнение к A-113 (нет ИИ-редактора)
+
+- Закрыты новые входы 13.3: «Rewrite with AI» и авто-переписывание в меню отправки, «Enhance» и стили у надиктованного текста.
+
+### Дополнение к A-009
+
+- Второй сетевой движок (Rust, `jni/mtproto-engine`) включается только в закрытых отладочных сборках; патч останавливается, если апстрим это изменит.
+
+### Дополнение к A-136 (13.4.6, слой 237)
+
+- Привязка к SIM-карте (`messenger/simbinding`): апстрим шлёт только `account.reportSimBindDiagnostics` и только при ключе `sim_bind_diagnostics` конфига (`AppGlobalConfig.java:108-109`). Сервер Pluma ключ не шлёт, правки нет.
+- Второй сетевой движок (Rust) в 13.4.6 включается ключом конфига `android_mtproto_engine` (`AppGlobalConfig.java:101-106`, читается при старте сети аккаунта, `ConnectionsManager.java:718-725`). Он не знает краёв и путей Pluma, поэтому патч передаёт в `native_setRustEngine` всегда `false` (дополнение к A-009).
+- Раздела «Экспериментальные» больше нет: правка «Помощи» (A-016 и др., `NOT_SERVED_EDITS`) привязана к следующему за ней разделу отладки; проверка раздела снята.
+- `ProfileActivity2` удалён апстримом: статус «сервисный аккаунт» пишется в трёх местах (`SERVICE_ACCOUNT_USES`).
+- Проверка: 176 тестов патча и полный прогон `ci/patch.py` на `4a0740dc` (2026-12-09). Сборка APK 13.4.6 — CI.

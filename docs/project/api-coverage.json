@@ -1,13 +1,13 @@
 {
-  "layer": "233",
-  "total": 689,
-  "ok": 600,
+  "layer": "237",
+  "total": 697,
+  "ok": 602,
   "partial": 6,
   "areas": [
     {
       "key": "messages",
-      "total": 188,
-      "ok": 172,
+      "total": 190,
+      "ok": 174,
       "partial": 2
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "key": "bots",
-      "total": 57,
+      "total": 63,
       "ok": 34,
       "partial": 0
     },

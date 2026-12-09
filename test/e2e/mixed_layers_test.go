@@ -92,7 +92,7 @@ func TestMixedLayersPrivateChat(t *testing.T) {
 	})
 
 	// A keyboard of a bot of each layer, shown to both.
-	for _, layer := range []int32{228, 233} {
+	for _, layer := range []int32{228, 233, 236, 237} {
 		username := fmt.Sprintf("mixed%d%dbot", layer, randomID()&0xffffff)
 		bot := botLoggedInAtLayer(ctx, t, old.phone, username, layer)
 		getState(ctx, t, bot)

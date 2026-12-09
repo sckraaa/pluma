@@ -33,10 +33,12 @@ import (
 	channels_helper "github.com/teamgram/teamgram-server/app/bff/channels"
 	chatinvites_helper "github.com/teamgram/teamgram-server/app/bff/chatinvites"
 	chats_helper "github.com/teamgram/teamgram-server/app/bff/chats"
+	clientmodels_helper "github.com/teamgram/teamgram-server/app/bff/clientmodels"
 	configuration_helper "github.com/teamgram/teamgram-server/app/bff/configuration"
 	contacts_helper "github.com/teamgram/teamgram-server/app/bff/contacts"
 	dialogs_helper "github.com/teamgram/teamgram-server/app/bff/dialogs"
 	drafts_helper "github.com/teamgram/teamgram-server/app/bff/drafts"
+	feed_helper "github.com/teamgram/teamgram-server/app/bff/feed"
 	files_helper "github.com/teamgram/teamgram-server/app/bff/files"
 	folders_helper "github.com/teamgram/teamgram-server/app/bff/folders"
 	gifs_helper "github.com/teamgram/teamgram-server/app/bff/gifs"
@@ -795,6 +797,19 @@ func (s *Server) Initialize() error {
 		mtproto.RegisterRPCTranslationServer(grpcServer, translation)
 		mtproto.RegisterRPCAiComposeToneServer(grpcServer, translation)
 		s.translation = translationBackground
+
+		// feed_helper: the News feed, which is off (task 121).
+		mtproto.RegisterRPCFeedServer(grpcServer, feed_helper.New())
+
+		// clientmodels_helper: the models the clients run themselves
+		// (task 121).
+		mtproto.RegisterRPCClientModelsServer(
+			grpcServer,
+			clientmodels_helper.New(clientmodels_helper.Config{
+				Mysql:       c.Mysql,
+				KV:          c.KV,
+				MediaClient: c.MediaClient,
+			}))
 
 		// statistics_helper: the statistics of channels and groups, their
 		// posts, stories and polls (task 103, ADR 0066); off without the

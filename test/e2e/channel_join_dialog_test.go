@@ -79,8 +79,8 @@ func TestChannelJoinDialog(t *testing.T) {
 				}); err != nil {
 					t.Fatalf("channels.updateUsername: %v", err)
 				}
-				if _, err := bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel7F6A1E22{
-					Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel7F6A1E22),
+				if _, err := bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel{
+					Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel),
 					Channel:     inputOf(bob),
 				}); err != nil {
 					t.Fatalf("channels.joinChannel: %v", err)

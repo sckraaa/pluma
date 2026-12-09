@@ -2934,6 +2934,8 @@ message TL_messages_getForumTopics {
   int32 offset_id = 6;
   int32 offset_topic = 7;
   int32 limit = 8;
+  google.protobuf.Int64Value icon_emoji_id = 9;
+  Bool closed = 10;
 }
 
 message TL_messages_getForumTopicsByID {
@@ -4348,6 +4350,8 @@ message TL_payments_getResaleStarGifts {
   repeated StarGiftAttributeId attributes = 9;
   string offset = 10;
   int32 limit = 11;
+  bool ton_only = 12;
+  bool fragment_only = 13;
 }
 
 message TL_payments_updateStarGiftPrice {
@@ -6469,6 +6473,35 @@ service RPCBotWidgets {
       returns (messages_WidgetPublicData) {}
 }
 
+// pluma: task 121. The News feed (layers 235, 236): every method is refused
+// while news_feed of the app config is disabled.
+service RPCFeed {
+  rpc messages_reportFeedEvents(TL_messages_reportFeedEvents) returns (Bool) {}
+  rpc channels_editChannelNews(TL_channels_editChannelNews) returns (Updates) {}
+  rpc feed_getFeed(TL_feed_getFeed) returns (feed_FeedMessages) {}
+  rpc feed_readFeed(TL_feed_readFeed) returns (Updates) {}
+  rpc feed_getForYou(TL_feed_getForYou) returns (feed_ForYouFeed) {}
+  rpc feed_getInterestCategories(TL_feed_getInterestCategories) returns (feed_InterestCategories) {}
+  rpc feed_setInterestCategories(TL_feed_setInterestCategories) returns (Bool) {}
+  rpc feed_likePost(TL_feed_likePost) returns (Bool) {}
+  rpc feed_dislikePost(TL_feed_dislikePost) returns (Bool) {}
+  rpc feed_getSponsoredMessages(TL_feed_getSponsoredMessages) returns (messages_SponsoredMessages) {}
+  rpc feed_getSettings(TL_feed_getSettings) returns (FeedSettings) {}
+  rpc feed_setSelectedTab(TL_feed_setSelectedTab) returns (FeedSettings) {}
+  rpc feed_setExpandedView(TL_feed_setExpandedView) returns (FeedSettings) {}
+  rpc feed_setForYouSettings(TL_feed_setForYouSettings) returns (FeedSettings) {}
+  rpc feed_translatePosts(TL_feed_translatePosts) returns (messages_TranslatedText) {}
+  rpc feed_getHiddenChannels(TL_feed_getHiddenChannels) returns (feed_HiddenChannels) {}
+  rpc feed_setChannelHidden(TL_feed_setChannelHidden) returns (Bool) {}
+}
+
+// pluma: task 121. The models the clients run themselves: speech recognition
+// and the recovery of lost sound in calls (layers 234, 235).
+service RPCClientModels {
+  rpc messages_getTranscriptionModels(TL_messages_getTranscriptionModels) returns (Vector_TranscriptionModel) {}
+  rpc messages_getVoipModels(TL_messages_getVoipModels) returns (Vector_VoipModel) {}
+}
+
 service RPCBots {
   rpc bots_setBotCommands(TL_bots_setBotCommands) returns (Bool) {}
   rpc bots_resetBotCommands(TL_bots_resetBotCommands) returns (Bool) {}
@@ -6595,6 +6628,7 @@ service RPCChannels {
   rpc channels_editPhoto(TL_channels_editPhoto) returns (Updates) {}
   rpc channels_joinChannel7F6A1E22(TL_channels_joinChannel7F6A1E22)
       returns (messages_ChatInviteJoinResult) {}
+  rpc channels_joinChannel(TL_channels_joinChannel) returns (messages_ChatInviteJoinResult) {}
   rpc channels_leaveChannel(TL_channels_leaveChannel) returns (Updates) {}
   rpc channels_inviteToChannelC9E33D54(TL_channels_inviteToChannelC9E33D54)
       returns (messages_InvitedUsers) {}
@@ -8317,4 +8351,339 @@ service RPCNotServed {
   rpc payments_displayStarGift(TL_payments_displayStarGift) returns (Bool) {}
   rpc payments_deleteStarGift(TL_payments_deleteStarGift) returns (Bool) {}
   rpc wallet_setCardStickers(TL_wallet_setCardStickers) returns (wallet_Card) {}
+  rpc messages_inviteUsersToBot(TL_messages_inviteUsersToBot) returns (Bool) {}
+  rpc payments_withdrawStarsRevenueToWallet(TL_payments_withdrawStarsRevenueToWallet) returns (Bool) {}
+  rpc payments_buyStarGiftOnchain(TL_payments_buyStarGiftOnchain) returns (payments_StarGiftOnchainSalePayload) {}
+  rpc payments_updateStarGiftOnchainPrice(TL_payments_updateStarGiftOnchainPrice) returns (payments_StarGiftOnchainSalePayload) {}
+  rpc payments_cancelStarGiftOnchainSale(TL_payments_cancelStarGiftOnchainSale) returns (payments_StarGiftOnchainSalePayload) {}
+  rpc payments_sendStarGiftOnchainOffer(TL_payments_sendStarGiftOnchainOffer) returns (payments_StarGiftOnchainOfferTx) {}
+  rpc payments_acceptStarGiftOnchainOffer(TL_payments_acceptStarGiftOnchainOffer) returns (payments_StarGiftOnchainOfferTx) {}
+  rpc payments_declineStarGiftOnchainOffer(TL_payments_declineStarGiftOnchainOffer) returns (Updates) {}
+  rpc payments_cancelStarGiftOnchainOffer(TL_payments_cancelStarGiftOnchainOffer) returns (payments_StarGiftOnchainOfferTx) {}
+  rpc aicompose_setChatStyle(TL_aicompose_setChatStyle) returns (Bool) {}
+  rpc messages_reportNotSpam(TL_messages_reportNotSpam) returns (Bool) {}
+  rpc bots_setBotSettings(TL_bots_setBotSettings) returns (User) {}
+  rpc bots_getProfileWidgetQueryAnswer(TL_bots_getProfileWidgetQueryAnswer) returns (messages_BotWidgetQueryAnswer) {}
+  rpc bots_editProfileWidgetData(TL_bots_editProfileWidgetData) returns (Bool) {}
+  rpc bots_editProfileWidgetChatData(TL_bots_editProfileWidgetChatData) returns (Bool) {}
+  rpc bots_getProfileWidgetPublicData(TL_bots_getProfileWidgetPublicData) returns (messages_WidgetPublicData) {}
+  rpc payments_getResaleStarGiftsMerged(TL_payments_getResaleStarGiftsMerged) returns (payments_ResaleStarGifts) {}
+  rpc wallet_getStakingInfo(TL_wallet_getStakingInfo) returns (wallet_StakingInfo) {}
+  rpc wallet_stake(TL_wallet_stake) returns (wallet_StakingPrepared) {}
+  rpc wallet_unstake(TL_wallet_unstake) returns (wallet_StakingPrepared) {}
+  rpc account_requestSimBind(TL_account_requestSimBind) returns (auth_SentCode) {}
+  rpc account_confirmSimBind(TL_account_confirmSimBind) returns (Updates) {}
+  rpc account_requestSimBindOutbound(TL_account_requestSimBindOutbound) returns (account_SimBindChallenge) {}
+  rpc account_confirmSimBindOutbound(TL_account_confirmSimBindOutbound) returns (Updates) {}
+  rpc account_getSimBindState(TL_account_getSimBindState) returns (Updates) {}
+  rpc account_reportSimState(TL_account_reportSimState) returns (Updates) {}
+  rpc account_reportSimBindDiagnostics(TL_account_reportSimBindDiagnostics) returns (Updates) {}
+}
+
+message TL_messages_inviteUsersToBot {
+  TLConstructor constructor = 1;
+  InputUser bot = 3;
+  repeated InputUser users = 4;
+}
+
+message TL_messages_getTranscriptionModels {
+  TLConstructor constructor = 1;
+  int32 version = 3;
+}
+
+message Vector_TranscriptionModel {
+  repeated TranscriptionModel datas = 1;
+}
+
+message TL_payments_withdrawStarsRevenueToWallet {
+  TLConstructor constructor = 1;
+  bool ton = 3;
+  InputPeer peer = 4;
+  google.protobuf.Int64Value amount = 5;
+  bytes tmp_password = 6;
+}
+
+message TL_payments_buyStarGiftOnchain {
+  TLConstructor constructor = 1;
+  bool show_name = 3;
+  string slug = 4;
+  int64 expected_amount = 5;
+  InputPeer peer = 6;
+  TextWithEntities message = 7;
+}
+
+message TL_payments_updateStarGiftOnchainPrice {
+  TLConstructor constructor = 1;
+  string slug = 3;
+  int64 amount = 4;
+}
+
+message TL_payments_cancelStarGiftOnchainSale {
+  TLConstructor constructor = 1;
+  string slug = 3;
+}
+
+message TL_payments_sendStarGiftOnchainOffer {
+  TLConstructor constructor = 1;
+  string slug = 3;
+  int64 amount = 4;
+  int32 duration = 5;
+  int64 random_id = 6;
+}
+
+message TL_payments_acceptStarGiftOnchainOffer {
+  TLConstructor constructor = 1;
+  int32 offer_msg_id = 3;
+}
+
+message TL_payments_declineStarGiftOnchainOffer {
+  TLConstructor constructor = 1;
+  int32 offer_msg_id = 3;
+}
+
+message TL_payments_cancelStarGiftOnchainOffer {
+  TLConstructor constructor = 1;
+  int32 offer_msg_id = 3;
+}
+
+message TL_aicompose_setChatStyle {
+  TLConstructor constructor = 1;
+  InputPeer peer = 3;
+  InputAiComposeStyle style = 4;
+}
+
+message TL_messages_reportFeedEvents {
+  TLConstructor constructor = 1;
+  repeated InputFeedEvent events = 3;
+}
+
+message TL_messages_reportNotSpam {
+  TLConstructor constructor = 1;
+  InputPeer peer = 3;
+}
+
+message TL_messages_getVoipModels {
+  TLConstructor constructor = 1;
+  int32 version = 3;
+}
+
+message Vector_VoipModel {
+  repeated VoipModel datas = 1;
+}
+
+message TL_channels_joinChannel {
+  TLConstructor constructor = 1;
+  bool for_news = 3;
+  InputChannel channel = 4;
+}
+
+message TL_channels_editChannelNews {
+  TLConstructor constructor = 1;
+  InputChannel channel = 3;
+  Bool news = 4;
+}
+
+message TL_bots_setBotSettings {
+  TLConstructor constructor = 1;
+  InputUser bot = 3;
+  Bool inline_mode = 4;
+  google.protobuf.StringValue inline_placeholder = 5;
+  Bool inline_geo = 6;
+  google.protobuf.Int32Value inline_feedback = 7;
+  Bool nochats = 8;
+  Bool chat_history = 9;
+  Bool business = 10;
+  Bool can_manage_bots = 11;
+  Bool guestchat = 12;
+  Bool guard = 13;
+  Bool forum_view = 14;
+  Bool forum_can_manage_topics = 15;
+  Bool forum_sidebar = 16;
+  Bool bot_to_bot_communication_mode = 17;
+  google.protobuf.StringValue callback_mode = 18;
+}
+
+message TL_bots_getProfileWidgetQueryAnswer {
+  TLConstructor constructor = 1;
+  InputUser bot = 3;
+  WidgetQueryType query_type = 4;
+  bytes data = 5;
+}
+
+message TL_bots_editProfileWidgetData {
+  TLConstructor constructor = 1;
+  google.protobuf.Int32Value cache_time = 3;
+  string public_data = 4;
+}
+
+message TL_bots_editProfileWidgetChatData {
+  TLConstructor constructor = 1;
+  InputUser user_id = 3;
+  string chat_data = 4;
+}
+
+message TL_bots_getProfileWidgetPublicData {
+  TLConstructor constructor = 1;
+  InputUser bot = 3;
+  int64 hash = 4;
+}
+
+message TL_payments_getResaleStarGiftsMerged {
+  TLConstructor constructor = 1;
+  bool sort_by_price = 3;
+  bool sort_by_num = 4;
+  bool sort_desc = 5;
+  bool stars_only = 6;
+  bool ton_only = 7;
+  google.protobuf.Int64Value attributes_hash = 8;
+  repeated int64 gift_ids = 9;
+  repeated StarGiftAttributeId attributes = 10;
+  google.protobuf.StringValue query = 11;
+  string offset = 12;
+  int32 limit = 13;
+}
+
+message TL_feed_getFeed {
+  TLConstructor constructor = 1;
+  bool offset_to_max_read = 3;
+  int32 filter_id = 4;
+  FeedPosition offset_position = 5;
+  int32 add_offset = 6;
+  int32 limit = 7;
+  FeedPosition max_position = 8;
+  FeedPosition min_position = 9;
+  int64 hash = 10;
+  FeedSourcesSettings settings = 11;
+}
+
+message TL_feed_readFeed {
+  TLConstructor constructor = 1;
+  int32 filter_id = 3;
+  FeedPosition max_position = 4;
+}
+
+message TL_feed_getForYou {
+  TLConstructor constructor = 1;
+  bool refresh = 3;
+  google.protobuf.StringValue query = 4;
+  int32 limit = 5;
+}
+
+message TL_feed_getInterestCategories {
+  TLConstructor constructor = 1;
+  int64 hash = 3;
+}
+
+message TL_feed_setInterestCategories {
+  TLConstructor constructor = 1;
+  repeated int32 category_ids = 3;
+}
+
+message TL_feed_likePost {
+  TLConstructor constructor = 1;
+  InputPeer peer = 3;
+  int32 msg_id = 4;
+}
+
+message TL_feed_dislikePost {
+  TLConstructor constructor = 1;
+  InputPeer peer = 3;
+  int32 msg_id = 4;
+}
+
+message TL_wallet_getStakingInfo {
+  TLConstructor constructor = 1;
+}
+
+message TL_wallet_stake {
+  TLConstructor constructor = 1;
+  bool stake_all = 3;
+  int64 amount = 4;
+}
+
+message TL_wallet_unstake {
+  TLConstructor constructor = 1;
+  bool withdraw_all = 3;
+  int64 amount = 4;
+}
+
+message TL_feed_getSponsoredMessages {
+  TLConstructor constructor = 1;
+  bool for_you = 3;
+}
+
+message TL_account_requestSimBind {
+  TLConstructor constructor = 1;
+  CodeSettings settings = 3;
+}
+
+message TL_account_confirmSimBind {
+  TLConstructor constructor = 1;
+  string phone_code_hash = 3;
+  string phone_code = 4;
+  InputSimInfo sim = 5;
+}
+
+message TL_account_requestSimBindOutbound {
+  TLConstructor constructor = 1;
+}
+
+message TL_account_confirmSimBindOutbound {
+  TLConstructor constructor = 1;
+  string token = 3;
+}
+
+message TL_account_getSimBindState {
+  TLConstructor constructor = 1;
+}
+
+message TL_account_reportSimState {
+  TLConstructor constructor = 1;
+  bool sim_present = 3;
+  bool sim_changed = 4;
+  InputSimInfo sim = 5;
+}
+
+message TL_account_reportSimBindDiagnostics {
+  TLConstructor constructor = 1;
+  repeated InputSimBindDiagnosticEvent events = 3;
+}
+
+message TL_feed_getSettings {
+  TLConstructor constructor = 1;
+}
+
+message TL_feed_setSelectedTab {
+  TLConstructor constructor = 1;
+  Bool open_added = 3;
+}
+
+message TL_feed_setExpandedView {
+  TLConstructor constructor = 1;
+  Bool expanded_view = 3;
+}
+
+message TL_feed_setForYouSettings {
+  TLConstructor constructor = 1;
+  google.protobuf.StringValue translate_to_lang = 3;
+  repeated string do_not_translate_langs = 4;
+}
+
+message TL_feed_translatePosts {
+  TLConstructor constructor = 1;
+  repeated InputFeedPost posts = 3;
+  string to_lang = 4;
+}
+
+message TL_feed_getHiddenChannels {
+  TLConstructor constructor = 1;
+  google.protobuf.StringValue query = 3;
+  string offset = 4;
+  int32 limit = 5;
+}
+
+message TL_feed_setChannelHidden {
+  TLConstructor constructor = 1;
+  InputChannel channel = 3;
+  Bool hidden = 4;
 }

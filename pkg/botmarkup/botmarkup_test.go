@@ -205,7 +205,7 @@ func TestLoginButtonEncodingHidesBot(t *testing.T) {
 			ReplyMarkup: inlineOf(b),
 		}).To_Message()
 	}
-	for _, layer := range []int32{228, 233} {
+	for _, layer := range []int32{228, 233, 236} {
 		a, err := layercompat.EncodeFor(message(stored), layer)
 		if err != nil {
 			t.Fatalf("layer %d: %v", layer, err)

@@ -2367,6 +2367,10 @@ var (
 // 403 FORBIDDEN
 var (
 
+	// ErrAccessDenied
+	// | 403 | ACCESS_DENIED | The feature is not offered to the account (pluma: task 121, the answer of feed.* while News is off). |
+	ErrAccessDenied = status.Error(ErrForbidden, "ACCESS_DENIED")
+
 	// ErrChatSendGameForbidden
 	// | 403 | CHAT_SEND_GAME_FORBIDDEN | You can't send a game to this chat. |
 	ErrChatSendGameForbidden = status.Error(ErrForbidden, "CHAT_SEND_GAME_FORBIDDEN")

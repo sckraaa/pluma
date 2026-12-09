@@ -277,3 +277,15 @@
 
 - **Premium-функции, которых на сервере нет.** Пользователь с Premium (теперь это все, ADR 0041) видит вход в них: клиент включает их по флагу `premium`, ключа для них нет. Что скрыто патчами клиентов и что осталось видно, — в брифе задачи 071.
 - **`help.getPremiumPromo`** — заглушка апстрима, отвечает ошибкой. Экран Premium остаётся без видео и описаний с сервера.
+
+## Слои 234–236 (задача 121)
+
+| Ключ | Значение | Читают | Почему |
+|---|---|---|---|
+| `news_feed` | `"disabled"` | A I D | Переключатель вкладки «Новости»: `disabled` прячет её у всех, `premium` показывает тем, у кого есть Premium (в Pluma это все), `enabled` — всем. Без ключа Android и Desktop её показывают. Пока лента выключена, методы `feed.*` отвечают `ACCESS_DENIED` (`app/bff/feed`). |
+| `speech_to_text` | `"enabled"` | A I D | Распознавание речи на устройстве. Модели — `docs/ops/client-models.md`. |
+| `android_group_call_engine` | `"custom"` | A | Движок групповых звонков, на котором стоят наши правки шифрования. С 13.4 по умолчанию другой. |
+| `ios_calls_group_custom_impl` | `true` | I | То же для iOS. |
+| `tdesktop_voip_legacy_calls` | `true` | D | То же для Desktop. |
+| `wallet_available` | `false` | D | Кошелька Gram нет. У Desktop по умолчанию `true`. |
+| `onchain_stargift_offers_enabled` | `false` | D | Торговли подарками нет. У Desktop по умолчанию `true`. |

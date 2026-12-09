@@ -25,7 +25,7 @@ import (
 // speaks: messages.transcribedAudio#cfb9d957 and updateTranscribedAudio#84cd5a
 // reach a client of layer 228 and of layer 233 whole.
 func TestTranscriptionOnEveryLayer(t *testing.T) {
-	for _, layer := range []int32{228, 233} {
+	for _, layer := range []int32{228, 233, 236, 237} {
 		pending := mtproto.MakeTLMessagesTranscribedAudio(&mtproto.Messages_TranscribedAudio{Pending: true, TranscriptionId: 41}).To_Messages_TranscribedAudio()
 		b, err := EncodeFor(pending, layer)
 		if err != nil {

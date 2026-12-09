@@ -7,26 +7,27 @@
 
 ## Summary
 
-    layer 233: 930 methods — ok 616, partial 7, blocked 92, notimpl 1, fake 0, missing 214 (ok = 66.2%); with a conformance scenario 9
+    layer 237: 977 methods — ok 619, partial 7, blocked 92, notimpl 1, fake 0, missing 258 (ok = 63.4%); with a conformance scenario 9
 
 | namespace | total | ok | partial | blocked | notimpl | fake | missing | scenario |
 |---|---|---|---|---|---|---|---|---|
-| account | 132 | 103 | 0 | 21 | 0 | 0 | 8 | 0 |
-| aicompose | 7 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| account | 139 | 103 | 0 | 21 | 0 | 0 | 15 | 0 |
+| aicompose | 8 | 0 | 0 | 7 | 0 | 0 | 1 | 0 |
 | auth | 31 | 18 | 0 | 12 | 1 | 0 | 0 | 2 |
 | biz | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| bots | 41 | 13 | 0 | 0 | 0 | 0 | 28 | 0 |
-| channels | 74 | 68 | 1 | 5 | 0 | 0 | 0 | 0 |
+| bots | 46 | 13 | 0 | 0 | 0 | 0 | 33 | 0 |
+| channels | 76 | 69 | 1 | 5 | 0 | 0 | 1 | 0 |
 | chatlists | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
 | communities | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
 | contacts | 31 | 27 | 0 | 1 | 0 | 0 | 3 | 0 |
 | ephemeral | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 |
+| feed | 15 | 0 | 0 | 0 | 0 | 0 | 15 | 0 |
 | folders | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | fragment | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | help | 28 | 13 | 1 | 9 | 0 | 0 | 5 | 2 |
 | langpack | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
-| messages | 283 | 243 | 2 | 13 | 0 | 0 | 25 | 3 |
-| payments | 81 | 0 | 1 | 4 | 0 | 0 | 76 | 0 |
+| messages | 288 | 245 | 2 | 13 | 0 | 0 | 28 | 3 |
+| payments | 90 | 0 | 1 | 4 | 0 | 0 | 85 | 0 |
 | phone | 45 | 33 | 1 | 11 | 0 | 0 | 0 | 0 |
 | photos | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | predefined | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
@@ -39,7 +40,7 @@
 | updates | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 2 |
 | upload | 8 | 6 | 1 | 1 | 0 | 0 | 0 | 0 |
 | users | 10 | 9 | 0 | 1 | 0 | 0 | 0 | 0 |
-| wallet | 26 | 0 | 0 | 0 | 0 | 0 | 26 | 0 |
+| wallet | 29 | 0 | 0 | 0 | 0 | 0 | 29 | 0 |
 
 ## Methods
 
@@ -57,6 +58,8 @@
 | `account.confirmBotConnection` | ok |  | app/bff/account/internal/core/account.confirmBotConnection_handler.go:35 |
 | `account.confirmPasswordEmail` | ok |  | app/bff/twofa/internal/core/account.confirmPasswordEmail_handler.go:33 |
 | `account.confirmPhone` | blocked |  | app/bff/account/internal/core/account.confirmPhone_handler.go:27 |
+| `account.confirmSimBind` | missing |  |  |
+| `account.confirmSimBindOutbound` | missing |  |  |
 | `account.createBusinessChatLink` | ok |  | app/bff/business/internal/core/account.createBusinessChatLink_handler.go:34 |
 | `account.createTheme` | ok |  | app/bff/catalog/internal/core/account.createTheme_handler.go:36 |
 | `account.declinePasswordReset` | ok |  | app/bff/twofa/internal/core/account.declinePasswordReset_handler.go:27 |
@@ -102,6 +105,7 @@
 | `account.getSavedMusicIds` | ok |  | app/bff/userchannelprofiles/internal/core/account.getSavedMusicIds_handler.go:28 |
 | `account.getSavedRingtones` | ok |  | app/bff/catalog/internal/core/account.getSavedRingtones_handler.go:28 |
 | `account.getSecureValue` | blocked |  | app/bff/passport/internal/core/account.getSecureValue_handler.go:27 |
+| `account.getSimBindState` | missing |  |  |
 | `account.getTheme` | ok |  | app/bff/catalog/internal/core/account.getTheme_handler.go:27 |
 | `account.getThemes` | ok |  | app/bff/catalog/internal/core/account.getThemes_handler.go:28 |
 | `account.getTmpPassword` | missing |  |  |
@@ -120,6 +124,10 @@
 | `account.reorderUsernames` | ok |  | app/bff/usernames/internal/core/account.reorderUsernames_handler.go:32 |
 | `account.reportPeer` | ok |  | app/bff/reports/internal/core/account.reportPeer_handler.go:25 |
 | `account.reportProfilePhoto` | ok |  | app/bff/reports/internal/core/account.reportProfilePhoto_handler.go:25 |
+| `account.reportSimBindDiagnostics` | missing |  |  |
+| `account.reportSimState` | missing |  |  |
+| `account.requestSimBind` | missing |  |  |
+| `account.requestSimBindOutbound` | missing |  |  |
 | `account.resendPasswordEmail` | ok |  | app/bff/twofa/internal/core/account.resendPasswordEmail_handler.go:29 |
 | `account.resetAuthorization` | ok |  | app/bff/account/internal/core/account.resetAuthorization_handler.go:32 |
 | `account.resetNotifySettings` | ok |  | app/bff/notification/internal/core/account.resetNotifySettings_handler.go:28 |
@@ -190,6 +198,7 @@
 | `aicompose.getToneExample` | blocked |  | app/bff/translation/internal/core/not_served.go:65 |
 | `aicompose.getTones` | blocked |  | app/bff/translation/internal/core/not_served.go:60 |
 | `aicompose.saveTone` | blocked |  | app/bff/translation/internal/core/not_served.go:45 |
+| `aicompose.setChatStyle` | missing |  |  |
 | `aicompose.updateTone` | blocked |  | app/bff/translation/internal/core/not_served.go:40 |
 
 ### auth
@@ -249,6 +258,8 @@
 | `bots.deletePreviewMedia` | missing |  |  |
 | `bots.editAccessSettings` | missing |  |  |
 | `bots.editPreviewMedia` | missing |  |  |
+| `bots.editProfileWidgetChatData` | missing |  |  |
+| `bots.editProfileWidgetData` | missing |  |  |
 | `bots.exportBotToken` | missing |  |  |
 | `bots.getAccessSettings` | missing |  |  |
 | `bots.getAdminedBots` | ok |  | app/bff/bots/internal/core/bots.info_handlers.go:138 |
@@ -260,6 +271,8 @@
 | `bots.getPopularAppBots` | missing |  |  |
 | `bots.getPreviewInfo` | missing |  |  |
 | `bots.getPreviewMedias` | missing |  |  |
+| `bots.getProfileWidgetPublicData` | missing |  |  |
+| `bots.getProfileWidgetQueryAnswer` | missing |  |  |
 | `bots.getRequestedWebViewButton` | ok |  | app/bff/bots/internal/core/bots.getRequestedWebViewButton_handler.go:40 |
 | `bots.invokeWebViewCustomMethod` | missing |  |  |
 | `bots.removeUsername` | missing |  |  |
@@ -273,6 +286,7 @@
 | `bots.setBotGroupDefaultAdminRights` | missing |  |  |
 | `bots.setBotInfo` | ok |  | app/bff/bots/internal/core/bots.info_handlers.go:43 |
 | `bots.setBotMenuButton` | ok |  | app/bff/bots/internal/core/bots.info_handlers.go:156 |
+| `bots.setBotSettings` | missing |  |  |
 | `bots.setCustomVerification` | missing |  |  |
 | `bots.setJoinChatResults` | missing |  |  |
 | `bots.toggleUserEmojiStatusPermission` | missing |  |  |
@@ -291,7 +305,7 @@
 | `channels.createChannel` | partial |  | app/bff/channels/internal/core/channels.createChannel_handler.go:53 |
 | `channels.createForumTopic` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:68 |
 | `channels.deactivateAllUsernames` | ok |  | app/bff/usernames/internal/core/channels.usernames_handler.go:60 |
-| `channels.deleteChannel` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:93 |
+| `channels.deleteChannel` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:105 |
 | `channels.deleteHistory9BAA9647` | ok |  | app/bff/channels/internal/core/channels.deleteHistory_handler.go:28 |
 | `channels.deleteHistoryAF369D42` | ok |  | app/bff/channels/internal/core/channels.deleteHistory_handler.go:36 |
 | `channels.deleteMessages` | ok |  | app/bff/channels/internal/core/channels.deleteMessages_handler.go:28 |
@@ -299,6 +313,7 @@
 | `channels.deleteTopicHistory` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:192 |
 | `channels.editAdmin` | ok |  | app/bff/channels/internal/core/channels.editRights_handler.go:35 |
 | `channels.editBanned` | ok |  | app/bff/channels/internal/core/channels.editRights_handler.go:70 |
+| `channels.editChannelNews` | missing |  |  |
 | `channels.editCreator` | ok |  | app/bff/channels/internal/core/channels.editRights_handler.go:111 |
 | `channels.editForumTopic` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:95 |
 | `channels.editLocation` | ok |  | app/bff/channels/internal/core/channels.editLocation_handler.go:43 |
@@ -309,8 +324,8 @@
 | `channels.getAdminedPublicChannels` | ok |  | app/bff/channels/internal/core/channels.getAdminedPublicChannels_handler.go:34 |
 | `channels.getChannelRecommendations` | ok |  | app/bff/channels/internal/core/channels.getChannelRecommendations_handler.go:38 |
 | `channels.getChannels` | ok |  | app/bff/channels/internal/core/channels.getChannels_handler.go:30 |
-| `channels.getForumTopics` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:218 |
-| `channels.getForumTopicsByID` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:249 |
+| `channels.getForumTopics` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:221 |
+| `channels.getForumTopicsByID` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:252 |
 | `channels.getFullChannel` | ok |  | app/bff/channels/internal/core/channels.getFullChannel_handler.go:71 |
 | `channels.getFutureCreatorAfterLeave` | ok |  | app/bff/channels/internal/core/channels.getFutureCreatorAfterLeave_handler.go:34 |
 | `channels.getGroupsForDiscussion` | ok |  | app/bff/channels/internal/core/channels.discussion_handler.go:72 |
@@ -319,14 +334,15 @@
 | `channels.getMessageAuthor` | ok |  | app/bff/savedmessagedialogs/internal/core/channels.getMessageAuthor_handler.go:37 |
 | `channels.getMessages` | ok |  | app/bff/channels/internal/core/channels.getMessages_handler.go:40 |
 | `channels.getParticipant` | ok |  | app/bff/channels/internal/core/channels.getParticipant_handler.go:38 |
-| `channels.getParticipants` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:138 |
+| `channels.getParticipants` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:150 |
 | `channels.getSendAs` | ok |  | app/bff/messages/internal/core/channels.getSendAs_handler.go:36 |
 | `channels.getSponsoredMessages` | ok |  | app/bff/sponsoredmessages/internal/core/channels.getSponsoredMessages_handler.go:27 |
 | `channels.inviteToChannel199F3A6C` | ok |  | app/bff/channels/internal/core/channels.inviteToChannel_handler.go:37 |
 | `channels.inviteToChannelC9E33D54` | ok |  | app/bff/channels/internal/core/channels.inviteToChannel_handler.go:31 |
+| `channels.joinChannel` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:55 |
 | `channels.joinChannel24B524C5` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:34 |
 | `channels.joinChannel7F6A1E22` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:42 |
-| `channels.leaveChannel` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:68 |
+| `channels.leaveChannel` | ok |  | app/bff/channels/internal/core/channels.membership_handler.go:80 |
 | `channels.readHistory` | ok |  | app/bff/channels/internal/core/channels.readHistory_handler.go:30 |
 | `channels.readMessageContents` | ok |  | app/bff/channels/internal/core/channels.readHistory_handler.go:55 |
 | `channels.reorderPinnedForumTopics` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:165 |
@@ -437,6 +453,26 @@
 | `ephemeral.getWelcomeMessages` | missing |  |  |
 | `ephemeral.reportMessage` | missing |  |  |
 | `ephemeral.sendMessage` | missing |  |  |
+
+### feed
+
+| method | status | scenario | handler |
+|---|---|---|---|
+| `feed.dislikePost` | missing |  |  |
+| `feed.getFeed` | missing |  |  |
+| `feed.getForYou` | missing |  |  |
+| `feed.getHiddenChannels` | missing |  |  |
+| `feed.getInterestCategories` | missing |  |  |
+| `feed.getSettings` | missing |  |  |
+| `feed.getSponsoredMessages` | missing |  |  |
+| `feed.likePost` | missing |  |  |
+| `feed.readFeed` | missing |  |  |
+| `feed.setChannelHidden` | missing |  |  |
+| `feed.setExpandedView` | missing |  |  |
+| `feed.setForYouSettings` | missing |  |  |
+| `feed.setInterestCategories` | missing |  |  |
+| `feed.setSelectedTab` | missing |  |  |
+| `feed.translatePosts` | missing |  |  |
 
 ### folders
 
@@ -600,7 +636,7 @@
 | `messages.getFeaturedEmojiStickers` | ok |  | app/bff/catalog/internal/core/messages.getFeaturedEmojiStickers_handler.go:26 |
 | `messages.getFeaturedStickers` | ok |  | app/bff/catalog/internal/core/messages.getFeaturedStickers_handler.go:26 |
 | `messages.getForumTopics` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:208 |
-| `messages.getForumTopicsByID` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:239 |
+| `messages.getForumTopicsByID` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:242 |
 | `messages.getFullChat` | ok |  | app/bff/chats/internal/core/messages.getFullChat_handler.go:35 |
 | `messages.getFutureChatCreatorAfterLeave` | ok |  | app/bff/chats/internal/core/messages.getFutureChatCreatorAfterLeave_handler.go:42 |
 | `messages.getGameHighScores` | ok |  | app/bff/bots/internal/core/messages.getGameHighScores_handler.go:32 |
@@ -653,9 +689,11 @@
 | `messages.getSuggestedDialogFilters` | ok |  | app/bff/folders/internal/core/messages.getSuggestedDialogFilters_handler.go:29 |
 | `messages.getTopReactions` | ok |  | app/bff/catalog/internal/core/messages.getTopReactions_handler.go:28 |
 | `messages.getTranscriptionLangs` | missing |  |  |
+| `messages.getTranscriptionModels` | ok |  | app/bff/clientmodels/internal/core/messages.getTranscriptionModels_handler.go:28 |
 | `messages.getUnreadMentions` | ok |  | app/bff/messages/internal/core/messages.getUnreadMentions_handler.go:31 |
 | `messages.getUnreadPollVotes` | ok |  | app/bff/messages/internal/core/polls.go:316 |
 | `messages.getUnreadReactions` | ok |  | app/bff/catalog/internal/core/messages.getUnreadReactions_handler.go:33 |
+| `messages.getVoipModels` | ok |  | app/bff/clientmodels/internal/core/messages.getVoipModels_handler.go:27 |
 | `messages.getWebPage32CA8F91` | blocked |  | app/bff/webpage/internal/core/messages.getWebPage_handler.go:59 |
 | `messages.getWebPage8D9692A3` | ok |  | app/bff/webpage/internal/core/messages.getWebPage_handler.go:32 |
 | `messages.getWebPagePreview570D6F6F` | ok |  | app/bff/webpage/internal/core/messages.getWebPagePreview_handler.go:37 |
@@ -668,6 +706,7 @@
 | `messages.importChatInviteDE91436E` | ok |  | app/bff/chatinvites/internal/core/messages.importChatInviteDE91436E_handler.go:31 |
 | `messages.initHistoryImport` | missing |  |  |
 | `messages.installStickerSet` | ok |  | app/bff/catalog/internal/core/messages.installStickerSet_handler.go:30 |
+| `messages.inviteUsersToBot` | missing |  |  |
 | `messages.markDialogUnread` | ok |  | app/bff/dialogs/internal/core/messages.markDialogUnread_handler.go:39 |
 | `messages.migrateChat` | ok |  | app/bff/chats/internal/core/messages.migrateChat_handler.go:33 |
 | `messages.prolongWebView` | ok |  | app/bff/bots/internal/core/messages.prolongWebView_handler.go:33 |
@@ -691,8 +730,10 @@
 | `messages.report8953AB4E` | ok |  | app/bff/reports/internal/core/messages.report8953AB4E_handler.go:25 |
 | `messages.reportEncryptedSpam` | ok |  | app/bff/reports/internal/core/messages.reportEncryptedSpam_handler.go:31 |
 | `messages.reportFC78AF9B` | ok |  | app/bff/reports/internal/core/messages.reportFC78AF9B_handler.go:28 |
+| `messages.reportFeedEvents` | missing |  |  |
 | `messages.reportMessagesDelivery` | ok |  | app/bff/notification/internal/core/messages.reportMessagesDelivery_handler.go:27 |
 | `messages.reportMusicListen` | ok |  | app/bff/reports/internal/core/messages.reportMusicListen_handler.go:37 |
+| `messages.reportNotSpam` | missing |  |  |
 | `messages.reportReaction` | ok |  | app/bff/catalog/internal/core/messages.reportReaction_handler.go:56 |
 | `messages.reportReadMetrics` | ok |  | app/bff/reports/internal/core/messages.reportReadMetrics_handler.go:47 |
 | `messages.reportSpam` | ok |  | app/bff/reports/internal/core/messages.reportSpam_handler.go:28 |
@@ -786,12 +827,16 @@
 
 | method | status | scenario | handler |
 |---|---|---|---|
+| `payments.acceptStarGiftOnchainOffer` | missing |  |  |
 | `payments.applyGiftCode` | missing |  |  |
 | `payments.assignAppStoreTransaction` | blocked |  | app/bff/premium/internal/core/payments.assignAppStoreTransaction_handler.go:27 |
 | `payments.assignPlayMarketTransaction` | blocked |  | app/bff/premium/internal/core/payments.assignPlayMarketTransaction_handler.go:27 |
 | `payments.botCancelStarsSubscription` | missing |  |  |
+| `payments.buyStarGiftOnchain` | missing |  |  |
 | `payments.canPurchasePremium` | blocked |  | app/bff/premium/internal/core/payments.canPurchasePremium_handler.go:27 |
 | `payments.canPurchaseStore` | blocked |  | app/bff/premium/internal/core/payments.canPurchaseStore_handler.go:27 |
+| `payments.cancelStarGiftOnchainOffer` | missing |  |  |
+| `payments.cancelStarGiftOnchainSale` | missing |  |  |
 | `payments.changeStarsSubscription` | missing |  |  |
 | `payments.checkCanSendGift` | missing |  |  |
 | `payments.checkGiftCode` | missing |  |  |
@@ -801,6 +846,7 @@
 | `payments.craftStarGift` | missing |  |  |
 | `payments.createOnrampSession` | missing |  |  |
 | `payments.createStarGiftCollection` | missing |  |  |
+| `payments.declineStarGiftOnchainOffer` | missing |  |  |
 | `payments.deleteStarGift` | missing |  |  |
 | `payments.deleteStarGiftCollection` | missing |  |  |
 | `payments.depositStarGift` | missing |  |  |
@@ -823,6 +869,7 @@
 | `payments.getPaymentReceipt` | missing |  |  |
 | `payments.getPremiumGiftCodeOptions` | missing |  |  |
 | `payments.getResaleStarGifts` | missing |  |  |
+| `payments.getResaleStarGiftsMerged` | missing |  |  |
 | `payments.getSavedInfo` | missing |  |  |
 | `payments.getSavedStarGift` | missing |  |  |
 | `payments.getSavedStarGifts` | partial |  | app/bff/stargifts/internal/core/payments.getSavedStarGifts_handler.go:42 |
@@ -858,15 +905,18 @@
 | `payments.saveStarGift` | missing |  |  |
 | `payments.sendPaymentForm` | missing |  |  |
 | `payments.sendStarGiftOffer` | missing |  |  |
+| `payments.sendStarGiftOnchainOffer` | missing |  |  |
 | `payments.sendStarsForm` | missing |  |  |
 | `payments.toggleChatStarGiftNotifications` | missing |  |  |
 | `payments.toggleStarGiftsPinnedToTop` | missing |  |  |
 | `payments.transferStarGift` | missing |  |  |
 | `payments.updateStarGiftCollection` | missing |  |  |
+| `payments.updateStarGiftOnchainPrice` | missing |  |  |
 | `payments.updateStarGiftPrice` | missing |  |  |
 | `payments.upgradeStarGift` | missing |  |  |
 | `payments.validateRequestedInfo` | missing |  |  |
 | `payments.withdrawStarGift` | missing |  |  |
+| `payments.withdrawStarsRevenueToWallet` | missing |  |  |
 
 ### phone
 
@@ -1100,6 +1150,7 @@
 | `wallet.getGaslessInfo` | missing |  |  |
 | `wallet.getNfts` | missing |  |  |
 | `wallet.getProofChallenge` | missing |  |  |
+| `wallet.getStakingInfo` | missing |  |  |
 | `wallet.getState` | missing |  |  |
 | `wallet.getTransactions` | missing |  |  |
 | `wallet.getTransactionsByIDs` | missing |  |  |
@@ -1108,6 +1159,7 @@
 | `wallet.replaceWallet` | missing |  |  |
 | `wallet.sendTransfer` | missing |  |  |
 | `wallet.setCardStickers` | missing |  |  |
+| `wallet.stake` | missing |  |  |
 | `wallet.tonConnectClaimRequest` | missing |  |  |
 | `wallet.tonConnectCloseSession` | missing |  |  |
 | `wallet.tonConnectCreateSession` | missing |  |  |
@@ -1117,3 +1169,4 @@
 | `wallet.tonConnectRegisterKey` | missing |  |  |
 | `wallet.tonConnectSubmitConnectResult` | missing |  |  |
 | `wallet.tonConnectSubmitResponse` | missing |  |  |
+| `wallet.unstake` | missing |  |  |

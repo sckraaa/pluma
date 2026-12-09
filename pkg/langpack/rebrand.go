@@ -41,7 +41,8 @@ import (
 //     Pluma's site, web client and link host (linkRules), the exceptions to
 //     keeping telegram.org and t.me.
 //   - Keys whose text names Telegram's API itself keep it (Desktop
-//     LANG_KEEP: lng_about_text1_api).
+//     LANG_KEEP: lng_about_text1_api), and so do the ones about models
+//     Telegram trained.
 //
 //   - Inflected forms ("Telegramu" in Czech) take the same form of Pluma
 //     (inflect.go); an ending a language does not list stays, and Leftovers
@@ -52,6 +53,11 @@ const brandName = "Pluma"
 // keepKeys are the keys whose values stay as Telegram wrote them.
 var keepKeys = map[string]bool{
 	"lng_about_text1_api": true, // "Telegram API", the protocol Pluma speaks
+	// The speech models the clients run are Telegram's own (docs/ops/client-models.md).
+	"SpeechToTextPrivacyModels":     true,
+	"SpeechToTextPrivacyModelsText": true,
+	"SpeechToTextInfo.Models.Title": true,
+	"SpeechToTextInfo.Models.Text":  true,
 }
 
 // isKept reports whether the value of key stays as Telegram wrote it.
