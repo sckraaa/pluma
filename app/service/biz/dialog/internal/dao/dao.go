@@ -24,6 +24,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 
 	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-zero/core/stores/cache"
 )
 
 type Dao struct {
@@ -48,7 +49,7 @@ func New(c config.Config) (dao *Dao) {
 	}
 	return &Dao{
 		Mysql:      newMysqlDao(db),
-		CachedConn: sqlc.NewConn(db, c.Cache),
+		CachedConn: sqlc.NewConn(db, c.Cache, cache.WithExpiry(userbox.CacheExpiry)),
 		BoxDB:      boxDB,
 		Topics:     c.Topics,
 	}
@@ -65,9 +66,12 @@ func registerTopics(t config.Topics) error {
 
 // RunBox changes userId's dialog rows in one box transaction (userbox.Run).
 // rowKeys are deleted from the cache before the transaction, and again with
-// the keys fn added after commit. A failed deletion is logged. The relays of
-// the process are woken when the transaction wrote events (the pushes of
-// updates with seq, ADR 0020).
+// the keys fn added after commit. A failed deletion is logged and tried
+// again in the background by the cache (go-zero DelCtx); an entry whose
+// deletion was lost lives no longer than userbox.CacheExpiry. The readers of
+// these keys take them leased (ADR 0021). The relays of the process are
+// woken when the transaction wrote events (the pushes of updates with seq,
+// ADR 0020).
 func (d *Dao) RunBox(ctx context.Context, userId int64, rowKeys []string, fn func(b *userbox.Box) error) error {
 	d.deleteCache(ctx, rowKeys)
 	res, err := userbox.Run(ctx, d.BoxDB, userId, fn)

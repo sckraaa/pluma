@@ -52,6 +52,9 @@ var (
 	userPrivacyKeySavedMusicPrefix        = "user_privacy_saved_music"
 )
 
+// GenUserPrivacyKey is the cache key of the user's rules of keyType.
+var GenUserPrivacyKey = genUserPrivacyKeyPrefix
+
 func genUserPrivacyKeyPrefix(id int64, keyType int32) string {
 	switch keyType {
 	case mtproto.STATUS_TIMESTAMP:
@@ -223,7 +226,9 @@ func (d *Dao) GetUserPrivacyRules(ctx context.Context, id int64, key int32) (*mt
 		Key:   key,
 		Rules: nil,
 	}).To_PrivacyKeyRules()
-	err := d.CachedConn.QueryRow(
+	// Leased: a change of the rules deletes the key after the commit of its
+	// box transaction; a load that read the rules before it must not fill it.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		rules,
 		cacheKey,

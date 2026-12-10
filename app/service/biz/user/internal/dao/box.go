@@ -49,8 +49,11 @@ const MaxBoxOpTime = cacheTimeout + userbox.MaxRunTime + cacheTimeout
 // the transaction wrote events. The cache goes first: msg builds the users
 // of an inbox event with seq from biz user when it applies it (ADR 0021),
 // and right after the commit it would get a changed account as the cache
-// still had it. A failed deletion is logged: the change is committed, the
-// cache entries expire.
+// still had it. A failed deletion is logged and tried again in the
+// background by the cache (go-zero DelCtx); the change is committed, and an
+// entry whose deletion was lost lives no longer than userbox.CacheExpiry.
+// The readers of these keys take them leased (ADR 0021), so a load that
+// overlaps the transaction does not fill them after the deletion.
 func (d *Dao) RunBox(ctx context.Context, userId int64, rowKeys []string, fn func(b *userbox.Box) error) (*userbox.Result, error) {
 	d.deleteCache(ctx, rowKeys)
 	res, err := userbox.Run(ctx, d.BoxDB, userId, fn)

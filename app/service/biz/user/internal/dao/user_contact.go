@@ -216,7 +216,10 @@ func (d *Dao) getCloseFriendListByIdList(ctx context.Context, id int64, idList [
 		func(item interface{}) {
 			idx := item.(idxId)
 			do := new(dataobject.UserContactsDO)
-			err := d.CachedConn.QueryRow(
+			// Leased: the contact rows are deleted from the cache after
+			// the commit of the transaction that changed them; every
+			// reader of these keys takes them leased.
+			err := d.CachedConn.QueryRowLeased(
 				ctx,
 				do,
 				genContactCacheKey(id, idx.id),
@@ -284,7 +287,8 @@ func (d *Dao) getContactListByKeyList(ctx context.Context, cKeys ...string) []*m
 		return contactList
 	}
 
-	_ = d.CachedConn.QueryRows(
+	// Leased, as getCloseFriendListByIdList.
+	_ = d.CachedConn.QueryRowsLeased(
 		ctx,
 		func(ctx context.Context, conn *sqlx.DB, keys ...string) (map[string]interface{}, error) {
 			noCaches := make(map[string]interface{}, len(keys))
