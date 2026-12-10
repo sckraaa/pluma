@@ -16,7 +16,8 @@
   openssl rsa -in secrets/server_pkcs1.key -RSAPublicKey_out
   ```
   Отпечаток, который сборка печатает в логе (`server key 0x…`), должен совпасть с `SERVER_RSA_KEY_FINGERPRINT` из `.env` (там он десятичный). Проверить: `go run ./tools/genserverkey -show secrets/server_pkcs1.key`.
-- **`api_id` и `api_hash` Pluma.** `api_id`: Android — 10001, iOS — 10002, Desktop — 10003, Web — 10004. Это не секреты, их несёт каждый клиент. Сервер пока их не проверяет (задача 008).
+- **`api_id` и `api_hash` Pluma.** `api_id`: Android — 10001, iOS — 10002, Desktop — 10003, Web — 10004, macOS — 10005; `api_hash` — из `config/app.env` клиента. Это не секреты, их несёт каждый клиент.
+- **Вход только из приложений Pluma (задача 124).** bff принимает `auth.sendCode` и `auth.exportLoginToken` только от пар из `ApiApps.Apps` своей конфигурации (`teamgramd/etc2/bff.yaml`, `teamgramd/etc/bff.yaml`, `app/bff/bff/etc/bff.yaml`); чужая пара — `API_ID_INVALID` (400), как у Telegram (core.telegram.org/method/auth.sendCode). В списке пять приложений. Новое приложение или новый хеш — новая запись в списке и перезапуск bff. Вход бота по токену (`auth.importBotAuthorization`) пару не проверяет: бот работает в программе владельца на любой библиотеке MTProto, а токен — сам по себе доказательство. Пустой список без `AnyApp: true` останавливает bff; `AnyApp: true` пускает любые пары, как до задачи 124, — только сознательно. Тестовый стенд (`test/e2e/run.sh`) добавляет к списку пару тестов `pkg/mtclient` (`TestAPIID` 10091), в конфигурациях серверов её нет.
 - **ID приложения** `chat.pluma.app` и название «Pluma».
 
 Смена адреса или ключа сервера требует новой сборки всех клиентов и их переустановки. Поэтому ключ сервера не ротируется без крайней нужды (`docs/ops/security-setup.md`).
