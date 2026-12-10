@@ -43,7 +43,10 @@ func genUserNotifySettingsCacheKey(id int64, peerType int32, peerId int64) strin
 func (d *Dao) GetUserNotifySettings(ctx context.Context, id int64, peerType int32, peerId int64) (*mtproto.PeerNotifySettings, error) {
 	settings := mtproto.MakeTLPeerNotifySettings(nil).To_PeerNotifySettings()
 
-	err := d.CachedConn.QueryRow(
+	// Leased: a change of the settings deletes the key after the commit of
+	// its box transaction; a load that read the row before it must not fill
+	// the key.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		settings,
 		genUserNotifySettingsCacheKey(id, peerType, peerId),
