@@ -25,7 +25,9 @@ func (c *DialogCore) DialogGetDialogFilters(in *dialog.TLDialogGetDialogFilters)
 		dialogFilterExtList []*dialog.DialogFilterExt
 	)
 
-	err := c.svcCtx.Dao.CachedConn.QueryRow(
+	// Leased: the folders are changed in box transactions that delete the
+	// key after the commit; every reader of the key takes it leased.
+	err := c.svcCtx.Dao.CachedConn.QueryRowLeased(
 		c.ctx,
 		&dialogFilterExtList,
 		dialog.GetDialogFilterCacheKey(in.UserId),
