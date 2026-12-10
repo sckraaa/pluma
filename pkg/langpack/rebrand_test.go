@@ -180,6 +180,10 @@ func TestLinkRules(t *testing.T) {
 		{"tdesktop", "lng_premium_double_limits_about_links", "Reserve up to {count} t.me/username links",
 			"Reserve up to {count} pluma.chat/username links"},
 		{"tdesktop", "lng_factcheck_links", "Only **t.me/** links are allowed.", "Only **pluma.chat/** links are allowed."},
+		{"macos", "EmptyGroupInfo.Line3", "• Public links such as t.me/title", "• Public links such as pluma.chat/title"},
+		{"macos", "CrashRecovery.OpenWebsite", "Open macos.telegram.org", "Open pluma.chat"},
+		{"macos", "CrashRecovery.WebsiteDetail", "The newest Telegram is always at macOS.Telegram.org.", "The newest Pluma is always at pluma.chat."},
+		{"macos", "EmptyGroupInfo.Line2", "t.me/title", "t.me/title"},
 	} {
 		if got := RebrandValue(c.pack, "en", c.key, c.in); got != c.want {
 			t.Errorf("%s/%s: %q, want %q", c.pack, c.key, got, c.want)
@@ -189,7 +193,8 @@ func TestLinkRules(t *testing.T) {
 
 // In every language of Telegram's packs (testdata/links.json: the strings of
 // linkRules on 2026-11-18; those of tdesktop and the webk texts of task 118
-// as translations.telegram.org applied them on 2026-11-21), no string of the table keeps a link to Telegram's
+// as translations.telegram.org applied them on 2026-11-21; those of macos as
+// the server's snapshot of 2026-12-09 had them), no string of the table keeps a link to Telegram's
 // sites, a t.me link or an empty link after the replacement.
 func TestLinkRulesInEveryLanguage(t *testing.T) {
 	data, err := os.ReadFile("testdata/links.json")

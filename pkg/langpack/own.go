@@ -24,7 +24,7 @@ import (
 )
 
 // Pluma's own strings: texts of Pluma's client patches that Telegram's packs
-// do not have (ADR 0046). The apps that bundle only English (iOS, tdesktop,
+// do not have (ADR 0046). The apps that bundle only English (iOS, macOS, tdesktop,
 // Web K) take every other language from the server, so these strings join
 // each import of their pack, in the language imported. They are written as
 // they are: "Telegram" in them is the real Telegram, never replaced (task 076:
