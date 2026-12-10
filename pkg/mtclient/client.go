@@ -36,6 +36,15 @@ const (
 	receivedWindow = 400
 )
 
+// TestAPIID and TestAPIHash are the application of the test stands (the
+// e2e and conformance tests): bff lets only listed applications log in
+// (pkg/apiapp, task 124), and test/e2e/run.sh adds this pair to the list of
+// the stand. A server's own configs do not list it.
+const (
+	TestAPIID   int32 = 10091
+	TestAPIHash       = "c2698d64dee6ee92aaa53a99e6436b3b"
+)
+
 // Config describes the client and how it connects.
 type Config struct {
 	// Addr is host:port of an MTProto TCP port of the server.
@@ -51,7 +60,7 @@ type Config struct {
 	DC int32
 
 	// initConnection parameters; empty ones get defaults describing this
-	// client.
+	// client (APIID: TestAPIID).
 	APIID          int32
 	DeviceModel    string
 	SystemVersion  string
@@ -81,7 +90,7 @@ func (cfg *Config) setDefaults() {
 		cfg.Layer = DefaultLayer
 	}
 	if cfg.APIID == 0 {
-		cfg.APIID = 1
+		cfg.APIID = TestAPIID
 	}
 	if cfg.DeviceModel == "" {
 		cfg.DeviceModel = "mtclient"

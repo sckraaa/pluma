@@ -81,6 +81,11 @@ func (c *AccountCore) AccountSendChangePhoneCode(in *mtproto.TLAccountSendChange
 	if err = c.checkPhoneNumberFree(phoneNumber); err != nil {
 		return nil, err
 	}
+	// The new number has no account: the stricter per-address limit of such
+	// requests, before the code goes to Telegram (task 124).
+	if err = c.svcCtx.AuthLogic.Codes.CheckSendCodeNoAccount(c.ctx, c.MD.ClientAddr); err != nil {
+		return nil, err
+	}
 
 	// The code is issued by the administrator: pluma-admin login-code <new phone>.
 	codeData, err := c.svcCtx.AuthLogic.DoSendChangePhoneCode(

@@ -41,13 +41,22 @@ type SendReply struct {
 	// Account is the username of the Telegram account that writes the
 	// code, given with an accepted code; "" if it has none.
 	Account string
+	// Remembered is given with SendNoTelegram that the sender answered
+	// from its memory of phones Telegram did not find, without a search.
+	Remembered bool
 }
 
 // Sender writes a login code to the person's own Telegram account. The
 // failure of a Sender is never the login's failure: the code then comes from
 // the administrator, as without a sender.
+//
+// resend tells the sender that the person explicitly asked to try Telegram
+// again ("Send again" on the screen of a code that did not reach Telegram,
+// which asks them to let Telegram find them by number). The sender
+// remembers the phones Telegram did not find and answers SendNoTelegram for
+// them without searching again, unless resend is set (task 124).
 type Sender interface {
-	Send(ctx context.Context, phone, code string) (SendReply, error)
+	Send(ctx context.Context, phone, code string, resend bool) (SendReply, error)
 }
 
 // telegramUsername is the form of a Telegram username (5 to 32 letters,
@@ -88,12 +97,13 @@ func newHTTPSender(url, token string) (*httpSender, error) {
 	}, nil
 }
 
-func (s *httpSender) Send(ctx context.Context, phone, code string) (SendReply, error) {
+func (s *httpSender) Send(ctx context.Context, phone, code string, resend bool) (SendReply, error) {
 	body, err := json.Marshal(struct {
 		Phone  string `json:"phone"`
 		Code   string `json:"code"`
 		WaitMs int64  `json:"wait_ms"`
-	}{phone, code, senderWait.Milliseconds()})
+		Resend bool   `json:"resend,omitempty"`
+	}{phone, code, senderWait.Milliseconds(), resend})
 	if err != nil {
 		return SendReply{}, err
 	}
@@ -112,8 +122,9 @@ func (s *httpSender) Send(ctx context.Context, phone, code string) (SendReply, e
 		return SendReply{}, fmt.Errorf("sender answered %d", resp.StatusCode)
 	}
 	var out struct {
-		Result  SendResult `json:"result"`
-		Account string     `json:"account"`
+		Result     SendResult `json:"result"`
+		Account    string     `json:"account"`
+		Remembered bool       `json:"remembered"`
 	}
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 1024)).Decode(&out); err != nil {
 		return SendReply{}, fmt.Errorf("sender answer: %w", err)
@@ -121,22 +132,34 @@ func (s *httpSender) Send(ctx context.Context, phone, code string) (SendReply, e
 	if out.Result == "" {
 		return SendReply{}, errors.New("sender answer without a result")
 	}
-	return SendReply{Result: out.Result, Account: out.Account}, nil
+	return SendReply{Result: out.Result, Account: out.Account, Remembered: out.Remembered}, nil
+}
+
+// TelegramDelivery is what became of a code offered to the person's
+// Telegram (DeliverByTelegram).
+type TelegramDelivery struct {
+	// Sent reports that the code is on its way.
+	Sent bool
+	// Account is the username of the account that writes it, "" if it has
+	// none (or not of a form a tg:// link can carry).
+	Account string
+	// Remembered reports that the sender did not search Telegram: it
+	// remembers that Telegram did not find the phone (task 124).
+	Remembered bool
 }
 
 // DeliverByTelegram tries to write a new code for the request phoneCodeHash
-// of phone to the person's Telegram account, and reports whether the code is
-// on its way. account is the username of the account that writes it, ""
-// if it has none (or not of a form a tg:// link can carry).
+// of phone to the person's Telegram account. resend is the person's
+// explicit "Send again" (Sender).
 //
 // The code is stored only after the sender took it, so a request that the
 // sender refuses stays exactly as it was: an earlier code still works, and
 // the administrator can issue one (Reissue). An undelivered code never
 // waits to be guessed. Failures are logged and counted, never returned: the
 // administrator path remains.
-func (s *Service) DeliverByTelegram(ctx context.Context, phone, phoneCodeHash, clientIp string) (account string, ok bool) {
+func (s *Service) DeliverByTelegram(ctx context.Context, phone, phoneCodeHash, clientIp string, resend bool) TelegramDelivery {
 	if !s.TelegramAvailable(phone) {
-		return "", false
+		return TelegramDelivery{}
 	}
 	// A request already over (out of checks, cancelled) takes no code, and
 	// the account's budget is not spent on one.
@@ -144,7 +167,7 @@ func (s *Service) DeliverByTelegram(ctx context.Context, phone, phoneCodeHash, c
 		if err != nil {
 			logx.WithContext(ctx).Errorf("login code store: %v", err)
 		}
-		return "", false
+		return TelegramDelivery{}
 	}
 	// Bounds what one address can make the account do when registration is
 	// open: the account's own limits are per phone and in total.
@@ -152,34 +175,35 @@ func (s *Service) DeliverByTelegram(ctx context.Context, phone, phoneCodeHash, c
 		if over, _ := s.limiter.Over(ctx, TelegramCodePerIP, ip); over {
 			metricSender.Inc("limited_ip")
 			logx.WithContext(ctx).Infof("login code: telegram delivery over the per-address limit")
-			return "", false
+			return TelegramDelivery{}
 		}
 	}
 	code, err := generate(s.random)
 	if err != nil {
 		logx.WithContext(ctx).Errorf("login code: %v", err)
-		return "", false
+		return TelegramDelivery{}
 	}
-	reply, err := s.sender.Send(ctx, phone, code)
+	reply, err := s.sender.Send(ctx, phone, code, resend)
 	if err != nil {
 		metricSender.Inc("error")
 		logx.WithContext(ctx).Errorf("login code: sender: %v", err)
-		return "", false
+		return TelegramDelivery{}
 	}
 	metricSender.Inc(string(reply.Result))
 	if !reply.Result.Accepted() {
-		logx.WithContext(ctx).Infof("login code: telegram delivery refused: %s", reply.Result)
-		return "", false
+		logx.WithContext(ctx).Infof("login code: telegram delivery refused: %s (remembered: %v)", reply.Result, reply.Remembered)
+		return TelegramDelivery{Remembered: reply.Remembered && reply.Result == SendNoTelegram}
 	}
 	stored, err := s.store.replace(ctx, phoneCodeHash, s.hasher.Sum(phoneCodeHash, phone, code), s.now().Add(CodeTTL).Unix())
 	if err != nil || !stored {
 		logx.WithContext(ctx).Errorf("login code store: replace after delivery: ok=%v err=%v", stored, err)
-		return "", false
+		return TelegramDelivery{}
 	}
+	d := TelegramDelivery{Sent: true}
 	if telegramUsername.MatchString(reply.Account) {
-		account = reply.Account
+		d.Account = reply.Account
 	}
-	return account, true
+	return d
 }
 
 // TelegramAvailable reports whether codes of phone can go to the person's

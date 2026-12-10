@@ -16,9 +16,10 @@
 // Package sender is the queue of the code sender (task 073, ADR 0044): it
 // takes login codes from bff and hands them, one at a time and with human
 // pauses, to the Telegram account. What it remembers (the limits, a flood
-// wait, contacts still to remove) lives in a file of its volume and survives
-// a restart. Codes never touch the disk: a code waiting in the queue is lost
-// with the process, and the user asks for a new one.
+// wait, contacts still to remove, the phones Telegram did not find) lives in
+// a file of its volume and survives a restart. Codes never touch the disk: a
+// code waiting in the queue is lost with the process, and the user asks for
+// a new one.
 package sender
 
 import (
@@ -113,6 +114,13 @@ type Limits struct {
 	DeliverTimeout     time.Duration
 	BannedCooldown     time.Duration // no sends after PEER_FLOOD
 	RemovalRetryPeriod time.Duration
+	// NoTelegramMemory is how long a phone Telegram did not find is
+	// answered NoTelegram without a search (task 124): searches for
+	// strangers' numbers are what Telegram punishes with PEER_FLOOD. Only
+	// the person's explicit "Send again" (Submit's resend) searches again,
+	// at most once per NoTelegramRecheck, within the per-recipient limits.
+	NoTelegramMemory  time.Duration
+	NoTelegramRecheck time.Duration
 }
 
 // DefaultLimits are the production limits. Codes per phone: the app lets a
@@ -129,6 +137,8 @@ var DefaultLimits = Limits{
 	DeliverTimeout:     45 * time.Second,
 	BannedCooldown:     24 * time.Hour,
 	RemovalRetryPeriod: time.Minute,
+	NoTelegramMemory:   24 * time.Hour,
+	NoTelegramRecheck:  time.Minute,
 }
 
 // persisted is the file of the volume. Phones are not in it, only their
@@ -140,12 +150,28 @@ type persisted struct {
 	Sends        []int64            `json:"sends"`
 	ToRemove     []int64            `json:"to_remove"`
 	LastDelivery int64              `json:"last_delivery"`
+	// NoTelegram are the phones Telegram did not find, by the same HMAC as
+	// Recipients.
+	NoTelegram map[string]notFound `json:"no_telegram,omitempty"`
+}
+
+// notFound is a phone Telegram did not find.
+type notFound struct {
+	At       int64 `json:"at"`       // unix seconds: the last answer that Telegram has no such phone
+	Searched int64 `json:"searched"` // unix seconds: the last search of it that began
 }
 
 type item struct {
 	phone, code string
 	accepted    time.Time
 	done        chan Result
+}
+
+// mark is what reserve changed in the memory of a phone Telegram did not
+// find, for refund to undo.
+type mark struct {
+	searched      bool
+	priorSearched int64
 }
 
 // Queue holds the codes waiting to be sent. It is safe for concurrent use.
@@ -169,6 +195,9 @@ type State struct {
 	SentLastHour     int    `json:"sent_last_hour"`
 	SentLastDay      int    `json:"sent_last_day"`
 	ContactsToRemove int    `json:"contacts_to_remove"`
+	// NoTelegramPhones is how many phones Telegram did not find are
+	// remembered (task 124).
+	NoTelegramPhones int `json:"no_telegram_phones"`
 	// Account is the account's username, "" if unknown or none.
 	Account string `json:"account,omitempty"`
 }
@@ -202,6 +231,9 @@ func Open(account Messenger, limits Limits, path string) (*Queue, error) {
 	}
 	if q.st.Recipients == nil {
 		q.st.Recipients = map[string][]int64{}
+	}
+	if q.st.NoTelegram == nil {
+		q.st.NoTelegram = map[string]notFound{}
 	}
 	return q, q.save()
 }
@@ -255,17 +287,28 @@ func countSince(times []int64, since int64) int {
 	return n
 }
 
-// reserve applies every limit and counts the code under them.
-func (q *Queue) reserve(phone string) Result {
+// reserve applies the memory of phones Telegram did not find and every
+// limit, and counts the code under them. A remembered phone is NoTelegram,
+// with remembered set, unless resend is set and its last search began
+// NoTelegramRecheck ago or more; then the search it allows is marked as
+// begun.
+func (q *Queue) reserve(phone string, resend bool) (r Result, remembered bool, m mark) {
 	q.mu.Lock()
 	defer q.mu.Unlock()
 	now := q.now().Unix()
+	key := q.recipientKey(phone)
+	q.forgetNotFound(now)
+	nf, known := q.st.NoTelegram[key]
+	if known && (!resend || now-nf.Searched < int64(q.limits.NoTelegramRecheck/time.Second)) {
+		metricRemembered.Inc()
+		return NoTelegram, true, mark{}
+	}
 	if now < q.st.NotBefore {
-		return AccountLimited
+		return AccountLimited, false, mark{}
 	}
 	q.st.Sends = prune(q.st.Sends, now)
 	if countSince(q.st.Sends, now-3600) >= q.limits.PerHour || len(q.st.Sends) >= q.limits.PerDay {
-		return AccountLimited
+		return AccountLimited, false, mark{}
 	}
 	// Every phone is pruned, not only this one: most never ask again, and
 	// the file must not keep them for good.
@@ -276,23 +319,57 @@ func (q *Queue) reserve(phone string) Result {
 			q.st.Recipients[k] = t
 		}
 	}
-	key := q.recipientKey(phone)
 	times := q.st.Recipients[key]
 	if countSince(times, now-3600) >= q.limits.PerRecipientHour || len(times) >= q.limits.PerRecipientDay {
-		return RecipientLimited
+		return RecipientLimited, false, mark{}
 	}
 	q.st.Recipients[key] = append(times, now)
 	q.st.Sends = append(q.st.Sends, now)
+	if known {
+		m = mark{searched: true, priorSearched: nf.Searched}
+		nf.Searched = now
+		q.st.NoTelegram[key] = nf
+	}
 	q.saveOrLog()
-	return ""
+	return "", false, m
 }
 
-func (q *Queue) refund(phone string) {
+// forgetNotFound drops the phones remembered longer than NoTelegramMemory;
+// called with mu held.
+func (q *Queue) forgetNotFound(now int64) {
+	for k, nf := range q.st.NoTelegram {
+		if now-nf.At >= int64(q.limits.NoTelegramMemory/time.Second) {
+			delete(q.st.NoTelegram, k)
+		}
+	}
+}
+
+// noteSearch records what a search of phone found: a phone Telegram did not
+// find is remembered from now, one it found (even if it refused the
+// message) is forgotten at once. Other results tell nothing of the phone.
+func (q *Queue) noteSearch(phone string, r Result, began time.Time) {
+	key := q.recipientKey(phone)
+	switch r {
+	case NoTelegram:
+		nf := q.st.NoTelegram[key]
+		nf.At = q.now().Unix()
+		nf.Searched = max(nf.Searched, began.Unix())
+		q.st.NoTelegram[key] = nf
+	case Sent, Undeliverable:
+		delete(q.st.NoTelegram, key)
+	}
+}
+
+func (q *Queue) refund(phone string, m mark) {
 	q.mu.Lock()
 	defer q.mu.Unlock()
 	key := q.recipientKey(phone)
 	if t := q.st.Recipients[key]; len(t) > 0 {
 		q.st.Recipients[key] = t[:len(t)-1]
+	}
+	if nf, ok := q.st.NoTelegram[key]; ok && m.searched {
+		nf.Searched = m.priorSearched
+		q.st.NoTelegram[key] = nf
 	}
 	if n := len(q.st.Sends); n > 0 {
 		q.st.Sends = q.st.Sends[:n-1]
@@ -303,33 +380,40 @@ func (q *Queue) refund(phone string) {
 // Submit queues a code for phone and waits up to wait for the result. A code
 // still queued then answers Queued and goes out when its turn comes; the
 // caller's context does not cancel it.
-func (q *Queue) Submit(ctx context.Context, phone, code string, wait time.Duration) Result {
+//
+// resend is the person's explicit "Send again" (pkg/logincode Sender): a
+// phone Telegram did not find within NoTelegramMemory is NoTelegram at once
+// without it, and with it is searched again at most once per
+// NoTelegramRecheck. remembered reports a NoTelegram of the memory, given
+// without a search.
+func (q *Queue) Submit(ctx context.Context, phone, code string, wait time.Duration, resend bool) (r Result, remembered bool) {
 	if q.account.Session() != SessionReady {
 		metricSent.WithLabelValues(string(Unavailable)).Inc()
-		return Unavailable
+		return Unavailable, false
 	}
-	if r := q.reserve(phone); r != "" {
+	r, remembered, m := q.reserve(phone, resend)
+	if r != "" {
 		metricSent.WithLabelValues(string(r)).Inc()
-		return r
+		return r, remembered
 	}
 	it := &item{phone: phone, code: code, accepted: q.now(), done: make(chan Result, 1)}
 	select {
 	case q.items <- it:
 	default:
-		q.refund(phone)
+		q.refund(phone, m)
 		metricSent.WithLabelValues(string(Busy)).Inc()
-		return Busy
+		return Busy, false
 	}
 	metricQueue.Set(float64(len(q.items)))
 	timer := time.NewTimer(wait)
 	defer timer.Stop()
 	select {
 	case r := <-it.done:
-		return r
+		return r, false
 	case <-timer.C:
-		return Queued
+		return Queued, false
 	case <-ctx.Done():
-		return Queued
+		return Queued, false
 	}
 }
 
@@ -408,6 +492,7 @@ func (q *Queue) deliver(ctx context.Context, it *item) {
 
 	q.mu.Lock()
 	q.st.LastDelivery = q.now().UnixMilli()
+	q.noteSearch(it.phone, d.Result, it.accepted)
 	switch {
 	case d.Banned:
 		q.st.NotBefore = q.now().Add(q.limits.BannedCooldown).Unix()
@@ -461,12 +546,14 @@ func (q *Queue) State() State {
 	q.mu.Lock()
 	defer q.mu.Unlock()
 	now := q.now().Unix()
+	q.forgetNotFound(now)
 	st := State{
 		Session:          session,
 		QueueLength:      len(q.items),
 		SentLastHour:     countSince(q.st.Sends, now-3600),
 		SentLastDay:      countSince(q.st.Sends, now-24*3600),
 		ContactsToRemove: len(q.st.ToRemove),
+		NoTelegramPhones: len(q.st.NoTelegram),
 		Account:          q.account.Username(),
 	}
 	if q.st.NotBefore > now {
@@ -494,6 +581,7 @@ func (q *Queue) publish() {
 	metricAccountLimited.Set(limited)
 	metricQueue.Set(float64(st.QueueLength))
 	metricContactsToRemove.Set(float64(st.ContactsToRemove))
+	metricRememberedPhones.Set(float64(st.NoTelegramPhones))
 }
 
 // Publish refreshes the gauges; main calls it periodically so that a lost

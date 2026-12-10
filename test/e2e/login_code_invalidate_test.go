@@ -47,8 +47,8 @@ func requestAppCode(ctx context.Context, t *testing.T, owner *user, device strin
 	sendCode := &mtproto.TLAuthSendCode{
 		Constructor: c.Constructor(mtproto.Predicate_auth_sendCode),
 		PhoneNumber: owner.phone,
-		ApiId:       1,
-		ApiHash:     "e2e",
+		ApiId:       mtclient.TestAPIID,
+		ApiHash:     mtclient.TestAPIHash,
 		Settings:    &mtproto.CodeSettings{Constructor: c.Constructor(mtproto.Predicate_codeSettings)},
 	}
 	o, err := c.Invoke(ctx, sendCode)
