@@ -270,7 +270,11 @@ func covers(t *testing.T, what string, e *mtproto.MessageEntity, text, sub strin
 
 // uniq makes the texts of a run differ from those of another, whose
 // translations are in the cache already.
-func uniq() string { return strconv.FormatInt(randomID()&0xffffffff, 10) }
+// uniq is a marker of a test's texts. The letter keeps the digits inside a
+// word: ten digits alone may be a phone number, which the server marks as
+// messageEntityPhone (pkg/textentity) and the tests do not expect. A capital
+// letter, as the fake translator writes its translations in capitals.
+func uniq() string { return "U" + strconv.FormatInt(randomID()&0xffffffff, 10) }
 
 // TestTranslateMessages: B translates three messages A wrote him, by their
 // ids in B's box, as the translation bar asks: one with a bold word, a link,

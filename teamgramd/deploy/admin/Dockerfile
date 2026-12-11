@@ -1,6 +1,6 @@
 # The moderation panel (app/ops/admin, task 025, ADR 0040). A small static
 # binary; the builder matches the main Dockerfile (go.mod toolchain).
-FROM golang:1.27.4-trixie@sha256:b54b2639de8c1bfe538ec5ffc45f29b1932235ac5f6d63c059853646677112d9 AS builder
+FROM golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001 AS builder
 WORKDIR /src
 COPY . .
 RUN CGO_ENABLED=0 go build -mod=mod -trimpath -ldflags="-s -w" -o /admin ./app/ops/admin
