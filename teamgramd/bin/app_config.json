@@ -137,6 +137,7 @@
     "url_auth_domains": [],
     "autologin_domains": [],
     "whitelisted_domains": ["pluma.chat"],
+    "me_url_prefix": "https://pluma.chat/",
     "fragment_prefixes": [],
     "ignore_restriction_reasons": [],
 

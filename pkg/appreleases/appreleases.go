@@ -17,6 +17,12 @@
 // ADR 0035): one row of app_releases per signed build CI hands to the
 // releases service. The current release of a platform is its latest one
 // not withdrawn; the site lists it and help.getAppUpdate offers it.
+//
+// The platform macos changed apps (task 122): its releases were Pluma
+// Desktop's, now they are the native macOS app's. The rows of Desktop's stay,
+// superseded: they are current only while the native app has no release, and
+// their build numbers, the run numbers of another repository's CI, do not
+// collide with the native app's.
 package appreleases
 
 import (
@@ -56,8 +62,8 @@ func Known(p string) bool {
 
 // CanBeMandatory tells whether a release of the platform can be mandatory:
 // only the Android and iOS apps take an update from help.getAppUpdate, the
-// one that carries can_not_skip. The desktop app updates itself over HTTP,
-// which has no mandatory updates (docs/ops/releases.md).
+// one that carries can_not_skip. The desktop app and the macOS app update
+// themselves over HTTP, which has no mandatory updates (docs/ops/releases.md).
 func CanBeMandatory(platform string) bool {
 	return platform == Android || platform == IOS
 }
@@ -65,11 +71,19 @@ func CanBeMandatory(platform string) bool {
 // The kinds of files of a release.
 const (
 	// KindInstaller is what the site offers for a first install: the APK,
-	// the zip or tar.xz of the desktop app.
+	// the DMG of the macOS app, the zip or tar.xz of the desktop app.
 	KindInstaller = "installer"
-	// KindUpdate is a package of the desktop updater (t*upd<version>).
+	// KindUpdate is a package of the desktop updater (t*upd<version>), or
+	// the Sparkle archive of the macOS app (Pluma-<version>.zip).
 	KindUpdate = "update"
+	// KindFeed is the Sparkle feed of the macOS app (FeedName), made and
+	// signed by its CI; the service serves the current release's at
+	// /dl/macos/versions.xml.
+	KindFeed = "feed"
 )
+
+// FeedName is the name of the feed file of a macOS release.
+const FeedName = "versions.xml"
 
 // File is a file of a release, stored at <platform>/<version>/<name>.
 type File struct {
@@ -94,6 +108,10 @@ type Release struct {
 	NotesRu    string
 	CanNotSkip bool
 	CreatedAt  int64
+	// Superseded marks a release of the app the platform shipped before
+	// (Pluma Desktop for macOS): never current over a release of the app it
+	// ships now, and its build is not one of that app's.
+	Superseded bool
 }
 
 // Notes are the notes in the language of langCode: Russian for "ru",
@@ -111,6 +129,16 @@ func (r *Release) Notes(langCode string) string {
 	return r.NotesRu
 }
 
+// File is the release's file of kind, the first one, nil for none.
+func (r *Release) File(kind string) *File {
+	for i := range r.Files {
+		if r.Files[i].Kind == kind {
+			return &r.Files[i]
+		}
+	}
+	return nil
+}
+
 // Installer is the file the site offers for arch ("" for any), nil when
 // the release has none.
 func (r *Release) Installer(arch string) *File {
@@ -125,7 +153,7 @@ func (r *Release) Installer(arch string) *File {
 // ErrExists: the platform has a release of this build already.
 var ErrExists = errors.New("appreleases: the build is released already")
 
-const columns = "id, platform, version, build, document_id, files, notes_en, notes_ru, can_not_skip, created_at"
+const columns = "id, platform, version, build, document_id, files, notes_en, notes_ru, can_not_skip, created_at, superseded"
 
 type row struct {
 	ID         int64  `db:"id"`
@@ -138,18 +166,20 @@ type row struct {
 	NotesRu    string `db:"notes_ru"`
 	CanNotSkip bool   `db:"can_not_skip"`
 	CreatedAt  int64  `db:"created_at"`
+	Superseded bool   `db:"superseded"`
 }
 
 func (r *row) release() (*Release, error) {
 	out := &Release{ID: r.ID, Platform: r.Platform, Version: r.Version, Build: r.Build, DocumentID: r.DocumentID,
-		NotesEn: r.NotesEn, NotesRu: r.NotesRu, CanNotSkip: r.CanNotSkip, CreatedAt: r.CreatedAt}
+		NotesEn: r.NotesEn, NotesRu: r.NotesRu, CanNotSkip: r.CanNotSkip, CreatedAt: r.CreatedAt, Superseded: r.Superseded}
 	if err := json.Unmarshal([]byte(r.Files), &out.Files); err != nil {
 		return nil, fmt.Errorf("appreleases: files of release %d: %w", r.ID, err)
 	}
 	return out, nil
 }
 
-// Insert adds a release; ErrExists for a build the platform has.
+// Insert adds a release of the app the platform ships; ErrExists for a
+// build of that app the platform has.
 func Insert(ctx context.Context, db *sqlx.DB, r *Release) error {
 	files, err := json.Marshal(r.Files)
 	if err != nil {
@@ -168,11 +198,15 @@ func Insert(ctx context.Context, db *sqlx.DB, r *Release) error {
 	return err
 }
 
-// Current is the platform's latest release not withdrawn, nil for none.
+// Current is the platform's latest release not withdrawn, nil for none. A
+// release of the app the platform ships wins over a superseded one whatever
+// their builds: the native macOS app's first release replaces Pluma
+// Desktop's last, and withdrawing every native release brings Desktop's
+// back.
 func Current(ctx context.Context, db *sqlx.DB, platform string) (*Release, error) {
 	var rows []row
 	if err := db.QueryRowsPartial(ctx, &rows,
-		"SELECT "+columns+" FROM app_releases WHERE platform = ? AND withdrawn = 0 ORDER BY build DESC LIMIT 1", platform); err != nil {
+		"SELECT "+columns+" FROM app_releases WHERE platform = ? AND withdrawn = 0 ORDER BY superseded, build DESC LIMIT 1", platform); err != nil {
 		return nil, err
 	}
 	if len(rows) == 0 {
@@ -181,11 +215,12 @@ func Current(ctx context.Context, db *sqlx.DB, platform string) (*Release, error
 	return rows[0].release()
 }
 
-// ByBuild is the platform's release of build, nil for none.
+// ByBuild is the platform's release of build of the app it ships, nil for
+// none; superseded releases are not looked at.
 func ByBuild(ctx context.Context, db *sqlx.DB, platform string, build int32) (*Release, error) {
 	var rows []row
 	if err := db.QueryRowsPartial(ctx, &rows,
-		"SELECT "+columns+" FROM app_releases WHERE platform = ? AND build = ?", platform, build); err != nil {
+		"SELECT "+columns+" FROM app_releases WHERE platform = ? AND build = ? AND superseded = 0", platform, build); err != nil {
 		return nil, err
 	}
 	if len(rows) == 0 {
@@ -200,17 +235,18 @@ type Listed struct {
 	Withdrawn bool
 }
 
-// List is the platform's releases, the newest build first, for the panel
-// (limit > 0).
+// List is the platform's releases, the newest build first, those of the
+// app it ships before the superseded ones, for the panel (limit > 0).
 func List(ctx context.Context, db *sqlx.DB, platform string, limit int) ([]Listed, error) {
 	var rows []row
 	if err := db.QueryRowsPartial(ctx, &rows,
-		"SELECT "+columns+" FROM app_releases WHERE platform = ? ORDER BY build DESC LIMIT ?", platform, limit); err != nil {
+		"SELECT "+columns+" FROM app_releases WHERE platform = ? ORDER BY superseded, build DESC LIMIT ?", platform, limit); err != nil {
 		return nil, err
 	}
-	var withdrawn []int32
+	// By id: a superseded release may share its build with another.
+	var withdrawn []int64
 	if err := db.QueryRowsPartial(ctx, &withdrawn,
-		"SELECT build FROM app_releases WHERE platform = ? AND withdrawn = 1", platform); err != nil {
+		"SELECT id FROM app_releases WHERE platform = ? AND withdrawn = 1", platform); err != nil {
 		return nil, err
 	}
 	out := make([]Listed, len(rows))
@@ -219,14 +255,15 @@ func List(ctx context.Context, db *sqlx.DB, platform string, limit int) ([]Liste
 		if err != nil {
 			return nil, err
 		}
-		out[i] = Listed{Release: *r, Withdrawn: slices.Contains(withdrawn, r.Build)}
+		out[i] = Listed{Release: *r, Withdrawn: slices.Contains(withdrawn, r.ID)}
 	}
 	return out, nil
 }
 
 // ByVersion is the platform's release of version, nil for none. A release
 // with files has a version of its own, which names its files' directory;
-// iOS builds share Telegram's version (ADR 0037).
+// iOS builds share Telegram's version (ADR 0037). Superseded releases count:
+// their directories stay.
 func ByVersion(ctx context.Context, db *sqlx.DB, platform, version string) (*Release, error) {
 	var rows []row
 	if err := db.QueryRowsPartial(ctx, &rows,
@@ -241,7 +278,8 @@ func ByVersion(ctx context.Context, db *sqlx.DB, platform, version string) (*Rel
 
 // SetWithdrawn withdraws a release, or brings it back: the current release
 // goes back to the one before, or forward again. It tells whether the
-// platform had the build.
+// platform had the build. A build that both the app the platform ships and
+// a superseded release have is the former's.
 func SetWithdrawn(ctx context.Context, db *sqlx.DB, platform string, build int32, withdrawn bool) (bool, error) {
 	return setFlag(ctx, db, "withdrawn", platform, build, withdrawn)
 }
@@ -254,10 +292,11 @@ func SetCanNotSkip(ctx context.Context, db *sqlx.DB, platform string, build int3
 	return setFlag(ctx, db, "can_not_skip", platform, build, canNotSkip)
 }
 
-// setFlag sets a flag column of the platform's release of build and tells
-// whether the platform had the build.
+// setFlag sets a flag column of the platform's release of build, of the app
+// it ships when a superseded release has the build too, and tells whether
+// the platform had the build.
 func setFlag(ctx context.Context, db *sqlx.DB, column, platform string, build int32, value bool) (bool, error) {
-	res, err := db.Exec(ctx, "UPDATE app_releases SET "+column+" = ? WHERE platform = ? AND build = ?", value, platform, build)
+	res, err := db.Exec(ctx, "UPDATE app_releases SET "+column+" = ? WHERE platform = ? AND build = ? ORDER BY superseded LIMIT 1", value, platform, build)
 	if err != nil {
 		return false, err
 	}
@@ -269,8 +308,11 @@ func setFlag(ctx context.Context, db *sqlx.DB, column, platform string, build in
 		return true, nil
 	}
 	// No change: the row may be in that state already.
-	r, err := ByBuild(ctx, db, platform, build)
-	return r != nil, err
+	var ids []int64
+	if err = db.QueryRowsPartial(ctx, &ids, "SELECT id FROM app_releases WHERE platform = ? AND build = ? LIMIT 1", platform, build); err != nil {
+		return false, err
+	}
+	return len(ids) > 0, nil
 }
 
 // androidVersion is versionName of a release of Pluma for Android: the
@@ -291,18 +333,41 @@ var iosVersion = regexp.MustCompile(`^\d{1,4}(\.\d{1,4}){1,2}$`)
 // release.
 var desktopVersion = regexp.MustCompile(`^\d{1,4}(\.\d{1,9}){3}$`)
 
+// macosVersion is the version of a release of the native macOS app (task
+// 122): its CFBundleShortVersionString, upstream's, and Pluma's build in
+// five digits (13.4.0.00012). The app's CFBundleVersion is
+// "<upstream build>.<Pluma's build>", which Sparkle compares
+// (ci/area_identity.py of pluma-macos).
+var macosVersion = regexp.MustCompile(`^\d{1,4}\.\d{1,4}(\.\d{1,4})?\.(\d{5})$`)
+
 // ValidVersion checks the version of a release of the platform: Android
-// 1.2.3.4; iOS 1.2.3; desktop 1.2.3.4.
+// 1.2.3.4; iOS 1.2.3; macOS 1.2.3.00004; Windows and Linux 1.2.3.4.
 func ValidVersion(platform, version string) bool {
 	switch platform {
 	case Android:
 		return androidVersion.MatchString(version)
 	case IOS:
 		return iosVersion.MatchString(version)
-	case MacOS, Windows, Linux:
+	case MacOS:
+		return macosVersion.MatchString(version)
+	case Windows, Linux:
 		return desktopVersion.MatchString(version)
 	}
 	return false
+}
+
+// MacOSBuildOf tells whether version is a macOS release's version of build:
+// its last part is the build, in five digits.
+func MacOSBuildOf(version string, build int32) bool {
+	m := macosVersion.FindStringSubmatch(version)
+	return m != nil && build > 0 && m[2] == fmt.Sprintf("%05d", build)
+}
+
+// FilesVersion tells whether the service serves files under version of the
+// platform: a valid version, and for macOS also the versions of Pluma
+// Desktop's superseded releases, whose files stay.
+func FilesVersion(platform, version string) bool {
+	return ValidVersion(platform, version) || platform == MacOS && desktopVersion.MatchString(version)
 }
 
 // AndroidInstalled is versionName in the app_version Android sends,

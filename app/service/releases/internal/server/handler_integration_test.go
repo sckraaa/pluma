@@ -259,13 +259,14 @@ func TestRelease(t *testing.T) {
 // TestDesktopFiles: a desktop release takes an installer and an update
 // package per processor; one without an installer, or with a package of
 // another version, is refused. The updater finds the current packages at
-// current4 and fetches them by its prefix and their links.
+// current4 and fetches them by its prefix and their links. (macOS is the
+// native app's: TestMacOSApp.)
 func TestDesktopFiles(t *testing.T) {
 	_, _, srv := newHandler(t)
-	code, body := upload(t, srv, token, part{name: "platform", body: "macos"}, part{name: "version", body: "7.0.9.00007"},
+	code, body := upload(t, srv, token, part{name: "platform", body: "linux"}, part{name: "version", body: "7.0.9.00007"},
 		part{name: "build", body: "7"},
-		part{name: "installer", file: "Pluma-7.0.9.00007-macos-universal.zip", body: "zip"},
-		part{name: "update", file: "tmacupd7", body: "pkg"})
+		part{name: "installer", file: "Pluma-7.0.9.00007-linux-x64.tar.xz", body: "xz"},
+		part{name: "update", file: "tlinuxupd7", body: "pkg"})
 	if code != http.StatusOK {
 		t.Fatalf("upload: %d %s", code, body)
 	}
@@ -289,7 +290,7 @@ func TestDesktopFiles(t *testing.T) {
 	if err := json.Unmarshal([]byte(get(t, srv, "/dl/desktop/current4").body), &current); err != nil {
 		t.Fatal(err)
 	}
-	if len(current) != 3 || current["mac"]["stable"].Released != "7" || current["armac"]["stable"].Link != "/macos/7.0.9.00007/tmacupd7" ||
+	if len(current) != 2 || current["linux"]["stable"].Released != "7" || current["linux"]["stable"].Link != "/linux/7.0.9.00007/tlinuxupd7" ||
 		current["win64"]["stable"].Link != "/windows/7.0.9.00006/tx64upd6" {
 		t.Errorf("current4: %+v", current)
 	}
@@ -439,5 +440,157 @@ func TestMandatoryUpload(t *testing.T) {
 	}
 	if rel, err := appreleases.ByBuild(ctx, h.DB, appreleases.MacOS, 301); err != nil || rel != nil {
 		t.Errorf("a refused macOS upload stored %+v, %v", rel, err)
+	}
+}
+
+// TestMacOSApp: the platform macos changes apps (task 122). While it has
+// only Pluma Desktop's releases, superseded by the migration, Desktop's is
+// current: the site's link, the updater's packages. Desktop's form is no
+// longer taken. The native app's first release, under a build number below
+// Desktop's current and one Desktop had, becomes current: the DMG at the site's link and in
+// releases.json, its feed at versions.xml, no Desktop package for the
+// updater. Withdrawing it brings Desktop's back; withdrawn rows stay
+// withdrawn.
+func TestMacOSApp(t *testing.T) {
+	h, _, srv := newHandler(t)
+	ctx := context.Background()
+	// Desktop's releases as the migration leaves them, with their files:
+	// 45 is current, above the native app's build 40.
+	for _, d := range []struct {
+		build     int32
+		withdrawn bool
+	}{{40, false}, {41, true}, {45, false}} {
+		version := fmt.Sprintf("7.0.9.%05d", d.build)
+		dmg, pkg := "Pluma-"+version+"-macos-universal.dmg", fmt.Sprintf("tmacupd%d", d.build)
+		files, _ := json.Marshal([]appreleases.File{{Name: dmg, Kind: appreleases.KindInstaller, Arch: "universal", Size: 3},
+			{Name: pkg, Kind: appreleases.KindUpdate, Arch: "universal", Size: 3}})
+		if _, err := h.DB.Exec(ctx, "INSERT INTO app_releases (platform, version, build, files, notes_en, notes_ru, withdrawn, superseded, created_at) VALUES ('macos', ?, ?, ?, '', '', ?, 1, 1)",
+			version, d.build, string(files), d.withdrawn); err != nil {
+			t.Fatal(err)
+		}
+		dir := filepath.Join(h.DataDir, "files", "macos", version)
+		if err := os.MkdirAll(dir, 0o750); err != nil {
+			t.Fatal(err)
+		}
+		for _, name := range []string{dmg, pkg} {
+			if err := os.WriteFile(filepath.Join(dir, name), []byte("old"), 0o640); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	desktop := func(when string) {
+		t.Helper()
+		if a := get(t, srv, "/dl/macos/latest"); a.code != http.StatusFound || a.header.Get("Location") != "/dl/macos/7.0.9.00045/Pluma-7.0.9.00045-macos-universal.dmg" {
+			t.Errorf("%s: latest %d %s", when, a.code, a.header.Get("Location"))
+		}
+		var current map[string]map[string]struct{ Released, Link string }
+		if err := json.Unmarshal([]byte(get(t, srv, "/dl/desktop/current4").body), &current); err != nil {
+			t.Fatal(err)
+		}
+		if current["mac"]["stable"].Link != "/macos/7.0.9.00045/tmacupd45" || current["armac"]["stable"].Released != "45" {
+			t.Errorf("%s: current4 %+v", when, current)
+		}
+		if a := get(t, srv, "/dl/macos/versions.xml"); a.code != http.StatusNotFound {
+			t.Errorf("%s: the feed %d", when, a.code)
+		}
+	}
+	desktop("Desktop's releases alone")
+	if a := get(t, srv, "/dl/desktop/macos/7.0.9.00040/tmacupd40"); a.code != http.StatusOK || a.body != "old" {
+		t.Errorf("Desktop's package: %d %q", a.code, a.body)
+	}
+
+	if code, body := upload(t, srv, token, part{name: "platform", body: "macos"}, part{name: "version", body: "7.0.9.00042"},
+		part{name: "build", body: "42"}, part{name: "installer.universal", file: "Pluma-7.0.9.00042-macos-universal.dmg", body: "dmg"},
+		part{name: "update.universal", file: "tmacupd42", body: "pkg"}); code != http.StatusBadRequest {
+		t.Errorf("Desktop's form: %d %s", code, body)
+	}
+
+	const version = "13.4.0.00040"
+	archive := "native zip"
+	feed := signFeed(macosAppcast("https://pluma.example", version, 40, len(archive)))
+	native := []part{{name: "platform", body: "macos"}, {name: "version", body: version}, {name: "build", body: "40"},
+		{name: "notes_en", body: "Native"}, {name: "installer.universal", file: "Pluma-" + version + ".dmg", body: "native dmg"},
+		{name: "update.universal", file: "Pluma-" + version + ".zip", body: archive}, {name: "feed", file: "versions.xml", body: feed}}
+	if code, body := upload(t, srv, token, native...); code != http.StatusOK {
+		t.Fatalf("the native app's release: %d %s", code, body)
+	}
+	if code, body := upload(t, srv, token, native...); code != http.StatusConflict {
+		t.Errorf("CI's repeat: %d %s", code, body)
+	}
+	bad := signFeed(macosAppcast("https://pluma.example", "13.4.0.00043", 43, len(archive)+1))
+	if code, body := upload(t, srv, token, part{name: "platform", body: "macos"}, part{name: "version", body: "13.4.0.00043"},
+		part{name: "build", body: "43"}, part{name: "installer", file: "Pluma-13.4.0.00043.dmg", body: "dmg"},
+		part{name: "update", file: "Pluma-13.4.0.00043.zip", body: archive}, part{name: "feed", file: "versions.xml", body: bad}); code != http.StatusBadRequest {
+		t.Errorf("a feed of another size: %d %s", code, body)
+	}
+	if rel, err := appreleases.ByBuild(ctx, h.DB, appreleases.MacOS, 43); err != nil || rel != nil {
+		t.Errorf("a refused release stored %+v, %v", rel, err)
+	}
+
+	nativeCurrent := func(when string) {
+		t.Helper()
+		if a := get(t, srv, "/dl/macos/latest"); a.code != http.StatusFound || a.header.Get("Location") != "/dl/macos/"+version+"/Pluma-"+version+".dmg" {
+			t.Errorf("%s: latest %d %s", when, a.code, a.header.Get("Location"))
+		}
+		var out struct {
+			Platforms map[string]releaseView `json:"platforms"`
+		}
+		if err := json.Unmarshal([]byte(get(t, srv, "/dl/releases.json").body), &out); err != nil {
+			t.Fatal(err)
+		}
+		if m := out.Platforms["macos"]; m.Version != version || m.Build != 40 || len(m.Installers) != 1 || m.Size != int64(len("native dmg")) ||
+			m.Installers[0].URL != "https://pluma.example/dl/macos/"+version+"/Pluma-"+version+".dmg" {
+			t.Errorf("%s: releases.json %+v", when, m)
+		}
+		var current map[string]any
+		if err := json.Unmarshal([]byte(get(t, srv, "/dl/desktop/current4").body), &current); err != nil {
+			t.Fatal(err)
+		}
+		if current["mac"] != nil || current["armac"] != nil {
+			t.Errorf("%s: Desktop's packages offered: %v", when, current)
+		}
+		a := get(t, srv, "/dl/macos/versions.xml")
+		if a.code != http.StatusOK || a.body != feed || a.header.Get("Content-Type") != "application/xml" ||
+			a.header.Get("Cache-Control") != "no-cache" || a.header.Get("ETag") == "" {
+			t.Fatalf("%s: the feed %d %v", when, a.code, a.header)
+		}
+		req, _ := http.NewRequest(http.MethodGet, srv.URL+"/dl/macos/versions.xml", nil)
+		req.Header.Set("If-None-Match", a.header.Get("ETag"))
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_ = resp.Body.Close()
+		if resp.StatusCode != http.StatusNotModified {
+			t.Errorf("%s: the feed revalidated: %d", when, resp.StatusCode)
+		}
+		if a = get(t, srv, "/dl/macos/"+version+"/Pluma-"+version+".zip"); a.code != http.StatusOK || a.body != archive {
+			t.Errorf("%s: the archive the feed links: %d %q", when, a.code, a.body)
+		}
+	}
+	nativeCurrent("the native release")
+
+	// Build 40 is the native app's now: the withdrawal takes it, not
+	// Desktop's; Desktop's 45 becomes current again, its 41 stays withdrawn.
+	if ok, err := appreleases.SetWithdrawn(ctx, h.DB, appreleases.MacOS, 40, true); err != nil || !ok {
+		t.Fatalf("withdraw: %v %v", ok, err)
+	}
+	list, err := appreleases.List(ctx, h.DB, appreleases.MacOS, 30)
+	if err != nil || len(list) != 4 {
+		t.Fatalf("list %+v, %v", list, err)
+	}
+	for _, l := range list {
+		want := l.Build == 41 || !l.Superseded
+		if l.Withdrawn != want {
+			t.Errorf("build %d (superseded %v) withdrawn %v", l.Build, l.Superseded, l.Withdrawn)
+		}
+	}
+	desktop("the native release withdrawn")
+	if ok, err := appreleases.SetWithdrawn(ctx, h.DB, appreleases.MacOS, 40, false); err != nil || !ok {
+		t.Fatalf("restore: %v %v", ok, err)
+	}
+	nativeCurrent("the native release restored")
+	if rel, err := appreleases.Current(ctx, h.DB, appreleases.MacOS); err != nil || rel == nil || rel.Superseded || rel.Version != version {
+		t.Errorf("current %+v, %v", rel, err)
 	}
 }
