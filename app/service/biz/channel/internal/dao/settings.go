@@ -295,10 +295,11 @@ func (d *Dao) SetAvailableReactions(b *userbox.Box, channelId int64, t int32, li
 		return nil, err
 	}
 	var prev []struct {
-		Type int32          `db:"available_reactions_type"`
-		List sql.NullString `db:"available_reactions"`
+		Type      int32          `db:"available_reactions_type"`
+		List      sql.NullString `db:"available_reactions"`
+		Broadcast bool           `db:"broadcast"`
 	}
-	if err = b.Tx().QueryRowsPartial(&prev, "SELECT available_reactions_type, available_reactions FROM channels WHERE id = ?", channelId); err != nil {
+	if err = b.Tx().QueryRowsPartial(&prev, "SELECT available_reactions_type, available_reactions, broadcast FROM channels WHERE id = ?", channelId); err != nil {
 		return nil, err
 	}
 	if len(prev) == 0 {
@@ -322,7 +323,7 @@ func (d *Dao) SetAvailableReactions(b *userbox.Box, channelId int64, t int32, li
 		t, data, channelId); err != nil {
 		return nil, err
 	}
-	before, after := logReactions(prev[0].Type, prevList), logReactions(t, list)
+	before, after := logReactions(prev[0].Type, prevList, prev[0].Broadcast), logReactions(t, list, prev[0].Broadcast)
 	if !proto.Equal(before, after) {
 		if err = adminlog.Write(b, channelId, mtproto.MakeTLChannelAdminLogEventActionChangeAvailableReactions(&mtproto.ChannelAdminLogEventAction{
 			PrevValue_CHATREACTIONS: before, NewValue_CHATREACTIONS: after,
@@ -334,12 +335,9 @@ func (d *Dao) SetAvailableReactions(b *userbox.Box, channelId int64, t int32, li
 }
 
 // logReactions are the reactions of a channel as its full channel shows
-// them: the standard ones until it chooses (channels.getFullChannel).
-func logReactions(t int32, list []string) *mtproto.ChatReactions {
-	if t == mtproto.ChatReactionsTypeNotDefined {
-		t = mtproto.ChatReactionsTypeAllNoAllowCustom
-	}
-	return mtproto.FromChatReactions(t, list)
+// them (channels.getFullChannel, reactions.Allowed).
+func logReactions(t int32, list []string, broadcast bool) *mtproto.ChatReactions {
+	return mtproto.FromChatReactions(reactions.Allowed(t, broadcast), list)
 }
 
 // SetBlocked blocks the channel or unblocks it for the owner of the server

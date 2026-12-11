@@ -26,6 +26,7 @@ import (
 	chatpb "github.com/teamgram/teamgram-server/app/service/biz/chat/chat"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"github.com/teamgram/teamgram-server/pkg/channelperm"
+	"github.com/teamgram/teamgram-server/pkg/reactions"
 	"github.com/teamgram/teamgram-server/pkg/translate"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )
@@ -307,14 +308,11 @@ func (c *ChannelsCore) translationsDisabled(channelId int64) (bool, error) {
 	return disabled[peer], nil
 }
 
-// availableReactions are the reactions of the channel: the standard ones
-// until it chooses (as new groups have them, task 053).
+// availableReactions are the reactions of the channel as the clients read
+// them (reactions.Allowed): in a megagroup all of them take custom emoji
+// in; a broadcast channel has the standard ones until it chooses (task 053).
 func availableReactions(ch *channelpb.ImmutableChannel) *mtproto.ChatReactions {
-	t := ch.GetAvailableReactionsType()
-	if t == mtproto.ChatReactionsTypeNotDefined {
-		t = mtproto.ChatReactionsTypeAllNoAllowCustom
-	}
-	return mtproto.FromChatReactions(t, ch.GetAvailableReactions())
+	return mtproto.FromChatReactions(reactions.Allowed(ch.GetAvailableReactionsType(), ch.GetBroadcast()), ch.GetAvailableReactions())
 }
 
 // channelBotInfo is the bot_info of the channel's bots, as the user sees
