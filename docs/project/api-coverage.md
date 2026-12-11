@@ -219,7 +219,7 @@
 | `auth.finishPasskeyLogin` | blocked |  | app/bff/passkey/internal/core/auth.finishPasskeyLogin_handler.go:27 |
 | `auth.firebasePnvSignUp` | blocked |  | app/bff/authorization/internal/core/auth.firebasePnvSignUp_handler.go:27 |
 | `auth.importAuthorization` | ok |  | app/bff/authorization/internal/core/auth.importAuthorization_handler.go:29 |
-| `auth.importBotAuthorization` | ok |  | app/bff/authorization/internal/core/auth.importBotAuthorization_handler.go:38 |
+| `auth.importBotAuthorization` | ok |  | app/bff/authorization/internal/core/auth.importBotAuthorization_handler.go:45 |
 | `auth.importLoginToken` | notimpl |  | app/bff/qrcode/internal/core/auth.importLoginToken_handler.go:36 |
 | `auth.importWebTokenAuthorization` | blocked |  | app/bff/authorization/internal/core/auth.importWebTokenAuthorization_handler.go:27 |
 | `auth.initFirebasePnvLogin` | blocked |  | app/bff/authorization/internal/core/auth.initFirebasePnvLogin_handler.go:27 |

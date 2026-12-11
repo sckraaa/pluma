@@ -53,6 +53,19 @@ var (
 	// address. Over it no error is returned: the code just takes the
 	// administrator path. The account's own limits are in app/ops/codes.
 	TelegramCodePerIP = Rule{Name: "telegram_code_ip", Limit: 20, Window: time.Hour}
+	// Code requests for phones that have no account, from one address
+	// (task 124): with registration open these are what a script that
+	// enumerates phones makes, and each may become a search of the
+	// Telegram account for a stranger's number, which Telegram punishes
+	// with PEER_FLOOD (ADR 0044). Counted after the account lookup and
+	// before any delivery, on top of the limits above. One sign-up asks for
+	// at most 4 codes (auth.sendCode and three "Send again",
+	// maxTelegramAttempts of bff), so an hour fits two whole sign-ups, or
+	// one with a mistyped number, and a day five people behind one address.
+	// Config.NoAccountPerIPHour and NoAccountPerIPDay change the limits (the
+	// test stand, where every sign-up of a run comes from one host).
+	SendCodeNoAccountPerIP    = Rule{Name: "no_account_code_ip", Limit: 8, Window: time.Hour}
+	SendCodeNoAccountPerIPDay = Rule{Name: "no_account_code_ip_day", Limit: 20, Window: 24 * time.Hour}
 
 	// Phones not on the allowlist, asked about from one address by any
 	// method that takes a phone. Only misses count: the allowlist cannot be

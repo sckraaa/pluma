@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -17,18 +18,21 @@ type fakeSender struct {
 	err     error
 	phones  []string
 	codes   []string
+	resends []bool
+	// remembered marks the answers as given from the sender's memory.
+	remembered bool
 }
 
-func (f *fakeSender) Send(_ context.Context, phone, code string) (SendReply, error) {
+func (f *fakeSender) Send(_ context.Context, phone, code string, resend bool) (SendReply, error) {
 	f.phones = append(f.phones, phone)
 	f.codes = append(f.codes, code)
-	return SendReply{Result: f.result, Account: f.account}, f.err
+	f.resends = append(f.resends, resend)
+	return SendReply{Result: f.result, Account: f.account, Remembered: f.remembered}, f.err
 }
 
 // delivered is DeliverByTelegram's ok.
 func delivered(ctx context.Context, s *Service) bool {
-	_, ok := s.DeliverByTelegram(ctx, sendPhone, sendHash, sendIP)
-	return ok
+	return s.DeliverByTelegram(ctx, sendPhone, sendHash, sendIP, false).Sent
 }
 
 const (
@@ -185,6 +189,7 @@ func TestHTTPSenderContract(t *testing.T) {
 		Phone  string `json:"phone"`
 		Code   string `json:"code"`
 		WaitMs int64  `json:"wait_ms"`
+		Resend *bool  `json:"resend"`
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/v1/send" || r.Method != http.MethodPost || r.Header.Get("Authorization") != "Bearer "+testKey {
@@ -194,6 +199,10 @@ func TestHTTPSenderContract(t *testing.T) {
 		if err := json.NewDecoder(r.Body).Decode(&got); err != nil {
 			t.Error(err)
 		}
+		if got.Resend != nil && *got.Resend {
+			_, _ = w.Write([]byte(`{"result":"no_telegram","remembered":true}`))
+			return
+		}
 		_, _ = w.Write([]byte(`{"result":"sent","account":"pluma_codes"}`))
 	}))
 	defer srv.Close()
@@ -202,12 +211,22 @@ func TestHTTPSenderContract(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	reply, err := s.Send(context.Background(), sendPhone, "123456")
+	reply, err := s.Send(context.Background(), sendPhone, "123456", false)
 	if err != nil || reply.Result != SendSent || reply.Account != "pluma_codes" {
 		t.Fatalf("%+v, %v", reply, err)
 	}
-	if got.Phone != sendPhone || got.Code != "123456" || got.WaitMs != senderWait.Milliseconds() {
+	// A first delivery leaves the field out: a sender of before task 124
+	// takes it as before.
+	if got.Phone != sendPhone || got.Code != "123456" || got.WaitMs != senderWait.Milliseconds() || got.Resend != nil {
 		t.Fatalf("request %+v", got)
+	}
+	got.Resend = nil
+	reply, err = s.Send(context.Background(), sendPhone, "123456", true)
+	if err != nil || got.Resend == nil || !*got.Resend {
+		t.Fatalf("a resend: %+v, %v", got, err)
+	}
+	if reply.Result != SendNoTelegram || !reply.Remembered {
+		t.Fatalf("an answer of the memory: %+v", reply)
 	}
 	if senderWait >= 10*time.Second {
 		t.Fatalf("senderWait %s holds auth.sendCode too long", senderWait)
@@ -226,11 +245,11 @@ func TestHTTPSenderErrors(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.Send(context.Background(), sendPhone, "123456"); err == nil || strings.Contains(err.Error(), sendPhone) {
+	if _, err := s.Send(context.Background(), sendPhone, "123456", false); err == nil || strings.Contains(err.Error(), sendPhone) {
 		t.Fatalf("500: %v", err)
 	}
 	status, body = http.StatusOK, `{}`
-	if _, err := s.Send(context.Background(), sendPhone, "123456"); err == nil {
+	if _, err := s.Send(context.Background(), sendPhone, "123456", false); err == nil {
 		t.Fatal("no result: no error")
 	}
 }
@@ -310,9 +329,9 @@ func TestDeliverByTelegramNamesTheAccount(t *testing.T) {
 		s, _, _ := testService(t, sendPhone)
 		s.SetSender(&fakeSender{result: SendSent, account: tt.account})
 		issueRequest(t, s, false)
-		got, ok := s.DeliverByTelegram(ctx, sendPhone, sendHash, sendIP)
-		if !ok || got != tt.want {
-			t.Errorf("%q: %q, %v", tt.account, got, ok)
+		d := s.DeliverByTelegram(ctx, sendPhone, sendHash, sendIP, false)
+		if !d.Sent || d.Account != tt.want {
+			t.Errorf("%q: %+v", tt.account, d)
 		}
 	}
 }
@@ -379,5 +398,29 @@ func TestTwoSlotsShareTheChecks(t *testing.T) {
 	}
 	if err := s.Verify(ctx, sendPhone, sendHash, admin.Code, sendIP); err == nil {
 		t.Fatal("a check beyond MaxAttempts passed")
+	}
+}
+
+// The person's "Send again" reaches the sender as a resend, a first
+// delivery does not (task 124): the sender searches Telegram again only for
+// a resend.
+func TestDeliverByTelegramPassesResend(t *testing.T) {
+	ctx := context.Background()
+	s, _, _ := testService(t, sendPhone)
+	f := &fakeSender{result: SendNoTelegram}
+	s.SetSender(f)
+	issueRequest(t, s, false)
+	for _, resend := range []bool{false, true} {
+		if d := s.DeliverByTelegram(ctx, sendPhone, sendHash, sendIP, resend); d.Sent || d.Remembered {
+			t.Fatalf("a search that did not find the phone: %+v", d)
+		}
+	}
+	if fmt.Sprint(f.resends) != "[false true]" {
+		t.Fatalf("resends %v", f.resends)
+	}
+	// An answer of the sender's memory is told apart from a search.
+	f.remembered = true
+	if d := s.DeliverByTelegram(ctx, sendPhone, sendHash, sendIP, false); d.Sent || !d.Remembered {
+		t.Fatalf("an answer of the memory: %+v", d)
 	}
 }
