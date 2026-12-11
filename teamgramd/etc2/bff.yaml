@@ -48,6 +48,30 @@ LoginCode:
   SenderURL: "${LOGIN_CODES_SENDER_URL}"
   SenderToken: "${LOGIN_CODES_SENDER_TOKEN}"
 
+# The applications that may log in (task 124, docs/ops/clients.md): the apps
+# of Pluma with the api_id and api_hash of their config/app.env.
+# auth.sendCode and auth.exportLoginToken of any other pair are
+# API_ID_INVALID; the login of a bot by its token is not checked. The hashes
+# are not secrets: every client carries its own. AnyApp: true would let every
+# app in, as before the task; an empty list without it stops bff.
+ApiApps:
+  Apps:
+    - Name: android
+      Id: 10001
+      Hash: "41ea38d2d0f65e642f3147e47c7e28b6"
+    - Name: ios
+      Id: 10002
+      Hash: "f25c102168e1b20e51a4f8e90abebaa4"
+    - Name: desktop
+      Id: 10003
+      Hash: "c62739c93dc105640862bf4dcea3ba1d"
+    - Name: web
+      Id: 10004
+      Hash: "036e9bcfb4175b817eae73952c7da3c5"
+    - Name: macos
+      Id: 10005
+      Hash: "d0cb02e06f5db145da6d7400b8c3aa72"
+
 # The bot that fetches sticker and emoji sets from Telegram when a user asks
 # for one the server lacks (task 030, docs/ops/catalog.md); all three
 # empty: no bot, and such a set is STICKERSET_INVALID.

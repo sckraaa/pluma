@@ -18,12 +18,14 @@ const apiToken = "0123456789abcdef0123456789abcdef"
 type fakeQueue struct {
 	phone, code string
 	wait        time.Duration
+	resend      bool
 	result      sender.Result
+	remembered  bool
 }
 
-func (f *fakeQueue) Submit(_ context.Context, phone, code string, wait time.Duration) sender.Result {
-	f.phone, f.code, f.wait = phone, code, wait
-	return f.result
+func (f *fakeQueue) Submit(_ context.Context, phone, code string, wait time.Duration, resend bool) (sender.Result, bool) {
+	f.phone, f.code, f.wait, f.resend = phone, code, wait, resend
+	return f.result, f.remembered
 }
 
 func (f *fakeQueue) Account() string { return "pluma_codes" }
@@ -80,9 +82,19 @@ func TestSendAndState(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil || got.Result != sender.Sent {
 		t.Fatalf("response %q, %v", w.Body.String(), err)
 	}
-	if q.phone != "79991234567" || q.code != "123456" || q.wait != 6*time.Second {
+	if q.phone != "79991234567" || q.code != "123456" || q.wait != 6*time.Second || q.resend {
 		t.Fatalf("queued %+v", q)
 	}
+	// The person's "Send again" (task 124), and an answer of the memory.
+	q.result, q.remembered = sender.NoTelegram, true
+	w = request(h, "POST", "/v1/send", apiToken, `{"phone":"79991234567","code":"123456","wait_ms":6000,"resend":true}`)
+	if w.Code != 200 || !q.resend {
+		t.Fatalf("resend: %d, %+v", w.Code, q)
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil || got.Result != sender.NoTelegram || !got.Remembered {
+		t.Fatalf("an answer of the memory: %q, %v", w.Body.String(), err)
+	}
+	q.result, q.remembered = sender.Sent, false
 
 	if w := request(h, "POST", "/v1/send", apiToken, `{"phone":"79991234567","code":"123456","wait_ms":99999}`); w.Code != 200 || q.wait != maxWait {
 		t.Fatalf("wait not capped: %d, %s", w.Code, q.wait)

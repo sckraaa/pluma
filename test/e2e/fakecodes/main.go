@@ -22,6 +22,8 @@
 //
 //	POST /e2e/result?phone=...&result=sent   what /v1/send answers for the phone
 //	GET  /e2e/codes?phone=...                the codes it took, oldest first
+//	GET  /e2e/resends?phone=...              the resend flag of every /v1/send of
+//	                                         the phone, oldest first (task 124)
 package main
 
 import (
@@ -43,6 +45,7 @@ type stub struct {
 	mu      sync.Mutex
 	results map[string]string
 	codes   map[string][]string
+	resends map[string][]bool
 }
 
 func (s *stub) send(w http.ResponseWriter, r *http.Request) {
@@ -55,6 +58,7 @@ func (s *stub) send(w http.ResponseWriter, r *http.Request) {
 		Phone  string `json:"phone"`
 		Code   string `json:"code"`
 		WaitMs int64  `json:"wait_ms"`
+		Resend bool   `json:"resend"`
 	}
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 256)).Decode(&req); err != nil || req.Phone == "" || req.Code == "" {
 		http.Error(w, "bad request", http.StatusBadRequest)
@@ -65,6 +69,7 @@ func (s *stub) send(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		result = "no_telegram"
 	}
+	s.resends[req.Phone] = append(s.resends[req.Phone], req.Resend)
 	resp := map[string]string{"result": result}
 	if result == "sent" || result == "queued" {
 		s.codes[req.Phone] = append(s.codes[req.Phone], req.Code)
@@ -93,6 +98,13 @@ func (s *stub) listCodes(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, codes)
 }
 
+func (s *stub) listResends(w http.ResponseWriter, r *http.Request) {
+	s.mu.Lock()
+	resends := append([]bool{}, s.resends[r.URL.Query().Get("phone")]...)
+	s.mu.Unlock()
+	writeJSON(w, resends)
+}
+
 func writeJSON(w http.ResponseWriter, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	if err := json.NewEncoder(w).Encode(v); err != nil {
@@ -105,11 +117,12 @@ func main() {
 	if token == "" {
 		log.Fatal("fakecodes: CODES_API_TOKEN is not set")
 	}
-	s := &stub{token: token, results: map[string]string{}, codes: map[string][]string{}}
+	s := &stub{token: token, results: map[string]string{}, codes: map[string][]string{}, resends: map[string][]bool{}}
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /v1/send", s.send)
 	mux.HandleFunc("POST /e2e/result", s.setResult)
 	mux.HandleFunc("GET /e2e/codes", s.listCodes)
+	mux.HandleFunc("GET /e2e/resends", s.listResends)
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })
 	srv := &http.Server{Addr: ":8080", Handler: mux, ReadHeaderTimeout: 10 * time.Second}
 	log.Fatal(srv.ListenAndServe())

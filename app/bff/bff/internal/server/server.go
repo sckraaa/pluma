@@ -290,6 +290,7 @@ func (s *Server) Initialize() error {
 					AuthSessionClient: c.AuthSessionClient,
 					SyncClient:        syncClient,
 					MsgClient:         c.MsgClient,
+					ApiApps:           c.ApiApps,
 				}))
 
 		// miscellaneous_helper
@@ -308,6 +309,7 @@ func (s *Server) Initialize() error {
 					KV:                c.KV,
 					Mysql:             c.Mysql,
 					LoginCode:         c.LoginCode,
+					ApiApps:           c.ApiApps,
 					Mail:              c.Mail,
 					UserClient:        c.BizServiceClient,
 					AuthsessionClient: c.AuthSessionClient,

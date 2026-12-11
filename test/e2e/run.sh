@@ -80,6 +80,10 @@ FAKEMAIL_URL=http://fakemail:8080
 FAKEMAPS_URL=http://fakemaps:8080
 FAKEINLINE_HOST=fakeinline
 FAKEINLINE_URL=http://$FAKEINLINE_HOST:8080
+# The application the tests log in as (task 124), read from pkg/mtclient so
+# that the stand and the tests cannot disagree; gen_bff lists it.
+TEST_API_ID=$(sed -n 's/^	TestAPIID *int32 = \([0-9][0-9]*\)$/\1/p' "$ROOT/pkg/mtclient/client.go")
+TEST_API_HASH=$(sed -n 's/^	TestAPIHash *= "\([0-9a-f]\{32\}\)"$/\1/p' "$ROOT/pkg/mtclient/client.go")
 # The Gcore CDN resource of the HTTPS CDN of large files (task 107):
 # test/e2e/fakecdn, which pulls the cipher from bff's origin.
 FAKECDN_URL=http://fakecdn:8080
@@ -448,13 +452,24 @@ gen_push() {
 # go to fakemail, and the server's day of emails holds every run of the
 # tests. The fetches of web files and of the pictures of @pic may reach
 # fakeinline (WebFetch.AllowHosts), which a server's config never allows.
+# The tests log in as the application of the test stands (pkg/mtclient
+# TestAPIID, TestAPIHash), which only the stand lists, and every sign-up of
+# the run comes from the test host: the per-address limits of code requests
+# for phones without an account (pkg/logincode SendCodeNoAccountPerIP) are
+# raised past what a run makes.
 gen_bff() {
 	if grep -q '^WebFetch:' "$ROOT/teamgramd/etc2/bff.yaml"; then
 		log "teamgramd/etc2/bff.yaml has WebFetch: a server's config must not open internal hosts"
 		return 1
 	fi
-	awk -v mail="$FAKEMAIL_URL" -v host="$FAKEINLINE_HOST" '
+	if [[ -z $TEST_API_ID || -z $TEST_API_HASH ]]; then
+		log "pkg/mtclient/client.go: TestAPIID or TestAPIHash not found"
+		return 1
+	fi
+	awk -v mail="$FAKEMAIL_URL" -v host="$FAKEINLINE_HOST" -v app_id="$TEST_API_ID" -v app_hash="$TEST_API_HASH" '
 		{ print }
+		/^LoginCode:$/ { print "  NoAccountPerIPHour: 100000"; print "  NoAccountPerIPDay: 100000" }
+		/^  Apps:$/ { print "    - Name: e2e"; print "      Id: " app_id; print "      Hash: \"" app_hash "\"" }
 		/^Transcribe:$/ { print "  MaxAttempts: 2"; print "  FailedTTL: 15s" }
 		/^Translate:$/ { print "  SyncWait: 5s"; print "  SyncWaitSingle: 5s" }
 		/^Mail:$/ { print "  Endpoint: " mail; print "  DailyLimit: 10000" }
@@ -462,7 +477,9 @@ gen_bff() {
 	' "$ROOT/teamgramd/etc2/bff.yaml" >"$BFF_CONFIG" || return
 	grep -q '^  MaxAttempts: 2$' "$BFF_CONFIG" && grep -q '^  FailedTTL: 15s$' "$BFF_CONFIG" &&
 		grep -q '^  SyncWait: 5s$' "$BFF_CONFIG" && grep -q '^  SyncWaitSingle: 5s$' "$BFF_CONFIG" &&
-		grep -q "^  Endpoint: $FAKEMAIL_URL\$" "$BFF_CONFIG" && grep -q "^    - $FAKEINLINE_HOST\$" "$BFF_CONFIG"
+		grep -q "^  Endpoint: $FAKEMAIL_URL\$" "$BFF_CONFIG" && grep -q "^    - $FAKEINLINE_HOST\$" "$BFF_CONFIG" &&
+		grep -q '^  NoAccountPerIPHour: 100000$' "$BFF_CONFIG" && grep -q "^      Id: $TEST_API_ID\$" "$BFF_CONFIG" &&
+		grep -q "^      Hash: \"$TEST_API_HASH\"\$" "$BFF_CONFIG"
 }
 
 # gen_releases writes the upload token of the releases service for the run,

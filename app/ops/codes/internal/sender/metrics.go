@@ -46,6 +46,14 @@ var (
 		Name: "codes_contact_removal_errors_total",
 		Help: "Failed removals of an imported contact.",
 	})
+	metricRemembered = promauto.NewCounter(prometheus.CounterOpts{
+		Name: "codes_no_telegram_remembered_total",
+		Help: "Login codes answered no_telegram from the memory of phones Telegram did not find, without a search.",
+	})
+	metricRememberedPhones = promauto.NewGauge(prometheus.GaugeOpts{
+		Name: "codes_no_telegram_phones",
+		Help: "Phones Telegram did not find, remembered for a day.",
+	})
 	metricStateSaveErrors = promauto.NewCounter(prometheus.CounterOpts{
 		Name: "codes_state_save_errors_total",
 		Help: "Failed writes of the state file of the sender.",

@@ -35,11 +35,14 @@ import (
 //
 // The login also stores the keys derived from the token, which only a login
 // and the issue of a token see in full (task 106, ADR 0068, p. 3).
+//
+// api_id and api_hash are not checked against the apps of the server
+// (ApiApps, task 124), unlike Telegram, which lists API_ID_INVALID for this
+// method: a bot runs in its owner's program, built on any MTProto library
+// with that library's pair, and Pluma has no my.telegram.org to register
+// one. The token is the credential, and this login involves no phone and no
+// code that a stranger's script could make the server send.
 func (c *AuthorizationCore) AuthImportBotAuthorization(in *mtproto.TLAuthImportBotAuthorization) (*mtproto.Auth_Authorization, error) {
-	if err := c.svcCtx.Dao.CheckApiIdAndHash(in.ApiId, in.ApiHash); err != nil {
-		c.Logger.Errorf("auth.importBotAuthorization - invalid api: %d", in.ApiId)
-		return nil, err
-	}
 	botId, err := c.svcCtx.Bots.BotIdOfToken(c.ctx, in.BotAuthToken)
 	if err != nil {
 		c.Logger.Errorf("auth.importBotAuthorization - error: %v", err)

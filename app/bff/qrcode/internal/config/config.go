@@ -21,6 +21,7 @@ package config
 import (
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+	"github.com/teamgram/teamgram-server/pkg/apiapp"
 	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
@@ -33,4 +34,6 @@ type Config struct {
 	AuthSessionClient zrpc.RpcClientConf
 	SyncClient        sync_client.OutboxConf
 	MsgClient         zrpc.RpcClientConf // the New login message (ADR 0026)
+	// ApiApps are the applications that may log in (task 124).
+	ApiApps apiapp.Config `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }

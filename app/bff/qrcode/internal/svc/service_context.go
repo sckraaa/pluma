@@ -22,7 +22,10 @@ import (
 	"github.com/teamgram/teamgram-server/app/bff/authorization/newlogin"
 	"github.com/teamgram/teamgram-server/app/bff/qrcode/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/qrcode/internal/dao"
+	"github.com/teamgram/teamgram-server/pkg/apiapp"
 	"github.com/teamgram/teamgram-server/pkg/twofa"
+
+	"github.com/zeromicro/go-zero/core/logx"
 )
 
 type ServiceContext struct {
@@ -31,10 +34,14 @@ type ServiceContext struct {
 	Twofa *twofa.Service
 	// NewLogin tells the other sessions about a login (task 019).
 	NewLogin newlogin.Notifier
+	// ApiApps are the applications that may log in (task 124).
+	ApiApps *apiapp.List
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	d := dao.New(c)
+	apps, err := apiapp.New(c.ApiApps)
+	logx.Must(err)
 	return &ServiceContext{
 		Config: c,
 		Dao:    d,
@@ -44,5 +51,6 @@ func NewServiceContext(c config.Config) *ServiceContext {
 			User:        d.UserClient,
 			Msg:         d.MsgClient,
 		},
+		ApiApps: apps,
 	}
 }
