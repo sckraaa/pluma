@@ -73,7 +73,7 @@ func (d *Dao) SetChannelReactions(b *userbox.Box, channelId int64, msgId int32, 
 			return nil, mtproto.ErrChatWriteForbidden
 		}
 	}
-	if err = channelAllows(b, channelId, keys); err != nil {
+	if err = channelAllows(b, channelId, s.ch.Broadcast, keys); err != nil {
 		return nil, err
 	}
 	var msgs []struct {
@@ -239,10 +239,11 @@ func (d *Dao) EmitChannelReactionsPush(b *userbox.Box, channelId, permAuthKeyId 
 }
 
 // channelAllows checks keys against the reactions the channel allows
-// (task 044, chatReactions): none, all but custom emoji, all, or some;
-// REACTION_INVALID for one it does not. A channel that never chose allows
-// the standard ones.
-func channelAllows(b *userbox.Box, channelId int64, keys []string) error {
+// (task 044, chatReactions), as the clients read them (reactions.Allowed,
+// task 125): none, all but custom emoji, all, or some; REACTION_INVALID for
+// one it does not. In a megagroup all of them take custom emoji in; a
+// broadcast channel that never chose allows the standard ones.
+func channelAllows(b *userbox.Box, channelId int64, broadcast bool, keys []string) error {
 	if len(keys) == 0 {
 		return nil
 	}
@@ -273,7 +274,7 @@ func channelAllows(b *userbox.Box, channelId int64, keys []string) error {
 	}
 	for _, k := range keys {
 		custom := strings.HasPrefix(k, "c")
-		switch rows[0].Type {
+		switch reactions.Allowed(rows[0].Type, broadcast) {
 		case mtproto.ChatReactionsTypeNone:
 			return mtproto.ErrReactionInvalid
 		case mtproto.ChatReactionsTypeNotDefined, mtproto.ChatReactionsTypeAllNoAllowCustom:

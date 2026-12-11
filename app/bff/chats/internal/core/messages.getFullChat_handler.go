@@ -25,6 +25,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/biz/dialog/dialog"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"github.com/teamgram/teamgram-server/pkg/botstore"
+	"github.com/teamgram/teamgram-server/pkg/reactions"
 	"github.com/teamgram/teamgram-server/pkg/translate"
 
 	"google.golang.org/protobuf/types/known/wrapperspb"
@@ -73,25 +74,26 @@ func (c *ChatsCore) MessagesGetFullChat(in *mtproto.TLMessagesGetFullChat) (*mtp
 		return nil, err
 	}
 	chatFull := mtproto.MakeTLChatFull(&mtproto.ChatFull{
-		CanSetUsername:                       true,
-		HasScheduled:                         mtproto.FromBool(hasScheduled),
-		Id:                                   chat.Id(),
-		About:                                chat.About(),
-		Participants:                         chat.ToChatParticipants(c.MD.UserId),
-		ChatPhoto:                            chat.Photo(),
-		NotifySettings:                       nil,
-		ExportedInvite:                       nil, // TODO
-		BotInfo:                              nil, // TODO
-		PinnedMsgId:                          nil, // TODO
-		FolderId:                             dlg.FolderId,
-		Call:                                 chat.Call(),
-		TtlPeriod:                            mtproto.MakeFlagsInt32(chat.TTLPeriod()), // TODO
-		GroupcallDefaultJoinAs:               nil,                                      // TODO
-		ThemeEmoticon:                        nil,                                      // TODO
-		RequestsPending:                      nil,                                      // TODO
-		RecentRequesters:                     nil,                                      // TODO
-		AvailableReactions_FLAGVECTORSTRING:  chat.GetChat().GetAvailableReactions(),
-		AvailableReactions_FLAGCHATREACTIONS: chat.AvailableReactions(),
+		CanSetUsername:                      true,
+		HasScheduled:                        mtproto.FromBool(hasScheduled),
+		Id:                                  chat.Id(),
+		About:                               chat.About(),
+		Participants:                        chat.ToChatParticipants(c.MD.UserId),
+		ChatPhoto:                           chat.Photo(),
+		NotifySettings:                      nil,
+		ExportedInvite:                      nil, // TODO
+		BotInfo:                             nil, // TODO
+		PinnedMsgId:                         nil, // TODO
+		FolderId:                            dlg.FolderId,
+		Call:                                chat.Call(),
+		TtlPeriod:                           mtproto.MakeFlagsInt32(chat.TTLPeriod()), // TODO
+		GroupcallDefaultJoinAs:              nil,                                      // TODO
+		ThemeEmoticon:                       nil,                                      // TODO
+		RequestsPending:                     nil,                                      // TODO
+		RecentRequesters:                    nil,                                      // TODO
+		AvailableReactions_FLAGVECTORSTRING: chat.GetChat().GetAvailableReactions(),
+		// All reactions, custom emoji too, until the group chooses (reactions.Allowed, task 125).
+		AvailableReactions_FLAGCHATREACTIONS: mtproto.FromChatReactions(reactions.Allowed(chat.GetChat().GetAvailableReactionsType(), false), chat.GetChat().GetAvailableReactions()),
 	}).To_ChatFull()
 
 	// Whether I hid the translation bar of the group

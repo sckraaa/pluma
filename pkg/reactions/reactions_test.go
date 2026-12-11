@@ -131,3 +131,29 @@ func TestViewBroadcast(t *testing.T) {
 		t.Errorf("a supergroup shows who reacted: %v", g)
 	}
 }
+
+// In a group all reactions take custom emoji in, whatever the flag; a
+// broadcast channel keeps its choice and has the standard ones until it
+// chooses (task 125).
+func TestAllowed(t *testing.T) {
+	all, standard := mtproto.ChatReactionsTypeAllAllowCustom, mtproto.ChatReactionsTypeAllNoAllowCustom
+	for _, c := range []struct {
+		t         int32
+		broadcast bool
+		want      int32
+	}{
+		{mtproto.ChatReactionsTypeNotDefined, false, all},
+		{standard, false, all},
+		{all, false, all},
+		{mtproto.ChatReactionsTypeNone, false, mtproto.ChatReactionsTypeNone},
+		{mtproto.ChatReactionsTypeSome, false, mtproto.ChatReactionsTypeSome},
+		{mtproto.ChatReactionsTypeNotDefined, true, standard},
+		{standard, true, standard},
+		{all, true, all},
+		{mtproto.ChatReactionsTypeSome, true, mtproto.ChatReactionsTypeSome},
+	} {
+		if got := Allowed(c.t, c.broadcast); got != c.want {
+			t.Errorf("Allowed(%d, broadcast %v) = %d, want %d", c.t, c.broadcast, got, c.want)
+		}
+	}
+}
