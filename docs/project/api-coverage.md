@@ -326,7 +326,7 @@
 | `channels.getChannels` | ok |  | app/bff/channels/internal/core/channels.getChannels_handler.go:30 |
 | `channels.getForumTopics` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:221 |
 | `channels.getForumTopicsByID` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:252 |
-| `channels.getFullChannel` | ok |  | app/bff/channels/internal/core/channels.getFullChannel_handler.go:71 |
+| `channels.getFullChannel` | ok |  | app/bff/channels/internal/core/channels.getFullChannel_handler.go:72 |
 | `channels.getFutureCreatorAfterLeave` | ok |  | app/bff/channels/internal/core/channels.getFutureCreatorAfterLeave_handler.go:34 |
 | `channels.getGroupsForDiscussion` | ok |  | app/bff/channels/internal/core/channels.discussion_handler.go:72 |
 | `channels.getInactiveChannels` | ok |  | app/bff/channels/internal/core/channels.getInactiveChannels_handler.go:34 |
@@ -637,7 +637,7 @@
 | `messages.getFeaturedStickers` | ok |  | app/bff/catalog/internal/core/messages.getFeaturedStickers_handler.go:26 |
 | `messages.getForumTopics` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:208 |
 | `messages.getForumTopicsByID` | ok |  | app/bff/channels/internal/core/channels.forum_handler.go:242 |
-| `messages.getFullChat` | ok |  | app/bff/chats/internal/core/messages.getFullChat_handler.go:35 |
+| `messages.getFullChat` | ok |  | app/bff/chats/internal/core/messages.getFullChat_handler.go:36 |
 | `messages.getFutureChatCreatorAfterLeave` | ok |  | app/bff/chats/internal/core/messages.getFutureChatCreatorAfterLeave_handler.go:42 |
 | `messages.getGameHighScores` | ok |  | app/bff/bots/internal/core/messages.getGameHighScores_handler.go:32 |
 | `messages.getHistory` | ok |  | app/bff/messages/internal/core/messages.getHistory_handler.go:31 |

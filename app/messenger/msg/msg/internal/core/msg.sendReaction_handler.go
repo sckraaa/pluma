@@ -175,13 +175,14 @@ func (c *MsgCore) reactionPeers(userId int64, peerType int32, peerId int64, keys
 	return nil, mtproto.ErrPeerIdInvalid
 }
 
-// allowedInChat checks keys against the reactions a basic group allows. A
-// group that never chose has all the standard ones: Web K and Android read
-// a missing available_reactions as none, so the server answers
-// chatReactionsAll for it (docs/tasks/053-research/clients.md, sum. 8).
+// allowedInChat checks keys against the reactions a basic group allows, as
+// the clients read them (reactions.Allowed, task 125): all of them, custom
+// emoji too, until the group chooses. Web K and Android read a missing
+// available_reactions as none, so the server answers chatReactionsAll for
+// it (docs/tasks/053-research/clients.md, sum. 8).
 func allowedInChat(chat *mtproto.ImmutableChat, keys []string) error {
 	custom := func(k string) bool { return len(k) > 0 && k[0] == 'c' }
-	switch chat.GetAvailableReactionsType() {
+	switch reactions.Allowed(chat.GetAvailableReactionsType(), false) {
 	case mtproto.ChatReactionsTypeNotDefined, mtproto.ChatReactionsTypeAllNoAllowCustom:
 		if slices.ContainsFunc(keys, custom) {
 			return mtproto.ErrReactionInvalid

@@ -225,3 +225,23 @@ func view(rows []Row, viewer, author int64, kind Kind) *mtproto.MessageReactions
 	}
 	return mtproto.MakeTLMessageReactions(out).To_MessageReactions()
 }
+
+// Allowed is the kind of reactions a chat allows (mtproto.ChatReactionsType*)
+// as the clients read what it stored (task 125). In a group, basic or a
+// megagroup, "all reactions" take custom emoji in too, with allow_custom or
+// without: Android sends chatReactionsAll without the flag for a group's
+// "All" and offers custom emoji there whatever the flag
+// (ReactionsContainerLayout.java:1188-1193, MessagesController.java:21494 at
+// 13.4.6); tdesktop sends it with allow_custom for a group's "All" and offers
+// custom emoji only with the flag (edit_peer_reactions.cpp:966-969, 1005-1007,
+// data_message_reactions.cpp:270-273 at v7.5.2). A broadcast channel keeps
+// what it chose. A chat that never chose has all reactions.
+func Allowed(t int32, broadcast bool) int32 {
+	switch {
+	case !broadcast && (t == mtproto.ChatReactionsTypeNotDefined || t == mtproto.ChatReactionsTypeAllNoAllowCustom):
+		return mtproto.ChatReactionsTypeAllAllowCustom
+	case t == mtproto.ChatReactionsTypeNotDefined:
+		return mtproto.ChatReactionsTypeAllNoAllowCustom
+	}
+	return t
+}
