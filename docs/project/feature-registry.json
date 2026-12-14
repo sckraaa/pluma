@@ -6640,5 +6640,50 @@
   "decision": "not_needed",
   "priority": "none",
   "why": "Owner decision: no ads. getSponsoredMessages always returns an empty list, so there is nothing to view."
+ },
+ {
+  "name": "feed.getFeed, feed.readFeed, feed.getForYou, feed.getInterestCategories, feed.setInterestCategories, feed.likePost, feed.dislikePost, feed.getSponsoredMessages, feed.getSettings, feed.setSelectedTab, feed.setExpandedView, feed.setForYouSettings, feed.translatePosts, feed.getHiddenChannels, feed.setChannelHidden, channels.editChannelNews, messages.reportFeedEvents",
+  "group": "feed",
+  "feature": "Вкладка «Новости» (слои 235–237)",
+  "used_by": "D: api/api_news_feed.cpp:315, api/api_news_settings.cpp:118, api/api_feed_events.cpp:355 (tdesktop 7.5.2); A: ui/NewsActivity.java, ui/NewsSettings.java:147, messenger/FeedReports.java (13.4.6)",
+  "decision": "not_needed",
+  "priority": "later",
+  "why": "Решение владельца 2026-12-04: «Новости» выключены переключателем news_feed сервера, пока не решено, откуда брать посты. app/bff/feed отвечает ACCESS_DENIED на каждый метод ленты; tdesktop на ошибку закрывает «Новости» (CloseNewsOnError, api_news_settings.cpp:131) (задача 121)."
+ },
+ {
+  "name": "account.requestSimBind, account.confirmSimBind, account.requestSimBindOutbound, account.confirmSimBindOutbound, account.getSimBindState, account.reportSimState, account.reportSimBindDiagnostics",
+  "group": "account",
+  "feature": "Привязка аккаунта к SIM-карте (слой 237)",
+  "used_by": "A: messenger/simbinding/SimBindController.java, SimBindDiagnostics.java (13.4.6); tdesktop 7.5.2 их не вызывает",
+  "decision": "not_needed",
+  "priority": "later",
+  "why": "Привязка номера к SIM-карте. Android шлёт только account.reportSimBindDiagnostics и только при ключе sim_bind_diagnostics конфига (AppGlobalConfig.java:108-109 в 13.4.6); Pluma этого ключа не шлёт."
+ },
+ {
+  "name": "wallet.getStakingInfo, wallet.stake, wallet.unstake, payments.withdrawStarsRevenueToWallet, payments.buyStarGiftOnchain, payments.updateStarGiftOnchainPrice, payments.cancelStarGiftOnchainSale, payments.sendStarGiftOnchainOffer, payments.acceptStarGiftOnchainOffer, payments.declineStarGiftOnchainOffer, payments.cancelStarGiftOnchainOffer, payments.getResaleStarGiftsMerged",
+  "group": "payments",
+  "feature": "Кошелёк Gram, стейкинг, продажа подарков в блокчейне (слои 234–236)",
+  "used_by": "экраны кошелька и подарков клиентов",
+  "decision": "not_needed",
+  "priority": "later",
+  "why": "Кошелька и подарков за деньги в Pluma нет (ADR 0041); экраны выключены ключами конфига (wallet_available, onchain_stargift_offers_enabled, задача 121)."
+ },
+ {
+  "name": "bots.setBotSettings, bots.getProfileWidgetQueryAnswer, bots.editProfileWidgetData, bots.editProfileWidgetChatData, bots.getProfileWidgetPublicData, messages.inviteUsersToBot",
+  "group": "bots",
+  "feature": "Настройки бота самим ботом, виджет профиля бота, приглашение в бота (слои 234–235)",
+  "used_by": "Bot API 10.5; td info/profile bot widgets; кнопка «Пригласить» у владельца бота",
+  "decision": "unclear",
+  "priority": "later",
+  "why": "Отдельная задача платформы ботов. Без виджета профиль бота обычный; приглашение в бота отвечает ошибкой (решение 1 к подтверждению задачи 121)."
+ },
+ {
+  "name": "aicompose.setChatStyle, messages.reportNotSpam",
+  "group": "messages",
+  "feature": "Стиль ИИ-редактора для чата; «Не спам» (слои 234–236)",
+  "used_by": "ИИ-редактор (в Pluma убран); плашка спама, которую сервер не включает",
+  "decision": "not_needed",
+  "priority": "later",
+  "why": "ИИ-редактора в Pluma нет (задача 079), флаг spam сервер не ставит, так что клиенты эти методы не вызывают."
  }
 ]

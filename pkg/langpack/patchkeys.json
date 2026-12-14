@@ -108,5 +108,28 @@
     "Pluma.Update.Required.Subtitle",
     "Pluma.Update.Required.Title",
     "PlumaCall.EncryptionFailed"
+  ],
+  "macos": [
+    "Pluma.ChatExport.FolderFailed",
+    "Pluma.ChatExport.HistoryFailed",
+    "Pluma.ChatExport.PaginationFailed",
+    "Pluma.ChatExport.Unverified",
+    "Pluma.ChatExport.WriteFailed",
+    "Pluma.Emoji.FocusFilterSet",
+    "Pluma.Gift.ShownOnProfile",
+    "Pluma.GroupCall.EncryptionFailed",
+    "Pluma.Login.AskAdministratorText",
+    "Pluma.Login.AskAdministratorTitle",
+    "Pluma.Login.CheckTelegramText",
+    "Pluma.Login.CheckTelegramTitle",
+    "Pluma.Login.NotDeliveredText",
+    "Pluma.Login.NotDeliveredTitle",
+    "Pluma.Login.OpenTelegram",
+    "Pluma.Login.OpenTelegramSettings",
+    "Pluma.Login.SendAgain",
+    "Pluma.Login.SendAgainIn",
+    "Pluma.MentionAll.Forbidden",
+    "Pluma.MentionAll.Right",
+    "Pluma.MentionAll.Title"
   ]
 }

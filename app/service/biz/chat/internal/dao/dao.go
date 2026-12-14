@@ -32,6 +32,8 @@ import (
 	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
 	"github.com/teamgram/teamgram-server/pkg/outbox"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
+
+	"github.com/zeromicro/go-zero/core/stores/cache"
 )
 
 type Dao struct {
@@ -71,7 +73,7 @@ func New(c config.Config, plugin plugin.ChatPlugin, users UserSource) (dao *Dao)
 	}
 	return &Dao{
 		Mysql:       newMysqlDao(db),
-		CachedConn:  sqlc.NewConn(db, c.Cache),
+		CachedConn:  sqlc.NewConn(db, c.Cache, cache.WithExpiry(userbox.CacheExpiry)),
 		MediaClient: media_client.NewMediaClient(rpcx.GetCachedRpcClient(c.MediaClient)),
 		Plugin:      plugin,
 		BoxDB:       boxDB,

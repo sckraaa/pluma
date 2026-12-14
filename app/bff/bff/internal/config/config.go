@@ -25,6 +25,7 @@ import (
 	groupcalls_helper "github.com/teamgram/teamgram-server/app/bff/groupcalls"
 	statistics_helper "github.com/teamgram/teamgram-server/app/bff/statistics"
 	voipcalls_helper "github.com/teamgram/teamgram-server/app/bff/voipcalls"
+	"github.com/teamgram/teamgram-server/pkg/apiapp"
 	"github.com/teamgram/teamgram-server/pkg/botkeys"
 	"github.com/teamgram/teamgram-server/pkg/cdn"
 	"github.com/teamgram/teamgram-server/pkg/iosupdate"
@@ -55,6 +56,10 @@ type Config struct {
 	SyncClient              SyncClientConf
 	DfsClient               zrpc.RpcClientConf
 	StatusClient            zrpc.RpcClientConf
+
+	// ApiApps are the applications that may log in (task 124, pkg/apiapp,
+	// docs/ops/clients.md): the apps of Pluma.
+	ApiApps apiapp.Config
 
 	// InboxTopic is the topic of the inbox events bff writes in box
 	// transactions (ADR 0012): what a connected bot of Telegram Business is

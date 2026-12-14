@@ -1287,3 +1287,30 @@ ci/lint.sh                                        # shellcheck и actionlint
   - Ответ на пост канала в группе обсуждения из основного чата строку показывает, хотя сервер никого не упомянет.
   - Сборка Bazel, симулятор и устройство против стенда не проверены (строка в `TESTING-BACKLOG`, задача 119).
 - **После проверки кода (2026-12-04):** лист удаления сообщений участника сохраняет его личный запрет @all. Известный предел: в подписи к фото строки подсказки нет, набранное `@all` работает.
+
+### Обновление до 13.5 (задача 121, ветка `task/121-ios-upstream`, PR sckraaa/pluma-ios#29)
+
+Апстрим: `release-13.5`, `4334a025cfdfcbf10ed5d98d5f07914797e7c19f`, слой 236, Xcode 27.1, Bazel 9.2.0. Новые сабмодули: `third-party/tinyasr/tinyasr`, `third-party/tinylid/tinylid`. Новая зависимость сборки: Lean 4.34.1, 0,6 ГБ загрузки. Сборка и запуск не выполнялись. Наложение патча на полную копию, тесты и проверка типов модулей прошли.
+
+**Изменённые записи**
+- **I-010, I-119 (звонки 1:1).** tgcalls на новом WebRTC: `webrtc::` вместо `cricket::`, `BuiltinAudioProcessingBuilder` вместо `AudioProcessingBuilder`, `DeprecatedGlobalFieldTrials::Set` вместо `InitFieldTrialsFromString`. Строка trial движка вынесена в `fieldTrials`, к ней добавляется диапазон Opus. Кадры камеры: у Telegram 30 (`kMaxCaptureFramerate`), без ключа `video_fps` остаётся его значение.
+- **I-028, I-031 (вступление).** В `RMIntroViewController.m` появилась ветка Mac Catalyst: правка `loadGL` привязана к ветке iOS, `insertSubview` стоит в обеих.
+- **I-049 и цвета людей.** Градиенты букв теперь в одной таблице `AvatarPlaceholderColors.swift` (приложение, уведомления, виджет, Siri). Отдельная копия осталась в `LiveChatReactionStreamView.swift`. Запасной цвет `0x368ad1` там же заменён на `0x4f6e52`.
+- **I-054 (день рождения).** Апстрим по умолчанию открывает новый экран чатов; правка повторена в `ChatListV2ScreenFolders.swift` (`CHAT_LIST_V2`). Старый экран тоже правится: он остаётся за killswitch.
+- **I-086 (Siri).** `INStartCallIntent` вместо `INStartAudioCallIntent`, новые SHA-256 словарей.
+- **I-092, I-093 (кружок).** Звук 96 кбит/с ставится у нового выбора формата в `CameraNeo/VideoRecorder.swift`.
+- **I-104, I-105, I-114.** `ShareController.swift` заменён на `ExternalShare.swift`. Добавлены ссылки Profile v2, запрос ссылки набора стикеров, подтверждение «сделать приватным» (`ChannelVisibilityPrivateConfirmation.swift` и две строки). Счётчик имён в строках: 590 записей, 643 раза. Имя Telegram оставлено в `SpeechToTextInfo.Models.*` (`STRINGS_NAME_KEPT`): модели обучил Telegram.
+- **I-113 (сетевой движок).** Теперь правка, а не только проверка: апстрим сделал Rust-движок движком по умолчанию, он соединяется мимо путей, краёв и CDN. `SyncCore_NetworkEngineSettings.swift` возвращает `.mtProtoKit`. Новости: ключ `news_feed`, без ключа скрыты.
+- **I-116 (папки аккаунтов).** Правка снята: апстрим исправил сам (`removeUnusedAccountDirectories`). Осталась проверка `ACCOUNT_CLEANUP_GUARDS`.
+- **I-117 (нет ИИ-редактора).** Свойство `offersAIEditor` (false) в `ChatTextInputPanelNode`. Закрыты новые входы: меню кнопки отправки, Enhance после диктовки и на карточке записи, переписывание каждого сообщения. В редакторе форматированного текста кнопки нет, как у апстрима в секретных чатах.
+- **I-120 (сервисный аккаунт).** `PeerInfoData.swift` переехал; в `ChatListSearchListPaneNode.swift` строка показана дважды.
+- **I-121 (расшифровка).** Новые тексты проверок «на один раз».
+- **I-135 (цвета).** Свет диктовки: запасной синий заменён на шалфей, потому что насыщенность акцента Night ниже порога. Кнопка «Готово» субтитров истории.
+- **Групповые звонки (задача 094).** Захват экрана внутри приложения (iOS 27) сохранён, он шифруется; движок расширения убран. Из нового меню профиля убран RTMP.
+- **I-138 («@all»).** Новый последний случай перечисления причин ошибки отправки.
+
+**Новые записи**
+- **I-139. Расшифровка на устройстве по умолчанию.** `SpeechRecognitionSettings.swift`: `localTranscriptionPremium ?? true`. Облако остаётся выбором в настройках. Без моделей сервера расшифровывает сервер. Проверка: `verify_speech_default`.
+- **I-140. Групповые звонки на движке custom.** `GroupCallEngineSelection.swift`: всегда `GroupInstanceCustomImpl`. По умолчанию апстрим взял движок на PeerConnection: он не шлёт отчёт `PlumaE2EStatus` и с нашим SFU не проверялся.
+- **I-141. Правки общего ядра отдельно: `ci/patch.py --core`.** `CORE_DIRS`, `CoreTree`, `patch_core`: только TelegramCore, MtProtoKit, Postbox, TelegramVoip, TgVoipWebrtc/tgcalls и third-party/td, для порта macOS. `--tgcalls` указывает отдельную копию tgcalls. Проверка: `test_core` (результат равен тем же файлам полного патча).
+- **Слой 237.** iOS остаётся на 13.5 (слой 236, последний релиз апстрима на 2026-12-09); сервер слоя 237 отвечает ему конструкторами 236. Привязку к SIM-карте 13.5 не вызывает (в `TelegramCore/Sources` нет вызовов).

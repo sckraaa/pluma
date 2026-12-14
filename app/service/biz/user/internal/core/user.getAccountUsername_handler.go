@@ -33,6 +33,7 @@ import (
 func (c *UserCore) UserGetAccountUsername(in *user.TLUserGetAccountUsername) (*user.UsernameData, error) {
 	v := new(dataobject.UsernameDO)
 
+	// cacheaudit:ok no writer deletes username_%d; the entry lives up to userbox.CacheExpiry
 	err := c.svcCtx.CachedConn.QueryRow(
 		c.ctx,
 		v,

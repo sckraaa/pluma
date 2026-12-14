@@ -689,7 +689,7 @@ func TestReserveSend(t *testing.T) {
 			t.Fatal(err)
 		}
 		for i := 1; i < int(SendCodePerPhoneIP.Limit); i++ {
-			if err := s.ReserveSend(ctx, phone, 1, ip); err != nil {
+			if err := s.ReserveSend(ctx, phone, 1, ip, true); err != nil {
 				t.Fatalf("delivery %d: %v", i, err)
 			}
 		}
@@ -703,7 +703,7 @@ func TestReserveSend(t *testing.T) {
 			}
 		}
 
-		err := s.ReserveSend(ctx, phone, 2, ip)
+		err := s.ReserveSend(ctx, phone, 2, ip, true)
 		if got := rpcMessage(err); !strings.HasPrefix(got, "FLOOD_WAIT_") {
 			t.Fatalf("over the limit: %s", got)
 		}
@@ -718,7 +718,7 @@ func TestReserveSend(t *testing.T) {
 			t.Fatalf("%s after a refused delivery = %q, want %s", SendCodePerPhone.Name, got, n)
 		}
 		// So the owner elsewhere still has the per-phone total.
-		if err := s.ReserveSend(ctx, phone, 3, "192.0.2.50"); err != nil {
+		if err := s.ReserveSend(ctx, phone, 3, "192.0.2.50", true); err != nil {
 			t.Fatalf("other address: %v", err)
 		}
 	})
@@ -979,6 +979,98 @@ func FuzzCheckCode(f *testing.F) {
 		ok := wellFormed(code) && h.Verify("hash", "79990000001", code, sum)
 		if ok != (code == issued) {
 			t.Fatalf("code %q: match = %v", code, ok)
+		}
+	})
+}
+
+// Code requests for phones without an account have a lower budget per
+// address (task 124), an hour's and a day's, which a phone with an account
+// does not spend; a refused request spends none of the other limits.
+func TestSendCodeNoAccountPerIP(t *testing.T) {
+	ctx := context.Background()
+	const phone, ip = "79990000001", "10.0.0.1"
+	counter := func(mr *miniredis.Miniredis, rule Rule, subject string) string {
+		v, _ := mr.Get(floodKey(rule, subject))
+		return v
+	}
+
+	t.Run("an hour", func(t *testing.T) {
+		s, mr, _ := testService(t, phone)
+		for i := 0; i < int(SendCodeNoAccountPerIP.Limit); i++ {
+			if err := s.CheckSendCodeNoAccount(ctx, ip); err != nil {
+				t.Fatalf("request %d: %v", i+1, err)
+			}
+		}
+		if got := rpcMessage(s.CheckSendCodeNoAccount(ctx, ip)); !strings.HasPrefix(got, "FLOOD_WAIT_") {
+			t.Fatalf("over the limit: %q", got)
+		}
+		// "Send again" of a sign-up from the address is over it too, and
+		// takes back what it counted.
+		if got := rpcMessage(s.ReserveSend(ctx, phone, 1, ip, false)); !strings.HasPrefix(got, "FLOOD_WAIT_") {
+			t.Fatalf("a resend over the limit: %q", got)
+		}
+		if got := counter(mr, SendCodePerIP, ip); got != "" {
+			t.Fatalf("%s after a refused resend = %q", SendCodePerIP.Name, got)
+		}
+		// A phone with an account, another address.
+		if err := s.ReserveSend(ctx, phone, 1, ip, true); err != nil {
+			t.Fatalf("a phone with an account: %v", err)
+		}
+		if err := s.CheckSendCodeNoAccount(ctx, "192.0.2.50"); err != nil {
+			t.Fatalf("another address: %v", err)
+		}
+		// An IPv6 subscriber's /64 is one address.
+		for i := 0; i < int(SendCodeNoAccountPerIP.Limit); i++ {
+			_ = s.CheckSendCodeNoAccount(ctx, fmt.Sprintf("2001:db8::%x", i+1))
+		}
+		if got := rpcMessage(s.CheckSendCodeNoAccount(ctx, "2001:db8::ffff")); !strings.HasPrefix(got, "FLOOD_WAIT_") {
+			t.Fatalf("rotating within a /64: %q", got)
+		}
+		// pluma-admin login-unblock-ip clears it.
+		if err := s.UnblockIP(ctx, ip); err != nil {
+			t.Fatal(err)
+		}
+		if err := s.CheckSendCodeNoAccount(ctx, ip); err != nil {
+			t.Fatalf("after UnblockIP: %v", err)
+		}
+	})
+
+	t.Run("a day", func(t *testing.T) {
+		s, mr, _ := testService(t, phone)
+		for i := 0; i < int(SendCodeNoAccountPerIPDay.Limit); i++ {
+			if i > 0 && i%int(SendCodeNoAccountPerIP.Limit) == 0 {
+				mr.FastForward(time.Hour)
+			}
+			if err := s.CheckSendCodeNoAccount(ctx, ip); err != nil {
+				t.Fatalf("request %d: %v", i+1, err)
+			}
+		}
+		mr.FastForward(time.Hour)
+		if got := rpcMessage(s.CheckSendCodeNoAccount(ctx, ip)); !strings.HasPrefix(got, "FLOOD_WAIT_") {
+			t.Fatalf("over the day's limit: %q", got)
+		}
+		// Refused by the day's limit: the hour's hit is taken back.
+		if got := counter(mr, SendCodeNoAccountPerIP, ip); got != "" {
+			t.Fatalf("%s after a refused request = %q", SendCodeNoAccountPerIP.Name, got)
+		}
+	})
+
+	t.Run("the config changes the limits", func(t *testing.T) {
+		_, store := newTestKV(t)
+		s, err := NewService(Config{HmacKey: testKey, NoAccountPerIPHour: 2, NoAccountPerIPDay: 100}, fakeAllowlist{}, store)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i := 0; i < 2; i++ {
+			if err := s.CheckSendCodeNoAccount(ctx, ip); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if got := rpcMessage(s.CheckSendCodeNoAccount(ctx, ip)); !strings.HasPrefix(got, "FLOOD_WAIT_") {
+			t.Fatalf("over the configured limit: %q", got)
+		}
+		if _, err := NewService(Config{HmacKey: testKey, NoAccountPerIPHour: -1}, fakeAllowlist{}, store); err == nil {
+			t.Fatal("a negative limit was accepted")
 		}
 	})
 }

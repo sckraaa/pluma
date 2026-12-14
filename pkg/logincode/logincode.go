@@ -66,6 +66,11 @@ type Config struct {
 	// such service, codes come in the app or from the administrator.
 	SenderURL   string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json
 	SenderToken string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json
+	// NoAccountPerIPHour and NoAccountPerIPDay replace the limits of
+	// SendCodeNoAccountPerIP and SendCodeNoAccountPerIPDay; 0 keeps them.
+	// The servers' configs leave them out; the test stand raises them.
+	NoAccountPerIPHour int64 `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json
+	NoAccountPerIPDay  int64 `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json
 }
 
 // Allowlist tells which phones may log in or sign up.
@@ -109,6 +114,9 @@ type Service struct {
 	sender Sender
 	// registration opens login to phones off the allowlist; nil: by list.
 	registration RegistrationSwitch
+	// noAccountHour and noAccountDay are SendCodeNoAccountPerIP and
+	// SendCodeNoAccountPerIPDay with the limits of the config.
+	noAccountHour, noAccountDay Rule
 
 	now    func() time.Time
 	random io.Reader
@@ -131,16 +139,28 @@ func NewService(c Config, allowlist Allowlist, kv kv.Store) (*Service, error) {
 	if err != nil {
 		return nil, err
 	}
+	if c.NoAccountPerIPHour < 0 || c.NoAccountPerIPDay < 0 {
+		return nil, errors.New("logincode: NoAccountPerIPHour and NoAccountPerIPDay must not be negative")
+	}
+	noAccountHour, noAccountDay := SendCodeNoAccountPerIP, SendCodeNoAccountPerIPDay
+	if c.NoAccountPerIPHour > 0 {
+		noAccountHour.Limit = c.NoAccountPerIPHour
+	}
+	if c.NoAccountPerIPDay > 0 {
+		noAccountDay.Limit = c.NoAccountPerIPDay
+	}
 	return &Service{
-		allowlist:   allowlist,
-		sender:      sender,
-		store:       NewStore(kv),
-		limiter:     NewLimiter(kv),
-		hasher:      hasher,
-		reviewPhone: c.ReviewPhone,
-		reviewCode:  c.ReviewCode,
-		now:         time.Now,
-		random:      rand.Reader,
+		allowlist:     allowlist,
+		sender:        sender,
+		store:         NewStore(kv),
+		limiter:       NewLimiter(kv),
+		hasher:        hasher,
+		reviewPhone:   c.ReviewPhone,
+		reviewCode:    c.ReviewCode,
+		noAccountHour: noAccountHour,
+		noAccountDay:  noAccountDay,
+		now:           time.Now,
+		random:        rand.Reader,
 	}, nil
 }
 
@@ -209,15 +229,53 @@ func (s *Service) CheckSendCode(ctx context.Context, phone string, authKeyId int
 // request limits of CheckSendCode, for a request that has already passed the
 // allowlist (CheckPhone) and sends a code only in some of its cases: an
 // auth.resendCode that writes to the person's Telegram. A resend that only
-// moves the app to another screen of the same code spends none of them. On
-// FLOOD_WAIT_X the hits already made are refunded: nothing is sent.
-func (s *Service) ReserveSend(ctx context.Context, phone string, authKeyId int64, clientIp string) error {
+// moves the app to another screen of the same code spends none of them. A
+// phone without an account (hasAccount false) also counts under the limits
+// of CheckSendCodeNoAccount. On FLOOD_WAIT_X the hits already made are
+// refunded: nothing is sent.
+func (s *Service) ReserveSend(ctx context.Context, phone string, authKeyId int64, clientIp string, hasAccount bool) error {
+	_, err := s.reserve(ctx, s.sendHits(phone, authKeyId, clientIp, hasAccount)...)
+	return err
+}
+
+// RefundSend takes back what ReserveSend counted for a delivery that did not
+// happen after all: the sender answered from its memory of phones Telegram
+// did not find, without a search (TelegramDelivery.Remembered, task 124).
+// Pressing "Send again" before the sender searches again must not lock the
+// person out with FLOOD_WAIT_X by the time it does. SendCodePerIP stays
+// counted: it bounds the requests one address makes, sent or not.
+func (s *Service) RefundSend(ctx context.Context, phone string, authKeyId int64, clientIp string, hasAccount bool) {
+	for _, h := range s.sendHits(phone, authKeyId, clientIp, hasAccount) {
+		if h.rule != SendCodePerIP {
+			s.limiter.Refund(ctx, h.rule, h.subject)
+		}
+	}
+}
+
+// sendHits are the limits ReserveSend counts a delivery under.
+func (s *Service) sendHits(phone string, authKeyId int64, clientIp string, hasAccount bool) []limitHit {
 	ip := ipSubject(clientIp)
-	_, err := s.reserve(ctx,
-		limitHit{SendCodePerIP, ip},
-		limitHit{SendCodePerAuthKey, formatKeyId(authKeyId)},
-		limitHit{SendCodePerPhoneIP, phoneIpSubject(phone, ip)},
-		limitHit{SendCodePerPhone, phone})
+	hits := []limitHit{
+		{SendCodePerIP, ip},
+		{SendCodePerAuthKey, formatKeyId(authKeyId)},
+		{SendCodePerPhoneIP, phoneIpSubject(phone, ip)},
+		{SendCodePerPhone, phone},
+	}
+	if !hasAccount {
+		hits = append(hits, limitHit{s.noAccountHour, ip}, limitHit{s.noAccountDay, ip})
+	}
+	return hits
+}
+
+// CheckSendCodeNoAccount applies the per-address limits of code requests
+// for phones without an account (SendCodeNoAccountPerIP,
+// SendCodeNoAccountPerIPDay) to a request that passed CheckSendCode and
+// whose phone turned out to have no account (auth.sendCode of a sign-up,
+// account.sendChangePhoneCode). It comes before the code is issued or
+// offered to Telegram. On FLOOD_WAIT_X nothing stays counted under them.
+func (s *Service) CheckSendCodeNoAccount(ctx context.Context, clientIp string) error {
+	ip := ipSubject(clientIp)
+	_, err := s.reserve(ctx, limitHit{s.noAccountHour, ip}, limitHit{s.noAccountDay, ip})
 	return err
 }
 
@@ -552,7 +610,7 @@ func (s *Service) UnblockIP(ctx context.Context, ip string) error {
 		return err
 	}
 	subject := ipSubject(ip)
-	for _, rule := range []Rule{SendCodePerIP, PhoneProbePerIP, CheckCodePerIP} {
+	for _, rule := range []Rule{SendCodePerIP, PhoneProbePerIP, CheckCodePerIP, s.noAccountHour, s.noAccountDay} {
 		if err := s.limiter.Reset(ctx, rule, subject); err != nil {
 			return err
 		}

@@ -113,6 +113,8 @@ BFFProxyClients:
     "/mtproto.RPCMainMiniBotApps": "bff.bff"
     "/mtproto.RPCPreparedInlineMessages": "bff.bff"
     "/mtproto.RPCBotWidgets": "bff.bff"
+    "/mtproto.RPCFeed": "bff.bff"
+    "/mtproto.RPCClientModels": "bff.bff"
     #"/mtproto.RPCInternalBot": "bff.bff"
     "/mtproto.RPCContacts": "bff.bff"
     "/mtproto.RPCProfileLinks": "bff.bff"

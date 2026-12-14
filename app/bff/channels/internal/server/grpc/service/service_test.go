@@ -36,6 +36,7 @@ var served = map[string]bool{
 	"ChannelsGetMessages":              true,
 	"ChannelsExportMessageLink":        true,
 	"ChannelsJoinChannel24B524C5":      true,
+	"ChannelsJoinChannel":              true,
 	"ChannelsJoinChannel7F6A1E22":      true,
 	"ChannelsLeaveChannel":             true,
 	"ChannelsGetParticipants":          true,

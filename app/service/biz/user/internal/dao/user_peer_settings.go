@@ -41,7 +41,10 @@ func genUserPeerSettingsCacheKey(id int64, peerType int32, peerId int64) string 
 
 func (d *Dao) GetUserPeerSettings(ctx context.Context, id int64, peerType int32, peerId int64) (*mtproto.PeerSettings, error) {
 	settings := makePeerSettings(nil)
-	err := d.CachedConn.QueryRow(
+	// Leased: a change of the settings deletes the key after the commit of
+	// its box transaction; a load that read the row before it must not fill
+	// the key.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		settings,
 		genUserPeerSettingsCacheKey(id, peerType, peerId),

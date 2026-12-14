@@ -87,8 +87,8 @@ func TestChannelUsername(t *testing.T) {
 		t.Fatalf("resolved %v, chats %v", r.GetPeer(), r.GetChats())
 	}
 	bobHash := r.GetChats()[0].GetAccessHash_FLAGINT64().GetValue()
-	if _, err = bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel7F6A1E22{
-		Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel7F6A1E22),
+	if _, err = bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel{
+		Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel),
 		Channel:     &mtproto.InputChannel{Constructor: bob.c.Constructor(mtproto.Predicate_inputChannel), ChannelId: ch.GetId(), AccessHash: bobHash},
 	}); err != nil {
 		t.Errorf("joining the public channel by its name: %v", err)

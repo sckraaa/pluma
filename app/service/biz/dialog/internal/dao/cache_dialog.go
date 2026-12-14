@@ -46,7 +46,11 @@ func (d *Dao) GetPinnedDialogIdList(ctx context.Context, userId int64) ([]int64,
 		dialogIdList []int64
 	)
 
-	err := d.CachedConn.QueryRow(
+	// Leased: msg and pinning change the lists in box transactions and
+	// delete the keys after the commit (dialog.UpsertCacheKeys,
+	// DeleteCacheKeys); a load that read a list before the commit must not
+	// put it into the cache after that deletion.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		&dialogIdList,
 		dialog.GetPinnedDialogIdListCacheKey(userId),
@@ -113,7 +117,11 @@ func (d *Dao) GetNotPinnedDialogIdList(ctx context.Context, userId int64) ([]int
 		dialogIdList []int64
 	)
 
-	err := d.CachedConn.QueryRow(
+	// Leased: msg and pinning change the lists in box transactions and
+	// delete the keys after the commit (dialog.UpsertCacheKeys,
+	// DeleteCacheKeys); a load that read a list before the commit must not
+	// put it into the cache after that deletion.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		&dialogIdList,
 		dialog.GetNotPinnedDialogIdListCacheKey(userId),
@@ -180,7 +188,11 @@ func (d *Dao) GetFolderPinnedDialogIdList(ctx context.Context, userId int64) ([]
 		dialogIdList []int64
 	)
 
-	err := d.CachedConn.QueryRow(
+	// Leased: msg and pinning change the lists in box transactions and
+	// delete the keys after the commit (dialog.UpsertCacheKeys,
+	// DeleteCacheKeys); a load that read a list before the commit must not
+	// put it into the cache after that deletion.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		&dialogIdList,
 		dialog.GetFolderPinnedDialogIdListCacheKey(userId),
@@ -247,7 +259,11 @@ func (d *Dao) GetFolderNotPinnedDialogIdList(ctx context.Context, userId int64) 
 		dialogIdList []int64
 	)
 
-	err := d.CachedConn.QueryRow(
+	// Leased: msg and pinning change the lists in box transactions and
+	// delete the keys after the commit (dialog.UpsertCacheKeys,
+	// DeleteCacheKeys); a load that read a list before the commit must not
+	// put it into the cache after that deletion.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		&dialogIdList,
 		dialog.GetFolderNotPinnedDialogIdListCacheKey(userId),

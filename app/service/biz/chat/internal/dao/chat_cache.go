@@ -52,7 +52,12 @@ func (d *Dao) getChatData(ctx context.Context, chatId int64) (*ChatCacheData, er
 		})
 	}
 
-	err := d.CachedConn.QueryRow(
+	// Leased: chat and msg change the chat in a box transaction and delete
+	// the key after the commit (RunBox; also Exec on migration and
+	// reactions). msg builds the chats of an inbox event from this read
+	// while the next change may be running (ADR 0021): a load that read the
+	// chat before a commit must not put it into the cache after the deletion.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		chatData,
 		d.GetChatCacheKey(chatId),
@@ -113,7 +118,9 @@ func (d *Dao) getChatParticipantListByIdList(ctx context.Context, chatId int64, 
 			var (
 				p *mtproto.ImmutableChatParticipant
 			)
-			err2 := d.CachedConn.QueryRow(
+			// Leased, as getChatData: the key is deleted after the commit
+			// of the box transaction that changed the participant.
+			err2 := d.CachedConn.QueryRowLeased(
 				ctx,
 				&p,
 				d.GetChatParticipantCacheKey(chatId, idx.id),

@@ -108,7 +108,7 @@ func TestChangePhoneRequiresCode(t *testing.T) {
 
 type fakeSender struct{ codes []string }
 
-func (f *fakeSender) Send(_ context.Context, _, code string) (logincode.SendReply, error) {
+func (f *fakeSender) Send(_ context.Context, _, code string, _ bool) (logincode.SendReply, error) {
 	f.codes = append(f.codes, code)
 	return logincode.SendReply{Result: logincode.SendSent}, nil
 }

@@ -120,8 +120,8 @@ func signInStopsAtPassword(ctx context.Context, t *testing.T, u *user, device st
 	o, err := c.Invoke(ctx, &mtproto.TLAuthSendCode{
 		Constructor: c.Constructor(mtproto.Predicate_auth_sendCode),
 		PhoneNumber: u.phone,
-		ApiId:       1,
-		ApiHash:     "e2e",
+		ApiId:       mtclient.TestAPIID,
+		ApiHash:     mtclient.TestAPIHash,
 		Settings:    &mtproto.CodeSettings{Constructor: c.Constructor(mtproto.Predicate_codeSettings)},
 	})
 	if err != nil {
@@ -320,8 +320,8 @@ func TestTwoFaQRLogin(t *testing.T) {
 	export := func() (mtproto.TLObject, error) {
 		return tv.Invoke(ctx, &mtproto.TLAuthExportLoginToken{
 			Constructor: tv.Constructor(mtproto.Predicate_auth_exportLoginToken),
-			ApiId:       1,
-			ApiHash:     "e2e",
+			ApiId:       mtclient.TestAPIID,
+			ApiHash:     mtclient.TestAPIHash,
 		})
 	}
 	o, err := export()

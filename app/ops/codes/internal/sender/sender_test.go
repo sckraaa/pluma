@@ -102,7 +102,8 @@ func stopWhenDone(t *testing.T, q *Queue) {
 }
 
 func submit(q *Queue, phone string) Result {
-	return q.Submit(context.Background(), phone, testCode, 5*time.Second)
+	r, _ := q.Submit(context.Background(), phone, testCode, 5*time.Second, false)
+	return r
 }
 
 func TestDeliversAndRemovesTheContact(t *testing.T) {
@@ -256,11 +257,11 @@ func TestFullQueueIsBusy(t *testing.T) {
 	q, _ := startQueue(t, f, l)
 
 	// One held by the account, one waiting in the queue, the third refused.
-	go q.Submit(context.Background(), testPhone, testCode, time.Minute)
+	go q.Submit(context.Background(), testPhone, testCode, time.Minute, false)
 	time.Sleep(20 * time.Millisecond)
-	go q.Submit(context.Background(), "79990000000", testCode, time.Minute)
+	go q.Submit(context.Background(), "79990000000", testCode, time.Minute, false)
 	time.Sleep(20 * time.Millisecond)
-	if r := q.Submit(context.Background(), "79990000001", testCode, time.Second); r != Busy {
+	if r, _ := q.Submit(context.Background(), "79990000001", testCode, time.Second, false); r != Busy {
 		t.Fatalf("result %s", r)
 	}
 }
@@ -269,7 +270,7 @@ func TestReturnsQueuedAndSendsLater(t *testing.T) {
 	f := newFake()
 	f.block = make(chan struct{})
 	q, _ := startQueue(t, f, testLimits())
-	if r := q.Submit(context.Background(), testPhone, testCode, 20*time.Millisecond); r != Queued {
+	if r, _ := q.Submit(context.Background(), testPhone, testCode, 20*time.Millisecond, false); r != Queued {
 		t.Fatalf("result %s", r)
 	}
 	close(f.block)
@@ -354,11 +355,11 @@ func TestOldRecipientsLeaveTheState(t *testing.T) {
 	}
 	now := time.Unix(1_000_000, 0)
 	q.now = func() time.Time { return now }
-	if r := q.reserve(testPhone); r != "" {
+	if r, _, _ := q.reserve(testPhone, false); r != "" {
 		t.Fatalf("first: %s", r)
 	}
 	now = now.Add(25 * time.Hour)
-	if r := q.reserve("79991234568"); r != "" {
+	if r, _, _ := q.reserve("79991234568", false); r != "" {
 		t.Fatalf("second: %s", r)
 	}
 	if _, kept := q.st.Recipients[q.recipientKey(testPhone)]; kept || len(q.st.Recipients) != 1 {
@@ -386,4 +387,146 @@ func waitFor(t *testing.T, cond func() bool) {
 		time.Sleep(2 * time.Millisecond)
 	}
 	t.Fatal("condition not reached")
+}
+
+// clockQueue opens the queue at path with a clock the test moves, and runs
+// it until the test ends.
+func clockQueue(t *testing.T, f Messenger, l Limits, path string, clock *atomic.Int64) *Queue {
+	t.Helper()
+	q, err := Open(f, l, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	q.now = func() time.Time { return time.Unix(clock.Load(), 0) }
+	stopWhenDone(t, q)
+	return q
+}
+
+func (f *fakeMessenger) setResult(r Result) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.result = Delivery{Result: r}
+}
+
+func (f *fakeMessenger) delivered() int {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return len(f.deliveries)
+}
+
+// send submits a code and returns its result, "remembered" for a
+// NoTelegram of the memory.
+func send(q *Queue, phone string, resend bool) Result {
+	r, remembered := q.Submit(context.Background(), phone, testCode, 5*time.Second, resend)
+	if remembered {
+		if r != NoTelegram {
+			panic("remembered " + r)
+		}
+		return "remembered"
+	}
+	return r
+}
+
+// A phone Telegram did not find is answered NoTelegram without a search for
+// a day, also after a restart (task 124); the person's "Send again" searches
+// again, at most once per NoTelegramRecheck; a phone Telegram finds is
+// forgotten at once. Neither the phone nor the code is in the state file.
+func TestRemembersPhonesTelegramDidNotFind(t *testing.T) {
+	l := testLimits()
+	l.PerRecipientHour = 10 // the searches here, not the recipient limit
+	f := newFake()
+	f.setResult(NoTelegram)
+	var clock atomic.Int64
+	clock.Store(1_800_000_000)
+	path := filepath.Join(t.TempDir(), "state.json")
+	q := clockQueue(t, f, l, path, &clock)
+
+	if r := send(q, testPhone, false); r != NoTelegram || f.delivered() != 1 {
+		t.Fatalf("the first search: %s, %d searches", r, f.delivered())
+	}
+	if r := send(q, testPhone, false); r != "remembered" || f.delivered() != 1 {
+		t.Fatalf("a new request: %s, %d searches, want none", r, f.delivered())
+	}
+	if r := send(q, testPhone, true); r != "remembered" || f.delivered() != 1 {
+		t.Fatalf("\"Send again\" at once: %s, %d searches, want none", r, f.delivered())
+	}
+	if r := send(q, "79990000000", false); r != NoTelegram || f.delivered() != 2 {
+		t.Fatalf("another phone: %s, %d searches", r, f.delivered())
+	}
+	if q.State().NoTelegramPhones != 2 {
+		t.Fatalf("state %+v", q.State())
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(data), testPhone) || strings.Contains(string(data), testCode) {
+		t.Fatalf("the state file leaks: %s", data)
+	}
+
+	// The memory is in the file.
+	reopened := clockQueue(t, f, l, path, &clock)
+	if r := send(reopened, testPhone, false); r != "remembered" || f.delivered() != 2 {
+		t.Fatalf("after a restart: %s, %d searches, want none", r, f.delivered())
+	}
+
+	// "Send again" once the recheck time passed searches; Telegram still
+	// does not find the phone, and the next one waits again.
+	clock.Add(int64(l.NoTelegramRecheck / time.Second))
+	if r := send(reopened, testPhone, true); r != NoTelegram || f.delivered() != 3 {
+		t.Fatalf("\"Send again\" after %s: %s, %d searches", l.NoTelegramRecheck, r, f.delivered())
+	}
+	clock.Add(int64(l.NoTelegramRecheck/time.Second) - 1)
+	if r := send(reopened, testPhone, true); r != "remembered" || f.delivered() != 3 {
+		t.Fatalf("\"Send again\" within %s of a search: %s, %d searches", l.NoTelegramRecheck, r, f.delivered())
+	}
+
+	// The person let Telegram find them: the code goes, the phone is
+	// forgotten, and a new request searches.
+	clock.Add(1)
+	f.setResult(Sent)
+	if r := send(reopened, testPhone, true); r != Sent || f.delivered() != 4 {
+		t.Fatalf("found: %s, %d searches", r, f.delivered())
+	}
+	if r := send(reopened, testPhone, false); r != Sent || f.delivered() != 5 {
+		t.Fatalf("a new request of a found phone: %s, %d searches", r, f.delivered())
+	}
+
+	// The other phone is forgotten after a day without an answer.
+	clock.Add(int64(l.NoTelegramMemory / time.Second))
+	if r := send(reopened, "79990000000", false); r != Sent || f.delivered() != 6 {
+		t.Fatalf("a day later: %s, %d searches", r, f.delivered())
+	}
+	if n := reopened.State().NoTelegramPhones; n != 0 {
+		t.Fatalf("%d phones remembered", n)
+	}
+}
+
+// "Send again" of a remembered phone stays within the per-recipient limits;
+// a refused one does not count as a search, and an account that refuses the
+// message has been found.
+func TestResendOfARememberedPhoneKeepsTheLimits(t *testing.T) {
+	l := testLimits()
+	l.PerRecipientHour = 1
+	f := newFake()
+	f.setResult(NoTelegram)
+	var clock atomic.Int64
+	clock.Store(1_800_000_000)
+	q := clockQueue(t, f, l, filepath.Join(t.TempDir(), "state.json"), &clock)
+
+	if r := send(q, testPhone, false); r != NoTelegram || f.delivered() != 1 {
+		t.Fatalf("the first search: %s", r)
+	}
+	clock.Add(int64(l.NoTelegramRecheck / time.Second))
+	if r := send(q, testPhone, true); r != RecipientLimited || f.delivered() != 1 {
+		t.Fatalf("over the recipient limit: %s, %d searches", r, f.delivered())
+	}
+	clock.Add(3600)
+	f.setResult(Undeliverable)
+	if r := send(q, testPhone, true); r != Undeliverable || f.delivered() != 2 {
+		t.Fatalf("an hour later: %s, %d searches", r, f.delivered())
+	}
+	if n := q.State().NoTelegramPhones; n != 0 {
+		t.Fatalf("%d phones remembered after Telegram found the phone", n)
+	}
 }

@@ -188,8 +188,8 @@ func standTarget(t *testing.T) *target {
 	}
 	tg := &target{
 		name:    "stand",
-		cfg:     mtclient.Config{Addr: addr, PublicKey: key, DC: 2, APIID: 1, DeviceModel: "Pluma conformance", AppVersion: "1.0"},
-		apiHash: "conformance",
+		cfg:     mtclient.Config{Addr: addr, PublicKey: key, DC: 2, APIID: mtclient.TestAPIID, DeviceModel: "Pluma conformance", AppVersion: "1.0"},
+		apiHash: mtclient.TestAPIHash,
 		// Numbers reserved for fiction in the North American plan, as in
 		// test/e2e, in another area code than its numbers: the packages run
 		// at once, and each number has its own login limits.

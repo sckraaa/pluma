@@ -47,15 +47,17 @@ type releaseRow struct {
 	CanNotSkip bool          `json:"can_not_skip"`
 	CreatedAt  int64         `json:"created_at"`
 	Withdrawn  bool          `json:"withdrawn"`
+	Superseded bool          `json:"superseded,omitempty"` // Pluma Desktop's on macOS (task 122)
 	Files      []releaseFile `json:"files"`
 }
 
 // platformReleases are the builds of a platform, the newest first, with the
 // one the site and the apps offer now.
 type platformReleases struct {
-	Platform string       `json:"platform"`
-	Current  int32        `json:"current"` // the build, 0 for none
-	Builds   []releaseRow `json:"builds"`
+	Platform          string       `json:"platform"`
+	Current           int32        `json:"current"`                      // the build, 0 for none
+	CurrentSuperseded bool         `json:"current_superseded,omitempty"` // the current build is a superseded one
+	Builds            []releaseRow `json:"builds"`
 }
 
 // releasesClient calls the admin endpoints of the releases service over the

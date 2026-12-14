@@ -132,7 +132,7 @@ func (m *AuthLogic) DoAuthSendCode(ctx context.Context,
 		return nil, err
 	}
 	if !toApp {
-		m.tryTelegram(ctx, codeData, clientIp)
+		m.tryTelegram(ctx, codeData, clientIp, false)
 	}
 	if err = m.store.PutCachePhoneCode(ctx, authKeyId, phoneNumber, codeData); err != nil {
 		m.Codes.Cancel(ctx, phoneNumber, codeData.PhoneCodeHash)
@@ -153,19 +153,30 @@ const maxTelegramAttempts = 4
 // tryTelegram offers the code of the request to the person's Telegram and
 // sets what the apps show: "Check Telegram" (FragmentSms) if the sender took
 // it, else the screen of a code that did not reach Telegram (Sms), with
-// "Send again" while another attempt is possible.
-func (m *AuthLogic) tryTelegram(ctx context.Context, codeData *model.PhoneCodeTransaction, clientIp string) {
+// "Send again" while another attempt is possible. resend is that "Send
+// again": the sender searches Telegram for the phone again even if it
+// remembers that Telegram did not find it (task 124). remembered reports
+// that the sender answered from that memory, without a search.
+func (m *AuthLogic) tryTelegram(ctx context.Context, codeData *model.PhoneCodeTransaction, clientIp string, resend bool) (remembered bool) {
 	if m.Codes.TelegramAvailable(codeData.PhoneNumber) {
-		codeData.TelegramAttempts++
-		if account, ok := m.Codes.DeliverByTelegram(ctx, codeData.PhoneNumber, codeData.PhoneCodeHash, clientIp); ok {
+		d := m.Codes.DeliverByTelegram(ctx, codeData.PhoneNumber, codeData.PhoneCodeHash, clientIp, resend)
+		// An answer of the sender's memory searched nothing: "Send again"
+		// pressed before the sender would search again keeps the attempts
+		// of the request for when it will.
+		if !d.Remembered {
+			codeData.TelegramAttempts++
+		}
+		if d.Sent {
 			codeData.SentCodeType = model.SentCodeTypeFragmentSms
-			codeData.TelegramAccount = account
+			codeData.TelegramAccount = d.Account
 			// "Didn't get the code?" leads to the screen below.
 			codeData.NextCodeType = model.CodeTypeSms
-			return
+			return false
 		}
+		remembered = d.Remembered
 	}
 	m.toFallback(codeData)
+	return remembered
 }
 
 // toFallback sets the screen of a code that did not reach Telegram: the
@@ -194,8 +205,9 @@ func (m *AuthLogic) toFallback(codeData *model.PhoneCodeTransaction) {
 //     find them by number) to a new delivery through Telegram.
 //
 // The phone must have passed Codes.CheckPhone. A delivery counts under the
-// code request limits (Codes.ReserveSend) before it is made; a move of the
-// screen does not.
+// code request limits (Codes.ReserveSend, with the stricter ones of a phone
+// without an account) before it is made; a move of the screen, or an answer
+// of the sender's memory that searched nothing (Codes.RefundSend), does not.
 func (m *AuthLogic) DoAuthReSendCode(ctx context.Context,
 	authKeyId int64,
 	phoneNumber, phoneCodeHash, clientIp string) (*model.PhoneCodeTransaction, error) {
@@ -215,10 +227,17 @@ func (m *AuthLogic) DoAuthReSendCode(ctx context.Context,
 	case codeData.SentCodeType == model.SentCodeTypeFragmentSms:
 		m.toFallback(codeData)
 	case m.Codes.TelegramAvailable(phoneNumber):
-		if err = m.Codes.ReserveSend(ctx, phoneNumber, authKeyId, clientIp); err != nil {
+		if err = m.Codes.ReserveSend(ctx, phoneNumber, authKeyId, clientIp, codeData.PhoneNumberRegistered); err != nil {
 			return nil, err
 		}
-		m.tryTelegram(ctx, codeData, clientIp)
+		// From the screen of a code that did not reach Telegram it is the
+		// person's "Send again"; from a code in the app, the first try of
+		// Telegram for this request.
+		if m.tryTelegram(ctx, codeData, clientIp, codeData.SentCodeType == model.SentCodeTypeSms) {
+			// Nothing was searched or sent: the presses before the sender
+			// searches again spend no code request limits either.
+			m.Codes.RefundSend(ctx, phoneNumber, authKeyId, clientIp, codeData.PhoneNumberRegistered)
+		}
 	default:
 		// No way through Telegram: the administrator's screen.
 		m.toFallback(codeData)

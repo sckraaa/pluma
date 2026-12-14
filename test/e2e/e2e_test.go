@@ -299,8 +299,8 @@ func loginWith(ctx context.Context, t *testing.T, phone, firstName string, cfg m
 	sendCode := &mtproto.TLAuthSendCode{
 		Constructor: c.Constructor(mtproto.Predicate_auth_sendCode),
 		PhoneNumber: phone,
-		ApiId:       1,
-		ApiHash:     "e2e",
+		ApiId:       mtclient.TestAPIID,
+		ApiHash:     mtclient.TestAPIHash,
 		Settings: &mtproto.CodeSettings{
 			Constructor: c.Constructor(mtproto.Predicate_codeSettings),
 		},

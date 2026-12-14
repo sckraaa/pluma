@@ -66,6 +66,22 @@ func codesWritten(t *testing.T, phone string) []string {
 	return codes
 }
 
+// codesResends are the resend flags of every code bff gave fakecodes for
+// phone, oldest first: true for the person's "Send again" (task 124).
+func codesResends(t *testing.T, phone string) []bool {
+	t.Helper()
+	resp, err := http.Get("http://" + fakeCodesAddr + "/e2e/resends?phone=" + url.QueryEscape(senderPhone(phone)))
+	if err != nil {
+		t.Fatalf("fakecodes: %v", err)
+	}
+	defer resp.Body.Close()
+	var resends []bool
+	if err := json.NewDecoder(resp.Body).Decode(&resends); err != nil {
+		t.Fatalf("fakecodes: %v", err)
+	}
+	return resends
+}
+
 func sentCodeOf(t *testing.T, o mtproto.TLObject, err error, step string) *mtproto.TLAuthSentCode {
 	t.Helper()
 	if err != nil {
@@ -103,8 +119,8 @@ func TestLoginCodeThroughTelegram(t *testing.T) {
 	sendCode := &mtproto.TLAuthSendCode{
 		Constructor: c.Constructor(mtproto.Predicate_auth_sendCode),
 		PhoneNumber: phone,
-		ApiId:       1,
-		ApiHash:     "e2e",
+		ApiId:       mtclient.TestAPIID,
+		ApiHash:     mtclient.TestAPIHash,
 		Settings:    &mtproto.CodeSettings{Constructor: c.Constructor(mtproto.Predicate_codeSettings)},
 	}
 	o, err := c.Invoke(ctx, sendCode)
@@ -163,6 +179,12 @@ func TestLoginCodeThroughTelegram(t *testing.T) {
 	if n := len(codesWritten(t, phone)); n != 2 {
 		t.Fatalf("the account wrote %d codes", n)
 	}
+	// auth.sendCode is a first delivery, which the sender may answer from
+	// its memory of phones Telegram did not find; both "Send again" ask it
+	// to search Telegram anew.
+	if got := fmt.Sprint(codesResends(t, phone)); got != "[false true true]" {
+		t.Fatalf("resend flags %s, want [false true true]", got)
+	}
 
 	o, err = c.Invoke(ctx, &mtproto.TLAuthSignIn{
 		Constructor:          c.Constructor(mtproto.Predicate_auth_signIn),
@@ -208,8 +230,8 @@ func TestLoginCodeResendFromApp(t *testing.T) {
 		o, err := c.Invoke(ctx, &mtproto.TLAuthSendCode{
 			Constructor: c.Constructor(mtproto.Predicate_auth_sendCode),
 			PhoneNumber: phone,
-			ApiId:       1,
-			ApiHash:     "e2e",
+			ApiId:       mtclient.TestAPIID,
+			ApiHash:     mtclient.TestAPIHash,
 			Settings:    &mtproto.CodeSettings{Constructor: c.Constructor(mtproto.Predicate_codeSettings)},
 		})
 		sent := sentCodeOf(t, o, err, fmt.Sprintf("round %d: auth.sendCode", round))

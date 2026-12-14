@@ -34,9 +34,14 @@ const (
 // AuthExportLoginToken
 // auth.exportLoginToken#b7e085fe api_id:int api_hash:string except_ids:Vector<long> = auth.LoginToken;
 func (c *QrCodeCore) AuthExportLoginToken(in *mtproto.TLAuthExportLoginToken) (*mtproto.Auth_LoginToken, error) {
-	// TODO:
-	// 1. check api_id, api_hash
-	// 2. check except_ids
+	// Only the apps of the server log in (task 124): another pair is
+	// API_ID_INVALID, as core.telegram.org/method/auth.exportLoginToken
+	// lists it.
+	if err := c.svcCtx.ApiApps.Check(in.ApiId, in.ApiHash); err != nil {
+		c.Logger.Infof("auth.exportLoginToken - unknown app, api_id %d", in.ApiId)
+		return nil, err
+	}
+	// TODO: check except_ids
 
 	qrCode, err := c.svcCtx.Dao.GetCacheQRLoginCode(c.ctx, c.MD.PermAuthKeyId)
 	if err != nil {

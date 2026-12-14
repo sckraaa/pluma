@@ -70,8 +70,16 @@ func TestValidVersion(t *testing.T) {
 		{Android, "12.9.1.5-x", false},
 		{IOS, "12.9.2", true},
 		{IOS, "12.9.2.1", false},
+		{MacOS, "13.4.0.00012", true},
+		{MacOS, "13.4.00012", true},
 		{MacOS, "7.0.9.00057", true},
+		{MacOS, "13.4.0.12", false},
+		{MacOS, "13.4.0.000012", false},
+		{MacOS, "13.4.0.1.00012", false},
+		{MacOS, "13.4.0.00012-beta", false},
+		{MacOS, "13.4.0.0001x", false},
 		{MacOS, "7000066", false},
+		{Windows, "7.0.9.57", true},
 		{Windows, "0", false},
 		{Linux, "7.0.9", false},
 		{"web", "1", false},
@@ -161,5 +169,61 @@ func TestUpdaterLinks(t *testing.T) {
 	universal := UpdaterLinks([]*Release{{Platform: MacOS, Version: "7.0.9.00057", Build: 57, Files: []File{{Name: "tmacupd57", Kind: KindUpdate}}}})
 	if universal["armac"].Name != "tmacupd57" || universal["mac"].Name != "tmacupd57" {
 		t.Errorf("universal %+v", universal)
+	}
+}
+
+// TestMacOSBuildOf: the version of a macOS release ends with its build in
+// five digits (task 122).
+func TestMacOSBuildOf(t *testing.T) {
+	for _, c := range []struct {
+		version string
+		build   int32
+		ok      bool
+	}{
+		{"13.4.0.00012", 12, true},
+		{"13.4.00012", 12, true},
+		{"13.4.0.99999", 99999, true},
+		{"13.4.0.00012", 13, false},
+		{"13.4.0.00012", 0, false},
+		{"13.4.0.12", 12, false},
+		{"13.4.0.100000", 100000, false},
+	} {
+		if got := MacOSBuildOf(c.version, c.build); got != c.ok {
+			t.Errorf("MacOSBuildOf(%q, %d) = %v", c.version, c.build, got)
+		}
+	}
+}
+
+// TestFilesVersion: the files of Pluma Desktop's superseded macOS releases
+// stay served under their versions; other platforms take their valid
+// versions alone.
+func TestFilesVersion(t *testing.T) {
+	for _, c := range []struct {
+		platform, version string
+		ok                bool
+	}{
+		{MacOS, "13.4.0.00012", true},
+		{MacOS, "7.0.9.57", true},
+		{MacOS, "../x", false},
+		{Linux, "7.0.9.57", true},
+		{IOS, "7.0.9.57", false},
+		{Android, "13.4.00012", false},
+	} {
+		if got := FilesVersion(c.platform, c.version); got != c.ok {
+			t.Errorf("FilesVersion(%q, %q) = %v", c.platform, c.version, got)
+		}
+	}
+}
+
+func TestReleaseFile(t *testing.T) {
+	r := &Release{Files: []File{{Name: "Pluma.dmg", Kind: KindInstaller}, {Name: "Pluma.zip", Kind: KindUpdate}, {Name: FeedName, Kind: KindFeed}}}
+	if f := r.File(KindFeed); f == nil || f.Name != FeedName {
+		t.Errorf("feed: %+v", f)
+	}
+	if f := r.Installer(""); f == nil || f.Name != "Pluma.dmg" {
+		t.Errorf("installer: %+v", f)
+	}
+	if f := (&Release{}).File(KindFeed); f != nil {
+		t.Errorf("no feed: %+v", f)
 	}
 }

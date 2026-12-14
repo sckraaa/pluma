@@ -126,6 +126,14 @@ func (s *Service) ChannelsJoinChannel7F6A1E22(ctx context.Context, request *mtpr
 	return c.ChannelsJoinChannel7F6A1E22(request)
 }
 
+// ChannelsJoinChannel
+// channels.joinChannel#416cb50c
+func (s *Service) ChannelsJoinChannel(ctx context.Context, request *mtproto.TLChannelsJoinChannel) (*mtproto.Messages_ChatInviteJoinResult, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("channels.joinChannel - metadata: {%s}", c.MD)
+	return c.ChannelsJoinChannel(request)
+}
+
 // ChannelsLeaveChannel
 // channels.leaveChannel#f836aa95
 func (s *Service) ChannelsLeaveChannel(ctx context.Context, request *mtproto.TLChannelsLeaveChannel) (*mtproto.Updates, error) {

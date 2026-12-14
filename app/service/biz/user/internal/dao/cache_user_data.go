@@ -391,7 +391,9 @@ func (d *Dao) GetUserIdByPhone(ctx context.Context, phone string) (int64, error)
 		id int64
 	)
 
-	err := d.CachedConn.QueryRow(
+	// Leased: a change of the phone deletes the key after its statement; a
+	// load that read the old owner before it must not fill the key.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		&id,
 		genCachePhoneUserKey(phone),

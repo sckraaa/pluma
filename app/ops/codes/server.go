@@ -40,7 +40,7 @@ var (
 
 // submitter is the queue, as the handler uses it.
 type submitter interface {
-	Submit(ctx context.Context, phone, code string, wait time.Duration) sender.Result
+	Submit(ctx context.Context, phone, code string, wait time.Duration, resend bool) (sender.Result, bool)
 	State() sender.State
 	Account() string
 }
@@ -49,6 +49,10 @@ type sendRequest struct {
 	Phone  string `json:"phone"` // digits, as users.phone
 	Code   string `json:"code"`
 	WaitMs int64  `json:"wait_ms"`
+	// Resend is the person's "Send again" on the screen of a code that did
+	// not reach Telegram: a phone Telegram did not find is searched again
+	// (sender.Queue.Submit). bff sends it from task 124 on.
+	Resend bool `json:"resend,omitempty"`
 }
 
 type sendResponse struct {
@@ -56,6 +60,10 @@ type sendResponse struct {
 	// Account is the username of the account that writes the code, given
 	// with a code on its way: the app's login screen opens the chat with it.
 	Account string `json:"account,omitempty"`
+	// Remembered is set with a no_telegram answered from the memory of
+	// phones Telegram did not find, without a search (task 124): bff does
+	// not count it as an attempt of the person's login request.
+	Remembered bool `json:"remembered,omitempty"`
 }
 
 // newHandler is the internal API. /v1/* needs the bearer token, the rest
@@ -96,7 +104,8 @@ func newHandler(q submitter, token string) http.Handler {
 		if wait < 0 || wait > maxWait {
 			wait = maxWait
 		}
-		resp := sendResponse{Result: q.Submit(r.Context(), req.Phone, req.Code, wait)}
+		var resp sendResponse
+		resp.Result, resp.Remembered = q.Submit(r.Context(), req.Phone, req.Code, wait, req.Resend)
 		if resp.Result == sender.Sent || resp.Result == sender.Queued {
 			resp.Account = q.Account()
 		}

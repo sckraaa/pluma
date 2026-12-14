@@ -16,11 +16,13 @@
 package server
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/xml"
 	"errors"
 	"fmt"
 	"io"
@@ -58,6 +60,8 @@ import (
 //   - GET /dl/desktop/current4: the update packages of the desktop app for
 //     its updater, which asks <autoupdate_url_prefix>/current4 (ADR 0035);
 //     GET /dl/desktop/<platform>/<version>/<name> is a package.
+//   - GET /dl/macos/versions.xml: the Sparkle feed of the current release
+//     of the native macOS app (task 122), which its CI made and signed.
 //
 // The files are written once, fully and synced, before the row that makes
 // them the current release: a client never sees a release whose files are
@@ -107,6 +111,7 @@ func (h *Handler) Routes() http.Handler {
 	mux.HandleFunc("GET /dl/{platform}/latest/{arch}", h.latest)
 	mux.HandleFunc("GET /dl/{platform}/{version}/{name}", h.file)
 	mux.HandleFunc("GET /dl/desktop/current4", h.desktopCurrent)
+	mux.HandleFunc("GET /dl/macos/versions.xml", h.macosFeed)
 	mux.HandleFunc("GET /dl/desktop/{platform}/{version}/{name}", h.file)
 	// The panel's routes: not under /dl/, Caddy does not proxy them.
 	mux.HandleFunc("GET /internal/releases", h.adminList)
@@ -117,9 +122,9 @@ func (h *Handler) Routes() http.Handler {
 
 // upload takes a release: the form fields platform, version, build,
 // notes_en, notes_ru, can_not_skip ("1" makes it mandatory, see
-// canNotSkip) and the files, each a part named installer or update, with
-// ".<arch>" for a desktop file of one processor (installer.arm64), and its
-// file name.
+// canNotSkip) and the files, each a part named installer, update or feed,
+// with ".<arch>" for a desktop file of one processor (installer.arm64), and
+// its file name.
 func (h *Handler) upload(w http.ResponseWriter, r *http.Request) {
 	auth := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
 	if subtle.ConstantTimeCompare([]byte(auth), []byte(h.Token)) != 1 {
@@ -151,7 +156,7 @@ func (h *Handler) upload(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		kind, arch, _ := strings.Cut(p.FormName(), ".")
-		if kind != appreleases.KindInstaller && kind != appreleases.KindUpdate {
+		if kind != appreleases.KindInstaller && kind != appreleases.KindUpdate && kind != appreleases.KindFeed {
 			v, err := io.ReadAll(io.LimitReader(p, 64<<10))
 			if err != nil {
 				http.Error(w, "bad form: "+err.Error(), http.StatusBadRequest)
@@ -196,6 +201,12 @@ func (h *Handler) upload(w http.ResponseWriter, r *http.Request) {
 	if err = checkFiles(rel); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
+	}
+	if rel.Platform == appreleases.MacOS {
+		if err = checkFeed(rel, work); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 	}
 	// One release is published at a time: the check that it may be
 	// published (released), the APK's document, its files' directory and
@@ -252,7 +263,7 @@ func canNotSkip(platform, v string) (bool, error) {
 		return false, nil
 	case "1":
 		if !appreleases.CanBeMandatory(platform) {
-			return false, errors.New(platform + ": the desktop app has no mandatory updates; only android and ios do")
+			return false, errors.New(platform + ": the desktop and macOS apps have no mandatory updates; only android and ios do")
 		}
 		return true, nil
 	}
@@ -260,8 +271,9 @@ func canNotSkip(platform, v string) (bool, error) {
 }
 
 // checkFiles checks the files of a release: Android one APK; iOS none (the
-// IPA goes to the install service); desktop at least one installer, one
-// installer and one update package per processor.
+// IPA goes to the install service); macOS the files of checkMacOSFiles;
+// Windows and Linux at least one installer, one installer and one update
+// package per processor. A feed is macOS's alone.
 func checkFiles(rel *appreleases.Release) error {
 	seen := map[string]bool{}
 	for _, f := range rel.Files {
@@ -284,15 +296,144 @@ func checkFiles(rel *appreleases.Release) error {
 		if len(rel.Files) != 0 {
 			return errors.New("ios: no files; the IPA goes to the install service")
 		}
+	case appreleases.MacOS:
+		return checkMacOSFiles(rel)
 	default:
 		if rel.Installer("") == nil {
 			return errors.New(rel.Platform + ": no installer")
 		}
 		for _, f := range rel.Files {
+			if f.Kind == appreleases.KindFeed {
+				return fmt.Errorf("%s: a feed is for macos only", rel.Platform)
+			}
 			if _, ok := appreleases.UpdaterKeys(rel.Platform, rel.Build, f.Name); f.Kind == appreleases.KindUpdate && !ok {
 				return fmt.Errorf("%s: %s is not an update package of %s build %d", rel.Platform, f.Name, rel.Platform, rel.Build)
 			}
 		}
+	}
+	return nil
+}
+
+// macosArchive is the name of the Sparkle archive of a macOS release, which
+// its feed links.
+func macosArchive(version string) string { return "Pluma-" + version + ".zip" }
+
+// checkMacOSFiles checks a release of the native macOS app (task 122): its
+// version ends with its build in five digits, and its files are the DMG the
+// site offers (installer), the Sparkle archive Pluma-<version>.zip (update)
+// and the feed versions.xml (feed), in any order; the installer and the
+// archive are universal or of no processor. Pluma Desktop's form, a
+// package of tdesktop's updater, is refused: the platform is the native
+// app's now.
+func checkMacOSFiles(rel *appreleases.Release) error {
+	if !appreleases.MacOSBuildOf(rel.Version, rel.Build) {
+		return fmt.Errorf("macos: version %s is not of build %d: <CFBundleShortVersionString>.<build in five digits>", rel.Version, rel.Build)
+	}
+	var installers, updates, feeds int
+	for _, f := range rel.Files {
+		switch f.Kind {
+		case appreleases.KindInstaller:
+			installers++
+			if !strings.HasSuffix(f.Name, ".dmg") {
+				return fmt.Errorf("macos: the installer %s is not a .dmg", f.Name)
+			}
+		case appreleases.KindUpdate:
+			updates++
+			// The app is universal: its CI names the archive's part
+			// update.universal, like Pluma Desktop's (ci/publish.sh of
+			// pluma-macos).
+			if f.Name != macosArchive(rel.Version) || f.Arch != "" && f.Arch != "universal" {
+				return fmt.Errorf("macos: the update is %s, universal, not %s (%q)", macosArchive(rel.Version), f.Name, f.Arch)
+			}
+		case appreleases.KindFeed:
+			feeds++
+			if f.Name != appreleases.FeedName || f.Arch != "" {
+				return fmt.Errorf("macos: the feed is %s, for every processor, not %s (%q)", appreleases.FeedName, f.Name, f.Arch)
+			}
+		}
+	}
+	if installers != 1 || updates != 1 || feeds != 1 {
+		return fmt.Errorf("macos: one installer (.dmg), the update %s and the feed %s", macosArchive(rel.Version), appreleases.FeedName)
+	}
+	return nil
+}
+
+// maxFeed bounds the feed of a macOS release: an appcast of one item. The
+// app takes a feed of up to 8 MiB (SignedUpdateFeed.content,
+// AppUpdateViewController.swift of telegram-macos 098396da).
+const maxFeed = 1 << 20
+
+// appcast is what checkFeed reads of a Sparkle feed, whose elements and
+// attributes are in Sparkle's namespace. Sparkle takes the
+// version both as an element of the item and as an attribute of the
+// enclosure; the app reads the enclosure's attributes
+// (AppUpdateViewController.swift of telegram-macos 098396da, 442, 854).
+type appcast struct {
+	XMLName xml.Name `xml:"rss"`
+	Items   []struct {
+		Version   string `xml:"http://www.andymatuschak.org/xml-namespaces/sparkle version"`
+		Enclosure *struct {
+			URL         string `xml:"url,attr"`
+			Length      string `xml:"length,attr"`
+			Version     string `xml:"http://www.andymatuschak.org/xml-namespaces/sparkle version,attr"`
+			EdSignature string `xml:"http://www.andymatuschak.org/xml-namespaces/sparkle edSignature,attr"`
+		} `xml:"enclosure"`
+	} `xml:"channel>item"`
+}
+
+// feedTrailer starts the signature the app requires at the end of the feed:
+// "<!-- sparkle-signatures:\nedSignature: <base64>\nlength: <bytes before
+// the trailer>\n-->\n" (SignedUpdateFeed.content, AppUpdateViewController.swift
+// of telegram-macos 098396da, 263-277), what Sparkle's sign_update writes.
+var feedTrailer = []byte("<!-- sparkle-signatures:\n")
+
+// checkFeed checks the feed of a macOS release saved in work against the
+// release, so that the feed the service will serve offers this release:
+// the signature trailer the app requires, one item, its enclosure the
+// release's archive at /dl/macos/<version>/ of the size uploaded and signed,
+// and the CFBundleVersion "<upstream build>.<build>" of the release's build.
+// It cannot check the signatures: the service holds no key of the app.
+func checkFeed(rel *appreleases.Release, work string) error {
+	feed, archive := rel.File(appreleases.KindFeed), rel.File(appreleases.KindUpdate)
+	if feed.Size > maxFeed {
+		return fmt.Errorf("macos: the feed is %d bytes, more than %d", feed.Size, maxFeed)
+	}
+	data, err := os.ReadFile(filepath.Join(work, feed.Name))
+	if err != nil {
+		return err
+	}
+	at := bytes.LastIndex(data, feedTrailer)
+	if at < 0 {
+		return errors.New("macos: the feed has no signature trailer (sign_update)")
+	}
+	lines := strings.Split(string(data[at+len(feedTrailer):]), "\n")
+	if len(lines) != 4 || !strings.HasPrefix(lines[0], "edSignature: ") || lines[1] != "length: "+strconv.Itoa(at) || lines[2] != "-->" || lines[3] != "" {
+		return errors.New("macos: the signature trailer of the feed is not edSignature, the length of the feed before it, -->")
+	}
+	var a appcast
+	if err = xml.Unmarshal(data[:at], &a); err != nil {
+		return fmt.Errorf("macos: the feed: %w", err)
+	}
+	if len(a.Items) != 1 || a.Items[0].Enclosure == nil {
+		return fmt.Errorf("macos: the feed has %d items; one, with an enclosure", len(a.Items))
+	}
+	item, enc := a.Items[0], a.Items[0].Enclosure
+	u, err := url.Parse(enc.URL)
+	if want := "/dl/macos/" + rel.Version + "/" + archive.Name; err != nil || u.Scheme != "https" || u.Host == "" || u.Path != want || u.RawQuery != "" {
+		return fmt.Errorf("macos: the feed's enclosure is %q, not https://<site>%s", enc.URL, want)
+	}
+	if enc.Length != strconv.FormatInt(archive.Size, 10) {
+		return fmt.Errorf("macos: the feed's enclosure is %q bytes, the archive %d", enc.Length, archive.Size)
+	}
+	if enc.EdSignature == "" {
+		return errors.New("macos: the feed's enclosure has no sparkle:edSignature")
+	}
+	version := item.Version
+	if version == "" {
+		version = enc.Version
+	}
+	if _, build, ok := strings.Cut(version, "."); !ok || build != strconv.Itoa(int(rel.Build)) {
+		return fmt.Errorf("macos: the feed's sparkle:version is %q, not <upstream build>.%d", version, rel.Build)
 	}
 	return nil
 }
@@ -569,6 +710,40 @@ func (h *Handler) desktopCurrent(w http.ResponseWriter, r *http.Request) {
 	_ = json.NewEncoder(w).Encode(out)
 }
 
+// macosFeed serves the Sparkle feed of the current macOS release, the
+// address the app's SUFeedURL names (ci/area_identity.py of pluma-macos):
+// byte for byte as CI signed it. It is never cached unchecked, so a new
+// release, or a withdrawal, is seen at the app's next check; 404 while the
+// current release has none (Pluma Desktop's, before the native app's
+// first).
+func (h *Handler) macosFeed(w http.ResponseWriter, r *http.Request) {
+	rel, err := appreleases.Current(r.Context(), h.DB, appreleases.MacOS)
+	if err != nil {
+		h.internal(w, err)
+		return
+	}
+	var feed *appreleases.File
+	if rel != nil {
+		feed = rel.File(appreleases.KindFeed)
+	}
+	if feed == nil {
+		http.NotFound(w, r)
+		return
+	}
+	f, err := os.Open(filepath.Join(h.DataDir, "files", rel.Platform, rel.Version, feed.Name))
+	if err != nil {
+		h.internal(w, err)
+		return
+	}
+	defer f.Close()
+	w.Header().Set("Content-Type", "application/xml")
+	w.Header().Set("Cache-Control", "no-cache")
+	// Revalidated by the feed's hash, not its time: a withdrawal brings back
+	// an older release's feed, older than the one a cache holds.
+	w.Header().Set("ETag", `"`+feed.SHA256+`"`)
+	http.ServeContent(w, r, feed.Name, time.Time{}, f)
+}
+
 // latest redirects to the current installer of the platform (for arch).
 // Asked on the site's own name, the link is the file on the CDN in front
 // of /dl/ when there is one (task 115): the buttons of the site keep
@@ -629,7 +804,7 @@ func stripPort(host string) string {
 // file serves a file of a release; a released file never changes.
 func (h *Handler) file(w http.ResponseWriter, r *http.Request) {
 	platform, version, name := r.PathValue("platform"), r.PathValue("version"), r.PathValue("name")
-	if !appreleases.Known(platform) || !appreleases.ValidVersion(platform, version) || !fileName.MatchString(name) {
+	if !appreleases.Known(platform) || !appreleases.FilesVersion(platform, version) || !fileName.MatchString(name) {
 		http.NotFound(w, r)
 		return
 	}
@@ -695,14 +870,16 @@ type adminRelease struct {
 	CanNotSkip bool               `json:"can_not_skip"`
 	CreatedAt  int64              `json:"created_at"`
 	Withdrawn  bool               `json:"withdrawn"`
+	Superseded bool               `json:"superseded,omitempty"` // Pluma Desktop's on macOS (appreleases.Release)
 	Files      []appreleases.File `json:"files"`
 }
 
 // adminPlatform is a platform's builds and its current one.
 type adminPlatform struct {
-	Platform string         `json:"platform"`
-	Current  int32          `json:"current"`
-	Builds   []adminRelease `json:"builds"`
+	Platform          string         `json:"platform"`
+	Current           int32          `json:"current"`
+	CurrentSuperseded bool           `json:"current_superseded,omitempty"` // the current build is a superseded one
+	Builds            []adminRelease `json:"builds"`
 }
 
 func (h *Handler) adminState(r *http.Request, platform string) (*adminPlatform, error) {
@@ -716,11 +893,11 @@ func (h *Handler) adminState(r *http.Request, platform string) (*adminPlatform, 
 	}
 	out := &adminPlatform{Platform: platform, Builds: make([]adminRelease, len(list))}
 	if cur != nil {
-		out.Current = cur.Build
+		out.Current, out.CurrentSuperseded = cur.Build, cur.Superseded
 	}
 	for i, l := range list {
 		out.Builds[i] = adminRelease{Version: l.Version, Build: l.Build, NotesRu: l.NotesRu, NotesEn: l.NotesEn,
-			CanNotSkip: l.CanNotSkip, CreatedAt: l.CreatedAt, Withdrawn: l.Withdrawn, Files: l.Files}
+			CanNotSkip: l.CanNotSkip, CreatedAt: l.CreatedAt, Withdrawn: l.Withdrawn, Superseded: l.Superseded, Files: l.Files}
 	}
 	return out, nil
 }

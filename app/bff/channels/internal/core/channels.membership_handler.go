@@ -47,6 +47,18 @@ func (c *ChannelsCore) ChannelsJoinChannel7F6A1E22(in *mtproto.TLChannelsJoinCha
 	return mtproto.MakeTLMessagesChatInviteJoinResultOk(&mtproto.Messages_ChatInviteJoinResult{Updates: r}).To_Messages_ChatInviteJoinResult(), nil
 }
 
+// ChannelsJoinChannel
+// channels.joinChannel#416cb50c flags:# for_news:flags.0?true channel:InputChannel = messages.ChatInviteJoinResult;
+//
+// The form of layer 235. for_news adds the channel to the News feed without
+// a chat: refused while there is no such feed, as a join would add the chat.
+func (c *ChannelsCore) ChannelsJoinChannel(in *mtproto.TLChannelsJoinChannel) (*mtproto.Messages_ChatInviteJoinResult, error) {
+	if in.GetForNews() {
+		return nil, mtproto.ErrAccessDenied
+	}
+	return c.ChannelsJoinChannel7F6A1E22(&mtproto.TLChannelsJoinChannel7F6A1E22{Channel: in.Channel})
+}
+
 func (c *ChannelsCore) join(in *mtproto.InputChannel) (*mtproto.Updates, error) {
 	mc, err := c.mutableChannel(in)
 	if err != nil {

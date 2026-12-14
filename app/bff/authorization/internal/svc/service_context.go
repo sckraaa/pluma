@@ -27,6 +27,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/bff/authorization/internal/logic"
 	"github.com/teamgram/teamgram-server/app/bff/authorization/newlogin"
 	"github.com/teamgram/teamgram-server/app/bff/authorization/plugin"
+	"github.com/teamgram/teamgram-server/pkg/apiapp"
 	"github.com/teamgram/teamgram-server/pkg/botkeys"
 	"github.com/teamgram/teamgram-server/pkg/botstore"
 	"github.com/teamgram/teamgram-server/pkg/logincode"
@@ -55,6 +56,8 @@ type ServiceContext struct {
 	NewLogin newlogin.Notifier
 	// Moderation answers whether a phone is banned (task 025).
 	Moderation PhoneBans
+	// ApiApps are the applications that may log in (task 124).
+	ApiApps *apiapp.List
 }
 
 // PhoneBans tells whether the account of a phone is banned (pkg/moderation).
@@ -69,6 +72,9 @@ func NewServiceContext(c config.Config, plugin plugin.AuthorizationPlugin) *Serv
 	// A key that is set but malformed stops bff: the operator meant the
 	// keys of bots to be stored.
 	botSealer, err := c.BotSecrets.Sealer()
+	logx.Must(err)
+	// No list of apps stops bff: everyone may log in only by ApiApps.AnyApp.
+	apps, err := apiapp.New(c.ApiApps)
 	logx.Must(err)
 	return &ServiceContext{
 		Config:      c,
@@ -85,5 +91,6 @@ func NewServiceContext(c config.Config, plugin plugin.AuthorizationPlugin) *Serv
 		Moderation: moderation.New(sqlx.NewMySQL(&c.Mysql)),
 		Bots:       botstore.New(sqlx.NewMySQL(&c.Mysql)),
 		BotKeys:    botkeys.NewStore(sqlx.NewMySQL(&c.Mysql), botSealer),
+		ApiApps:    apps,
 	}
 }

@@ -205,7 +205,7 @@ func TestAlbumsEncodeForBothLayers(t *testing.T) {
 	}}).To_Stories_Albums()
 	same := mtproto.MakeTLStoriesAlbumsNotModified(&mtproto.Stories_Albums{}).To_Stories_Albums()
 
-	for _, layer := range []int32{228, 233} {
+	for _, layer := range []int32{228, 233, 236} {
 		roundTrip := func(name string, object mtproto.TLObject, into interface {
 			Decode(*mtproto.DecodeBuf) error
 		}) {

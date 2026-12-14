@@ -39,7 +39,9 @@ func (c *DialogCore) DialogCreateDialogFilter(in *dialog.TLDialogCreateDialogFil
 		created             = false
 	)
 
-	c.svcCtx.Dao.CachedConn.QueryRow(
+	// Leased, as dialog.getDialogFilters: the readers of one key take it
+	// the same way.
+	err := c.svcCtx.Dao.CachedConn.QueryRowLeased(
 		c.ctx,
 		&dialogFilterExtList,
 		dialog.GetDialogFilterCacheKey(in.UserId),
@@ -75,6 +77,12 @@ func (c *DialogCore) DialogCreateDialogFilter(in *dialog.TLDialogCreateDialogFil
 			return err
 		},
 	)
+	if err != nil {
+		// The id of a new folder follows the stored ones: without them it
+		// could overwrite one.
+		c.Logger.Errorf("dialog.createDialogFilter - user %d: %v", in.UserId, err)
+		return nil, err
+	}
 
 	for _, v := range dialogFilterExtList {
 		if v.Slug == dialogExt.Slug {

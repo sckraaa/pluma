@@ -129,9 +129,10 @@ func (c *AuthorizationCore) AuthSendCode(in *mtproto.TLAuthSendCode) (*mtproto.A
 }
 
 func (c *AuthorizationCore) authSendCode(authKeyId, sessionId int64, request *mtproto.TLAuthSendCode) (reply *mtproto.Auth_SentCode, err error) {
-	// 1. check api_id and api_hash
-	if err = c.svcCtx.Dao.CheckApiIdAndHash(request.ApiId, request.ApiHash); err != nil {
-		c.Logger.Errorf("invalid api: {api_id: %d, api_hash: %s}", request.ApiId, request.ApiHash)
+	// 1. Only the apps of the server log in (task 124): another pair is
+	// API_ID_INVALID, as core.telegram.org/method/auth.sendCode lists it.
+	if err = c.svcCtx.ApiApps.Check(request.ApiId, request.ApiHash); err != nil {
+		c.Logger.Infof("auth.sendCode - unknown app, api_id %d", request.ApiId)
 		return
 	}
 
@@ -309,6 +310,10 @@ func (c *AuthorizationCore) authSendCode(authKeyId, sessionId int64, request *mt
 	var userId int64
 	if phoneRegistered {
 		userId = user.Id()
+	} else if err = c.svcCtx.AuthLogic.Codes.CheckSendCodeNoAccount(c.ctx, c.MD.ClientAddr); err != nil {
+		// A sign-up: the stricter per-address limit, before the code goes
+		// anywhere (task 124).
+		return
 	}
 	codeData, err2 := c.svcCtx.AuthLogic.DoAuthSendCode(c.ctx,
 		authKeyId,

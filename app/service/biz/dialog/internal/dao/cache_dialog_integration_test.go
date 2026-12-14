@@ -20,6 +20,7 @@ package dao
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -170,4 +171,106 @@ func TestDialogLoadOverlappingAChangeDoesNotFillTheCache(t *testing.T) {
 			}
 		})
 	}
+}
+
+// overlapList runs read through a dao whose cache holds the first load of
+// key after it read the database, runs change while the load is held,
+// then lets the load finish. A read while the load is held must answer at
+// once, and a read after it through the cache of the service must give
+// what want says after the change: the load that overlapped the change does
+// not leave what it read.
+func overlapList(t *testing.T, key string, read func(d *Dao) string, change func(), want func() string) {
+	t.Helper()
+	ctx := context.Background()
+	g := newGatedCache()
+	d := *itDao
+	d.CachedConn = sqlc.NewConnWithCache(itDao.Mysql.DB, g)
+	if err := d.CachedConn.DelCache(ctx, key); err != nil {
+		t.Fatal(err)
+	}
+
+	g.armed.Store(true)
+	var unblock sync.Once
+	defer unblock.Do(func() { close(g.release) })
+	held := make(chan string, 1)
+	go func() { held <- read(&d) }()
+	select {
+	case <-g.entered:
+	case <-time.After(10 * time.Second):
+		t.Fatal("the read did not load the list")
+	}
+	// Only the first load is held: the reads below go through.
+	g.armed.Store(false)
+
+	change()
+	wanted := want()
+
+	after := make(chan string, 1)
+	go func() { after <- read(&d) }()
+	select {
+	case got := <-after:
+		if got != wanted {
+			t.Errorf("a read after the change while the earlier load runs: %s, want %s", got, wanted)
+		}
+	case <-time.After(5 * time.Second):
+		t.Error("a read after the change waited for the load begun before it")
+	}
+
+	unblock.Do(func() { close(g.release) })
+	select {
+	case <-held:
+		// It overlapped the change: either answer is right for it.
+	case <-time.After(10 * time.Second):
+		t.Fatal("the held read did not end")
+	}
+	if got := read(itDao); got != wanted {
+		t.Errorf("a read after the overlapping load: %s, want %s", got, wanted)
+	}
+}
+
+// Lists of dialogs a load reads while a change of them commits: a read
+// after the change gets the changed list.
+func TestDialogListLoadOverlappingAChangeDoesNotFillTheCache(t *testing.T) {
+	const chatId = 7303
+	ctx := context.Background()
+	peerDialogId := mtproto.MakePeerDialogId(mtproto.PEER_CHAT, chatId)
+	ids := func(list []int64, err error) string {
+		if err != nil {
+			return err.Error()
+		}
+		return fmt.Sprint(list)
+	}
+
+	// Pinning deletes the lists after the commit of its box transaction.
+	t.Run("pinned", func(t *testing.T) {
+		userId := newUser()
+		pinAddDialog(t, userId, mtproto.PEER_CHAT, chatId, 0)
+		overlapList(t, dialog.GetPinnedDialogIdListCacheKey(userId),
+			func(d *Dao) string { return ids(d.GetPinnedDialogIdList(ctx, userId)) },
+			func() {
+				if _, err := itDao.ToggleDialogPin(ctx, userId, mtproto.PEER_CHAT, chatId, true, nil, nil); err != nil {
+					t.Fatal(err)
+				}
+			},
+			func() string { return fmt.Sprint([]int64{peerDialogId}) })
+	})
+
+	// Saving a draft deletes the list after its statement.
+	t.Run("drafts", func(t *testing.T) {
+		userId := newUser()
+		overlapList(t, dialog.GetAllDraftIdListCacheKey(userId),
+			func(d *Dao) string { return ids(d.GetAllDraftIdList(ctx, userId)) },
+			func() {
+				if err := itDao.SaveDialogDraft(ctx, userId, mtproto.PEER_CHAT, chatId, `{"predicate_name":"draftMessage","message":"text"}`, 5); err != nil {
+					t.Fatal(err)
+				}
+			},
+			func() string {
+				var rowId int64
+				if err := itDao.BoxDB.QueryRow("SELECT id FROM dialogs WHERE user_id = ? AND peer_dialog_id = ?", userId, peerDialogId).Scan(&rowId); err != nil {
+					t.Fatal(err)
+				}
+				return fmt.Sprint([]int64{rowId})
+			})
+	})
 }

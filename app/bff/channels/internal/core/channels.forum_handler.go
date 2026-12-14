@@ -204,13 +204,16 @@ func (c *ChannelsCore) deleteTopic(mc *channelpb.MutableChannel, topicId int32) 
 }
 
 // MessagesGetForumTopics
-// messages.getForumTopics#3ba47bff flags:# peer:InputPeer q:flags.0?string offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics;
+// messages.getForumTopics#c68c219a flags:# peer:InputPeer q:flags.0?string icon_emoji_id:flags.1?long closed:flags.2?Bool offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics;
 func (c *ChannelsCore) MessagesGetForumTopics(in *mtproto.TLMessagesGetForumTopics) (*mtproto.Messages_ForumTopics, error) {
 	mc, err := c.threadChannel(in.Peer)
 	if err != nil {
 		return nil, err
 	}
-	return c.getTopics(mc, in.GetQ().GetValue(), in.OffsetDate, in.OffsetId, in.OffsetTopic, in.Limit)
+	return c.getTopics(mc, &channelpb.TLChannelGetForumTopics{
+		Q: in.GetQ().GetValue(), IconEmojiId: in.GetIconEmojiId().GetValue(), Closed: in.Closed,
+		OffsetDate: in.OffsetDate, OffsetId: in.OffsetId, OffsetTopic: in.OffsetTopic, Limit: in.Limit,
+	})
 }
 
 // ChannelsGetForumTopics
@@ -220,14 +223,14 @@ func (c *ChannelsCore) ChannelsGetForumTopics(in *mtproto.TLChannelsGetForumTopi
 	if err != nil {
 		return nil, err
 	}
-	return c.getTopics(mc, in.GetQ().GetValue(), in.OffsetDate, in.OffsetId, in.OffsetTopic, in.Limit)
+	return c.getTopics(mc, &channelpb.TLChannelGetForumTopics{
+		Q: in.GetQ().GetValue(), OffsetDate: in.OffsetDate, OffsetId: in.OffsetId, OffsetTopic: in.OffsetTopic, Limit: in.Limit,
+	})
 }
 
-func (c *ChannelsCore) getTopics(mc *channelpb.MutableChannel, q string, offsetDate, offsetId, offsetTopic, limit int32) (*mtproto.Messages_ForumTopics, error) {
-	r, err := c.svcCtx.Channel.ChannelGetForumTopics(c.ctx, &channelpb.TLChannelGetForumTopics{
-		SelfId: c.MD.UserId, ChannelId: mc.GetChannel().GetId(), Q: q,
-		OffsetDate: offsetDate, OffsetId: offsetId, OffsetTopic: offsetTopic, Limit: limit,
-	})
+func (c *ChannelsCore) getTopics(mc *channelpb.MutableChannel, page *channelpb.TLChannelGetForumTopics) (*mtproto.Messages_ForumTopics, error) {
+	page.SelfId, page.ChannelId = c.MD.UserId, mc.GetChannel().GetId()
+	r, err := c.svcCtx.Channel.ChannelGetForumTopics(c.ctx, page)
 	if err != nil {
 		return nil, err
 	}

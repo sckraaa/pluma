@@ -89,8 +89,8 @@ func TestChannelJoin(t *testing.T) {
 		if inv.GetPredicateName() != mtproto.Predicate_chatInvite || !inv.GetChannel() || inv.GetMegagroup() != megagroup || inv.GetParticipantsCount() != 1 {
 			t.Fatalf("chatInvite: %s channel %v megagroup %v members %d", inv.GetPredicateName(), inv.GetChannel(), inv.GetMegagroup(), inv.GetParticipantsCount())
 		}
-		if _, err := bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel7F6A1E22{
-			Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel7F6A1E22),
+		if _, err := bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel{
+			Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel),
 			Channel:     input(bob),
 		}); !mtclient.IsRPCError(err, "CHANNEL_PRIVATE") {
 			t.Errorf("joining a private channel without its link: %v, want CHANNEL_PRIVATE", err)

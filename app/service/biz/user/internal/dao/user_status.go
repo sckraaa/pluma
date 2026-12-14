@@ -37,6 +37,9 @@ const (
 	signUpOnline = 60
 )
 
+// GenUserPresencesKey is the cache key of the user's presence.
+var GenUserPresencesKey = genUserPresencesKey
+
 func genUserPresencesKey(userId int64) string {
 	return fmt.Sprintf("%s_%d", userPresencesKeyPrefix, userId)
 }
@@ -59,7 +62,11 @@ func (d *Dao) GetLastSeenAt(ctx context.Context, id int64) (*dataobject.UserPres
 		do = &dataobject.UserPresencesDO{}
 	)
 
-	err := d.CachedConn.QueryRow(
+	// Leased, as the reads of the users with their presences in user.go,
+	// which share this key: a plain take would drop their lease and fill
+	// the key regardless. PutLastSeenAt overwrites a lease, so a load that
+	// overlaps it does not fill the key.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		do,
 		genUserPresencesKey(id),

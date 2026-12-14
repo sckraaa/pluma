@@ -363,11 +363,15 @@ type fakeSender struct {
 	result  logincode.SendResult
 	account string
 	codes   []string
+	resends []bool
+	// remembered marks the answers as given from the sender's memory.
+	remembered bool
 }
 
-func (f *fakeSender) Send(_ context.Context, _, code string) (logincode.SendReply, error) {
+func (f *fakeSender) Send(_ context.Context, _, code string, resend bool) (logincode.SendReply, error) {
 	f.codes = append(f.codes, code)
-	return logincode.SendReply{Result: f.result, Account: f.account}, nil
+	f.resends = append(f.resends, resend)
+	return logincode.SendReply{Result: f.result, Account: f.account, Remembered: f.remembered}, nil
 }
 
 const clientIP = "203.0.113.5"
@@ -513,6 +517,11 @@ func TestSendAgainTriesTelegramAnew(t *testing.T) {
 	if got := typeOf(resent); got != mtproto.Predicate_auth_sentCodeTypeFragmentSms || len(s.codes) != 2 {
 		t.Fatalf("type %s, codes %d", got, len(s.codes))
 	}
+	// auth.sendCode is a first delivery, "Send again" the person's resend:
+	// the sender searches Telegram anew only for it (task 124).
+	if fmt.Sprint(s.resends) != "[false true]" {
+		t.Fatalf("resends %v", s.resends)
+	}
 	if _, err := m.DoAuthSignIn(ctx, authKeyId, phone, admin.Code, codeData.PhoneCodeHash, clientIP); err != nil {
 		t.Fatalf("the administrator's code stopped working: %v", err)
 	}
@@ -588,6 +597,11 @@ func TestResendOfInAppCodeGoesThroughTelegram(t *testing.T) {
 	}
 	if typeOf(resent) != mtproto.Predicate_auth_sentCodeTypeFragmentSms || len(s.codes) != 2 {
 		t.Fatalf("send again: type %s, codes %d", typeOf(resent), len(s.codes))
+	}
+	// "Didn't get the code?" of the app is the first try of Telegram,
+	// "Send again" the person's resend.
+	if fmt.Sprint(s.resends) != "[false true]" {
+		t.Fatalf("resends %v", s.resends)
 	}
 	if _, err := m.DoAuthSignIn(ctx, authKeyId, phone, s.codes[1], codeData.PhoneCodeHash, clientIP); err != nil {
 		t.Fatalf("the code in Telegram does not sign in: %v", err)
@@ -680,6 +694,78 @@ func TestResendLimitsCountDeliveriesOnly(t *testing.T) {
 	// The code in Telegram still signs in.
 	if _, err := m.DoAuthSignIn(ctx, authKeyId, phone, s.codes[0], codeData.PhoneCodeHash, clientIP); err != nil {
 		t.Fatalf("signIn: %v", err)
+	}
+}
+
+// "Send again" that the sender answers from its memory, pressed before it
+// would search Telegram again, spends no attempt of the request and no code
+// request limit (task 124): the person who let Telegram find them and keeps
+// pressing still has every "Send again", and no FLOOD_WAIT, for when the
+// sender searches.
+func TestSendAgainAnsweredFromMemoryKeepsAttempts(t *testing.T) {
+	ctx := context.Background()
+	m, _ := newLogic(t)
+	s := &fakeSender{result: logincode.SendNoTelegram}
+	m.Codes.SetSender(s)
+	codeData, err := m.DoAuthSendCode(ctx, authKeyId, 7, phone, 0, clientIP, &fakeDelivery{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.remembered = true
+	// More presses than attempts and than the code request limits of the
+	// key, of the phone from one address and of a phone without an account.
+	presses := max(maxTelegramAttempts, logincode.SendCodePerAuthKey.Limit, logincode.SendCodePerPhoneIP.Limit, logincode.SendCodeNoAccountPerIP.Limit) + 2
+	for i := int64(0); i < presses; i++ {
+		if codeData, err = m.DoAuthReSendCode(ctx, authKeyId, phone, codeData.PhoneCodeHash, clientIP); err != nil {
+			t.Fatalf("send again %d: %v", i+1, err)
+		}
+		if typeOf(codeData) != mtproto.Predicate_auth_sentCodeTypeSms || codeData.ToAuthSentCode().GetNextType() == nil || codeData.TelegramAttempts != 1 {
+			t.Fatalf("send again %d: type %s, attempts %d", i+1, typeOf(codeData), codeData.TelegramAttempts)
+		}
+	}
+	// The sender searches, and the person has let Telegram find them.
+	s.remembered, s.result, s.account = false, logincode.SendSent, "pluma_codes"
+	if codeData, err = m.DoAuthReSendCode(ctx, authKeyId, phone, codeData.PhoneCodeHash, clientIP); err != nil {
+		t.Fatal(err)
+	}
+	if typeOf(codeData) != mtproto.Predicate_auth_sentCodeTypeFragmentSms || codeData.TelegramAttempts != 2 {
+		t.Fatalf("found: type %s, attempts %d", typeOf(codeData), codeData.TelegramAttempts)
+	}
+}
+
+// "Send again" of a phone without an account counts under the stricter
+// per-address limit of such requests (task 124): over it FLOOD_WAIT, and
+// Telegram is not asked; the same screen of a phone with an account is not
+// bound by it.
+func TestSendAgainOfNewPhoneKeepsTheNoAccountLimit(t *testing.T) {
+	ctx := context.Background()
+	for _, registered := range []bool{false, true} {
+		m, _ := newLogic(t)
+		s := &fakeSender{result: logincode.SendNoTelegram}
+		m.Codes.SetSender(s)
+		uid := int64(0)
+		if registered {
+			uid = userId
+		}
+		codeData, err := m.DoAuthSendCode(ctx, authKeyId, 7, phone, uid, clientIP, &fakeDelivery{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		// Other sign-ups from this address spent its budget.
+		for i := int64(0); i < logincode.SendCodeNoAccountPerIP.Limit; i++ {
+			if err := m.Codes.CheckSendCodeNoAccount(ctx, clientIP); err != nil {
+				t.Fatalf("sign-up %d: %v", i, err)
+			}
+		}
+		_, err = m.DoAuthReSendCode(ctx, authKeyId, phone, codeData.PhoneCodeHash, clientIP)
+		switch {
+		case !registered && !strings.HasPrefix(rpcMessage(err), "FLOOD_WAIT_"):
+			t.Fatalf("a new phone: %v, want FLOOD_WAIT", err)
+		case !registered && len(s.codes) != 1:
+			t.Fatalf("a new phone: Telegram asked %d times", len(s.codes))
+		case registered && (err != nil || len(s.codes) != 2):
+			t.Fatalf("a phone with an account: %v, Telegram asked %d times", err, len(s.codes))
+		}
 	}
 }
 

@@ -20,6 +20,7 @@ package dao
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/teamgram/marmota/pkg/stores/sqlc"
@@ -28,6 +29,8 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/biz/user/internal/dal/dataobject"
 	"github.com/teamgram/teamgram-server/pkg/stories"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
+
+	"github.com/zeromicro/go-zero/core/logx"
 )
 
 var (
@@ -46,6 +49,9 @@ func (c *CachedPeerBlocked) IsEmpty() bool {
 	return c.PeerBlocked == nil
 }
 
+// GenContactsBlockPeerCacheKey is the cache key of id's block of blockedId.
+var GenContactsBlockPeerCacheKey = genContactsBlockPeerCacheKey
+
 func genContactsBlockPeerCacheKey(id, blockedId int64) string {
 	return fmt.Sprintf("%s_%d_%d", contactsBlockPeerPrefix, id, blockedId)
 }
@@ -54,7 +60,9 @@ func (d *Dao) CheckBlocked(ctx context.Context, id, blockedId int64) bool {
 	var (
 		blocked = new(CachedPeerBlocked)
 	)
-	d.CachedConn.QueryRow(
+	// Leased: block and unblock delete the key after the commit of their box
+	// transaction; a load that read the row before it must not fill the key.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		blocked,
 		genContactsBlockPeerCacheKey(id, blockedId),
@@ -75,6 +83,9 @@ func (d *Dao) CheckBlocked(ctx context.Context, id, blockedId int64) bool {
 			return nil
 		},
 	)
+	if err != nil && !errors.Is(err, sqlc.ErrNotFound) {
+		logx.WithContext(ctx).Errorf("CheckBlocked - user %d, peer %d: %v", id, blockedId, err)
+	}
 
 	return !blocked.IsEmpty()
 }

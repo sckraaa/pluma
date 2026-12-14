@@ -41,7 +41,10 @@ func (c *DialogCore) DialogGetMyDialogsData(in *dialog.TLDialogGetMyDialogsData)
 
 	if in.User {
 		fns = append(fns, func() error {
-			err2 := c.svcCtx.Dao.CachedConn.QueryRow(
+			// Leased: msg deletes the key after the commit of the box
+			// transaction that created or deleted a dialog row of the
+			// type (dialog.UpsertCacheKeys, DeleteCacheKeys).
+			err2 := c.svcCtx.Dao.CachedConn.QueryRowLeased(
 				c.ctx,
 				&uIdList,
 				dialog.GetConversationsCacheKey(in.UserId),
@@ -71,7 +74,8 @@ func (c *DialogCore) DialogGetMyDialogsData(in *dialog.TLDialogGetMyDialogsData)
 
 	if in.Chat {
 		fns = append(fns, func() error {
-			err2 := c.svcCtx.Dao.CachedConn.QueryRow(
+			// Leased, as the conversations above.
+			err2 := c.svcCtx.Dao.CachedConn.QueryRowLeased(
 				c.ctx,
 				&cIdList,
 				dialog.GetChatsCacheKey(in.UserId),
@@ -101,7 +105,8 @@ func (c *DialogCore) DialogGetMyDialogsData(in *dialog.TLDialogGetMyDialogsData)
 
 	if in.Channel {
 		fns = append(fns, func() error {
-			err2 := c.svcCtx.Dao.CachedConn.QueryRow(
+			// Leased, as the conversations above.
+			err2 := c.svcCtx.Dao.CachedConn.QueryRowLeased(
 				c.ctx,
 				&chIdList,
 				dialog.GetChannelsCacheKey(in.UserId),

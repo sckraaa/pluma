@@ -36,6 +36,8 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/translate"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
 	"github.com/teamgram/teamgram-server/pkg/webbrowser"
+
+	"github.com/zeromicro/go-zero/core/stores/cache"
 )
 
 // Dao dao.
@@ -86,7 +88,7 @@ func New(c config.Config) *Dao {
 	ids := idgen_client.NewIDGenClient2(rpcx.GetCachedRpcClient(c.IdgenClient))
 	return &Dao{
 		Mysql:       newMysqlDao(db),
-		CachedConn:  sqlc.NewConn(db, c.Cache),
+		CachedConn:  sqlc.NewConn(db, c.Cache, cache.WithExpiry(userbox.CacheExpiry)),
 		MediaClient: media_client.NewMediaClient(rpcx.GetCachedRpcClient(c.MediaClient)),
 		BoxDB:       boxDB,
 		Ids:         &ids,

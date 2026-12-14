@@ -173,7 +173,7 @@ func (c *ChannelCore) ChannelDeleteTopicHistory(in *channel.TLChannelDeleteTopic
 // ChannelGetForumTopics
 // channel.getForumTopics self_id:long channel_id:long q:string offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics;
 func (c *ChannelCore) ChannelGetForumTopics(in *channel.TLChannelGetForumTopics) (*mtproto.Messages_ForumTopics, error) {
-	r, err := c.svcCtx.Dao.ForumTopics(c.ctx, in.SelfId, in.ChannelId, in.Q, in.OffsetId, in.OffsetTopic, in.Limit)
+	r, err := c.svcCtx.Dao.ForumTopics(c.ctx, in.SelfId, in.ChannelId, dao.TopicFilter{Title: in.Q, IconEmojiId: in.IconEmojiId, Closed: in.Closed}, in.OffsetId, in.OffsetTopic, in.Limit)
 	if err != nil {
 		return nil, c.membershipError("channel.getForumTopics", err)
 	}

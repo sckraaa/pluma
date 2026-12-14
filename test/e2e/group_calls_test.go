@@ -841,7 +841,7 @@ func TestGroupCallChannel(t *testing.T) {
 		t.Fatalf("channels.updateUsername: %v", err)
 	}
 	_, bobChan := channelInputs(bob, ch)
-	if _, err := bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel7F6A1E22{Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel7F6A1E22), Channel: bobChan}); err != nil {
+	if _, err := bob.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel{Constructor: bob.c.Constructor(mtproto.Predicate_channels_joinChannel), Channel: bobChan}); err != nil {
 		t.Fatalf("channels.joinChannel: %v", err)
 	}
 	for _, u := range []*user{alice, bob, carol, dave} {

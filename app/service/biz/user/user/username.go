@@ -61,6 +61,15 @@ var reservedUsernames = map[string]bool{
 	// tdesktop core/local_url_handlers.cpp:707-717 takes the username oauth
 	// for that login, task 106).
 	"oauth": true,
+	// Telegram's own channels and bots the native macOS app resolves by name
+	// (task 122): its screen updates, update feeds, assistant releases, crash
+	// reports, Dock icons and animations (LoomUpdatesInstall.swift,
+	// AppUpdateViewController.swift, DictatorInstall.swift, remote_animations
+	// of telegram-macos 098396da). Pluma's patch turns those features off or
+	// away from them; no account or channel may take the names either.
+	"loom_macos": true, "macos_stable_updates_xml": true, "macos_beta_updates_xml": true,
+	"dictator_release": true, "macos_stable_updater_bot": true, "macos_app_icons": true,
+	"macostgs": true,
 }
 
 // ReservedUsername tells whether username, in any case, is a path of the

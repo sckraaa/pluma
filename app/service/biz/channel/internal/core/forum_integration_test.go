@@ -303,6 +303,39 @@ func TestForumTopics(t *testing.T) {
 	if len(page.GetTopics()) != 1 || page.GetTopics()[0].GetId() != 1 {
 		t.Errorf("a search after a pinned topic: %v", page.GetTopics())
 	}
+	// The filters of layer 234: the closed ones, the open ones, by icon; the
+	// first page without a filter names the icons.
+	change := func(fields int32, closed *mtproto.Bool) {
+		t.Helper()
+		if _, err := f.c.ChannelEditForumTopic(&channel.TLChannelEditForumTopic{
+			SelfId: creator, PermAuthKeyId: 1, ChannelId: id, TopicId: a, Fields: fields, IconEmojiId: 55, Closed: closed, Hidden: mtproto.BoolFalse,
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	change(channel.TopicFieldIcon, mtproto.BoolFalse)
+	change(channel.TopicFieldClosed, mtproto.BoolTrue)
+	for name, c := range map[string]struct {
+		in   *channel.TLChannelGetForumTopics
+		want int32
+	}{
+		"closed": {&channel.TLChannelGetForumTopics{Closed: mtproto.BoolTrue}, 1},
+		"open":   {&channel.TLChannelGetForumTopics{Closed: mtproto.BoolFalse}, 2},
+		"icon":   {&channel.TLChannelGetForumTopics{IconEmojiId: 55}, 1},
+	} {
+		c.in.SelfId, c.in.ChannelId, c.in.Limit = creator, id, 20
+		r, err := f.c.ChannelGetForumTopics(c.in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if r.GetCount() != c.want || len(r.GetTopics()) != int(c.want) || len(r.GetTopIcons()) != 0 {
+			t.Errorf("%s: %v, count %d", name, r.GetTopics(), r.GetCount())
+		}
+	}
+	if icons := f.topics(creator, id).GetTopIcons(); len(icons) != 1 || icons[0] != 55 {
+		t.Errorf("the icons: %v", icons)
+	}
+	change(channel.TopicFieldClosed, mtproto.BoolFalse)
 
 	if _, err = f.c.ChannelReorderPinnedForumTopics(&channel.TLChannelReorderPinnedForumTopics{SelfId: creator, PermAuthKeyId: 1, ChannelId: id, Force: mtproto.BoolTrue, Order: []int32{b, a}}); err != nil {
 		t.Fatal(err)

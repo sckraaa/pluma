@@ -21,6 +21,7 @@ package config
 import (
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+	"github.com/teamgram/teamgram-server/pkg/apiapp"
 	"github.com/teamgram/teamgram-server/pkg/botkeys"
 	"github.com/teamgram/teamgram-server/pkg/logincode"
 	"github.com/teamgram/teamgram-server/pkg/mail"
@@ -33,6 +34,8 @@ type Config struct {
 	KV        kv.KvConf
 	Mysql     sqlx.Config // phone allowlist, 2FA passwords
 	LoginCode logincode.Config
+	// ApiApps are the applications that may log in (task 124).
+	ApiApps apiapp.Config `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	// Mail sends the codes of the recovery email of the cloud password
 	// (task 091, ADR 0058), keyed by LoginCode.HmacKey; off without a key.
 	Mail              mail.Config

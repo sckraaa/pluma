@@ -257,11 +257,11 @@ func TestRedisReserveSend(t *testing.T) {
 	phone, ip := itPhone(), itIP()
 	s, rds := itService(t, phone)
 	for i := 0; i < int(SendCodePerPhoneIP.Limit); i++ {
-		if err := s.ReserveSend(ctx, phone, 1, ip); err != nil {
+		if err := s.ReserveSend(ctx, phone, 1, ip, true); err != nil {
 			t.Fatalf("delivery %d: %v", i+1, err)
 		}
 	}
-	if got := rpcMessage(s.ReserveSend(ctx, phone, 1, ip)); !strings.HasPrefix(got, "FLOOD_WAIT_") {
+	if got := rpcMessage(s.ReserveSend(ctx, phone, 1, ip, true)); !strings.HasPrefix(got, "FLOOD_WAIT_") {
 		t.Fatalf("over the limit: %s", got)
 	}
 	want := strconv.FormatInt(SendCodePerPhoneIP.Limit, 10)
@@ -272,6 +272,47 @@ func TestRedisReserveSend(t *testing.T) {
 		if v, _ := rds.GetCtx(ctx, floodKey(c.rule, c.subject)); v != want {
 			t.Fatalf("%s after a refused delivery = %q, want %s", c.rule.Name, v, want)
 		}
+	}
+}
+
+// TestRedisSendCodeNoAccount: the per-address budget of code requests for
+// phones without an account (task 124) holds on the real Redis under
+// parallel requests, and a refused resend takes back its other hits.
+func TestRedisSendCodeNoAccount(t *testing.T) {
+	ctx := context.Background()
+	phone, ip := itPhone(), itIP()
+	s, rds := itService(t, phone)
+	var (
+		wg      sync.WaitGroup
+		allowed atomic.Int64
+	)
+	for i := 0; i < 3*int(SendCodeNoAccountPerIP.Limit); i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if s.CheckSendCodeNoAccount(ctx, ip) == nil {
+				allowed.Add(1)
+			}
+		}()
+	}
+	wg.Wait()
+	if n := allowed.Load(); n != SendCodeNoAccountPerIP.Limit {
+		t.Fatalf("%d parallel requests allowed, want %d", n, SendCodeNoAccountPerIP.Limit)
+	}
+	if got := rpcMessage(s.ReserveSend(ctx, phone, 1, ip, false)); !strings.HasPrefix(got, "FLOOD_WAIT_") {
+		t.Fatalf("a resend over the limit: %s", got)
+	}
+	for _, rule := range []Rule{SendCodePerIP, SendCodePerPhone} {
+		subject := ip
+		if rule == SendCodePerPhone {
+			subject = phone
+		}
+		if v, _ := rds.GetCtx(ctx, floodKey(rule, subject)); v != "" {
+			t.Fatalf("%s after a refused resend = %q", rule.Name, v)
+		}
+	}
+	if err := s.ReserveSend(ctx, phone, 1, ip, true); err != nil {
+		t.Fatalf("a phone with an account: %v", err)
 	}
 }
 

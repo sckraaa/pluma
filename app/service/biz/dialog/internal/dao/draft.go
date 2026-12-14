@@ -45,7 +45,9 @@ func (d *Dao) GetAllDraftIdList(ctx context.Context, userId int64) ([]int64, err
 		draftIdList []int64
 	)
 
-	err := d.CachedConn.QueryRow(
+	// Leased: saving and clearing a draft delete the key after their
+	// statement; a load that read the list before it must not fill the key.
+	err := d.CachedConn.QueryRowLeased(
 		ctx,
 		&draftIdList,
 		dialog.GetAllDraftIdListCacheKey(userId),

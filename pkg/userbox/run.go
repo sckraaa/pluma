@@ -41,6 +41,12 @@ const (
 	retryPauseMax = 50 * time.Millisecond
 )
 
+// CacheExpiry bounds the life of a cache entry of the rows boxes change:
+// the backstop of an entry whose deletion after a commit was lost (a
+// process stopped between the commit and the deletion, a deletion whose
+// retry died with the process, Redis losing its last second on a crash).
+const CacheExpiry = time.Hour
+
 // MySQL errors Run retries.
 const (
 	errLockDeadlock    = 1213 // ER_LOCK_DEADLOCK: the transaction was rolled back

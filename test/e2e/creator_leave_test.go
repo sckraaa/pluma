@@ -137,8 +137,8 @@ func TestCreatorLeavesSupergroup(t *testing.T) {
 
 	// What a client of layer 233 sends to join (channels.joinChannel#7f6a1e22,
 	// the updates in chatInviteJoinResultOk).
-	o, err = alice.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel7F6A1E22{
-		Constructor: alice.c.Constructor(mtproto.Predicate_channels_joinChannel7F6A1E22),
+	o, err = alice.c.Invoke(ctx, &mtproto.TLChannelsJoinChannel{
+		Constructor: alice.c.Constructor(mtproto.Predicate_channels_joinChannel),
 		Channel:     input(alice),
 	})
 	if err != nil {
