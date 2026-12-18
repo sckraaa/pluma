@@ -73,7 +73,9 @@ func NewAuthSignLogic(store PhoneCodeStore, codes *logincode.Service) *AuthLogic
 // Codes.CheckSendCode.
 //
 // The code goes to the user's other authorized sessions when there are any
-// (auth.sentCodeTypeApp). Otherwise to the person's own Telegram account, if
+// (auth.sentCodeTypeApp), and the same code to the person's own Telegram
+// account (task 126): a session may be an old install nobody opens.
+// Otherwise to that Telegram account alone, if
 // the sender is deployed and takes it: auth.sentCodeTypeFragmentSms, whose
 // screen the apps show as "Check Telegram" with a button to the chat of the
 // account that wrote it (task 076, ADR 0044). Failing that the answer is
@@ -131,17 +133,33 @@ func (m *AuthLogic) DoAuthSendCode(ctx context.Context,
 	if err != nil {
 		return nil, err
 	}
-	if !toApp {
+	if toApp {
+		// The app first: the copy may take seconds, and fail.
+		delivery.DeliverToApp(ctx, userId, code)
+		m.copyToTelegram(ctx, codeData, code, clientIp)
+	} else {
 		m.tryTelegram(ctx, codeData, clientIp, false)
 	}
 	if err = m.store.PutCachePhoneCode(ctx, authKeyId, phoneNumber, codeData); err != nil {
 		m.Codes.Cancel(ctx, phoneNumber, codeData.PhoneCodeHash)
 		return nil, mtproto.ErrInternalServerError
 	}
-	if toApp {
-		delivery.DeliverToApp(ctx, userId, code)
-	}
 	return codeData, nil
+}
+
+// copyToTelegram writes the code of the app to the person's Telegram too and
+// remembers it for "Didn't get the code?" (DoAuthReSendCode). The app keeps
+// the screen of a code in the app, whatever became of the copy.
+func (m *AuthLogic) copyToTelegram(ctx context.Context, codeData *model.PhoneCodeTransaction, code, clientIp string) {
+	// From before the delivery, so it never outlives the code.
+	until := m.now().Add(logincode.CodeTTL).Unix()
+	d := m.Codes.CopyToTelegram(ctx, codeData.PhoneNumber, code, clientIp)
+	if !d.Sent {
+		return
+	}
+	codeData.TelegramAttempts++
+	codeData.TelegramAccount = d.Account
+	codeData.TelegramCopyUntil = until
 }
 
 // maxTelegramAttempts bounds the deliveries of one login request through
@@ -195,9 +213,11 @@ func (m *AuthLogic) toFallback(codeData *model.PhoneCodeTransaction) {
 // ("Resend the login code via another medium", the type "determined by the
 // return value of the previous auth.sendCode/auth.resendCode":
 // core.telegram.org/method/auth.resendCode, core.telegram.org/api/auth):
-//   - from a code in the app ("Didn't get the code?") to a delivery through
-//     the person's Telegram at once: "Check Telegram", or the screen of a
-//     code that did not reach Telegram if it failed;
+//   - from a code in the app ("Didn't get the code?") to "Check Telegram"
+//     without a new delivery while the copy written there is valid; without
+//     one, to a delivery through the person's Telegram at once: "Check
+//     Telegram", or the screen of a code that did not reach Telegram if it
+//     failed;
 //   - from a code in Telegram ("Didn't get the code?") to the screen of a
 //     code that did not reach Telegram, without a new delivery: the code
 //     sent stays valid, and the administrator can issue one;
@@ -226,6 +246,10 @@ func (m *AuthLogic) DoAuthReSendCode(ctx context.Context,
 	switch {
 	case codeData.SentCodeType == model.SentCodeTypeFragmentSms:
 		m.toFallback(codeData)
+	case codeData.SentCodeType == model.SentCodeTypeApp && m.now().Unix() < codeData.TelegramCopyUntil:
+		// The code is in Telegram already: only the screen changes.
+		codeData.SentCodeType = model.SentCodeTypeFragmentSms
+		codeData.NextCodeType = model.CodeTypeSms
 	case m.Codes.TelegramAvailable(phoneNumber):
 		if err = m.Codes.ReserveSend(ctx, phoneNumber, authKeyId, clientIp, codeData.PhoneNumberRegistered); err != nil {
 			return nil, err

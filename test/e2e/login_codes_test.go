@@ -200,9 +200,10 @@ func TestLoginCodeThroughTelegram(t *testing.T) {
 	}
 }
 
-// A code in the person's other session that did not come (an old install's
-// session still counts as one): "Didn't get the code?" writes the code to the
-// person's Telegram at once; from there "Didn't get the code?" and "Send
+// A code in the person's other session (an old install's session still counts
+// as one) goes to their Telegram too (task 126): "Didn't get the code?" shows
+// "Check Telegram" without writing again, or, when Telegram did not take the
+// copy, writes the code there at once; from there "Didn't get the code?" and "Send
 // again" go on as for a code that went to Telegram first. Only the requests
 // that write a code count under the per-address code limit
 // (logincode.SendCodePerPhoneIP), so two whole rounds of it from one address,
@@ -221,6 +222,13 @@ func TestLoginCodeResendFromApp(t *testing.T) {
 
 	written := len(codesWritten(t, phone))
 	for round := 1; round <= 2; round++ {
+		// Telegram takes the copy in the second round only.
+		copied := 0
+		if round == 1 {
+			codesAnswer(t, phone, "busy")
+		} else {
+			copied = 1
+		}
 		c, err := mtclient.Dial(ctx, config(t, fmt.Sprintf("e2e reinstall %d", round)))
 		if err != nil {
 			t.Fatalf("round %d: connect: %v", round, err)
@@ -239,9 +247,11 @@ func TestLoginCodeResendFromApp(t *testing.T) {
 			sent.GetNextType().GetPredicateName() != mtproto.Predicate_auth_codeTypeSms || sent.GetTimeout() != nil {
 			t.Fatalf("round %d: a code in the other session: %v", round, sent)
 		}
+		written += copied
 		if n := len(codesWritten(t, phone)); n != written {
-			t.Fatalf("round %d: the account wrote while the other session could be used", round)
+			t.Fatalf("round %d: the account wrote %d codes, want %d", round, n, written)
 		}
+		codesAnswer(t, phone, "sent")
 		hash := sent.GetPhoneCodeHash()
 		resend := func(step string, want string, writes int) {
 			t.Helper()
@@ -259,7 +269,7 @@ func TestLoginCodeResendFromApp(t *testing.T) {
 				t.Fatalf("round %d: %s: the account wrote %d codes, want %d", round, step, n, written)
 			}
 		}
-		resend("didn't get the code in the app", mtproto.Predicate_auth_sentCodeTypeFragmentSms, 1)
+		resend("didn't get the code in the app", mtproto.Predicate_auth_sentCodeTypeFragmentSms, 1-copied)
 		resend("didn't get the code in Telegram", mtproto.Predicate_auth_sentCodeTypeSms, 0)
 		resend("send again", mtproto.Predicate_auth_sentCodeTypeFragmentSms, 1)
 		if round == 1 {

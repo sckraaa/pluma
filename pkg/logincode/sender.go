@@ -169,20 +169,58 @@ func (s *Service) DeliverByTelegram(ctx context.Context, phone, phoneCodeHash, c
 		}
 		return TelegramDelivery{}
 	}
-	// Bounds what one address can make the account do when registration is
-	// open: the account's own limits are per phone and in total.
-	if ip := ipSubject(clientIp); ip != "" {
-		if over, _ := s.limiter.Over(ctx, TelegramCodePerIP, ip); over {
-			metricSender.Inc("limited_ip")
-			logx.WithContext(ctx).Infof("login code: telegram delivery over the per-address limit")
-			return TelegramDelivery{}
-		}
+	if s.overTelegramPerIP(ctx, clientIp) {
+		return TelegramDelivery{}
 	}
 	code, err := generate(s.random)
 	if err != nil {
 		logx.WithContext(ctx).Errorf("login code: %v", err)
 		return TelegramDelivery{}
 	}
+	d := s.offer(ctx, phone, code, resend)
+	if !d.Sent {
+		return d
+	}
+	stored, err := s.store.replace(ctx, phoneCodeHash, s.hasher.Sum(phoneCodeHash, phone, code), s.now().Add(CodeTTL).Unix())
+	if err != nil || !stored {
+		logx.WithContext(ctx).Errorf("login code store: replace after delivery: ok=%v err=%v", stored, err)
+		return TelegramDelivery{}
+	}
+	return d
+}
+
+// CopyToTelegram writes code, which Issue gave for a request of phone and
+// which goes to the person's other sessions, to their Telegram account too
+// (task 126): the same code, so either message signs in and nothing is
+// stored here. The per-address limit and the account's own are those of
+// DeliverByTelegram. Failures are logged and counted, never returned: the
+// code is in the app.
+func (s *Service) CopyToTelegram(ctx context.Context, phone, code, clientIp string) TelegramDelivery {
+	if !s.TelegramAvailable(phone) || s.overTelegramPerIP(ctx, clientIp) {
+		return TelegramDelivery{}
+	}
+	return s.offer(ctx, phone, code, false)
+}
+
+// overTelegramPerIP counts one delivery under TelegramCodePerIP and reports
+// whether clientIp is over it. It bounds what one address can make the
+// account do when registration is open: the account's own limits are per
+// phone and in total.
+func (s *Service) overTelegramPerIP(ctx context.Context, clientIp string) bool {
+	ip := ipSubject(clientIp)
+	if ip == "" {
+		return false
+	}
+	over, _ := s.limiter.Over(ctx, TelegramCodePerIP, ip)
+	if over {
+		metricSender.Inc("limited_ip")
+		logx.WithContext(ctx).Infof("login code: telegram delivery over the per-address limit")
+	}
+	return over
+}
+
+// offer hands code to the sender and counts the result.
+func (s *Service) offer(ctx context.Context, phone, code string, resend bool) TelegramDelivery {
 	reply, err := s.sender.Send(ctx, phone, code, resend)
 	if err != nil {
 		metricSender.Inc("error")
@@ -193,11 +231,6 @@ func (s *Service) DeliverByTelegram(ctx context.Context, phone, phoneCodeHash, c
 	if !reply.Result.Accepted() {
 		logx.WithContext(ctx).Infof("login code: telegram delivery refused: %s (remembered: %v)", reply.Result, reply.Remembered)
 		return TelegramDelivery{Remembered: reply.Remembered && reply.Result == SendNoTelegram}
-	}
-	stored, err := s.store.replace(ctx, phoneCodeHash, s.hasher.Sum(phoneCodeHash, phone, code), s.now().Add(CodeTTL).Unix())
-	if err != nil || !stored {
-		logx.WithContext(ctx).Errorf("login code store: replace after delivery: ok=%v err=%v", stored, err)
-		return TelegramDelivery{}
 	}
 	d := TelegramDelivery{Sent: true}
 	if telegramUsername.MatchString(reply.Account) {

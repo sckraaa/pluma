@@ -12,9 +12,10 @@
 //     PHONE_CODE_EXPIRED; code requests and checks are limited with
 //     FLOOD_WAIT_X (see Rule);
 //   - a code goes to the user's other authorized sessions (the caller sends
-//     it as a message from the service notifications account); when there is
-//     none, to the user's own Telegram account, if the sender of task 073 is
-//     deployed (DeliverByTelegram); and in every other case nowhere: the
+//     it as a message from the service notifications account) and, the same
+//     one, to their own Telegram account, if the sender of task 073 is
+//     deployed (CopyToTelegram); without other sessions, to the Telegram
+//     account alone (DeliverByTelegram); and in every other case nowhere: the
 //     administrator issues one for a chosen pending request with
 //     `pluma-admin login-code <phone> [request]` (Service.Pending,
 //     Service.Reissue). There is no fixed or test code.
