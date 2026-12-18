@@ -104,6 +104,47 @@ func TestDeliverByTelegramRefusedLeavesNoCode(t *testing.T) {
 	}
 }
 
+// A copy writes the request's own code: it signs in, and the copy counts
+// under the per-address limit like any delivery.
+func TestCopyToTelegramWritesTheSameCode(t *testing.T) {
+	ctx := context.Background()
+	s, _, _ := testService(t, sendPhone)
+	f := &fakeSender{result: SendSent, account: "pluma_codes"}
+	s.SetSender(f)
+	code := issueRequest(t, s, true)
+	if d := s.CopyToTelegram(ctx, sendPhone, code, sendIP); !d.Sent || d.Account != "pluma_codes" {
+		t.Fatalf("copy: %+v", d)
+	}
+	if len(f.codes) != 1 || f.codes[0] != code || f.phones[0] != sendPhone || f.resends[0] {
+		t.Fatalf("sent %v to %v, resends %v", f.codes, f.phones, f.resends)
+	}
+	for i := int64(1); i < TelegramCodePerIP.Limit; i++ {
+		s.CopyToTelegram(ctx, sendPhone, code, sendIP)
+	}
+	if d := s.CopyToTelegram(ctx, sendPhone, code, sendIP); d.Sent || int64(len(f.codes)) != TelegramCodePerIP.Limit {
+		t.Fatalf("over the per-address limit: %+v, %d codes", d, len(f.codes))
+	}
+	if err := s.Verify(ctx, sendPhone, sendHash, code, sendIP); err != nil {
+		t.Fatalf("the code does not work: %v", err)
+	}
+}
+
+// A copy that fails changes nothing: the code in the app works.
+func TestCopyToTelegramFailureKeepsTheCode(t *testing.T) {
+	ctx := context.Background()
+	for _, f := range []*fakeSender{{result: SendNoTelegram}, {err: errors.New("down")}} {
+		s, _, _ := testService(t, sendPhone)
+		s.SetSender(f)
+		code := issueRequest(t, s, true)
+		if d := s.CopyToTelegram(ctx, sendPhone, code, sendIP); d.Sent {
+			t.Fatalf("copy: %+v", d)
+		}
+		if err := s.Verify(ctx, sendPhone, sendHash, code, sendIP); err != nil {
+			t.Fatalf("the code in the app stopped working: %v", err)
+		}
+	}
+}
+
 func TestDeliverByTelegramSkipsARequestOutOfChecks(t *testing.T) {
 	ctx := context.Background()
 	s, _, _ := testService(t, sendPhone)

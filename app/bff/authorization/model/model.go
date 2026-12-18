@@ -50,6 +50,10 @@ type PhoneCodeTransaction struct {
 	// TelegramAccount is the username of the Telegram account that wrote the
 	// code: the login screen opens the chat with it.
 	TelegramAccount string `json:"telegram_account,omitempty"`
+	// TelegramCopyUntil is until when (unix seconds) the code of the app,
+	// written to the person's Telegram too, is valid (task 126); 0: no copy
+	// went there.
+	TelegramCopyUntil int64 `json:"telegram_copy_until,omitempty"`
 }
 
 // fallbackTimeout is how long the apps count down before "Send again" on

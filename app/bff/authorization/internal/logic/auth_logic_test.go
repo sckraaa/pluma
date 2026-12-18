@@ -7,6 +7,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/alicebob/miniredis/v2"
 	"github.com/teamgram/proto/mtproto"
@@ -550,11 +551,11 @@ func TestSendAgainIsBounded(t *testing.T) {
 	}
 }
 
-// A code in the app (an old install's session still counts as one): "Didn't
-// get the code?" writes it to the person's Telegram at once, as
-// auth.resendCode sends by the next type; from there the screens go on as
-// for a code that went to Telegram first.
-func TestResendOfInAppCodeGoesThroughTelegram(t *testing.T) {
+// A code in the app goes to the person's Telegram too, the same one, and
+// either message signs in (task 126). The screen stays that of the app;
+// "Didn't get the code?" only shows where else the code is, without writing
+// or counting anything again.
+func TestInAppCodeIsCopiedToTelegram(t *testing.T) {
 	ctx := context.Background()
 	m, _ := newLogic(t)
 	s := &fakeSender{result: logincode.SendSent, account: "pluma_codes"}
@@ -564,10 +565,74 @@ func TestResendOfInAppCodeGoesThroughTelegram(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sent := codeData.ToAuthSentCode()
-	if typeOf(codeData) != mtproto.Predicate_auth_sentCodeTypeApp || len(s.codes) != 0 || len(d.delivered) != 1 {
-		t.Fatal("the account wrote while the app could be used")
+	if typeOf(codeData) != mtproto.Predicate_auth_sentCodeTypeApp {
+		t.Fatalf("type %s", typeOf(codeData))
 	}
+	if len(d.delivered) != 1 || len(s.codes) != 1 || d.delivered[0] != s.codes[0] {
+		t.Fatalf("in the app %d codes, in Telegram %d; want the same one in both", len(d.delivered), len(s.codes))
+	}
+	if fmt.Sprint(s.resends) != "[false]" {
+		t.Fatalf("resends %v", s.resends)
+	}
+
+	resent, err := m.DoAuthReSendCode(ctx, authKeyId, phone, codeData.PhoneCodeHash, clientIP)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := resent.ToAuthSentCode()
+	if typeOf(resent) != mtproto.Predicate_auth_sentCodeTypeFragmentSms || got.GetType().GetUrl() != "tg://resolve?domain=pluma_codes" ||
+		got.GetNextType().GetPredicateName() != mtproto.Predicate_auth_codeTypeSms {
+		t.Fatalf("didn't get the code: %v", got)
+	}
+	if len(s.codes) != 1 {
+		t.Fatalf("the account wrote again: %d codes", len(s.codes))
+	}
+	if _, err := m.DoAuthSignIn(ctx, authKeyId, phone, d.delivered[0], codeData.PhoneCodeHash, clientIP); err != nil {
+		t.Fatalf("signIn: %v", err)
+	}
+}
+
+// The copy is valid as long as its code: after that "Didn't get the code?"
+// writes a new one.
+func TestExpiredCopyIsWrittenAnew(t *testing.T) {
+	ctx := context.Background()
+	m, _ := newLogic(t)
+	s := &fakeSender{result: logincode.SendSent, account: "pluma_codes"}
+	m.Codes.SetSender(s)
+	codeData, err := m.DoAuthSendCode(ctx, authKeyId, 7, phone, userId, clientIP, &fakeDelivery{others: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	m.now = func() time.Time { return time.Now().Add(logincode.CodeTTL) }
+	resent, err := m.DoAuthReSendCode(ctx, authKeyId, phone, codeData.PhoneCodeHash, clientIP)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if typeOf(resent) != mtproto.Predicate_auth_sentCodeTypeFragmentSms || len(s.codes) != 2 {
+		t.Fatalf("type %s, codes %d", typeOf(resent), len(s.codes))
+	}
+}
+
+// A code in the app whose copy Telegram did not take (an old install's
+// session still counts as one): "Didn't get the code?" writes it to the
+// person's Telegram at once, as auth.resendCode sends by the next type; from
+// there the screens go on as for a code that went to Telegram first.
+func TestResendOfInAppCodeGoesThroughTelegram(t *testing.T) {
+	ctx := context.Background()
+	m, _ := newLogic(t)
+	s := &fakeSender{result: logincode.SendBusy}
+	m.Codes.SetSender(s)
+	d := &fakeDelivery{others: true}
+	codeData, err := m.DoAuthSendCode(ctx, authKeyId, 7, phone, userId, clientIP, d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sent := codeData.ToAuthSentCode()
+	if typeOf(codeData) != mtproto.Predicate_auth_sentCodeTypeApp || len(s.codes) != 1 || len(d.delivered) != 1 {
+		t.Fatalf("type %s, copies %d, in the app %d", typeOf(codeData), len(s.codes), len(d.delivered))
+	}
+	// The copy refused; from here on Telegram takes the codes.
+	s.result, s.account, s.codes, s.resends = logincode.SendSent, "pluma_codes", nil, nil
 	if sent.GetNextType().GetPredicateName() != mtproto.Predicate_auth_codeTypeSms || sent.GetTimeout() != nil {
 		t.Fatalf("app: next %v, timeout %v", sent.GetNextType(), sent.GetTimeout())
 	}
@@ -616,10 +681,15 @@ func TestResendOfInAppCodeNotFoundInTelegram(t *testing.T) {
 	m, _ := newLogic(t)
 	s := &fakeSender{result: logincode.SendNoTelegram}
 	m.Codes.SetSender(s)
-	codeData, err := m.DoAuthSendCode(ctx, authKeyId, 7, phone, userId, clientIP, &fakeDelivery{others: true})
+	d := &fakeDelivery{others: true}
+	codeData, err := m.DoAuthSendCode(ctx, authKeyId, 7, phone, userId, clientIP, d)
 	if err != nil {
 		t.Fatal(err)
 	}
+	if typeOf(codeData) != mtproto.Predicate_auth_sentCodeTypeApp || len(d.delivered) != 1 || len(s.codes) != 1 {
+		t.Fatalf("a refused copy changed the code in the app: type %s, in the app %d, tried %d", typeOf(codeData), len(d.delivered), len(s.codes))
+	}
+	s.codes = nil
 	resent, err := m.DoAuthReSendCode(ctx, authKeyId, phone, codeData.PhoneCodeHash, clientIP)
 	if err != nil {
 		t.Fatal(err)
@@ -646,12 +716,14 @@ func TestResendOfInAppCodeNotFoundInTelegram(t *testing.T) {
 func TestResendLimitsCountDeliveriesOnly(t *testing.T) {
 	ctx := context.Background()
 	m, _ := newLogic(t)
-	s := &fakeSender{result: logincode.SendSent, account: "pluma_codes"}
+	s := &fakeSender{result: logincode.SendBusy}
 	m.Codes.SetSender(s)
 	codeData, err := m.DoAuthSendCode(ctx, authKeyId, 7, phone, userId, clientIP, &fakeDelivery{others: true})
 	if err != nil {
 		t.Fatal(err)
 	}
+	// No copy went to Telegram; from here on it takes the codes.
+	s.result, s.account, s.codes = logincode.SendSent, "pluma_codes", nil
 	// The other requests of this phone from this address this hour, from
 	// other devices: one delivery short of the per-address budget.
 	for i := int64(1); i < logincode.SendCodePerPhoneIP.Limit; i++ {

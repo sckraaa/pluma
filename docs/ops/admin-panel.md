@@ -41,7 +41,7 @@
 
    Таблица `admin_audit` только на добавление: ни обновить, ни удалить запись пользователь панели не может. В таблицы других сервисов панель пишет только через их RPC; исключения записаны в ADR 0042.
 3. В `.env`: `PANEL_ORIGIN=https://<имя>.<tailnet>.ts.net` и `ADMIN_MYSQL_PASSWORD`. Панель также читает `REDIS_PASSWORD` и `LOGIN_CODE_HMAC_KEY` (те же, что у `bff`), необязательные `PANEL_GRAFANA_URL` (ссылка на Grafana в разделе «Система») и `RELEASES_ADMIN_TOKEN` (раздел «Выпуски», см. `docs/ops/releases.md`).
-4. Запустить сервис: `docker compose -f docker-compose.yaml ... -f docker-compose.admin.yaml up -d admin`. Он слушает `127.0.0.1:9100`, порт наружу не пробрасывается: контейнер работает с сетью хоста.
+4. Запустить сервис: `docker compose -f docker-compose.yaml ... -f docker-compose.admin.yaml up -d admin`. Он слушает `127.0.0.1:9100`, порт наружу не пробрасывается: контейнер работает с сетью хоста. Имя `etcd` ведёт внутри него на `127.0.0.1` (`extra_hosts`): без этого панель через минуту после запуска теряет сервисы, и карточка пользователя грузится бесконечно (задача 126).
 5. Опубликовать в tailnet: `tailscale serve --bg --https=443 http://127.0.0.1:9100`. Пускать только с ваших устройств: правила (ACL) tailnet.
 6. Первый вход: `docker compose exec bff ./pluma-admin -f ../etc2/bff.yaml panel owner <login@tailnet>`.
 7. Открыть `PANEL_ORIGIN`, зарегистрировать ключ доступа (Touch ID или Face ID).

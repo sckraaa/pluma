@@ -16,6 +16,12 @@ services:
     image: ${PLUMA_ADMIN_IMAGE:-pluma-admin-panel:local}
     restart: unless-stopped
     network_mode: host
+    # The etcd client replaces the endpoint of admin.yaml within a minute with
+    # the address etcd advertises, http://etcd:2379, a name the host does not
+    # know: without this the panel loses the services, and a page that needs
+    # one loads forever.
+    extra_hosts:
+      - "etcd:127.0.0.1"
     environment:
       PANEL_ORIGIN: ${PANEL_ORIGIN:?set PANEL_ORIGIN in .env, the panel's https address in the tailnet}
       ADMIN_MYSQL_PASSWORD: ${ADMIN_MYSQL_PASSWORD:?set ADMIN_MYSQL_PASSWORD in .env, the password of the pluma_admin database user}
