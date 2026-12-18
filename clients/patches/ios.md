@@ -1314,3 +1314,7 @@ ci/lint.sh                                        # shellcheck и actionlint
 - **I-140. Групповые звонки на движке custom.** `GroupCallEngineSelection.swift`: всегда `GroupInstanceCustomImpl`. По умолчанию апстрим взял движок на PeerConnection: он не шлёт отчёт `PlumaE2EStatus` и с нашим SFU не проверялся.
 - **I-141. Правки общего ядра отдельно: `ci/patch.py --core`.** `CORE_DIRS`, `CoreTree`, `patch_core`: только TelegramCore, MtProtoKit, Postbox, TelegramVoip, TgVoipWebrtc/tgcalls и third-party/td, для порта macOS. `--tgcalls` указывает отдельную копию tgcalls. Проверка: `test_core` (результат равен тем же файлам полного патча).
 - **Слой 237.** iOS остаётся на 13.5 (слой 236, последний релиз апстрима на 2026-12-09); сервер слоя 237 отвечает ему конструкторами 236. Привязку к SIM-карте 13.5 не вызывает (в `TelegramCore/Sources` нет вызовов).
+
+## Язык записанного сообщения (задача 127)
+
+- **I-142. Сначала языки человека, русский первым.** `SPEECH_LANGUAGE_EDITS` в `ci/patch.py`: без вердикта определителя сообщение читается по-русски, другой язык требует порога живой диктовки, русская модель загружается заранее (ADR 0077). Отступление от руководства апстрима: при обновлении сверить выбор языка записанных сообщений. Проверка: `verify_speech_language`, порча в `UpstreamTest`. PR: https://github.com/sckraaa/pluma-ios/pull/32.
