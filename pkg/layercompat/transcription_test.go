@@ -27,7 +27,7 @@ import (
 func TestTranscriptionOnEveryLayer(t *testing.T) {
 	for _, layer := range []int32{228, 233, 236, 237} {
 		pending := mtproto.MakeTLMessagesTranscribedAudio(&mtproto.Messages_TranscribedAudio{Pending: true, TranscriptionId: 41}).To_Messages_TranscribedAudio()
-		b, err := EncodeFor(pending, layer)
+		b, err := EncodeFor(pending, layer, NoCaps)
 		if err != nil {
 			t.Fatalf("layer %d: %v", layer, err)
 		}
@@ -44,7 +44,7 @@ func TestTranscriptionOnEveryLayer(t *testing.T) {
 		}
 
 		final := mtproto.MakeTLMessagesTranscribedAudio(&mtproto.Messages_TranscribedAudio{TranscriptionId: 41, Text: "Привет."}).To_Messages_TranscribedAudio()
-		if b, err = EncodeFor(final, layer); err != nil {
+		if b, err = EncodeFor(final, layer, NoCaps); err != nil {
 			t.Fatalf("layer %d: %v", layer, err)
 		}
 		if flags := int32FromBytes(b[4:]); flags != 0 {
@@ -57,14 +57,14 @@ func TestTranscriptionOnEveryLayer(t *testing.T) {
 			TranscriptionId: 41,
 			Text:            "Привет.",
 		}).To_Update())
-		o, err := For(updates, layer)
+		o, err := For(updates, layer, NoCaps)
 		if err != nil {
 			t.Fatalf("layer %d: %v", layer, err)
 		}
 		if kept := o.(*mtproto.Updates).GetUpdates(); len(kept) != 1 {
 			t.Fatalf("layer %d: the update was left out: %v", layer, kept)
 		}
-		if b, err = EncodeFor(updates, layer); err != nil {
+		if b, err = EncodeFor(updates, layer, NoCaps); err != nil {
 			t.Fatalf("layer %d: %v", layer, err)
 		}
 		back := &mtproto.Updates{}

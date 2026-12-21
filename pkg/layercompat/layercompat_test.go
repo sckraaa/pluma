@@ -73,7 +73,7 @@ func decodeMessage(t *testing.T, b []byte) *mtproto.Message {
 
 func TestStoredKeyboardForNewLayer(t *testing.T) {
 	stored := message(inlineMarkup(), nil)
-	b, err := EncodeFor(stored, 233)
+	b, err := EncodeFor(stored, 233, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -96,14 +96,14 @@ func TestStoredKeyboardForNewLayer(t *testing.T) {
 
 func TestStoredKeyboardStaysForOldLayer(t *testing.T) {
 	stored := message(inlineMarkup(), nil)
-	o, err := For(stored, 228)
+	o, err := For(stored, 228, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if o != mtproto.TLObject(stored) {
 		t.Fatal("a form the layer has must not be copied")
 	}
-	b, err := EncodeFor(stored, 228)
+	b, err := EncodeFor(stored, 228, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -114,7 +114,7 @@ func TestStoredKeyboardStaysForOldLayer(t *testing.T) {
 }
 
 func TestReplyKeyboardTypedForNewLayer(t *testing.T) {
-	b, err := EncodeFor(message(replyKeyboard(), nil), 233)
+	b, err := EncodeFor(message(replyKeyboard(), nil), 233, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -129,7 +129,7 @@ func TestReplyKeyboardTypedForNewLayer(t *testing.T) {
 
 func TestCanonicalBackAndForth(t *testing.T) {
 	sent := message(inlineMarkup(), nil)
-	o, err := For(sent, 233)
+	o, err := For(sent, 233, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -152,7 +152,7 @@ func TestCanonicalBackAndForth(t *testing.T) {
 
 func TestUnknownMediaBecomesUnsupported(t *testing.T) {
 	widget := mtproto.MakeTLMessageMediaWidget(&mtproto.MessageMedia{Width: 1, Height: 2, Payload: []byte("p")}).To_MessageMedia()
-	b, err := EncodeFor(message(nil, widget), 228)
+	b, err := EncodeFor(message(nil, widget), 228, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -163,7 +163,7 @@ func TestUnknownMediaBecomesUnsupported(t *testing.T) {
 		t.Fatal("the original was changed")
 	}
 	// the newer layer keeps it
-	b, err = EncodeFor(message(nil, widget), 233)
+	b, err = EncodeFor(message(nil, widget), 233, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -181,7 +181,7 @@ func TestUnknownUpdateIsLeftOut(t *testing.T) {
 		Users: []*mtproto.User{},
 		Chats: []*mtproto.Chat{},
 	}).To_Updates()
-	o, err := For(updates, 228)
+	o, err := For(updates, 228, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -200,18 +200,18 @@ func TestRequiredFieldMakesParentGoAway(t *testing.T) {
 	full := mtproto.MakeTLUserFull(&mtproto.UserFull{Id: 1,
 		Settings: &mtproto.PeerSettings{PredicateName: "peerSettingsFromTheFuture"},
 	}).To_UserFull()
-	if _, err := EncodeFor(full, 233); err == nil {
+	if _, err := EncodeFor(full, 233, NoCaps); err == nil {
 		t.Fatalf("got %v", err)
 	}
 }
 
 func TestChannelFormsByLayer(t *testing.T) {
 	ch := mtproto.MakeTLChannel(&mtproto.Chat{Id: 9, Title: "c", ForumSidebar: true, Photo: mtproto.MakeTLChatPhotoEmpty(nil).To_ChatPhoto()}).To_Chat()
-	new_, err := EncodeFor(ch, 233)
+	new_, err := EncodeFor(ch, 233, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
-	old, err := EncodeFor(ch, 228)
+	old, err := EncodeFor(ch, 228, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -269,7 +269,7 @@ func TestQuoteRichForOldLayer(t *testing.T) {
 	}).To_MessageReplyHeader()
 	m := message(nil, nil)
 	m.ReplyTo = h
-	o, err := For(m, 228)
+	o, err := For(m, 228, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -280,7 +280,7 @@ func TestQuoteRichForOldLayer(t *testing.T) {
 	if h.GetQuoteText() != nil {
 		t.Fatal("the stored header was changed")
 	}
-	if o2, _ := For(m, 233); o2.(*mtproto.Message).GetReplyTo().GetQuoteText() != nil {
+	if o2, _ := For(m, 233, NoCaps); o2.(*mtproto.Message).GetReplyTo().GetQuoteText() != nil {
 		t.Fatal("layer 232 and later derive the text themselves")
 	}
 }
@@ -333,7 +333,7 @@ func TestLoneButtonByLayer(t *testing.T) {
 		return k
 	}
 
-	b, err := EncodeFor(stored, 233)
+	b, err := EncodeFor(stored, 233, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -348,7 +348,7 @@ func TestLoneButtonByLayer(t *testing.T) {
 		t.Fatalf("layer 233: %v", got)
 	}
 
-	b, err = EncodeFor(stored, 228)
+	b, err = EncodeFor(stored, 228, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -107,6 +107,7 @@ type fakeAuthsessionClient struct {
 	setLayerCalls          int
 	setInitConnectionCalls int
 	setInitConnectionIn    *authsession.TLAuthsessionSetInitConnection
+	setInitConnectionErr   error
 
 	bindTempAuthKeyCalls int
 	bindTempAuthKeyMD    *metadata.RpcMetadata
@@ -182,6 +183,9 @@ func (f *fakeAuthsessionClient) AuthsessionSetLayer(context.Context, *authsessio
 }
 func (f *fakeAuthsessionClient) AuthsessionSetInitConnection(_ context.Context, in *authsession.TLAuthsessionSetInitConnection) (*mtproto.Bool, error) {
 	f.setInitConnectionCalls++
+	if f.setInitConnectionErr != nil {
+		return nil, f.setInitConnectionErr
+	}
 	f.setInitConnectionIn = in
 	return nil, nil
 }

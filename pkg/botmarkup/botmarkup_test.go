@@ -206,11 +206,11 @@ func TestLoginButtonEncodingHidesBot(t *testing.T) {
 		}).To_Message()
 	}
 	for _, layer := range []int32{228, 233, 236} {
-		a, err := layercompat.EncodeFor(message(stored), layer)
+		a, err := layercompat.EncodeFor(message(stored), layer, layercompat.NoCaps)
 		if err != nil {
 			t.Fatalf("layer %d: %v", layer, err)
 		}
-		b, err := layercompat.EncodeFor(message(bare), layer)
+		b, err := layercompat.EncodeFor(message(bare), layer, layercompat.NoCaps)
 		if err != nil {
 			t.Fatalf("layer %d: %v", layer, err)
 		}
