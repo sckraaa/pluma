@@ -19,74 +19,29 @@
 package core
 
 import (
-	"context"
-	"time"
-
-	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	"github.com/teamgram/proto/mtproto"
-	"github.com/teamgram/teamgram-server/app/service/biz/user/internal/dal/dataobject"
-	"github.com/teamgram/teamgram-server/app/service/biz/user/internal/dao"
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
 )
 
-// UserSaveMusic
-// user.saveMusic flags:# unsave:flags.0?true user_id:long id:long after_id:flags.15?long = Bool;
+// UserSaveMusic changes the music of the profile of user_id (Dao.SaveMusic).
+// It answers boolFalse only when after_id is not a track of the profile.
 func (c *UserCore) UserSaveMusic(in *user.TLUserSaveMusic) (*mtproto.Bool, error) {
-	if in.GetUnsave() {
-		unsaveIdx := -1
-		nextId := int64(-1)
-
-		doList, _ := c.svcCtx.Dao.UserSavedMusicDAO.SelectListWithCB(
-			c.ctx,
-			in.GetUserId(),
-			func(sz int, i int, v *dataobject.UserSavedMusicDO) {
-				if v.SavedMusicId == in.GetUserId() {
-					_, _ = c.svcCtx.Dao.UserSavedMusicDAO.Delete(c.ctx, in.GetUserId(), in.GetId())
-					unsaveIdx = i
-				}
-			},
-		)
-
-		// if unsaveIdx >= 0 {
-		if unsaveIdx == 0 {
-			if len(doList) > 1 {
-				nextId = doList[1].SavedMusicId
-			} else {
-				nextId = 0
-			}
-		} else if unsaveIdx > 0 {
-			nextId = doList[0].SavedMusicId
-		}
-
-		if nextId >= 0 {
-			_, _, _ = c.svcCtx.Dao.CachedConn.Exec(
-				c.ctx,
-				func(ctx context.Context, conn *sqlx.DB) (int64, int64, error) {
-					_, err := c.svcCtx.Dao.UsersDAO.UpdateSavedMusicId(c.ctx, nextId, in.GetUserId())
-					return 0, 0, err
-				},
-				dao.GenCacheUserDataCacheKey(in.GetUserId()))
-		}
-	} else {
-		_, _, err := c.svcCtx.Dao.UserSavedMusicDAO.InsertOrUpdate(c.ctx, &dataobject.UserSavedMusicDO{
-			UserId:       in.GetUserId(),
-			SavedMusicId: in.GetId(),
-			Order2:       time.Now().Unix() << 32,
-			Deleted:      false,
-		})
-		if err != nil {
-			c.Logger.Errorf("user.saveMusic - error: %v", err)
-			return mtproto.BoolFalse, nil
-		}
-
-		_, _, _ = c.svcCtx.Dao.CachedConn.Exec(
-			c.ctx,
-			func(ctx context.Context, conn *sqlx.DB) (int64, int64, error) {
-				_, err = c.svcCtx.Dao.UsersDAO.UpdateSavedMusicId(c.ctx, in.GetId(), in.GetUserId())
-				return 0, 0, err
-			},
-			dao.GenCacheUserDataCacheKey(in.GetUserId()))
+	if in.GetUserId() == 0 || in.GetId() == 0 {
+		err := mtproto.ErrInputRequestInvalid
+		c.Logger.Errorf("user.saveMusic - user %d, document %d: %v", in.GetUserId(), in.GetId(), err)
+		return nil, err
 	}
-
-	return mtproto.BoolTrue, nil
+	// after_id is read for a track that is saved only: Desktop and iOS send
+	// none when a track is taken off (data/data_saved_music.cpp:144-168,
+	// TelegramEngine/Peers/SavedMusic.swift:188-190).
+	var after int64
+	if !in.GetUnsave() {
+		after = in.GetAfterId().GetValue()
+	}
+	ok, err := c.svcCtx.Dao.SaveMusic(c.ctx, in.GetUserId(), in.GetId(), after, in.GetUnsave())
+	if err != nil {
+		c.Logger.Errorf("user.saveMusic - user %d, document %d: %v", in.GetUserId(), in.GetId(), err)
+		return nil, err
+	}
+	return mtproto.ToBool(ok), nil
 }
