@@ -46,6 +46,7 @@ import (
 	langpackhelper "github.com/teamgram/teamgram-server/app/bff/langpack"
 	messages_helper "github.com/teamgram/teamgram-server/app/bff/messages"
 	miscellaneous_helper "github.com/teamgram/teamgram-server/app/bff/miscellaneous"
+	music_helper "github.com/teamgram/teamgram-server/app/bff/music"
 	notification_helper "github.com/teamgram/teamgram-server/app/bff/notification"
 	nsfw_helper "github.com/teamgram/teamgram-server/app/bff/nsfw"
 	passkeyhelper "github.com/teamgram/teamgram-server/app/bff/passkey"
@@ -802,6 +803,14 @@ func (s *Server) Initialize() error {
 
 		// feed_helper: the News feed, which is off (task 121).
 		mtproto.RegisterRPCFeedServer(grpcServer, feed_helper.New())
+
+		// music_helper: the Music section (task 134, ADR 0077 §6); the
+		// catalog is the music service's, the methods not served yet
+		// answer ERR_ENTERPRISE_IS_BLOCKED.
+		mtproto.RegisterRPCPlumaMusicServer(grpcServer, music_helper.New(music_helper.Config{
+			RpcServerConf: c.RpcServerConf,
+			MusicClient:   c.MusicClient,
+		}))
 
 		// clientmodels_helper: the models the clients run themselves
 		// (task 121).

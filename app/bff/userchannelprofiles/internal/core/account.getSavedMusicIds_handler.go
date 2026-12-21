@@ -23,8 +23,12 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
 )
 
-// AccountGetSavedMusicIds
-// account.getSavedMusicIds#e09d5faf hash:long = account.SavedMusicIds;
+// AccountGetSavedMusicIds returns the ids of the music of the caller's
+// profile, the top first, or account.savedMusicIdsNotModified when hash is
+// the hash of that list. Desktop and Web K ask every 30 seconds with the
+// hash of the ids they have, their own additions put at the front
+// (data/data_saved_music.cpp:71-92, :119; appSavedMusicManager.ts:103-125);
+// iOS asks with hash 0 (TelegramEngine/Peers/SavedMusic.swift:93-126).
 func (c *UserChannelProfilesCore) AccountGetSavedMusicIds(in *mtproto.TLAccountGetSavedMusicIds) (*mtproto.Account_SavedMusicIds, error) {
 	idList, err := c.svcCtx.Dao.UserClient.UserGetSavedMusicIdList(c.ctx, &user.TLUserGetSavedMusicIdList{
 		UserId: c.MD.UserId,
@@ -33,8 +37,15 @@ func (c *UserChannelProfilesCore) AccountGetSavedMusicIds(in *mtproto.TLAccountG
 		c.Logger.Errorf("account.getSavedMusicIds - error: %v", err)
 		return nil, err
 	}
+	ids := idList.GetDatas()
+	if in.GetHash() != 0 && in.GetHash() == savedMusicHash(ids) {
+		return mtproto.MakeTLAccountSavedMusicIdsNotModified(nil).To_Account_SavedMusicIds(), nil
+	}
+	if ids == nil {
+		ids = []int64{}
+	}
 
 	return mtproto.MakeTLAccountSavedMusicIds(&mtproto.Account_SavedMusicIds{
-		Ids: idList.GetDatas(),
+		Ids: ids,
 	}).To_Account_SavedMusicIds(), nil
 }

@@ -32,7 +32,7 @@ SHELLCHECK_SHA256_darwin.x86_64  := c2c15e08df0e8fbc374c335b230a7ee958c313fa5714
 SHELLCHECK_SHA256_linux.aarch64  := 68a8133197a50beb8803f8d42f9908d1af1c5540d4bb05fdfca8c1fa47decefc
 SHELLCHECK_SHA256_linux.x86_64   := b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e6d34b42ec6d54fe6f6
 
-all: idgen status dfs media authsession biz msg sync push bff session gnetway
+all: idgen status dfs media music authsession biz msg sync push bff session gnetway
 
 idgen:
 	@echo "build idgen..."
@@ -49,6 +49,10 @@ dfs:
 media:
 	@echo "build media..."
 	@go build -ldflags ${ldflags} -o teamgramd/bin/media -tags=jsoniter app/service/media/cmd/media/*.go
+
+music:
+	@echo "build music..."
+	@go build -ldflags ${ldflags} -o teamgramd/bin/music -tags=jsoniter app/service/music/cmd/music/*.go
 
 authsession:
 	@echo "build authsession..."
@@ -91,6 +95,7 @@ clean:
 	@rm -rf teamgramd/bin/status
 	@rm -rf teamgramd/bin/dfs
 	@rm -rf teamgramd/bin/media
+	@rm -rf teamgramd/bin/music
 	@rm -rf teamgramd/bin/authsession
 	@rm -rf teamgramd/bin/biz
 	@rm -rf teamgramd/bin/msgtransfer

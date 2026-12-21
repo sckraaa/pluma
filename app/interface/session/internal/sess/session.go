@@ -20,6 +20,7 @@ package sess
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
@@ -132,6 +133,10 @@ type session struct {
 	canSync         bool
 	isHttp          bool
 	httpQueue       *httpRequestQueue
+	// caps are the capabilities of the session's own initConnection and
+	// capsOwn says that it sent one (clientCaps).
+	caps    layercompat.Caps
+	capsOwn bool
 }
 
 func newSession(sessionId int64, sessList *SessionList) *session {
@@ -157,6 +162,20 @@ func newSession(sessionId int64, sessList *SessionList) *session {
 	}
 
 	return sess
+}
+
+// clientCaps are the capabilities everything sent to the session is encoded
+// with (ADR 0077 §6). A key is shared by several processes of one app (the
+// extensions of iOS and macOS), each with sessions of its own, so the session
+// goes by what its own initConnection declared. One that has not sent it goes
+// by what the key declared last: Android sends initConnection once per version
+// of the app, not per session (tgnet ConnectionsManager.cpp:3202, 1557-1558).
+// With neither, there is no capability.
+func (c *session) clientCaps() layercompat.Caps {
+	if c.capsOwn {
+		return c.caps
+	}
+	return c.sessList.cb.keyCaps()
 }
 
 func (c *session) String() string {
@@ -472,15 +491,26 @@ func (c *session) sendRpcResultToQueue(ctx context.Context, gatewayId string, re
 		ReqMsgId: reqMsgId,
 		Result:   result,
 	}
-	body, err := layercompat.EncodeFor(rpcResult, c.sessList.cb.Layer())
+	body, err := layercompat.EncodeFor(rpcResult, c.sessList.cb.Layer(), c.clientCaps())
 	if err != nil {
 		// Never a part of an object: the client gets an error for its
 		// request instead.
-		logx.WithContext(ctx).Errorf("sendRpcResultToQueue - %T for layer %d: %v", result, c.sessList.cb.Layer(), err)
+		rpcErr := mtproto.ErrInternalServerError
+		if errors.Is(err, layercompat.ErrNoCapability) {
+			// The answer is one of Pluma's own and the session has not
+			// declared its capability: for this session the method is one
+			// the server does not serve, and it is answered as those are.
+			// A 400, which a client does not repeat (a 500 it does), and
+			// no fault of the server to log.
+			rpcErr = mtproto.ErrEnterpriseIsBlocked
+			logx.WithContext(ctx).Debugf("sendRpcResultToQueue - %T left out: %v", result, err)
+		} else {
+			logx.WithContext(ctx).Errorf("sendRpcResultToQueue - %T for layer %d: %v", result, c.sessList.cb.Layer(), err)
+		}
 		body, err = layercompat.EncodeFor(&mtproto.TLRpcResult{
 			ReqMsgId: reqMsgId,
-			Result:   mtproto.NewRpcError(mtproto.ErrInternalServerError),
-		}, c.sessList.cb.Layer())
+			Result:   mtproto.NewRpcError(rpcErr),
+		}, c.sessList.cb.Layer(), c.clientCaps())
 		if err != nil {
 			logx.WithContext(ctx).Errorf("sendRpcResultToQueue - rpc_error: %v", err)
 			return
@@ -496,6 +526,9 @@ func (c *session) sendRpcResultToQueue(ctx context.Context, gatewayId string, re
 	// cb(rawMsg)
 }
 
+// sendPushRpcResultToQueue queues a result that is already encoded, so nothing
+// here can fit it to the session: an answer that may hold a constructor of
+// Pluma's own must not come this way (layercompat.EncodeFor, clientCaps).
 func (c *session) sendPushRpcResultToQueue(gatewayId string, reqMsgId int64, result []byte) {
 	//rpcResult := &mtproto.TLRpcResult{
 	//	ReqMsgId: reqMsgId,
@@ -513,8 +546,14 @@ func (c *session) sendPushRpcResultToQueue(gatewayId string, reqMsgId int64, res
 }
 
 func (c *session) sendPushToQueue(ctx context.Context, gatewayId string, pushMsgId int64, pushMsg mtproto.TLObject) {
-	rawBytes, err := layercompat.EncodeFor(pushMsg, c.sessList.cb.Layer())
+	rawBytes, err := layercompat.EncodeFor(pushMsg, c.sessList.cb.Layer(), c.clientCaps())
 	if err != nil {
+		if errors.Is(err, layercompat.ErrNoCapability) {
+			// An update of Pluma's own for a build that does not know it:
+			// every older build gets here, it is not an error.
+			logx.WithContext(ctx).Debugf("sendPushToQueue - %T left out: %v", pushMsg, err)
+			return
+		}
 		logx.WithContext(ctx).Errorf("sendPushToQueue - %T for layer %d: %v", pushMsg, c.sessList.cb.Layer(), err)
 		return
 	}
@@ -540,7 +579,7 @@ func (c *session) sendPushToQueue(ctx context.Context, gatewayId string, pushMsg
 }
 
 func (c *session) sendRawToQueue(ctx context.Context, gatewayId string, msgId int64, confirm bool, rawMsg mtproto.TLObject) {
-	b, err := layercompat.EncodeFor(rawMsg, c.sessList.cb.Layer())
+	b, err := layercompat.EncodeFor(rawMsg, c.sessList.cb.Layer(), c.clientCaps())
 	if err != nil {
 		logx.WithContext(ctx).Errorf("sendRawToQueue - %T for layer %d: %v", rawMsg, c.sessList.cb.Layer(), err)
 		return
@@ -560,7 +599,7 @@ func (c *session) sendHttpDirectToGateway(ctx context.Context, ch chan interface
 	}
 
 	salt := c.sessList.cacheSalt.GetSalt()
-	b, err := layercompat.EncodeFor(obj, c.sessList.cb.Layer())
+	b, err := layercompat.EncodeFor(obj, c.sessList.cb.Layer(), c.clientCaps())
 	if err != nil {
 		logx.WithContext(ctx).Errorf("sendHttpDirectToGateway - %T for layer %d: %v", obj, c.sessList.cb.Layer(), err)
 		return false, err
@@ -597,7 +636,7 @@ func (c *session) sendDirectToGateway(ctx context.Context, gatewayId string, con
 	}
 
 	salt := c.sessList.cacheSalt.GetSalt()
-	b, encErr := layercompat.EncodeFor(obj, c.sessList.cb.Layer())
+	b, encErr := layercompat.EncodeFor(obj, c.sessList.cb.Layer(), c.clientCaps())
 	if encErr != nil {
 		logx.WithContext(ctx).Errorf("sendDirectToGateway - %T for layer %d: %v", obj, c.sessList.cb.Layer(), encErr)
 		return false, encErr

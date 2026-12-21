@@ -183,6 +183,14 @@ const translateTimeout = 150 * time.Second
 // deadline before it would turn into a 500.
 const outsideTimeout = 40 * time.Second
 
+// musicTimeout is the deadline of the methods of the Music section that
+// may wait for the music engine (task 134, ADR 0077): bff waits for the
+// music service 20 s (MusicClient.Timeout of bff.yaml), which waits for one
+// call of the engine at most 15 s (Engine.Timeout of music.yaml) and then
+// answers MUSIC_UNAVAILABLE; a deadline before that would answer 500,
+// which the clients repeat. The session runs them aside (runsAside).
+const musicTimeout = 25 * time.Second
+
 // invokeTimeout is how long a request waits for bff.
 func invokeTimeout(object mtproto.TLObject) time.Duration {
 	// Fixed @LionPuChiPuChi, 2018-12-19
@@ -206,6 +214,9 @@ func invokeTimeout(object mtproto.TLObject) time.Duration {
 		*mtproto.TLMessagesGetBotWidgetQueryAnswer,
 		*mtproto.TLUploadGetWebFile:
 		return outsideTimeout
+	case *mtproto.TLPlumaMusicGetAlbum,
+		*mtproto.TLPlumaMusicGetArtist:
+		return musicTimeout
 	}
 	return 5 * time.Second
 }

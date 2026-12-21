@@ -29,6 +29,10 @@ echo "build media ..."
 cd ${TEAMGRAMAPP}/service/media/cmd/media
 go build "${BUILD_FLAGS[@]}" -o ${INSTALL}/bin/media
 
+echo "build music ..."
+cd ${TEAMGRAMAPP}/service/music/cmd/music
+go build "${BUILD_FLAGS[@]}" -o ${INSTALL}/bin/music
+
 echo "build authsession ..."
 cd ${TEAMGRAMAPP}/service/authsession/cmd/authsession
 go build "${BUILD_FLAGS[@]}" -o ${INSTALL}/bin/authsession

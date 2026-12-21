@@ -13,9 +13,9 @@ import (
 const repoRoot = "../.."
 
 var (
-	coverageRow = regexp.MustCompile("(?m)^\\| `([a-z]+\\.[A-Za-z0-9_]+)` \\| (\\w+) \\|")
+	coverageRow = regexp.MustCompile("(?m)^\\| `([A-Za-z]+\\.[A-Za-z0-9_]+)` \\| (\\w+) \\|")
 	versionTail = regexp.MustCompile(`[0-9A-F]{6,8}$`)
-	methodName  = regexp.MustCompile(`[a-z]+\.[A-Za-z0-9_]+`)
+	methodName  = regexp.MustCompile(`[A-Za-z]+\.[A-Za-z0-9_]+`)
 	schemaField = regexp.MustCompile(`(?m)^func \(m \*(TL\w+)\) Set(\w+)\(`)
 )
 

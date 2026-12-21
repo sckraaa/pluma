@@ -1,0 +1,157 @@
+# The Music section (ADR 0077, docs/ops/music.md): our music service and the
+# engine behind it, in the first release's mode, stream only. Added to the
+# services command after the other compose files:
+#
+#   docker compose -f docker-compose.yaml ... -f docker-compose.music.yaml up -d music music-engine music-ytdlp
+#
+# Three containers:
+#   - music, app/service/music from the image of the services: the only
+#     caller of the engine (ADR 0077 §1.6); bff reaches it over etcd;
+#   - music-engine, the engine, an OpenSubsonic server: catalog, search,
+#     the stream from YouTube; it sees neither users nor phone numbers, only
+#     the one account of the music service;
+#   - music-ytdlp, the engine's YouTube helper (yt-dlp behind HTTP), which
+#     only the engine calls.
+# The engine and its helper are on music_net alone and publish no port:
+# nothing outside this file reaches them, the clients least of all. Both
+# images are the engine's official builds, unmodified, pinned by digest
+# (ADR 0077 §2); a new release is a new digest here, docs/ops/music.md
+# says how it is checked first.
+#
+# The engine runs as the release wants it (ADR 0077 §3): its own server
+# without Navidrome, outside music streamed and never saved, no Soulseek, no
+# download on play, no prefetch, no Last.fm, no sounds-alike radio (its
+# analyser is not deployed), no update checks, covers without its badge.
+# Only m4a comes from YouTube: the helper's format selector without the
+# WebM fallback.
+#
+# Limits: MUSIC_MEMORY, MUSIC_ENGINE_MEMORY, MUSIC_YTDLP_MEMORY and the CPUs
+# in .env (.env.example has the defaults), never an edit of this file on a
+# server.
+services:
+  music:
+    mem_limit: ${MUSIC_MEMORY:-256m}
+    memswap_limit: ${MUSIC_MEMORY:-256m}
+    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    image: ${TEAMGRAM_IMAGE:-pluma-teamgram:local}
+    pull_policy: never
+    restart: ${TEAMGRAM_RESTART:-unless-stopped}
+    working_dir: /app/bin
+    command: ["./music", "-f=../etc2/music.yaml"]
+    # It keeps nothing on disk: the registry is in MySQL, the covers go to
+    # dfs.
+    read_only: true
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/20680"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 2s
+      retries: 3
+    environment:
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      # The password of the music service's account in the engine; the
+      # service creates the account on the engine's first start.
+      MUSIC_ENGINE_PASSWORD: ${MUSIC_ENGINE_PASSWORD:?set MUSIC_ENGINE_PASSWORD in .env (openssl rand -hex 32)}
+      # With a second network go-zero must be told which address to register
+      # in etcd (see bff in docker-compose.maps.yaml).
+      POD_IP: ${PLUMA_MUSIC_IP:-172.20.255.11}
+    networks:
+      teamgram_net:
+        ipv4_address: ${PLUMA_MUSIC_IP:-172.20.255.11}
+      music_net: {}
+    # Without the engine the service starts and answers MUSIC_UNAVAILABLE;
+    # without dfs and media it could not store a cover.
+    depends_on:
+      dfs:
+        condition: service_healthy
+      media:
+        condition: service_healthy
+    stop_grace_period: 20s
+
+  music-engine:
+    mem_limit: ${MUSIC_ENGINE_MEMORY:-768m}
+    memswap_limit: ${MUSIC_ENGINE_MEMORY:-768m}
+    cpus: ${MUSIC_ENGINE_CPUS:-2}
+    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    image: ${MUSIC_ENGINE_IMAGE:-ghcr.io/winters27/octo@sha256:50248ce9a5d060d58efc469ac49766f92b07a4a27da62273915b3a4d321f50ed}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+      # The engine's music folder. Outside music is never saved in this
+      # mode, so nothing lands here; a small tmpfs makes a save that should
+      # not happen fail instead of filling a disk.
+      - /music:size=16m
+    environment:
+      # Its own server, no Navidrome.
+      Server__Mode: Octo
+      # Search and stream, never save.
+      Subsonic__OutsideMusic: StreamOnly
+      Subsonic__DownloadOnPlay: "false"
+      Subsonic__WaitForLosslessOnPlay: "false"
+      Library__DownloadPath: /music
+      YouTube__ShimUrl: http://music-ytdlp:8080
+      Soulseek__Enabled: "false"
+      Prefetch__Enabled: "false"
+      # The analyser of how songs sound is not deployed.
+      RadioSources__SoundsAlike: "false"
+      # No Last.fm: the keys stay empty.
+      LastFm__ApiKey: ""
+      LastFm__ApiSecret: ""
+      Updates__Check: "false"
+      # Covers as they are: the engine otherwise draws its logo on the
+      # covers of outside music for every client but its own apps (its
+      # controllers/subsonic/media.rs), and the music service stores them
+      # as photos of Pluma.
+      Subsonic__CoverBadge: "false"
+    volumes:
+      # Its database (accounts, the ids it handed out) and its cover cache.
+      - music_engine_data:/app/config
+    networks:
+      - music_net
+    depends_on:
+      - music-ytdlp
+    stop_grace_period: 20s
+
+  music-ytdlp:
+    mem_limit: ${MUSIC_YTDLP_MEMORY:-384m}
+    memswap_limit: ${MUSIC_YTDLP_MEMORY:-384m}
+    cpus: ${MUSIC_YTDLP_CPUS:-2}
+    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    image: ${MUSIC_YTDLP_IMAGE:-ghcr.io/winters27/octo-yt-dlp-shim@sha256:6018d31e36f53bff93ed6b223894206189e65e8339784b3e2d209a7854c82a5d}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+      # Its download endpoint is never called; see /music of the engine.
+      - /music:size=16m
+      # gunicorn's control socket.
+      - /root/.gunicorn:size=1m
+    environment:
+      # m4a (AAC) only: format 140, else another m4a, never WebM (ADR 0077
+      # §3, §4). The helper reads this variable itself.
+      YTDLP_AUDIO_FORMAT: 140/bestaudio[ext=m4a]
+      # yt-dlp runs from the volume below, so the copy it updates itself to
+      # when YouTube changes outlives a recreated container.
+      YTDLP_PATH: /opt/ytdlp/yt-dlp
+      META_DB_PATH: /var/lib/ytshim/meta.db
+    volumes:
+      - music_ytdlp_bin:/opt/ytdlp
+      - music_ytdlp_cache:/root/.cache/yt-dlp
+      - music_ytdlp_meta:/var/lib/ytshim
+    networks:
+      - music_net
+    stop_grace_period: 20s
+
+networks:
+  # The engine and its helper reach the internet (the catalogs, YouTube)
+  # from here; docs/ops/music.md says which address they leave from.
+  music_net:
+    driver: bridge
+
+volumes:
+  music_engine_data:
+  music_ytdlp_bin:
+  music_ytdlp_cache:
+  music_ytdlp_meta:

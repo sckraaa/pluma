@@ -1,0 +1,56 @@
+Name: service.music
+ListenOn: 0.0.0.0:20680
+Etcd:
+  Hosts:
+    - etcd:2379
+  Key: service.music
+# An answer may wait for one call of the engine (Engine.Timeout) and a
+# little for covers (CoverWait).
+Timeout: 20000
+Log:
+  ServiceName: service.music
+  # debug is for troubleshooting; no level logs what users search or play.
+  Level: info
+Prometheus:
+  Host: 0.0.0.0
+  Port: 20681
+  Path: /metrics
+Telemetry:
+  Name: service.music
+  Endpoint: jaeger:4317
+  Sampler: 1.0
+  Batcher: otlpgrpc
+
+# The registry of the catalog (migrate-20261221-music.sql).
+Mysql:
+  DSN: "teamgram:${MYSQL_PASSWORD}@tcp(mysql:3306)/teamgram?charset=utf8mb4&parseTime=true"
+  Active: 8
+  Idle: 8
+  IdleTimeout: 4h
+
+# The music engine of docker-compose.music.yaml, on music_net, and the
+# service's account in it, which the service creates on the engine's first
+# start (docs/ops/music.md).
+Engine:
+  URL: http://music-engine:8080
+  User: pluma
+  Password: "${MUSIC_ENGINE_PASSWORD}"
+  # Calls at once for the whole service, and how many more may wait.
+  Slots: 4
+  Queue: 64
+  Timeout: 15s
+CoverWait: 2s
+
+# The covers are stored as photos of Pluma.
+Dfs:
+  Etcd:
+    Hosts:
+      - etcd:2379
+    Key: service.dfs
+  Timeout: 120000
+Media:
+  Etcd:
+    Hosts:
+      - etcd:2379
+    Key: service.media
+  Timeout: 120000

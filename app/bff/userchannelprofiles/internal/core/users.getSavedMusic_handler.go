@@ -21,11 +21,10 @@ package core
 import (
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
-	"github.com/teamgram/teamgram-server/app/service/media/media"
 )
 
-// UsersGetSavedMusic
-// users.getSavedMusic#788d7fe3 id:InputUser offset:int limit:int hash:long = users.SavedMusic;
+// UsersGetSavedMusic returns a page of the music of a user's profile, the
+// top first (savedMusicAnswer). Its first track is userFull.saved_music.
 func (c *UserChannelProfilesCore) UsersGetSavedMusic(in *mtproto.TLUsersGetSavedMusic) (*mtproto.Users_SavedMusic, error) {
 	peer := mtproto.FromInputUser(c.MD.UserId, in.GetId())
 
@@ -50,25 +49,13 @@ func (c *UserChannelProfilesCore) UsersGetSavedMusic(in *mtproto.TLUsersGetSaved
 		return nil, err
 	}
 
-	if len(idList.GetDatas()) == 0 {
-		return mtproto.MakeTLUsersSavedMusic(&mtproto.Users_SavedMusic{
-			Count:     0,
-			Documents: []*mtproto.Document{},
-		}).To_Users_SavedMusic(), nil
-	}
-
-	// TODO: load documents by idList, offset, limit
-
-	dList, err := c.svcCtx.Dao.MediaClient.MediaGetDocumentList(c.ctx, &media.TLMediaGetDocumentList{
-		IdList: idList.GetDatas(),
-	})
+	// The whole list is loaded, not the page alone: a track whose document
+	// is gone is not counted, so that count is what the pages add up to.
+	documents, err := c.savedMusicDocuments(idList.GetDatas())
 	if err != nil {
 		c.Logger.Errorf("users.getSavedMusic - error: %v", err)
 		return nil, err
 	}
 
-	return mtproto.MakeTLUsersSavedMusic(&mtproto.Users_SavedMusic{
-		Count:     int32(len(dList.GetDatas())),
-		Documents: dList.GetDatas(),
-	}).To_Users_SavedMusic(), nil
+	return savedMusicAnswer(documents, in.GetOffset(), in.GetLimit(), in.GetHash()), nil
 }

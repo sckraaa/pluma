@@ -26,6 +26,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/media/media"
 	"github.com/teamgram/teamgram-server/pkg/botgames"
 	"github.com/teamgram/teamgram-server/pkg/botmarkup"
+	"github.com/teamgram/teamgram-server/pkg/videotimestamp"
 
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/wrapperspb"
@@ -342,7 +343,11 @@ func (c *BotsCore) inlineEditMedia(in *mtproto.InputMedia) (*mtproto.MessageMedi
 		if err != nil || document.GetPredicateName() != mtproto.Predicate_document || document.GetAccessHash() != ref.GetAccessHash() {
 			return nil, mtproto.ErrDocumentInvalid
 		}
-		return mtproto.MakeTLMessageMediaDocument(&mtproto.MessageMedia{Spoiler: in.GetSpoiler(), Document: document}).To_MessageMedia(), nil
+		return mtproto.MakeTLMessageMediaDocument(&mtproto.MessageMedia{
+			Spoiler:        in.GetSpoiler(),
+			Document:       document,
+			VideoTimestamp: videotimestamp.Of(in.GetVideoTimestamp(), document),
+		}).To_MessageMedia(), nil
 	}
 	return nil, mtproto.ErrMediaInvalid
 }

@@ -19,9 +19,25 @@
 // free. They are applied after the layers as the new true flags of a known id
 // are, and the run fails when a layer has taken one of their bits.
 //
+// Pluma's own constructors and methods are in a third file, -own
+// (schema/pluma_own.tl, ADR 0077 §6): whole lines no layer has, each under the
+// header of the capability a client declares to receive them. They are checked
+// (own.go) and added to every layer of the run, and -own-out gets the table of
+// their capabilities for pkg/layercompat.
+//
 // Output follows mtprotoc and the decoder limits of ADR 0009 (bounded vectors,
 // nested Encode errors returned). Running it again changes nothing. Afterwards
 // run protoc as in mtproto/build2.sh, then gofmt.
+//
+// The whole codec is the result of one run from the root of the repository,
+// with every layer that has a schema:
+//
+//	go run ./tools/tllayergen \
+//		-schema 232=tools/tllayergen/schema/api_232.tl \
+//		… one -schema for each layer, in ascending order … \
+//		-schema 237=tools/tllayergen/schema/api_237.tl \
+//		-overlay tools/tllayergen/schema/pluma.tl \
+//		-own tools/tllayergen/schema/pluma_own.tl
 package main
 
 import (
@@ -47,57 +63,97 @@ func main() {
 	dir := flag.String("dir", "third_party/teamgram-proto/mtproto", "the codec directory")
 	flag.Var(&schemas, "schema", "layer=path of a schema; repeat, in ascending order of layer")
 	overlay := flag.String("overlay", "", "path of Pluma's own fields of the layer's constructors (schema/pluma.tl)")
+	own := flag.String("own", "", "path of Pluma's own constructors and methods (schema/pluma_own.tl)")
+	ownOut := flag.String("own-out", "pkg/layercompat/own_predicates.go", "with -own: the Go file of the capability of every own constructor")
 	flag.Parse()
 	if len(schemas) == 0 {
 		log.Fatal("no -schema given")
 	}
-	g, err := load(*dir)
+	g, err := run(*dir, schemas, *overlay, *own, *ownOut)
 	if err != nil {
 		log.Fatal(err)
 	}
-	var last []item
+	log.Printf("added: %d constructors, %d new ids of known constructors, %d true flags, %d layer table entries", g.stats.added, g.stats.changed, g.stats.flags, g.stats.entries)
+}
+
+// run reads the codec of dir, adds the layers of schemas ("layer=path", in
+// ascending order) with the lines of own on each, then the fields of overlay,
+// and writes the codec back and the capabilities of own to ownOut. Nothing is
+// written when a check fails.
+func run(dir string, schemas []string, overlay, own, ownOut string) (*generator, error) {
+	g, err := load(dir)
+	if err != nil {
+		return nil, err
+	}
+	var (
+		order  []int
+		layers = map[int][]item{}
+	)
 	for _, s := range schemas {
 		layer, path, ok := strings.Cut(s, "=")
 		if !ok {
-			log.Fatalf("bad -schema %q", s)
+			return nil, fmt.Errorf("bad -schema %q", s)
 		}
 		n, err := strconv.Atoi(layer)
 		if err != nil {
-			log.Fatalf("bad layer in %q", s)
+			return nil, fmt.Errorf("bad layer in %q", s)
 		}
 		text, err := os.ReadFile(path)
 		if err != nil {
-			log.Fatal(err)
+			return nil, err
 		}
 		items, err := parseSchema(string(text))
 		if err != nil {
-			log.Fatalf("%s: %v", path, err)
+			return nil, fmt.Errorf("%s: %v", path, err)
 		}
-		if err := g.addLayer(n, items); err != nil {
-			log.Fatalf("layer %d: %v", n, err)
-		}
-		last = items
+		order = append(order, n)
+		layers[n] = items
 	}
-	if *overlay != "" {
-		text, err := os.ReadFile(*overlay)
+	var ownLines []ownItem
+	if own != "" {
+		text, err := os.ReadFile(own)
 		if err != nil {
-			log.Fatal(err)
+			return nil, err
+		}
+		if ownLines, err = parseOwn(string(text)); err != nil {
+			return nil, fmt.Errorf("%s: %v", own, err)
+		}
+		if err := checkOwn(ownLines, layers, g); err != nil {
+			return nil, fmt.Errorf("%s: %v", own, err)
+		}
+	}
+	for _, n := range order {
+		// Pluma's own lines are on every layer of the run, after the layer's.
+		items := append(append([]item(nil), layers[n]...), ownItems(ownLines)...)
+		if err := g.addLayer(n, items); err != nil {
+			return nil, fmt.Errorf("layer %d: %v", n, err)
+		}
+	}
+	if overlay != "" {
+		text, err := os.ReadFile(overlay)
+		if err != nil {
+			return nil, err
 		}
 		items, err := parseSchema(string(text))
 		if err != nil {
-			log.Fatalf("%s: %v", *overlay, err)
+			return nil, fmt.Errorf("%s: %v", overlay, err)
 		}
-		if err := checkOverlay(last, items); err != nil {
-			log.Fatalf("%s: %v", *overlay, err)
+		if err := checkOverlay(layers[order[len(order)-1]], items); err != nil {
+			return nil, fmt.Errorf("%s: %v", overlay, err)
 		}
 		if err := g.addOverlay(items); err != nil {
-			log.Fatalf("%s: %v", *overlay, err)
+			return nil, fmt.Errorf("%s: %v", overlay, err)
 		}
 	}
-	if err := g.save(*dir); err != nil {
-		log.Fatal(err)
+	if err := g.save(dir); err != nil {
+		return nil, err
 	}
-	log.Printf("added: %d constructors, %d new ids of known constructors, %d true flags, %d layer table entries", g.stats.added, g.stats.changed, g.stats.flags, g.stats.entries)
+	if own != "" {
+		if err := writeOwnCapabilities(ownOut, ownLines); err != nil {
+			return nil, err
+		}
+	}
+	return g, nil
 }
 
 // ---------------------------------------------------------------------------

@@ -43,6 +43,8 @@ Thumbs.db
 *.tl
 # The TL schema the catalog import serializes by (task 024).
 !pkg/catalog/tl/api.tl
+# The schemas the codec is generated from (tools/tllayergen), embedded in the build.
+!tools/tllayergen/schema/*.tl
 .vscode
 
 #deploy data

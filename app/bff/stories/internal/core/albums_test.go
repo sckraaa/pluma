@@ -210,7 +210,7 @@ func TestAlbumsEncodeForBothLayers(t *testing.T) {
 			Decode(*mtproto.DecodeBuf) error
 		}) {
 			t.Helper()
-			body, err := layercompat.EncodeFor(object, layer)
+			body, err := layercompat.EncodeFor(object, layer, layercompat.NoCaps)
 			if err != nil {
 				t.Fatalf("layer %d, %s: %v", layer, name, err)
 			}

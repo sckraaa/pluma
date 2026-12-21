@@ -19,34 +19,19 @@
 package core
 
 import (
-	"github.com/teamgram/teamgram-server/app/service/biz/user/internal/dal/dataobject"
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
 )
 
-// UserGetSavedMusicIdList
-// user.getSavedMusicIdList user_id:long = Vector<long>;
+// UserGetSavedMusicIdList returns the ids of the music of the profile of
+// user_id, the top first.
 func (c *UserCore) UserGetSavedMusicIdList(in *user.TLUserGetSavedMusicIdList) (*user.Vector_Long, error) {
-	var (
-		rList = &user.Vector_Long{
-			Datas: []int64{},
-		}
-	)
-
-	_, err := c.svcCtx.Dao.UserSavedMusicDAO.SelectListWithCB(
-		c.ctx,
-		in.GetUserId(),
-		func(sz int, i int, v *dataobject.UserSavedMusicDO) {
-			if i == 0 {
-				rList.Datas = make([]int64, 0, sz)
-			}
-
-			rList.Datas = append(rList.Datas, v.SavedMusicId)
-		},
-	)
+	ids, err := c.svcCtx.Dao.SavedMusicIdList(c.ctx, in.GetUserId())
 	if err != nil {
 		c.Logger.Errorf("user.getSavedMusicIdList - error: %v", err)
 		return nil, err
 	}
-
-	return rList, nil
+	if ids == nil {
+		ids = []int64{}
+	}
+	return &user.Vector_Long{Datas: ids}, nil
 }

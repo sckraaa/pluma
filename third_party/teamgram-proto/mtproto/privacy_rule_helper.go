@@ -142,9 +142,11 @@ func FromInputPrivacyKeyType(k *InputPrivacyKey) int {
 		return NO_PAID_MESSAGES
 	case Predicate_inputPrivacyKeySavedMusic:
 		return SAVED_MUSIC
-	default:
-		panic("type is invalid")
 	}
+	// pluma: a key this server does not keep (inputPrivacyKeyPlumaListening
+	// and any other the codec decodes) is KEY_TYPE_INVALID, which the
+	// handlers answer PRIVACY_KEY_INVALID (400), not a panic (a 500, which
+	// the clients send again).
 	return KEY_TYPE_INVALID
 }
 

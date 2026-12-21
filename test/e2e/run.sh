@@ -32,6 +32,11 @@
 #                Google instead of test/e2e/fakepush (a phone or an emulator
 #                with Google Play services gets the notifications)
 #   E2E_APNS_KEY, E2E_APNS_KEY_ID, E2E_APNS_TEAM_ID  the same for APNs
+#   E2E_MUSIC_ENGINE=1  also start the music engine and its YouTube helper
+#                (docker-compose.music.yaml, docs/ops/music.md): the music
+#                tests that need the real catalog run (PLUMA_E2E_MUSIC_ENGINE);
+#                they reach the internet. Without it the music service runs
+#                with no engine and answers MUSIC_UNAVAILABLE for it.
 #   E2E_CDN_ADDRESS  ADDR:PORT where test/e2e/fakecdn, the CDN of large files,
 #                is published and which the redirects name (default:
 #                fakecdn:8080 on the network of the services, which the tests
@@ -112,9 +117,15 @@ WEB_IMAGE=caddy:2.11.6-alpine@sha256:d44355d3c2149dc580ce2cac735955d1c08d3d00882
 # Teamgram services (docker-compose.yaml) and the infrastructure the tests
 # need; everything else in docker-compose-env.yaml (Elasticsearch, Kibana,
 # filebeat, go-stash, metrics) is not started.
-TEAMGRAM_SERVICES=(idgen status authsession dfs media biz msg sync push bff session gnetway links releases)
+TEAMGRAM_SERVICES=(idgen status authsession dfs media music biz msg sync push bff session gnetway links releases)
 # Services outside the teamgram image that must not exit during the run either.
 OWN_SERVICES=(sfu web rufiles)
+# The music engine and its helper (task 132), official images pinned by
+# digest, only with E2E_MUSIC_ENGINE=1: they need the internet. They are
+# pulled once and kept by `down`, as the images of the infrastructure are.
+if [[ ${E2E_MUSIC_ENGINE:-} == 1 ]]; then
+	OWN_SERVICES+=(music-engine music-ytdlp)
+fi
 SERVICES=(mysql redis kafka kafka-init etcd garage jaeger migrate storage-init fakepush fakecodes fakestt faketranslate fakemail fakemaps fakeinline fakecdn "${OWN_SERVICES[@]}" "${TEAMGRAM_SERVICES[@]}")
 
 # One image for all teamgram services, removed by `down` unless E2E_KEEP_IMAGE=1
@@ -154,6 +165,7 @@ compose() {
 		-f "$ROOT/docker-compose.sfu.yaml" \
 		-f "$ROOT/docker-compose.web.yaml" \
 		-f "$ROOT/docker-compose.releases.yaml" \
+		-f "$ROOT/docker-compose.music.yaml" \
 		-f "$ROOT/test/e2e/docker-compose.e2e.yaml" \
 		"$@"
 }
@@ -221,6 +233,7 @@ STT_MODEL=$FAKESTT_MODEL
 TRANSLATE_URL=$FAKETRANSLATE_URL
 TRANSLATE_TOKEN=$(secret 32)
 TRANSLATE_MODEL=$FAKETRANSLATE_MODEL
+MUSIC_ENGINE_PASSWORD=$(secret 32)
 MAIL_API_KEY=re_e2e_$(secret 16)
 MAIL_FROM=Pluma <noreply@e2e.pluma.test>
 MAPS_URL=$FAKEMAPS_URL
@@ -599,6 +612,7 @@ cmd_test() {
 			PLUMA_E2E_EDGE_STICKY_S=$(env_value EDGE_STICKY_S) \
 			PLUMA_E2E_SFU_RELAYS=$(env_value SFU_RELAYS) \
 			PLUMA_E2E_SERVER_KEY=$KEY_FILE \
+			PLUMA_E2E_MUSIC_ENGINE=${E2E_MUSIC_ENGINE:-} \
 			PLUMA_E2E_RUN="$ROOT/test/e2e/run.sh" \
 			go test -tags e2e -count=1 -timeout 60m -v ${E2E_GOTEST_FLAGS:-} ./test/e2e/... ./test/conformance/...
 	) || return

@@ -486,7 +486,7 @@ type progressArea struct {
 // registryFile holds the decision on every gap of the schema.
 const registryFile = "docs/project/feature-registry.json"
 
-var registryMethod = regexp.MustCompile(`[a-z]+\.[A-Za-z0-9_]+`)
+var registryMethod = regexp.MustCompile(`[A-Za-z]+\.[A-Za-z0-9_]+`)
 
 // loadNotNeeded returns the methods the registry decided Pluma does not need
 // (ads, payments, Passport and the like).
@@ -517,7 +517,16 @@ func loadNotNeeded(path string) (map[string]bool, error) {
 // renderProgress is the public progress: the methods of the layer Pluma is
 // to have, how many are implemented and partly implemented, overall and by
 // area. A method not done that the registry decided is not needed does not
-// count: it is no work left.
+// count: it is no work left. Pluma's own methods (plumaMusic.* and any other
+// of the generator's own schema) do not count either: the progress is of
+// Telegram's API, and they are no part of it.
+// ownMethod says whether a method is one of Pluma's own: the generator gives
+// every one of them "pluma" in the name and Telegram's schema has none
+// (tools/tllayergen, checkOwn).
+func ownMethod(name string) bool {
+	return strings.Contains(name, "pluma") || strings.Contains(name, "Pluma")
+}
+
 func renderProgress(ms []*method, layer string, notNeeded map[string]bool) ([]byte, error) {
 	// One entry per method name, of the best status of its versions.
 	byName := map[string]*method{}
@@ -547,7 +556,7 @@ func renderProgress(ms []*method, layer string, notNeeded map[string]bool) ([]by
 	byArea := map[string]*progressCounts{}
 	for _, name := range names {
 		m := byName[name]
-		if m.Status != "ok" && notNeeded[name] {
+		if m.Status != "ok" && notNeeded[name] || ownMethod(name) {
 			continue
 		}
 		key := areaOf(m.TLName, m.NS)

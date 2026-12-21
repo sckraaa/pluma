@@ -27486,6 +27486,910 @@ var RPCPayments_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
+	RPCPlumaMusic_PlumaMusicGetHome_FullMethodName        = "/mtproto.RPCPlumaMusic/plumaMusic_getHome"
+	RPCPlumaMusic_PlumaMusicSearch_FullMethodName         = "/mtproto.RPCPlumaMusic/plumaMusic_search"
+	RPCPlumaMusic_PlumaMusicGetSuggestions_FullMethodName = "/mtproto.RPCPlumaMusic/plumaMusic_getSuggestions"
+	RPCPlumaMusic_PlumaMusicGetTracks_FullMethodName      = "/mtproto.RPCPlumaMusic/plumaMusic_getTracks"
+	RPCPlumaMusic_PlumaMusicGetAlbum_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getAlbum"
+	RPCPlumaMusic_PlumaMusicGetArtist_FullMethodName      = "/mtproto.RPCPlumaMusic/plumaMusic_getArtist"
+	RPCPlumaMusic_PlumaMusicGetChart_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getChart"
+	RPCPlumaMusic_PlumaMusicGetRadio_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getRadio"
+	RPCPlumaMusic_PlumaMusicGetLyrics_FullMethodName      = "/mtproto.RPCPlumaMusic/plumaMusic_getLyrics"
+	RPCPlumaMusic_PlumaMusicGetLibrary_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_getLibrary"
+	RPCPlumaMusic_PlumaMusicGetLibraryIds_FullMethodName  = "/mtproto.RPCPlumaMusic/plumaMusic_getLibraryIds"
+	RPCPlumaMusic_PlumaMusicSaveToLibrary_FullMethodName  = "/mtproto.RPCPlumaMusic/plumaMusic_saveToLibrary"
+	RPCPlumaMusic_PlumaMusicCreatePlaylist_FullMethodName = "/mtproto.RPCPlumaMusic/plumaMusic_createPlaylist"
+	RPCPlumaMusic_PlumaMusicEditPlaylist_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_editPlaylist"
+	RPCPlumaMusic_PlumaMusicDeletePlaylist_FullMethodName = "/mtproto.RPCPlumaMusic/plumaMusic_deletePlaylist"
+	RPCPlumaMusic_PlumaMusicGetPlaylist_FullMethodName    = "/mtproto.RPCPlumaMusic/plumaMusic_getPlaylist"
+	RPCPlumaMusic_PlumaMusicGetHistory_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_getHistory"
+	RPCPlumaMusic_PlumaMusicClearHistory_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_clearHistory"
+	RPCPlumaMusic_PlumaMusicGetTrackFile_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_getTrackFile"
+	RPCPlumaMusic_PlumaMusicGetTrackClip_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_getTrackClip"
+	RPCPlumaMusic_PlumaMusicReportPlayback_FullMethodName = "/mtproto.RPCPlumaMusic/plumaMusic_reportPlayback"
+	RPCPlumaMusic_PlumaMusicGetListening_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_getListening"
+)
+
+// RPCPlumaMusicClient is the client API for RPCPlumaMusic service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// pluma: task 134 (ADR 0077 §6). The methods of the Music section, moved
+// out of RPCNotServed into a service of their own for bff music to serve.
+type RPCPlumaMusicClient interface {
+	PlumaMusicGetHome(ctx context.Context, in *TLPlumaMusicGetHome, opts ...grpc.CallOption) (*PlumaMusic_Home, error)
+	PlumaMusicSearch(ctx context.Context, in *TLPlumaMusicSearch, opts ...grpc.CallOption) (*PlumaMusic_Items, error)
+	PlumaMusicGetSuggestions(ctx context.Context, in *TLPlumaMusicGetSuggestions, opts ...grpc.CallOption) (*Vector_String, error)
+	PlumaMusicGetTracks(ctx context.Context, in *TLPlumaMusicGetTracks, opts ...grpc.CallOption) (*Vector_PlumaMusicTrack, error)
+	PlumaMusicGetAlbum(ctx context.Context, in *TLPlumaMusicGetAlbum, opts ...grpc.CallOption) (*PlumaMusic_AlbumFull, error)
+	PlumaMusicGetArtist(ctx context.Context, in *TLPlumaMusicGetArtist, opts ...grpc.CallOption) (*PlumaMusic_ArtistFull, error)
+	PlumaMusicGetChart(ctx context.Context, in *TLPlumaMusicGetChart, opts ...grpc.CallOption) (*PlumaMusic_Items, error)
+	PlumaMusicGetRadio(ctx context.Context, in *TLPlumaMusicGetRadio, opts ...grpc.CallOption) (*PlumaMusic_Items, error)
+	PlumaMusicGetLyrics(ctx context.Context, in *TLPlumaMusicGetLyrics, opts ...grpc.CallOption) (*PlumaMusic_Lyrics, error)
+	PlumaMusicGetLibrary(ctx context.Context, in *TLPlumaMusicGetLibrary, opts ...grpc.CallOption) (*PlumaMusic_Items, error)
+	PlumaMusicGetLibraryIds(ctx context.Context, in *TLPlumaMusicGetLibraryIds, opts ...grpc.CallOption) (*PlumaMusic_LibraryIds, error)
+	PlumaMusicSaveToLibrary(ctx context.Context, in *TLPlumaMusicSaveToLibrary, opts ...grpc.CallOption) (*Bool, error)
+	PlumaMusicCreatePlaylist(ctx context.Context, in *TLPlumaMusicCreatePlaylist, opts ...grpc.CallOption) (*PlumaMusicPlaylist, error)
+	PlumaMusicEditPlaylist(ctx context.Context, in *TLPlumaMusicEditPlaylist, opts ...grpc.CallOption) (*PlumaMusicPlaylist, error)
+	PlumaMusicDeletePlaylist(ctx context.Context, in *TLPlumaMusicDeletePlaylist, opts ...grpc.CallOption) (*Bool, error)
+	PlumaMusicGetPlaylist(ctx context.Context, in *TLPlumaMusicGetPlaylist, opts ...grpc.CallOption) (*PlumaMusic_PlaylistFull, error)
+	PlumaMusicGetHistory(ctx context.Context, in *TLPlumaMusicGetHistory, opts ...grpc.CallOption) (*PlumaMusic_Items, error)
+	PlumaMusicClearHistory(ctx context.Context, in *TLPlumaMusicClearHistory, opts ...grpc.CallOption) (*Bool, error)
+	PlumaMusicGetTrackFile(ctx context.Context, in *TLPlumaMusicGetTrackFile, opts ...grpc.CallOption) (*PlumaMusic_TrackFile, error)
+	PlumaMusicGetTrackClip(ctx context.Context, in *TLPlumaMusicGetTrackClip, opts ...grpc.CallOption) (*Document, error)
+	PlumaMusicReportPlayback(ctx context.Context, in *TLPlumaMusicReportPlayback, opts ...grpc.CallOption) (*Bool, error)
+	PlumaMusicGetListening(ctx context.Context, in *TLPlumaMusicGetListening, opts ...grpc.CallOption) (*Vector_PlumaUserListening, error)
+}
+
+type rPCPlumaMusicClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewRPCPlumaMusicClient(cc grpc.ClientConnInterface) RPCPlumaMusicClient {
+	return &rPCPlumaMusicClient{cc}
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetHome(ctx context.Context, in *TLPlumaMusicGetHome, opts ...grpc.CallOption) (*PlumaMusic_Home, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_Home)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetHome_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicSearch(ctx context.Context, in *TLPlumaMusicSearch, opts ...grpc.CallOption) (*PlumaMusic_Items, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_Items)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicSearch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetSuggestions(ctx context.Context, in *TLPlumaMusicGetSuggestions, opts ...grpc.CallOption) (*Vector_String, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_String)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetSuggestions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetTracks(ctx context.Context, in *TLPlumaMusicGetTracks, opts ...grpc.CallOption) (*Vector_PlumaMusicTrack, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_PlumaMusicTrack)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetTracks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetAlbum(ctx context.Context, in *TLPlumaMusicGetAlbum, opts ...grpc.CallOption) (*PlumaMusic_AlbumFull, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_AlbumFull)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetAlbum_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetArtist(ctx context.Context, in *TLPlumaMusicGetArtist, opts ...grpc.CallOption) (*PlumaMusic_ArtistFull, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_ArtistFull)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetArtist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetChart(ctx context.Context, in *TLPlumaMusicGetChart, opts ...grpc.CallOption) (*PlumaMusic_Items, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_Items)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetChart_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetRadio(ctx context.Context, in *TLPlumaMusicGetRadio, opts ...grpc.CallOption) (*PlumaMusic_Items, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_Items)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetRadio_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetLyrics(ctx context.Context, in *TLPlumaMusicGetLyrics, opts ...grpc.CallOption) (*PlumaMusic_Lyrics, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_Lyrics)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetLyrics_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetLibrary(ctx context.Context, in *TLPlumaMusicGetLibrary, opts ...grpc.CallOption) (*PlumaMusic_Items, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_Items)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetLibraryIds(ctx context.Context, in *TLPlumaMusicGetLibraryIds, opts ...grpc.CallOption) (*PlumaMusic_LibraryIds, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_LibraryIds)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetLibraryIds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicSaveToLibrary(ctx context.Context, in *TLPlumaMusicSaveToLibrary, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicSaveToLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicCreatePlaylist(ctx context.Context, in *TLPlumaMusicCreatePlaylist, opts ...grpc.CallOption) (*PlumaMusicPlaylist, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusicPlaylist)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicCreatePlaylist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicEditPlaylist(ctx context.Context, in *TLPlumaMusicEditPlaylist, opts ...grpc.CallOption) (*PlumaMusicPlaylist, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusicPlaylist)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicEditPlaylist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicDeletePlaylist(ctx context.Context, in *TLPlumaMusicDeletePlaylist, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicDeletePlaylist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetPlaylist(ctx context.Context, in *TLPlumaMusicGetPlaylist, opts ...grpc.CallOption) (*PlumaMusic_PlaylistFull, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_PlaylistFull)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetPlaylist_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetHistory(ctx context.Context, in *TLPlumaMusicGetHistory, opts ...grpc.CallOption) (*PlumaMusic_Items, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_Items)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetHistory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicClearHistory(ctx context.Context, in *TLPlumaMusicClearHistory, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicClearHistory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetTrackFile(ctx context.Context, in *TLPlumaMusicGetTrackFile, opts ...grpc.CallOption) (*PlumaMusic_TrackFile, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusic_TrackFile)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetTrackFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetTrackClip(ctx context.Context, in *TLPlumaMusicGetTrackClip, opts ...grpc.CallOption) (*Document, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Document)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetTrackClip_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicReportPlayback(ctx context.Context, in *TLPlumaMusicReportPlayback, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicReportPlayback_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetListening(ctx context.Context, in *TLPlumaMusicGetListening, opts ...grpc.CallOption) (*Vector_PlumaUserListening, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_PlumaUserListening)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetListening_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// RPCPlumaMusicServer is the server API for RPCPlumaMusic service.
+// All implementations should embed UnimplementedRPCPlumaMusicServer
+// for forward compatibility.
+//
+// pluma: task 134 (ADR 0077 §6). The methods of the Music section, moved
+// out of RPCNotServed into a service of their own for bff music to serve.
+type RPCPlumaMusicServer interface {
+	PlumaMusicGetHome(context.Context, *TLPlumaMusicGetHome) (*PlumaMusic_Home, error)
+	PlumaMusicSearch(context.Context, *TLPlumaMusicSearch) (*PlumaMusic_Items, error)
+	PlumaMusicGetSuggestions(context.Context, *TLPlumaMusicGetSuggestions) (*Vector_String, error)
+	PlumaMusicGetTracks(context.Context, *TLPlumaMusicGetTracks) (*Vector_PlumaMusicTrack, error)
+	PlumaMusicGetAlbum(context.Context, *TLPlumaMusicGetAlbum) (*PlumaMusic_AlbumFull, error)
+	PlumaMusicGetArtist(context.Context, *TLPlumaMusicGetArtist) (*PlumaMusic_ArtistFull, error)
+	PlumaMusicGetChart(context.Context, *TLPlumaMusicGetChart) (*PlumaMusic_Items, error)
+	PlumaMusicGetRadio(context.Context, *TLPlumaMusicGetRadio) (*PlumaMusic_Items, error)
+	PlumaMusicGetLyrics(context.Context, *TLPlumaMusicGetLyrics) (*PlumaMusic_Lyrics, error)
+	PlumaMusicGetLibrary(context.Context, *TLPlumaMusicGetLibrary) (*PlumaMusic_Items, error)
+	PlumaMusicGetLibraryIds(context.Context, *TLPlumaMusicGetLibraryIds) (*PlumaMusic_LibraryIds, error)
+	PlumaMusicSaveToLibrary(context.Context, *TLPlumaMusicSaveToLibrary) (*Bool, error)
+	PlumaMusicCreatePlaylist(context.Context, *TLPlumaMusicCreatePlaylist) (*PlumaMusicPlaylist, error)
+	PlumaMusicEditPlaylist(context.Context, *TLPlumaMusicEditPlaylist) (*PlumaMusicPlaylist, error)
+	PlumaMusicDeletePlaylist(context.Context, *TLPlumaMusicDeletePlaylist) (*Bool, error)
+	PlumaMusicGetPlaylist(context.Context, *TLPlumaMusicGetPlaylist) (*PlumaMusic_PlaylistFull, error)
+	PlumaMusicGetHistory(context.Context, *TLPlumaMusicGetHistory) (*PlumaMusic_Items, error)
+	PlumaMusicClearHistory(context.Context, *TLPlumaMusicClearHistory) (*Bool, error)
+	PlumaMusicGetTrackFile(context.Context, *TLPlumaMusicGetTrackFile) (*PlumaMusic_TrackFile, error)
+	PlumaMusicGetTrackClip(context.Context, *TLPlumaMusicGetTrackClip) (*Document, error)
+	PlumaMusicReportPlayback(context.Context, *TLPlumaMusicReportPlayback) (*Bool, error)
+	PlumaMusicGetListening(context.Context, *TLPlumaMusicGetListening) (*Vector_PlumaUserListening, error)
+}
+
+// UnimplementedRPCPlumaMusicServer should be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedRPCPlumaMusicServer struct{}
+
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetHome(context.Context, *TLPlumaMusicGetHome) (*PlumaMusic_Home, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetHome not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicSearch(context.Context, *TLPlumaMusicSearch) (*PlumaMusic_Items, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicSearch not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetSuggestions(context.Context, *TLPlumaMusicGetSuggestions) (*Vector_String, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetSuggestions not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetTracks(context.Context, *TLPlumaMusicGetTracks) (*Vector_PlumaMusicTrack, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetTracks not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetAlbum(context.Context, *TLPlumaMusicGetAlbum) (*PlumaMusic_AlbumFull, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetAlbum not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetArtist(context.Context, *TLPlumaMusicGetArtist) (*PlumaMusic_ArtistFull, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetArtist not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetChart(context.Context, *TLPlumaMusicGetChart) (*PlumaMusic_Items, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetChart not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetRadio(context.Context, *TLPlumaMusicGetRadio) (*PlumaMusic_Items, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetRadio not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetLyrics(context.Context, *TLPlumaMusicGetLyrics) (*PlumaMusic_Lyrics, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetLyrics not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetLibrary(context.Context, *TLPlumaMusicGetLibrary) (*PlumaMusic_Items, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetLibrary not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetLibraryIds(context.Context, *TLPlumaMusicGetLibraryIds) (*PlumaMusic_LibraryIds, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetLibraryIds not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicSaveToLibrary(context.Context, *TLPlumaMusicSaveToLibrary) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicSaveToLibrary not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicCreatePlaylist(context.Context, *TLPlumaMusicCreatePlaylist) (*PlumaMusicPlaylist, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicCreatePlaylist not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicEditPlaylist(context.Context, *TLPlumaMusicEditPlaylist) (*PlumaMusicPlaylist, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicEditPlaylist not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicDeletePlaylist(context.Context, *TLPlumaMusicDeletePlaylist) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicDeletePlaylist not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetPlaylist(context.Context, *TLPlumaMusicGetPlaylist) (*PlumaMusic_PlaylistFull, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetPlaylist not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetHistory(context.Context, *TLPlumaMusicGetHistory) (*PlumaMusic_Items, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetHistory not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicClearHistory(context.Context, *TLPlumaMusicClearHistory) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicClearHistory not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetTrackFile(context.Context, *TLPlumaMusicGetTrackFile) (*PlumaMusic_TrackFile, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetTrackFile not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetTrackClip(context.Context, *TLPlumaMusicGetTrackClip) (*Document, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetTrackClip not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicReportPlayback(context.Context, *TLPlumaMusicReportPlayback) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicReportPlayback not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetListening(context.Context, *TLPlumaMusicGetListening) (*Vector_PlumaUserListening, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetListening not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) testEmbeddedByValue() {}
+
+// UnsafeRPCPlumaMusicServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to RPCPlumaMusicServer will
+// result in compilation errors.
+type UnsafeRPCPlumaMusicServer interface {
+	mustEmbedUnimplementedRPCPlumaMusicServer()
+}
+
+func RegisterRPCPlumaMusicServer(s grpc.ServiceRegistrar, srv RPCPlumaMusicServer) {
+	// If the following call pancis, it indicates UnimplementedRPCPlumaMusicServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&RPCPlumaMusic_ServiceDesc, srv)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetHome_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetHome)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetHome(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetHome_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetHome(ctx, req.(*TLPlumaMusicGetHome))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicSearch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicSearch)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicSearch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicSearch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicSearch(ctx, req.(*TLPlumaMusicSearch))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetSuggestions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetSuggestions)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetSuggestions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetSuggestions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetSuggestions(ctx, req.(*TLPlumaMusicGetSuggestions))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetTracks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetTracks)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTracks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetTracks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTracks(ctx, req.(*TLPlumaMusicGetTracks))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetAlbum_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetAlbum)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetAlbum(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetAlbum_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetAlbum(ctx, req.(*TLPlumaMusicGetAlbum))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetArtist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetArtist)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetArtist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetArtist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetArtist(ctx, req.(*TLPlumaMusicGetArtist))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetChart_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetChart)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetChart(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetChart_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetChart(ctx, req.(*TLPlumaMusicGetChart))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetRadio_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetRadio)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetRadio(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetRadio_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetRadio(ctx, req.(*TLPlumaMusicGetRadio))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetLyrics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetLyrics)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetLyrics(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetLyrics_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetLyrics(ctx, req.(*TLPlumaMusicGetLyrics))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetLibrary)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetLibrary(ctx, req.(*TLPlumaMusicGetLibrary))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetLibraryIds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetLibraryIds)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetLibraryIds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetLibraryIds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetLibraryIds(ctx, req.(*TLPlumaMusicGetLibraryIds))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicSaveToLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicSaveToLibrary)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicSaveToLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicSaveToLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicSaveToLibrary(ctx, req.(*TLPlumaMusicSaveToLibrary))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicCreatePlaylist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicCreatePlaylist)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicCreatePlaylist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicCreatePlaylist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicCreatePlaylist(ctx, req.(*TLPlumaMusicCreatePlaylist))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicEditPlaylist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicEditPlaylist)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicEditPlaylist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicEditPlaylist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicEditPlaylist(ctx, req.(*TLPlumaMusicEditPlaylist))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicDeletePlaylist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicDeletePlaylist)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicDeletePlaylist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicDeletePlaylist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicDeletePlaylist(ctx, req.(*TLPlumaMusicDeletePlaylist))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetPlaylist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetPlaylist)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetPlaylist(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetPlaylist_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetPlaylist(ctx, req.(*TLPlumaMusicGetPlaylist))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetHistory)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetHistory(ctx, req.(*TLPlumaMusicGetHistory))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicClearHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicClearHistory)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicClearHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicClearHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicClearHistory(ctx, req.(*TLPlumaMusicClearHistory))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetTrackFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetTrackFile)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTrackFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetTrackFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTrackFile(ctx, req.(*TLPlumaMusicGetTrackFile))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetTrackClip_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetTrackClip)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTrackClip(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetTrackClip_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTrackClip(ctx, req.(*TLPlumaMusicGetTrackClip))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicReportPlayback_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicReportPlayback)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicReportPlayback(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicReportPlayback_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicReportPlayback(ctx, req.(*TLPlumaMusicReportPlayback))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetListening_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetListening)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetListening(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetListening_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetListening(ctx, req.(*TLPlumaMusicGetListening))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// RPCPlumaMusic_ServiceDesc is the grpc.ServiceDesc for RPCPlumaMusic service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var RPCPlumaMusic_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "mtproto.RPCPlumaMusic",
+	HandlerType: (*RPCPlumaMusicServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "plumaMusic_getHome",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetHome_Handler,
+		},
+		{
+			MethodName: "plumaMusic_search",
+			Handler:    _RPCPlumaMusic_PlumaMusicSearch_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getSuggestions",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetSuggestions_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getTracks",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetTracks_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getAlbum",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetAlbum_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getArtist",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetArtist_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getChart",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetChart_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getRadio",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetRadio_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getLyrics",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetLyrics_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getLibrary",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetLibrary_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getLibraryIds",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetLibraryIds_Handler,
+		},
+		{
+			MethodName: "plumaMusic_saveToLibrary",
+			Handler:    _RPCPlumaMusic_PlumaMusicSaveToLibrary_Handler,
+		},
+		{
+			MethodName: "plumaMusic_createPlaylist",
+			Handler:    _RPCPlumaMusic_PlumaMusicCreatePlaylist_Handler,
+		},
+		{
+			MethodName: "plumaMusic_editPlaylist",
+			Handler:    _RPCPlumaMusic_PlumaMusicEditPlaylist_Handler,
+		},
+		{
+			MethodName: "plumaMusic_deletePlaylist",
+			Handler:    _RPCPlumaMusic_PlumaMusicDeletePlaylist_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getPlaylist",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetPlaylist_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getHistory",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetHistory_Handler,
+		},
+		{
+			MethodName: "plumaMusic_clearHistory",
+			Handler:    _RPCPlumaMusic_PlumaMusicClearHistory_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getTrackFile",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetTrackFile_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getTrackClip",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetTrackClip_Handler,
+		},
+		{
+			MethodName: "plumaMusic_reportPlayback",
+			Handler:    _RPCPlumaMusic_PlumaMusicReportPlayback_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getListening",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetListening_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "schema.tl.sync_service.proto",
+}
+
+const (
 	RPCPolls_MessagesSendVote_FullMethodName           = "/mtproto.RPCPolls/messages_sendVote"
 	RPCPolls_MessagesGetPollResults_FullMethodName     = "/mtproto.RPCPolls/messages_getPollResults"
 	RPCPolls_MessagesGetPollVotes_FullMethodName       = "/mtproto.RPCPolls/messages_getPollVotes"

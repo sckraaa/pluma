@@ -94840,6 +94840,24 @@ func (m *InputMedia) Encode(x *EncodeBuf, layer int32) error {
 		if err != nil {
 			return err
 		}
+	case Predicate_inputMediaPlumaTrack:
+		t := m.To_InputMediaPlumaTrack()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_inputMediaPlumaAlbum:
+		t := m.To_InputMediaPlumaAlbum()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_inputMediaPlumaPlaylist:
+		t := m.To_InputMediaPlumaPlaylist()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
 	}
@@ -94958,6 +94976,15 @@ func (m *InputMedia) Decode(dBuf *DecodeBuf) error {
 		m2.Decode(dBuf)
 	case 0x7c855cb5:
 		m2 := MakeTLInputMediaWidgetId(m)
+		m2.Decode(dBuf)
+	case 0xda39538:
+		m2 := MakeTLInputMediaPlumaTrack(m)
+		m2.Decode(dBuf)
+	case 0x5cddb8d5:
+		m2 := MakeTLInputMediaPlumaAlbum(m)
+		m2.Decode(dBuf)
+	case 0x91bcb4ab:
+		m2 := MakeTLInputMediaPlumaPlaylist(m)
 		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
@@ -101362,6 +101389,12 @@ func (m *InputPrivacyKey) Encode(x *EncodeBuf, layer int32) error {
 			return err
 		}
 
+	case Predicate_inputPrivacyKeyPlumaListening:
+		t := m.To_InputPrivacyKeyPlumaListening()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
 	}
@@ -101419,6 +101452,9 @@ func (m *InputPrivacyKey) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLInputPrivacyKeySavedMusic(m)
 		m2.Decode(dBuf)
 
+	case 0x33822c54:
+		m2 := MakeTLInputPrivacyKeyPlumaListening(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -140740,6 +140776,24 @@ LINE100:
 		if err != nil {
 			return err
 		}
+	case Predicate_messageMediaPlumaTrack:
+		t := m.To_MessageMediaPlumaTrack()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_messageMediaPlumaAlbum:
+		t := m.To_MessageMediaPlumaAlbum()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_messageMediaPlumaPlaylist:
+		t := m.To_MessageMediaPlumaPlaylist()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
 	}
@@ -140868,6 +140922,15 @@ func (m *MessageMedia) Decode(dBuf *DecodeBuf) error {
 
 	case 0x2238f214:
 		m2 := MakeTLMessageMediaWidget(m)
+		m2.Decode(dBuf)
+	case 0x4febfc20:
+		m2 := MakeTLMessageMediaPlumaTrack(m)
+		m2.Decode(dBuf)
+	case 0x91b95484:
+		m2 := MakeTLMessageMediaPlumaAlbum(m)
+		m2.Decode(dBuf)
+	case 0xc7ebede0:
+		m2 := MakeTLMessageMediaPlumaPlaylist(m)
 		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
@@ -195255,6 +195318,12 @@ func (m *PrivacyKey) Encode(x *EncodeBuf, layer int32) error {
 			return err
 		}
 
+	case Predicate_privacyKeyPlumaListening:
+		t := m.To_PrivacyKeyPlumaListening()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
 	}
@@ -195312,6 +195381,9 @@ func (m *PrivacyKey) Decode(dBuf *DecodeBuf) error {
 		m2 := MakeTLPrivacyKeySavedMusic(m)
 		m2.Decode(dBuf)
 
+	case 0x6d82e8ad:
+		m2 := MakeTLPrivacyKeyPlumaListening(m)
+		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
@@ -245311,6 +245383,24 @@ func (m *Update) Encode(x *EncodeBuf, layer int32) error {
 		if err != nil {
 			return err
 		}
+	case Predicate_updatePlumaMusicTrack:
+		t := m.To_UpdatePlumaMusicTrack()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_updatePlumaMusicLibrary:
+		t := m.To_UpdatePlumaMusicLibrary()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_updatePlumaUserListening:
+		t := m.To_UpdatePlumaUserListening()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
 	default:
 		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
 	}
@@ -245979,6 +246069,15 @@ func (m *Update) Decode(dBuf *DecodeBuf) error {
 		m2.Decode(dBuf)
 	case 0xb61725ae:
 		m2 := MakeTLUpdateForYouSettings(m)
+		m2.Decode(dBuf)
+	case 0xa053f40f:
+		m2 := MakeTLUpdatePlumaMusicTrack(m)
+		m2.Decode(dBuf)
+	case 0xb174693f:
+		m2 := MakeTLUpdatePlumaMusicLibrary(m)
+		m2.Decode(dBuf)
+	case 0x61786add:
+		m2 := MakeTLUpdatePlumaUserListening(m)
 		m2.Decode(dBuf)
 	default:
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
@@ -375260,6 +375359,6211 @@ func (m *TLFeedSetChannelHidden) Decode(dBuf *DecodeBuf) error {
 		m1 := &Bool{}
 		m1.Decode(dBuf)
 		m.Hidden = m1
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicTrack
+
+func (m *PlumaMusicTrack) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicTrack: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicTrack:
+		t := m.To_PlumaMusicTrack()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicTrack) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicTrack) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xc19f9336:
+		m2 := MakeTLPlumaMusicTrack(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicTrack
+
+// To_PlumaMusicTrack
+func (m *PlumaMusicTrack) To_PlumaMusicTrack() *TLPlumaMusicTrack {
+	m.PredicateName = Predicate_plumaMusicTrack
+	return &TLPlumaMusicTrack{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicTrack
+func MakeTLPlumaMusicTrack(data2 *PlumaMusicTrack) *TLPlumaMusicTrack {
+	if data2 == nil {
+		return &TLPlumaMusicTrack{Data2: &PlumaMusicTrack{
+			PredicateName: Predicate_plumaMusicTrack,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicTrack
+		return &TLPlumaMusicTrack{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicTrack) To_PlumaMusicTrack() *PlumaMusicTrack {
+	m.Data2.PredicateName = Predicate_plumaMusicTrack
+	return m.Data2
+}
+
+func (m *TLPlumaMusicTrack) SetAlbum(v *wrapperspb.StringValue) { m.Data2.Album = v }
+func (m *TLPlumaMusicTrack) GetAlbum() *wrapperspb.StringValue  { return m.Data2.Album }
+
+func (m *TLPlumaMusicTrack) SetAlbumId(v *wrapperspb.Int64Value) { m.Data2.AlbumId = v }
+func (m *TLPlumaMusicTrack) GetAlbumId() *wrapperspb.Int64Value  { return m.Data2.AlbumId }
+
+func (m *TLPlumaMusicTrack) SetArtistId(v *wrapperspb.Int64Value) { m.Data2.ArtistId = v }
+func (m *TLPlumaMusicTrack) GetArtistId() *wrapperspb.Int64Value  { return m.Data2.ArtistId }
+
+func (m *TLPlumaMusicTrack) SetCover(v *Photo) { m.Data2.Cover = v }
+func (m *TLPlumaMusicTrack) GetCover() *Photo  { return m.Data2.Cover }
+
+func (m *TLPlumaMusicTrack) SetDuration(v int32) { m.Data2.Duration = v }
+func (m *TLPlumaMusicTrack) GetDuration() int32  { return m.Data2.Duration }
+
+func (m *TLPlumaMusicTrack) SetExplicit(v bool) { m.Data2.Explicit = v }
+func (m *TLPlumaMusicTrack) GetExplicit() bool  { return m.Data2.Explicit }
+
+func (m *TLPlumaMusicTrack) SetHasClip(v bool) { m.Data2.HasClip = v }
+func (m *TLPlumaMusicTrack) GetHasClip() bool  { return m.Data2.HasClip }
+
+func (m *TLPlumaMusicTrack) SetHasLyrics(v bool) { m.Data2.HasLyrics = v }
+func (m *TLPlumaMusicTrack) GetHasLyrics() bool  { return m.Data2.HasLyrics }
+
+func (m *TLPlumaMusicTrack) SetId(v int64) { m.Data2.Id = v }
+func (m *TLPlumaMusicTrack) GetId() int64  { return m.Data2.Id }
+
+func (m *TLPlumaMusicTrack) SetPerformer(v string) { m.Data2.Performer = v }
+func (m *TLPlumaMusicTrack) GetPerformer() string  { return m.Data2.Performer }
+
+func (m *TLPlumaMusicTrack) SetTitle(v string) { m.Data2.Title = v }
+func (m *TLPlumaMusicTrack) GetTitle() string  { return m.Data2.Title }
+
+func (m *TLPlumaMusicTrack) SetUnavailable(v bool) { m.Data2.Unavailable = v }
+func (m *TLPlumaMusicTrack) GetUnavailable() bool  { return m.Data2.Unavailable }
+
+func (m *TLPlumaMusicTrack) GetPredicateName() string {
+	return Predicate_plumaMusicTrack
+}
+
+func (m *TLPlumaMusicTrack) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicTrack, int(layer))
+	switch uint32(clazzId) {
+	case 0xc19f9336:
+		x.UInt(0xc19f9336)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetExplicit() == true {
+				flags |= 1 << 0
+			}
+			if m.GetHasClip() == true {
+				flags |= 1 << 1
+			}
+			if m.GetHasLyrics() == true {
+				flags |= 1 << 2
+			}
+			if m.GetUnavailable() == true {
+				flags |= 1 << 6
+			}
+			if m.GetAlbumId() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetAlbum() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetArtistId() != nil {
+				flags |= 1 << 4
+			}
+			if m.GetCover() != nil {
+				flags |= 1 << 5
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetId())
+		x.String(m.GetTitle())
+		x.String(m.GetPerformer())
+		x.Int(m.GetDuration())
+		if m.GetAlbumId() != nil {
+			x.Long(m.GetAlbumId().Value)
+		}
+
+		if m.GetAlbum() != nil {
+			x.String(m.GetAlbum().Value)
+		}
+
+		if m.GetArtistId() != nil {
+			x.Long(m.GetArtistId().Value)
+		}
+
+		if m.GetCover() != nil {
+			if err := m.GetCover().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicTrack, layer)
+	}
+}
+
+func (m *TLPlumaMusicTrack) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicTrack) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xc19f9336:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetExplicit(true)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetHasClip(true)
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetHasLyrics(true)
+		}
+		if (flags & (1 << 6)) != 0 {
+			m.SetUnavailable(true)
+		}
+		m.SetId(dBuf.Long())
+		m.SetTitle(dBuf.String())
+		m.SetPerformer(dBuf.String())
+		m.SetDuration(dBuf.Int())
+		if (flags & (1 << 3)) != 0 {
+			m.SetAlbumId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.SetAlbum(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 4)) != 0 {
+			m.SetArtistId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 5)) != 0 {
+			m12 := &Photo{}
+			m12.Decode(dBuf)
+			m.SetCover(m12)
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicAlbum
+
+func (m *PlumaMusicAlbum) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicAlbum: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicAlbum:
+		t := m.To_PlumaMusicAlbum()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicAlbum) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicAlbum) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x6d885834:
+		m2 := MakeTLPlumaMusicAlbum(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicAlbum
+
+// To_PlumaMusicAlbum
+func (m *PlumaMusicAlbum) To_PlumaMusicAlbum() *TLPlumaMusicAlbum {
+	m.PredicateName = Predicate_plumaMusicAlbum
+	return &TLPlumaMusicAlbum{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicAlbum
+func MakeTLPlumaMusicAlbum(data2 *PlumaMusicAlbum) *TLPlumaMusicAlbum {
+	if data2 == nil {
+		return &TLPlumaMusicAlbum{Data2: &PlumaMusicAlbum{
+			PredicateName: Predicate_plumaMusicAlbum,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicAlbum
+		return &TLPlumaMusicAlbum{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicAlbum) To_PlumaMusicAlbum() *PlumaMusicAlbum {
+	m.Data2.PredicateName = Predicate_plumaMusicAlbum
+	return m.Data2
+}
+
+func (m *TLPlumaMusicAlbum) SetArtistId(v *wrapperspb.Int64Value) { m.Data2.ArtistId = v }
+func (m *TLPlumaMusicAlbum) GetArtistId() *wrapperspb.Int64Value  { return m.Data2.ArtistId }
+
+func (m *TLPlumaMusicAlbum) SetCover(v *Photo) { m.Data2.Cover = v }
+func (m *TLPlumaMusicAlbum) GetCover() *Photo  { return m.Data2.Cover }
+
+func (m *TLPlumaMusicAlbum) SetDuration(v int32) { m.Data2.Duration = v }
+func (m *TLPlumaMusicAlbum) GetDuration() int32  { return m.Data2.Duration }
+
+func (m *TLPlumaMusicAlbum) SetId(v int64) { m.Data2.Id = v }
+func (m *TLPlumaMusicAlbum) GetId() int64  { return m.Data2.Id }
+
+func (m *TLPlumaMusicAlbum) SetPerformer(v string) { m.Data2.Performer = v }
+func (m *TLPlumaMusicAlbum) GetPerformer() string  { return m.Data2.Performer }
+
+func (m *TLPlumaMusicAlbum) SetTitle(v string) { m.Data2.Title = v }
+func (m *TLPlumaMusicAlbum) GetTitle() string  { return m.Data2.Title }
+
+func (m *TLPlumaMusicAlbum) SetTracksCount(v int32) { m.Data2.TracksCount = v }
+func (m *TLPlumaMusicAlbum) GetTracksCount() int32  { return m.Data2.TracksCount }
+
+func (m *TLPlumaMusicAlbum) SetYear(v *wrapperspb.Int32Value) { m.Data2.Year = v }
+func (m *TLPlumaMusicAlbum) GetYear() *wrapperspb.Int32Value  { return m.Data2.Year }
+
+func (m *TLPlumaMusicAlbum) GetPredicateName() string {
+	return Predicate_plumaMusicAlbum
+}
+
+func (m *TLPlumaMusicAlbum) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicAlbum, int(layer))
+	switch uint32(clazzId) {
+	case 0x6d885834:
+		x.UInt(0x6d885834)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetArtistId() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetYear() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetCover() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetId())
+		x.String(m.GetTitle())
+		x.String(m.GetPerformer())
+		if m.GetArtistId() != nil {
+			x.Long(m.GetArtistId().Value)
+		}
+
+		if m.GetYear() != nil {
+			x.Int(m.GetYear().Value)
+		}
+
+		if m.GetCover() != nil {
+			if err := m.GetCover().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.Int(m.GetTracksCount())
+		x.Int(m.GetDuration())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicAlbum, layer)
+	}
+}
+
+func (m *TLPlumaMusicAlbum) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicAlbum) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x6d885834:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetId(dBuf.Long())
+		m.SetTitle(dBuf.String())
+		m.SetPerformer(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m.SetArtistId(&wrapperspb.Int64Value{Value: dBuf.Long()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetYear(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m6 := &Photo{}
+			m6.Decode(dBuf)
+			m.SetCover(m6)
+		}
+		m.SetTracksCount(dBuf.Int())
+		m.SetDuration(dBuf.Int())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicArtist
+
+func (m *PlumaMusicArtist) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicArtist: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicArtist:
+		t := m.To_PlumaMusicArtist()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicArtist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicArtist) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xd468d5e6:
+		m2 := MakeTLPlumaMusicArtist(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicArtist
+
+// To_PlumaMusicArtist
+func (m *PlumaMusicArtist) To_PlumaMusicArtist() *TLPlumaMusicArtist {
+	m.PredicateName = Predicate_plumaMusicArtist
+	return &TLPlumaMusicArtist{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicArtist
+func MakeTLPlumaMusicArtist(data2 *PlumaMusicArtist) *TLPlumaMusicArtist {
+	if data2 == nil {
+		return &TLPlumaMusicArtist{Data2: &PlumaMusicArtist{
+			PredicateName: Predicate_plumaMusicArtist,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicArtist
+		return &TLPlumaMusicArtist{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicArtist) To_PlumaMusicArtist() *PlumaMusicArtist {
+	m.Data2.PredicateName = Predicate_plumaMusicArtist
+	return m.Data2
+}
+
+func (m *TLPlumaMusicArtist) SetId(v int64) { m.Data2.Id = v }
+func (m *TLPlumaMusicArtist) GetId() int64  { return m.Data2.Id }
+
+func (m *TLPlumaMusicArtist) SetName(v string) { m.Data2.Name = v }
+func (m *TLPlumaMusicArtist) GetName() string  { return m.Data2.Name }
+
+func (m *TLPlumaMusicArtist) SetPhoto(v *Photo) { m.Data2.Photo = v }
+func (m *TLPlumaMusicArtist) GetPhoto() *Photo  { return m.Data2.Photo }
+
+func (m *TLPlumaMusicArtist) GetPredicateName() string {
+	return Predicate_plumaMusicArtist
+}
+
+func (m *TLPlumaMusicArtist) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicArtist, int(layer))
+	switch uint32(clazzId) {
+	case 0xd468d5e6:
+		x.UInt(0xd468d5e6)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetPhoto() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetId())
+		x.String(m.GetName())
+		if m.GetPhoto() != nil {
+			if err := m.GetPhoto().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicArtist, layer)
+	}
+}
+
+func (m *TLPlumaMusicArtist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicArtist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xd468d5e6:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetId(dBuf.Long())
+		m.SetName(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m3 := &Photo{}
+			m3.Decode(dBuf)
+			m.SetPhoto(m3)
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicPlaylist
+
+func (m *PlumaMusicPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicPlaylist: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicPlaylist:
+		t := m.To_PlumaMusicPlaylist()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicPlaylist) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xf1db9fcd:
+		m2 := MakeTLPlumaMusicPlaylist(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicPlaylist
+
+// To_PlumaMusicPlaylist
+func (m *PlumaMusicPlaylist) To_PlumaMusicPlaylist() *TLPlumaMusicPlaylist {
+	m.PredicateName = Predicate_plumaMusicPlaylist
+	return &TLPlumaMusicPlaylist{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicPlaylist
+func MakeTLPlumaMusicPlaylist(data2 *PlumaMusicPlaylist) *TLPlumaMusicPlaylist {
+	if data2 == nil {
+		return &TLPlumaMusicPlaylist{Data2: &PlumaMusicPlaylist{
+			PredicateName: Predicate_plumaMusicPlaylist,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicPlaylist
+		return &TLPlumaMusicPlaylist{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicPlaylist) To_PlumaMusicPlaylist() *PlumaMusicPlaylist {
+	m.Data2.PredicateName = Predicate_plumaMusicPlaylist
+	return m.Data2
+}
+
+func (m *TLPlumaMusicPlaylist) SetAbout(v *wrapperspb.StringValue) { m.Data2.About = v }
+func (m *TLPlumaMusicPlaylist) GetAbout() *wrapperspb.StringValue  { return m.Data2.About }
+
+func (m *TLPlumaMusicPlaylist) SetAccessHash(v int64) { m.Data2.AccessHash = v }
+func (m *TLPlumaMusicPlaylist) GetAccessHash() int64  { return m.Data2.AccessHash }
+
+func (m *TLPlumaMusicPlaylist) SetCover(v *Photo) { m.Data2.Cover = v }
+func (m *TLPlumaMusicPlaylist) GetCover() *Photo  { return m.Data2.Cover }
+
+func (m *TLPlumaMusicPlaylist) SetCreator(v bool) { m.Data2.Creator = v }
+func (m *TLPlumaMusicPlaylist) GetCreator() bool  { return m.Data2.Creator }
+
+func (m *TLPlumaMusicPlaylist) SetDate(v int32) { m.Data2.Date = v }
+func (m *TLPlumaMusicPlaylist) GetDate() int32  { return m.Data2.Date }
+
+func (m *TLPlumaMusicPlaylist) SetDuration(v int32) { m.Data2.Duration = v }
+func (m *TLPlumaMusicPlaylist) GetDuration() int32  { return m.Data2.Duration }
+
+func (m *TLPlumaMusicPlaylist) SetId(v int64) { m.Data2.Id = v }
+func (m *TLPlumaMusicPlaylist) GetId() int64  { return m.Data2.Id }
+
+func (m *TLPlumaMusicPlaylist) SetOwnerId(v int64) { m.Data2.OwnerId = v }
+func (m *TLPlumaMusicPlaylist) GetOwnerId() int64  { return m.Data2.OwnerId }
+
+func (m *TLPlumaMusicPlaylist) SetTitle(v string) { m.Data2.Title = v }
+func (m *TLPlumaMusicPlaylist) GetTitle() string  { return m.Data2.Title }
+
+func (m *TLPlumaMusicPlaylist) SetTracksCount(v int32) { m.Data2.TracksCount = v }
+func (m *TLPlumaMusicPlaylist) GetTracksCount() int32  { return m.Data2.TracksCount }
+
+func (m *TLPlumaMusicPlaylist) GetPredicateName() string {
+	return Predicate_plumaMusicPlaylist
+}
+
+func (m *TLPlumaMusicPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicPlaylist, int(layer))
+	switch uint32(clazzId) {
+	case 0xf1db9fcd:
+		x.UInt(0xf1db9fcd)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetCreator() == true {
+				flags |= 1 << 0
+			}
+			if m.GetAbout() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetCover() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetId())
+		x.Long(m.GetAccessHash())
+		x.Long(m.GetOwnerId())
+		x.String(m.GetTitle())
+		if m.GetAbout() != nil {
+			x.String(m.GetAbout().Value)
+		}
+
+		if m.GetCover() != nil {
+			if err := m.GetCover().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.Int(m.GetTracksCount())
+		x.Int(m.GetDuration())
+		x.Int(m.GetDate())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicPlaylist, layer)
+	}
+}
+
+func (m *TLPlumaMusicPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicPlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xf1db9fcd:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetCreator(true)
+		}
+		m.SetId(dBuf.Long())
+		m.SetAccessHash(dBuf.Long())
+		m.SetOwnerId(dBuf.Long())
+		m.SetTitle(dBuf.String())
+		if (flags & (1 << 1)) != 0 {
+			m.SetAbout(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 2)) != 0 {
+			m7 := &Photo{}
+			m7.Decode(dBuf)
+			m.SetCover(m7)
+		}
+		m.SetTracksCount(dBuf.Int())
+		m.SetDuration(dBuf.Int())
+		m.SetDate(dBuf.Int())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// InputPlumaMusicPlaylist
+
+func (m *InputPlumaMusicPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("InputPlumaMusicPlaylist: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_inputPlumaMusicPlaylist:
+		t := m.To_InputPlumaMusicPlaylist()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *InputPlumaMusicPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *InputPlumaMusicPlaylist) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x88b8c5df:
+		m2 := MakeTLInputPlumaMusicPlaylist(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputPlumaMusicPlaylist
+
+// To_InputPlumaMusicPlaylist
+func (m *InputPlumaMusicPlaylist) To_InputPlumaMusicPlaylist() *TLInputPlumaMusicPlaylist {
+	m.PredicateName = Predicate_inputPlumaMusicPlaylist
+	return &TLInputPlumaMusicPlaylist{
+		Data2: m,
+	}
+}
+
+// MakeTLInputPlumaMusicPlaylist
+func MakeTLInputPlumaMusicPlaylist(data2 *InputPlumaMusicPlaylist) *TLInputPlumaMusicPlaylist {
+	if data2 == nil {
+		return &TLInputPlumaMusicPlaylist{Data2: &InputPlumaMusicPlaylist{
+			PredicateName: Predicate_inputPlumaMusicPlaylist,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputPlumaMusicPlaylist
+		return &TLInputPlumaMusicPlaylist{Data2: data2}
+	}
+}
+
+func (m *TLInputPlumaMusicPlaylist) To_InputPlumaMusicPlaylist() *InputPlumaMusicPlaylist {
+	m.Data2.PredicateName = Predicate_inputPlumaMusicPlaylist
+	return m.Data2
+}
+
+func (m *TLInputPlumaMusicPlaylist) SetAccessHash(v int64) { m.Data2.AccessHash = v }
+func (m *TLInputPlumaMusicPlaylist) GetAccessHash() int64  { return m.Data2.AccessHash }
+
+func (m *TLInputPlumaMusicPlaylist) SetId(v int64) { m.Data2.Id = v }
+func (m *TLInputPlumaMusicPlaylist) GetId() int64  { return m.Data2.Id }
+
+func (m *TLInputPlumaMusicPlaylist) GetPredicateName() string {
+	return Predicate_inputPlumaMusicPlaylist
+}
+
+func (m *TLInputPlumaMusicPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputPlumaMusicPlaylist, int(layer))
+	switch uint32(clazzId) {
+	case 0x88b8c5df:
+		x.UInt(0x88b8c5df)
+
+		x.Long(m.GetId())
+		x.Long(m.GetAccessHash())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputPlumaMusicPlaylist, layer)
+	}
+}
+
+func (m *TLInputPlumaMusicPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputPlumaMusicPlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x88b8c5df:
+		m.SetId(dBuf.Long())
+		m.SetAccessHash(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// InputPlumaMusicItem
+
+func (m *InputPlumaMusicItem) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("InputPlumaMusicItem: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_inputPlumaMusicTrack:
+		t := m.To_InputPlumaMusicTrack()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_inputPlumaMusicAlbum:
+		t := m.To_InputPlumaMusicAlbum()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_inputPlumaMusicArtist:
+		t := m.To_InputPlumaMusicArtist()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_inputPlumaMusicItemPlaylist:
+		t := m.To_InputPlumaMusicItemPlaylist()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *InputPlumaMusicItem) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *InputPlumaMusicItem) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x7443deaa:
+		m2 := MakeTLInputPlumaMusicTrack(m)
+		m2.Decode(dBuf)
+	case 0x54341448:
+		m2 := MakeTLInputPlumaMusicAlbum(m)
+		m2.Decode(dBuf)
+	case 0x45dcbe4:
+		m2 := MakeTLInputPlumaMusicArtist(m)
+		m2.Decode(dBuf)
+	case 0xc4684725:
+		m2 := MakeTLInputPlumaMusicItemPlaylist(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputPlumaMusicTrack
+
+// To_InputPlumaMusicTrack
+func (m *InputPlumaMusicItem) To_InputPlumaMusicTrack() *TLInputPlumaMusicTrack {
+	m.PredicateName = Predicate_inputPlumaMusicTrack
+	return &TLInputPlumaMusicTrack{
+		Data2: m,
+	}
+}
+
+// MakeTLInputPlumaMusicTrack
+func MakeTLInputPlumaMusicTrack(data2 *InputPlumaMusicItem) *TLInputPlumaMusicTrack {
+	if data2 == nil {
+		return &TLInputPlumaMusicTrack{Data2: &InputPlumaMusicItem{
+			PredicateName: Predicate_inputPlumaMusicTrack,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputPlumaMusicTrack
+		return &TLInputPlumaMusicTrack{Data2: data2}
+	}
+}
+
+func (m *TLInputPlumaMusicTrack) To_InputPlumaMusicItem() *InputPlumaMusicItem {
+	m.Data2.PredicateName = Predicate_inputPlumaMusicTrack
+	return m.Data2
+}
+
+func (m *TLInputPlumaMusicTrack) SetId(v int64) { m.Data2.Id = v }
+func (m *TLInputPlumaMusicTrack) GetId() int64  { return m.Data2.Id }
+
+func (m *TLInputPlumaMusicTrack) GetPredicateName() string {
+	return Predicate_inputPlumaMusicTrack
+}
+
+func (m *TLInputPlumaMusicTrack) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputPlumaMusicTrack, int(layer))
+	switch uint32(clazzId) {
+	case 0x7443deaa:
+		x.UInt(0x7443deaa)
+
+		x.Long(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputPlumaMusicTrack, layer)
+	}
+}
+
+func (m *TLInputPlumaMusicTrack) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputPlumaMusicTrack) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x7443deaa:
+		m.SetId(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputPlumaMusicAlbum
+
+// To_InputPlumaMusicAlbum
+func (m *InputPlumaMusicItem) To_InputPlumaMusicAlbum() *TLInputPlumaMusicAlbum {
+	m.PredicateName = Predicate_inputPlumaMusicAlbum
+	return &TLInputPlumaMusicAlbum{
+		Data2: m,
+	}
+}
+
+// MakeTLInputPlumaMusicAlbum
+func MakeTLInputPlumaMusicAlbum(data2 *InputPlumaMusicItem) *TLInputPlumaMusicAlbum {
+	if data2 == nil {
+		return &TLInputPlumaMusicAlbum{Data2: &InputPlumaMusicItem{
+			PredicateName: Predicate_inputPlumaMusicAlbum,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputPlumaMusicAlbum
+		return &TLInputPlumaMusicAlbum{Data2: data2}
+	}
+}
+
+func (m *TLInputPlumaMusicAlbum) To_InputPlumaMusicItem() *InputPlumaMusicItem {
+	m.Data2.PredicateName = Predicate_inputPlumaMusicAlbum
+	return m.Data2
+}
+
+func (m *TLInputPlumaMusicAlbum) SetId(v int64) { m.Data2.Id = v }
+func (m *TLInputPlumaMusicAlbum) GetId() int64  { return m.Data2.Id }
+
+func (m *TLInputPlumaMusicAlbum) GetPredicateName() string {
+	return Predicate_inputPlumaMusicAlbum
+}
+
+func (m *TLInputPlumaMusicAlbum) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputPlumaMusicAlbum, int(layer))
+	switch uint32(clazzId) {
+	case 0x54341448:
+		x.UInt(0x54341448)
+
+		x.Long(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputPlumaMusicAlbum, layer)
+	}
+}
+
+func (m *TLInputPlumaMusicAlbum) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputPlumaMusicAlbum) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x54341448:
+		m.SetId(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputPlumaMusicArtist
+
+// To_InputPlumaMusicArtist
+func (m *InputPlumaMusicItem) To_InputPlumaMusicArtist() *TLInputPlumaMusicArtist {
+	m.PredicateName = Predicate_inputPlumaMusicArtist
+	return &TLInputPlumaMusicArtist{
+		Data2: m,
+	}
+}
+
+// MakeTLInputPlumaMusicArtist
+func MakeTLInputPlumaMusicArtist(data2 *InputPlumaMusicItem) *TLInputPlumaMusicArtist {
+	if data2 == nil {
+		return &TLInputPlumaMusicArtist{Data2: &InputPlumaMusicItem{
+			PredicateName: Predicate_inputPlumaMusicArtist,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputPlumaMusicArtist
+		return &TLInputPlumaMusicArtist{Data2: data2}
+	}
+}
+
+func (m *TLInputPlumaMusicArtist) To_InputPlumaMusicItem() *InputPlumaMusicItem {
+	m.Data2.PredicateName = Predicate_inputPlumaMusicArtist
+	return m.Data2
+}
+
+func (m *TLInputPlumaMusicArtist) SetId(v int64) { m.Data2.Id = v }
+func (m *TLInputPlumaMusicArtist) GetId() int64  { return m.Data2.Id }
+
+func (m *TLInputPlumaMusicArtist) GetPredicateName() string {
+	return Predicate_inputPlumaMusicArtist
+}
+
+func (m *TLInputPlumaMusicArtist) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputPlumaMusicArtist, int(layer))
+	switch uint32(clazzId) {
+	case 0x45dcbe4:
+		x.UInt(0x45dcbe4)
+
+		x.Long(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputPlumaMusicArtist, layer)
+	}
+}
+
+func (m *TLInputPlumaMusicArtist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputPlumaMusicArtist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x45dcbe4:
+		m.SetId(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputPlumaMusicItemPlaylist
+
+// To_InputPlumaMusicItemPlaylist
+func (m *InputPlumaMusicItem) To_InputPlumaMusicItemPlaylist() *TLInputPlumaMusicItemPlaylist {
+	m.PredicateName = Predicate_inputPlumaMusicItemPlaylist
+	return &TLInputPlumaMusicItemPlaylist{
+		Data2: m,
+	}
+}
+
+// MakeTLInputPlumaMusicItemPlaylist
+func MakeTLInputPlumaMusicItemPlaylist(data2 *InputPlumaMusicItem) *TLInputPlumaMusicItemPlaylist {
+	if data2 == nil {
+		return &TLInputPlumaMusicItemPlaylist{Data2: &InputPlumaMusicItem{
+			PredicateName: Predicate_inputPlumaMusicItemPlaylist,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputPlumaMusicItemPlaylist
+		return &TLInputPlumaMusicItemPlaylist{Data2: data2}
+	}
+}
+
+func (m *TLInputPlumaMusicItemPlaylist) To_InputPlumaMusicItem() *InputPlumaMusicItem {
+	m.Data2.PredicateName = Predicate_inputPlumaMusicItemPlaylist
+	return m.Data2
+}
+
+func (m *TLInputPlumaMusicItemPlaylist) SetPlaylist(v *InputPlumaMusicPlaylist) { m.Data2.Playlist = v }
+func (m *TLInputPlumaMusicItemPlaylist) GetPlaylist() *InputPlumaMusicPlaylist {
+	return m.Data2.Playlist
+}
+
+func (m *TLInputPlumaMusicItemPlaylist) GetPredicateName() string {
+	return Predicate_inputPlumaMusicItemPlaylist
+}
+
+func (m *TLInputPlumaMusicItemPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputPlumaMusicItemPlaylist, int(layer))
+	switch uint32(clazzId) {
+	case 0xc4684725:
+		x.UInt(0xc4684725)
+
+		if err := m.GetPlaylist().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputPlumaMusicItemPlaylist, layer)
+	}
+}
+
+func (m *TLInputPlumaMusicItemPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputPlumaMusicItemPlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xc4684725:
+		m0 := &InputPlumaMusicPlaylist{}
+		m0.Decode(dBuf)
+		m.SetPlaylist(m0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicFilter
+
+func (m *PlumaMusicFilter) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicFilter: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicFilterAll:
+		t := m.To_PlumaMusicFilterAll()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicFilterTracks:
+		t := m.To_PlumaMusicFilterTracks()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicFilterAlbums:
+		t := m.To_PlumaMusicFilterAlbums()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicFilterArtists:
+		t := m.To_PlumaMusicFilterArtists()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicFilterPlaylists:
+		t := m.To_PlumaMusicFilterPlaylists()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicFilter) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicFilter) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xa6e84136:
+		m2 := MakeTLPlumaMusicFilterAll(m)
+		m2.Decode(dBuf)
+	case 0xb078fca5:
+		m2 := MakeTLPlumaMusicFilterTracks(m)
+		m2.Decode(dBuf)
+	case 0xf0dc3cd7:
+		m2 := MakeTLPlumaMusicFilterAlbums(m)
+		m2.Decode(dBuf)
+	case 0xe624f40b:
+		m2 := MakeTLPlumaMusicFilterArtists(m)
+		m2.Decode(dBuf)
+	case 0xdfe4ed1d:
+		m2 := MakeTLPlumaMusicFilterPlaylists(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicFilterAll
+
+// To_PlumaMusicFilterAll
+func (m *PlumaMusicFilter) To_PlumaMusicFilterAll() *TLPlumaMusicFilterAll {
+	m.PredicateName = Predicate_plumaMusicFilterAll
+	return &TLPlumaMusicFilterAll{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicFilterAll
+func MakeTLPlumaMusicFilterAll(data2 *PlumaMusicFilter) *TLPlumaMusicFilterAll {
+	if data2 == nil {
+		return &TLPlumaMusicFilterAll{Data2: &PlumaMusicFilter{
+			PredicateName: Predicate_plumaMusicFilterAll,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicFilterAll
+		return &TLPlumaMusicFilterAll{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicFilterAll) To_PlumaMusicFilter() *PlumaMusicFilter {
+	m.Data2.PredicateName = Predicate_plumaMusicFilterAll
+	return m.Data2
+}
+
+func (m *TLPlumaMusicFilterAll) GetPredicateName() string {
+	return Predicate_plumaMusicFilterAll
+}
+
+func (m *TLPlumaMusicFilterAll) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicFilterAll, int(layer))
+	switch uint32(clazzId) {
+	case 0xa6e84136:
+		x.UInt(0xa6e84136)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicFilterAll, layer)
+	}
+}
+
+func (m *TLPlumaMusicFilterAll) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicFilterAll) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xa6e84136:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicFilterTracks
+
+// To_PlumaMusicFilterTracks
+func (m *PlumaMusicFilter) To_PlumaMusicFilterTracks() *TLPlumaMusicFilterTracks {
+	m.PredicateName = Predicate_plumaMusicFilterTracks
+	return &TLPlumaMusicFilterTracks{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicFilterTracks
+func MakeTLPlumaMusicFilterTracks(data2 *PlumaMusicFilter) *TLPlumaMusicFilterTracks {
+	if data2 == nil {
+		return &TLPlumaMusicFilterTracks{Data2: &PlumaMusicFilter{
+			PredicateName: Predicate_plumaMusicFilterTracks,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicFilterTracks
+		return &TLPlumaMusicFilterTracks{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicFilterTracks) To_PlumaMusicFilter() *PlumaMusicFilter {
+	m.Data2.PredicateName = Predicate_plumaMusicFilterTracks
+	return m.Data2
+}
+
+func (m *TLPlumaMusicFilterTracks) GetPredicateName() string {
+	return Predicate_plumaMusicFilterTracks
+}
+
+func (m *TLPlumaMusicFilterTracks) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicFilterTracks, int(layer))
+	switch uint32(clazzId) {
+	case 0xb078fca5:
+		x.UInt(0xb078fca5)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicFilterTracks, layer)
+	}
+}
+
+func (m *TLPlumaMusicFilterTracks) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicFilterTracks) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xb078fca5:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicFilterAlbums
+
+// To_PlumaMusicFilterAlbums
+func (m *PlumaMusicFilter) To_PlumaMusicFilterAlbums() *TLPlumaMusicFilterAlbums {
+	m.PredicateName = Predicate_plumaMusicFilterAlbums
+	return &TLPlumaMusicFilterAlbums{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicFilterAlbums
+func MakeTLPlumaMusicFilterAlbums(data2 *PlumaMusicFilter) *TLPlumaMusicFilterAlbums {
+	if data2 == nil {
+		return &TLPlumaMusicFilterAlbums{Data2: &PlumaMusicFilter{
+			PredicateName: Predicate_plumaMusicFilterAlbums,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicFilterAlbums
+		return &TLPlumaMusicFilterAlbums{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicFilterAlbums) To_PlumaMusicFilter() *PlumaMusicFilter {
+	m.Data2.PredicateName = Predicate_plumaMusicFilterAlbums
+	return m.Data2
+}
+
+func (m *TLPlumaMusicFilterAlbums) GetPredicateName() string {
+	return Predicate_plumaMusicFilterAlbums
+}
+
+func (m *TLPlumaMusicFilterAlbums) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicFilterAlbums, int(layer))
+	switch uint32(clazzId) {
+	case 0xf0dc3cd7:
+		x.UInt(0xf0dc3cd7)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicFilterAlbums, layer)
+	}
+}
+
+func (m *TLPlumaMusicFilterAlbums) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicFilterAlbums) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xf0dc3cd7:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicFilterArtists
+
+// To_PlumaMusicFilterArtists
+func (m *PlumaMusicFilter) To_PlumaMusicFilterArtists() *TLPlumaMusicFilterArtists {
+	m.PredicateName = Predicate_plumaMusicFilterArtists
+	return &TLPlumaMusicFilterArtists{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicFilterArtists
+func MakeTLPlumaMusicFilterArtists(data2 *PlumaMusicFilter) *TLPlumaMusicFilterArtists {
+	if data2 == nil {
+		return &TLPlumaMusicFilterArtists{Data2: &PlumaMusicFilter{
+			PredicateName: Predicate_plumaMusicFilterArtists,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicFilterArtists
+		return &TLPlumaMusicFilterArtists{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicFilterArtists) To_PlumaMusicFilter() *PlumaMusicFilter {
+	m.Data2.PredicateName = Predicate_plumaMusicFilterArtists
+	return m.Data2
+}
+
+func (m *TLPlumaMusicFilterArtists) GetPredicateName() string {
+	return Predicate_plumaMusicFilterArtists
+}
+
+func (m *TLPlumaMusicFilterArtists) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicFilterArtists, int(layer))
+	switch uint32(clazzId) {
+	case 0xe624f40b:
+		x.UInt(0xe624f40b)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicFilterArtists, layer)
+	}
+}
+
+func (m *TLPlumaMusicFilterArtists) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicFilterArtists) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xe624f40b:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicFilterPlaylists
+
+// To_PlumaMusicFilterPlaylists
+func (m *PlumaMusicFilter) To_PlumaMusicFilterPlaylists() *TLPlumaMusicFilterPlaylists {
+	m.PredicateName = Predicate_plumaMusicFilterPlaylists
+	return &TLPlumaMusicFilterPlaylists{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicFilterPlaylists
+func MakeTLPlumaMusicFilterPlaylists(data2 *PlumaMusicFilter) *TLPlumaMusicFilterPlaylists {
+	if data2 == nil {
+		return &TLPlumaMusicFilterPlaylists{Data2: &PlumaMusicFilter{
+			PredicateName: Predicate_plumaMusicFilterPlaylists,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicFilterPlaylists
+		return &TLPlumaMusicFilterPlaylists{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicFilterPlaylists) To_PlumaMusicFilter() *PlumaMusicFilter {
+	m.Data2.PredicateName = Predicate_plumaMusicFilterPlaylists
+	return m.Data2
+}
+
+func (m *TLPlumaMusicFilterPlaylists) GetPredicateName() string {
+	return Predicate_plumaMusicFilterPlaylists
+}
+
+func (m *TLPlumaMusicFilterPlaylists) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicFilterPlaylists, int(layer))
+	switch uint32(clazzId) {
+	case 0xdfe4ed1d:
+		x.UInt(0xdfe4ed1d)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicFilterPlaylists, layer)
+	}
+}
+
+func (m *TLPlumaMusicFilterPlaylists) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicFilterPlaylists) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xdfe4ed1d:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicChart
+
+func (m *PlumaMusicChart) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicChart: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicChartCis:
+		t := m.To_PlumaMusicChartCis()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicChartWorld:
+		t := m.To_PlumaMusicChartWorld()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicChartPluma:
+		t := m.To_PlumaMusicChartPluma()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicChart) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicChart) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xff692cca:
+		m2 := MakeTLPlumaMusicChartCis(m)
+		m2.Decode(dBuf)
+	case 0xe16a2743:
+		m2 := MakeTLPlumaMusicChartWorld(m)
+		m2.Decode(dBuf)
+	case 0x9ca12209:
+		m2 := MakeTLPlumaMusicChartPluma(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicChartCis
+
+// To_PlumaMusicChartCis
+func (m *PlumaMusicChart) To_PlumaMusicChartCis() *TLPlumaMusicChartCis {
+	m.PredicateName = Predicate_plumaMusicChartCis
+	return &TLPlumaMusicChartCis{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicChartCis
+func MakeTLPlumaMusicChartCis(data2 *PlumaMusicChart) *TLPlumaMusicChartCis {
+	if data2 == nil {
+		return &TLPlumaMusicChartCis{Data2: &PlumaMusicChart{
+			PredicateName: Predicate_plumaMusicChartCis,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicChartCis
+		return &TLPlumaMusicChartCis{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicChartCis) To_PlumaMusicChart() *PlumaMusicChart {
+	m.Data2.PredicateName = Predicate_plumaMusicChartCis
+	return m.Data2
+}
+
+func (m *TLPlumaMusicChartCis) GetPredicateName() string {
+	return Predicate_plumaMusicChartCis
+}
+
+func (m *TLPlumaMusicChartCis) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicChartCis, int(layer))
+	switch uint32(clazzId) {
+	case 0xff692cca:
+		x.UInt(0xff692cca)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicChartCis, layer)
+	}
+}
+
+func (m *TLPlumaMusicChartCis) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicChartCis) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xff692cca:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicChartWorld
+
+// To_PlumaMusicChartWorld
+func (m *PlumaMusicChart) To_PlumaMusicChartWorld() *TLPlumaMusicChartWorld {
+	m.PredicateName = Predicate_plumaMusicChartWorld
+	return &TLPlumaMusicChartWorld{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicChartWorld
+func MakeTLPlumaMusicChartWorld(data2 *PlumaMusicChart) *TLPlumaMusicChartWorld {
+	if data2 == nil {
+		return &TLPlumaMusicChartWorld{Data2: &PlumaMusicChart{
+			PredicateName: Predicate_plumaMusicChartWorld,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicChartWorld
+		return &TLPlumaMusicChartWorld{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicChartWorld) To_PlumaMusicChart() *PlumaMusicChart {
+	m.Data2.PredicateName = Predicate_plumaMusicChartWorld
+	return m.Data2
+}
+
+func (m *TLPlumaMusicChartWorld) GetPredicateName() string {
+	return Predicate_plumaMusicChartWorld
+}
+
+func (m *TLPlumaMusicChartWorld) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicChartWorld, int(layer))
+	switch uint32(clazzId) {
+	case 0xe16a2743:
+		x.UInt(0xe16a2743)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicChartWorld, layer)
+	}
+}
+
+func (m *TLPlumaMusicChartWorld) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicChartWorld) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xe16a2743:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicChartPluma
+
+// To_PlumaMusicChartPluma
+func (m *PlumaMusicChart) To_PlumaMusicChartPluma() *TLPlumaMusicChartPluma {
+	m.PredicateName = Predicate_plumaMusicChartPluma
+	return &TLPlumaMusicChartPluma{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicChartPluma
+func MakeTLPlumaMusicChartPluma(data2 *PlumaMusicChart) *TLPlumaMusicChartPluma {
+	if data2 == nil {
+		return &TLPlumaMusicChartPluma{Data2: &PlumaMusicChart{
+			PredicateName: Predicate_plumaMusicChartPluma,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicChartPluma
+		return &TLPlumaMusicChartPluma{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicChartPluma) To_PlumaMusicChart() *PlumaMusicChart {
+	m.Data2.PredicateName = Predicate_plumaMusicChartPluma
+	return m.Data2
+}
+
+func (m *TLPlumaMusicChartPluma) GetPredicateName() string {
+	return Predicate_plumaMusicChartPluma
+}
+
+func (m *TLPlumaMusicChartPluma) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicChartPluma, int(layer))
+	switch uint32(clazzId) {
+	case 0x9ca12209:
+		x.UInt(0x9ca12209)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicChartPluma, layer)
+	}
+}
+
+func (m *TLPlumaMusicChartPluma) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicChartPluma) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x9ca12209:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicQuality
+
+func (m *PlumaMusicQuality) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicQuality: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicQualityLow:
+		t := m.To_PlumaMusicQualityLow()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicQualityHigh:
+		t := m.To_PlumaMusicQualityHigh()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicQualityLossless:
+		t := m.To_PlumaMusicQualityLossless()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicQuality) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicQuality) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x1dc29f8f:
+		m2 := MakeTLPlumaMusicQualityLow(m)
+		m2.Decode(dBuf)
+	case 0x8b62abb9:
+		m2 := MakeTLPlumaMusicQualityHigh(m)
+		m2.Decode(dBuf)
+	case 0xa3d40f3:
+		m2 := MakeTLPlumaMusicQualityLossless(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicQualityLow
+
+// To_PlumaMusicQualityLow
+func (m *PlumaMusicQuality) To_PlumaMusicQualityLow() *TLPlumaMusicQualityLow {
+	m.PredicateName = Predicate_plumaMusicQualityLow
+	return &TLPlumaMusicQualityLow{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicQualityLow
+func MakeTLPlumaMusicQualityLow(data2 *PlumaMusicQuality) *TLPlumaMusicQualityLow {
+	if data2 == nil {
+		return &TLPlumaMusicQualityLow{Data2: &PlumaMusicQuality{
+			PredicateName: Predicate_plumaMusicQualityLow,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicQualityLow
+		return &TLPlumaMusicQualityLow{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicQualityLow) To_PlumaMusicQuality() *PlumaMusicQuality {
+	m.Data2.PredicateName = Predicate_plumaMusicQualityLow
+	return m.Data2
+}
+
+func (m *TLPlumaMusicQualityLow) GetPredicateName() string {
+	return Predicate_plumaMusicQualityLow
+}
+
+func (m *TLPlumaMusicQualityLow) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicQualityLow, int(layer))
+	switch uint32(clazzId) {
+	case 0x1dc29f8f:
+		x.UInt(0x1dc29f8f)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicQualityLow, layer)
+	}
+}
+
+func (m *TLPlumaMusicQualityLow) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicQualityLow) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x1dc29f8f:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicQualityHigh
+
+// To_PlumaMusicQualityHigh
+func (m *PlumaMusicQuality) To_PlumaMusicQualityHigh() *TLPlumaMusicQualityHigh {
+	m.PredicateName = Predicate_plumaMusicQualityHigh
+	return &TLPlumaMusicQualityHigh{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicQualityHigh
+func MakeTLPlumaMusicQualityHigh(data2 *PlumaMusicQuality) *TLPlumaMusicQualityHigh {
+	if data2 == nil {
+		return &TLPlumaMusicQualityHigh{Data2: &PlumaMusicQuality{
+			PredicateName: Predicate_plumaMusicQualityHigh,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicQualityHigh
+		return &TLPlumaMusicQualityHigh{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicQualityHigh) To_PlumaMusicQuality() *PlumaMusicQuality {
+	m.Data2.PredicateName = Predicate_plumaMusicQualityHigh
+	return m.Data2
+}
+
+func (m *TLPlumaMusicQualityHigh) GetPredicateName() string {
+	return Predicate_plumaMusicQualityHigh
+}
+
+func (m *TLPlumaMusicQualityHigh) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicQualityHigh, int(layer))
+	switch uint32(clazzId) {
+	case 0x8b62abb9:
+		x.UInt(0x8b62abb9)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicQualityHigh, layer)
+	}
+}
+
+func (m *TLPlumaMusicQualityHigh) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicQualityHigh) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x8b62abb9:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicQualityLossless
+
+// To_PlumaMusicQualityLossless
+func (m *PlumaMusicQuality) To_PlumaMusicQualityLossless() *TLPlumaMusicQualityLossless {
+	m.PredicateName = Predicate_plumaMusicQualityLossless
+	return &TLPlumaMusicQualityLossless{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicQualityLossless
+func MakeTLPlumaMusicQualityLossless(data2 *PlumaMusicQuality) *TLPlumaMusicQualityLossless {
+	if data2 == nil {
+		return &TLPlumaMusicQualityLossless{Data2: &PlumaMusicQuality{
+			PredicateName: Predicate_plumaMusicQualityLossless,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicQualityLossless
+		return &TLPlumaMusicQualityLossless{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicQualityLossless) To_PlumaMusicQuality() *PlumaMusicQuality {
+	m.Data2.PredicateName = Predicate_plumaMusicQualityLossless
+	return m.Data2
+}
+
+func (m *TLPlumaMusicQualityLossless) GetPredicateName() string {
+	return Predicate_plumaMusicQualityLossless
+}
+
+func (m *TLPlumaMusicQualityLossless) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicQualityLossless, int(layer))
+	switch uint32(clazzId) {
+	case 0xa3d40f3:
+		x.UInt(0xa3d40f3)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicQualityLossless, layer)
+	}
+}
+
+func (m *TLPlumaMusicQualityLossless) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicQualityLossless) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xa3d40f3:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicPlaybackState
+
+func (m *PlumaMusicPlaybackState) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicPlaybackState: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicPlaybackPlaying:
+		t := m.To_PlumaMusicPlaybackPlaying()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicPlaybackPaused:
+		t := m.To_PlumaMusicPlaybackPaused()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusicPlaybackStopped:
+		t := m.To_PlumaMusicPlaybackStopped()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicPlaybackState) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicPlaybackState) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xdc3fc2f7:
+		m2 := MakeTLPlumaMusicPlaybackPlaying(m)
+		m2.Decode(dBuf)
+	case 0xdc6436a0:
+		m2 := MakeTLPlumaMusicPlaybackPaused(m)
+		m2.Decode(dBuf)
+	case 0xdbeab3b7:
+		m2 := MakeTLPlumaMusicPlaybackStopped(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicPlaybackPlaying
+
+// To_PlumaMusicPlaybackPlaying
+func (m *PlumaMusicPlaybackState) To_PlumaMusicPlaybackPlaying() *TLPlumaMusicPlaybackPlaying {
+	m.PredicateName = Predicate_plumaMusicPlaybackPlaying
+	return &TLPlumaMusicPlaybackPlaying{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicPlaybackPlaying
+func MakeTLPlumaMusicPlaybackPlaying(data2 *PlumaMusicPlaybackState) *TLPlumaMusicPlaybackPlaying {
+	if data2 == nil {
+		return &TLPlumaMusicPlaybackPlaying{Data2: &PlumaMusicPlaybackState{
+			PredicateName: Predicate_plumaMusicPlaybackPlaying,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicPlaybackPlaying
+		return &TLPlumaMusicPlaybackPlaying{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicPlaybackPlaying) To_PlumaMusicPlaybackState() *PlumaMusicPlaybackState {
+	m.Data2.PredicateName = Predicate_plumaMusicPlaybackPlaying
+	return m.Data2
+}
+
+func (m *TLPlumaMusicPlaybackPlaying) GetPredicateName() string {
+	return Predicate_plumaMusicPlaybackPlaying
+}
+
+func (m *TLPlumaMusicPlaybackPlaying) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicPlaybackPlaying, int(layer))
+	switch uint32(clazzId) {
+	case 0xdc3fc2f7:
+		x.UInt(0xdc3fc2f7)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicPlaybackPlaying, layer)
+	}
+}
+
+func (m *TLPlumaMusicPlaybackPlaying) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicPlaybackPlaying) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xdc3fc2f7:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicPlaybackPaused
+
+// To_PlumaMusicPlaybackPaused
+func (m *PlumaMusicPlaybackState) To_PlumaMusicPlaybackPaused() *TLPlumaMusicPlaybackPaused {
+	m.PredicateName = Predicate_plumaMusicPlaybackPaused
+	return &TLPlumaMusicPlaybackPaused{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicPlaybackPaused
+func MakeTLPlumaMusicPlaybackPaused(data2 *PlumaMusicPlaybackState) *TLPlumaMusicPlaybackPaused {
+	if data2 == nil {
+		return &TLPlumaMusicPlaybackPaused{Data2: &PlumaMusicPlaybackState{
+			PredicateName: Predicate_plumaMusicPlaybackPaused,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicPlaybackPaused
+		return &TLPlumaMusicPlaybackPaused{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicPlaybackPaused) To_PlumaMusicPlaybackState() *PlumaMusicPlaybackState {
+	m.Data2.PredicateName = Predicate_plumaMusicPlaybackPaused
+	return m.Data2
+}
+
+func (m *TLPlumaMusicPlaybackPaused) GetPredicateName() string {
+	return Predicate_plumaMusicPlaybackPaused
+}
+
+func (m *TLPlumaMusicPlaybackPaused) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicPlaybackPaused, int(layer))
+	switch uint32(clazzId) {
+	case 0xdc6436a0:
+		x.UInt(0xdc6436a0)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicPlaybackPaused, layer)
+	}
+}
+
+func (m *TLPlumaMusicPlaybackPaused) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicPlaybackPaused) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xdc6436a0:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicPlaybackStopped
+
+// To_PlumaMusicPlaybackStopped
+func (m *PlumaMusicPlaybackState) To_PlumaMusicPlaybackStopped() *TLPlumaMusicPlaybackStopped {
+	m.PredicateName = Predicate_plumaMusicPlaybackStopped
+	return &TLPlumaMusicPlaybackStopped{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicPlaybackStopped
+func MakeTLPlumaMusicPlaybackStopped(data2 *PlumaMusicPlaybackState) *TLPlumaMusicPlaybackStopped {
+	if data2 == nil {
+		return &TLPlumaMusicPlaybackStopped{Data2: &PlumaMusicPlaybackState{
+			PredicateName: Predicate_plumaMusicPlaybackStopped,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicPlaybackStopped
+		return &TLPlumaMusicPlaybackStopped{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicPlaybackStopped) To_PlumaMusicPlaybackState() *PlumaMusicPlaybackState {
+	m.Data2.PredicateName = Predicate_plumaMusicPlaybackStopped
+	return m.Data2
+}
+
+func (m *TLPlumaMusicPlaybackStopped) GetPredicateName() string {
+	return Predicate_plumaMusicPlaybackStopped
+}
+
+func (m *TLPlumaMusicPlaybackStopped) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicPlaybackStopped, int(layer))
+	switch uint32(clazzId) {
+	case 0xdbeab3b7:
+		x.UInt(0xdbeab3b7)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicPlaybackStopped, layer)
+	}
+}
+
+func (m *TLPlumaMusicPlaybackStopped) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicPlaybackStopped) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xdbeab3b7:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicSection
+
+func (m *PlumaMusicSection) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicSection: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicSection:
+		t := m.To_PlumaMusicSection()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicSection) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicSection) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xbbb25b9d:
+		m2 := MakeTLPlumaMusicSection(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicSection
+
+// To_PlumaMusicSection
+func (m *PlumaMusicSection) To_PlumaMusicSection() *TLPlumaMusicSection {
+	m.PredicateName = Predicate_plumaMusicSection
+	return &TLPlumaMusicSection{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicSection
+func MakeTLPlumaMusicSection(data2 *PlumaMusicSection) *TLPlumaMusicSection {
+	if data2 == nil {
+		return &TLPlumaMusicSection{Data2: &PlumaMusicSection{
+			PredicateName: Predicate_plumaMusicSection,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicSection
+		return &TLPlumaMusicSection{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicSection) To_PlumaMusicSection() *PlumaMusicSection {
+	m.Data2.PredicateName = Predicate_plumaMusicSection
+	return m.Data2
+}
+
+func (m *TLPlumaMusicSection) SetAlbums(v []*PlumaMusicAlbum) { m.Data2.Albums = v }
+func (m *TLPlumaMusicSection) GetAlbums() []*PlumaMusicAlbum  { return m.Data2.Albums }
+
+func (m *TLPlumaMusicSection) SetArtists(v []*PlumaMusicArtist) { m.Data2.Artists = v }
+func (m *TLPlumaMusicSection) GetArtists() []*PlumaMusicArtist  { return m.Data2.Artists }
+
+func (m *TLPlumaMusicSection) SetKind(v string) { m.Data2.Kind = v }
+func (m *TLPlumaMusicSection) GetKind() string  { return m.Data2.Kind }
+
+func (m *TLPlumaMusicSection) SetPlaylists(v []*PlumaMusicPlaylist) { m.Data2.Playlists = v }
+func (m *TLPlumaMusicSection) GetPlaylists() []*PlumaMusicPlaylist  { return m.Data2.Playlists }
+
+func (m *TLPlumaMusicSection) SetTitle(v *wrapperspb.StringValue) { m.Data2.Title = v }
+func (m *TLPlumaMusicSection) GetTitle() *wrapperspb.StringValue  { return m.Data2.Title }
+
+func (m *TLPlumaMusicSection) SetTracks(v []*PlumaMusicTrack) { m.Data2.Tracks = v }
+func (m *TLPlumaMusicSection) GetTracks() []*PlumaMusicTrack  { return m.Data2.Tracks }
+
+func (m *TLPlumaMusicSection) GetPredicateName() string {
+	return Predicate_plumaMusicSection
+}
+
+func (m *TLPlumaMusicSection) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicSection, int(layer))
+	switch uint32(clazzId) {
+	case 0xbbb25b9d:
+		x.UInt(0xbbb25b9d)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTitle() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetTracks() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetAlbums() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetArtists() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetPlaylists() != nil {
+				flags |= 1 << 4
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetKind())
+		if m.GetTitle() != nil {
+			x.String(m.GetTitle().Value)
+		}
+
+		if m.GetTracks() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list3 := m.GetTracks()
+				x.Int(int32(len(list3)))
+				for _, v := range list3 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		if m.GetAlbums() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list4 := m.GetAlbums()
+				x.Int(int32(len(list4)))
+				for _, v := range list4 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		if m.GetArtists() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list5 := m.GetArtists()
+				x.Int(int32(len(list5)))
+				for _, v := range list5 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		if m.GetPlaylists() != nil {
+			x.Int(int32(CRC32_vector))
+			{
+				var (
+					sz     = int32(0)
+					offset = x.GetOffset()
+				)
+				list6 := m.GetPlaylists()
+				x.Int(int32(len(list6)))
+				for _, v := range list6 {
+					if err := v.Encode(x, layer); err != nil {
+						return err
+					}
+					sz += 1
+				}
+				x.IntOffset(offset, sz)
+			}
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicSection, layer)
+	}
+}
+
+func (m *TLPlumaMusicSection) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicSection) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xbbb25b9d:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetKind(dBuf.String())
+		if (flags & (1 << 0)) != 0 {
+			m.SetTitle(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		if (flags & (1 << 1)) != 0 {
+			c3 := dBuf.Int()
+			if c3 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+				return dBuf.GetError()
+			}
+			l3 := dBuf.Int()
+			if dBuf.vectorTooLong(l3, unsafe.Sizeof(PlumaMusicTrack{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l3)
+			}
+			v3 := make([]*PlumaMusicTrack, l3)
+			for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v3[i] = &PlumaMusicTrack{}
+				v3[i].Decode(dBuf)
+			}
+			m.SetTracks(v3)
+		}
+		if (flags & (1 << 2)) != 0 {
+			c4 := dBuf.Int()
+			if c4 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+				return dBuf.GetError()
+			}
+			l4 := dBuf.Int()
+			if dBuf.vectorTooLong(l4, unsafe.Sizeof(PlumaMusicAlbum{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l4)
+			}
+			v4 := make([]*PlumaMusicAlbum, l4)
+			for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v4[i] = &PlumaMusicAlbum{}
+				v4[i].Decode(dBuf)
+			}
+			m.SetAlbums(v4)
+		}
+		if (flags & (1 << 3)) != 0 {
+			c5 := dBuf.Int()
+			if c5 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+				return dBuf.GetError()
+			}
+			l5 := dBuf.Int()
+			if dBuf.vectorTooLong(l5, unsafe.Sizeof(PlumaMusicArtist{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l5)
+			}
+			v5 := make([]*PlumaMusicArtist, l5)
+			for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v5[i] = &PlumaMusicArtist{}
+				v5[i].Decode(dBuf)
+			}
+			m.SetArtists(v5)
+		}
+		if (flags & (1 << 4)) != 0 {
+			c6 := dBuf.Int()
+			if c6 != int32(CRC32_vector) {
+				// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 6, c6)
+				return dBuf.GetError()
+			}
+			l6 := dBuf.Int()
+			if dBuf.vectorTooLong(l6, unsafe.Sizeof(PlumaMusicPlaylist{})) || l6 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+				return fmt.Errorf("invalid vector length: %d", l6)
+			}
+			v6 := make([]*PlumaMusicPlaylist, l6)
+			for i := int32(0); i < l6 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+				v6[i] = &PlumaMusicPlaylist{}
+				v6[i].Decode(dBuf)
+			}
+			m.SetPlaylists(v6)
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicLyricsLine
+
+func (m *PlumaMusicLyricsLine) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicLyricsLine: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicLyricsLine:
+		t := m.To_PlumaMusicLyricsLine()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicLyricsLine) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicLyricsLine) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x188e083f:
+		m2 := MakeTLPlumaMusicLyricsLine(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicLyricsLine
+
+// To_PlumaMusicLyricsLine
+func (m *PlumaMusicLyricsLine) To_PlumaMusicLyricsLine() *TLPlumaMusicLyricsLine {
+	m.PredicateName = Predicate_plumaMusicLyricsLine
+	return &TLPlumaMusicLyricsLine{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicLyricsLine
+func MakeTLPlumaMusicLyricsLine(data2 *PlumaMusicLyricsLine) *TLPlumaMusicLyricsLine {
+	if data2 == nil {
+		return &TLPlumaMusicLyricsLine{Data2: &PlumaMusicLyricsLine{
+			PredicateName: Predicate_plumaMusicLyricsLine,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicLyricsLine
+		return &TLPlumaMusicLyricsLine{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicLyricsLine) To_PlumaMusicLyricsLine() *PlumaMusicLyricsLine {
+	m.Data2.PredicateName = Predicate_plumaMusicLyricsLine
+	return m.Data2
+}
+
+func (m *TLPlumaMusicLyricsLine) SetText(v string) { m.Data2.Text = v }
+func (m *TLPlumaMusicLyricsLine) GetText() string  { return m.Data2.Text }
+
+func (m *TLPlumaMusicLyricsLine) SetTimeMs(v *wrapperspb.Int32Value) { m.Data2.TimeMs = v }
+func (m *TLPlumaMusicLyricsLine) GetTimeMs() *wrapperspb.Int32Value  { return m.Data2.TimeMs }
+
+func (m *TLPlumaMusicLyricsLine) GetPredicateName() string {
+	return Predicate_plumaMusicLyricsLine
+}
+
+func (m *TLPlumaMusicLyricsLine) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicLyricsLine, int(layer))
+	switch uint32(clazzId) {
+	case 0x188e083f:
+		x.UInt(0x188e083f)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTimeMs() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetTimeMs() != nil {
+			x.Int(m.GetTimeMs().Value)
+		}
+
+		x.String(m.GetText())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicLyricsLine, layer)
+	}
+}
+
+func (m *TLPlumaMusicLyricsLine) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicLyricsLine) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x188e083f:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetTimeMs(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+		m.SetText(dBuf.String())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaUserListening
+
+func (m *PlumaUserListening) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaUserListening: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaUserListening:
+		t := m.To_PlumaUserListening()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaUserListening) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaUserListening) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xec975ab8:
+		m2 := MakeTLPlumaUserListening(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaUserListening
+
+// To_PlumaUserListening
+func (m *PlumaUserListening) To_PlumaUserListening() *TLPlumaUserListening {
+	m.PredicateName = Predicate_plumaUserListening
+	return &TLPlumaUserListening{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaUserListening
+func MakeTLPlumaUserListening(data2 *PlumaUserListening) *TLPlumaUserListening {
+	if data2 == nil {
+		return &TLPlumaUserListening{Data2: &PlumaUserListening{
+			PredicateName: Predicate_plumaUserListening,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaUserListening
+		return &TLPlumaUserListening{Data2: data2}
+	}
+}
+
+func (m *TLPlumaUserListening) To_PlumaUserListening() *PlumaUserListening {
+	m.Data2.PredicateName = Predicate_plumaUserListening
+	return m.Data2
+}
+
+func (m *TLPlumaUserListening) SetExpires(v int32) { m.Data2.Expires = v }
+func (m *TLPlumaUserListening) GetExpires() int32  { return m.Data2.Expires }
+
+func (m *TLPlumaUserListening) SetTrack(v *PlumaMusicTrack) { m.Data2.Track = v }
+func (m *TLPlumaUserListening) GetTrack() *PlumaMusicTrack  { return m.Data2.Track }
+
+func (m *TLPlumaUserListening) SetUserId(v int64) { m.Data2.UserId = v }
+func (m *TLPlumaUserListening) GetUserId() int64  { return m.Data2.UserId }
+
+func (m *TLPlumaUserListening) GetPredicateName() string {
+	return Predicate_plumaUserListening
+}
+
+func (m *TLPlumaUserListening) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaUserListening, int(layer))
+	switch uint32(clazzId) {
+	case 0xec975ab8:
+		x.UInt(0xec975ab8)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTrack() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetUserId())
+		if m.GetTrack() != nil {
+			if err := m.GetTrack().Encode(x, layer); err != nil {
+				return err
+			}
+		}
+
+		x.Int(m.GetExpires())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaUserListening, layer)
+	}
+}
+
+func (m *TLPlumaUserListening) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaUserListening) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xec975ab8:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetUserId(dBuf.Long())
+		if (flags & (1 << 0)) != 0 {
+			m2 := &PlumaMusicTrack{}
+			m2.Decode(dBuf)
+			m.SetTrack(m2)
+		}
+		m.SetExpires(dBuf.Int())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusic_Home
+
+func (m *PlumaMusic_Home) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusic_Home: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusic_home:
+		t := m.To_PlumaMusicHome()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusic_homeNotModified:
+		t := m.To_PlumaMusicHomeNotModified()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusic_Home) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusic_Home) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xe5ebf61f:
+		m2 := MakeTLPlumaMusicHome(m)
+		m2.Decode(dBuf)
+	case 0x75e14c8f:
+		m2 := MakeTLPlumaMusicHomeNotModified(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicHome
+
+// To_PlumaMusicHome
+func (m *PlumaMusic_Home) To_PlumaMusicHome() *TLPlumaMusicHome {
+	m.PredicateName = Predicate_plumaMusic_home
+	return &TLPlumaMusicHome{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicHome
+func MakeTLPlumaMusicHome(data2 *PlumaMusic_Home) *TLPlumaMusicHome {
+	if data2 == nil {
+		return &TLPlumaMusicHome{Data2: &PlumaMusic_Home{
+			PredicateName: Predicate_plumaMusic_home,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_home
+		return &TLPlumaMusicHome{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicHome) To_PlumaMusic_Home() *PlumaMusic_Home {
+	m.Data2.PredicateName = Predicate_plumaMusic_home
+	return m.Data2
+}
+
+func (m *TLPlumaMusicHome) SetHash(v int64) { m.Data2.Hash = v }
+func (m *TLPlumaMusicHome) GetHash() int64  { return m.Data2.Hash }
+
+func (m *TLPlumaMusicHome) SetSections(v []*PlumaMusicSection) { m.Data2.Sections = v }
+func (m *TLPlumaMusicHome) GetSections() []*PlumaMusicSection  { return m.Data2.Sections }
+
+func (m *TLPlumaMusicHome) GetPredicateName() string {
+	return Predicate_plumaMusic_home
+}
+
+func (m *TLPlumaMusicHome) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_home, int(layer))
+	switch uint32(clazzId) {
+	case 0xe5ebf61f:
+		x.UInt(0xe5ebf61f)
+
+		x.Long(m.GetHash())
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list1 := m.GetSections()
+			x.Int(int32(len(list1)))
+			for _, v := range list1 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_home, layer)
+	}
+}
+
+func (m *TLPlumaMusicHome) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicHome) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xe5ebf61f:
+		m.SetHash(dBuf.Long())
+		c1 := dBuf.Int()
+		if c1 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+			return dBuf.GetError()
+		}
+		l1 := dBuf.Int()
+		if dBuf.vectorTooLong(l1, unsafe.Sizeof(PlumaMusicSection{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l1)
+		}
+		v1 := make([]*PlumaMusicSection, l1)
+		for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v1[i] = &PlumaMusicSection{}
+			v1[i].Decode(dBuf)
+		}
+		m.SetSections(v1)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicHomeNotModified
+
+// To_PlumaMusicHomeNotModified
+func (m *PlumaMusic_Home) To_PlumaMusicHomeNotModified() *TLPlumaMusicHomeNotModified {
+	m.PredicateName = Predicate_plumaMusic_homeNotModified
+	return &TLPlumaMusicHomeNotModified{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicHomeNotModified
+func MakeTLPlumaMusicHomeNotModified(data2 *PlumaMusic_Home) *TLPlumaMusicHomeNotModified {
+	if data2 == nil {
+		return &TLPlumaMusicHomeNotModified{Data2: &PlumaMusic_Home{
+			PredicateName: Predicate_plumaMusic_homeNotModified,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_homeNotModified
+		return &TLPlumaMusicHomeNotModified{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicHomeNotModified) To_PlumaMusic_Home() *PlumaMusic_Home {
+	m.Data2.PredicateName = Predicate_plumaMusic_homeNotModified
+	return m.Data2
+}
+
+func (m *TLPlumaMusicHomeNotModified) GetPredicateName() string {
+	return Predicate_plumaMusic_homeNotModified
+}
+
+func (m *TLPlumaMusicHomeNotModified) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_homeNotModified, int(layer))
+	switch uint32(clazzId) {
+	case 0x75e14c8f:
+		x.UInt(0x75e14c8f)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_homeNotModified, layer)
+	}
+}
+
+func (m *TLPlumaMusicHomeNotModified) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicHomeNotModified) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x75e14c8f:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusic_Items
+
+func (m *PlumaMusic_Items) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusic_Items: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusic_items:
+		t := m.To_PlumaMusicItems()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusic_itemsNotModified:
+		t := m.To_PlumaMusicItemsNotModified()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusic_Items) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusic_Items) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xe6ca56d4:
+		m2 := MakeTLPlumaMusicItems(m)
+		m2.Decode(dBuf)
+	case 0x2bdb8307:
+		m2 := MakeTLPlumaMusicItemsNotModified(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicItems
+
+// To_PlumaMusicItems
+func (m *PlumaMusic_Items) To_PlumaMusicItems() *TLPlumaMusicItems {
+	m.PredicateName = Predicate_plumaMusic_items
+	return &TLPlumaMusicItems{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicItems
+func MakeTLPlumaMusicItems(data2 *PlumaMusic_Items) *TLPlumaMusicItems {
+	if data2 == nil {
+		return &TLPlumaMusicItems{Data2: &PlumaMusic_Items{
+			PredicateName: Predicate_plumaMusic_items,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_items
+		return &TLPlumaMusicItems{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicItems) To_PlumaMusic_Items() *PlumaMusic_Items {
+	m.Data2.PredicateName = Predicate_plumaMusic_items
+	return m.Data2
+}
+
+func (m *TLPlumaMusicItems) SetAlbums(v []*PlumaMusicAlbum) { m.Data2.Albums = v }
+func (m *TLPlumaMusicItems) GetAlbums() []*PlumaMusicAlbum  { return m.Data2.Albums }
+
+func (m *TLPlumaMusicItems) SetArtists(v []*PlumaMusicArtist) { m.Data2.Artists = v }
+func (m *TLPlumaMusicItems) GetArtists() []*PlumaMusicArtist  { return m.Data2.Artists }
+
+func (m *TLPlumaMusicItems) SetCount(v int32) { m.Data2.Count = v }
+func (m *TLPlumaMusicItems) GetCount() int32  { return m.Data2.Count }
+
+func (m *TLPlumaMusicItems) SetHash(v int64) { m.Data2.Hash = v }
+func (m *TLPlumaMusicItems) GetHash() int64  { return m.Data2.Hash }
+
+func (m *TLPlumaMusicItems) SetNextOffset(v *wrapperspb.StringValue) { m.Data2.NextOffset = v }
+func (m *TLPlumaMusicItems) GetNextOffset() *wrapperspb.StringValue  { return m.Data2.NextOffset }
+
+func (m *TLPlumaMusicItems) SetPlaylists(v []*PlumaMusicPlaylist) { m.Data2.Playlists = v }
+func (m *TLPlumaMusicItems) GetPlaylists() []*PlumaMusicPlaylist  { return m.Data2.Playlists }
+
+func (m *TLPlumaMusicItems) SetTracks(v []*PlumaMusicTrack) { m.Data2.Tracks = v }
+func (m *TLPlumaMusicItems) GetTracks() []*PlumaMusicTrack  { return m.Data2.Tracks }
+
+func (m *TLPlumaMusicItems) GetPredicateName() string {
+	return Predicate_plumaMusic_items
+}
+
+func (m *TLPlumaMusicItems) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_items, int(layer))
+	switch uint32(clazzId) {
+	case 0xe6ca56d4:
+		x.UInt(0xe6ca56d4)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetNextOffset() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(m.GetCount())
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetTracks()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list3 := m.GetAlbums()
+			x.Int(int32(len(list3)))
+			for _, v := range list3 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list4 := m.GetArtists()
+			x.Int(int32(len(list4)))
+			for _, v := range list4 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list5 := m.GetPlaylists()
+			x.Int(int32(len(list5)))
+			for _, v := range list5 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		if m.GetNextOffset() != nil {
+			x.String(m.GetNextOffset().Value)
+		}
+
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_items, layer)
+	}
+}
+
+func (m *TLPlumaMusicItems) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicItems) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xe6ca56d4:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetCount(dBuf.Int())
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(PlumaMusicTrack{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*PlumaMusicTrack, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &PlumaMusicTrack{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetTracks(v2)
+		c3 := dBuf.Int()
+		if c3 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+			return dBuf.GetError()
+		}
+		l3 := dBuf.Int()
+		if dBuf.vectorTooLong(l3, unsafe.Sizeof(PlumaMusicAlbum{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l3)
+		}
+		v3 := make([]*PlumaMusicAlbum, l3)
+		for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v3[i] = &PlumaMusicAlbum{}
+			v3[i].Decode(dBuf)
+		}
+		m.SetAlbums(v3)
+		c4 := dBuf.Int()
+		if c4 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 4, c4)
+			return dBuf.GetError()
+		}
+		l4 := dBuf.Int()
+		if dBuf.vectorTooLong(l4, unsafe.Sizeof(PlumaMusicArtist{})) || l4 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l4)
+		}
+		v4 := make([]*PlumaMusicArtist, l4)
+		for i := int32(0); i < l4 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v4[i] = &PlumaMusicArtist{}
+			v4[i].Decode(dBuf)
+		}
+		m.SetArtists(v4)
+		c5 := dBuf.Int()
+		if c5 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 5, c5)
+			return dBuf.GetError()
+		}
+		l5 := dBuf.Int()
+		if dBuf.vectorTooLong(l5, unsafe.Sizeof(PlumaMusicPlaylist{})) || l5 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l5)
+		}
+		v5 := make([]*PlumaMusicPlaylist, l5)
+		for i := int32(0); i < l5 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v5[i] = &PlumaMusicPlaylist{}
+			v5[i].Decode(dBuf)
+		}
+		m.SetPlaylists(v5)
+		if (flags & (1 << 0)) != 0 {
+			m.SetNextOffset(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		m.SetHash(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicItemsNotModified
+
+// To_PlumaMusicItemsNotModified
+func (m *PlumaMusic_Items) To_PlumaMusicItemsNotModified() *TLPlumaMusicItemsNotModified {
+	m.PredicateName = Predicate_plumaMusic_itemsNotModified
+	return &TLPlumaMusicItemsNotModified{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicItemsNotModified
+func MakeTLPlumaMusicItemsNotModified(data2 *PlumaMusic_Items) *TLPlumaMusicItemsNotModified {
+	if data2 == nil {
+		return &TLPlumaMusicItemsNotModified{Data2: &PlumaMusic_Items{
+			PredicateName: Predicate_plumaMusic_itemsNotModified,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_itemsNotModified
+		return &TLPlumaMusicItemsNotModified{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicItemsNotModified) To_PlumaMusic_Items() *PlumaMusic_Items {
+	m.Data2.PredicateName = Predicate_plumaMusic_itemsNotModified
+	return m.Data2
+}
+
+func (m *TLPlumaMusicItemsNotModified) GetPredicateName() string {
+	return Predicate_plumaMusic_itemsNotModified
+}
+
+func (m *TLPlumaMusicItemsNotModified) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_itemsNotModified, int(layer))
+	switch uint32(clazzId) {
+	case 0x2bdb8307:
+		x.UInt(0x2bdb8307)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_itemsNotModified, layer)
+	}
+}
+
+func (m *TLPlumaMusicItemsNotModified) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicItemsNotModified) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x2bdb8307:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusic_AlbumFull
+
+func (m *PlumaMusic_AlbumFull) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusic_AlbumFull: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusic_albumFull:
+		t := m.To_PlumaMusicAlbumFull()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusic_AlbumFull) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusic_AlbumFull) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x79b370f4:
+		m2 := MakeTLPlumaMusicAlbumFull(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicAlbumFull
+
+// To_PlumaMusicAlbumFull
+func (m *PlumaMusic_AlbumFull) To_PlumaMusicAlbumFull() *TLPlumaMusicAlbumFull {
+	m.PredicateName = Predicate_plumaMusic_albumFull
+	return &TLPlumaMusicAlbumFull{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicAlbumFull
+func MakeTLPlumaMusicAlbumFull(data2 *PlumaMusic_AlbumFull) *TLPlumaMusicAlbumFull {
+	if data2 == nil {
+		return &TLPlumaMusicAlbumFull{Data2: &PlumaMusic_AlbumFull{
+			PredicateName: Predicate_plumaMusic_albumFull,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_albumFull
+		return &TLPlumaMusicAlbumFull{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicAlbumFull) To_PlumaMusic_AlbumFull() *PlumaMusic_AlbumFull {
+	m.Data2.PredicateName = Predicate_plumaMusic_albumFull
+	return m.Data2
+}
+
+func (m *TLPlumaMusicAlbumFull) SetAlbum(v *PlumaMusicAlbum) { m.Data2.Album = v }
+func (m *TLPlumaMusicAlbumFull) GetAlbum() *PlumaMusicAlbum  { return m.Data2.Album }
+
+func (m *TLPlumaMusicAlbumFull) SetTracks(v []*PlumaMusicTrack) { m.Data2.Tracks = v }
+func (m *TLPlumaMusicAlbumFull) GetTracks() []*PlumaMusicTrack  { return m.Data2.Tracks }
+
+func (m *TLPlumaMusicAlbumFull) GetPredicateName() string {
+	return Predicate_plumaMusic_albumFull
+}
+
+func (m *TLPlumaMusicAlbumFull) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_albumFull, int(layer))
+	switch uint32(clazzId) {
+	case 0x79b370f4:
+		x.UInt(0x79b370f4)
+
+		if err := m.GetAlbum().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list1 := m.GetTracks()
+			x.Int(int32(len(list1)))
+			for _, v := range list1 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_albumFull, layer)
+	}
+}
+
+func (m *TLPlumaMusicAlbumFull) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicAlbumFull) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x79b370f4:
+		m0 := &PlumaMusicAlbum{}
+		m0.Decode(dBuf)
+		m.SetAlbum(m0)
+		c1 := dBuf.Int()
+		if c1 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+			return dBuf.GetError()
+		}
+		l1 := dBuf.Int()
+		if dBuf.vectorTooLong(l1, unsafe.Sizeof(PlumaMusicTrack{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l1)
+		}
+		v1 := make([]*PlumaMusicTrack, l1)
+		for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v1[i] = &PlumaMusicTrack{}
+			v1[i].Decode(dBuf)
+		}
+		m.SetTracks(v1)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusic_ArtistFull
+
+func (m *PlumaMusic_ArtistFull) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusic_ArtistFull: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusic_artistFull:
+		t := m.To_PlumaMusicArtistFull()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusic_ArtistFull) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusic_ArtistFull) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x7285b92f:
+		m2 := MakeTLPlumaMusicArtistFull(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicArtistFull
+
+// To_PlumaMusicArtistFull
+func (m *PlumaMusic_ArtistFull) To_PlumaMusicArtistFull() *TLPlumaMusicArtistFull {
+	m.PredicateName = Predicate_plumaMusic_artistFull
+	return &TLPlumaMusicArtistFull{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicArtistFull
+func MakeTLPlumaMusicArtistFull(data2 *PlumaMusic_ArtistFull) *TLPlumaMusicArtistFull {
+	if data2 == nil {
+		return &TLPlumaMusicArtistFull{Data2: &PlumaMusic_ArtistFull{
+			PredicateName: Predicate_plumaMusic_artistFull,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_artistFull
+		return &TLPlumaMusicArtistFull{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicArtistFull) To_PlumaMusic_ArtistFull() *PlumaMusic_ArtistFull {
+	m.Data2.PredicateName = Predicate_plumaMusic_artistFull
+	return m.Data2
+}
+
+func (m *TLPlumaMusicArtistFull) SetAlbums(v []*PlumaMusicAlbum) { m.Data2.Albums = v }
+func (m *TLPlumaMusicArtistFull) GetAlbums() []*PlumaMusicAlbum  { return m.Data2.Albums }
+
+func (m *TLPlumaMusicArtistFull) SetArtist(v *PlumaMusicArtist) { m.Data2.Artist = v }
+func (m *TLPlumaMusicArtistFull) GetArtist() *PlumaMusicArtist  { return m.Data2.Artist }
+
+func (m *TLPlumaMusicArtistFull) SetTopTracks(v []*PlumaMusicTrack) { m.Data2.TopTracks = v }
+func (m *TLPlumaMusicArtistFull) GetTopTracks() []*PlumaMusicTrack  { return m.Data2.TopTracks }
+
+func (m *TLPlumaMusicArtistFull) GetPredicateName() string {
+	return Predicate_plumaMusic_artistFull
+}
+
+func (m *TLPlumaMusicArtistFull) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_artistFull, int(layer))
+	switch uint32(clazzId) {
+	case 0x7285b92f:
+		x.UInt(0x7285b92f)
+
+		if err := m.GetArtist().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list1 := m.GetTopTracks()
+			x.Int(int32(len(list1)))
+			for _, v := range list1 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetAlbums()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_artistFull, layer)
+	}
+}
+
+func (m *TLPlumaMusicArtistFull) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicArtistFull) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x7285b92f:
+		m0 := &PlumaMusicArtist{}
+		m0.Decode(dBuf)
+		m.SetArtist(m0)
+		c1 := dBuf.Int()
+		if c1 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 1, c1)
+			return dBuf.GetError()
+		}
+		l1 := dBuf.Int()
+		if dBuf.vectorTooLong(l1, unsafe.Sizeof(PlumaMusicTrack{})) || l1 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l1)
+		}
+		v1 := make([]*PlumaMusicTrack, l1)
+		for i := int32(0); i < l1 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v1[i] = &PlumaMusicTrack{}
+			v1[i].Decode(dBuf)
+		}
+		m.SetTopTracks(v1)
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(PlumaMusicAlbum{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*PlumaMusicAlbum, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &PlumaMusicAlbum{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetAlbums(v2)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusic_PlaylistFull
+
+func (m *PlumaMusic_PlaylistFull) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusic_PlaylistFull: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusic_playlistFull:
+		t := m.To_PlumaMusicPlaylistFull()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusic_playlistFullNotModified:
+		t := m.To_PlumaMusicPlaylistFullNotModified()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusic_PlaylistFull) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusic_PlaylistFull) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x64b417f1:
+		m2 := MakeTLPlumaMusicPlaylistFull(m)
+		m2.Decode(dBuf)
+	case 0x9c80d295:
+		m2 := MakeTLPlumaMusicPlaylistFullNotModified(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicPlaylistFull
+
+// To_PlumaMusicPlaylistFull
+func (m *PlumaMusic_PlaylistFull) To_PlumaMusicPlaylistFull() *TLPlumaMusicPlaylistFull {
+	m.PredicateName = Predicate_plumaMusic_playlistFull
+	return &TLPlumaMusicPlaylistFull{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicPlaylistFull
+func MakeTLPlumaMusicPlaylistFull(data2 *PlumaMusic_PlaylistFull) *TLPlumaMusicPlaylistFull {
+	if data2 == nil {
+		return &TLPlumaMusicPlaylistFull{Data2: &PlumaMusic_PlaylistFull{
+			PredicateName: Predicate_plumaMusic_playlistFull,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_playlistFull
+		return &TLPlumaMusicPlaylistFull{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicPlaylistFull) To_PlumaMusic_PlaylistFull() *PlumaMusic_PlaylistFull {
+	m.Data2.PredicateName = Predicate_plumaMusic_playlistFull
+	return m.Data2
+}
+
+func (m *TLPlumaMusicPlaylistFull) SetCount(v int32) { m.Data2.Count = v }
+func (m *TLPlumaMusicPlaylistFull) GetCount() int32  { return m.Data2.Count }
+
+func (m *TLPlumaMusicPlaylistFull) SetHash(v int64) { m.Data2.Hash = v }
+func (m *TLPlumaMusicPlaylistFull) GetHash() int64  { return m.Data2.Hash }
+
+func (m *TLPlumaMusicPlaylistFull) SetPlaylist(v *PlumaMusicPlaylist) { m.Data2.Playlist = v }
+func (m *TLPlumaMusicPlaylistFull) GetPlaylist() *PlumaMusicPlaylist  { return m.Data2.Playlist }
+
+func (m *TLPlumaMusicPlaylistFull) SetTracks(v []*PlumaMusicTrack) { m.Data2.Tracks = v }
+func (m *TLPlumaMusicPlaylistFull) GetTracks() []*PlumaMusicTrack  { return m.Data2.Tracks }
+
+func (m *TLPlumaMusicPlaylistFull) SetUsers(v []*User) { m.Data2.Users = v }
+func (m *TLPlumaMusicPlaylistFull) GetUsers() []*User  { return m.Data2.Users }
+
+func (m *TLPlumaMusicPlaylistFull) GetPredicateName() string {
+	return Predicate_plumaMusic_playlistFull
+}
+
+func (m *TLPlumaMusicPlaylistFull) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_playlistFull, int(layer))
+	switch uint32(clazzId) {
+	case 0x64b417f1:
+		x.UInt(0x64b417f1)
+
+		if err := m.GetPlaylist().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(m.GetCount())
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetTracks()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list3 := m.GetUsers()
+			x.Int(int32(len(list3)))
+			for _, v := range list3 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_playlistFull, layer)
+	}
+}
+
+func (m *TLPlumaMusicPlaylistFull) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicPlaylistFull) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x64b417f1:
+		m0 := &PlumaMusicPlaylist{}
+		m0.Decode(dBuf)
+		m.SetPlaylist(m0)
+		m.SetCount(dBuf.Int())
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(PlumaMusicTrack{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*PlumaMusicTrack, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &PlumaMusicTrack{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetTracks(v2)
+		c3 := dBuf.Int()
+		if c3 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 3, c3)
+			return dBuf.GetError()
+		}
+		l3 := dBuf.Int()
+		if dBuf.vectorTooLong(l3, unsafe.Sizeof(User{})) || l3 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l3)
+		}
+		v3 := make([]*User, l3)
+		for i := int32(0); i < l3 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v3[i] = &User{}
+			v3[i].Decode(dBuf)
+		}
+		m.SetUsers(v3)
+		m.SetHash(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicPlaylistFullNotModified
+
+// To_PlumaMusicPlaylistFullNotModified
+func (m *PlumaMusic_PlaylistFull) To_PlumaMusicPlaylistFullNotModified() *TLPlumaMusicPlaylistFullNotModified {
+	m.PredicateName = Predicate_plumaMusic_playlistFullNotModified
+	return &TLPlumaMusicPlaylistFullNotModified{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicPlaylistFullNotModified
+func MakeTLPlumaMusicPlaylistFullNotModified(data2 *PlumaMusic_PlaylistFull) *TLPlumaMusicPlaylistFullNotModified {
+	if data2 == nil {
+		return &TLPlumaMusicPlaylistFullNotModified{Data2: &PlumaMusic_PlaylistFull{
+			PredicateName: Predicate_plumaMusic_playlistFullNotModified,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_playlistFullNotModified
+		return &TLPlumaMusicPlaylistFullNotModified{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicPlaylistFullNotModified) To_PlumaMusic_PlaylistFull() *PlumaMusic_PlaylistFull {
+	m.Data2.PredicateName = Predicate_plumaMusic_playlistFullNotModified
+	return m.Data2
+}
+
+func (m *TLPlumaMusicPlaylistFullNotModified) GetPredicateName() string {
+	return Predicate_plumaMusic_playlistFullNotModified
+}
+
+func (m *TLPlumaMusicPlaylistFullNotModified) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_playlistFullNotModified, int(layer))
+	switch uint32(clazzId) {
+	case 0x9c80d295:
+		x.UInt(0x9c80d295)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_playlistFullNotModified, layer)
+	}
+}
+
+func (m *TLPlumaMusicPlaylistFullNotModified) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicPlaylistFullNotModified) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x9c80d295:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusic_LibraryIds
+
+func (m *PlumaMusic_LibraryIds) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusic_LibraryIds: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusic_libraryIds:
+		t := m.To_PlumaMusicLibraryIds()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	case Predicate_plumaMusic_libraryIdsNotModified:
+		t := m.To_PlumaMusicLibraryIdsNotModified()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusic_LibraryIds) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusic_LibraryIds) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x30667791:
+		m2 := MakeTLPlumaMusicLibraryIds(m)
+		m2.Decode(dBuf)
+	case 0x738c5767:
+		m2 := MakeTLPlumaMusicLibraryIdsNotModified(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicLibraryIds
+
+// To_PlumaMusicLibraryIds
+func (m *PlumaMusic_LibraryIds) To_PlumaMusicLibraryIds() *TLPlumaMusicLibraryIds {
+	m.PredicateName = Predicate_plumaMusic_libraryIds
+	return &TLPlumaMusicLibraryIds{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicLibraryIds
+func MakeTLPlumaMusicLibraryIds(data2 *PlumaMusic_LibraryIds) *TLPlumaMusicLibraryIds {
+	if data2 == nil {
+		return &TLPlumaMusicLibraryIds{Data2: &PlumaMusic_LibraryIds{
+			PredicateName: Predicate_plumaMusic_libraryIds,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_libraryIds
+		return &TLPlumaMusicLibraryIds{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicLibraryIds) To_PlumaMusic_LibraryIds() *PlumaMusic_LibraryIds {
+	m.Data2.PredicateName = Predicate_plumaMusic_libraryIds
+	return m.Data2
+}
+
+func (m *TLPlumaMusicLibraryIds) SetAlbums(v []int64) { m.Data2.Albums = v }
+func (m *TLPlumaMusicLibraryIds) GetAlbums() []int64  { return m.Data2.Albums }
+
+func (m *TLPlumaMusicLibraryIds) SetArtists(v []int64) { m.Data2.Artists = v }
+func (m *TLPlumaMusicLibraryIds) GetArtists() []int64  { return m.Data2.Artists }
+
+func (m *TLPlumaMusicLibraryIds) SetHash(v int64) { m.Data2.Hash = v }
+func (m *TLPlumaMusicLibraryIds) GetHash() int64  { return m.Data2.Hash }
+
+func (m *TLPlumaMusicLibraryIds) SetTracks(v []int64) { m.Data2.Tracks = v }
+func (m *TLPlumaMusicLibraryIds) GetTracks() []int64  { return m.Data2.Tracks }
+
+func (m *TLPlumaMusicLibraryIds) GetPredicateName() string {
+	return Predicate_plumaMusic_libraryIds
+}
+
+func (m *TLPlumaMusicLibraryIds) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_libraryIds, int(layer))
+	switch uint32(clazzId) {
+	case 0x30667791:
+		x.UInt(0x30667791)
+
+		x.Long(m.GetHash())
+		x.VectorLong(m.GetTracks())
+		x.VectorLong(m.GetAlbums())
+		x.VectorLong(m.GetArtists())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_libraryIds, layer)
+	}
+}
+
+func (m *TLPlumaMusicLibraryIds) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicLibraryIds) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x30667791:
+		m.SetHash(dBuf.Long())
+		m.SetTracks(dBuf.VectorLong())
+		m.SetAlbums(dBuf.VectorLong())
+		m.SetArtists(dBuf.VectorLong())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicLibraryIdsNotModified
+
+// To_PlumaMusicLibraryIdsNotModified
+func (m *PlumaMusic_LibraryIds) To_PlumaMusicLibraryIdsNotModified() *TLPlumaMusicLibraryIdsNotModified {
+	m.PredicateName = Predicate_plumaMusic_libraryIdsNotModified
+	return &TLPlumaMusicLibraryIdsNotModified{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicLibraryIdsNotModified
+func MakeTLPlumaMusicLibraryIdsNotModified(data2 *PlumaMusic_LibraryIds) *TLPlumaMusicLibraryIdsNotModified {
+	if data2 == nil {
+		return &TLPlumaMusicLibraryIdsNotModified{Data2: &PlumaMusic_LibraryIds{
+			PredicateName: Predicate_plumaMusic_libraryIdsNotModified,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_libraryIdsNotModified
+		return &TLPlumaMusicLibraryIdsNotModified{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicLibraryIdsNotModified) To_PlumaMusic_LibraryIds() *PlumaMusic_LibraryIds {
+	m.Data2.PredicateName = Predicate_plumaMusic_libraryIdsNotModified
+	return m.Data2
+}
+
+func (m *TLPlumaMusicLibraryIdsNotModified) GetPredicateName() string {
+	return Predicate_plumaMusic_libraryIdsNotModified
+}
+
+func (m *TLPlumaMusicLibraryIdsNotModified) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_libraryIdsNotModified, int(layer))
+	switch uint32(clazzId) {
+	case 0x738c5767:
+		x.UInt(0x738c5767)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_libraryIdsNotModified, layer)
+	}
+}
+
+func (m *TLPlumaMusicLibraryIdsNotModified) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicLibraryIdsNotModified) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x738c5767:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusic_Lyrics
+
+func (m *PlumaMusic_Lyrics) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusic_Lyrics: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusic_lyrics:
+		t := m.To_PlumaMusicLyrics()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusic_Lyrics) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusic_Lyrics) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xdd881f75:
+		m2 := MakeTLPlumaMusicLyrics(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicLyrics
+
+// To_PlumaMusicLyrics
+func (m *PlumaMusic_Lyrics) To_PlumaMusicLyrics() *TLPlumaMusicLyrics {
+	m.PredicateName = Predicate_plumaMusic_lyrics
+	return &TLPlumaMusicLyrics{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicLyrics
+func MakeTLPlumaMusicLyrics(data2 *PlumaMusic_Lyrics) *TLPlumaMusicLyrics {
+	if data2 == nil {
+		return &TLPlumaMusicLyrics{Data2: &PlumaMusic_Lyrics{
+			PredicateName: Predicate_plumaMusic_lyrics,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_lyrics
+		return &TLPlumaMusicLyrics{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicLyrics) To_PlumaMusic_Lyrics() *PlumaMusic_Lyrics {
+	m.Data2.PredicateName = Predicate_plumaMusic_lyrics
+	return m.Data2
+}
+
+func (m *TLPlumaMusicLyrics) SetLines(v []*PlumaMusicLyricsLine) { m.Data2.Lines = v }
+func (m *TLPlumaMusicLyrics) GetLines() []*PlumaMusicLyricsLine  { return m.Data2.Lines }
+
+func (m *TLPlumaMusicLyrics) SetSynced(v bool) { m.Data2.Synced = v }
+func (m *TLPlumaMusicLyrics) GetSynced() bool  { return m.Data2.Synced }
+
+func (m *TLPlumaMusicLyrics) GetPredicateName() string {
+	return Predicate_plumaMusic_lyrics
+}
+
+func (m *TLPlumaMusicLyrics) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_lyrics, int(layer))
+	switch uint32(clazzId) {
+	case 0xdd881f75:
+		x.UInt(0xdd881f75)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetSynced() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list2 := m.GetLines()
+			x.Int(int32(len(list2)))
+			for _, v := range list2 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_lyrics, layer)
+	}
+}
+
+func (m *TLPlumaMusicLyrics) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicLyrics) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xdd881f75:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetSynced(true)
+		}
+		c2 := dBuf.Int()
+		if c2 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 2, c2)
+			return dBuf.GetError()
+		}
+		l2 := dBuf.Int()
+		if dBuf.vectorTooLong(l2, unsafe.Sizeof(PlumaMusicLyricsLine{})) || l2 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l2)
+		}
+		v2 := make([]*PlumaMusicLyricsLine, l2)
+		for i := int32(0); i < l2 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v2[i] = &PlumaMusicLyricsLine{}
+			v2[i].Decode(dBuf)
+		}
+		m.SetLines(v2)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusic_TrackFile
+
+func (m *PlumaMusic_TrackFile) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusic_TrackFile: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusic_trackFile:
+		t := m.To_PlumaMusicTrackFile()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusic_TrackFile) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusic_TrackFile) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0x6d8470ca:
+		m2 := MakeTLPlumaMusicTrackFile(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicTrackFile
+
+// To_PlumaMusicTrackFile
+func (m *PlumaMusic_TrackFile) To_PlumaMusicTrackFile() *TLPlumaMusicTrackFile {
+	m.PredicateName = Predicate_plumaMusic_trackFile
+	return &TLPlumaMusicTrackFile{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicTrackFile
+func MakeTLPlumaMusicTrackFile(data2 *PlumaMusic_TrackFile) *TLPlumaMusicTrackFile {
+	if data2 == nil {
+		return &TLPlumaMusicTrackFile{Data2: &PlumaMusic_TrackFile{
+			PredicateName: Predicate_plumaMusic_trackFile,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusic_trackFile
+		return &TLPlumaMusicTrackFile{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicTrackFile) To_PlumaMusic_TrackFile() *PlumaMusic_TrackFile {
+	m.Data2.PredicateName = Predicate_plumaMusic_trackFile
+	return m.Data2
+}
+
+func (m *TLPlumaMusicTrackFile) SetBetterPending(v bool) { m.Data2.BetterPending = v }
+func (m *TLPlumaMusicTrackFile) GetBetterPending() bool  { return m.Data2.BetterPending }
+
+func (m *TLPlumaMusicTrackFile) SetDocument(v *Document) { m.Data2.Document = v }
+func (m *TLPlumaMusicTrackFile) GetDocument() *Document  { return m.Data2.Document }
+
+func (m *TLPlumaMusicTrackFile) SetQuality(v *PlumaMusicQuality) { m.Data2.Quality = v }
+func (m *TLPlumaMusicTrackFile) GetQuality() *PlumaMusicQuality  { return m.Data2.Quality }
+
+func (m *TLPlumaMusicTrackFile) SetTrack(v *PlumaMusicTrack) { m.Data2.Track = v }
+func (m *TLPlumaMusicTrackFile) GetTrack() *PlumaMusicTrack  { return m.Data2.Track }
+
+func (m *TLPlumaMusicTrackFile) GetPredicateName() string {
+	return Predicate_plumaMusic_trackFile
+}
+
+func (m *TLPlumaMusicTrackFile) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusic_trackFile, int(layer))
+	switch uint32(clazzId) {
+	case 0x6d8470ca:
+		x.UInt(0x6d8470ca)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetBetterPending() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if err := m.GetTrack().Encode(x, layer); err != nil {
+			return err
+		}
+		if err := m.GetDocument().Encode(x, layer); err != nil {
+			return err
+		}
+		if err := m.GetQuality().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusic_trackFile, layer)
+	}
+}
+
+func (m *TLPlumaMusicTrackFile) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicTrackFile) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x6d8470ca:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetBetterPending(true)
+		}
+		m2 := &PlumaMusicTrack{}
+		m2.Decode(dBuf)
+		m.SetTrack(m2)
+		m3 := &Document{}
+		m3.Decode(dBuf)
+		m.SetDocument(m3)
+		m4 := &PlumaMusicQuality{}
+		m4.Decode(dBuf)
+		m.SetQuality(m4)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputMediaPlumaTrack
+
+// To_InputMediaPlumaTrack
+func (m *InputMedia) To_InputMediaPlumaTrack() *TLInputMediaPlumaTrack {
+	m.PredicateName = Predicate_inputMediaPlumaTrack
+	return &TLInputMediaPlumaTrack{
+		Data2: m,
+	}
+}
+
+// MakeTLInputMediaPlumaTrack
+func MakeTLInputMediaPlumaTrack(data2 *InputMedia) *TLInputMediaPlumaTrack {
+	if data2 == nil {
+		return &TLInputMediaPlumaTrack{Data2: &InputMedia{
+			PredicateName: Predicate_inputMediaPlumaTrack,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputMediaPlumaTrack
+		return &TLInputMediaPlumaTrack{Data2: data2}
+	}
+}
+
+func (m *TLInputMediaPlumaTrack) To_InputMedia() *InputMedia {
+	m.Data2.PredicateName = Predicate_inputMediaPlumaTrack
+	return m.Data2
+}
+
+func (m *TLInputMediaPlumaTrack) SetId(v int64) { m.Data2.Id = v }
+func (m *TLInputMediaPlumaTrack) GetId() int64  { return m.Data2.Id }
+
+func (m *TLInputMediaPlumaTrack) SetStartTs(v *wrapperspb.Int32Value) { m.Data2.StartTs = v }
+func (m *TLInputMediaPlumaTrack) GetStartTs() *wrapperspb.Int32Value  { return m.Data2.StartTs }
+
+func (m *TLInputMediaPlumaTrack) GetPredicateName() string {
+	return Predicate_inputMediaPlumaTrack
+}
+
+func (m *TLInputMediaPlumaTrack) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputMediaPlumaTrack, int(layer))
+	switch uint32(clazzId) {
+	case 0xda39538:
+		x.UInt(0xda39538)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetStartTs() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.Long(m.GetId())
+		if m.GetStartTs() != nil {
+			x.Int(m.GetStartTs().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputMediaPlumaTrack, layer)
+	}
+}
+
+func (m *TLInputMediaPlumaTrack) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputMediaPlumaTrack) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xda39538:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.SetId(dBuf.Long())
+		if (flags & (1 << 0)) != 0 {
+			m.SetStartTs(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputMediaPlumaAlbum
+
+// To_InputMediaPlumaAlbum
+func (m *InputMedia) To_InputMediaPlumaAlbum() *TLInputMediaPlumaAlbum {
+	m.PredicateName = Predicate_inputMediaPlumaAlbum
+	return &TLInputMediaPlumaAlbum{
+		Data2: m,
+	}
+}
+
+// MakeTLInputMediaPlumaAlbum
+func MakeTLInputMediaPlumaAlbum(data2 *InputMedia) *TLInputMediaPlumaAlbum {
+	if data2 == nil {
+		return &TLInputMediaPlumaAlbum{Data2: &InputMedia{
+			PredicateName: Predicate_inputMediaPlumaAlbum,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputMediaPlumaAlbum
+		return &TLInputMediaPlumaAlbum{Data2: data2}
+	}
+}
+
+func (m *TLInputMediaPlumaAlbum) To_InputMedia() *InputMedia {
+	m.Data2.PredicateName = Predicate_inputMediaPlumaAlbum
+	return m.Data2
+}
+
+func (m *TLInputMediaPlumaAlbum) SetId(v int64) { m.Data2.Id = v }
+func (m *TLInputMediaPlumaAlbum) GetId() int64  { return m.Data2.Id }
+
+func (m *TLInputMediaPlumaAlbum) GetPredicateName() string {
+	return Predicate_inputMediaPlumaAlbum
+}
+
+func (m *TLInputMediaPlumaAlbum) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputMediaPlumaAlbum, int(layer))
+	switch uint32(clazzId) {
+	case 0x5cddb8d5:
+		x.UInt(0x5cddb8d5)
+
+		x.Long(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputMediaPlumaAlbum, layer)
+	}
+}
+
+func (m *TLInputMediaPlumaAlbum) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputMediaPlumaAlbum) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x5cddb8d5:
+		m.SetId(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputMediaPlumaPlaylist
+
+// To_InputMediaPlumaPlaylist
+func (m *InputMedia) To_InputMediaPlumaPlaylist() *TLInputMediaPlumaPlaylist {
+	m.PredicateName = Predicate_inputMediaPlumaPlaylist
+	return &TLInputMediaPlumaPlaylist{
+		Data2: m,
+	}
+}
+
+// MakeTLInputMediaPlumaPlaylist
+func MakeTLInputMediaPlumaPlaylist(data2 *InputMedia) *TLInputMediaPlumaPlaylist {
+	if data2 == nil {
+		return &TLInputMediaPlumaPlaylist{Data2: &InputMedia{
+			PredicateName: Predicate_inputMediaPlumaPlaylist,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputMediaPlumaPlaylist
+		return &TLInputMediaPlumaPlaylist{Data2: data2}
+	}
+}
+
+func (m *TLInputMediaPlumaPlaylist) To_InputMedia() *InputMedia {
+	m.Data2.PredicateName = Predicate_inputMediaPlumaPlaylist
+	return m.Data2
+}
+
+func (m *TLInputMediaPlumaPlaylist) SetPlaylist(v *InputPlumaMusicPlaylist) { m.Data2.Playlist = v }
+func (m *TLInputMediaPlumaPlaylist) GetPlaylist() *InputPlumaMusicPlaylist  { return m.Data2.Playlist }
+
+func (m *TLInputMediaPlumaPlaylist) GetPredicateName() string {
+	return Predicate_inputMediaPlumaPlaylist
+}
+
+func (m *TLInputMediaPlumaPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputMediaPlumaPlaylist, int(layer))
+	switch uint32(clazzId) {
+	case 0x91bcb4ab:
+		x.UInt(0x91bcb4ab)
+
+		if err := m.GetPlaylist().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputMediaPlumaPlaylist, layer)
+	}
+}
+
+func (m *TLInputMediaPlumaPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputMediaPlumaPlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x91bcb4ab:
+		m0 := &InputPlumaMusicPlaylist{}
+		m0.Decode(dBuf)
+		m.SetPlaylist(m0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLMessageMediaPlumaTrack
+
+// To_MessageMediaPlumaTrack
+func (m *MessageMedia) To_MessageMediaPlumaTrack() *TLMessageMediaPlumaTrack {
+	m.PredicateName = Predicate_messageMediaPlumaTrack
+	return &TLMessageMediaPlumaTrack{
+		Data2: m,
+	}
+}
+
+// MakeTLMessageMediaPlumaTrack
+func MakeTLMessageMediaPlumaTrack(data2 *MessageMedia) *TLMessageMediaPlumaTrack {
+	if data2 == nil {
+		return &TLMessageMediaPlumaTrack{Data2: &MessageMedia{
+			PredicateName: Predicate_messageMediaPlumaTrack,
+		}}
+	} else {
+		data2.PredicateName = Predicate_messageMediaPlumaTrack
+		return &TLMessageMediaPlumaTrack{Data2: data2}
+	}
+}
+
+func (m *TLMessageMediaPlumaTrack) To_MessageMedia() *MessageMedia {
+	m.Data2.PredicateName = Predicate_messageMediaPlumaTrack
+	return m.Data2
+}
+
+func (m *TLMessageMediaPlumaTrack) SetStartTs(v *wrapperspb.Int32Value) { m.Data2.StartTs = v }
+func (m *TLMessageMediaPlumaTrack) GetStartTs() *wrapperspb.Int32Value  { return m.Data2.StartTs }
+
+func (m *TLMessageMediaPlumaTrack) SetTrack(v *PlumaMusicTrack) { m.Data2.Track = v }
+func (m *TLMessageMediaPlumaTrack) GetTrack() *PlumaMusicTrack  { return m.Data2.Track }
+
+func (m *TLMessageMediaPlumaTrack) GetPredicateName() string {
+	return Predicate_messageMediaPlumaTrack
+}
+
+func (m *TLMessageMediaPlumaTrack) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_messageMediaPlumaTrack, int(layer))
+	switch uint32(clazzId) {
+	case 0x4febfc20:
+		x.UInt(0x4febfc20)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetStartTs() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if err := m.GetTrack().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetStartTs() != nil {
+			x.Int(m.GetStartTs().Value)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_messageMediaPlumaTrack, layer)
+	}
+}
+
+func (m *TLMessageMediaPlumaTrack) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessageMediaPlumaTrack) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x4febfc20:
+		var flags = dBuf.UInt()
+		_ = flags
+		m1 := &PlumaMusicTrack{}
+		m1.Decode(dBuf)
+		m.SetTrack(m1)
+		if (flags & (1 << 0)) != 0 {
+			m.SetStartTs(&wrapperspb.Int32Value{Value: dBuf.Int()})
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLMessageMediaPlumaAlbum
+
+// To_MessageMediaPlumaAlbum
+func (m *MessageMedia) To_MessageMediaPlumaAlbum() *TLMessageMediaPlumaAlbum {
+	m.PredicateName = Predicate_messageMediaPlumaAlbum
+	return &TLMessageMediaPlumaAlbum{
+		Data2: m,
+	}
+}
+
+// MakeTLMessageMediaPlumaAlbum
+func MakeTLMessageMediaPlumaAlbum(data2 *MessageMedia) *TLMessageMediaPlumaAlbum {
+	if data2 == nil {
+		return &TLMessageMediaPlumaAlbum{Data2: &MessageMedia{
+			PredicateName: Predicate_messageMediaPlumaAlbum,
+		}}
+	} else {
+		data2.PredicateName = Predicate_messageMediaPlumaAlbum
+		return &TLMessageMediaPlumaAlbum{Data2: data2}
+	}
+}
+
+func (m *TLMessageMediaPlumaAlbum) To_MessageMedia() *MessageMedia {
+	m.Data2.PredicateName = Predicate_messageMediaPlumaAlbum
+	return m.Data2
+}
+
+func (m *TLMessageMediaPlumaAlbum) SetAlbum(v *PlumaMusicAlbum) { m.Data2.Album = v }
+func (m *TLMessageMediaPlumaAlbum) GetAlbum() *PlumaMusicAlbum  { return m.Data2.Album }
+
+func (m *TLMessageMediaPlumaAlbum) GetPredicateName() string {
+	return Predicate_messageMediaPlumaAlbum
+}
+
+func (m *TLMessageMediaPlumaAlbum) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_messageMediaPlumaAlbum, int(layer))
+	switch uint32(clazzId) {
+	case 0x91b95484:
+		x.UInt(0x91b95484)
+
+		if err := m.GetAlbum().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_messageMediaPlumaAlbum, layer)
+	}
+}
+
+func (m *TLMessageMediaPlumaAlbum) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessageMediaPlumaAlbum) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x91b95484:
+		m0 := &PlumaMusicAlbum{}
+		m0.Decode(dBuf)
+		m.SetAlbum(m0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLMessageMediaPlumaPlaylist
+
+// To_MessageMediaPlumaPlaylist
+func (m *MessageMedia) To_MessageMediaPlumaPlaylist() *TLMessageMediaPlumaPlaylist {
+	m.PredicateName = Predicate_messageMediaPlumaPlaylist
+	return &TLMessageMediaPlumaPlaylist{
+		Data2: m,
+	}
+}
+
+// MakeTLMessageMediaPlumaPlaylist
+func MakeTLMessageMediaPlumaPlaylist(data2 *MessageMedia) *TLMessageMediaPlumaPlaylist {
+	if data2 == nil {
+		return &TLMessageMediaPlumaPlaylist{Data2: &MessageMedia{
+			PredicateName: Predicate_messageMediaPlumaPlaylist,
+		}}
+	} else {
+		data2.PredicateName = Predicate_messageMediaPlumaPlaylist
+		return &TLMessageMediaPlumaPlaylist{Data2: data2}
+	}
+}
+
+func (m *TLMessageMediaPlumaPlaylist) To_MessageMedia() *MessageMedia {
+	m.Data2.PredicateName = Predicate_messageMediaPlumaPlaylist
+	return m.Data2
+}
+
+func (m *TLMessageMediaPlumaPlaylist) SetPlaylist(v *PlumaMusicPlaylist) { m.Data2.Playlist = v }
+func (m *TLMessageMediaPlumaPlaylist) GetPlaylist() *PlumaMusicPlaylist  { return m.Data2.Playlist }
+
+func (m *TLMessageMediaPlumaPlaylist) GetPredicateName() string {
+	return Predicate_messageMediaPlumaPlaylist
+}
+
+func (m *TLMessageMediaPlumaPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_messageMediaPlumaPlaylist, int(layer))
+	switch uint32(clazzId) {
+	case 0xc7ebede0:
+		x.UInt(0xc7ebede0)
+
+		if err := m.GetPlaylist().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_messageMediaPlumaPlaylist, layer)
+	}
+}
+
+func (m *TLMessageMediaPlumaPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLMessageMediaPlumaPlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xc7ebede0:
+		m0 := &PlumaMusicPlaylist{}
+		m0.Decode(dBuf)
+		m.SetPlaylist(m0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLInputPrivacyKeyPlumaListening
+
+// To_InputPrivacyKeyPlumaListening
+func (m *InputPrivacyKey) To_InputPrivacyKeyPlumaListening() *TLInputPrivacyKeyPlumaListening {
+	m.PredicateName = Predicate_inputPrivacyKeyPlumaListening
+	return &TLInputPrivacyKeyPlumaListening{
+		Data2: m,
+	}
+}
+
+// MakeTLInputPrivacyKeyPlumaListening
+func MakeTLInputPrivacyKeyPlumaListening(data2 *InputPrivacyKey) *TLInputPrivacyKeyPlumaListening {
+	if data2 == nil {
+		return &TLInputPrivacyKeyPlumaListening{Data2: &InputPrivacyKey{
+			PredicateName: Predicate_inputPrivacyKeyPlumaListening,
+		}}
+	} else {
+		data2.PredicateName = Predicate_inputPrivacyKeyPlumaListening
+		return &TLInputPrivacyKeyPlumaListening{Data2: data2}
+	}
+}
+
+func (m *TLInputPrivacyKeyPlumaListening) To_InputPrivacyKey() *InputPrivacyKey {
+	m.Data2.PredicateName = Predicate_inputPrivacyKeyPlumaListening
+	return m.Data2
+}
+
+func (m *TLInputPrivacyKeyPlumaListening) GetPredicateName() string {
+	return Predicate_inputPrivacyKeyPlumaListening
+}
+
+func (m *TLInputPrivacyKeyPlumaListening) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_inputPrivacyKeyPlumaListening, int(layer))
+	switch uint32(clazzId) {
+	case 0x33822c54:
+		x.UInt(0x33822c54)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_inputPrivacyKeyPlumaListening, layer)
+	}
+}
+
+func (m *TLInputPrivacyKeyPlumaListening) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLInputPrivacyKeyPlumaListening) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x33822c54:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPrivacyKeyPlumaListening
+
+// To_PrivacyKeyPlumaListening
+func (m *PrivacyKey) To_PrivacyKeyPlumaListening() *TLPrivacyKeyPlumaListening {
+	m.PredicateName = Predicate_privacyKeyPlumaListening
+	return &TLPrivacyKeyPlumaListening{
+		Data2: m,
+	}
+}
+
+// MakeTLPrivacyKeyPlumaListening
+func MakeTLPrivacyKeyPlumaListening(data2 *PrivacyKey) *TLPrivacyKeyPlumaListening {
+	if data2 == nil {
+		return &TLPrivacyKeyPlumaListening{Data2: &PrivacyKey{
+			PredicateName: Predicate_privacyKeyPlumaListening,
+		}}
+	} else {
+		data2.PredicateName = Predicate_privacyKeyPlumaListening
+		return &TLPrivacyKeyPlumaListening{Data2: data2}
+	}
+}
+
+func (m *TLPrivacyKeyPlumaListening) To_PrivacyKey() *PrivacyKey {
+	m.Data2.PredicateName = Predicate_privacyKeyPlumaListening
+	return m.Data2
+}
+
+func (m *TLPrivacyKeyPlumaListening) GetPredicateName() string {
+	return Predicate_privacyKeyPlumaListening
+}
+
+func (m *TLPrivacyKeyPlumaListening) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_privacyKeyPlumaListening, int(layer))
+	switch uint32(clazzId) {
+	case 0x6d82e8ad:
+		x.UInt(0x6d82e8ad)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_privacyKeyPlumaListening, layer)
+	}
+}
+
+func (m *TLPrivacyKeyPlumaListening) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPrivacyKeyPlumaListening) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x6d82e8ad:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLUpdatePlumaMusicTrack
+
+// To_UpdatePlumaMusicTrack
+func (m *Update) To_UpdatePlumaMusicTrack() *TLUpdatePlumaMusicTrack {
+	m.PredicateName = Predicate_updatePlumaMusicTrack
+	return &TLUpdatePlumaMusicTrack{
+		Data2: m,
+	}
+}
+
+// MakeTLUpdatePlumaMusicTrack
+func MakeTLUpdatePlumaMusicTrack(data2 *Update) *TLUpdatePlumaMusicTrack {
+	if data2 == nil {
+		return &TLUpdatePlumaMusicTrack{Data2: &Update{
+			PredicateName: Predicate_updatePlumaMusicTrack,
+		}}
+	} else {
+		data2.PredicateName = Predicate_updatePlumaMusicTrack
+		return &TLUpdatePlumaMusicTrack{Data2: data2}
+	}
+}
+
+func (m *TLUpdatePlumaMusicTrack) To_Update() *Update {
+	m.Data2.PredicateName = Predicate_updatePlumaMusicTrack
+	return m.Data2
+}
+
+func (m *TLUpdatePlumaMusicTrack) SetTrackId(v int64) { m.Data2.TrackId = v }
+func (m *TLUpdatePlumaMusicTrack) GetTrackId() int64  { return m.Data2.TrackId }
+
+func (m *TLUpdatePlumaMusicTrack) GetPredicateName() string {
+	return Predicate_updatePlumaMusicTrack
+}
+
+func (m *TLUpdatePlumaMusicTrack) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_updatePlumaMusicTrack, int(layer))
+	switch uint32(clazzId) {
+	case 0xa053f40f:
+		x.UInt(0xa053f40f)
+
+		x.Long(m.GetTrackId())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_updatePlumaMusicTrack, layer)
+	}
+}
+
+func (m *TLUpdatePlumaMusicTrack) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLUpdatePlumaMusicTrack) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xa053f40f:
+		m.SetTrackId(dBuf.Long())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLUpdatePlumaMusicLibrary
+
+// To_UpdatePlumaMusicLibrary
+func (m *Update) To_UpdatePlumaMusicLibrary() *TLUpdatePlumaMusicLibrary {
+	m.PredicateName = Predicate_updatePlumaMusicLibrary
+	return &TLUpdatePlumaMusicLibrary{
+		Data2: m,
+	}
+}
+
+// MakeTLUpdatePlumaMusicLibrary
+func MakeTLUpdatePlumaMusicLibrary(data2 *Update) *TLUpdatePlumaMusicLibrary {
+	if data2 == nil {
+		return &TLUpdatePlumaMusicLibrary{Data2: &Update{
+			PredicateName: Predicate_updatePlumaMusicLibrary,
+		}}
+	} else {
+		data2.PredicateName = Predicate_updatePlumaMusicLibrary
+		return &TLUpdatePlumaMusicLibrary{Data2: data2}
+	}
+}
+
+func (m *TLUpdatePlumaMusicLibrary) To_Update() *Update {
+	m.Data2.PredicateName = Predicate_updatePlumaMusicLibrary
+	return m.Data2
+}
+
+func (m *TLUpdatePlumaMusicLibrary) GetPredicateName() string {
+	return Predicate_updatePlumaMusicLibrary
+}
+
+func (m *TLUpdatePlumaMusicLibrary) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_updatePlumaMusicLibrary, int(layer))
+	switch uint32(clazzId) {
+	case 0xb174693f:
+		x.UInt(0xb174693f)
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_updatePlumaMusicLibrary, layer)
+	}
+}
+
+func (m *TLUpdatePlumaMusicLibrary) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLUpdatePlumaMusicLibrary) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xb174693f:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLUpdatePlumaUserListening
+
+// To_UpdatePlumaUserListening
+func (m *Update) To_UpdatePlumaUserListening() *TLUpdatePlumaUserListening {
+	m.PredicateName = Predicate_updatePlumaUserListening
+	return &TLUpdatePlumaUserListening{
+		Data2: m,
+	}
+}
+
+// MakeTLUpdatePlumaUserListening
+func MakeTLUpdatePlumaUserListening(data2 *Update) *TLUpdatePlumaUserListening {
+	if data2 == nil {
+		return &TLUpdatePlumaUserListening{Data2: &Update{
+			PredicateName: Predicate_updatePlumaUserListening,
+		}}
+	} else {
+		data2.PredicateName = Predicate_updatePlumaUserListening
+		return &TLUpdatePlumaUserListening{Data2: data2}
+	}
+}
+
+func (m *TLUpdatePlumaUserListening) To_Update() *Update {
+	m.Data2.PredicateName = Predicate_updatePlumaUserListening
+	return m.Data2
+}
+
+func (m *TLUpdatePlumaUserListening) SetListening(v *PlumaUserListening) { m.Data2.Listening = v }
+func (m *TLUpdatePlumaUserListening) GetListening() *PlumaUserListening  { return m.Data2.Listening }
+
+func (m *TLUpdatePlumaUserListening) GetPredicateName() string {
+	return Predicate_updatePlumaUserListening
+}
+
+func (m *TLUpdatePlumaUserListening) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_updatePlumaUserListening, int(layer))
+	switch uint32(clazzId) {
+	case 0x61786add:
+		x.UInt(0x61786add)
+
+		if err := m.GetListening().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_updatePlumaUserListening, layer)
+	}
+}
+
+func (m *TLUpdatePlumaUserListening) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLUpdatePlumaUserListening) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0x61786add:
+		m0 := &PlumaUserListening{}
+		m0.Decode(dBuf)
+		m.SetListening(m0)
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+// TLPlumaMusicGetHome
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetHome) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x524ff1e7:
+		x.UInt(0x524ff1e7)
+
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetHome) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetHome) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x524ff1e7:
+		m.Hash = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicSearch
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicSearch) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xc19c361a:
+		x.UInt(0xc19c361a)
+
+		x.String(m.GetQ())
+		if err := m.GetFilter().Encode(x, layer); err != nil {
+			return err
+		}
+		x.String(m.GetOffset())
+		x.Int(m.GetLimit())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicSearch) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicSearch) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xc19c361a:
+		m.Q = dBuf.String()
+		m1 := &PlumaMusicFilter{}
+		m1.Decode(dBuf)
+		m.Filter = m1
+		m.Offset = dBuf.String()
+		m.Limit = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetSuggestions
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetSuggestions) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xb34672d8:
+		x.UInt(0xb34672d8)
+
+		x.String(m.GetQ())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetSuggestions) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetSuggestions) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xb34672d8:
+		m.Q = dBuf.String()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// Vector_PlumaMusicTrack
+// /////////////////////////////////////////////////////////////////////////////
+func (m *Vector_PlumaMusicTrack) Encode(x *EncodeBuf, layer int32) error {
+	x.Int(int32(CRC32_vector))
+	x.Int(int32(len(m.Datas)))
+	for _, v := range m.Datas {
+		if err := v.Encode(x, layer); err != nil { // pluma: never send a partial vector
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Vector_PlumaMusicTrack) Decode(dBuf *DecodeBuf) error {
+	dBuf.Int()
+	l := dBuf.Int()
+	if dBuf.vectorTooLong(l, unsafe.Sizeof(PlumaMusicTrack{})) || l > maxVectorLen { // pluma: bound the length by the remaining input and budget
+		return fmt.Errorf("invalid vector length: %d", l)
+	}
+	m.Datas = make([]*PlumaMusicTrack, l)
+	for i := int32(0); i < l && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+		m.Datas[i] = new(PlumaMusicTrack)
+		m.Datas[i].Decode(dBuf)
+	}
+
+	return dBuf.GetError()
+}
+
+func (m *Vector_PlumaMusicTrack) CalcByteSize(layer int32) int {
+	return 0
+}
+
+// TLPlumaMusicGetTracks
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetTracks) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xc1d910cb:
+		x.UInt(0xc1d910cb)
+
+		x.VectorLong(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetTracks) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetTracks) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xc1d910cb:
+		m.Id = dBuf.VectorLong()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetAlbum
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetAlbum) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x5efbd56a:
+		x.UInt(0x5efbd56a)
+
+		x.Long(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetAlbum) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetAlbum) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x5efbd56a:
+		m.Id = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetArtist
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetArtist) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xd3ed2b2b:
+		x.UInt(0xd3ed2b2b)
+
+		x.Long(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetArtist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetArtist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xd3ed2b2b:
+		m.Id = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetChart
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetChart) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x582d0b0b:
+		x.UInt(0x582d0b0b)
+
+		if err := m.GetChart().Encode(x, layer); err != nil {
+			return err
+		}
+		x.String(m.GetOffset())
+		x.Int(m.GetLimit())
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetChart) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetChart) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x582d0b0b:
+		m0 := &PlumaMusicChart{}
+		m0.Decode(dBuf)
+		m.Chart = m0
+		m.Offset = dBuf.String()
+		m.Limit = dBuf.Int()
+		m.Hash = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetRadio
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetRadio) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xf42dc919:
+		x.UInt(0xf42dc919)
+
+		x.Long(m.GetTrackId())
+		x.Int(m.GetLimit())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetRadio) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetRadio) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xf42dc919:
+		m.TrackId = dBuf.Long()
+		m.Limit = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetLyrics
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetLyrics) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xe2a43401:
+		x.UInt(0xe2a43401)
+
+		x.Long(m.GetTrackId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetLyrics) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetLyrics) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xe2a43401:
+		m.TrackId = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetLibrary
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetLibrary) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x93cf294a:
+		x.UInt(0x93cf294a)
+
+		if err := m.GetFilter().Encode(x, layer); err != nil {
+			return err
+		}
+		x.String(m.GetOffset())
+		x.Int(m.GetLimit())
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetLibrary) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetLibrary) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x93cf294a:
+		m0 := &PlumaMusicFilter{}
+		m0.Decode(dBuf)
+		m.Filter = m0
+		m.Offset = dBuf.String()
+		m.Limit = dBuf.Int()
+		m.Hash = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetLibraryIds
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetLibraryIds) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x5f763c68:
+		x.UInt(0x5f763c68)
+
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetLibraryIds) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetLibraryIds) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x5f763c68:
+		m.Hash = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicSaveToLibrary
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicSaveToLibrary) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x729afafa:
+		x.UInt(0x729afafa)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetUnsave() == true {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if err := m.GetItem().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicSaveToLibrary) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicSaveToLibrary) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x729afafa:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.Unsave = true
+		}
+		m2 := &InputPlumaMusicItem{}
+		m2.Decode(dBuf)
+		m.Item = m2
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicCreatePlaylist
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicCreatePlaylist) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x340c72fc:
+		x.UInt(0x340c72fc)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetAbout() != nil {
+				flags |= 1 << 0
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		x.String(m.GetTitle())
+		if m.GetAbout() != nil {
+			x.String(m.GetAbout().Value)
+		}
+
+		x.VectorLong(m.GetTracks())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicCreatePlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicCreatePlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x340c72fc:
+		var flags = dBuf.UInt()
+		_ = flags
+		m.Title = dBuf.String()
+		if (flags & (1 << 0)) != 0 {
+			m.About = &wrapperspb.StringValue{Value: dBuf.String()}
+		}
+		m.Tracks = dBuf.VectorLong()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicEditPlaylist
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicEditPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xd7ff20bd:
+		x.UInt(0xd7ff20bd)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetTitle() != nil {
+				flags |= 1 << 0
+			}
+			if m.GetAbout() != nil {
+				flags |= 1 << 1
+			}
+			if m.GetAdd() != nil {
+				flags |= 1 << 2
+			}
+			if m.GetRemove() != nil {
+				flags |= 1 << 3
+			}
+			if m.GetOrder() != nil {
+				flags |= 1 << 4
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if err := m.GetPlaylist().Encode(x, layer); err != nil {
+			return err
+		}
+		if m.GetTitle() != nil {
+			x.String(m.GetTitle().Value)
+		}
+
+		if m.GetAbout() != nil {
+			x.String(m.GetAbout().Value)
+		}
+
+		if m.GetAdd() != nil {
+			x.VectorLong(m.GetAdd())
+		}
+
+		if m.GetRemove() != nil {
+			x.VectorLong(m.GetRemove())
+		}
+
+		if m.GetOrder() != nil {
+			x.VectorLong(m.GetOrder())
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicEditPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicEditPlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xd7ff20bd:
+		var flags = dBuf.UInt()
+		_ = flags
+		m1 := &InputPlumaMusicPlaylist{}
+		m1.Decode(dBuf)
+		m.Playlist = m1
+		if (flags & (1 << 0)) != 0 {
+			m.Title = &wrapperspb.StringValue{Value: dBuf.String()}
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.About = &wrapperspb.StringValue{Value: dBuf.String()}
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.Add = dBuf.VectorLong()
+		}
+		if (flags & (1 << 3)) != 0 {
+			m.Remove = dBuf.VectorLong()
+		}
+		if (flags & (1 << 4)) != 0 {
+			m.Order = dBuf.VectorLong()
+		}
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicDeletePlaylist
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicDeletePlaylist) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x6a4f965b:
+		x.UInt(0x6a4f965b)
+
+		if err := m.GetPlaylist().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicDeletePlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicDeletePlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x6a4f965b:
+		m0 := &InputPlumaMusicPlaylist{}
+		m0.Decode(dBuf)
+		m.Playlist = m0
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetPlaylist
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetPlaylist) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x97bb6bb7:
+		x.UInt(0x97bb6bb7)
+
+		if err := m.GetPlaylist().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Int(m.GetOffset())
+		x.Int(m.GetLimit())
+		x.Long(m.GetHash())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetPlaylist) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetPlaylist) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x97bb6bb7:
+		m0 := &InputPlumaMusicPlaylist{}
+		m0.Decode(dBuf)
+		m.Playlist = m0
+		m.Offset = dBuf.Int()
+		m.Limit = dBuf.Int()
+		m.Hash = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetHistory
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetHistory) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x44ad18a9:
+		x.UInt(0x44ad18a9)
+
+		x.String(m.GetOffset())
+		x.Int(m.GetLimit())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetHistory) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetHistory) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x44ad18a9:
+		m.Offset = dBuf.String()
+		m.Limit = dBuf.Int()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicClearHistory
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicClearHistory) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xadabb5de:
+		x.UInt(0xadabb5de)
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicClearHistory) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicClearHistory) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xadabb5de:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetTrackFile
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetTrackFile) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x31d388a:
+		x.UInt(0x31d388a)
+
+		x.Long(m.GetId())
+		if err := m.GetQuality().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetTrackFile) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetTrackFile) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x31d388a:
+		m.Id = dBuf.Long()
+		m1 := &PlumaMusicQuality{}
+		m1.Decode(dBuf)
+		m.Quality = m1
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetTrackClip
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetTrackClip) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x3410ede3:
+		x.UInt(0x3410ede3)
+
+		x.Long(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetTrackClip) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetTrackClip) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x3410ede3:
+		m.Id = dBuf.Long()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicReportPlayback
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicReportPlayback) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x1a4a75fa:
+		x.UInt(0x1a4a75fa)
+
+		x.Long(m.GetId())
+		x.Int(m.GetPosition())
+		if err := m.GetState().Encode(x, layer); err != nil {
+			return err
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicReportPlayback) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicReportPlayback) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x1a4a75fa:
+		m.Id = dBuf.Long()
+		m.Position = dBuf.Int()
+		m2 := &PlumaMusicPlaybackState{}
+		m2.Decode(dBuf)
+		m.State = m2
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// Vector_PlumaUserListening
+// /////////////////////////////////////////////////////////////////////////////
+func (m *Vector_PlumaUserListening) Encode(x *EncodeBuf, layer int32) error {
+	x.Int(int32(CRC32_vector))
+	x.Int(int32(len(m.Datas)))
+	for _, v := range m.Datas {
+		if err := v.Encode(x, layer); err != nil { // pluma: never send a partial vector
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (m *Vector_PlumaUserListening) Decode(dBuf *DecodeBuf) error {
+	dBuf.Int()
+	l := dBuf.Int()
+	if dBuf.vectorTooLong(l, unsafe.Sizeof(PlumaUserListening{})) || l > maxVectorLen { // pluma: bound the length by the remaining input and budget
+		return fmt.Errorf("invalid vector length: %d", l)
+	}
+	m.Datas = make([]*PlumaUserListening, l)
+	for i := int32(0); i < l && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+		m.Datas[i] = new(PlumaUserListening)
+		m.Datas[i].Decode(dBuf)
+	}
+
+	return dBuf.GetError()
+}
+
+func (m *Vector_PlumaUserListening) CalcByteSize(layer int32) int {
+	return 0
+}
+
+// TLPlumaMusicGetListening
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetListening) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x4d99a125:
+		x.UInt(0x4d99a125)
+
+		x.Int(int32(CRC32_vector))
+		{
+			var (
+				sz     = int32(0)
+				offset = x.GetOffset()
+			)
+			list0 := m.GetId()
+			x.Int(int32(len(list0)))
+			for _, v := range list0 {
+				if err := v.Encode(x, layer); err != nil {
+					return err
+				}
+				sz += 1
+			}
+			x.IntOffset(offset, sz)
+		}
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetListening) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetListening) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x4d99a125:
+		c0 := dBuf.Int()
+		if c0 != int32(CRC32_vector) {
+			// dBuf.err = fmt.Errorf("invalid CRC32_vector, c%d: %d", 0, c0)
+			return dBuf.GetError()
+		}
+		l0 := dBuf.Int()
+		if dBuf.vectorTooLong(l0, unsafe.Sizeof(InputUser{})) || l0 > maxVectorLen { // pluma: bound the length by the remaining input and budget
+			return fmt.Errorf("invalid vector length: %d", l0)
+		}
+		v0 := make([]*InputUser, l0)
+		for i := int32(0); i < l0 && dBuf.err == nil; i++ { // pluma: stop at the first decode error
+			v0[i] = &InputUser{}
+			v0[i].Decode(dBuf)
+		}
+		m.Id = v0
 
 		return dBuf.GetError()
 	default:

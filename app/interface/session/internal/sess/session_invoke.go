@@ -26,6 +26,7 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	rpcmetadata "github.com/teamgram/proto/mtproto/rpc/metadata"
+	"github.com/teamgram/teamgram-server/pkg/layercompat"
 	"github.com/teamgram/teamgram-server/pkg/pushdevices"
 
 	"github.com/zeromicro/go-zero/core/contextx"
@@ -384,6 +385,10 @@ func (c *session) onInitConnection(ctx context.Context, gatewayId, clientIp stri
 		msgId.msgId,
 		msgId.msgId,
 		reflect.TypeOf(request))
+
+	// What the session reads is what its own initConnection declared, from
+	// here on and whatever the other sessions of the key send (clientCaps).
+	c.caps, c.capsOwn = layercompat.CapsFromJSON(request.GetParams()), true
 
 	c.sessList.cb.onUpdateInitConnection(ctx, clientIp, request)
 
