@@ -25,6 +25,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/monoforum"
 	"github.com/teamgram/teamgram-server/pkg/phonenumber"
 	"github.com/teamgram/teamgram-server/pkg/polls"
+	"github.com/teamgram/teamgram-server/pkg/videotimestamp"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )
@@ -204,7 +205,8 @@ func (c *MessagesCore) makeMediaByInputMedia(media *mtproto.InputMedia) (message
 			Spoiler:  media.To_InputMediaDocument().GetSpoiler(),
 			Document: document3,
 			// Caption:    media.To_InputMediaDocument().GetCaption(),
-			TtlSeconds: media.To_InputMediaDocument().GetTtlSeconds(),
+			VideoTimestamp: videotimestamp.Of(media.GetVideoTimestamp(), document3),
+			TtlSeconds:     media.To_InputMediaDocument().GetTtlSeconds(),
 		}).To_MessageMedia()
 	case mtproto.Predicate_inputMediaVenue:
 		// inputMediaVenue#c13d1c11
