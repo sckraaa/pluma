@@ -21,6 +21,7 @@ package config
 import (
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
 
@@ -34,4 +35,6 @@ type Config struct {
 	// Mysql: the private notes on contacts and the temporary links to a
 	// profile (task 084).
 	Mysql sqlx.Config
+	// KV: what the users listen to (pkg/listening), hidden by a block.
+	KV kv.KvConf
 }

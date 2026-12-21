@@ -23,7 +23,9 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/svc"
+	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
 	"github.com/teamgram/teamgram-server/app/messenger/sync/sync"
+	user_client "github.com/teamgram/teamgram-server/app/service/biz/user/client"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
 
@@ -72,6 +74,7 @@ func (l *library) PlumaMusicGetPlaylist(context.Context, *mtproto.TLPlumaMusicGe
 }
 
 type pushes struct {
+	sync_client.SyncClient
 	got []*sync.TLSyncUpdatesNotMe
 	err error
 }
@@ -81,7 +84,10 @@ func (p *pushes) SyncUpdatesNotMe(_ context.Context, in *sync.TLSyncUpdatesNotMe
 	return &mtproto.Void{}, p.err
 }
 
-type users struct{ err error }
+type users struct {
+	user_client.UserClient
+	err error
+}
 
 func (u users) UserGetMutableUsers(_ context.Context, in *userpb.TLUserGetMutableUsers) (*userpb.Vector_ImmutableUser, error) {
 	if u.err != nil {
@@ -195,7 +201,7 @@ func TestPlaylistOwner(t *testing.T) {
 	if err != nil || len(r.GetUsers()) != 1 || r.GetUsers()[0].GetId() != ownerID {
 		t.Fatalf("%v %v", r, err)
 	}
-	sc.Users = users{errors.New("biz is down")}
+	sc.Users = users{err: errors.New("biz is down")}
 	if _, err := s.PlumaMusicGetPlaylist(ctx, &mtproto.TLPlumaMusicGetPlaylist{}); !mtproto.StatusErrEqual(err, mtproto.ErrInternalServerError) {
 		t.Errorf("without the owner: %v", err)
 	}

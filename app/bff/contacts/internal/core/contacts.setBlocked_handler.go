@@ -176,7 +176,9 @@ func (c *ContactsCore) ContactsSetBlocked(in *mtproto.TLContactsSetBlocked) (*mt
 		if err != nil {
 			break
 		}
-		err = change(id, true)
+		if err = change(id, true); err == nil {
+			c.hideListening(id)
+		}
 	}
 	if err != nil {
 		// What changed is committed and pushed; repeating the request

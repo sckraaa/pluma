@@ -1,16 +1,30 @@
-// pluma: tests of FromInputPrivacyKeyType (task 130)
+// pluma: tests of the numbers of the privacy keys (tasks 130, 140)
 
 package mtproto
 
 import "testing"
 
-// FromInputPrivacyKeyType answers KEY_TYPE_INVALID for a key it does
-// not map instead of panicking.
+// A key keeps its number both ways; one the server does not keep is
+// KEY_TYPE_INVALID instead of a panic.
 func TestFromInputPrivacyKeyType(t *testing.T) {
-	if got := FromInputPrivacyKeyType(MakeTLInputPrivacyKeySavedMusic(nil).To_InputPrivacyKey()); got != SAVED_MUSIC {
-		t.Errorf("savedMusic: %d, want %d", got, SAVED_MUSIC)
+	for _, c := range []struct {
+		in   *InputPrivacyKey
+		want int
+		key  string
+	}{
+		{MakeTLInputPrivacyKeySavedMusic(nil).To_InputPrivacyKey(), SAVED_MUSIC, Predicate_privacyKeySavedMusic},
+		{MakeTLInputPrivacyKeyPlumaListening(nil).To_InputPrivacyKey(), PLUMA_LISTENING, Predicate_privacyKeyPlumaListening},
+	} {
+		got := FromInputPrivacyKeyType(c.in)
+		if got != c.want {
+			t.Errorf("%s: %d, want %d", c.in.GetPredicateName(), got, c.want)
+			continue
+		}
+		if key := ToPrivacyKey(got).GetPredicateName(); key != c.key {
+			t.Errorf("key %d is %s, want %s", got, key, c.key)
+		}
 	}
-	if got := FromInputPrivacyKeyType(MakeTLInputPrivacyKeyPlumaListening(nil).To_InputPrivacyKey()); got != KEY_TYPE_INVALID {
-		t.Errorf("plumaListening: %d, want KEY_TYPE_INVALID", got)
+	if got := FromInputPrivacyKeyType(&InputPrivacyKey{PredicateName: "inputPrivacyKeyUnknown"}); got != KEY_TYPE_INVALID {
+		t.Errorf("an unknown key: %d, want KEY_TYPE_INVALID", got)
 	}
 }

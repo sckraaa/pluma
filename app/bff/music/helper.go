@@ -17,6 +17,7 @@ package music_helper
 
 import (
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/config"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/core"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/server/grpc/service"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/svc"
 )
@@ -25,10 +26,23 @@ type (
 	Config = config.Config
 )
 
+// Module is the section in bff: its methods and what runs beside them.
+type Module struct {
+	*service.Service
+	listening *core.ListeningWorker // tells the others what a user listens to (task 140)
+}
+
+// Stop stops what runs beside the methods and waits for it.
+func (m *Module) Stop() { m.listening.Stop() }
+
 // New returns the methods of the Music section (task 134, ADR 0077 §6),
 // mtproto.RPCPlumaMusic: the catalog is handed to the music service
 // (app/service/music); the methods not served yet answer
 // ERR_ENTERPRISE_IS_BLOCKED.
-func New(c Config) *service.Service {
-	return service.New(svc.NewServiceContext(c))
+func New(c Config) *Module {
+	svcCtx := svc.NewServiceContext(c)
+	return &Module{
+		Service:   service.New(svcCtx),
+		listening: core.StartListening(svcCtx),
+	}
 }

@@ -22,10 +22,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"image"
 	"image/jpeg"
-	"os"
 	"testing"
 	"time"
 
@@ -37,27 +35,12 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/svc"
 	"github.com/teamgram/teamgram-server/pkg/musicfiles"
-	"github.com/teamgram/teamgram-server/pkg/testinfra"
 
 	_ "github.com/go-sql-driver/mysql"
 	"google.golang.org/protobuf/proto"
 )
 
-var testMySQL *testinfra.MySQL
-
 // TestMain starts one MySQL for the package.
-func TestMain(m *testing.M) {
-	ctx := context.Background()
-	var err error
-	if testMySQL, err = testinfra.StartMySQL(ctx); err != nil {
-		fmt.Fprintln(os.Stderr, "mysql:", err)
-		os.Exit(1)
-	}
-	code := m.Run()
-	_ = testMySQL.Terminate(ctx)
-	os.Exit(code)
-}
-
 // photos stores every cover as the photo 77.
 type photos struct{}
 

@@ -56,6 +56,8 @@ var served = map[string]bool{
 	"PlumaMusicGetPlaylist":    true,
 	"PlumaMusicGetHistory":     true,
 	"PlumaMusicClearHistory":   true,
+	"PlumaMusicReportPlayback": true,
+	"PlumaMusicGetListening":   true,
 }
 
 // TestNotServed: every method of RPCPlumaMusic the session routes to bff

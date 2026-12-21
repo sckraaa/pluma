@@ -17,30 +17,26 @@ package svc
 
 import (
 	"context"
+	"time"
 
 	"github.com/teamgram/marmota/pkg/net/rpcx"
-	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
-	"github.com/teamgram/teamgram-server/app/messenger/sync/sync"
 	user_client "github.com/teamgram/teamgram-server/app/service/biz/user/client"
-	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
+	"github.com/teamgram/teamgram-server/pkg/listening"
 	"github.com/teamgram/teamgram-server/pkg/musicfiles"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/kv"
 )
 
-// Sync pushes updates to sessions: the sync client.
-type Sync interface {
-	SyncUpdatesNotMe(ctx context.Context, in *sync.TLSyncUpdatesNotMe) (*mtproto.Void, error)
-}
-
-// Users reads users: the user client.
-type Users interface {
-	UserGetMutableUsers(ctx context.Context, in *userpb.TLUserGetMutableUsers) (*userpb.Vector_ImmutableUser, error)
+// PlayRecorder keeps what the users played: their history and the chart of
+// Pluma (task 137).
+type PlayRecorder interface {
+	// RecordPlay records that userID began to play the track trackID at at.
+	RecordPlay(ctx context.Context, userID, trackID int64, at time.Time) error
 }
 
 type ServiceContext struct {
@@ -51,21 +47,26 @@ type ServiceContext struct {
 	FileKey *musicfiles.Key
 	// Limits bounds the requests of each user.
 	Limits limits.Taker
-	Users  Users
-	Sync   Sync
+	Users  user_client.UserClient
+	Sync   sync_client.SyncClient
 	KV     kv.Store
+	// Listening is what the users listen to now (task 140).
+	Listening *listening.Store
+	// Plays records the plays; nil: they are not recorded.
+	Plays PlayRecorder
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	key, err := musicfiles.NewKey(c.FileKey)
 	logx.Must(err)
 	return &ServiceContext{
-		Config:  c,
-		FileKey: key,
-		Limits:  limits.New(kv.NewStore(c.KV)),
-		Music:   musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
-		Users:   user_client.NewUserClient(rpcx.GetCachedRpcClient(c.UserClient)),
-		Sync:    sync_client.MustNewSyncOutboxClient(c.SyncClient),
-		KV:      kv.NewStore(c.KV),
+		Config:    c,
+		FileKey:   key,
+		Limits:    limits.New(kv.NewStore(c.KV)),
+		Music:     musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
+		Users:     user_client.NewUserClient(rpcx.GetCachedRpcClient(c.UserClient)),
+		Sync:      sync_client.MustNewSyncOutboxClient(c.SyncClient),
+		KV:        kv.NewStore(c.KV),
+		Listening: listening.MustNewStore(c.KV),
 	}
 }
