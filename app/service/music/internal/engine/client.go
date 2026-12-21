@@ -238,6 +238,26 @@ func (c *Client) TopSongs(ctx context.Context, name string, count int) ([]Song, 
 	return out.TopSongs.Songs, nil
 }
 
+// Counts are how many rows of each kind a search asks for.
+type Counts struct{ Songs, Albums, Artists int }
+
+// Search returns what the catalog has for query, each kind in the engine's
+// order; nothing found is an empty result.
+func (c *Client) Search(ctx context.Context, query string, n Counts) (*SearchResult, error) {
+	var out struct {
+		Result SearchResult `json:"searchResult3"`
+	}
+	if err := c.call(ctx, "search3", url.Values{
+		"query":       {query},
+		"songCount":   {strconv.Itoa(n.Songs)},
+		"albumCount":  {strconv.Itoa(n.Albums)},
+		"artistCount": {strconv.Itoa(n.Artists)},
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out.Result, nil
+}
+
 // coverSlots is how many of the slots covers may take at once: at most
 // half, at least one.
 func coverSlots(slots int) int {

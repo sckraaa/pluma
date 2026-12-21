@@ -86,19 +86,21 @@ func (c *MessagesCore) trackMedia(id int64, startTs *wrapperspb.Int32Value) (*mt
 	return musicmedia.Track(r.GetDatas()[0], startTs), nil
 }
 
-// trackOfCopy is the media of the track that document is a copy of, nil for
-// a document that is no copy. The players of the clients can share the file
+// trackOfCopy is the media of the track that the document of documentId is a
+// copy of, nil for one that is no copy. document is what media has of it: a
+// copy is not in its table, so a document that is there is not asked about,
+// and the files of the chats do not depend on the music tables. The players of the clients can share the file
 // they play (iOS OverlayAudioPlayerControlsNode.swift:1092-1105, Android
 // AudioPlayerAlert.java:2849-2951), and a copy is a cache that goes: the
 // message carries the track instead. When it cannot be told, the send
 // fails: a message with the file would lose it.
-func (c *MessagesCore) trackOfCopy(document *mtproto.Document, startTs *wrapperspb.Int32Value) (*mtproto.MessageMedia, error) {
-	if c.svcCtx.MusicCopies == nil || !mtproto.IsMusicDocument(document) {
+func (c *MessagesCore) trackOfCopy(documentId int64, document *mtproto.Document, startTs *wrapperspb.Int32Value) (*mtproto.MessageMedia, error) {
+	if document.GetPredicateName() == mtproto.Predicate_document {
 		return nil, nil
 	}
-	id, err := c.svcCtx.MusicCopies.TrackOfDocument(c.ctx, document.GetId())
+	id, err := c.svcCtx.MusicCopies.TrackOfDocument(c.ctx, documentId)
 	if err != nil {
-		c.Logger.Errorf("the track of document %d: %v", document.GetId(), err)
+		c.Logger.Errorf("the track of document %d: %v", documentId, err)
 		return nil, mtproto.ErrInternalServerError
 	}
 	if id == 0 {

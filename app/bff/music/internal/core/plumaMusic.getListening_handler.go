@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 	"github.com/teamgram/teamgram-server/pkg/listening"
 )
 
@@ -52,15 +53,10 @@ func (c *MusicCore) PlumaMusicGetListening(in *mtproto.TLPlumaMusicGetListening)
 		}
 	}
 
+	if err := c.svcCtx.Limits.Take(c.ctx, limits.Listening, c.MD.UserId); err != nil {
+		return nil, err
+	}
 	now := time.Now()
-	wait, err := c.svcCtx.Listening.AllowRead(c.ctx, c.MD.UserId, now)
-	if err != nil {
-		c.Logger.Errorf("plumaMusic.getListening - error: %v", err)
-		return nil, mtproto.ErrInternalServerError
-	}
-	if wait > 0 {
-		return nil, mtproto.NewErrFloodWaitX(waitSeconds(wait))
-	}
 	states, err := c.svcCtx.Listening.Visible(c.ctx, ids, now)
 	if err != nil {
 		c.Logger.Errorf("plumaMusic.getListening - error: %v", err)

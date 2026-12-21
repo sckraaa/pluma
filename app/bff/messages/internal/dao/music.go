@@ -19,38 +19,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/teamgram/proto/mtproto"
-	"github.com/teamgram/proto/mtproto/rpc/metadata"
 	"github.com/teamgram/teamgram-server/app/service/authsession/authsession"
-	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
 	"github.com/teamgram/teamgram-server/pkg/layercompat"
-
-	"github.com/zeromicro/go-zero/zrpc"
 )
-
-// Music is the music service as messages ask it (svc.MusicCatalog, task
-// 139).
-type Music struct {
-	musicclient.MusicClient
-	cli zrpc.Client
-}
-
-// NewMusic returns the client of the service behind cli.
-func NewMusic(cli zrpc.Client) *Music {
-	return &Music{MusicClient: musicclient.NewMusicClient(cli), cli: cli}
-}
-
-// PlumaMusicGetPlaylist
-// plumaMusic.getPlaylist playlist:InputPlumaMusicPlaylist offset:int limit:int hash:long = plumaMusic.PlaylistFull;
-func (m *Music) PlumaMusicGetPlaylist(ctx context.Context, in *mtproto.TLPlumaMusicGetPlaylist) (*mtproto.PlumaMusic_PlaylistFull, error) {
-	if md := metadata.RpcMetadataFromIncoming(ctx); md != nil {
-		var err error
-		if ctx, err = metadata.RpcMetadataToOutgoing(ctx, md); err != nil {
-			return nil, fmt.Errorf("music: the caller's metadata: %w", err)
-		}
-	}
-	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetPlaylist(ctx, in)
-}
 
 // authStates reads what authsession keeps of a key, its client among it.
 type authStates interface {

@@ -125,8 +125,9 @@ func TestAlbumAndArtistKeys(t *testing.T) {
 	if ArtistKey("Кино") != ArtistKey("КИНО") || ArtistKey("Кино") == ArtistKey("Кино Фильм") {
 		t.Error("artist keys")
 	}
-	if got := SearchKey("Кино", "", "Группа крови"); got != "kino gruppa krovi" {
-		t.Errorf("SearchKey = %q", got)
+	// The search key makes these one, an identity must not.
+	if ArtistKey("Eva") == ArtistKey("Ewa") {
+		t.Error("two artists of different names are one")
 	}
 }
 

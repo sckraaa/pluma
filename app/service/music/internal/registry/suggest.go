@@ -21,7 +21,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/teamgram/teamgram-server/app/service/music/internal/identity"
+	"github.com/teamgram/teamgram-server/pkg/musicquery"
 )
 
 // MaxSuggestionQuery bounds the text a suggestion is looked for by, in
@@ -38,7 +38,7 @@ func (r *Registry) Suggestions(ctx context.Context, q string, limit int) ([]stri
 	if len([]rune(q)) > MaxSuggestionQuery {
 		q = string([]rune(q)[:MaxSuggestionQuery])
 	}
-	key := identity.Normalize(q)
+	key := musicquery.SearchKey(q)
 	if key == "" || limit <= 0 {
 		return nil, nil
 	}
@@ -49,7 +49,7 @@ func (r *Registry) Suggestions(ctx context.Context, q string, limit int) ([]stri
 		length int
 	}
 	var all []candidate
-	// key is letters, digits and single spaces (identity.Normalize): no
+	// key is letters, digits and single spaces (musicquery.SearchKey): no
 	// wildcard of LIKE can be in it.
 	for kind, query := range []string{
 		"SELECT name, '', search_key FROM music_artists",
@@ -80,7 +80,7 @@ func (r *Registry) Suggestions(ctx context.Context, q string, limit int) ([]stri
 	out := make([]string, 0, limit)
 	seen := map[string]bool{}
 	for _, c := range all {
-		k := identity.Normalize(c.text)
+		k := musicquery.Normalize(c.text)
 		if seen[k] {
 			continue
 		}

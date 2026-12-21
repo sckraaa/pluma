@@ -29,7 +29,6 @@ import (
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
 	"github.com/teamgram/teamgram-server/app/service/media/media"
-	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -157,10 +156,14 @@ func TestSavedMusicAnswer(t *testing.T) {
 	}
 }
 
-// profileFiles has one audio file; profileUsers keeps what is saved.
+// profileFiles has every document as an audio file but 32, the file of a
+// track; profileUsers keeps what is saved.
 type profileFiles struct{ media_client.MediaClient }
 
 func (profileFiles) MediaGetDocument(_ context.Context, in *media.TLMediaGetDocument) (*mtproto.Document, error) {
+	if in.GetId() == 32 {
+		return mtproto.MakeTLDocumentEmpty(&mtproto.Document{Id: in.GetId()}).To_Document(), nil
+	}
 	return mtproto.MakeTLDocument(&mtproto.Document{Id: in.GetId(), AccessHash: 1, Attributes: []*mtproto.DocumentAttribute{
 		mtproto.MakeTLDocumentAttributeAudio(&mtproto.DocumentAttribute{}).To_DocumentAttribute(),
 	}}).To_Document(), nil
@@ -176,33 +179,35 @@ func (u *profileUsers) UserSaveMusic(_ context.Context, in *userpb.TLUserSaveMus
 	return mtproto.BoolTrue, nil
 }
 
-type profileCopies struct {
-	track int64
-	err   error
-}
+type profileCopies struct{ err error }
 
-func (c profileCopies) TrackOfDocument(context.Context, int64) (int64, error) { return c.track, c.err }
+func (c profileCopies) TrackOfDocument(_ context.Context, id int64) (int64, error) {
+	if id == 32 {
+		return 11, c.err
+	}
+	return 0, c.err
+}
 
 // The file of a track of the Music section does not go to the profile, which
 // would keep a cache that goes; it can leave the list all the same.
 func TestSaveMusicRefusesCopies(t *testing.T) {
 	for name, c := range map[string]struct {
-		copies musicmedia.Copies
+		id     int64
+		copies profileCopies
 		unsave bool
 		want   error
 	}{
-		"no copies are kept": {nil, false, nil},
-		"an audio file":      {profileCopies{}, false, nil},
-		"a copy":             {profileCopies{track: 11}, false, mtproto.ErrDocumentInvalid},
-		"it is not known":    {profileCopies{err: errors.New("no database")}, false, mtproto.ErrInternalServerError},
-		"a copy taken off":   {profileCopies{track: 11}, true, nil},
+		"an audio file":    {31, profileCopies{}, false, nil},
+		"a copy":           {32, profileCopies{}, false, mtproto.ErrDocumentInvalid},
+		"it is not known":  {31, profileCopies{err: errors.New("no database")}, false, mtproto.ErrInternalServerError},
+		"a copy taken off": {32, profileCopies{}, true, nil},
 	} {
 		users := &profileUsers{}
 		ctx := context.Background()
 		core := &UserChannelProfilesCore{ctx: ctx, Logger: logx.WithContext(ctx), MD: &metadata.RpcMetadata{UserId: 7},
 			svcCtx: &svc.ServiceContext{Dao: &dao.Dao{MediaClient: profileFiles{}, UserClient: users}, MusicCopies: c.copies}}
 		_, err := core.AccountSaveMusic(&mtproto.TLAccountSaveMusic{Unsave: c.unsave,
-			Id: mtproto.MakeTLInputDocument(&mtproto.InputDocument{Id: 31, AccessHash: 1}).To_InputDocument()})
+			Id: mtproto.MakeTLInputDocument(&mtproto.InputDocument{Id: c.id, AccessHash: 1}).To_InputDocument()})
 		if !errors.Is(err, c.want) || (err == nil) != (len(users.saved) == 1) {
 			t.Errorf("%s: %v, want %v; saved %v", name, err, c.want, users.saved)
 		}

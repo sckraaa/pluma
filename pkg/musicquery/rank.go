@@ -235,6 +235,7 @@ type match struct {
 	credit   []string // the credit the query names, when artist is set
 	spelling string   // and its spelling
 	extra    bool     // the name has words beyond its base ("I AM 2 (Intro)")
+	named    bool     // the names of the row have every word of the query
 }
 
 // rankContext is what the ranking of one variant knows about the whole
@@ -313,6 +314,12 @@ func (ctx *rankContext) scoreRow(r *row, pos int, support int) match {
 			rowUsed[bj] = true
 			taken[i] = true
 			titleSum += best
+		}
+	}
+	m.named = true
+	for i := range q.keys {
+		if !taken[i] && !q.optional[i] {
+			m.named = false
 		}
 	}
 	var albumSum float64
@@ -590,7 +597,7 @@ func artistMatch(q *queryForm, name string, pos int) match {
 	switch {
 	case ok && len(used) >= required:
 		m.score = artistExactScore * quality
-		m.artist, m.coverage, m.complete = true, 1, 1
+		m.artist, m.named, m.coverage, m.complete = true, true, 1, 1
 	case ok:
 		m.score = artistInQuery + artistOverlap*float64(len(used))/float64(required)
 		m.artist, m.complete = true, 1
@@ -613,6 +620,7 @@ func artistMatch(q *queryForm, name string, pos int) match {
 		m.coverage = float64(found) / float64(len(q.keys))
 		m.complete = share
 		if found == len(q.keys) {
+			m.named = true
 			m.score = artistQueryShare * float64(found) / float64(len(tokens))
 		} else {
 			m.score = artistOverlap * m.coverage
@@ -625,12 +633,15 @@ func artistMatch(q *queryForm, name string, pos int) match {
 	return m
 }
 
-// bestOf keeps for each row the best of its matches against the variants.
+// bestOf keeps for each row the best of its matches against the variants; a
+// row named by one of them stays named.
 func bestOf(dst []match, src []match) {
 	for i := range dst {
+		named := dst[i].named || src[i].named
 		if src[i].score > dst[i].score {
 			dst[i] = src[i]
 		}
+		dst[i].named = named
 	}
 }
 

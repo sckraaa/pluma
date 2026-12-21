@@ -26,6 +26,7 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/proto/mtproto/rpc/metadata"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/svc"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
 	syncpb "github.com/teamgram/teamgram-server/app/messenger/sync/sync"
@@ -33,6 +34,7 @@ import (
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
 	"github.com/teamgram/teamgram-server/pkg/listening"
+	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 
 	"github.com/alicebob/miniredis/v2"
 	"github.com/zeromicro/go-zero/core/logx"
@@ -157,11 +159,12 @@ func track(id int64) *mtproto.PlumaMusicTrack {
 	return mtproto.MakeTLPlumaMusicTrack(&mtproto.PlumaMusicTrack{Id: id, Title: fmt.Sprintf("track %d", id), Performer: "P", Duration: 300}).To_PlumaMusicTrack()
 }
 
-type plays struct{ got []string }
+// plays keeps what the history was given, and fails.
+type plays struct{ got []musiclibrary.Play }
 
-func (p *plays) RecordPlay(_ context.Context, userID, trackID int64, _ time.Time) error {
-	p.got = append(p.got, fmt.Sprintf("%d:%d", userID, trackID))
-	return errors.New("the history is down")
+func (p *plays) RecordPlay(_ context.Context, play musiclibrary.Play) (bool, error) {
+	p.got = append(p.got, play)
+	return false, errors.New("the history is down")
 }
 
 type stand struct {
@@ -178,10 +181,11 @@ type stand struct {
 func newStand(t *testing.T) *stand {
 	t.Helper()
 	mr := miniredis.RunT(t)
-	store, err := listening.NewStore(kv.KvConf{cache.NodeConf{
+	conf := kv.KvConf{cache.NodeConf{
 		RedisConf: redis.RedisConf{Host: mr.Addr(), Type: redis.NodeType, DisableIdentity: true},
 		Weight:    100,
-	}})
+	}}
+	store, err := listening.NewStore(conf)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -196,7 +200,7 @@ func newStand(t *testing.T) *stand {
 		catalog: &catalog{},
 		plays:   &plays{},
 	}
-	s.svcCtx = &svc.ServiceContext{Music: s.catalog, Users: s.world, Sync: s.world, Listening: store, Plays: s.plays}
+	s.svcCtx = &svc.ServiceContext{Music: s.catalog, Users: s.world, Sync: s.world, Listening: store, Plays: s.plays, Limits: limits.New(kv.NewStore(conf))}
 	s.worker = &ListeningWorker{svcCtx: s.svcCtx}
 	return s
 }
@@ -292,8 +296,41 @@ func TestListeningIsTold(t *testing.T) {
 	}
 	s.want("after the stop", s.work(listening.PushEvery), "2: 1 nothing, 4: 1 nothing, 5: 1 nothing")
 	s.want("later", s.work(time.Minute), "")
-	if got := fmt.Sprint(s.plays.got); got != "[1:1]" {
-		t.Errorf("recorded plays %s, want one of track 1", got)
+}
+
+// Every report goes to the history with the start and the heard time of the
+// play; the play a new track ends is written too. A history that fails does
+// not fail the report.
+func TestReportsGoToTheHistory(t *testing.T) {
+	s := newStand(t)
+	s.played(40 * time.Second)
+	for _, r := range []struct {
+		id    int64
+		state *mtproto.PlumaMusicPlaybackState
+	}{{1, playing}, {2, playing}, {2, paused}, {2, stopped}} {
+		if err := s.report(r.id, r.state); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got := s.plays.got
+	if len(got) != 5 {
+		t.Fatalf("the history was given %v", got)
+	}
+	for i, p := range got {
+		want, heard := int64(1), 40*time.Second
+		if i >= 2 {
+			want, heard = 2, 0
+		}
+		first := got[0].StartedAt
+		if i >= 2 {
+			first = got[2].StartedAt
+		}
+		if p.UserID != alice || p.TrackID != want || !p.StartedAt.Equal(first) || p.Played < heard || p.Played > heard+10*time.Second {
+			t.Errorf("report %d: %+v, want track %d heard about %v since %v", i, p, want, heard, first)
+		}
+	}
+	if d := got[2].StartedAt.Sub(got[0].StartedAt); d < 40*time.Second {
+		t.Errorf("the second play began %v after the first", d)
 	}
 }
 
@@ -317,7 +354,12 @@ func TestReportRefused(t *testing.T) {
 		t.Errorf("a bot: %v", err)
 	}
 
-	var err error
+	s.catalog.err = mtproto.ErrMusicUnavailable
+	err := s.report(1, playing)
+	if !errors.Is(err, mtproto.ErrMusicUnavailable) {
+		t.Errorf("without the music service: %v", err)
+	}
+	s.catalog.err, err = nil, nil
 	for i := 0; i < 20 && err == nil; i++ {
 		err = s.report(1, playing)
 	}
@@ -326,9 +368,6 @@ func TestReportRefused(t *testing.T) {
 	}
 	// The music service is not needed to stop, nor does the limit apply.
 	s.catalog.err = mtproto.ErrMusicUnavailable
-	if err = s.report(1, playing); !errors.Is(err, mtproto.ErrMusicUnavailable) {
-		t.Errorf("without the music service: %v", err)
-	}
 	for _, st := range []*mtproto.PlumaMusicPlaybackState{paused, stopped} {
 		if err = s.report(1, st); err != nil {
 			t.Errorf("%s: %v", st.GetPredicateName(), err)

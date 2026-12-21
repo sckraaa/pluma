@@ -45,6 +45,94 @@ func (r *Registry) RegisterSongs(ctx context.Context, songs []engine.Song) ([]in
 	return ids, nil
 }
 
+// RegisterSearch registers the rows of a search and returns the ids of each
+// kind in the order of its rows, 0 for a row without a name. A row whose
+// engine id is known is not written again: a search tells no more of it than
+// was registered with that id, and the rows of a popular search come often.
+func (r *Registry) RegisterSearch(ctx context.Context, res *engine.SearchResult) (tracks, albums, artists []int64, err error) {
+	artists, err = registerRows(ctx, r, kindArtist, res.Artists,
+		func(a *engine.Artist) string { return a.ID },
+		func(a *engine.Artist) (int64, error) { return r.upsertArtist(ctx, r.db, a.Name, a.ID) })
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	albums, err = registerRows(ctx, r, kindAlbum, res.Albums,
+		func(a *engine.Album) string { return a.ID },
+		func(a *engine.Album) (int64, error) {
+			main := a.MainArtist()
+			artistID, err := r.upsertArtist(ctx, r.db, main.Name, main.ID)
+			if err != nil {
+				return 0, err
+			}
+			return r.upsertAlbum(ctx, r.db, listedAlbum(a, artistID))
+		})
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	tracks, err = registerRows(ctx, r, kindTrack, res.Songs,
+		func(s *engine.Song) string { return s.ID },
+		func(s *engine.Song) (int64, error) { return r.registerSong(ctx, s, 0) })
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	return tracks, albums, artists, nil
+}
+
+// registerRows returns the ids of rows: of the refs their engine ids have,
+// and of register for the others.
+func registerRows[T any](ctx context.Context, r *Registry, kind int, rows []T, engineID func(*T) string, register func(*T) (int64, error)) ([]int64, error) {
+	args := []any{kind}
+	for i := range rows {
+		if id := engineID(&rows[i]); id != "" {
+			args = append(args, id)
+		}
+	}
+	known := map[string]int64{}
+	if len(args) > 1 {
+		var err error
+		if known, err = r.refs(ctx, args); err != nil {
+			return nil, err
+		}
+	}
+	ids := make([]int64, len(rows))
+	for i := range rows {
+		if id, ok := known[engineID(&rows[i])]; ok {
+			ids[i] = id
+			continue
+		}
+		id, err := retrying(func() (int64, error) { return register(&rows[i]) })
+		if err != nil {
+			return nil, err
+		}
+		ids[i] = id
+	}
+	return ids, nil
+}
+
+// refs returns the items of engine ids; args are the kind and the ids.
+func (r *Registry) refs(ctx context.Context, args []any) (map[string]int64, error) {
+	rows, err := r.db.QueryContext(ctx, "SELECT engine_id, item_id FROM music_engine_refs WHERE kind = ? AND engine_id IN ("+placeholders(len(args)-1)+")", args...) //nolint:gosec // only placeholders are joined into the query
+	if err != nil {
+		return nil, fmt.Errorf("registry: refs: %w", err)
+	}
+	defer rows.Close()
+	out := map[string]int64{}
+	for rows.Next() {
+		var (
+			engineID string
+			id       int64
+		)
+		if err := rows.Scan(&engineID, &id); err != nil {
+			return nil, fmt.Errorf("registry: refs: %w", err)
+		}
+		out[engineID] = id
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("registry: refs: %w", err)
+	}
+	return out, nil
+}
+
 // maxAttempts bounds the attempts of one registration.
 const maxAttempts = 3
 
@@ -124,7 +212,7 @@ func (r *Registry) registerSong(ctx context.Context, s *engine.Song, albumID int
 // upsertArtist returns the id of the artist of name, adding it if new; the
 // engine's id is kept among its refs. An empty name is no artist (0).
 func (r *Registry) upsertArtist(ctx context.Context, q execer, name, engineID string) (int64, error) {
-	name = cut(name)
+	name = cutTo(name, maxName)
 	key := identity.ArtistKey(name)
 	if key == "" {
 		return 0, nil
@@ -133,7 +221,7 @@ func (r *Registry) upsertArtist(ctx context.Context, q execer, name, engineID st
 	res, err := q.ExecContext(ctx,
 		"INSERT INTO music_artists (name, key_hash, search_key, engine_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)"+
 			" ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id), engine_id = IF(engine_id = '', VALUES(engine_id), engine_id)",
-		name, hash(key), identity.SearchKey(name), engineID, now, now)
+		name, hash(key), searchKey(name), engineID, now, now)
 	if err != nil {
 		return 0, fmt.Errorf("registry: artist: %w", err)
 	}
@@ -152,6 +240,28 @@ type albumRecord struct {
 	// tracksCount and duration as the engine lists the album, until its
 	// track list is read.
 	tracksCount, duration int32
+}
+
+// albumPerformer is whom a listed album is by.
+func albumPerformer(a *engine.Album) string {
+	if a.Artist != "" {
+		return a.Artist
+	}
+	return a.MainArtist().Name
+}
+
+// listedAlbum is the record of an album of a list of the engine: a search,
+// the albums of an artist.
+func listedAlbum(a *engine.Album, artistID int64) albumRecord {
+	return albumRecord{
+		title:       a.Name,
+		performer:   albumPerformer(a),
+		artistID:    artistID,
+		engineID:    a.ID,
+		year:        a.Year,
+		tracksCount: a.SongCount,
+		duration:    a.Duration,
+	}
 }
 
 // upsertAlbum returns the id of the album, adding it if new. What a new
@@ -173,7 +283,7 @@ func (r *Registry) upsertAlbum(ctx context.Context, q execer, a albumRecord) (in
 			" tracks_count = IF(loaded_at = 0 AND VALUES(tracks_count) > 0, VALUES(tracks_count), tracks_count),"+
 			" duration = IF(loaded_at = 0 AND VALUES(duration) > 0, VALUES(duration), duration)",
 		title, performer, a.artistID, max(a.year, 0), hash(identity.AlbumKey(performer, title)),
-		identity.SearchKey(performer, title), a.engineID, max(a.tracksCount, 0), max(a.duration, 0), now, now)
+		searchKey(performer, title), a.engineID, max(a.tracksCount, 0), max(a.duration, 0), now, now)
 	if err != nil {
 		return 0, fmt.Errorf("registry: album: %w", err)
 	}
@@ -247,7 +357,7 @@ func (r *Registry) registerTrack(ctx context.Context, t *trackRecord) (int64, er
 			"INSERT INTO music_tracks (title, performer, duration, album_id, artist_id, explicit, isrc, identity_key, key_hash, search_key, engine_id, created_at, updated_at)"+
 				" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
 			t.title, t.performer, t.duration, t.albumID, t.artistID, t.explicit, isrc, key, keyHash,
-			identity.SearchKey(t.performer, t.title), t.engineID, now, now)
+			searchKey(t.performer, t.title), t.engineID, now, now)
 		if err != nil {
 			return 0, fmt.Errorf("registry: new track: %w", err)
 		}

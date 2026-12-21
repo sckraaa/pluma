@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/svc"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
 	"github.com/teamgram/teamgram-server/app/messenger/sync/sync"
@@ -106,10 +107,10 @@ func newLibrary(t *testing.T) (*Service, *library, *pushes, *svc.ServiceContext,
 	t.Helper()
 	mr := miniredis.RunT(t)
 	l, p := &library{}, &pushes{}
-	sc := &svc.ServiceContext{Music: l, Sync: p, Users: users{}, KV: kv.NewStore(kv.KvConf{cache.NodeConf{
+	sc := &svc.ServiceContext{Music: l, Sync: p, Users: users{}, Limits: limits.New(kv.NewStore(kv.KvConf{cache.NodeConf{
 		RedisConf: redis.RedisConf{Host: mr.Addr(), Type: redis.NodeType, DisableIdentity: true},
 		Weight:    100,
-	}})}
+	}}))}
 	return New(sc), l, p, sc, mr
 }
 
@@ -174,7 +175,7 @@ func TestPlaylistEditLimit(t *testing.T) {
 			t.Fatalf("edit %d: %v", i+1, err)
 		}
 	}
-	if err := edit(ctx); !mtproto.StatusErrEqual(err, mtproto.NewErrFloodWaitX(60)) {
+	if err := edit(ctx); !mtproto.StatusErrEqual(err, mtproto.NewErrFloodWaitX(2)) {
 		t.Errorf("edit 31: %v", err)
 	}
 	if err := edit(callerCtx(t, 43, false)); err != nil {

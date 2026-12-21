@@ -17,7 +17,6 @@ package svc
 
 import (
 	"context"
-	"time"
 
 	"github.com/teamgram/marmota/pkg/net/rpcx"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/config"
@@ -27,16 +26,19 @@ import (
 	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
 	"github.com/teamgram/teamgram-server/pkg/listening"
 	"github.com/teamgram/teamgram-server/pkg/musicfiles"
+	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
+	"github.com/teamgram/teamgram-server/pkg/userbox"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/kv"
 )
 
 // PlayRecorder keeps what the users played: their history and the chart of
-// Pluma (task 137).
+// Pluma (*musiclibrary.Store, task 137).
 type PlayRecorder interface {
-	// RecordPlay records that userID began to play the track trackID at at.
-	RecordPlay(ctx context.Context, userID, trackID int64, at time.Time) error
+	// RecordPlay writes a play once it was heard long enough to be a
+	// listen, and tells whether it was. It is called on every report.
+	RecordPlay(ctx context.Context, p musiclibrary.Play) (bool, error)
 }
 
 type ServiceContext struct {
@@ -49,15 +51,18 @@ type ServiceContext struct {
 	Limits limits.Taker
 	Users  user_client.UserClient
 	Sync   sync_client.SyncClient
-	KV     kv.Store
 	// Listening is what the users listen to now (task 140).
 	Listening *listening.Store
-	// Plays records the plays; nil: they are not recorded.
+	// Plays is the listening history, written here into the database of bff,
+	// as its other stores are: the music service serves it from the same
+	// tables, and a report does not depend on that service for it.
 	Plays PlayRecorder
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	key, err := musicfiles.NewKey(c.FileKey)
+	logx.Must(err)
+	db, err := userbox.Open(c.Mysql.DSN)
 	logx.Must(err)
 	return &ServiceContext{
 		Config:    c,
@@ -66,7 +71,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		Music:     musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
 		Users:     user_client.NewUserClient(rpcx.GetCachedRpcClient(c.UserClient)),
 		Sync:      sync_client.MustNewSyncOutboxClient(c.SyncClient),
-		KV:        kv.NewStore(c.KV),
 		Listening: listening.MustNewStore(c.KV),
+		Plays:     musiclibrary.New(db),
 	}
 }

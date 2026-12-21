@@ -27,9 +27,11 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/search"
 	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 	"github.com/teamgram/teamgram-server/pkg/webfetch"
 
+	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 	"google.golang.org/protobuf/proto"
 )
@@ -39,6 +41,8 @@ type ServiceContext struct {
 	Config   config.Config
 	Engine   *engine.Client
 	Registry *registry.Registry
+	// Search answers the searches of the catalog (task 136).
+	Search *search.Searcher
 	// Files is the cache of the audio files (task 135).
 	Files *renditions.Files
 	// Library is what each user saved, their playlists and history.
@@ -75,6 +79,7 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		Config:   c,
 		Engine:   e,
 		Registry: reg,
+		Search:   search.New(e, reg, kv.NewStore(c.KV), c.SearchWait),
 		Files:    files,
 		Library:  musiclibrary.New(db),
 	}, nil

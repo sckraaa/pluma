@@ -16,9 +16,7 @@
 package core
 
 import (
-	"math"
 	"sync"
-	"time"
 
 	"github.com/teamgram/proto/mtproto"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
@@ -111,9 +109,4 @@ func (c *MusicCore) allowedViewers(owner int64, viewers []int64) ([]int64, error
 		}
 	}
 	return out, err
-}
-
-// waitSeconds is the X of the FLOOD_WAIT_X of a wait.
-func waitSeconds(wait time.Duration) int32 {
-	return int32(math.Ceil(wait.Seconds()))
 }

@@ -24,7 +24,6 @@ import (
 	"mime"
 	"net/http"
 	"net/url"
-	"strconv"
 	"strings"
 )
 
@@ -140,19 +139,4 @@ func streamError(resp *http.Response) error {
 		// that says nothing about the song.
 		return fmt.Errorf("%w: stream: HTTP %d, Subsonic error %d: %s", ErrUnavailable, resp.StatusCode, e.Code, e.Message)
 	}
-}
-
-// SearchSongs returns at most count songs the catalog has for query.
-func (c *Client) SearchSongs(ctx context.Context, query string, count int) ([]Song, error) {
-	var out struct {
-		Result *SearchResult `json:"searchResult3"`
-	}
-	params := url.Values{"query": {query}, "songCount": {strconv.Itoa(count)}, "albumCount": {"0"}, "artistCount": {"0"}}
-	if err := c.call(ctx, "search3", params, &out); err != nil {
-		return nil, err
-	}
-	if out.Result == nil {
-		return nil, nil
-	}
-	return out.Result.Songs, nil
 }

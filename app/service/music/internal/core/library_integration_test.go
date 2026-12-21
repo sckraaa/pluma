@@ -108,6 +108,15 @@ func (f *fixture) must(err error) {
 	}
 }
 
+// play writes a play of a track by the listener of the tests of search.
+func (f *fixture) play(id int64) {
+	f.t.Helper()
+	ok, err := f.svc.Library.RecordPlay(context.Background(), musiclibrary.Play{UserID: listener, TrackID: id, StartedAt: time.Now(), Played: time.Minute})
+	if err != nil || !ok {
+		f.t.Fatal(ok, err)
+	}
+}
+
 func trackIDs(list []*mtproto.PlumaMusicTrack) []int64 {
 	out := make([]int64, 0, len(list))
 	for _, t := range list {
@@ -156,7 +165,7 @@ func TestLibraryMethods(t *testing.T) {
 		}
 	}
 
-	all := mtproto.MakeTLPlumaMusicFilterAll(nil).To_PlumaMusicFilter()
+	all := allKinds
 	library := func(c *MusicCore, filter *mtproto.PlumaMusicFilter, offset string, limit int32, hash int64) *mtproto.PlumaMusic_Items {
 		t.Helper()
 		r, err := c.PlumaMusicGetLibrary(&mtproto.TLPlumaMusicGetLibrary{Filter: filter, Offset: offset, Limit: limit, Hash: hash})
@@ -173,7 +182,6 @@ func TestLibraryMethods(t *testing.T) {
 	if got := library(me, all, "", 0, r.GetHash()); got.GetPredicateName() != mtproto.Predicate_plumaMusic_itemsNotModified {
 		t.Errorf("the same library: %s", got.GetPredicateName())
 	}
-	onlyTracks := mtproto.MakeTLPlumaMusicFilterTracks(nil).To_PlumaMusicFilter()
 	page := library(me, onlyTracks, "", 2, 0)
 	if !slices.Equal(trackIDs(page.GetTracks()), []int64{ids[2], ids[1]}) || page.GetNextOffset() == nil {
 		t.Fatalf("the first page: %v", page)

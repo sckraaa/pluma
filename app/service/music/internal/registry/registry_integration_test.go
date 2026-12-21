@@ -23,6 +23,8 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -544,6 +546,9 @@ func TestSuggestions(t *testing.T) {
 		{"кин", []string{"Кино", "Кино Фильм", "Кино — Группа крови", "Кино Фильм — Кукушка", "Кино — Последний герой", "Кино Фильм — Группа крови"}},
 		{"Gruppa", []string{"Кино — Группа крови", "Кино Фильм — Группа крови"}},
 		{"зем", []string{"Земфира", "Земфира — Искала", "Земфира — Вендетта"}},
+		// The normalization of the search: other spellings, other scripts.
+		{"zemfira iskala", []string{"Земфира — Искала"}},
+		{"Kino Film", []string{"Кино Фильм", "Кино Фильм — Кукушка", "Кино Фильм — Группа крови"}},
 		{"  ", nil},
 		{"ничего такого", nil},
 	} {
@@ -557,5 +562,110 @@ func TestSuggestions(t *testing.T) {
 	}
 	if got, _ := f.r.Suggestions(ctx, "кин", 2); len(got) != 2 {
 		t.Errorf("limit 2: %q", got)
+	}
+}
+
+// TestRegisterSearch: every row of a search gets the id of a record, the
+// same one however often it is found, and a known row is not written again.
+func TestRegisterSearch(t *testing.T) {
+	f := setup(t, nil)
+	ctx := context.Background()
+	res := &engine.SearchResult{
+		Songs: []engine.Song{
+			song("s1", "Кино", "Группа крови", 286, "Группа крови", "al1"),
+			song("s2", "Kino", "Gruppa krovi", 287, "", ""), // the same track
+			{ID: "s3"}, // without a name
+		},
+		Albums:  []engine.Album{{ID: "al1", Name: "Группа крови", Artist: "Кино", ArtistID: "ar-Кино", Year: 1988, SongCount: 11}},
+		Artists: []engine.Artist{{ID: "ar-Кино", Name: "Кино"}, {ID: "long", Name: strings.Repeat("Ж", 400)}},
+	}
+	tracks, albums, artists, err := f.r.RegisterSearch(ctx, res)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(tracks) != 3 || tracks[0] == 0 || tracks[1] != tracks[0] || tracks[2] != 0 || len(albums) != 1 || albums[0] == 0 || len(artists) != 2 || artists[0] == 0 || artists[1] == 0 {
+		t.Fatalf("ids %v %v %v", tracks, albums, artists)
+	}
+	list, err := f.r.Tracks(ctx, tracks[:1])
+	if err != nil || list[0].AlbumID != albums[0] || list[0].ArtistID != artists[0] {
+		t.Errorf("the track %+v, %v", list, err)
+	}
+	if _, err := f.db.Exec("UPDATE music_tracks SET updated_at = 1"); err != nil {
+		t.Fatal(err)
+	}
+	t2, al2, ar2, err := f.r.RegisterSearch(ctx, res)
+	if err != nil || !slices.Equal(t2, tracks) || !slices.Equal(al2, albums) || !slices.Equal(ar2, artists) {
+		t.Errorf("again: %v %v %v, %v", t2, al2, ar2, err)
+	}
+	if n := f.count(t, "SELECT COUNT(*) FROM music_tracks WHERE updated_at <> 1"); n != 0 {
+		t.Errorf("%d known tracks written again", n)
+	}
+}
+
+// TestSearchKeysWrittenAnew: the keys of an older service are replaced, the
+// right ones are left.
+func TestSearchKeysWrittenAnew(t *testing.T) {
+	f := setup(t, nil)
+	ctx := context.Background()
+	if _, err := f.r.RegisterSongs(ctx, []engine.Song{song("s1", "Виктор Цой", "Перемен", 300, "Последний герой", "al1")}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.db.Exec("UPDATE music_artists SET search_key = 'viktor tsoy'"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.db.Exec("UPDATE music_tracks SET search_key = 'viktor tsoy peremen'"); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := f.r.UpdateSearchKeys(ctx); err != nil || n != 2 {
+		t.Errorf("%d keys written, %v; want 2", n, err)
+	}
+	if n, err := f.r.UpdateSearchKeys(ctx); err != nil || n != 0 {
+		t.Errorf("again: %d keys written, %v", n, err)
+	}
+	for _, q := range []string{"tsoi", "tsoy", "цой"} {
+		if got, err := f.r.Suggestions(ctx, q, 1); err != nil || len(got) != 1 || got[0] != "Виктор Цой" {
+			t.Errorf("%q: %q, %v", q, got, err)
+		}
+	}
+}
+
+// TestForgottenIDs: an album and an artist whose every id the engine forgot
+// (its data was reset) are found again by their names and keep the new id;
+// a namesake is not taken for them.
+func TestForgottenIDs(t *testing.T) {
+	f := setup(t, nil)
+	ctx := context.Background()
+	if _, err := f.r.RegisterSongs(ctx, []engine.Song{song("s1", "Кино", "Группа крови", 286, "Группа крови", "old-al")}); err != nil {
+		t.Fatal(err)
+	}
+	albumID := int64(f.count(t, "SELECT id FROM music_albums"))
+	artistID := int64(f.count(t, "SELECT id FROM music_artists"))
+	if _, _, err := f.r.AlbumFull(ctx, albumID); !errors.Is(err, ErrUnavailable) {
+		t.Errorf("an album the engine has not: %v", err)
+	}
+
+	f.engine.Lock()
+	f.engine.Search["Кино Группа крови"] = engine.SearchResult{Albums: []engine.Album{
+		{ID: "tribute", Name: "Группа крови", Artist: "Кино Фильм"},
+		{ID: "new-al", Name: "Группа крови", Artist: "Кино"},
+	}}
+	f.engine.Search["Кино"] = engine.SearchResult{Artists: []engine.Artist{{ID: "film", Name: "Кино Фильм"}, {ID: "new-ar", Name: "Кино"}}}
+	f.engine.Albums["new-al"] = &engine.Album{ID: "new-al", Name: "Группа крови", Artist: "Кино", Songs: []engine.Song{
+		song("n1", "Кино", "Группа крови", 286, "Группа крови", "new-al"),
+	}}
+	f.engine.Artists["new-ar"] = &engine.Artist{ID: "new-ar", Name: "Кино", Albums: []engine.Album{{ID: "new-al", Name: "Группа крови", Artist: "Кино"}}}
+	f.engine.Unlock()
+	if a, tracks, err := f.r.AlbumFull(ctx, albumID); err != nil || a.ID != albumID || len(tracks) != 1 {
+		t.Errorf("the album: %+v, %d tracks, %v", a, len(tracks), err)
+	}
+	if a, _, albums, err := f.r.ArtistFull(ctx, artistID); err != nil || a.ID != artistID || len(albums) != 1 || albums[0].ID != albumID {
+		t.Errorf("the artist: %+v, %d albums, %v", a, len(albums), err)
+	}
+	searches := f.engine.CallsOf("search3")
+	if _, err := f.db.Exec("UPDATE music_albums SET loaded_at = 0"); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := f.r.AlbumFull(ctx, albumID); err != nil || f.engine.CallsOf("search3") != searches {
+		t.Errorf("the new id was not kept: %v, %d more searches", err, f.engine.CallsOf("search3")-searches)
 	}
 }

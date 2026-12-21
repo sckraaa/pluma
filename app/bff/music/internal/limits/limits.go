@@ -14,14 +14,17 @@
 // limitations under the License.
 
 // Package limits bounds how often one user calls the methods of the Music
-// section (ADR 0077 §12). The limits keep the engine and the line of the
-// server from a client that loops; they are no quotas, and a listener does
-// not reach them.
+// section (ADR 0077 §12). The limits keep the engine, the database and the
+// line of the server from a client that loops; they are no quotas, and a
+// listener does not reach them.
 package limits
 
 import (
 	"context"
+	"fmt"
+	"math"
 	"strconv"
+	"time"
 
 	"github.com/teamgram/proto/mtproto"
 
@@ -29,17 +32,28 @@ import (
 	"github.com/zeromicro/go-zero/core/stores/kv"
 )
 
-// Limit is how many calls of a method one user may make in a window.
+// Limit is how often one user may call: once in Every on average, and Burst
+// times in a row after a while of silence.
 type Limit struct {
 	// Name names the counter, a short constant.
-	Name string
-	// Calls in Window seconds.
-	Calls  int64
-	Window int
+	Name  string
+	Every time.Duration
+	Burst int
 }
 
-// TrackFile is the limit of plumaMusic.getTrackFile.
-var TrackFile = Limit{Name: "track_file", Calls: 60, Window: 60}
+var (
+	// Search is the limit of plumaMusic.search: somebody who types fast.
+	Search = Limit{Name: "search", Every: time.Second / 5, Burst: 20}
+	// TrackFile is the limit of plumaMusic.getTrackFile.
+	TrackFile = Limit{Name: "track_file", Every: time.Second, Burst: 60}
+	// PlaylistEdit is the limit of the methods that write a playlist.
+	PlaylistEdit = Limit{Name: "playlist_edit", Every: 2 * time.Second, Burst: 30}
+	// Playback is the limit of plumaMusic.reportPlayback. The burst lets a
+	// start be followed by a quick pause, a resume and a few skips.
+	Playback = Limit{Name: "playback", Every: 5 * time.Second, Burst: 5}
+	// Listening is the limit of plumaMusic.getListening.
+	Listening = Limit{Name: "listening", Every: 2 * time.Second, Burst: 20}
+)
 
 // Taker counts a call.
 type Taker interface {
@@ -47,41 +61,51 @@ type Taker interface {
 	Take(ctx context.Context, l Limit, user int64) error
 }
 
-type redisTaker struct{ kv kv.Store }
+type redisTaker struct {
+	kv  kv.Store
+	now func() time.Time
+}
 
 // New returns the Taker whose counters are in store.
-func New(store kv.Store) Taker { return redisTaker{kv: store} }
+func New(store kv.Store) Taker { return redisTaker{kv: store, now: time.Now} }
 
-// Take counts in windows that start with a user's first call. While Redis is
-// away nobody is refused: the bounds behind the limits (the queues of the
-// music service) hold without it.
+// takeScript takes a token of the bucket KEYS[1], which gets one in ARGV[2]
+// milliseconds and holds ARGV[3]; ARGV[1] is now. It returns the
+// milliseconds to wait, 0 when there was one. A refused call takes none.
+const takeScript = `
+local now, every, burst = tonumber(ARGV[1]), tonumber(ARGV[2]), tonumber(ARGV[3])
+local v = redis.call('HMGET', KEYS[1], 'tok', 'at')
+local tok = burst
+if v[1] then tok = math.min(burst, tonumber(v[1]) + math.max(now - tonumber(v[2]), 0) / every) end
+if tok < 1 then return math.ceil((1 - tok) * every) end
+redis.call('HSET', KEYS[1], 'tok', string.format('%.3f', tok - 1), 'at', ARGV[1])
+redis.call('PEXPIRE', KEYS[1], every * burst)
+return 0`
+
+// Take counts by a bucket of tokens. While Redis is away nobody is refused:
+// the bounds behind the limits (the queues of the music service) hold
+// without it.
 func (t redisTaker) Take(ctx context.Context, l Limit, user int64) error {
-	key := "music:" + l.Name + ":" + strconv.FormatInt(user, 10)
-	n, err := t.kv.IncrCtx(ctx, key)
+	wait, err := t.take(ctx, l, user)
 	if err != nil {
-		logx.WithContext(ctx).Errorf("music: the counter of %s: %v", l.Name, err)
+		logx.WithContext(ctx).Errorf("music: the limit of %s: %v", l.Name, err)
 		return nil
 	}
-	if n > 1 && n <= l.Calls {
-		return nil
-	}
-	ttl := 0
-	if n > l.Calls {
-		if ttl, err = t.kv.TtlCtx(ctx, key); err != nil {
-			logx.WithContext(ctx).Errorf("music: the counter of %s: %v", l.Name, err)
-			return nil
-		}
-	}
-	if ttl <= 0 {
-		// The first call of a window, or a window that lost its expiry (a
-		// stop between the two calls).
-		if err = t.kv.ExpireCtx(ctx, key, l.Window); err != nil {
-			logx.WithContext(ctx).Errorf("music: the counter of %s: %v", l.Name, err)
-		}
-		ttl = l.Window
-	}
-	if n > l.Calls {
-		return mtproto.NewErrFloodWaitX(int32(ttl))
+	if wait > 0 {
+		return mtproto.NewErrFloodWaitX(int32(math.Ceil(wait.Seconds())))
 	}
 	return nil
+}
+
+func (t redisTaker) take(ctx context.Context, l Limit, user int64) (time.Duration, error) {
+	v, err := t.kv.EvalCtx(ctx, takeScript, "music:limit:"+l.Name+":"+strconv.FormatInt(user, 10),
+		t.now().UnixMilli(), l.Every.Milliseconds(), l.Burst)
+	if err != nil {
+		return 0, err
+	}
+	ms, ok := v.(int64)
+	if !ok {
+		return 0, fmt.Errorf("unexpected reply %T", v)
+	}
+	return time.Duration(ms) * time.Millisecond, nil
 }

@@ -129,16 +129,20 @@ func TestStreamSlots(t *testing.T) {
 	}
 }
 
-func TestSearchSongs(t *testing.T) {
+func TestSearch(t *testing.T) {
 	e := enginetest.New()
 	defer e.Close()
 	c := newClient(t, e, nil)
-	e.Search["кино"] = []engine.Song{{ID: "s1", Title: "Группа крови"}}
-	songs, err := c.SearchSongs(t.Context(), "кино", 5)
-	if err != nil || len(songs) != 1 || songs[0].ID != "s1" {
-		t.Errorf("%v, %v", songs, err)
+	e.Search["кино"] = engine.SearchResult{
+		Songs:   []engine.Song{{ID: "s1", Title: "Группа крови"}, {ID: "s2", Title: "Кукушка"}},
+		Albums:  []engine.Album{{ID: "al1", Name: "Ночь"}},
+		Artists: []engine.Artist{{ID: "ar1", Name: "Кино"}},
 	}
-	if songs, err = c.SearchSongs(t.Context(), "ничего", 5); err != nil || len(songs) != 0 {
-		t.Errorf("nothing found: %v, %v", songs, err)
+	r, err := c.Search(t.Context(), "кино", engine.Counts{Songs: 1, Artists: 5})
+	if err != nil || len(r.Songs) != 1 || r.Songs[0].ID != "s1" || len(r.Albums) != 0 || len(r.Artists) != 1 || r.Artists[0].Name != "Кино" {
+		t.Errorf("%+v, %v", r, err)
+	}
+	if r, err = c.Search(t.Context(), "ничего", engine.Counts{Songs: 5}); err != nil || len(r.Songs) != 0 {
+		t.Errorf("nothing found: %+v, %v", r, err)
 	}
 }

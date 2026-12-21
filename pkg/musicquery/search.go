@@ -43,6 +43,12 @@ type Answer struct {
 	// the query and is not another version or an upload of the release.
 	Confident bool
 	Results
+	// Named tells of each row, list by list in the same order, whether its
+	// own names (the performer and the title, not the album) have every
+	// word of the query, up to a typo or the word being typed. A row a
+	// person has in their library goes first when it is named; one that
+	// only came along ("Кукушка" for "Кино Группа крови") does not.
+	Named struct{ Songs, Albums, Artists []bool }
 	// Incomplete is the error of a variant that failed after an earlier
 	// one had answered. The answer holds what the earlier ones found and
 	// must not be cached; nil when every variant tried answered.
@@ -101,18 +107,9 @@ func Rank(query string, tried []Variant, r Results) Answer {
 	songOrder := order(m.songs)
 	albumOrder := order(m.albums)
 	artistOrder := order(m.artists)
-	ans.Songs = make([]Song, len(songOrder))
-	for i, j := range songOrder {
-		ans.Songs[i] = r.Songs[j]
-	}
-	ans.Albums = make([]Album, len(albumOrder))
-	for i, j := range albumOrder {
-		ans.Albums[i] = r.Albums[j]
-	}
-	ans.Artists = make([]Artist, len(artistOrder))
-	for i, j := range artistOrder {
-		ans.Artists[i] = r.Artists[j]
-	}
+	ans.Songs, ans.Named.Songs = arrange(r.Songs, m.songs, songOrder)
+	ans.Albums, ans.Named.Albums = arrange(r.Albums, m.albums, albumOrder)
+	ans.Artists, ans.Named.Artists = arrange(r.Artists, m.artists, artistOrder)
 
 	var song, album, artist *match
 	if len(songOrder) > 0 {
@@ -159,6 +156,15 @@ func full(m *match) bool {
 // names only part of it ("Звезда по имени", "Smells like teen").
 func partialTitle(m *match) bool {
 	return m.coverage == 1 && m.complete >= 0.5 && m.penalty == 0
+}
+
+// arrange returns rows in order and which of them are named.
+func arrange[T any](rows []T, ms []match, order []int) ([]T, []bool) {
+	out, named := make([]T, len(order)), make([]bool, len(order))
+	for i, j := range order {
+		out[i], named[i] = rows[j], ms[j].named
+	}
+	return out, named
 }
 
 // order returns the indexes of ms by score, best first; equal scores keep

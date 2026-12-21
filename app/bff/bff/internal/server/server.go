@@ -821,6 +821,7 @@ func (s *Server) Initialize() error {
 			MusicClient:   c.MusicClient,
 			FileKey:       c.MusicFileKey,
 			KV:            c.KV,
+			Mysql:         c.Mysql,
 			UserClient:    c.BizServiceClient,
 			SyncClient:    syncClient,
 		})

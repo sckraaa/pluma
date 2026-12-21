@@ -16,6 +16,7 @@
 package config
 
 import (
+	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
 
 	"github.com/zeromicro/go-zero/core/stores/kv"
@@ -39,4 +40,6 @@ type Config struct {
 	// KV is the Redis of bff: it counts the requests of each user
 	// (internal/limits) and keeps what the users listen to (pkg/listening).
 	KV kv.KvConf
+	// Mysql has the listening history (pkg/musiclibrary).
+	Mysql sqlx.Config
 }

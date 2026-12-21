@@ -79,9 +79,11 @@ const (
 type File struct {
 	DocumentID int64
 	AccessHash int64
-	Path       string
-	Size       int64
-	State      int8
+	// TrackID is the track the file is of.
+	TrackID int64
+	Path    string
+	Size    int64
+	State   int8
 	// CoverPhotoID is the photo of the cover, whose sizes are the
 	// thumbnails of the document; 0 without one.
 	CoverPhotoID int64
@@ -152,8 +154,8 @@ func (s *Store) File(ctx context.Context, id int64) (*File, error) {
 	}
 	f := &File{DocumentID: id}
 	err := s.db.QueryRowContext(ctx,
-		"SELECT access_hash, path, size, state, cover_photo_id FROM music_renditions WHERE document_id = ?", id).
-		Scan(&f.AccessHash, &f.Path, &f.Size, &f.State, &f.CoverPhotoID)
+		"SELECT access_hash, track_id, path, size, state, cover_photo_id FROM music_renditions WHERE document_id = ?", id).
+		Scan(&f.AccessHash, &f.TrackID, &f.Path, &f.Size, &f.State, &f.CoverPhotoID)
 	switch {
 	case errors.Is(err, sql.ErrNoRows):
 		s.others.Set(key, struct{}{})
@@ -163,4 +165,15 @@ func (s *Store) File(ctx context.Context, id int64) (*File, error) {
 	}
 	s.files.Set(key, f)
 	return f, nil
+}
+
+// TrackOfDocument returns the track the document of id is a file of, 0 for
+// any other document (musicmedia.Copies). A file that left the cache is told
+// too, as long as its row is kept (renditions, keepEvicted).
+func (s *Store) TrackOfDocument(ctx context.Context, id int64) (int64, error) {
+	f, err := s.File(ctx, id)
+	if err != nil || f == nil {
+		return 0, err
+	}
+	return f.TrackID, nil
 }

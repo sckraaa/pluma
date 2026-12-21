@@ -123,12 +123,16 @@ func (b *musicBox) MessageGetUserMessageList(context.Context, *message.TLMessage
 }
 
 // musicFiles has the documents 31, an audio file, and 32, any other file.
+// The file of a track, 33 and up, is not among the documents of media.
 type musicFiles struct {
 	media_client.MediaClient
 }
 
 func (musicFiles) MediaGetDocument(_ context.Context, in *mediapb.TLMediaGetDocument) (*mtproto.Document, error) {
 	d := &mtproto.Document{Id: in.GetId(), AccessHash: 1}
+	if in.GetId() > 32 {
+		return mtproto.MakeTLDocumentEmpty(d).To_Document(), nil
+	}
 	if in.GetId() == 31 {
 		d.Attributes = []*mtproto.DocumentAttribute{mtproto.MakeTLDocumentAttributeAudio(&mtproto.DocumentAttribute{}).To_DocumentAttribute()}
 	}
@@ -313,36 +317,27 @@ func TestSendMusicTogether(t *testing.T) {
 	}
 }
 
-// A document that is the server's file of a track goes as the track; any
-// other document goes as it is, and one whose origin cannot be told does not
-// go.
+// A document that is the server's file of a track goes as the track; the
+// documents of the users go as they are, and one whose origin cannot be told
+// does not go.
 func TestCopyOfTrackGoesAsTrack(t *testing.T) {
 	e := newMusicEnv()
-	e.copies.tracks[31] = 11
-	m, err := e.send(inputFile(31, wrapperspb.Int32(40)), "")
+	e.copies.tracks[33] = 11
+	m, err := e.send(inputFile(33, wrapperspb.Int32(40)), "")
 	if err != nil || m.GetMedia().GetPredicateName() != mtproto.Predicate_messageMediaPlumaTrack ||
 		m.GetMedia().GetTrack().GetId() != 11 || m.GetMedia().GetStartTs().GetValue() != 40 || m.GetMedia().GetDocument() != nil {
 		t.Errorf("a copy: %v, %v", m, err)
 	}
 
-	delete(e.copies.tracks, 31)
-	if m, err = e.send(inputFile(31, nil), ""); err != nil || m.GetMedia().GetDocument().GetId() != 31 {
-		t.Errorf("an audio file: %v, %v", m, err)
+	// The files of the users do not depend on the music tables.
+	e.copies.asked, e.copies.err = nil, errors.New("no database")
+	for _, id := range []int64{31, 32} {
+		if m, err = e.send(inputFile(id, nil), ""); err != nil || m.GetMedia().GetDocument().GetId() != id || len(e.copies.asked) != 0 {
+			t.Errorf("the file %d: %v, %v; asked about %v", id, m, err, e.copies.asked)
+		}
 	}
-	e.copies.asked = nil
-	if m, err = e.send(inputFile(32, nil), ""); err != nil || m.GetMedia().GetDocument().GetId() != 32 || len(e.copies.asked) != 0 {
-		t.Errorf("a file: %v, %v; asked about %v", m, err, e.copies.asked)
-	}
-
-	e.copies.err = errors.New("no database")
-	if _, err = e.send(inputFile(31, nil), ""); !errors.Is(err, mtproto.ErrInternalServerError) || len(e.msg.sent) != 0 {
+	if _, err = e.send(inputFile(33, nil), ""); !errors.Is(err, mtproto.ErrInternalServerError) || len(e.msg.sent) != 0 {
 		t.Errorf("the origin is not known: %v, %d sent", err, len(e.msg.sent))
-	}
-
-	// A server that keeps no copies asks nothing.
-	e.svc.MusicCopies = nil
-	if m, err = e.send(inputFile(31, nil), ""); err != nil || m.GetMedia().GetDocument().GetId() != 31 {
-		t.Errorf("without copies: %v, %v", m, err)
 	}
 }
 

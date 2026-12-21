@@ -34,6 +34,7 @@ import (
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/teamgram/teamgram-server/pkg/musicquery"
 
 	"github.com/go-sql-driver/mysql"
 	"golang.org/x/sync/singleflight"
@@ -56,8 +57,11 @@ const (
 	TopTracks = 10
 	// MaxArtistAlbums bounds the albums of an artist that are answered.
 	MaxArtistAlbums = 100
-	// maxText bounds a name kept: a title longer than this is cut.
-	maxText = 500
+	// maxText bounds a name kept: a title longer than this is cut; that of
+	// an artist and a search key at the length of their columns.
+	maxText      = 500
+	maxName      = 255
+	maxSearchKey = 512
 	// loadTimeout bounds the reading of an album or an artist from the
 	// engine that a request started; the request may stop waiting before.
 	loadTimeout = 30 * time.Second
@@ -150,12 +154,19 @@ func hash(key string) []byte {
 	return h[:]
 }
 
-func cut(s string) string {
+func cut(s string) string { return cutTo(s, maxText) }
+
+func cutTo(s string, n int) string {
 	s = strings.TrimSpace(s)
-	if len([]rune(s)) <= maxText {
-		return s
+	if r := []rune(s); len(r) > n {
+		return string(r[:n])
 	}
-	return string([]rune(s)[:maxText])
+	return s
+}
+
+// searchKey is the search_key of a record with these names.
+func searchKey(names ...string) string {
+	return cutTo(musicquery.SearchKey(strings.Join(names, " ")), maxSearchKey)
 }
 
 func (r *Registry) millis() int64 { return r.now().UnixMilli() }

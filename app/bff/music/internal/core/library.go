@@ -16,54 +16,12 @@
 package core
 
 import (
-	"strconv"
 	"time"
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/messenger/sync/sync"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 )
-
-// The edits of playlists a user may make in a window of seconds (ADR 0077
-// §12): a guard against a client in a loop, which no person meets.
-const (
-	playlistEdits      = 30
-	playlistEditWindow = 60
-)
-
-// allowPlaylistEdit counts an edit of a playlist and answers FLOOD_WAIT_X
-// past playlistEdits. Without Redis the edit goes on: the limit guards the
-// database, not a secret.
-func (c *MusicCore) allowPlaylistEdit() error {
-	key := "music:playlist_edits:" + strconv.FormatInt(c.MD.UserId, 10)
-	n, err := c.svcCtx.KV.IncrCtx(c.ctx, key)
-	if err != nil {
-		c.Logger.Errorf("music: the counter of the edits: %v", err)
-		return nil
-	}
-	if n > 1 && n <= playlistEdits {
-		return nil
-	}
-	ttl := 0
-	if n > playlistEdits {
-		if ttl, err = c.svcCtx.KV.TtlCtx(c.ctx, key); err != nil {
-			c.Logger.Errorf("music: the counter of the edits: %v", err)
-			return nil
-		}
-	}
-	if ttl <= 0 {
-		// The first of the window, or a window that lost its expiry (a
-		// crash between the two calls).
-		if err = c.svcCtx.KV.ExpireCtx(c.ctx, key, playlistEditWindow); err != nil {
-			c.Logger.Errorf("music: the counter of the edits: %v", err)
-		}
-		ttl = playlistEditWindow
-	}
-	if n > playlistEdits {
-		return mtproto.NewErrFloodWaitX(int32(ttl))
-	}
-	return nil
-}
 
 // libraryChanged tells the other sessions of the caller that the library,
 // a playlist of it or the history changed: updatePlumaMusicLibrary, which

@@ -20,11 +20,14 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+
+	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/identity"
 )
 
-// findAgainSongs is how many songs of a search are looked at for a track
-// whose ids the engine no longer plays.
-const findAgainSongs = 10
+// findAgainRows is how many rows of a search are looked at for a track whose
+// ids the engine no longer plays, an album or an artist it no longer knows.
+const findAgainRows = 10
 
 // TrackEngineIDs returns the ids the engine knows the track by, the one it
 // is asked by first; none for a track the registry does not have.
@@ -50,10 +53,54 @@ func (r *Registry) FindTrackAgain(ctx context.Context, id int64) error {
 	if err != nil {
 		return fmt.Errorf("registry: track %d: %w", id, err)
 	}
-	songs, err := r.engine.SearchSongs(ctx, performer+" "+title, findAgainSongs)
+	res, err := r.engine.Search(ctx, performer+" "+title, engine.Counts{Songs: findAgainRows})
 	if err != nil {
 		return fmt.Errorf("%w: %w", ErrUnavailable, err)
 	}
-	_, err = r.RegisterSongs(ctx, songs)
+	_, err = r.RegisterSongs(ctx, res.Songs)
 	return err
+}
+
+// findAlbumAgain searches the engine for the album by its names and returns
+// the id it has now, which the registry keeps for the next time.
+func (r *Registry) findAlbumAgain(ctx context.Context, a *Album) (string, error) {
+	res, err := r.engine.Search(ctx, a.Performer+" "+a.Title, engine.Counts{Albums: findAgainRows})
+	if err != nil {
+		return "", fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	want := identity.AlbumKey(a.Performer, a.Title)
+	for i := range res.Albums {
+		al := &res.Albums[i]
+		if al.ID != "" && (identity.AlbumKey(albumPerformer(al), al.Name) == want || identity.AlbumKey(al.MainArtist().Name, al.Name) == want) {
+			return al.ID, r.replaceEngineID(ctx, kindAlbum, "music_albums", a.ID, al.ID)
+		}
+	}
+	return "", errForgotten
+}
+
+// findArtistAgain is findAlbumAgain for an artist.
+func (r *Registry) findArtistAgain(ctx context.Context, a *Artist) (string, error) {
+	res, err := r.engine.Search(ctx, a.Name, engine.Counts{Artists: findAgainRows})
+	if err != nil {
+		return "", fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	want := identity.ArtistKey(a.Name)
+	for i := range res.Artists {
+		ar := &res.Artists[i]
+		if ar.ID != "" && identity.ArtistKey(ar.Name) == want {
+			return ar.ID, r.replaceEngineID(ctx, kindArtist, "music_artists", a.ID, ar.ID)
+		}
+	}
+	return "", errForgotten
+}
+
+// replaceEngineID has the item asked for by another id of the engine, its
+// cover too, which is tried again if the engine had none by the old one.
+func (r *Registry) replaceEngineID(ctx context.Context, kind int, table string, id int64, engineID string) error {
+	if _, err := r.db.ExecContext(ctx,
+		"UPDATE "+table+" SET cover_state = IF(cover_state = ?, cover_state, 0), engine_id = ? WHERE id = ?", //nolint:gosec // table is a constant of this package
+		coverStored, engineID, id); err != nil {
+		return fmt.Errorf("registry: the engine id of %s %d: %w", table, id, err)
+	}
+	return r.addRef(ctx, r.db, kind, engineID, id)
 }

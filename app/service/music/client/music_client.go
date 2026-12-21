@@ -28,6 +28,7 @@ import (
 // MusicClient is what bff asks the music service: the methods of
 // mtproto.RPCPlumaMusic it serves, with the caller's metadata.
 type MusicClient interface {
+	PlumaMusicSearch(ctx context.Context, in *mtproto.TLPlumaMusicSearch) (*mtproto.PlumaMusic_Items, error)
 	PlumaMusicGetSuggestions(ctx context.Context, in *mtproto.TLPlumaMusicGetSuggestions) (*mtproto.Vector_String, error)
 	PlumaMusicGetTracks(ctx context.Context, in *mtproto.TLPlumaMusicGetTracks) (*mtproto.Vector_PlumaMusicTrack, error)
 	PlumaMusicGetAlbum(ctx context.Context, in *mtproto.TLPlumaMusicGetAlbum) (*mtproto.PlumaMusic_AlbumFull, error)
@@ -56,9 +57,18 @@ func NewMusicClient(cli zrpc.Client) MusicClient {
 // outgoing passes the metadata of the caller's request on.
 func outgoing(ctx context.Context) context.Context {
 	if md := metadata.RpcMetadataFromIncoming(ctx); md != nil {
-		ctx, _ = metadata.RpcMetadataToOutgoing(ctx, md)
+		if out, err := metadata.RpcMetadataToOutgoing(ctx, md); err == nil {
+			return out
+		}
+		// Without the caller the service refuses what is somebody's.
 	}
 	return ctx
+}
+
+// PlumaMusicSearch
+// plumaMusic.search q:string filter:PlumaMusicFilter offset:string limit:int = plumaMusic.Items;
+func (m *defaultMusicClient) PlumaMusicSearch(ctx context.Context, in *mtproto.TLPlumaMusicSearch) (*mtproto.PlumaMusic_Items, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicSearch(outgoing(ctx), in)
 }
 
 // PlumaMusicGetSuggestions

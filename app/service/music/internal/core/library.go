@@ -192,6 +192,23 @@ func (c *MusicCore) playlist(viewer, id int64) (*mtproto.PlumaMusicPlaylist, err
 	return out[0], nil
 }
 
+// filterKind is the kind of items a filter asks for, 0 for all.
+func filterKind(f *mtproto.PlumaMusicFilter) (musiclibrary.Kind, error) {
+	switch f.GetPredicateName() {
+	case mtproto.Predicate_plumaMusicFilterAll:
+		return 0, nil
+	case mtproto.Predicate_plumaMusicFilterTracks:
+		return musiclibrary.Track, nil
+	case mtproto.Predicate_plumaMusicFilterAlbums:
+		return musiclibrary.Album, nil
+	case mtproto.Predicate_plumaMusicFilterArtists:
+		return musiclibrary.Artist, nil
+	case mtproto.Predicate_plumaMusicFilterPlaylists:
+		return musiclibrary.Playlist, nil
+	}
+	return 0, mtproto.ErrInputRequestInvalid
+}
+
 // libraryOffset reads the offset of getLibrary, empty for the first page.
 func libraryOffset(s string) (int64, error) {
 	if s == "" {

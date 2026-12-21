@@ -92,17 +92,31 @@ func (p *player) until(at int) {
 	}
 }
 
-func (p *player) report(dev int64, what What, track int64, dur, pos int32) Accepted {
+// report returns the plays the report tells of: "track 1 from 0 heard 60",
+// in seconds of the scenario.
+func (p *player) report(dev int64, what What, track int64, dur, pos int32) string {
 	p.t.Helper()
 	r := Report{UserId: p.id, Device: dev, What: what}
 	if what == Playing {
 		r.TrackId, r.Duration, r.Position, r.Track = track, dur, pos, []byte(fmt.Sprint(track))
 	}
-	a, err := p.s.Report(context.Background(), r, p.at())
+	plays, err := p.s.Report(context.Background(), r, p.at())
 	if err != nil {
 		p.t.Fatal(err)
 	}
-	return a
+	var out []string
+	for _, l := range plays {
+		out = append(out, fmt.Sprintf("track %d from %d heard %d", l.TrackId, sec(l.StartedAt), l.Heard/time.Second))
+	}
+	return strings.Join(out, ", ")
+}
+
+// wantPlays checks what report returned.
+func (p *player) wantPlays(got, want string) {
+	p.t.Helper()
+	if got != want {
+		p.t.Errorf("at %d s the plays: %q, want %q", p.now, got, want)
+	}
 }
 
 // seen is what somebody who asks now sees.
@@ -141,9 +155,7 @@ const phone, desktop = 1, 2
 // the integration test.
 var scenarios = map[string]func(p *player){
 	"the first push comes after 5 s of play": func(p *player) {
-		if a := p.report(phone, Playing, 1, 300, 0); !a.Started || a.Wait != 0 {
-			p.t.Errorf("start: %+v", a)
-		}
+		p.wantPlays(p.report(phone, Playing, 1, 300, 0), "track 1 from 0 heard 0")
 		p.until(4)
 		p.wantSeen("nothing")
 		p.until(5)
@@ -173,9 +185,7 @@ var scenarios = map[string]func(p *player){
 		p.report(phone, Playing, 1, 600, 0)
 		for at := 60; at <= 180; at += 60 {
 			p.until(at)
-			if a := p.report(phone, Playing, 1, 600, int32(at)); a.Started {
-				p.t.Errorf("a heartbeat at %d s began a play", at)
-			}
+			p.wantPlays(p.report(phone, Playing, 1, 600, int32(at)), fmt.Sprintf("track 1 from 0 heard %d", at))
 		}
 		p.until(200)
 		p.wantLog("5 track 1 until 90", "60 track 1 until 150", "120 track 1 until 210", "180 track 1 until 270")
@@ -204,9 +214,7 @@ var scenarios = map[string]func(p *player){
 	"the next track follows without a gap": func(p *player) {
 		p.report(phone, Playing, 1, 40, 0)
 		p.until(42)
-		if a := p.report(phone, Playing, 2, 300, 0); !a.Started {
-			p.t.Error("the next track began no play")
-		}
+		p.wantPlays(p.report(phone, Playing, 2, 300, 0), "track 1 from 0 heard 42, track 2 from 42 heard 0")
 		p.wantSeen("track 2 until 132")
 		p.until(60)
 		p.wantLog("5 track 1 until 45", "42 track 2 until 132")
@@ -253,9 +261,7 @@ var scenarios = map[string]func(p *player){
 		p.until(20)
 		p.report(phone, Paused, 1, 0, 20)
 		p.until(45)
-		if a := p.report(phone, Playing, 1, 300, 20); a.Started {
-			p.t.Error("a resumed track began a play")
-		}
+		p.wantPlays(p.report(phone, Playing, 1, 300, 20), "track 1 from 0 heard 20")
 		p.until(60)
 		p.wantLog("5 track 1 until 90", "46 track 1 until 135")
 	},
@@ -276,37 +282,56 @@ var scenarios = map[string]func(p *player){
 	"the same track again is another play": func(p *player) {
 		p.report(phone, Playing, 1, 100, 0)
 		p.until(60)
-		if a := p.report(phone, Playing, 1, 100, 60); a.Started {
-			p.t.Error("a heartbeat began a play")
-		}
+		p.wantPlays(p.report(phone, Playing, 1, 100, 60), "track 1 from 0 heard 60")
 		p.until(100)
-		if a := p.report(phone, Playing, 1, 100, 0); !a.Started {
-			p.t.Error("a track on repeat began no play")
-		}
+		p.wantPlays(p.report(phone, Playing, 1, 100, 0), "track 1 from 0 heard 100, track 1 from 100 heard 0")
 		p.until(110)
-		if a := p.report(phone, Playing, 1, 100, 2); a.Started {
-			p.t.Error("a seek back to the start of the first half began a play")
-		}
+		p.wantPlays(p.report(phone, Playing, 1, 100, 2), "track 1 from 100 heard 10") // a seek back
 	},
-	"reports past the limit": func(p *player) {
-		for i := range reportBurst {
-			if a := p.report(phone, Playing, int64(i+1), 300, 0); a.Wait != 0 {
-				p.t.Fatalf("report %d waits %v", i, a.Wait)
-			}
-		}
-		if a := p.report(phone, Playing, 9, 300, 0); a.Wait != reportEvery || a.Started {
-			p.t.Errorf("past the burst: %+v, want to wait %v", a, reportEvery)
-		}
-		p.until(5)
-		p.wantSeen(fmt.Sprintf("track %d until 90", reportBurst)) // the refused one changed nothing
-		if a := p.report(phone, Playing, 9, 300, 0); a.Wait != 0 {
-			p.t.Errorf("5 s later: %+v", a)
-		}
-		// A stop is taken over the limit.
-		if a := p.report(phone, Stopped, 9, 0, 0); a.Wait != 0 {
-			p.t.Errorf("a stop: %+v", a)
-		}
+	"what is heard is neither the pauses nor the skipped parts": func(p *player) {
+		p.report(phone, Playing, 1, 300, 0)
+		p.until(20)
+		p.wantPlays(p.report(phone, Paused, 1, 0, 0), "track 1 from 0 heard 20")
+		p.until(25)
+		p.wantPlays(p.report(phone, Paused, 1, 0, 0), "track 1 from 0 heard 20")
+		// The viewers saw the pause end; it is still the same play.
+		p.until(900)
 		p.wantSeen("nothing")
+		p.wantPlays(p.report(phone, Playing, 1, 300, 20), "track 1 from 0 heard 20")
+		p.until(905)
+		p.wantPlays(p.report(phone, Playing, 1, 300, 200), "track 1 from 0 heard 25") // a seek ahead
+		p.until(915)
+		p.wantPlays(p.report(phone, Stopped, 1, 0, 0), "track 1 from 0 heard 35")
+		p.wantPlays(p.report(phone, Stopped, 1, 0, 0), "")
+		p.until(920)
+		p.wantPlays(p.report(phone, Playing, 1, 300, 0), "track 1 from 920 heard 0")
+	},
+	"a short track is heard to its end without a heartbeat": func(p *player) {
+		p.report(phone, Playing, 1, 40, 0)
+		p.until(60) // the state is over at 45
+		p.wantPlays(p.report(phone, Stopped, 1, 0, 0), "track 1 from 0 heard 45")
+	},
+	"a silent player that comes back goes on with the play": func(p *player) {
+		p.report(phone, Playing, 1, 600, 0)
+		p.until(200)
+		p.wantPlays(p.report(phone, Playing, 1, 600, 200), "track 1 from 0 heard 90")
+	},
+	"a track resumed after half an hour is another play": func(p *player) {
+		p.report(phone, Playing, 1, 300, 0)
+		p.until(20)
+		p.report(phone, Paused, 1, 0, 0)
+		p.until(20 + int(playKeep/time.Second))
+		p.wantPlays(p.report(phone, Playing, 1, 300, 20), fmt.Sprintf("track 1 from %d heard 0", p.now))
+	},
+	"another device takes the play": func(p *player) {
+		p.report(phone, Playing, 1, 300, 0)
+		p.until(20)
+		p.wantPlays(p.report(desktop, Playing, 1, 300, 20), "track 1 from 0 heard 20")
+		p.until(30)
+		p.wantPlays(p.report(phone, Paused, 1, 0, 0), "")
+		p.wantPlays(p.report(phone, Stopped, 1, 0, 0), "")
+		p.until(40)
+		p.wantPlays(p.report(desktop, Stopped, 1, 0, 0), "track 1 from 0 heard 40")
 	},
 	"a push that was not made is made again": func(p *player) {
 		p.report(phone, Playing, 1, 300, 0)
@@ -480,40 +505,21 @@ func TestViewers(t *testing.T) {
 	viewers(t, s, 7)
 }
 
-func reads(t *testing.T, s *Store, user int64) {
-	t.Helper()
-	ctx := context.Background()
-	for i := range readBurst {
-		if wait, err := s.AllowRead(ctx, user, clock0); err != nil || wait != 0 {
-			t.Fatalf("request %d: wait %v, %v", i, wait, err)
-		}
-	}
-	if wait, err := s.AllowRead(ctx, user, clock0); err != nil || wait != readEvery {
-		t.Errorf("past the burst: wait %v, %v; want %v", wait, err, readEvery)
-	}
-	if wait, err := s.AllowRead(ctx, user, clock0.Add(readEvery)); err != nil || wait != 0 {
-		t.Errorf("later: wait %v, %v", wait, err)
-	}
-}
-
-func TestReads(t *testing.T) {
-	s, _ := newTestStore(t)
-	reads(t, s, 7)
-}
-
 // What a user listened to does not stay in Redis: the track goes with the
 // state, the rest within minutes.
 func TestNothingStays(t *testing.T) {
 	s, mr := newTestStore(t)
 	p := &player{t: t, s: s, id: 7}
 	p.report(phone, Playing, 1, 300, 0)
-	if ttl := mr.TTL(userKey(stateKey, 7)); ttl != MaxAge+keep {
-		t.Errorf("ttl of a state %v, want %v", ttl, MaxAge+keep)
+	if ttl := mr.TTL(userKey(stateKey, 7)); ttl != playKeep {
+		t.Errorf("ttl of a play %v, want %v", ttl, playKeep)
 	}
 	p.until(20)
 	p.report(phone, Stopped, 1, 0, 0)
-	if mr.HGet(userKey(stateKey, 7), "data") != "" || mr.HGet(userKey(stateKey, 7), "track") != "" {
-		t.Error("the track outlived the stop")
+	for _, field := range []string{"data", "track", "p_track"} {
+		if mr.HGet(userKey(stateKey, 7), field) != "" {
+			t.Errorf("%s outlived the stop", field)
+		}
 	}
 	p.until(40)
 	if ttl := mr.TTL(userKey(stateKey, 7)); ttl <= 0 || ttl > idle {

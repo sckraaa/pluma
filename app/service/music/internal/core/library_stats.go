@@ -23,7 +23,6 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/metric"
-	"github.com/zeromicro/go-zero/core/threading"
 )
 
 // The size of the libraries of all users together, a track counted once
@@ -79,22 +78,20 @@ type libraryMeter interface {
 // MeasureLibraries measures the libraries now and then once a day until
 // ctx ends.
 func MeasureLibraries(ctx context.Context, m libraryMeter) {
-	threading.GoSafe(func() {
-		for {
-			wait := statsEvery
-			if err := measureLibraries(ctx, m); err != nil {
-				logx.WithContext(ctx).Errorf("music: the statistics of the libraries: %v", err)
-				wait = statsRetry
-			}
-			t := time.NewTimer(wait)
-			select {
-			case <-ctx.Done():
-				t.Stop()
-				return
-			case <-t.C:
-			}
+	for {
+		wait := statsEvery
+		if err := measureLibraries(ctx, m); err != nil && ctx.Err() == nil {
+			logx.WithContext(ctx).Errorf("music: the statistics of the libraries: %v", err)
+			wait = statsRetry
 		}
-	})
+		t := time.NewTimer(wait)
+		select {
+		case <-ctx.Done():
+			t.Stop()
+			return
+		case <-t.C:
+		}
+	}
 }
 
 func measureLibraries(ctx context.Context, m libraryMeter) error {

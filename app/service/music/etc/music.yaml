@@ -41,6 +41,15 @@ Engine:
   Streams: 5
   StreamQueue: 64
 CoverWait: 2s
+# How long a search waits for the engine before it answers with what the
+# registry knows.
+SearchWait: 6s
+
+# The answers of searches, kept for 10 minutes under the hashes of the
+# queries.
+KV:
+  - Host: 127.0.0.1:6379
+    Pass: "${REDIS_PASSWORD}"
 
 # The cache of the audio files (task 135, migrate-20261222-music-135.sql,
 # docs/ops/music.md): Dir is the directory dfs reads too (Music.Dir of

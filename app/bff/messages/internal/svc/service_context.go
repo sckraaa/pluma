@@ -29,6 +29,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/bff/messages/plugin"
 	authsession_client "github.com/teamgram/teamgram-server/app/service/authsession/client"
 	dfs_client "github.com/teamgram/teamgram-server/app/service/dfs/client"
+	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
 	"github.com/teamgram/teamgram-server/pkg/botgames"
 	"github.com/teamgram/teamgram-server/pkg/botstore"
 	"github.com/teamgram/teamgram-server/pkg/botwidgets"
@@ -37,6 +38,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/catalog/stickerlists"
 	"github.com/teamgram/teamgram-server/pkg/layercompat"
 	"github.com/teamgram/teamgram-server/pkg/logincode"
+	"github.com/teamgram/teamgram-server/pkg/musicfiles"
 	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 	"github.com/teamgram/teamgram-server/pkg/outbox"
 	"github.com/teamgram/teamgram-server/pkg/sendas"
@@ -124,7 +126,7 @@ type ServiceContext struct {
 	// (task 139).
 	Music MusicCatalog
 	// MusicCopies tells the files the server keeps of the tracks from the
-	// documents of the users (task 139); nil: the server keeps none.
+	// documents of the users (task 139).
 	MusicCopies musicmedia.Copies
 	// Clients tells what the client of a key reads (task 139).
 	Clients Clients
@@ -149,6 +151,8 @@ func NewServiceContext(c config.Config, plugin plugin.MessagesPlugin, stories pl
 	loginCodes, err := logincode.NewInvalidator(logincode.Config{HmacKey: c.LoginCode.HmacKey}, kv.NewStore(c.KV))
 	logx.Must(err)
 	bots := botstore.New(db)
+	copies, err := musicfiles.NewStore(boxDB)
+	logx.Must(err)
 	return &ServiceContext{
 		Config:       c,
 		Dao:          d,
@@ -165,7 +169,8 @@ func NewServiceContext(c config.Config, plugin plugin.MessagesPlugin, stories pl
 		Games:        bots,
 		Widgets:      bots,
 		Business:     business.NewStore(db),
-		Music:        dao.NewMusic(rpcx.GetCachedRpcClient(c.MusicClient)),
+		Music:        musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
+		MusicCopies:  copies,
 		Clients:      dao.NewClients(authsession_client.NewAuthsessionClient(rpcx.GetCachedRpcClient(c.AuthsessionClient))),
 		WebPages: webpage.NewService(db, webpage.RPCPhotos{
 			Dfs:   dfs_client.NewDfsClient(rpcx.GetCachedRpcClient(c.DfsClient)),

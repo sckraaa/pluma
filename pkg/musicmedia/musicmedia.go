@@ -30,8 +30,9 @@ import (
 )
 
 // Copies tells the files the server keeps of the tracks of the section from
-// the documents of the users. Such a file is a cache that comes and goes: a
-// message or a profile must not keep it.
+// the documents of the users (*musicfiles.Store). Such a file is a cache that
+// comes and goes: a message or a profile must not keep it. It has no row in
+// documents, so media answers documentEmpty for it.
 type Copies interface {
 	// TrackOfDocument is the track the document is a copy of, 0 when it is
 	// no copy.

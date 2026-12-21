@@ -34,8 +34,16 @@ func (s *Service) PlumaMusicGetHome(context.Context, *mtproto.TLPlumaMusicGetHom
 
 // PlumaMusicSearch
 // plumaMusic.search q:string filter:PlumaMusicFilter offset:string limit:int = plumaMusic.Items;
-func (s *Service) PlumaMusicSearch(context.Context, *mtproto.TLPlumaMusicSearch) (*mtproto.PlumaMusic_Items, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicSearch(ctx context.Context, request *mtproto.TLPlumaMusicSearch) (*mtproto.PlumaMusic_Items, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.search - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicSearch(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetSuggestions

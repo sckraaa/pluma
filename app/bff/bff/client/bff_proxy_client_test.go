@@ -43,7 +43,7 @@ func TestInvokeTimeout(t *testing.T) {
 	// The album, the artist and the file of a track of the Music section: past the 20 s bff
 	// waits for the music service (MusicClient.Timeout), so that its
 	// MUSIC_UNAVAILABLE reaches the client and not a 500.
-	for _, o := range []mtproto.TLObject{&mtproto.TLPlumaMusicGetAlbum{}, &mtproto.TLPlumaMusicGetArtist{}, &mtproto.TLPlumaMusicGetTrackFile{}} {
+	for _, o := range []mtproto.TLObject{&mtproto.TLPlumaMusicGetAlbum{}, &mtproto.TLPlumaMusicGetArtist{}, &mtproto.TLPlumaMusicGetTrackFile{}, &mtproto.TLPlumaMusicSearch{}} {
 		if d := invokeTimeout(o); d <= 20*time.Second {
 			t.Errorf("%T: %v", o, d)
 		}

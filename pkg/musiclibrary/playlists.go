@@ -342,3 +342,33 @@ func (s *Store) PlaylistTracks(ctx context.Context, id int64, offset, limit int)
 	}
 	return ids, nil
 }
+
+// PlaylistTitle is a playlist by its title.
+type PlaylistTitle struct {
+	ID    int64
+	Title string
+}
+
+// PlaylistTitles returns the playlists in the library of userID, the last
+// saved first, for a search among them.
+func (s *Store) PlaylistTitles(ctx context.Context, userID int64) ([]PlaylistTitle, error) {
+	rows, err := s.db.QueryContext(ctx,
+		"SELECT p.id, p.title FROM music_library l JOIN music_playlists p ON p.id = l.item_id WHERE l.user_id = ? AND l.kind = ? ORDER BY l.id DESC LIMIT ?",
+		userID, Playlist, MaxIDs)
+	if err != nil {
+		return nil, fmt.Errorf("music library: titles of playlists: %w", err)
+	}
+	defer rows.Close()
+	var out []PlaylistTitle
+	for rows.Next() {
+		var p PlaylistTitle
+		if err := rows.Scan(&p.ID, &p.Title); err != nil {
+			return nil, fmt.Errorf("music library: titles of playlists: %w", err)
+		}
+		out = append(out, p)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("music library: titles of playlists: %w", err)
+	}
+	return out, nil
+}

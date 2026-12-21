@@ -86,7 +86,7 @@ type Engine struct {
 	// Recordings are the streams by the song's id; a song without one has
 	// no source. Search is what search3 answers for a query.
 	Recordings map[string]*Recording
-	Search     map[string][]engine.Song
+	Search     map[string]engine.SearchResult
 	// Ranged counts the streams asked for with a Range, of which the
 	// engine keeps copies on its disk.
 	Ranged int
@@ -116,7 +116,7 @@ func New() *Engine {
 		Covers:      map[string][]byte{},
 		Placeholder: []byte("placeholder picture"),
 		Recordings:  map[string]*Recording{},
-		Search:      map[string][]engine.Song{},
+		Search:      map[string]engine.SearchResult{},
 		Delay:       map[string]time.Duration{},
 		Faults:      map[string]Fault{},
 		Calls:       map[string]int{},
@@ -214,7 +214,12 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 	case "getTopSongs":
 		ok200(w, map[string]any{"topSongs": map[string]any{"song": e.TopSongs[q.Get("artist")]}})
 	case "search3":
-		ok200(w, map[string]any{"searchResult3": map[string]any{"song": e.Search[q.Get("query")]}})
+		r := e.Search[q.Get("query")]
+		ok200(w, map[string]any{"searchResult3": engine.SearchResult{
+			Songs:   first(r.Songs, q.Get("songCount")),
+			Albums:  first(r.Albums, q.Get("albumCount")),
+			Artists: first(r.Artists, q.Get("artistCount")),
+		}})
 	case "getCoverArt":
 		img, found := e.Covers[q.Get("id")]
 		if !found {
@@ -225,6 +230,15 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 	default:
 		failed(w, 0, "Unknown method")
 	}
+}
+
+// first returns at most count of rows.
+func first[T any](rows []T, count string) []T {
+	n, err := strconv.Atoi(count)
+	if err != nil {
+		return nil
+	}
+	return rows[:min(len(rows), n)]
 }
 
 // stream gives the recording of a song, whole.

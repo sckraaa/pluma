@@ -52,6 +52,7 @@ services:
       retries: 3
     environment:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
       # The password of the music service's account in the engine; the
       # service creates the account on the engine's first start.
       MUSIC_ENGINE_PASSWORD: ${MUSIC_ENGINE_PASSWORD:?set MUSIC_ENGINE_PASSWORD in .env (openssl rand -hex 32)}

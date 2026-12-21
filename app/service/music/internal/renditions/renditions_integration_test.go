@@ -256,6 +256,12 @@ func TestFetchOnce(t *testing.T) {
 	if err != nil || mf == nil || !mf.Ready() || mf.Size != r.Size || mf.AccessHash != r.AccessHash || mf.Path != musicfiles.Path(r.DocumentID) {
 		t.Errorf("the file for bff: %+v, %v", mf, err)
 	}
+	if track, err := store.TrackOfDocument(t.Context(), r.DocumentID); err != nil || track != id {
+		t.Errorf("the track of the document: %d, %v; want %d", track, err, id)
+	}
+	if track, err := store.TrackOfDocument(t.Context(), 12345); err != nil || track != 0 {
+		t.Errorf("the track of another document: %d, %v", track, err)
+	}
 	if other, err := store.File(t.Context(), 12345); err != nil || other != nil {
 		t.Errorf("another document: %+v, %v", other, err)
 	}
@@ -476,10 +482,10 @@ func TestFoundAgain(t *testing.T) {
 	f := e.files(nil)
 	id := e.track(1, false)
 	e.engine.Lock()
-	e.engine.Search["Artist Song 1"] = []engine.Song{
+	e.engine.Search["Artist Song 1"] = engine.SearchResult{Songs: []engine.Song{
 		{ID: "other", Title: "Song 1 (Live)", Artist: "Artist", Duration: 260},
 		{ID: "new", Title: "Song 1", Artist: "Artist", Duration: 201},
-	}
+	}}
 	e.engine.Recordings["other"] = &enginetest.Recording{Data: recording(9)}
 	e.engine.Recordings["new"] = &enginetest.Recording{Data: recording(1)}
 	e.engine.Unlock()
@@ -620,6 +626,9 @@ func TestEviction(t *testing.T) {
 	}
 	if old, err := store.File(t.Context(), docs[1].DocumentID); err != nil || old == nil || old.Ready() {
 		t.Errorf("the evicted document for bff: %+v, %v", old, err)
+	}
+	if track, err := store.TrackOfDocument(t.Context(), docs[1].DocumentID); err != nil || track != tracks[1] {
+		t.Errorf("the track of the evicted document: %d, %v; want %d", track, err, tracks[1])
 	}
 
 	// Asked again it is another document with the same sound; everything

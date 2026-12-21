@@ -19,7 +19,6 @@ import (
 	"strconv"
 
 	"github.com/teamgram/proto/mtproto"
-	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 )
 
 // PlumaMusicGetLibrary answers a page of the caller's library, the last
@@ -30,19 +29,9 @@ func (c *MusicCore) PlumaMusicGetLibrary(in *mtproto.TLPlumaMusicGetLibrary) (*m
 	if err != nil {
 		return nil, err
 	}
-	var kind musiclibrary.Kind
-	switch in.GetFilter().GetPredicateName() {
-	case mtproto.Predicate_plumaMusicFilterAll:
-	case mtproto.Predicate_plumaMusicFilterTracks:
-		kind = musiclibrary.Track
-	case mtproto.Predicate_plumaMusicFilterAlbums:
-		kind = musiclibrary.Album
-	case mtproto.Predicate_plumaMusicFilterArtists:
-		kind = musiclibrary.Artist
-	case mtproto.Predicate_plumaMusicFilterPlaylists:
-		kind = musiclibrary.Playlist
-	default:
-		return nil, mtproto.ErrInputRequestInvalid
+	kind, err := filterKind(in.GetFilter())
+	if err != nil {
+		return nil, err
 	}
 	before, err := libraryOffset(in.GetOffset())
 	if err != nil {

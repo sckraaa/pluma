@@ -202,7 +202,7 @@ func (c *MessagesCore) makeMediaByInputMedia(media *mtproto.InputMedia) (message
 
 		// pluma: a file the server keeps of a track goes as the track (task
 		// 139).
-		if messageMedia, err = c.trackOfCopy(document3, media.GetVideoTimestamp()); err != nil || messageMedia != nil {
+		if messageMedia, err = c.trackOfCopy(id.GetId(), document3, media.GetVideoTimestamp()); err != nil || messageMedia != nil {
 			return
 		}
 

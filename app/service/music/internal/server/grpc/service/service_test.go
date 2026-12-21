@@ -28,6 +28,7 @@ import (
 // yet answer ERR_ENTERPRISE_IS_BLOCKED (400).
 func TestNotServed(t *testing.T) {
 	served := map[string]bool{
+		"PlumaMusicSearch":         true,
 		"PlumaMusicGetSuggestions": true,
 		"PlumaMusicGetTracks":      true,
 		"PlumaMusicGetAlbum":       true,
@@ -60,7 +61,7 @@ func TestNotServed(t *testing.T) {
 			t.Errorf("%s: %v, want ERR_ENTERPRISE_IS_BLOCKED", m.Name, err)
 		}
 	}
-	if n != 8 {
-		t.Errorf("%d methods not served, want 8", n)
+	if n != 7 {
+		t.Errorf("%d methods not served, want 7", n)
 	}
 }

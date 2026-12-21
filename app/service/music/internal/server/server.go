@@ -27,6 +27,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/conf"
 
 	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-zero/core/threading"
 	"github.com/zeromicro/go-zero/zrpc"
 )
 
@@ -35,12 +36,9 @@ var configFile = flag.String("f", "etc/music.yaml", "the config file")
 type Server struct {
 	grpcSrv *zrpc.RpcServer
 	svcCtx  *svc.ServiceContext
-	// upkeep ends the upkeep of the cache of audio files, done is closed
-	// once it ended.
-	upkeep context.CancelFunc
-	done   chan struct{}
-	// stop ends the work of the background.
-	stop context.CancelFunc
+	// stop ends the work beside the requests, background waits for it.
+	stop       context.CancelFunc
+	background *threading.RoutineGroup
 }
 
 func New() *Server {
@@ -67,33 +65,39 @@ func (s *Server) Initialize() error {
 	}
 	cancel()
 	s.svcCtx = ctx
-	background, stop := context.WithCancel(context.Background())
-	s.stop = stop
-	core.MeasureLibraries(background, ctx.Library)
 	s.grpcSrv = grpc.New(ctx, c.RpcServerConf)
-
-	upkeep, stop := context.WithCancel(context.Background())
-	s.upkeep, s.done = stop, make(chan struct{})
-	go func() {
-		defer close(s.done)
-		ctx.Files.Run(upkeep)
-	}()
-
-	go func() {
-		go s.grpcSrv.Start()
-	}()
+	s.startBackground()
+	go s.grpcSrv.Start()
 	return nil
+}
+
+// startBackground starts what runs beside the requests until stop.
+func (s *Server) startBackground() {
+	ctx, stop := context.WithCancel(context.Background())
+	s.stop, s.background = stop, threading.NewRoutineGroup()
+	s.background.RunSafe(func() { s.svcCtx.Files.Run(ctx) })
+	s.background.RunSafe(func() { core.MeasureLibraries(ctx, s.svcCtx.Library) })
+	s.background.RunSafe(func() {
+		n, err := s.svcCtx.Registry.UpdateSearchKeys(ctx)
+		if n > 0 {
+			logx.Infof("music: %d search keys written anew", n)
+		}
+		if err != nil && ctx.Err() == nil {
+			logx.Errorf("music: %v", err)
+		}
+	})
 }
 
 func (s *Server) RunLoop() {
 }
 
+// Destroy ends the work beside the requests and waits for it.
 func (s *Server) Destroy() {
 	s.stop()
-	s.grpcSrv.Stop()
 	// The fetches let go of their tracks, so that the next process need not
 	// wait for their leases to run out.
-	s.upkeep()
 	s.svcCtx.Files.Stop()
-	<-s.done
+	s.background.Wait()
+	// Last: it closes the log.
+	s.grpcSrv.Stop()
 }

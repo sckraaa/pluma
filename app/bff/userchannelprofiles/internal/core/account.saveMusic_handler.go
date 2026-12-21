@@ -51,6 +51,19 @@ func (c *UserChannelProfilesCore) AccountSaveMusic(in *mtproto.TLAccountSaveMusi
 				return mtproto.BoolFalse, nil
 			}
 		}
+		// The profile keeps its tracks, and the file of a track of the Music
+		// section is a cache that goes: it is not put there (task 139, ADR
+		// 0077 §7).
+		track, err := c.svcCtx.MusicCopies.TrackOfDocument(c.ctx, id.GetId())
+		if err != nil {
+			c.Logger.Errorf("account.saveMusic - the track of document %d: %v", id.GetId(), err)
+			return nil, mtproto.ErrInternalServerError
+		}
+		if track != 0 {
+			err = mtproto.ErrDocumentInvalid
+			c.Logger.Errorf("account.saveMusic - document %d is a file of the Music section: %v", id.GetId(), err)
+			return nil, err
+		}
 		doc, err := c.svcCtx.Dao.MediaClient.MediaGetDocument(c.ctx, &media.TLMediaGetDocument{Id: id.GetId()})
 		if err != nil {
 			c.Logger.Errorf("account.saveMusic - document %d: %v", id.GetId(), err)
@@ -61,20 +74,6 @@ func (c *UserChannelProfilesCore) AccountSaveMusic(in *mtproto.TLAccountSaveMusi
 			err = mtproto.ErrDocumentInvalid
 			c.Logger.Errorf("account.saveMusic - document %d: %v", id.GetId(), err)
 			return nil, err
-		}
-		// The profile keeps its tracks, and the file of a track of the Music
-		// section is a cache that goes: it is not put there (task 139, ADR
-		// 0077 §7).
-		if c.svcCtx.MusicCopies != nil {
-			track, err := c.svcCtx.MusicCopies.TrackOfDocument(c.ctx, id.GetId())
-			if err != nil {
-				c.Logger.Errorf("account.saveMusic - the track of document %d: %v", id.GetId(), err)
-				return nil, mtproto.ErrInternalServerError
-			}
-			if track != 0 {
-				c.Logger.Errorf("account.saveMusic - document %d is the file of track %d", id.GetId(), track)
-				return nil, mtproto.ErrDocumentInvalid
-			}
 		}
 	}
 

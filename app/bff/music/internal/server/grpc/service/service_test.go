@@ -42,6 +42,7 @@ import (
 )
 
 var served = map[string]bool{
+	"PlumaMusicSearch":         true,
 	"PlumaMusicGetSuggestions": true,
 	"PlumaMusicGetTracks":      true,
 	"PlumaMusicGetAlbum":       true,
@@ -92,6 +93,8 @@ type music struct {
 	gotQ string
 	// files counts the calls of getTrackFile.
 	files int
+	// searches counts the calls of search.
+	searches int
 }
 
 func (m *music) PlumaMusicGetSuggestions(ctx context.Context, in *mtproto.TLPlumaMusicGetSuggestions) (*mtproto.Vector_String, error) {
@@ -214,7 +217,7 @@ func TestGetTrackFile(t *testing.T) {
 	}
 	m.err = nil
 
-	for range limits.TrackFile.Calls {
+	for range limits.TrackFile.Burst {
 		if _, err = get(user); err != nil {
 			break
 		}
@@ -222,15 +225,15 @@ func TestGetTrackFile(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "FLOOD_WAIT_") {
 		t.Fatalf("after %d calls: %v, want FLOOD_WAIT_X", m.files, err)
 	}
-	if m.files != int(limits.TrackFile.Calls) {
-		t.Errorf("%d calls reached the service, want %d", m.files, limits.TrackFile.Calls)
+	if m.files != limits.TrackFile.Burst {
+		t.Errorf("%d calls reached the service, want %d", m.files, limits.TrackFile.Burst)
 	}
 	if _, err := get(callerCtx(t, 44, false)); err != nil {
 		t.Errorf("another user: %v", err)
 	}
-	mr.FastForward(time.Duration(limits.TrackFile.Window) * time.Second)
+	mr.FastForward(time.Duration(limits.TrackFile.Burst) * limits.TrackFile.Every)
 	if _, err := get(user); err != nil {
-		t.Errorf("in the next window: %v", err)
+		t.Errorf("a minute later: %v", err)
 	}
 	mr.Close()
 	if _, err := get(user); err != nil {
@@ -240,5 +243,37 @@ func TestGetTrackFile(t *testing.T) {
 	s = New(&svc.ServiceContext{Music: m, Limits: counters})
 	if _, err := get(user); !errors.Is(err, mtproto.ErrMusicUnavailable) {
 		t.Errorf("without a key: %v", err)
+	}
+}
+
+func (m *music) PlumaMusicSearch(_ context.Context, in *mtproto.TLPlumaMusicSearch) (*mtproto.PlumaMusic_Items, error) {
+	m.searches++
+	return mtproto.MakeTLPlumaMusicItems(&mtproto.PlumaMusic_Items{Count: in.GetLimit()}).To_PlumaMusic_Items(), m.err
+}
+
+// TestSearch: a search goes to the service as it is, a user who searches in
+// a loop waits, bots are refused.
+func TestSearch(t *testing.T) {
+	mr := miniredis.RunT(t)
+	m := &music{}
+	s := New(&svc.ServiceContext{Music: m, Limits: limits.New(kv.NewStore(kv.KvConf{cache.NodeConf{RedisConf: redis.RedisConf{Host: mr.Addr(), Type: redis.NodeType}, Weight: 100}}))})
+	in := &mtproto.TLPlumaMusicSearch{Q: "кино", Limit: 7}
+	r, err := s.PlumaMusicSearch(callerCtx(t, 42, false), in)
+	if err != nil || r.GetCount() != 7 {
+		t.Fatalf("%v, %v", r, err)
+	}
+	if _, err := s.PlumaMusicSearch(callerCtx(t, 43, true), in); !errors.Is(err, mtproto.ErrBotMethodInvalid) {
+		t.Errorf("a bot: %v", err)
+	}
+	m.err = status.Error(codes.DeadlineExceeded, "deadline")
+	if _, err := s.PlumaMusicSearch(callerCtx(t, 42, false), in); !errors.Is(err, mtproto.ErrMusicUnavailable) {
+		t.Errorf("a silent service: %v", err)
+	}
+	m.err, err = nil, nil
+	for i := 0; i < 100 && err == nil; i++ {
+		_, err = s.PlumaMusicSearch(callerCtx(t, 42, false), in)
+	}
+	if err == nil || !strings.Contains(err.Error(), "FLOOD_WAIT_1") {
+		t.Errorf("after %d searches: %v, want FLOOD_WAIT_1", m.searches, err)
 	}
 }

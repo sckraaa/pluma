@@ -56,5 +56,3 @@ func TestRedisWorkersAtOnce(t *testing.T) {
 }
 
 func TestRedisViewers(t *testing.T) { viewers(t, itStore(t), itUsers()) }
-
-func TestRedisReads(t *testing.T) { reads(t, itStore(t), itUsers()) }

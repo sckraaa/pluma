@@ -35,6 +35,12 @@
 // (AddViewers): they are who a stop is told to, and who RuleChanged makes
 // the worker check again.
 //
+// The play is counted beside the state (hear below): when it began and how
+// long the track was heard, by the clock of the server between the reports,
+// so that neither a pause nor a skipped part counts. It outlives the state:
+// a track paused for longer than PauseHide is hidden from the viewers and
+// still the same play when it goes on.
+//
 // Nothing here is logged with the track: what a user listens to is shown by
 // its privacy rule and by nothing else.
 package listening
@@ -70,22 +76,16 @@ const (
 	// of what the viewers were told, so that every heartbeat extends it.
 	refresh = 45 * time.Second
 
-	// reportEvery and reportBurst limit the reports of a user: one in 5 s
-	// on average. The burst lets a start be followed by a quick pause, a
-	// resume and a few skips.
-	reportEvery = 5 * time.Second
-	reportBurst = 5
-
-	// readEvery and readBurst limit the requests for the states of others.
-	readEvery = 2 * time.Second
-	readBurst = 20
+	// playKeep is how long after its last report a play may go on: a track
+	// resumed later is played anew.
+	playKeep = 30 * time.Minute
 
 	// keep is how long the state outlives its end when the viewers were not
 	// told of it (no worker running): after it their own clients have long
 	// dropped it by its expires.
 	keep = 10 * time.Minute
-	// idle keeps the moment of the last push and the limit of the reports
-	// of a user who listens to nothing.
+	// idle keeps the moment of the last push of a user who listens to
+	// nothing.
 	idle = time.Minute
 )
 
@@ -96,15 +96,13 @@ const (
 	timersKey  = keyTag + ":timers"
 	stateKey   = keyTag + ":"
 	viewersKey = keyTag + ":viewers:"
-	readsKey   = keyTag + ":reads:"
 )
 
 func userKey(prefix string, userId int64) string { return prefix + strconv.FormatInt(userId, 10) }
 
 // The hash of a user:
 //
-//	dev, track, data, dur, pos, at   the device, the track, its length and
-//	                                 where it was at the last report
+//	dev, track, data                 the device and the track
 //	state                            playing or paused; none: listens to nothing
 //	since, until, hide               the start of the play, the end of the
 //	                                 state, the end of a pause
@@ -115,14 +113,19 @@ func userKey(prefix string, userId int64) string { return prefix + strconv.Forma
 //	                                 and the number again until it is confirmed
 //	rule, recheck, recheck_at        the number of the last change of who may
 //	                                 see it, the one not applied yet, and when
-//	tok, tok_at                      the bucket of the reports
+//	p_track, p_dev                   the play: the track, the device,
+//	p_start, p_heard                 when it began, how long it was heard,
+//	p_pos, p_at, p_until             where the track was at the last report,
+//	                                 the moment of it (none: paused) and until
+//	                                 when it may be taken to sound after it
+//	p_last                           the last report of the play
 //
 // Moments are unix milliseconds of the caller's clock (ARGV[1]).
 //
 // settle brings the state to now and sets the timer; with push it may hand
 // out a push {number, data of the track or "", until}.
-var prelude = fmt.Sprintf("local FIRST, EVERY, REFRESH, KEEP, IDLE = %d, %d, %d, %d, %d",
-	First.Milliseconds(), PushEvery.Milliseconds(), refresh.Milliseconds(), keep.Milliseconds(), idle.Milliseconds()) + `
+var prelude = fmt.Sprintf("local FIRST, EVERY, REFRESH, KEEP, IDLE, PLAY = %d, %d, %d, %d, %d, %d",
+	First.Milliseconds(), PushEvery.Milliseconds(), refresh.Milliseconds(), keep.Milliseconds(), idle.Milliseconds(), playKeep.Milliseconds()) + `
 local S, T = KEYS[1], KEYS[2]
 local now, user = tonumber(ARGV[1]), ARGV[2]
 local function get(f) return redis.call('HGET', S, f) or '' end
@@ -132,7 +135,7 @@ local function set(f, v)
   redis.call('HSET', S, f, v)
 end
 local function drop()
-  redis.call('HDEL', S, 'dev', 'track', 'data', 'dur', 'pos', 'at', 'state', 'since', 'until', 'hide', 'shown')
+  redis.call('HDEL', S, 'dev', 'track', 'data', 'state', 'since', 'until', 'hide', 'shown')
 end
 local function settle(push)
   local state, over = get('state'), 0
@@ -186,36 +189,41 @@ local function settle(push)
   end
   if get('recheck') ~= '' then at(math.max(num('recheck_at'), now)) end
   if due then redis.call('ZADD', T, string.format('%.0f', due), user) else redis.call('ZREM', T, user) end
-  local ttl = redis.call('PTTL', S)
+  local ttl, stay = redis.call('PTTL', S), IDLE
   if state ~= '' then
-    redis.call('PEXPIRE', S, string.format('%.0f', over - now + KEEP))
+    stay = over - now + KEEP
   elseif told ~= '' or pending or get('recheck') ~= '' then
-    if ttl < 0 or ttl > KEEP then redis.call('PEXPIRE', S, KEEP) end
-  elseif ttl < 0 or ttl > IDLE then
-    redis.call('PEXPIRE', S, IDLE)
+    stay = KEEP
   end
+  if get('p_track') ~= '' then stay = math.max(stay, num('p_last') + PLAY - now) end
+  if state ~= '' or ttl < 0 or ttl > stay then redis.call('PEXPIRE', S, string.format('%.0f', stay)) end
   return out
 end
 `
 
 // ARGV: now, user, what ("playing", "paused", "stopped"), device, then for
-// playing: track, its length and position in seconds, until, data.
-// Returns {milliseconds to wait or 0, a new play (0/1)}.
-//
-// Over the limit only "playing" is refused: a pause or a stop takes the
-// track away from the viewers, and must not be lost to a limit.
+// playing: track, its length and position in seconds, until, data; for
+// paused: how long it is still shown.
+// Returns {track, start, heard} twice: of the play the report ended and of
+// the one that goes on, zeros for none.
 var reportScript = prelude + `
 local what, dev = ARGV[3], ARGV[4]
-local BURST, REPORT = tonumber(ARGV[5]), tonumber(ARGV[6])
-local tok = BURST
-if get('tok_at') ~= '' then tok = math.min(BURST, num('tok') + (now - num('tok_at')) / REPORT) end
-if tok >= 1 then
-  set('tok', tok - 1)
-  set('tok_at', now)
-elseif what == 'playing' then
-  return {math.ceil((1 - tok) * REPORT), 0}
+local function forget()
+  redis.call('HDEL', S, 'p_track', 'p_dev', 'p_start', 'p_heard', 'p_pos', 'p_at', 'p_until', 'p_last')
 end
-local state, started = get('state'), 0
+local function hear()
+  if get('p_track') ~= '' and now >= num('p_last') + PLAY then forget() end
+  if get('p_at') == '' then return end
+  local d = math.max(math.min(now, num('p_until')) - num('p_at'), 0)
+  set('p_heard', num('p_heard') + d)
+  set('p_pos', num('p_pos') + d / 1000)
+  set('p_at', now)
+end
+local function play()
+  if get('p_track') == '' then return '0', '0', '0' end
+  return get('p_track'), string.format('%.0f', num('p_start')), string.format('%.0f', num('p_heard'))
+end
+local state = get('state')
 if state ~= '' then
   local over
   if state == 'paused' then over = num('hide') else over = num('until') end
@@ -224,37 +232,51 @@ if state ~= '' then
     state = ''
   end
 end
+local track, start, heard, mine = '0', '0', '0', true
 if what == 'playing' then
-  local track, dur, pos = ARGV[7], tonumber(ARGV[8]), tonumber(ARGV[9])
-  if state == '' or track ~= get('track') then
-    started = 1
-  elseif dur > 0 and pos < 10 then
-    local was = num('pos')
-    if state == 'playing' then was = was + (now - num('at')) / 1000 end
-    if was >= dur / 2 then started = 1 end
+  local dur, pos = tonumber(ARGV[6]), tonumber(ARGV[7])
+  hear()
+  if get('p_track') ~= ARGV[5] or (dur > 0 and pos < 10 and num('p_pos') >= dur / 2) then
+    track, start, heard = play()
+    forget()
+    set('p_track', ARGV[5])
+    set('p_start', now)
   end
+  set('p_dev', dev)
+  set('p_pos', pos)
+  set('p_at', now)
+  set('p_until', tonumber(ARGV[8]))
+  set('p_last', now)
   if state ~= 'playing' then set('since', now) end
   redis.call('HDEL', S, 'hide')
   set('state', 'playing')
   set('dev', dev)
-  set('track', track)
-  set('dur', dur)
-  set('pos', pos)
-  set('at', now)
-  set('until', tonumber(ARGV[10]))
-  set('data', ARGV[11])
-elseif state ~= '' and dev == get('dev') then
+  set('track', ARGV[5])
+  set('until', tonumber(ARGV[8]))
+  set('data', ARGV[9])
+else
+  mine = dev == get('p_dev')
+  if mine then hear() end
   if what == 'stopped' then
-    drop()
-  elseif state == 'playing' then
-    set('pos', num('pos') + (now - num('at')) / 1000)
-    set('at', now)
-    set('state', 'paused')
-    set('hide', now + tonumber(ARGV[7]))
+    if mine then
+      track, start, heard = play()
+      forget()
+    end
+    if state ~= '' and dev == get('dev') then drop() end
+  else
+    if mine and get('p_at') ~= '' then
+      redis.call('HDEL', S, 'p_at')
+      set('p_last', now)
+    end
+    if state == 'playing' and dev == get('dev') then
+      set('state', 'paused')
+      set('hide', now + tonumber(ARGV[5]))
+    end
   end
 end
 settle(false)
-return {0, started}`
+if not mine then return {'0', '0', '0', '0', '0', '0'} end
+return {track, start, heard, play()}`
 
 // Returns {push number or 0, data, until, rule, rule to check again or 0}.
 var tickScript = prelude + `
@@ -324,18 +346,6 @@ end
 if redis.call('PTTL', KEYS[1]) < tonumber(ARGV[2]) then redis.call('PEXPIRE', KEYS[1], ARGV[2]) end
 return new`
 
-// KEYS[1] bucket; ARGV now, milliseconds per request, burst. Returns the
-// milliseconds to wait, 0 when the request may go on.
-const bucketScript = `
-local now, per, burst = tonumber(ARGV[1]), tonumber(ARGV[2]), tonumber(ARGV[3])
-local v = redis.call('HMGET', KEYS[1], 'tok', 'at')
-local tok = burst
-if v[1] then tok = math.min(burst, tonumber(v[1]) + (now - tonumber(v[2])) / per) end
-if tok < 1 then return math.ceil((1 - tok) * per) end
-redis.call('HSET', KEYS[1], 'tok', string.format('%.3f', tok - 1), 'at', ARGV[1])
-redis.call('PEXPIRE', KEYS[1], per * burst)
-return 0`
-
 // What is what a player reports.
 type What string
 
@@ -369,15 +379,16 @@ func (r Report) Until(now time.Time) time.Time {
 	return now.Add(left)
 }
 
-// Accepted is what became of a report.
-type Accepted struct {
-	// Wait is how long the player has to wait before it says "playing"
-	// again; the report was not taken. 0: it was.
-	Wait time.Duration
-	// Started says the report begins a play: of another track, after
-	// nothing, or of the same track from its start once half of it was
-	// played. A heartbeat, a seek and a resumed pause do not.
-	Started bool
+// Play is one playing of a track, from its start to its end, the next track
+// or the stop. A heartbeat, a seek and a resumed pause go on with it; the
+// same track from its start, once half of it was played, is another one.
+type Play struct {
+	TrackId int64
+	// StartedAt is when it began, the same in every report of the play.
+	StartedAt time.Time
+	// Heard is how long the track has sounded up to the report. A player
+	// that went silent is taken to have played until the state ran out.
+	Heard time.Duration
 }
 
 // State is a track the others may see.
@@ -442,30 +453,39 @@ func (s *Store) onUser(ctx context.Context, what, script string, userId int64, n
 	return r, nil
 }
 
-// Report records what a player says.
-func (s *Store) Report(ctx context.Context, r Report, now time.Time) (Accepted, error) {
-	args := []any{string(r.What), strconv.FormatInt(r.Device, 10), reportBurst, reportEvery.Milliseconds()}
+// Report records what a player says and returns the plays it tells of: the
+// one it ended, if any, and then the one that goes on. The last report of a
+// play is the one that ends it, so both are to be written to the history. A
+// pause or a stop of a device that does not play tells of none.
+func (s *Store) Report(ctx context.Context, r Report, now time.Time) ([]Play, error) {
+	args := []any{string(r.What), strconv.FormatInt(r.Device, 10)}
 	switch r.What {
 	case Playing:
 		if r.TrackId <= 0 || len(r.Track) == 0 {
-			return Accepted{}, fmt.Errorf("listening: a report of user %d without a track", r.UserId)
+			return nil, fmt.Errorf("listening: a report of user %d without a track", r.UserId)
 		}
 		args = append(args, strconv.FormatInt(r.TrackId, 10), r.Duration, r.Position, ms(r.Until(now)), string(r.Track))
 	case Paused:
 		args = append(args, PauseHide.Milliseconds())
 	case Stopped:
 	default:
-		return Accepted{}, fmt.Errorf("listening: a report of user %d of an unknown kind", r.UserId)
+		return nil, fmt.Errorf("listening: a report of user %d of an unknown kind", r.UserId)
 	}
 	v, err := s.onUser(ctx, "report", reportScript, r.UserId, now, args...)
 	if err != nil {
-		return Accepted{}, err
+		return nil, err
 	}
-	n, err := ints(v, 2)
+	n, err := ints(v, 6)
 	if err != nil {
-		return Accepted{}, fmt.Errorf("listening: report of user %d: %w", r.UserId, err)
+		return nil, fmt.Errorf("listening: report of user %d: %w", r.UserId, err)
 	}
-	return Accepted{Wait: time.Duration(n[0]) * time.Millisecond, Started: n[1] == 1}, nil
+	var out []Play
+	for ; len(n) > 0; n = n[3:] {
+		if n[0] != 0 {
+			out = append(out, Play{TrackId: n[0], StartedAt: time.UnixMilli(n[1]), Heard: time.Duration(n[2]) * time.Millisecond})
+		}
+	}
+	return out, nil
 }
 
 // Visible returns the states of users the others may see at now, in their
@@ -620,20 +640,6 @@ func (s *Store) DropViewers(ctx context.Context, userId int64, viewers []int64) 
 		return fmt.Errorf("listening: viewers of user %d: %w", userId, err)
 	}
 	return nil
-}
-
-// AllowRead counts a request of userId for the states of others and returns
-// how long it has to wait, 0 when it may go on.
-func (s *Store) AllowRead(ctx context.Context, userId int64, now time.Time) (time.Duration, error) {
-	r, err := s.rds.EvalCtx(ctx, bucketScript, []string{userKey(readsKey, userId)}, ms(now), readEvery.Milliseconds(), readBurst)
-	if err != nil {
-		return 0, fmt.Errorf("listening: limit of user %d: %w", userId, err)
-	}
-	n, err := ints([]any{r}, 1)
-	if err != nil {
-		return 0, fmt.Errorf("listening: limit of user %d: %w", userId, err)
-	}
-	return time.Duration(n[0]) * time.Millisecond, nil
 }
 
 // ints reads a reply of n integers, given as numbers or as strings.

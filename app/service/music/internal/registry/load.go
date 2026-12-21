@@ -115,13 +115,15 @@ func (r *Registry) load(ctx context.Context, key string, fn func(context.Context
 	}
 }
 
+// errForgotten is an item the engine knows by none of the ids it gave it: its
+// data was reset.
+var errForgotten = fmt.Errorf("%w: it knows the item by no id", ErrUnavailable)
+
 // fromEngine asks the engine for an item by each id it gave it in turn: an
-// engine that forgot one id may know the item by another.
+// engine that forgot one id may know the item by another. An item without
+// an id is one it forgot.
 func fromEngine[T any](ctx context.Context, ids []string, get func(context.Context, string) (T, error)) (T, error) {
 	var zero T
-	if len(ids) == 0 {
-		return zero, fmt.Errorf("%w: no id of the engine", ErrUnavailable)
-	}
 	for _, id := range ids {
 		v, err := get(ctx, id)
 		switch {
@@ -131,7 +133,7 @@ func fromEngine[T any](ctx context.Context, ids []string, get func(context.Conte
 			return zero, fmt.Errorf("%w: %v", ErrUnavailable, err)
 		}
 	}
-	return zero, fmt.Errorf("%w: the engine knows none of the %d ids", ErrUnavailable, len(ids))
+	return zero, errForgotten
 }
 
 func (r *Registry) loadAlbum(ctx context.Context, a *Album) error {
@@ -140,6 +142,13 @@ func (r *Registry) loadAlbum(ctx context.Context, a *Album) error {
 		return err
 	}
 	ea, err := fromEngine(ctx, ids, r.engine.Album)
+	if errors.Is(err, errForgotten) {
+		var id string
+		if id, err = r.findAlbumAgain(ctx, a); err != nil {
+			return err
+		}
+		ea, err = fromEngine(ctx, []string{id}, r.engine.Album)
+	}
 	if err != nil {
 		return err
 	}
@@ -186,6 +195,13 @@ func (r *Registry) loadArtist(ctx context.Context, a *Artist) error {
 		return err
 	}
 	ea, err := fromEngine(ctx, ids, r.engine.Artist)
+	if errors.Is(err, errForgotten) {
+		var id string
+		if id, err = r.findArtistAgain(ctx, a); err != nil {
+			return err
+		}
+		ea, err = fromEngine(ctx, []string{id}, r.engine.Artist)
+	}
 	if err != nil {
 		return err
 	}
@@ -196,10 +212,6 @@ func (r *Registry) loadArtist(ctx context.Context, a *Artist) error {
 	for i := range ea.Albums {
 		al := &ea.Albums[i]
 		main := al.MainArtist()
-		performer := al.Artist
-		if performer == "" {
-			performer = main.Name
-		}
 		artistID := a.ID
 		if identity.ArtistKey(main.Name) != "" && identity.ArtistKey(main.Name) != identity.ArtistKey(ea.Name) {
 			// Loads of artists alongside upsert the same albums and
@@ -208,15 +220,7 @@ func (r *Registry) loadArtist(ctx context.Context, a *Artist) error {
 				return err
 			}
 		}
-		record := albumRecord{
-			title:       al.Name,
-			performer:   performer,
-			artistID:    artistID,
-			engineID:    al.ID,
-			year:        al.Year,
-			tracksCount: al.SongCount,
-			duration:    al.Duration,
-		}
+		record := listedAlbum(al, artistID)
 		if _, err := retrying(func() (int64, error) { return r.upsertAlbum(ctx, r.db, record) }); err != nil {
 			return err
 		}
