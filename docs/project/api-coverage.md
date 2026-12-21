@@ -7,7 +7,7 @@
 
 ## Summary
 
-    layer 237: 977 methods — ok 619, partial 7, blocked 92, notimpl 1, fake 0, missing 258 (ok = 63.4%); with a conformance scenario 9
+    layer 237: 999 methods — ok 623, partial 7, blocked 92, notimpl 1, fake 0, missing 276 (ok = 62.4%); with a conformance scenario 9
 
 | namespace | total | ok | partial | blocked | notimpl | fake | missing | scenario |
 |---|---|---|---|---|---|---|---|---|
@@ -30,6 +30,7 @@
 | payments | 90 | 0 | 1 | 4 | 0 | 0 | 85 | 0 |
 | phone | 45 | 33 | 1 | 11 | 0 | 0 | 0 | 0 |
 | photos | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plumaMusic | 22 | 4 | 0 | 0 | 0 | 0 | 18 | 0 |
 | predefined | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
 | premium | 5 | 2 | 0 | 3 | 0 | 0 | 0 | 0 |
 | smsjobs | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
@@ -102,7 +103,7 @@
 | `account.getPrivacy` | ok |  | app/bff/privacysettings/internal/core/account.getPrivacy_handler.go:29 |
 | `account.getReactionsNotifySettings` | ok |  | app/bff/notification/internal/core/account.getReactionsNotifySettings_handler.go:33 |
 | `account.getRecentEmojiStatuses` | ok |  | app/bff/catalog/internal/core/account.getRecentEmojiStatuses_handler.go:30 |
-| `account.getSavedMusicIds` | ok |  | app/bff/userchannelprofiles/internal/core/account.getSavedMusicIds_handler.go:28 |
+| `account.getSavedMusicIds` | ok |  | app/bff/userchannelprofiles/internal/core/account.getSavedMusicIds_handler.go:32 |
 | `account.getSavedRingtones` | ok |  | app/bff/catalog/internal/core/account.getSavedRingtones_handler.go:28 |
 | `account.getSecureValue` | blocked |  | app/bff/passport/internal/core/account.getSecureValue_handler.go:27 |
 | `account.getSimBindState` | missing |  |  |
@@ -138,7 +139,7 @@
 | `account.resolveBusinessChatLink` | ok |  | app/bff/business/internal/core/account.resolveBusinessChatLink_handler.go:65 |
 | `account.saveAutoDownloadSettings` | ok |  | app/bff/autodownload/internal/core/account.saveAutoDownloadSettings_handler.go:35 |
 | `account.saveAutoSaveSettings` | missing |  |  |
-| `account.saveMusic` | ok |  | app/bff/userchannelprofiles/internal/core/account.saveMusic_handler.go:28 |
+| `account.saveMusic` | ok |  | app/bff/userchannelprofiles/internal/core/account.saveMusic_handler.go:33 |
 | `account.saveRingtone` | ok |  | app/bff/catalog/internal/core/account.saveRingtone_handler.go:40 |
 | `account.saveSecureValue` | blocked |  | app/bff/passport/internal/core/account.saveSecureValue_handler.go:27 |
 | `account.saveTheme` | ok |  | app/bff/catalog/internal/core/account.saveTheme_handler.go:26 |
@@ -591,7 +592,7 @@
 | `messages.editWidgetData` | ok |  | app/bff/bots/internal/core/messages.editWidgetData_handler.go:36 |
 | `messages.exportChatInvite` | ok |  | app/bff/chatinvites/internal/core/messages.exportChatInvite_handler.go:28 |
 | `messages.faveSticker` | ok |  | app/bff/catalog/internal/core/messages.faveSticker_handler.go:31 |
-| `messages.forwardMessages` | ok |  | app/bff/messages/internal/core/messages.forwardMessages_handler.go:42 |
+| `messages.forwardMessages` | ok |  | app/bff/messages/internal/core/messages.forwardMessages_handler.go:43 |
 | `messages.getAdminsWithInvites` | ok |  | app/bff/chatinvites/internal/core/messages.getAdminsWithInvites_handler.go:29 |
 | `messages.getAllChats` | ok |  | app/bff/chats/internal/core/messages.getAllChats_handler.go:29 |
 | `messages.getAllDrafts` | ok |  | app/bff/drafts/internal/core/messages.getAllDrafts_handler.go:31 |
@@ -820,7 +821,7 @@
 | `messages.updateSavedReactionTag` | ok |  | app/bff/catalog/internal/core/messages.updateSavedReactionTag_handler.go:27 |
 | `messages.uploadEncryptedFile` | ok |  | app/bff/files/internal/core/messages.uploadEncryptedFile_handler.go:35 |
 | `messages.uploadImportedMedia` | missing |  |  |
-| `messages.uploadMedia` | ok |  | app/bff/files/internal/core/messages.uploadMedia_handler.go:43 |
+| `messages.uploadMedia` | ok |  | app/bff/files/internal/core/messages.uploadMedia_handler.go:44 |
 | `messages.viewSponsoredMessage` | blocked |  | app/bff/sponsoredmessages/internal/core/messages.viewSponsoredMessage_handler.go:27 |
 
 ### payments
@@ -978,6 +979,33 @@
 | `photos.uploadContactProfilePhoto` | ok |  | app/bff/userchannelprofiles/internal/core/photos.uploadContactProfilePhoto_handler.go:44 |
 | `photos.uploadProfilePhoto` | ok |  | app/bff/userchannelprofiles/internal/core/photos.uploadProfilePhoto_handler.go:35 |
 
+### plumaMusic
+
+| method | status | scenario | handler |
+|---|---|---|---|
+| `plumaMusic.clearHistory` | missing |  |  |
+| `plumaMusic.createPlaylist` | missing |  |  |
+| `plumaMusic.deletePlaylist` | missing |  |  |
+| `plumaMusic.editPlaylist` | missing |  |  |
+| `plumaMusic.getAlbum` | ok |  | app/bff/music/internal/core/plumaMusic.getAlbum_handler.go:24 |
+| `plumaMusic.getArtist` | ok |  | app/bff/music/internal/core/plumaMusic.getArtist_handler.go:24 |
+| `plumaMusic.getChart` | missing |  |  |
+| `plumaMusic.getHistory` | missing |  |  |
+| `plumaMusic.getHome` | missing |  |  |
+| `plumaMusic.getLibrary` | missing |  |  |
+| `plumaMusic.getLibraryIds` | missing |  |  |
+| `plumaMusic.getListening` | missing |  |  |
+| `plumaMusic.getLyrics` | missing |  |  |
+| `plumaMusic.getPlaylist` | missing |  |  |
+| `plumaMusic.getRadio` | missing |  |  |
+| `plumaMusic.getSuggestions` | ok |  | app/bff/music/internal/core/plumaMusic.getSuggestions_handler.go:24 |
+| `plumaMusic.getTrackClip` | missing |  |  |
+| `plumaMusic.getTrackFile` | missing |  |  |
+| `plumaMusic.getTracks` | ok |  | app/bff/music/internal/core/plumaMusic.getTracks_handler.go:24 |
+| `plumaMusic.reportPlayback` | missing |  |  |
+| `plumaMusic.saveToLibrary` | missing |  |  |
+| `plumaMusic.search` | missing |  |  |
+
 ### predefined
 
 | method | status | scenario | handler |
@@ -1130,8 +1158,8 @@
 | `users.getIsPremiumRequiredToContact` | ok |  | app/bff/privacysettings/internal/core/users.getIsPremiumRequiredToContact_handler.go:30 |
 | `users.getMe` | ok |  | app/bff/users/internal/core/users.getMe_handler.go:28 |
 | `users.getRequirementsToContact` | ok |  | app/bff/privacysettings/internal/core/users.getRequirementsToContact_handler.go:35 |
-| `users.getSavedMusic` | ok |  | app/bff/userchannelprofiles/internal/core/users.getSavedMusic_handler.go:29 |
-| `users.getSavedMusicByID` | ok |  | app/bff/userchannelprofiles/internal/core/users.getSavedMusicByID_handler.go:29 |
+| `users.getSavedMusic` | ok |  | app/bff/userchannelprofiles/internal/core/users.getSavedMusic_handler.go:28 |
+| `users.getSavedMusicByID` | ok |  | app/bff/userchannelprofiles/internal/core/users.getSavedMusicByID_handler.go:28 |
 | `users.getStoriesMaxIDs` | ok |  | app/bff/stories/internal/core/users.getStoriesMaxIDs_handler.go:27 |
 | `users.getUsers` | ok |  | app/bff/users/internal/core/users.getUsers_handler.go:28 |
 | `users.setSecureValueErrors` | blocked |  | app/bff/passport/internal/core/users.setSecureValueErrors_handler.go:27 |
