@@ -73,6 +73,8 @@ func GetMediaType(message *Message) int32 {
 			return MEDIA_PHOTOS_ONLY
 		case Predicate_messageMediaGeoLive: // pluma: messages.getRecentLocations
 			return MEDIA_GEO_LIVE
+		case Predicate_messageMediaPlumaTrack: // pluma: a track is among the music of a chat (task 139)
+			return MEDIA_MUSIC
 		case Predicate_messageMediaDocument:
 			if IsVoiceMessage(message) || IsRoundVideoMessage(message) {
 				return MEDIA_AUDIO
