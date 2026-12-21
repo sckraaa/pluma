@@ -55,6 +55,18 @@ Renditions:
   MaxBytes: 21474836480
   MinFreeBytes: 1073741824
   Wait: 8s
+
+# The charts of the section (task 138, migrate-20261222-music-138.sql,
+# docs/ops/music.md), made once a day. CIS and World are the charts of
+# countries they are merged from, by the country's code, each with the weight
+# of its votes after a colon; "pluma" adds the chart of Pluma. Empty: kz, and
+# the large markets. MinListeners is how many users must have listened to a
+# track before the chart of Pluma has it.
+Charts:
+  CIS: "${MUSIC_CHART_CIS}"
+  World: "${MUSIC_CHART_WORLD}"
+  MinListeners: 5
+
 IdGen:
   Timeout: 2000
   Etcd:

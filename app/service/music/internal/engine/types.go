@@ -89,7 +89,10 @@ type Album struct {
 	Duration  int32  `json:"duration"`
 	Year      int32  `json:"year"`
 	CoverArt  string `json:"coverArt"`
-	Songs     []Song `json:"song"`
+	// Genre is the catalog's name of it ("Rap/Hip Hop"); the engine gives
+	// it with the songs of an album and nowhere else.
+	Genre string `json:"genre"`
+	Songs []Song `json:"song"`
 }
 
 // MainArtist is the main performer of the album.

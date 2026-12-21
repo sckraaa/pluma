@@ -169,9 +169,10 @@ func (r *Registry) loadAlbum(ctx context.Context, a *Album) error {
 		return err
 	}
 	now := r.millis()
+	genre := cutTo(ea.Genre, maxGenre)
 	if _, err := tx.ExecContext(ctx,
-		"UPDATE music_albums SET tracks_count = ?, duration = ?, year = IF(? > 0, ?, year), loaded_at = ?, updated_at = ? WHERE id = ?",
-		count, duration, ea.Year, ea.Year, now, now, a.ID); err != nil {
+		"UPDATE music_albums SET tracks_count = ?, duration = ?, year = IF(? > 0, ?, year), genre = IF(? <> '', ?, genre), loaded_at = ?, updated_at = ? WHERE id = ?",
+		count, duration, ea.Year, ea.Year, genre, genre, now, now, a.ID); err != nil {
 		return fmt.Errorf("registry: album %d: %w", a.ID, err)
 	}
 	if err := tx.Commit(); err != nil {

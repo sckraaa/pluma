@@ -41,6 +41,13 @@ type Limit struct {
 // TrackFile is the limit of plumaMusic.getTrackFile.
 var TrackFile = Limit{Name: "track_file", Calls: 60, Window: 60}
 
+// Radio and Lyrics are the limits of plumaMusic.getRadio and getLyrics (task
+// 138): each may ask the engine and its sources.
+var (
+	Radio  = Limit{Name: "radio", Calls: 30, Window: 60}
+	Lyrics = Limit{Name: "lyrics", Calls: 60, Window: 60}
+)
+
 // Taker counts a call.
 type Taker interface {
 	// Take counts a call of user under l; FLOOD_WAIT_X past the limit.

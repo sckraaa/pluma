@@ -124,6 +124,10 @@ type Config struct {
 	// from the catalog. The YouTube helper runs 5 yt-dlp at once.
 	Streams     int `json:",default=5"`  //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	StreamQueue int `json:",default=64"` //nolint:staticcheck // as above
+	// LyricsBudget is how long the engine looks for the words of a song
+	// before it answers "none" and goes on looking (its 4 s, a little less
+	// here: Client.Lyrics).
+	LyricsBudget time.Duration `json:",default=3500ms"` //nolint:staticcheck // as above
 }
 
 // Client calls the engine.
@@ -141,6 +145,8 @@ type Client struct {
 	// streams bounds the recordings taken from the source (StreamSlot).
 	streams *gate
 	now     func() time.Time
+	// lyricsBudget is Config.LyricsBudget.
+	lyricsBudget time.Duration
 
 	bootMu   sync.Mutex
 	bootTry  time.Time // the last attempt to create the account
@@ -169,6 +175,9 @@ func New(c Config) (*Client, error) {
 	if c.Streams < 0 || c.StreamQueue < 0 {
 		return nil, fmt.Errorf("engine: streams %d, queue of streams %d", c.Streams, c.StreamQueue)
 	}
+	if c.LyricsBudget <= 0 {
+		c.LyricsBudget = DefaultLyricsBudget
+	}
 	return &Client{
 		base:     strings.TrimRight(c.URL, "/"),
 		user:     c.User,
@@ -185,6 +194,8 @@ func New(c Config) (*Client, error) {
 		covers:  newGate(coverSlots(c.Slots), coverQueue, nil),
 		streams: newGate(c.Streams, c.StreamQueue, streamGauges),
 		now:     time.Now,
+
+		lyricsBudget: c.LyricsBudget,
 	}, nil
 }
 

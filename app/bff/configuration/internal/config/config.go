@@ -74,6 +74,10 @@ type Config struct {
 	// pluma_probe of the app config (task 113, ADR 0073 §7,
 	// docs/ops/edge.md): an empty value takes the default of the brief.
 	Probe ProbeConfig `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// MusicRadioCredit is the line the licence of the radio's data asks for,
+	// pluma_music_radio_credit of the app config (task 138,
+	// docs/ops/music.md); no key without it.
+	MusicRadioCredit string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }
 
 // EdgeConfig is the Edge block of bff.yaml, parsed by appconfig.ParseEdges

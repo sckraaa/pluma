@@ -87,6 +87,11 @@ type Engine struct {
 	// no source. Search is what search3 answers for a query.
 	Recordings map[string]*Recording
 	Search     map[string][]engine.Song
+	// Charts are the charts of the countries, Similar the radios by the id
+	// of the song or the artist, Lyrics the words by the song's id.
+	Charts  map[string][]engine.Song
+	Similar map[string][]engine.Song
+	Lyrics  map[string]*engine.Lyrics
 	// Ranged counts the streams asked for with a Range, of which the
 	// engine keeps copies on its disk.
 	Ranged int
@@ -117,6 +122,9 @@ func New() *Engine {
 		Placeholder: []byte("placeholder picture"),
 		Recordings:  map[string]*Recording{},
 		Search:      map[string][]engine.Song{},
+		Charts:      map[string][]engine.Song{},
+		Similar:     map[string][]engine.Song{},
+		Lyrics:      map[string]*engine.Lyrics{},
 		Delay:       map[string]time.Duration{},
 		Faults:      map[string]Fault{},
 		Calls:       map[string]int{},
@@ -215,6 +223,21 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 		ok200(w, map[string]any{"topSongs": map[string]any{"song": e.TopSongs[q.Get("artist")]}})
 	case "search3":
 		ok200(w, map[string]any{"searchResult3": map[string]any{"song": e.Search[q.Get("query")]}})
+	case "getTopChart":
+		entries := []map[string]any{}
+		for i, s := range e.Charts[q.Get("country")] {
+			entries = append(entries, map[string]any{"rank": i + 1, "song": s})
+		}
+		ok200(w, map[string]any{"topSongs": map[string]any{"country": q.Get("country"), "entry": entries}})
+	case "getSimilarSongs2":
+		// An id it does not know answers no similarSongs2 at all.
+		if songs, found := e.Similar[q.Get("id")]; found {
+			ok200(w, map[string]any{"similarSongs2": map[string]any{"song": songs}})
+		} else {
+			ok200(w, nil)
+		}
+	case "getLyricsBySongId":
+		ok200(w, map[string]any{"lyricsList": map[string]any{"structuredLyrics": structuredLyrics(e.Lyrics[q.Get("id")])}})
 	case "getCoverArt":
 		img, found := e.Covers[q.Get("id")]
 		if !found {
@@ -225,6 +248,23 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 	default:
 		failed(w, 0, "Unknown method")
 	}
+}
+
+// structuredLyrics are the words as OpenSubsonic writes them: a line of
+// lyrics that are not synced has no start.
+func structuredLyrics(l *engine.Lyrics) []map[string]any {
+	if l == nil {
+		return []map[string]any{}
+	}
+	lines := make([]map[string]any, 0, len(l.Lines))
+	for _, line := range l.Lines {
+		m := map[string]any{"value": line.Text}
+		if l.Synced {
+			m["start"] = line.StartMS
+		}
+		lines = append(lines, m)
+	}
+	return []map[string]any{{"lang": "xxx", "synced": l.Synced, "offset": 0, "line": lines}}
 }
 
 // stream gives the recording of a song, whole.

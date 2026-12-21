@@ -110,6 +110,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	// The largest supergroup whose "@all" mentions its members, the limit
 	// msg holds the sends to (task 119).
 	appConfig = appConfig.WithMentionAllMaxMembers(mentionall.MaxMembers)
+	if c.MusicRadioCredit != "" {
+		appConfig = appConfig.WithMusicRadioCredit(c.MusicRadioCredit)
+	}
 	// The edges of the patched clients (task 109): a wrong value stops the
 	// start instead of handing the clients a pluma_edge they drop.
 	edges, err := appconfig.ParseEdges(c.Edge.WSURLs, c.Edge.Routes, c.Edge.StickyS)

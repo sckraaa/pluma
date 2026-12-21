@@ -58,6 +58,8 @@ const (
 	MaxArtistAlbums = 100
 	// maxText bounds a name kept: a title longer than this is cut.
 	maxText = 500
+	// maxGenre bounds the name of a genre (music_albums.genre).
+	maxGenre = 64
 	// loadTimeout bounds the reading of an album or an artist from the
 	// engine that a request started; the request may stop waiting before.
 	loadTimeout = 30 * time.Second
@@ -80,6 +82,9 @@ type Registry struct {
 	engine *engine.Client
 	photos Photos
 	now    func() time.Time
+	// lyricsAgain is how long after an undecided answer the engine is asked
+	// for the words once more.
+	lyricsAgain time.Duration
 
 	loads  singleflight.Group
 	covers singleflight.Group
@@ -87,7 +92,7 @@ type Registry struct {
 
 // New returns the registry in db, filled from e, with covers stored by p.
 func New(db *sql.DB, e *engine.Client, p Photos) *Registry {
-	return &Registry{db: db, engine: e, photos: p, now: time.Now}
+	return &Registry{db: db, engine: e, photos: p, now: time.Now, lyricsAgain: lyricsAgain}
 }
 
 // Track is a track of the registry.
@@ -102,6 +107,9 @@ type Track struct {
 	// Unavailable is a track the source has no recording of
 	// (music_unavailable_tracks, kept by package renditions).
 	Unavailable bool
+	// HasLyrics is a track whose words are known (Lyrics); not known yet and
+	// known to have none both leave it false.
+	HasLyrics bool
 	// Album is the title of AlbumID, Cover its cover; both empty without
 	// an album.
 	Album string
@@ -150,12 +158,15 @@ func hash(key string) []byte {
 	return h[:]
 }
 
-func cut(s string) string {
+func cut(s string) string { return cutTo(s, maxText) }
+
+// cutTo is s without the spaces around it, at most n characters.
+func cutTo(s string, n int) string {
 	s = strings.TrimSpace(s)
-	if len([]rune(s)) <= maxText {
+	if len([]rune(s)) <= n {
 		return s
 	}
-	return string([]rune(s)[:maxText])
+	return string([]rune(s)[:n])
 }
 
 func (r *Registry) millis() int64 { return r.now().UnixMilli() }

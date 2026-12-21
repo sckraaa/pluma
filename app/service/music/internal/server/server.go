@@ -70,6 +70,7 @@ func (s *Server) Initialize() error {
 	background, stop := context.WithCancel(context.Background())
 	s.stop = stop
 	core.MeasureLibraries(background, ctx.Library)
+	ctx.Home.Run(background)
 	s.grpcSrv = grpc.New(ctx, c.RpcServerConf)
 
 	upkeep, stop := context.WithCancel(context.Background())

@@ -73,7 +73,8 @@ var (
 	ErrTooMany = errors.New("music library: too many tracks for a playlist")
 )
 
-// Store is the tables of migrate-20261222-music-137.sql.
+// Store is the tables of migrate-20261222-music-137.sql and the lists of
+// migrate-20261222-music-138.sql.
 type Store struct {
 	db  *sql.DB
 	now func() time.Time
@@ -86,7 +87,7 @@ func New(db *sql.DB) *Store {
 
 // DeleteUser removes everything userID has, whose account is deleted: the
 // library, the playlists, also from the libraries of those who saved them,
-// and the history. It may run again.
+// the history and the lists made of them. It may run again.
 func (s *Store) DeleteUser(ctx context.Context, userID int64) error {
 	return s.inTx(ctx, "delete a user", func(tx *sql.Tx) error {
 		// The playlists first and locked, as in Save and DeletePlaylist.
@@ -104,7 +105,7 @@ func (s *Store) DeleteUser(ctx context.Context, userID int64) error {
 				return err
 			}
 		}
-		return nil
+		return deletePersonal(ctx, tx, userID)
 	})
 }
 
