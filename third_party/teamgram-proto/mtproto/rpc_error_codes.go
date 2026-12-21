@@ -2768,6 +2768,9 @@ var (
 	// ErrMusicTrackUnavailable
 	// | 400 | MUSIC_TRACK_UNAVAILABLE | The source has no recording of the track. |
 	ErrMusicTrackUnavailable = status.Error(ErrBadRequest, "MUSIC_TRACK_UNAVAILABLE")
+	// ErrMusicPlaylistInvalid
+	// | 400 | MUSIC_PLAYLIST_INVALID | No playlist has this id and access hash, or it is not the caller's to change. |
+	ErrMusicPlaylistInvalid = status.Error(ErrBadRequest, "MUSIC_PLAYLIST_INVALID")
 )
 
 // NewErrRedirectToX

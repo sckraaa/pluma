@@ -28,6 +28,7 @@ import (
 	"github.com/teamgram/proto/mtproto/rpc/metadata"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/svc"
+	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
 	"github.com/teamgram/teamgram-server/pkg/musicfiles"
 
 	"github.com/alicebob/miniredis/v2"
@@ -46,6 +47,15 @@ var served = map[string]bool{
 	"PlumaMusicGetAlbum":       true,
 	"PlumaMusicGetArtist":      true,
 	"PlumaMusicGetTrackFile":   true,
+	"PlumaMusicGetLibrary":     true,
+	"PlumaMusicGetLibraryIds":  true,
+	"PlumaMusicSaveToLibrary":  true,
+	"PlumaMusicCreatePlaylist": true,
+	"PlumaMusicEditPlaylist":   true,
+	"PlumaMusicDeletePlaylist": true,
+	"PlumaMusicGetPlaylist":    true,
+	"PlumaMusicGetHistory":     true,
+	"PlumaMusicClearHistory":   true,
 }
 
 // TestNotServed: every method of RPCPlumaMusic the session routes to bff
@@ -74,6 +84,7 @@ func TestNotServed(t *testing.T) {
 
 // music is the music service as bff sees it.
 type music struct {
+	musicclient.MusicClient
 	err  error
 	md   *metadata.RpcMetadata
 	gotQ string

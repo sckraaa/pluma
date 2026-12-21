@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/config"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/core"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/server/grpc"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/svc"
 	"github.com/teamgram/teamgram-server/pkg/conf"
@@ -38,6 +39,8 @@ type Server struct {
 	// once it ended.
 	upkeep context.CancelFunc
 	done   chan struct{}
+	// stop ends the work of the background.
+	stop context.CancelFunc
 }
 
 func New() *Server {
@@ -64,6 +67,9 @@ func (s *Server) Initialize() error {
 	}
 	cancel()
 	s.svcCtx = ctx
+	background, stop := context.WithCancel(context.Background())
+	s.stop = stop
+	core.MeasureLibraries(background, ctx.Library)
 	s.grpcSrv = grpc.New(ctx, c.RpcServerConf)
 
 	upkeep, stop := context.WithCancel(context.Background())
@@ -83,6 +89,7 @@ func (s *Server) RunLoop() {
 }
 
 func (s *Server) Destroy() {
+	s.stop()
 	s.grpcSrv.Stop()
 	// The fetches let go of their tracks, so that the next process need not
 	// wait for their leases to run out.

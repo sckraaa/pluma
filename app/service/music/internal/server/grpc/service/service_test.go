@@ -33,6 +33,15 @@ func TestNotServed(t *testing.T) {
 		"PlumaMusicGetAlbum":       true,
 		"PlumaMusicGetArtist":      true,
 		"PlumaMusicGetTrackFile":   true,
+		"PlumaMusicGetLibrary":     true,
+		"PlumaMusicGetLibraryIds":  true,
+		"PlumaMusicSaveToLibrary":  true,
+		"PlumaMusicCreatePlaylist": true,
+		"PlumaMusicEditPlaylist":   true,
+		"PlumaMusicDeletePlaylist": true,
+		"PlumaMusicGetPlaylist":    true,
+		"PlumaMusicGetHistory":     true,
+		"PlumaMusicClearHistory":   true,
 	}
 	s := New(nil)
 	v := reflect.ValueOf(s)
@@ -51,7 +60,7 @@ func TestNotServed(t *testing.T) {
 			t.Errorf("%s: %v, want ERR_ENTERPRISE_IS_BLOCKED", m.Name, err)
 		}
 	}
-	if n != 17 {
-		t.Errorf("%d methods not served, want 17", n)
+	if n != 8 {
+		t.Errorf("%d methods not served, want 8", n)
 	}
 }

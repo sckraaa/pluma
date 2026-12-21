@@ -16,6 +16,8 @@
 package config
 
 import (
+	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+
 	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
@@ -28,7 +30,11 @@ type Config struct {
 	// FileKey signs the file references of the tracks (task 135,
 	// pkg/musicfiles); empty: no track is handed out.
 	FileKey string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// UserClient reads the owner of a playlist.
+	UserClient zrpc.RpcClientConf
+	// SyncClient tells the caller's other sessions of a changed library.
+	SyncClient sync_client.OutboxConf
 	// KV counts the requests of each user (internal/limits); the Redis of
 	// bff.
-	KV kv.KvConf `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	KV kv.KvConf
 }

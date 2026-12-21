@@ -161,25 +161,32 @@ func (r *Registry) artistAlbums(ctx context.Context, artistID int64) ([]*Album, 
 	return out, nil
 }
 
-// artist returns the artist of id, nil if the registry has none.
-func (r *Registry) artist(ctx context.Context, id int64) (*Artist, error) {
+const artistColumns = "id, name, engine_id, loaded_at, cover_state, cover_photo, cover_checked_at FROM music_artists"
+
+func scanArtist(scan func(...any) error) (*Artist, error) {
 	a := &Artist{}
 	c := &Cover{kind: kindArtist}
 	var photo []byte
-	err := r.db.QueryRowContext(ctx,
-		"SELECT id, name, engine_id, loaded_at, cover_state, cover_photo, cover_checked_at FROM music_artists WHERE id = ?", id).
-		Scan(&a.ID, &a.Name, &a.engineID, &a.loadedAt, &c.state, &photo, &c.checkedAt)
-	if errors.Is(err, sql.ErrNoRows) {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, fmt.Errorf("registry: artist %d: %w", id, err)
+	if err := scan(&a.ID, &a.Name, &a.engineID, &a.loadedAt, &c.state, &photo, &c.checkedAt); err != nil {
+		return nil, err
 	}
 	c.id, c.engineID = a.ID, a.engineID
 	if c.state == coverStored {
 		c.Photo = photo
 	}
 	a.Cover = c
+	return a, nil
+}
+
+// artist returns the artist of id, nil if the registry has none.
+func (r *Registry) artist(ctx context.Context, id int64) (*Artist, error) {
+	a, err := scanArtist(r.db.QueryRowContext(ctx, "SELECT "+artistColumns+" WHERE id = ?", id).Scan)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("registry: artist %d: %w", id, err)
+	}
 	return a, nil
 }
 

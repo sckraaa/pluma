@@ -31,6 +31,7 @@ import (
 	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
 	"github.com/teamgram/teamgram-server/pkg/botstore"
 	"github.com/teamgram/teamgram-server/pkg/business"
+	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 	"github.com/teamgram/teamgram-server/pkg/outbox"
 	"github.com/teamgram/teamgram-server/pkg/readmetrics"
 	"github.com/teamgram/teamgram-server/pkg/translate"
@@ -60,7 +61,9 @@ type Dao struct {
 	// metrics and music listens (pkg/readmetrics, task 098), Telegram
 	// Business and the quick replies (pkg/business, task 105), the bot
 	// platform (pkg/botstore, task 106), the settings of the in-app browser
-	// (pkg/webbrowser) and of the translation (pkg/translate, task 101).
+	// (pkg/webbrowser) and of the translation (pkg/translate, task 101), the
+	// library, the playlists and the history of the Music section
+	// (pkg/musiclibrary, task 137).
 	UserRows []UserRows
 }
 
@@ -99,6 +102,7 @@ func New(c config.Config) *Dao {
 			botstore.New(db),
 			webbrowser.NewMySQLStore(db),
 			translate.NewStore(boxDB),
+			musiclibrary.New(boxDB),
 		},
 	}
 }

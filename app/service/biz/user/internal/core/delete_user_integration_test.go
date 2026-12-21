@@ -76,6 +76,12 @@ func TestDeleteUserRows(t *testing.T) {
 			func(u, i int64) []any { return []any{u, i} }},
 		{"bot_prepared", "(id, kind, bot_id, user_id, payload, expire_at) VALUES (?, 1, ?, ?, 'x', 1)",
 			func(u, i int64) []any { return []any{fmt.Sprintf("p%d", i), i, u} }},
+		{"music_library", "(user_id, kind, item_id, saved_at) VALUES (?, 1, ?, 1)",
+			func(u, i int64) []any { return []any{u, i} }},
+		{"music_plays", "(user_id, track_id, started_at, played_ms) VALUES (?, ?, 1, 1)",
+			func(u, i int64) []any { return []any{u, i} }},
+		{"music_history_clears", "(user_id, cleared_at) VALUES (?, 1)",
+			func(u, _ int64) []any { return []any{u} }},
 		{"game_scores", "(game_id, chat_type, chat_id, user_id, score, updated_at) VALUES (?, 2, 1, ?, 1, 1)",
 			func(u, i int64) []any { return []any{n, u} }},
 	}

@@ -812,6 +812,8 @@ func (s *Server) Initialize() error {
 			RpcServerConf: c.RpcServerConf,
 			MusicClient:   c.MusicClient,
 			FileKey:       c.MusicFileKey,
+			UserClient:    c.BizServiceClient,
+			SyncClient:    syncClient,
 			KV:            c.KV,
 		}))
 
