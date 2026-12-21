@@ -1,0 +1,5972 @@
+{
+ "note": "Rows the engine returned for the queries of evalset-v2.json, the first 10 of each type in the engine's order, as recorded in the summaries of two evaluation runs of 2026-12-21: no-lastfm-2026-12-21-v2 (the release setup, without Last.fm) and lastfm-2026-12-21-paced-retry (with a Last.fm key, more catalog rows and more uploads). Only artist, title, album and name were recorded.",
+ "runs": [
+  {
+   "run": "no-lastfm-2026-12-21-v2",
+   "queries": [
+    {
+     "id": "s01",
+     "query": "Кино Группа крови",
+     "songs": [
+      {
+       "artist": "Кино",
+       "title": "Группа крови",
+       "album": "Последний герой"
+      },
+      {
+       "artist": "Кино Фильм",
+       "title": "Группа крови",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "Артём Scoop",
+       "title": "Группа крови",
+       "album": "Другое кино"
+      },
+      {
+       "artist": "Виктор Цой",
+       "title": "Группа крови",
+       "album": "Виктор Цой и Группа Кино. Полная Дискография"
+      },
+      {
+       "artist": "Паша Кореец",
+       "title": "Группа крови (Remix)",
+       "album": "Последний герой Remix. Tribute Группе Кино"
+      },
+      {
+       "artist": "Кино",
+       "title": "Закрой за мной дверь, я ухожу",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "Кино",
+       "title": "Спокойная ночь",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "Кино",
+       "title": "В наших глазах",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "Кино",
+       "title": "Война",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "Кино",
+       "title": "Легенда",
+       "album": "Группа крови"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Кино",
+       "name": "Группа крови"
+      },
+      {
+       "artist": "Кино",
+       "name": "Последний герой"
+      },
+      {
+       "artist": "Кино",
+       "name": "Легенда"
+      },
+      {
+       "artist": "Кино Фильм",
+       "name": "Группа крови"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s02",
+     "query": "Земфира Хочешь",
+     "songs": [
+      {
+       "artist": "Земфира",
+       "title": "ХОЧЕШЬ?",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "хочешь (live)",
+       "album": "Маленький человек. Live"
+      },
+      {
+       "artist": "Профессор Воланд",
+       "title": "Хочешь? (Земфира кавер)",
+       "album": "Волны Звёздных Морей"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Земфира",
+       "name": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s03",
+     "query": "Сплин Выхода нет",
+     "songs": [
+      {
+       "artist": "Сплин",
+       "title": "Выхода нет",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Квадраты Малевича",
+       "title": "Выхода нет: Сплин cover",
+       "album": "Римейкер: undefined"
+      },
+      {
+       "artist": "OQJAV",
+       "title": "Взрослые",
+       "album": "Окуджав"
+      },
+      {
+       "artist": "PIZZA",
+       "title": "Я с тобой",
+       "album": "Паруса"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Сплин",
+       "name": "Гранатовый альбом"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s04",
+     "query": "Король и Шут Кукла колдуна",
+     "songs": [
+      {
+       "artist": "Король и Шут",
+       "title": "Кукла колдуна",
+       "album": "Акустический альбом"
+      },
+      {
+       "artist": "Король и Шут",
+       "title": "Кукла колдуна (Live)",
+       "album": "Live 2000 (Live)"
+      },
+      {
+       "artist": "Король и Шут",
+       "title": "Прыгну со скалы",
+       "album": "Акустический альбом"
+      },
+      {
+       "artist": "Король и Шут",
+       "title": "Лесник",
+       "album": "Будь как дома, Путник..."
+      },
+      {
+       "artist": "Король и Шут",
+       "title": "Воспоминания о былой любви",
+       "album": "Как в старой сказке"
+      },
+      {
+       "artist": "Король и Шут",
+       "title": "Проклятый старый дом",
+       "album": "Как в старой сказке"
+      },
+      {
+       "artist": "Король и Шут",
+       "title": "Дагон",
+       "album": "Тень клоуна"
+      },
+      {
+       "artist": "CAGMO",
+       "title": "Кукла колдуна",
+       "album": "Симфония Король и Шут"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Король и Шут",
+       "name": "Акустический альбом"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Будь как дома, Путник..."
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Бунт на корабле"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Продавец кошмаров"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Как в старой сказке"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Камнем по голове"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Жаль, нет ружья"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Театръ демона"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "TODD. Акт 2. На краю"
+      }
+     ],
+     "artists": [
+      "Король и Шут"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s05",
+     "query": "Монеточка Каждый раз",
+     "songs": [
+      {
+       "artist": "Монеточка",
+       "title": "Каждый раз",
+       "album": "Раскраски для взрослых"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Молодёжьвыбираеткосмос",
+       "name": "каждый раз, как последний"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s06",
+     "query": "Что такое осень",
+     "songs": [
+      {
+       "artist": "ДДТ",
+       "title": "Что такое осень",
+       "album": "Просвистела"
+      },
+      {
+       "artist": "ДДТ",
+       "title": "Что такое осень (Live)",
+       "album": "Чёрный пёс Петербург (Live)"
+      },
+      {
+       "artist": "БРАН",
+       "title": "Что такое осень",
+       "album": "Горизонт"
+      },
+      {
+       "artist": "svojak",
+       "title": "что такое осень",
+       "album": "репанкрок"
+      },
+      {
+       "artist": "ХИТЫ ИНАЧЕ",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "убит тобой",
+       "title": "что такое осень",
+       "album": "что такое осень"
+      },
+      {
+       "artist": "petunyaai",
+       "title": "Что такое осень",
+       "album": "Безымянные стихи"
+      },
+      {
+       "artist": "Андрей Лорд",
+       "title": "Что такое осень",
+       "album": "Сердце в ладонях"
+      },
+      {
+       "artist": "22nd Century FM",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "kennychaiin",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Юрий Шевчук",
+       "name": "Сборник песен №1 (Remastering 2025)"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s07",
+     "query": "Владивосток 2000",
+     "songs": [
+      {
+       "artist": "Mumiy Troll",
+       "title": "Владивосток 2000",
+       "album": "Mumiy Troll - The Best"
+      },
+      {
+       "artist": "Mumiy Troll",
+       "title": "Владивосток 2000 (Live)",
+       "album": "Морская.20 (Live)"
+      },
+      {
+       "artist": "холли ветролов",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "DXBLEHEAD",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Дмитрий Лысенко",
+       "title": "Владивосток 2000",
+       "album": "Лучшие песни"
+      },
+      {
+       "artist": "PERCEPCIA",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Mumiy Troll",
+       "title": "Vladivostok 2000",
+       "album": "Best 20-20"
+      },
+      {
+       "artist": "SALUKI",
+       "title": "ВЛАДИВОСТОК 3000",
+       "album": "Властелин Калек"
+      },
+      {
+       "artist": "Бони неМ",
+       "title": "Владивосток 2006",
+       "album": "Тяжелые Песни О Главном. Часть 1"
+      },
+      {
+       "artist": "Михаил Шуфутинский",
+       "title": "Москва-Владивосток (Live в МХАТ Горького, 20 ноября 2009)",
+       "album": "Концерт в МХАТ им. Горького, 2009"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Mumiy Troll",
+       "name": "Морская"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s08",
+     "query": "Мой рок-н-ролл",
+     "songs": [
+      {
+       "artist": "Куртки Кобейна",
+       "title": "Мой рок-н-ролл",
+       "album": "Сверим сердца (official bootleg)"
+      },
+      {
+       "artist": "Би-2",
+       "title": "Мой рок-н-ролл",
+       "album": "Мяу кисс ми"
+      },
+      {
+       "artist": "Шура Би-2",
+       "title": "Мой рок-н-ролл",
+       "album": "Делай своё дело"
+      },
+      {
+       "artist": "Би-2",
+       "title": "Мой рок-н-ролл (Live)",
+       "album": "Горизонт событий @ ВТБ Арена (Live)"
+      },
+      {
+       "artist": "Louna",
+       "title": "Мой рок-н-ролл",
+       "album": "Сделай громче!"
+      },
+      {
+       "artist": "Куртки Кобейна",
+       "title": "Мой рок-н-ролл (Live)",
+       "album": "Сверим сердца (official bootleg) (Live)"
+      },
+      {
+       "artist": "Би-2",
+       "title": "Мой рок-н-ролл (Mashup, Live)",
+       "album": "Mashup (Live)"
+      },
+      {
+       "artist": "Saypink!",
+       "title": "Мой рок-н-ролл",
+       "album": "Сумерки. Сага. Попса"
+      },
+      {
+       "artist": "Точка Ом",
+       "title": "Мой рок-н-ролл",
+       "album": "Акустика"
+      },
+      {
+       "artist": "Хабиасс",
+       "title": "Мой рок-н-ролл",
+       "album": "Реквием по молодости"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Mod Dudes",
+       "name": "Мой рок-н-ролл"
+      },
+      {
+       "artist": "Ardi",
+       "name": "Мой рок-н-ролл"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 2
+    },
+    {
+     "id": "s09",
+     "query": "Седая ночь",
+     "songs": [
+      {
+       "artist": "Ласковый май",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "БумеR",
+       "title": "Седая ночь",
+       "album": "Когда уходят друзья (Пятый альбом)"
+      },
+      {
+       "artist": "Андрей Разин",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Ivan Valeev",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Рустам Нахушев",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Бьянка",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Аркадиас",
+       "title": "Седая ночь",
+       "album": "Мой ласковый май"
+      },
+      {
+       "artist": "Чернила для 5-го класса",
+       "title": "Седая ночь",
+       "album": "Ласковый май"
+      },
+      {
+       "artist": "Mr Salama",
+       "title": "Седая Ночь",
+       "album": "Italo Disco"
+      },
+      {
+       "artist": "Gigi tsanava",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      }
+     ],
+     "albums": [],
+     "artists": [
+      "Серая дочь"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s10",
+     "query": "Земфира",
+     "songs": [
+      {
+       "artist": "Земфира",
+       "title": "ИСКАЛА",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ХОЧЕШЬ?",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "П.М.М.Л.",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ариведерчи",
+       "album": "земфира"
+      },
+      {
+       "artist": "Земфира",
+       "title": "∞",
+       "album": "четырнадцать недель тишины"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Итоги",
+       "album": "Вендетта"
+      },
+      {
+       "artist": "Земфира",
+       "title": "скандал",
+       "album": "земфира"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Прогулка",
+       "album": "Вендетта"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ромашки",
+       "album": "земфира"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ШКАЛЯТ ДАТЧИКИ",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Земфира",
+       "name": "земфира"
+      },
+      {
+       "artist": "Земфира",
+       "name": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "name": "четырнадцать недель тишины"
+      },
+      {
+       "artist": "Земфира",
+       "name": "СПАСИБО"
+      },
+      {
+       "artist": "Земфира",
+       "name": "Вендетта"
+      },
+      {
+       "artist": "Земфира",
+       "name": "бордерлайн (deluxe edition)"
+      },
+      {
+       "artist": "Земфира",
+       "name": "Z-SIDES"
+      },
+      {
+       "artist": "Земфира",
+       "name": "Ах"
+      },
+      {
+       "artist": "Земфира",
+       "name": "ЖИТЬ В ТВОЕЙ ГОЛОВЕ"
+      }
+     ],
+     "artists": [
+      "Земфира",
+      "Сплин",
+      "Би-2",
+      "Кино",
+      "Mumiy Troll",
+      "Приключения Электроников",
+      "Агата Кристи",
+      "КняZz",
+      "Flëur",
+      "Наутилус Помпилиус"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s11",
+     "query": "Молчат Дома",
+     "songs": [
+      {
+       "artist": "Молчат Дома",
+       "title": "Звезды",
+       "album": "Звезды"
+      },
+      {
+       "artist": "NEGAGARIN",
+       "title": "Молчат дома",
+       "album": "Молчат дома"
+      },
+      {
+       "artist": "Молитва",
+       "title": "молчат дома (live)",
+       "album": "live"
+      },
+      {
+       "artist": "Iscreaminside",
+       "title": "Молчат дома",
+       "album": "Устал"
+      },
+      {
+       "artist": "Syzzarp",
+       "title": "молчат дома",
+       "album": "молчат дома"
+      },
+      {
+       "artist": "LASKX3I",
+       "title": "Молчат дома",
+       "album": "Молчат дома"
+      },
+      {
+       "artist": "Молитва",
+       "title": "молчат дома",
+       "album": "нечего ждать"
+      },
+      {
+       "artist": "ЯНГЕЛЬ!",
+       "title": "Молчат Дома",
+       "album": "Молчат Дома"
+      },
+      {
+       "artist": "ВСЕВОЛОД КАНАРЕЙКИН",
+       "title": "МОЛЧАТ ДОМА",
+       "album": "ДА ЧТО МНЕ ДАЛИ ЭТИ ВАШИ ДЕНЬГИ"
+      },
+      {
+       "artist": "Raphaell Shawty",
+       "title": "Молчат дома",
+       "album": "Raphaells Garden"
+      }
+     ],
+     "albums": [],
+     "artists": [
+      "Молчат Дома",
+      "Molchat Doma",
+      "Ploho",
+      "Англия",
+      "Nurnberg",
+      "Буерак",
+      "Ploho & Молчат дома"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s12",
+     "query": "Скриптонит",
+     "songs": [
+      {
+       "artist": "Скриптонит",
+       "title": "Polozhenie (Izzamuzzic Remix)",
+       "album": "Polozhenie (Izzamuzzic Remix)"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Космос",
+       "album": "Romantic Collection"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Трата времени",
+       "album": "Уроборос: Улица 36"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Это любовь",
+       "album": "Дом с нормальными явлениями"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Рамок нет",
+       "album": "Свистки и бумажки"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "не расслабляйся",
+       "album": "не расслабляйся"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Положение",
+       "album": "Уроборос: Улица 36"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Москва любит...",
+       "album": "2004"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Чистый (OST «Псих»)",
+       "album": "Чистый (OST «Псих»)"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "100 поцелуев",
+       "album": "Дом с нормальными явлениями"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Скриптонит",
+       "name": "Уроборос: Улица 36"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "Romantic Collection"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "2004"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "Дом с нормальными явлениями"
+      },
+      {
+       "artist": "104",
+       "name": "Не ври, не верю"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "Fantasy Mixtape, vol.1"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "Свистки и бумажки"
+      }
+     ],
+     "artists": [
+      "Скриптонит",
+      "Icegergert",
+      "Макс Корж",
+      "Pharaoh",
+      "Восточный округ",
+      "A-THIS 52",
+      "SQWOZ BAB",
+      "T-Fest",
+      "Gruppa Skryptonite",
+      "Big Baby Tape"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s13",
+     "query": "Radiohead",
+     "songs": [
+      {
+       "artist": "Radiohead",
+       "title": "Creep",
+       "album": "Pablo Honey"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Karma Police",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "No Surprises",
+       "album": "No Surprises"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Fake Plastic Trees",
+       "album": "The Bends"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Paranoid Android",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Let Down",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Exit Music (For A Film)",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Everything In Its Right Place",
+       "album": "Kid A"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Jigsaw Falling Into Place",
+       "album": "In Rainbows"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Reckoner",
+       "album": "In Rainbows"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Radiohead",
+       "name": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Pablo Honey"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "OK Computer OKNOTOK 1997 2017"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Kid A"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "In Rainbows"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "The Bends"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "No Surprises"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "TKOL RMX 1234567"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Hail to the Thief (Live Recordings 2003-2009)"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "I Might Be Wrong"
+      }
+     ],
+     "artists": [
+      "Radiohead",
+      "The Cranberries",
+      "Blur",
+      "Jeff Buckley",
+      "The Smashing Pumpkins",
+      "Thom Yorke",
+      "Radio Head",
+      "Robert Glasper",
+      "Radie Peat",
+      "Radio Radio"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s14",
+     "query": "kino gruppa krovi",
+     "songs": [
+      {
+       "artist": "Кино",
+       "title": "Группа крови",
+       "album": "Последний герой"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s15",
+     "query": "zemfira iskala",
+     "songs": [],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": null
+    },
+    {
+     "id": "s16",
+     "query": "molchat doma sudno",
+     "songs": [
+      {
+       "artist": "Molchat Doma",
+       "title": "Sudno (Boris Ryzhy) (Live at Panorama)",
+       "album": "Live at Panorama Hotel"
+      },
+      {
+       "artist": "studiojenna",
+       "title": "Molchat Doma",
+       "album": "Molchat Doma"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Клетка",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Тоска",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Танцевать",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "На Дне",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Волны",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Прогноз",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Люди Надоели",
+       "album": "С крыш наших домов"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Коммерсанты",
+       "album": "Этажи"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Molchat Doma",
+       "name": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "Belaya Polosa"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "Monument"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "С крыш наших домов"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "Belaya Polosa Remixes"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "Ty Zhe Ne Znaesh (The Bug Remix)"
+      }
+     ],
+     "artists": [
+      "Molchat Doma"
+     ],
+     "recorded_rank": null
+    },
+    {
+     "id": "s17",
+     "query": "ddt chto takoe osen",
+     "songs": [],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": null
+    },
+    {
+     "id": "s18",
+     "query": "земфира хочеш",
+     "songs": [
+      {
+       "artist": "Земфира",
+       "title": "ХОЧЕШЬ?",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "хочешь (live)",
+       "album": "Маленький человек. Live"
+      },
+      {
+       "artist": "Земфира",
+       "title": "почему",
+       "album": "земфира"
+      },
+      {
+       "artist": "Профессор Воланд",
+       "title": "Хочешь? (Земфира кавер)",
+       "album": "Волны Звёздных Морей"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Zemfira",
+       "name": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Zemfira",
+       "name": "земфира"
+      },
+      {
+       "artist": "Zemfira",
+       "name": "Маленький человек. Live"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s19",
+     "query": "Наутилус Помпилус Прогулки по воде",
+     "songs": [
+      {
+       "artist": "Наутилус Помпилиус",
+       "title": "Прогулки по воде",
+       "album": "Эта музыка будет вечной. Nautilus Pompilius - 30 лет."
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Nautilus Pompilius",
+       "name": "Эта музыка будет вечной - Nautilus Pompilius - 30 лет"
+      },
+      {
+       "artist": "Nautilus Pompilius",
+       "name": "Серебряный век"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s20",
+     "query": "Raidohead Creep",
+     "songs": [
+      {
+       "artist": "Radiohead",
+       "title": "Creep",
+       "album": "Pablo Honey"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Creep (Acoustic)",
+       "album": "Creep EP"
+      },
+      {
+       "artist": "Roma Symphony Orchestra",
+       "title": "Creep",
+       "album": "RSO Performs Radiohead"
+      },
+      {
+       "artist": "Magical Piano Player",
+       "title": "Creep",
+       "album": "Piano Renditions of Radiohead"
+      },
+      {
+       "artist": "8-Bit Misfits",
+       "title": "Creep",
+       "album": "8-Bit Versions of Radiohead"
+      },
+      {
+       "artist": "Sweet Little Band",
+       "title": "Creep",
+       "album": "Radiohead for Babies"
+      },
+      {
+       "artist": "Zack Reaves",
+       "title": "Creep",
+       "album": "Nothing To Fear - Cello Tribute to Radiohead"
+      },
+      {
+       "artist": "COMA ZERO",
+       "title": "Creep",
+       "album": "Radiohead Millennium"
+      },
+      {
+       "artist": "Midnite String Quartet",
+       "title": "Creep",
+       "album": "MSQ Performs Radiohead"
+      },
+      {
+       "artist": "Echoed Catalyst",
+       "title": "Creep",
+       "album": "Guitar Tribute To Radiohead"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Radiohead",
+       "name": "Creep EP"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Creep"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Hail to the Thief (Live Recordings 2003-2009)"
+      },
+      {
+       "artist": "Fake Plastic Creeps",
+       "name": "Instrumental Renditions Of Radiohead"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s21",
+     "query": "rbyj uheggf rhjdb",
+     "songs": [],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": null
+    },
+    {
+     "id": "s22",
+     "query": "Звезда по имени",
+     "songs": [
+      {
+       "artist": "GROMOVA",
+       "title": "Звезда по имени...",
+       "album": "Звезда по имени..."
+      },
+      {
+       "artist": "Кино",
+       "title": "Звезда по имени Солнце",
+       "album": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Виктор Цой",
+       "title": "Звезда по имени Солнце",
+       "album": "Виктор Цой и Группа Кино. Полная Дискография"
+      },
+      {
+       "artist": "Виктор Цой",
+       "title": "Звезда по имени Солнце (DJ Vini remix)",
+       "album": "Виктор Цой. Лучшие ремиксы"
+      },
+      {
+       "artist": "Натали",
+       "title": "Звезда по имени Солнце",
+       "album": "Лучшее из 90-х"
+      },
+      {
+       "artist": "Паша Кореец",
+       "title": "Звезда по имени Солнце (Remix)",
+       "album": "Белый снег. Официальный саундтрек"
+      },
+      {
+       "artist": "Алиса",
+       "title": "Звезда по имени Рок",
+       "album": "Изгой"
+      },
+      {
+       "artist": "Campfire Stalker",
+       "title": "Звезда по имени Солнце (A Star Called the Sun)",
+       "album": "Звезда по имени Солнце (A Star Called the Sun)"
+      },
+      {
+       "artist": "Воздухоплавательный парк",
+       "title": "Звезда по имени солнце",
+       "album": "Мы вышли из кино (Трибьют Кино)"
+      },
+      {
+       "artist": "Atipak Christian",
+       "title": "Звезда по имени Солнце",
+       "album": "JAKU TAKISHUN"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Кино",
+       "name": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Доктор Ватсон",
+       "name": "Звезда по имени Ватсон"
+      },
+      {
+       "artist": "Кино",
+       "name": "Легенда"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 2
+    },
+    {
+     "id": "s23",
+     "query": "Скованные одной",
+     "songs": [
+      {
+       "artist": "Наутилус Помпилиус",
+       "title": "Скованные одной цепью",
+       "album": "Эта музыка будет вечной. Nautilus Pompilius - 30 лет."
+      },
+      {
+       "artist": "Машина Времени",
+       "title": "Скованные Одной Цепью",
+       "album": "Машины Не Парковать"
+      },
+      {
+       "artist": "Вячеслав Бутусов",
+       "title": "Скованные одной цепью",
+       "album": "Гудбай, Америка!"
+      },
+      {
+       "artist": "Ю-Питер",
+       "title": "Скованные одной цепью",
+       "album": "Нау Бум"
+      },
+      {
+       "artist": "Ирина Алексеева",
+       "title": "Часть 73 - Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      },
+      {
+       "artist": "Ирина Алексеева",
+       "title": "Часть 38 - Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      },
+      {
+       "artist": "Ирина Алексеева",
+       "title": "Часть 150 - Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      },
+      {
+       "artist": "Ирина Алексеева",
+       "title": "Часть 76 - Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      },
+      {
+       "artist": "Ирина Алексеева",
+       "title": "Часть 126 - Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      },
+      {
+       "artist": "Ирина Алексеева",
+       "title": "Часть 124 - Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Ирина Алексеева",
+       "name": "Скованные одной цепью"
+      },
+      {
+       "artist": "Наутилус Помпилиус",
+       "name": "Эта музыка будет вечной. Nautilus Pompilius - 30 лет."
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s24",
+     "query": "Smells like teen",
+     "songs": [
+      {
+       "artist": "Nirvana",
+       "title": "Smells Like Teen Spirit",
+       "album": "Nevermind (Remastered)"
+      },
+      {
+       "artist": "Malia J",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "Bossa Nova Covers",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "Patti Smith",
+       "title": "Smells Like Teen Spirit",
+       "album": "Twelve"
+      },
+      {
+       "artist": "Coopex",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "Shaka Ponk",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "R3HAB",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "Naeleck",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "Tommee Profitt",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "Restricted",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Nirvana",
+       "name": "Smells Like Teen Spirit / In Bloom / On A Plain / Lithium / Breed"
+      }
+     ],
+     "artists": [
+      "Nirvana",
+      "Bynx",
+      "Teen Titans Go!"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s25",
+     "query": "Земфира Прости меня моя любовь",
+     "songs": [
+      {
+       "artist": "Земфира",
+       "title": "НЕ ОТПУСКАЙ",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ИСКАЛА",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ХОЧЕШЬ?",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "П.М.М.Л.",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ШКАЛЯТ ДАТЧИКИ",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ЛОНДОН (bonus)",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "СИГАРЕТЫ",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "РАССВЕТЫ",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "ГОРОД",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "СОЗРЕЛА",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Земфира",
+       "name": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s26",
+     "query": "Сплин Гранатовый альбом",
+     "songs": [
+      {
+       "artist": "Сплин",
+       "title": "Мария и Хуана",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Люся сидит дома",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Выхода нет",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Приходи",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Орбит без сахара",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Бог устал нас любить",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Достань гранату",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Джим",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Катись, колесо!",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Свет горел всю ночь",
+       "album": "Гранатовый альбом"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Сплин",
+       "name": "Гранатовый альбом"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s27",
+     "query": "Radiohead OK Computer",
+     "songs": [
+      {
+       "artist": "Radiohead",
+       "title": "Karma Police",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Paranoid Android",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Let Down",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Lucky",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Exit Music (For A Film)",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Airbag",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "No Surprises",
+       "album": "No Surprises"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Electioneering",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "The Tourist",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Fitter Happier",
+       "album": "OK Computer"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Radiohead",
+       "name": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "OK Computer OKNOTOK 1997 2017"
+      },
+      {
+       "artist": "Mother Falcon",
+       "name": "MF Computer (Radiohead's OK Computer Reimagined)"
+      },
+      {
+       "artist": "Vitamin String Quartet",
+       "name": "Strung Out On OK Computer: VSQ Performs Radiohead"
+      }
+     ],
+     "artists": [
+      "Thom Yorke",
+      "Mavi"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s28",
+     "query": "Молчат Дома Этажи",
+     "songs": [
+      {
+       "artist": "Molchat Doma",
+       "title": "Дома Молчат",
+       "album": "С крыш наших домов"
+      },
+      {
+       "artist": "GRILLYAZH",
+       "title": "СЛЫШИШЬ?",
+       "album": "СЛЫШИШЬ?"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": null
+    },
+    {
+     "id": "s29",
+     "query": "Billie Eilish bad guy",
+     "songs": [
+      {
+       "artist": "Billie Eilish",
+       "title": "bad guy",
+       "album": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?"
+      },
+      {
+       "artist": "Elephant Music",
+       "title": "Bad Guy (Billie Eilish)",
+       "album": "Adaptations Volume 1"
+      },
+      {
+       "artist": "Samy Jebari",
+       "title": "Billie Eilish - Bad Guy (Samy Jebari Remix)",
+       "album": "Billie Eilish - Bad Guy (Samy Jebari Remix)"
+      },
+      {
+       "artist": "8-Bit Arcade",
+       "title": "Bad Guy (8-Bit Billie Eilish Emulation)",
+       "album": "By Request, Vol. 23"
+      },
+      {
+       "artist": "RIVA REMIXER",
+       "title": "Billie Eilish - bad guy original - Drop Gangster",
+       "album": "Billie Eilish - bad guy original - Drop Gangster"
+      },
+      {
+       "artist": "Mat Ryxx",
+       "title": "Mad May (Parody of Bad Guy by Billie Eilish)",
+       "album": "Don't Be Fooled"
+      },
+      {
+       "artist": "Crazy Metal",
+       "title": "Bad guy: Billie Eilish Thrash metal cover",
+       "album": "Metal songs No. 1"
+      },
+      {
+       "artist": "Sam Strake",
+       "title": "Bad Tinder Bios III (A parody of \"Bad Guy\" by Billie Eilish)",
+       "album": "Bad Tinder Bios III (A parody of \"Bad Guy\" by Billie Eilish)"
+      },
+      {
+       "artist": "Arcade Player",
+       "title": "Bad Guy (16-Bit Billie Eilish Emulation)",
+       "album": "The Impossible Game Soundtrack, Vol. 9"
+      },
+      {
+       "artist": "Chiptune Punks",
+       "title": "Bad Guy (8-Bit Computer Game Cover Version of Billie Eilish)",
+       "album": "Bitpop Hits, Vol. 5"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s30",
+     "query": "The Weeknd Blinding Lights",
+     "songs": [
+      {
+       "artist": "The Weeknd",
+       "title": "Blinding Lights",
+       "album": "After Hours"
+      },
+      {
+       "artist": "The Weeknd",
+       "title": "Blinding Lights (Live)",
+       "album": "Live At SoFi Stadium"
+      },
+      {
+       "artist": "The Weeknd",
+       "title": "Blinding Lights (Remix)",
+       "album": "Blinding Lights (Remix)"
+      },
+      {
+       "artist": "Lullaby Songs for Babies",
+       "title": "The Weeknd Blinding Lights (Lullaby)",
+       "album": "Pop Super Hits – Lullaby Versions, Vol. 1"
+      },
+      {
+       "artist": "The Retro Weeknd",
+       "title": "Blinding Lights (Original Mix)",
+       "album": "After Hours"
+      },
+      {
+       "artist": "Arcade Player",
+       "title": "Blinding Lights (16-Bit The Weeknd Emulation)",
+       "album": "The Impossible Game Soundtrack, Vol. 53"
+      },
+      {
+       "artist": "8-Bit Arcade",
+       "title": "Blinding Lights (8-Bit The Weeknd Emulation)",
+       "album": "By Request, Vol. 114"
+      },
+      {
+       "artist": "Fredy'Sam",
+       "title": "Blinding lights The weeknd piano",
+       "album": "Piano Music"
+      },
+      {
+       "artist": "Tetrismouth",
+       "title": "The Weeknd -Blinding Lights-outlaw country",
+       "album": "The Weeknd -Blinding Lights-outlaw country"
+      },
+      {
+       "artist": "Crazy Metal",
+       "title": "Blinding Lights: The Weeknd Glam metal cover",
+       "album": "Metal songs No. 1"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "The Weeknd",
+       "name": "Blinding Lights"
+      },
+      {
+       "artist": "Pancadão GD Som",
+       "name": "Seleção 26"
+      }
+     ],
+     "artists": [
+      "The Weeknd"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s31",
+     "query": "Queen Bohemian Rhapsody",
+     "songs": [
+      {
+       "artist": "Queen",
+       "title": "Bohemian Rhapsody",
+       "album": "A Night At The Opera"
+      },
+      {
+       "artist": "Queen",
+       "title": "Bohemian Rhapsody (Live At Wembley Stadium / July 1986)",
+       "album": "Live at Wembley Stadium"
+      },
+      {
+       "artist": "Queen",
+       "title": "Bohemian Rhapsody (Reprise / Live At The Hammersmith Odeon, London / 1975)",
+       "album": "A Night At The Odeon"
+      },
+      {
+       "artist": "Astiyan",
+       "title": "Queen Bohemian Rhapsody",
+       "album": "Acoustic Afterglow"
+      },
+      {
+       "artist": "Pulutan Music",
+       "title": "Queen Bohemian Rhapsody",
+       "album": "Queen Bohemian Rhapsody"
+      },
+      {
+       "artist": "Queen Machine",
+       "title": "Bohemian Rhapsody (Live)",
+       "album": "Smukfest 2018 (live)"
+      },
+      {
+       "artist": "Queen",
+       "title": "Bohemian Rhapsody / Radio Ga Ga (Live at Wembley Stadium, 13th July 1985)",
+       "album": "Queen at Live Aid (Live at Wembley Stadium, 13th July 1985)"
+      },
+      {
+       "artist": "Queen",
+       "title": "Bohemian Rhapsody (Operatic Section / 2011 A Cappella Mix)",
+       "album": "A Night At The Opera (Deluxe Edition)"
+      },
+      {
+       "artist": "Pulutan Music",
+       "title": "Queen Bohemian Rhapsody -inst",
+       "album": "Queen Bohemian Rhapsody -inst"
+      },
+      {
+       "artist": "Original Cast Ensemble of Treasure Island - The Musical",
+       "title": "Bohemian Rhapsody (From \"Queen at the Opera\")",
+       "album": "Queen at the Opera"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Queen",
+       "name": "Bohemian Rhapsody (The Original Soundtrack)"
+      },
+      {
+       "artist": "Queen",
+       "name": "A Night At The Opera (Deluxe Edition)"
+      },
+      {
+       "artist": "Queen",
+       "name": "Live at Wembley Stadium"
+      },
+      {
+       "artist": "Queen",
+       "name": "Queen Budapest"
+      },
+      {
+       "artist": "Queen",
+       "name": "Greatest Hits"
+      },
+      {
+       "artist": "Queen",
+       "name": "On Fire: Live At The Bowl"
+      },
+      {
+       "artist": "Queen",
+       "name": "Queen Rock Montreal"
+      },
+      {
+       "artist": "Queen",
+       "name": "A Night At The Odeon"
+      },
+      {
+       "artist": "Glee Cast",
+       "name": "Glee Throwbacks"
+      }
+     ],
+     "artists": [
+      "Queen",
+      "Freddie Mercury",
+      "The Muppets",
+      "Bohemian Rhapsody"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s32",
+     "query": "MACAN Запах духов",
+     "songs": [
+      {
+       "artist": "Macan",
+       "title": "Запах духов",
+       "album": "I AM 2"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Macan",
+       "name": "I AM 2"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s33",
+     "query": "Icegergert Не виновен",
+     "songs": [
+      {
+       "artist": "Icegergert",
+       "title": "Не виновен",
+       "album": "AMEN"
+      },
+      {
+       "artist": "Skilluuu",
+       "title": "Не виновен//привет милый, что с твоим голосом?/slowed+reverb",
+       "album": "Не виновен//привет милый, что с твоим голосом?/slowed+reverb"
+      },
+      {
+       "artist": "STAKILLAZ",
+       "title": "я не счастлив - Super Slowed Remix",
+       "album": "я не счастлив (Remix)"
+      },
+      {
+       "artist": "STAKILLAZ",
+       "title": "я не счастлив - Slowed",
+       "album": "я не счастлив"
+      },
+      {
+       "artist": "Jah Khalib",
+       "title": "Szhigaja Dotla",
+       "album": "Vse CHto My Ljubim"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Icegergert",
+       "name": "AMEN"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s34",
+     "query": "Stray Kids Irreplaceable",
+     "songs": [
+      {
+       "artist": "Stray Kids",
+       "title": "Irreplaceable",
+       "album": "SKZ-REPLAY 2026 Pt.2"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "Stray Kids",
+       "album": "ATE"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "MANIAC",
+       "album": "ODDINARY"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "SUIATSU",
+       "album": "SUIATSU"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "Red Lights (Bang Chan, Hyunjin)",
+       "album": "NOEASY"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "This & That",
+       "album": "THIS & THAT"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "LALALALA",
+       "album": "ROCK-STAR"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "Hall of Fame",
+       "album": "5-STAR"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "RUN IT",
+       "album": "RUN IT"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "Hold my hand (HAN)",
+       "album": "HOP"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Stray Kids",
+       "name": "SKZ-REPLAY 2026 Pt.2"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "THIS & THAT"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "KARMA"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "ATE"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "HOP"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "NOEASY"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "ROCK-STAR"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "SKZ-REPLAY"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "ODDINARY"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "5-STAR"
+      }
+     ],
+     "artists": [
+      "Stray Kids",
+      "HAN",
+      "SEUNGMIN",
+      "I.N",
+      "Felix",
+      "Felix of Stray Kids"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s35",
+     "query": "MACAN I AM 2",
+     "songs": [
+      {
+       "artist": "Macan",
+       "title": "I AM 2 (Intro)",
+       "album": "I AM 2"
+      },
+      {
+       "artist": "Macan",
+       "title": "I AM",
+       "album": "I AM"
+      },
+      {
+       "artist": "Lizzo",
+       "title": "2 Be Loved (Am I Ready)",
+       "album": "Special"
+      },
+      {
+       "artist": "Macan",
+       "title": "5 AM in Rostov",
+       "album": "BRATLAND"
+      },
+      {
+       "artist": "Josh Gad",
+       "title": "When I Am Older",
+       "album": "Frozen 2 (Original Motion Picture Soundtrack/Deluxe Edition)"
+      },
+      {
+       "artist": "2NE1",
+       "title": "I AM THE BEST",
+       "album": "WELCOME BACK"
+      },
+      {
+       "artist": "The Neighbourhood",
+       "title": "Baby Came Home 2 / Valentines",
+       "album": "Wiped Out!"
+      },
+      {
+       "artist": "2 Chainz",
+       "title": "I'm Different",
+       "album": "Based On A T.R.U. Story (Deluxe)"
+      },
+      {
+       "artist": "Dance 2 Trance",
+       "title": "Power Of American Natives (Radio Cut)",
+       "album": "90's Eurodance - 20 Eurodance Essentials"
+      },
+      {
+       "artist": "Dance 2 Trance",
+       "title": "Power of American Natives (Airplay Edit)",
+       "album": "Power of American Natives"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Macan",
+       "name": "I AM 2"
+      },
+      {
+       "artist": "Macan",
+       "name": "I AM"
+      },
+      {
+       "artist": "Amado Edilson",
+       "name": "O Melhor da Vaquejada, Vol. 2"
+      },
+      {
+       "artist": "Adriano Celentano",
+       "name": "I Miei Americani Tre Puntini 2 (Remastered 2012)"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s36",
+     "query": "Lady Gaga Abracadabra",
+     "songs": [
+      {
+       "artist": "Lady Gaga",
+       "title": "Abracadabra",
+       "album": "Abracadabra"
+      },
+      {
+       "artist": "Lady Gaga",
+       "title": "Abracadabra (Gesaffelstein Remix)",
+       "album": "Abracadabra (Gesaffelstein Remix)"
+      },
+      {
+       "artist": "Doctor Cocks",
+       "title": "Avada Kedavra (Abracadabra Lady Gaga Parody)",
+       "album": "Avada Kedavra (Abracadabra Lady Gaga Parody)"
+      },
+      {
+       "artist": "Mat Ryxx",
+       "title": "A Bro’ Palabra — Parody of Abracadabra by Lady Gaga",
+       "album": "Mat's Way (and No One Liked It)"
+      },
+      {
+       "artist": "Lady Gaga",
+       "title": "Paparazzi",
+       "album": "The Fame Monster (International Deluxe)"
+      },
+      {
+       "artist": "Lady Gaga",
+       "title": "Shallow",
+       "album": "A Star Is Born Soundtrack"
+      },
+      {
+       "artist": "Lady Gaga",
+       "title": "Telephone",
+       "album": "The Fame Monster (International Deluxe)"
+      },
+      {
+       "artist": "Lady Gaga",
+       "title": "Die With A Smile",
+       "album": "Die With A Smile"
+      },
+      {
+       "artist": "Lady Gaga",
+       "title": "Judas",
+       "album": "Born This Way (International Special Edition Version)"
+      },
+      {
+       "artist": "Lady Gaga",
+       "title": "Always Remember Us This Way",
+       "album": "A Star Is Born Soundtrack"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Lady Gaga",
+       "name": "A Star Is Born Soundtrack"
+      }
+     ],
+     "artists": [
+      "Lady Gaga"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s37",
+     "query": "Shortparis Страшно",
+     "songs": [
+      {
+       "artist": "Shortparis",
+       "title": "Страшно",
+       "album": "Страшно"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s38",
+     "query": "Буерак Страсть к курению",
+     "songs": [
+      {
+       "artist": "Буерак",
+       "title": "Страсть к курению",
+       "album": "Страсть к курению"
+      },
+      {
+       "artist": "Буерак",
+       "title": "Страсть к курению (Slowed + Reverb)",
+       "album": "Slowed + Reverb / Speed Up"
+      },
+      {
+       "artist": "Буерак",
+       "title": "Страсть к курению (Speed Up)",
+       "album": "Slowed + Reverb / Speed Up"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s39",
+     "query": "Хадн дадн Белорусская",
+     "songs": [
+      {
+       "artist": "Хадн дадн",
+       "title": "Белорусская",
+       "album": "Ностальгия"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s40",
+     "query": "ssshhhiiittt! Танцы",
+     "songs": [
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "Танцы",
+       "album": "Последнее лето (Часть 2)"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s41",
+     "query": "Hallelujah",
+     "songs": [
+      {
+       "artist": "Pentatonix",
+       "title": "Hallelujah",
+       "album": "Hallelujah"
+      },
+      {
+       "artist": "Lindsey Stirling",
+       "title": "Hallelujah",
+       "album": "Hallelujah"
+      },
+      {
+       "artist": "Alexandra Burke",
+       "title": "Hallelujah",
+       "album": "Overcome"
+      },
+      {
+       "artist": "Leonard Cohen",
+       "title": "Hallelujah",
+       "album": "The Essential Leonard Cohen"
+      },
+      {
+       "artist": "Ryan Bingham",
+       "title": "Hallelujah",
+       "album": "Junky Star"
+      },
+      {
+       "artist": "Jeff Buckley",
+       "title": "Hallelujah",
+       "album": "Grace"
+      },
+      {
+       "artist": "Rufus Wainwright",
+       "title": "Hallelujah",
+       "album": "Shrek (Music From The Original Motion Picture)"
+      },
+      {
+       "artist": "Nick Cave & The Bad Seeds",
+       "title": "Hallelujah (Remastered 2011)",
+       "album": "No More Shall We Part (Remastered 2011)"
+      },
+      {
+       "artist": "SAEZ",
+       "title": "Hallelujah",
+       "album": "Jours Etranges"
+      },
+      {
+       "artist": "Bon Jovi",
+       "title": "Hallelujah (Live)",
+       "album": "Lost Highway"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Igorrr",
+       "name": "Hallelujah"
+      },
+      {
+       "artist": "Leonard Cohen",
+       "name": "Hallelujah & Songs from His Albums"
+      },
+      {
+       "artist": "Axel Rudi Pell",
+       "name": "Hallelujah"
+      },
+      {
+       "artist": "Jeff Buckley",
+       "name": "Hallelujah"
+      }
+     ],
+     "artists": [
+      "Pentatonix",
+      "Leonard Cohen",
+      "hallelujah",
+      "Hallelujah",
+      "Hallelujah!",
+      "Jeff Buckley",
+      "Leona Lewis",
+      "Vianney",
+      "Gustavo Dudamel",
+      "Alexandra Burke"
+     ],
+     "recorded_rank": 4
+    },
+    {
+     "id": "s42",
+     "query": "Кукушка",
+     "songs": [
+      {
+       "artist": "Кино",
+       "title": "Кукушка",
+       "album": "Легенда"
+      },
+      {
+       "artist": "Жека",
+       "title": "Кукушка",
+       "album": "50 лучших песен (Greatest Hits)"
+      },
+      {
+       "artist": "Ольга Кормухина",
+       "title": "Кукушка",
+       "album": "Падаю в небо"
+      },
+      {
+       "artist": "Марина Царукян",
+       "title": "Кукушка",
+       "album": "Кукушка"
+      },
+      {
+       "artist": "Полина Гагарина",
+       "title": "Кукушка (Live)",
+       "album": "Шоу «Обезоружена» (Live)"
+      },
+      {
+       "artist": "Виктор Цой",
+       "title": "Кукушка",
+       "album": "Виктор Цой и Группа Кино. Полная Дискография"
+      },
+      {
+       "artist": "Кино",
+       "title": "Кукушка (Live)",
+       "album": "12_22"
+      },
+      {
+       "artist": "Евгений Григорьев - ЖЕКА",
+       "title": "Кукушка (live в Сибири)",
+       "album": "Live в СИБИРИ"
+      },
+      {
+       "artist": "СЛОТ",
+       "title": "Кукушка",
+       "album": "200 кВт"
+      },
+      {
+       "artist": "Каскад",
+       "title": "Кукушка (Live)",
+       "album": "Концерт в Баграме (Live)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Пилот",
+       "name": "Кукушка"
+      },
+      {
+       "artist": "Марина Хлебникова",
+       "name": "Кукушка. Военные песни"
+      },
+      {
+       "artist": "Игорь Слуцкий",
+       "name": "Кукушки"
+      }
+     ],
+     "artists": [
+      "Кукушка",
+      "Маша Кукушкина",
+      "Василиса Кукояка",
+      "Куколка",
+      "Полетевшая кукушка",
+      "Часовая кукушка",
+      "Звук часов кукушка"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s43",
+     "query": "Yesterday",
+     "songs": [
+      {
+       "artist": "The Beatles",
+       "title": "Yesterday (Remastered 2009)",
+       "album": "Help! (Remastered 2009)"
+      },
+      {
+       "artist": "Frank Sinatra",
+       "title": "Yesterday",
+       "album": "My Way (Expanded Edition)"
+      },
+      {
+       "artist": "Hamza",
+       "title": "YESTERDAY",
+       "album": "MANIA"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Yesterday",
+       "album": "Evolve"
+      },
+      {
+       "artist": "Pi Ano",
+       "title": "Yesterday",
+       "album": "Klavier - Die 40 schönsten Klavier Lieder"
+      },
+      {
+       "artist": "Wes Montgomery",
+       "title": "Yesterday",
+       "album": "Road Song"
+      },
+      {
+       "artist": "Jay Park",
+       "title": "Yesterday",
+       "album": "Yesterday"
+      },
+      {
+       "artist": "Daniel Leggs",
+       "title": "Yesterday",
+       "album": "Yesterday"
+      },
+      {
+       "artist": "Shirley Horn",
+       "title": "Yesterday",
+       "album": "May The Music Never End"
+      },
+      {
+       "artist": "Bossa Bros",
+       "title": "Yesterday",
+       "album": "Yesterday"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Loyle Carner",
+       "name": "Yesterday's Gone"
+      },
+      {
+       "artist": "Kenny Loggins",
+       "name": "Yesterday, Today, Tomorrow - The Greatest Hits Of Kenny Loggins"
+      },
+      {
+       "artist": "Tyler Shaw",
+       "name": "Yesterday (Deluxe Expanded)"
+      },
+      {
+       "artist": "Worldtraveller",
+       "name": "Yesterday"
+      },
+      {
+       "artist": "Imaginary Future",
+       "name": "Yesterday"
+      }
+     ],
+     "artists": [
+      "The Beatles",
+      "Yesterday & Tomorrow",
+      "Yesterday",
+      "Y&T",
+      "Lil Happy Lil Sad",
+      "guardin",
+      "yesterdayboy",
+      "Lorn",
+      "Yesterdayneverhappened",
+      "ṣoftheart"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s44",
+     "query": "Nirvana The Man Who Sold the World unplugged",
+     "songs": [
+      {
+       "artist": "Nirvana",
+       "title": "The Man Who Sold The World (Live)",
+       "album": "MTV Unplugged In New York"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "The Man Who Sold The World (Rehearsal)",
+       "album": "MTV Unplugged In New York (25th Anniversary)"
+      },
+      {
+       "artist": "David Bowie",
+       "title": "The Man Who Sold the World (2015 Remaster)",
+       "album": "The Man Who Sold the World (2015 Remaster)"
+      },
+      {
+       "artist": "David Bowie",
+       "title": "The Man Who Sold The World (ChangesNowBowie Version)",
+       "album": "ChangesNowBowie"
+      },
+      {
+       "artist": "E M E L",
+       "title": "The Man Who Sold The World",
+       "album": "Holm/The Man Who Sold The World"
+      },
+      {
+       "artist": "Midge Ure",
+       "title": "The Man Who Sold the World (2010 Remaster)",
+       "album": "If I Was"
+      },
+      {
+       "artist": "Sílvia Pérez Cruz",
+       "title": "The Man Who Sold The World",
+       "album": "Granada"
+      },
+      {
+       "artist": "Baila Nova",
+       "title": "The Man Who Sold The World",
+       "album": "NOVA Pop"
+      },
+      {
+       "artist": "David Bowie",
+       "title": "The Man Who Sold The World (2020 Mix)",
+       "album": "Metrobolist (aka The Man Who Sold The World) (2020 Mix)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "David Bowie",
+       "name": "The Man Who Sold the World (2015 Remaster)"
+      },
+      {
+       "artist": "David Bowie",
+       "name": "Metrobolist (aka The Man Who Sold The World) (2020 Mix)"
+      },
+      {
+       "artist": "Nirvana",
+       "name": "MTV Unplugged In New York (25th Anniversary)"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s45",
+     "query": "Lana Del Rey Summertime Sadness Cedric Gervais remix",
+     "songs": [
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime Sadness (Lana Del Rey Vs. Cedric Gervais) (Cedric Gervais Remix)",
+       "album": "Summertime Sadness (Lana Del Rey Vs. Cedric Gervais) (Cedric Gervais Remix)"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime Sadness [Lana Del Rey vs. Cedric Gervais] (Cedric Gervais Extended Remix)",
+       "album": "Pride Party Playlist 2023"
+      },
+      {
+       "artist": "2013 Ringtone Legends",
+       "title": "Summertime Sadness (remix) - Ringtone Tribute to Lana Del Rey and Cedric Gervais",
+       "album": "Summertime Sadness (remix) - Ringtone Tribute to Lana Del Rey and Cedric Gervais"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime (Imanbek Remix)",
+       "album": "Summertime Sadness (Imanbek Remix)"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s46",
+     "query": "Imagine Dragons Believer Kaskade remix",
+     "songs": [
+      {
+       "artist": "Imagine Dragons",
+       "title": "Believer (Kaskade Remix)",
+       "album": "Believer (Kaskade Remix)"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Believer",
+       "album": "Evolve"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Believer (Live/Acoustic)",
+       "album": "Live At AllSaints Studios"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Believer (Live in Vegas)",
+       "album": "Imagine Dragons Live in Vegas"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Shots (Broiler Remix)",
+       "album": "Shots EP"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Whatever It Takes (Miss Congeniality Remix)",
+       "album": "Whatever It Takes (Miss Congeniality Remix)"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Shots (Broiler Extended Club Remix)",
+       "album": "Shots EP"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Bones",
+       "album": "Bones"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Bad Liar – Stripped",
+       "album": "Bad Liar – Stripped"
+      },
+      {
+       "artist": "Kygo",
+       "title": "Stars Will Align (Zerb Remix)",
+       "album": "Stars Will Align (Zerb Remix)"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s47",
+     "query": "Eagles Hotel California live",
+     "songs": [
+      {
+       "artist": "Eagles",
+       "title": "Hotel California (live)",
+       "album": "Live in Los Angeles 1980"
+      },
+      {
+       "artist": "Eagles",
+       "title": "Hotel California (2013 Remaster)",
+       "album": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "40 Fingers",
+       "title": "Hotel California (Live)",
+       "album": "Guitar Rhapsody (Live)"
+      },
+      {
+       "artist": "The Illegal Eagles",
+       "title": "Hotel California",
+       "album": "Live & Symphonic"
+      },
+      {
+       "artist": "The Album Show",
+       "title": "Hotel California (Live)",
+       "album": "Eagles - Up Close (Live at Avoca Beach Theatre)"
+      },
+      {
+       "artist": "Various Musique",
+       "title": "Hotel California (Originally By Eagles)",
+       "album": "I Live For The 1970's Vol. 2"
+      },
+      {
+       "artist": "Guns N' Roses",
+       "title": "Hotel California / Only Women Bleed / Knockin' On Heaven's Door (Live In Las Vegas, Thomas & Mack Center - January 25, 1992)",
+       "album": "Use Your Illusion (Super Deluxe)"
+      },
+      {
+       "artist": "kalle kalima",
+       "title": "Hotel California",
+       "album": "Flying Like Eagles"
+      },
+      {
+       "artist": "Eagles",
+       "title": "Witchy Woman (Live at The Forum, Los Angeles, CA, 10/20-22/1976)",
+       "album": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "Eagles",
+       "title": "Already Gone (Live at The Forum, Los Angeles, CA, 10/20-22/1976)",
+       "album": "Hotel California (40th Anniversary Expanded Edition)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Eagles",
+       "name": "Hell Freezes Over (Remaster 2018)"
+      },
+      {
+       "artist": "Eagles",
+       "name": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "Eagles",
+       "name": "Live From The Forum MMXVIII"
+      },
+      {
+       "artist": "Eagles",
+       "name": "Eagles Live"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    }
+   ]
+  },
+  {
+   "run": "lastfm-2026-12-21-paced-retry",
+   "queries": [
+    {
+     "id": "s01",
+     "query": "Кино Группа крови",
+     "songs": [
+      {
+       "artist": "Кино",
+       "title": "Группа крови",
+       "album": "Последний герой"
+      },
+      {
+       "artist": "01",
+       "title": "Кино - Группа крови",
+       "album": "Кино - Группа крови"
+      },
+      {
+       "artist": "Группа КИНО",
+       "title": "Группа крови",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "Виктор Цой и группа Кино Группа крови",
+       "title": "Группа крови",
+       "album": "Виктор Цой и Группа Кино. Полная Дискография"
+      },
+      {
+       "artist": "Виктор Цой и группа \"Кино\"(Группа Крови, 1988)",
+       "title": "Группа Крови",
+       "album": "Виктор Цой и Группа Кино. Полная Дискография"
+      },
+      {
+       "artist": "Kino",
+       "title": "Gruppa Krovi (Blood Type) / Кино - Группа Крови",
+       "album": "Gruppa Krovi (Blood Type) / Кино - Группа Крови"
+      },
+      {
+       "artist": "КИНО",
+       "title": "Группа крови - www.K4Tsis.tk",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "КИНО (Группа Крови 1988)",
+       "title": "Дальше действовать будем мы",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "01",
+       "title": "КИНО - Группа крови - www.K4Tsis.tk",
+       "album": "КИНО - Группа крови - www.K4Tsis.tk"
+      },
+      {
+       "artist": "07",
+       "title": "КИНО - Группа крови - www.K4Tsis.tk",
+       "album": "КИНО - Группа крови - www.K4Tsis.tk"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Кино",
+       "name": "Группа крови"
+      },
+      {
+       "artist": "Кино",
+       "name": "Последний герой"
+      },
+      {
+       "artist": "Кино",
+       "name": "Легенда"
+      },
+      {
+       "artist": "Кино Фильм",
+       "name": "Группа крови"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s02",
+     "query": "Земфира Хочешь",
+     "songs": [
+      {
+       "artist": "Земфира",
+       "title": "Хочешь?",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира \"Хочешь? \"",
+       "title": "Хочешь",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "хочешь сладких апельсинов",
+       "album": "хочешь сладких апельсинов"
+      },
+      {
+       "artist": "Город 312 & Земфира",
+       "title": "Хочешь, останусь?",
+       "album": "Хочешь, останусь?"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Хочешь live",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "KYD3AN",
+       "title": "Земфира - Хочешь (hardstyle Remix By Kyd3an)",
+       "album": "Земфира - Хочешь (hardstyle Remix By Kyd3an)"
+      },
+      {
+       "artist": "Zемфира",
+       "title": "12 Земфира _ Хочешь",
+       "album": "12 Земфира _ Хочешь"
+      },
+      {
+       "artist": "Земфира",
+       "title": "12 Земфира _ Хочешь",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Zемфира",
+       "title": "Хочешь",
+       "album": "Хочешь"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Хочеш",
+       "album": "Хочеш"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Земфира",
+       "name": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s03",
+     "query": "Сплин Выхода нет",
+     "songs": [
+      {
+       "artist": "Сплин",
+       "title": "Выхода нет",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин Выхода нет",
+       "title": "www.ruminus.ru",
+       "album": "www.ruminus.ru"
+      },
+      {
+       "artist": "Сплин - выхода нет",
+       "title": "Без названия",
+       "album": "Без названия"
+      },
+      {
+       "artist": "Сплин Выхода нет",
+       "title": "www.minus.likelinks.info",
+       "album": "www.minus.likelinks.info"
+      },
+      {
+       "artist": "8. Сплин",
+       "title": "Выхода нет",
+       "album": "Выхода нет"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Выхода нет,скоро рассвет",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Splin",
+       "title": "Vyhoda Net / Сплин - Выхода Нет",
+       "album": "Vyhoda Net / Сплин - Выхода Нет"
+      },
+      {
+       "artist": "Сплин",
+       "title": "131 Сплин - Выхода нет",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "dafdaf",
+       "title": "Сплин - Выхода нет( agibalkin) Cover",
+       "album": "Сплин - Выхода нет( agibalkin) Cover"
+      },
+      {
+       "artist": "Splean",
+       "title": "Выхода нет",
+       "album": "Выхода нет"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Сплин",
+       "name": "Гранатовый альбом"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s04",
+     "query": "Король и Шут Кукла колдуна",
+     "songs": [
+      {
+       "artist": "Король и шут",
+       "title": "Кукла колдуна",
+       "album": "Акустический альбом"
+      },
+      {
+       "artist": "Лекс Лютер",
+       "title": "«Король и Шут» - «Кукла Колдуна» HD",
+       "album": "«Король и Шут» - «Кукла Колдуна» HD"
+      },
+      {
+       "artist": "Сергей Сухачев",
+       "title": "КОРОЛЬ И ШУТ — КУКЛА КОЛДУНА ✭ ХИТЫ РУССКОГО РОКА ✭ LYRIC VIDEO",
+       "album": "КОРОЛЬ И ШУТ — КУКЛА КОЛДУНА ✭ ХИТЫ РУССКОГО РОКА ✭ LYRIC VIDEO"
+      },
+      {
+       "artist": "КиШ - Король и Шут - Кукла колдуна (Live Нашествие 2006)",
+       "title": "Без названия",
+       "album": "Без названия"
+      },
+      {
+       "artist": "Король и шут",
+       "title": "Возвращение колдуна",
+       "album": "Как в старой сказке"
+      },
+      {
+       "artist": "Король и шут",
+       "title": "Сапоги Колдуна",
+       "album": "Страшные сказки"
+      },
+      {
+       "artist": "Король и шут",
+       "title": "Король и Шут",
+       "album": "Будь как дома, Путник..."
+      },
+      {
+       "artist": "Король и шут",
+       "title": "Лесник",
+       "album": "Будь как дома, Путник..."
+      },
+      {
+       "artist": "Король и шут",
+       "title": "Дурак и молния",
+       "album": "Камнем по голове"
+      },
+      {
+       "artist": "Король и шут",
+       "title": "Марионетки",
+       "album": "Продавец кошмаров"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Король и Шут",
+       "name": "Акустический альбом"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Будь как дома, Путник..."
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Бунт на корабле"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Продавец кошмаров"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Как в старой сказке"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Камнем по голове"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Жаль, нет ружья"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "Театръ демона"
+      },
+      {
+       "artist": "Король и Шут",
+       "name": "TODD. Акт 2. На краю"
+      }
+     ],
+     "artists": [
+      "Король и Шут"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s05",
+     "query": "Монеточка Каждый раз",
+     "songs": [
+      {
+       "artist": "Монеточка",
+       "title": "Каждый раз",
+       "album": "Раскраски для взрослых"
+      },
+      {
+       "artist": "Вечерний Ургант. Монеточка",
+       "title": "«Каждый раз» (28.05.2018)",
+       "album": "«Каждый раз» (28.05.2018)"
+      },
+      {
+       "artist": "Монеточка",
+       "title": "Каждый раз / Unofficial",
+       "album": "Раскраски для взрослых"
+      },
+      {
+       "artist": "prod. by wainex!",
+       "title": "монеточка - каждый раз [hardstyle remix]",
+       "album": "монеточка - каждый раз [hardstyle remix]"
+      },
+      {
+       "artist": "Во всех клубах",
+       "title": "Монеточка Каждый Раз ( KVNLN Remix)",
+       "album": "Монеточка Каждый Раз ( KVNLN Remix)"
+      },
+      {
+       "artist": "8ONWESX",
+       "title": "Монеточка - каждый раз [HARDSTYLE REMIX]",
+       "album": "Монеточка - каждый раз [HARDSTYLE REMIX]"
+      },
+      {
+       "artist": "𝚜𝚙𝚎𝚎𝚍𝚞𝚙𝚜☘︎",
+       "title": "Монеточка- каждый раз (speed up ∆•∆)",
+       "album": "Монеточка- каждый раз (speed up ∆•∆)"
+      },
+      {
+       "artist": "BOGEMA SadBoy",
+       "title": "Монеточка-Каждый раз (TikTok-version) and (speed-up)",
+       "album": "Монеточка-Каждый раз (TikTok-version) and (speed-up)"
+      },
+      {
+       "artist": "Джокер Собак",
+       "title": "Интегралы (муз. Монеточка - Каждый раз)",
+       "album": "Интегралы (муз. Монеточка - Каждый раз)"
+      },
+      {
+       "artist": "MONETOCHKA",
+       "title": "Каждый раз",
+       "album": "Каждый раз"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Молодёжьвыбираеткосмос",
+       "name": "каждый раз, как последний"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s06",
+     "query": "Что такое осень",
+     "songs": [
+      {
+       "artist": "ДДТ",
+       "title": "Что такое осень",
+       "album": "Просвистела"
+      },
+      {
+       "artist": "DDT",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "Юрий Шевчук",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "Revenko Band",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "07",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "Юрий Шевчук и группа ДДТ",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "05",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "Юрий Шевчук Ддт",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "Александра Кузнецова & Евгения Скачкова",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      },
+      {
+       "artist": "Три кота",
+       "title": "Что такое осень",
+       "album": "Что такое осень"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Юрий Шевчук",
+       "name": "Сборник песен №1 (Remastering 2025)"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s07",
+     "query": "Владивосток 2000",
+     "songs": [
+      {
+       "artist": "Мумий Тролль",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Mumiy Troll",
+       "title": "Владивосток 2000",
+       "album": "Mumiy Troll - The Best"
+      },
+      {
+       "artist": "Мумий Троль",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Мумитроль",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Муммий Тролль",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Муммий Троль",
+       "title": "Владивосток-2000",
+       "album": "Владивосток-2000"
+      },
+      {
+       "artist": "MT",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Биопсихоз",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Rock Privet",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      },
+      {
+       "artist": "Роман Бестселлер",
+       "title": "Владивосток 2000",
+       "album": "Владивосток 2000"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Mumiy Troll",
+       "name": "Морская"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s08",
+     "query": "Мой рок-н-ролл",
+     "songs": [
+      {
+       "artist": "Би-2",
+       "title": "Мой Рок-н-ролл",
+       "album": "Мяу кисс ми"
+      },
+      {
+       "artist": "Би-2 и Чичерина",
+       "title": "Мой рок-н-ролл",
+       "album": "Мой рок-н-ролл"
+      },
+      {
+       "artist": "Louna",
+       "title": "Мой Рок-н-ролл",
+       "album": "Сделай громче!"
+      },
+      {
+       "artist": "Bi-2",
+       "title": "Мой рок-н-ролл",
+       "album": "Мой рок-н-ролл"
+      },
+      {
+       "artist": "Сергей Воронов",
+       "title": "Мой рок-н-ролл",
+       "album": "Мой рок-н-ролл"
+      },
+      {
+       "artist": "БИ-2 и Юлия Чичерина",
+       "title": "Мой рок-н-ролл",
+       "album": "Мой рок-н-ролл"
+      },
+      {
+       "artist": "Reznikov",
+       "title": "Мой Рок-н-Ролл",
+       "album": "Мой Рок-н-Ролл"
+      },
+      {
+       "artist": "Би-2 и Чечерина",
+       "title": "Мой рок-н-ролл",
+       "album": "Мой рок-н-ролл"
+      },
+      {
+       "artist": "saypink!",
+       "title": "Мой рок-н-ролл",
+       "album": "Сумерки. Сага. Попса"
+      },
+      {
+       "artist": "Bumble Beezy",
+       "title": "Мой рок-н-ролл",
+       "album": "Мой рок-н-ролл"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Mod Dudes",
+       "name": "Мой рок-н-ролл"
+      },
+      {
+       "artist": "Ardi",
+       "name": "Мой рок-н-ролл"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s09",
+     "query": "Седая ночь",
+     "songs": [
+      {
+       "artist": "Ласковый Май",
+       "title": "Седая Ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Юрий Шатунов",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Wilow",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Юра Шатунов",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Ivan Valeev",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Alem",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "БумеR",
+       "title": "Седая Ночь",
+       "album": "Когда уходят друзья (Пятый альбом)"
+      },
+      {
+       "artist": "Yuri Shatunov",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "Шатунов Юрий",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      },
+      {
+       "artist": "bumer",
+       "title": "Седая ночь",
+       "album": "Седая ночь"
+      }
+     ],
+     "albums": [],
+     "artists": [
+      "Серая дочь"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s10",
+     "query": "Земфира",
+     "songs": [
+      {
+       "artist": "Земфира",
+       "title": "Земфира",
+       "album": "земфира"
+      },
+      {
+       "artist": "Zемфира",
+       "title": "Земфира",
+       "album": "Земфира"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Искала",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Хочешь?",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Ариведерчи",
+       "album": "земфира"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Ромашки",
+       "album": "земфира"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Прогулка",
+       "album": "Вендетта"
+      },
+      {
+       "artist": "Земфира",
+       "title": "П.М.М.Л.",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Снег",
+       "album": "земфира"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Почему",
+       "album": "земфира"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Земфира",
+       "name": "земфира"
+      },
+      {
+       "artist": "Земфира",
+       "name": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "name": "четырнадцать недель тишины"
+      },
+      {
+       "artist": "Земфира",
+       "name": "СПАСИБО"
+      },
+      {
+       "artist": "Земфира",
+       "name": "Вендетта"
+      },
+      {
+       "artist": "Земфира",
+       "name": "бордерлайн (deluxe edition)"
+      },
+      {
+       "artist": "Земфира",
+       "name": "Z-SIDES"
+      },
+      {
+       "artist": "Земфира",
+       "name": "Ах"
+      },
+      {
+       "artist": "Земфира",
+       "name": "ЖИТЬ В ТВОЕЙ ГОЛОВЕ"
+      }
+     ],
+     "artists": [
+      "Земфира",
+      "Сплин",
+      "Би-2",
+      "Кино",
+      "Mumiy Troll",
+      "Приключения Электроников",
+      "Агата Кристи",
+      "КняZz",
+      "Flëur",
+      "Наутилус Помпилиус"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s11",
+     "query": "Молчат Дома",
+     "songs": [
+      {
+       "artist": "NEGAGARIN",
+       "title": "Молчат дома",
+       "album": "Молчат дома"
+      },
+      {
+       "artist": "LASKX3I",
+       "title": "Молчат дома",
+       "album": "Молчат дома"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "дома молчат",
+       "album": "дома молчат"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "Судно (Борис Рижий)",
+       "album": "Судно (Борис Рижий)"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "тоска",
+       "album": "тоска"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "клетка",
+       "album": "клетка"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "Танцевать",
+       "album": "Танцевать"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "на дне",
+       "album": "на дне"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "люди надоели",
+       "album": "люди надоели"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "волны",
+       "album": "волны"
+      }
+     ],
+     "albums": [],
+     "artists": [
+      "Молчат Дома",
+      "Molchat Doma",
+      "Ploho",
+      "Англия",
+      "Nurnberg",
+      "Буерак",
+      "Ploho & Молчат дома"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s12",
+     "query": "Скриптонит",
+     "songs": [
+      {
+       "artist": "Скриптонит",
+       "title": "Это любовь",
+       "album": "Дом с нормальными явлениями"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Положение",
+       "album": "Уроборос: Улица 36"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Танцуй сама",
+       "album": "Дом с нормальными явлениями"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Москва любит...",
+       "album": "2004"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Притон",
+       "album": "Дом с нормальными явлениями"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Животные",
+       "album": "Уроборос: Улица 36"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Цепи",
+       "album": "Праздник на улице 36"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Вечеринка",
+       "album": "Дом с нормальными явлениями"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Космос",
+       "album": "Romantic Collection"
+      },
+      {
+       "artist": "Скриптонит",
+       "title": "Ага, ну",
+       "album": "Праздник на улице 36"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Скриптонит",
+       "name": "Уроборос: Улица 36"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "Romantic Collection"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "2004"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "Дом с нормальными явлениями"
+      },
+      {
+       "artist": "104",
+       "name": "Не ври, не верю"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "Fantasy Mixtape, vol.1"
+      },
+      {
+       "artist": "Скриптонит",
+       "name": "Свистки и бумажки"
+      }
+     ],
+     "artists": [
+      "Скриптонит",
+      "Icegergert",
+      "Макс Корж",
+      "Pharaoh",
+      "Восточный округ",
+      "A-THIS 52",
+      "SQWOZ BAB",
+      "T-Fest",
+      "Gruppa Skryptonite",
+      "Big Baby Tape"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s13",
+     "query": "Radiohead",
+     "songs": [
+      {
+       "artist": "Radiohead",
+       "title": "Creep",
+       "album": "Pablo Honey"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "No Surprises",
+       "album": "No Surprises"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Karma Police",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Let Down",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "All I Need",
+       "album": "In Rainbows"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "High and Dry",
+       "album": "The Bends"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Fake Plastic Trees",
+       "album": "The Bends"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Paranoid Android",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Exit Music (for a Film)",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Jigsaw Falling Into Place",
+       "album": "In Rainbows"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Radiohead",
+       "name": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Pablo Honey"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "OK Computer OKNOTOK 1997 2017"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Kid A"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "In Rainbows"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "The Bends"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "No Surprises"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "TKOL RMX 1234567"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Hail to the Thief (Live Recordings 2003-2009)"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "I Might Be Wrong"
+      }
+     ],
+     "artists": [
+      "Radiohead",
+      "The Cranberries",
+      "Blur",
+      "Jeff Buckley",
+      "The Smashing Pumpkins",
+      "Thom Yorke",
+      "Radio Head",
+      "Robert Glasper",
+      "Radie Peat",
+      "Radio Radio"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s14",
+     "query": "kino gruppa krovi",
+     "songs": [
+      {
+       "artist": "Kino",
+       "title": "Gruppa krovi",
+       "album": "Gruppa krovi"
+      },
+      {
+       "artist": "Gruppa Kino",
+       "title": "Gruppa Krovi",
+       "album": "Gruppa Krovi"
+      },
+      {
+       "artist": "003_Kino",
+       "title": "Gruppa Krovi",
+       "album": "Gruppa Krovi"
+      },
+      {
+       "artist": "01 Gruppa Kino",
+       "title": "Gruppa krovi",
+       "album": "Gruppa krovi"
+      },
+      {
+       "artist": "Виктор Цой и Группа \"Кино\" ( Victor Tsoy I Gruppa \"Kino\" )",
+       "title": "Группа крови ( Gruppa Krovi )",
+       "album": "Группа крови ( Gruppa Krovi )"
+      },
+      {
+       "artist": "Kino",
+       "title": "Gruppa Krovi (Blood Type) / Кино - Группа Крови",
+       "album": "Gruppa Krovi (Blood Type) / Кино - Группа Крови"
+      },
+      {
+       "artist": "Kino",
+       "title": "Gruppa Krovi Группа крови (Remake)",
+       "album": "Gruppa Krovi Группа крови (Remake)"
+      },
+      {
+       "artist": "Kino",
+       "title": "Gruppa krovi na rukave (rmx)",
+       "album": "Gruppa krovi na rukave (rmx)"
+      },
+      {
+       "artist": "Кино",
+       "title": "Группа крови \\ KINO - GRUPPA KROVI",
+       "album": "Группа крови"
+      },
+      {
+       "artist": "Kino",
+       "title": "Gruppa Krovi traducida",
+       "album": "Gruppa Krovi traducida"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s15",
+     "query": "zemfira iskala",
+     "songs": [
+      {
+       "artist": "Zemfira",
+       "title": "Iskala",
+       "album": "Iskala"
+      },
+      {
+       "artist": "Iskala",
+       "title": "Zemfira",
+       "album": "Zemfira"
+      },
+      {
+       "artist": "Voriors",
+       "title": "Zemfira/Iskala",
+       "album": "Zemfira/Iskala"
+      },
+      {
+       "artist": "05 ZEMFIRA",
+       "title": "Iskala",
+       "album": "Iskala"
+      },
+      {
+       "artist": "Zemfira Ramzynowa",
+       "title": "Iskala",
+       "album": "Iskala"
+      },
+      {
+       "artist": "bra05 Zemfira",
+       "title": "Iskala",
+       "album": "Iskala"
+      },
+      {
+       "artist": "Земфира - Искала (Zemfira",
+       "title": "Iskala)",
+       "album": "Iskala)"
+      },
+      {
+       "artist": "Zемфира",
+       "title": "Искала (Zemfira - Iskala)",
+       "album": "Искала (Zemfira - Iskala)"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Искала (Zemfira - Iskala)",
+       "album": "Искала (Zemfira - Iskala)"
+      },
+      {
+       "artist": "Zemfira & Rammstein",
+       "title": "Ya Iskala Tebya",
+       "album": "Ya Iskala Tebya"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s16",
+     "query": "molchat doma sudno",
+     "songs": [
+      {
+       "artist": "Molchat Doma",
+       "title": "Sudno (Boris Ryzhy) - Live at Panorama",
+       "album": "Live at Panorama Hotel"
+      },
+      {
+       "artist": "Молчат дома (Molchat doma)",
+       "title": "Судно (Sudno)",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "sudno // slowed + reverb",
+       "album": "sudno // slowed + reverb"
+      },
+      {
+       "artist": "Da Gasper",
+       "title": "Molchat Doma - Sudno // slowed tiktok remix",
+       "album": "Molchat Doma - Sudno // slowed tiktok remix"
+      },
+      {
+       "artist": "matx",
+       "title": "molchat doma - sudno / slowed",
+       "album": "molchat doma - sudno / slowed"
+      },
+      {
+       "artist": "Astrophysics",
+       "title": "Molchat Doma - Sudno (Astrophysics Remix)",
+       "album": "Molchat Doma - Sudno (Astrophysics Remix)"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Тоска",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Клетка",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Танцевать",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "На дне",
+       "album": "Этажи"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Molchat Doma",
+       "name": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "Belaya Polosa"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "Monument"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "С крыш наших домов"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "Belaya Polosa Remixes"
+      },
+      {
+       "artist": "Molchat Doma",
+       "name": "Ty Zhe Ne Znaesh (The Bug Remix)"
+      }
+     ],
+     "artists": [
+      "Molchat Doma"
+     ],
+     "recorded_rank": 2
+    },
+    {
+     "id": "s17",
+     "query": "ddt chto takoe osen",
+     "songs": [
+      {
+       "artist": "DDT",
+       "title": "chto takoe osen'",
+       "album": "chto takoe osen'"
+      },
+      {
+       "artist": "001_DDT",
+       "title": "Chto Takoe Osen",
+       "album": "Chto Takoe Osen"
+      },
+      {
+       "artist": "005_DDT",
+       "title": "Chto takoe osen",
+       "album": "Chto takoe osen"
+      },
+      {
+       "artist": "007_DDT",
+       "title": "Chto takoe osen",
+       "album": "Chto takoe osen"
+      },
+      {
+       "artist": "DDT / ДДТ",
+       "title": "Chto takoe osen' / Что такое осень",
+       "album": "Chto takoe osen' / Что такое осень"
+      },
+      {
+       "artist": "ДДТ",
+       "title": "chto takoe osen",
+       "album": "chto takoe osen"
+      },
+      {
+       "artist": "Yuriy Shevchuk",
+       "title": "Chto takoe osen'",
+       "album": "Chto takoe osen'"
+      },
+      {
+       "artist": "VIA Akvareli",
+       "title": "Chto takoe osen",
+       "album": "Chto takoe osen"
+      },
+      {
+       "artist": "DDT",
+       "title": "Cho takoe osen",
+       "album": "Cho takoe osen"
+      },
+      {
+       "artist": "DDT",
+       "title": "CHto takoye osen'",
+       "album": "CHto takoye osen'"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s18",
+     "query": "земфира хочеш",
+     "songs": [
+      {
+       "artist": "Земфира",
+       "title": "Хочеш",
+       "album": "Хочеш"
+      },
+      {
+       "artist": "Zемфира",
+       "title": "Хочеш",
+       "album": "Хочеш"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Хочешь?",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "хочешь сладких апельсинов",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Город 312 & Земфира",
+       "title": "Хочешь, останусь?",
+       "album": "Хочешь, останусь?"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Хочешь live",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "04 Хочешь",
+       "album": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Хочешь (hardstyle remix by kyd3an)",
+       "album": "Хочешь (hardstyle remix by kyd3an)"
+      },
+      {
+       "artist": "Zемфира",
+       "title": "Хочешь",
+       "album": "Хочешь"
+      },
+      {
+       "artist": "земфіра",
+       "title": "Хочешь?",
+       "album": "Хочешь?"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Zemfira",
+       "name": "ПРОСТИ МЕНЯ МОЯ ЛЮБОВЬ"
+      },
+      {
+       "artist": "Zemfira",
+       "name": "земфира"
+      },
+      {
+       "artist": "Zemfira",
+       "name": "Маленький человек. Live"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 3
+    },
+    {
+     "id": "s19",
+     "query": "Наутилус Помпилус Прогулки по воде",
+     "songs": [
+      {
+       "artist": "Наутилус Помпилус",
+       "title": "Прогулки по воде",
+       "album": "Прогулки по воде"
+      },
+      {
+       "artist": "Наутилус Помпилус",
+       "title": "06_Прогулки по воде",
+       "album": "06_Прогулки по воде"
+      },
+      {
+       "artist": "Наутилус Помпилиус",
+       "title": "Прогулки по воде",
+       "album": "Эта музыка будет вечной. Nautilus Pompilius - 30 лет."
+      },
+      {
+       "artist": "Вячеслав Бутусов и Наутилус Помпилиус",
+       "title": "Прогулки по воде",
+       "album": "Прогулки по воде"
+      },
+      {
+       "artist": "Наутилус",
+       "title": "Прогулки по воде",
+       "album": "Эта музыка будет вечной. Nautilus Pompilius - 30 лет."
+      },
+      {
+       "artist": "Наутилус Пампилиус",
+       "title": "Прогулки по воде",
+       "album": "Прогулки по воде"
+      },
+      {
+       "artist": "Наутилус Пампилус",
+       "title": "Прогулки по воде",
+       "album": "Прогулки по воде"
+      },
+      {
+       "artist": "Наутилус Помпилус",
+       "title": "Гулять По Воде",
+       "album": "Гулять По Воде"
+      },
+      {
+       "artist": "Наутилус Помпилиус",
+       "title": "Прогулки По Воде (1989) - Чужая Земля",
+       "album": "Прогулки По Воде (1989) - Чужая Земля"
+      },
+      {
+       "artist": "Nautilus Pompilius",
+       "title": "Прогулки по Воде",
+       "album": "Прогулки по Воде"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Nautilus Pompilius",
+       "name": "Эта музыка будет вечной - Nautilus Pompilius - 30 лет"
+      },
+      {
+       "artist": "Nautilus Pompilius",
+       "name": "Серебряный век"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 3
+    },
+    {
+     "id": "s20",
+     "query": "Raidohead Creep",
+     "songs": [
+      {
+       "artist": "Radiohead",
+       "title": "Raidohead - Creep",
+       "album": "Raidohead - Creep"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Creep",
+       "album": "Pablo Honey"
+      },
+      {
+       "artist": "Radiohead Perform",
+       "title": "Creep",
+       "album": "Creep"
+      },
+      {
+       "artist": "Glee Cast",
+       "title": "Creep - Cover of Radiohead",
+       "album": "Glee: The Music, The Complete Season Four"
+      },
+      {
+       "artist": "Creep",
+       "title": "(Radiohead)",
+       "album": "(Radiohead)"
+      },
+      {
+       "artist": "Richard Cheese",
+       "title": "Creep (Originally by Radiohead)",
+       "album": "Creep (Originally by Radiohead)"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "Creep Acoustic",
+       "album": "Creep Acoustic"
+      },
+      {
+       "artist": "Creep",
+       "title": "Radiohead Cover",
+       "album": "Radiohead Cover"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "02 Creep",
+       "album": "02 Creep"
+      },
+      {
+       "artist": "Radiohead",
+       "title": "No Surprises",
+       "album": "No Surprises"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Radiohead",
+       "name": "Creep EP"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Creep"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "Hail to the Thief (Live Recordings 2003-2009)"
+      },
+      {
+       "artist": "Fake Plastic Creeps",
+       "name": "Instrumental Renditions Of Radiohead"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 2
+    },
+    {
+     "id": "s21",
+     "query": "rbyj uheggf rhjdb",
+     "songs": [],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": null
+    },
+    {
+     "id": "s22",
+     "query": "Звезда по имени",
+     "songs": [
+      {
+       "artist": "Кино",
+       "title": "Звезда по имени",
+       "album": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Kino",
+       "title": "Звезда по имени Солнце",
+       "album": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Кино",
+       "title": "Звезда по имени Солнце",
+       "album": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Виктор Цой, Игорь Вдовин",
+       "title": "Звезда по имени Солнце",
+       "album": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Виктор",
+       "title": "Звезда по имени Солнце",
+       "album": "Виктор Цой и Группа Кино. Полная Дискография"
+      },
+      {
+       "artist": "В. Цой, Кино",
+       "title": "Звезда по имени солнце",
+       "album": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Вячеслав Бутусов",
+       "title": "Звезда по имени Солнце",
+       "album": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Воздухоплавательный парк",
+       "title": "Звезда по имени солнце",
+       "album": "Мы вышли из кино (Трибьют Кино)"
+      },
+      {
+       "artist": "St1m",
+       "title": "Звезда по имени солнце",
+       "album": "Фотоальбом"
+      },
+      {
+       "artist": "Громыка",
+       "title": "Звезда по имени солнце (Серый лёд)",
+       "album": "Мы вышли из кино (Трибьют Кино)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Кино",
+       "name": "Звезда по имени Солнце"
+      },
+      {
+       "artist": "Доктор Ватсон",
+       "name": "Звезда по имени Ватсон"
+      },
+      {
+       "artist": "Кино",
+       "name": "Легенда"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 2
+    },
+    {
+     "id": "s23",
+     "query": "Скованные одной",
+     "songs": [
+      {
+       "artist": "Angelique",
+       "title": "Скованные (одной)",
+       "album": "Скованные (одной)"
+      },
+      {
+       "artist": "Nautilus Pompilius",
+       "title": "Скованные одной",
+       "album": "Скованные одной"
+      },
+      {
+       "artist": "Nautilus Pompilius",
+       "title": "Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      },
+      {
+       "artist": "Наутилус Помпилиус",
+       "title": "Скованные Одной Цепью",
+       "album": "Эта музыка будет вечной. Nautilus Pompilius - 30 лет."
+      },
+      {
+       "artist": "Машина времени",
+       "title": "Скованные одной цепью",
+       "album": "Машины Не Парковать"
+      },
+      {
+       "artist": "Ю-Питер",
+       "title": "Скованные одной цепью",
+       "album": "Нау Бум"
+      },
+      {
+       "artist": "Вячеслав Бутусов",
+       "title": "Скованные Одной Цепью",
+       "album": "Гудбай, Америка!"
+      },
+      {
+       "artist": "Nautilus Pompilus",
+       "title": "Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      },
+      {
+       "artist": "Mashina Vremeni",
+       "title": "Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      },
+      {
+       "artist": "Вячеслав Бутусов и Наутилус Помпилиус",
+       "title": "Скованные одной цепью",
+       "album": "Скованные одной цепью"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Ирина Алексеева",
+       "name": "Скованные одной цепью"
+      },
+      {
+       "artist": "Наутилус Помпилиус",
+       "name": "Эта музыка будет вечной. Nautilus Pompilius - 30 лет."
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 3
+    },
+    {
+     "id": "s24",
+     "query": "Smells like teen",
+     "songs": [
+      {
+       "artist": "Nirvana",
+       "title": "Smells Like Teen",
+       "album": "Nevermind (Remastered)"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "Smells Like Teen Spirit",
+       "album": "Nevermind (Remastered)"
+      },
+      {
+       "artist": "Tori Amos",
+       "title": "Smells Like Teen Spirit",
+       "album": "Little Earthquakes (Deluxe Edition)"
+      },
+      {
+       "artist": "Patti Smith",
+       "title": "Smells Like Teen Spirit - Radio Edit",
+       "album": "Outside Society"
+      },
+      {
+       "artist": "Malia J",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "Paul Anka",
+       "title": "Smells Like Teen Spirit",
+       "album": "Rock Swings"
+      },
+      {
+       "artist": "The Bad Plus",
+       "title": "Smells Like Teen Spirit",
+       "album": "These Are The Vistas"
+      },
+      {
+       "artist": "David Garrett",
+       "title": "Smells Like Teen Spirit",
+       "album": "Rock Symphonies"
+      },
+      {
+       "artist": "Naeleck",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      },
+      {
+       "artist": "Witchz",
+       "title": "Smells Like Teen Spirit",
+       "album": "Smells Like Teen Spirit"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Nirvana",
+       "name": "Smells Like Teen Spirit / In Bloom / On A Plain / Lithium / Breed"
+      }
+     ],
+     "artists": [
+      "Nirvana",
+      "Bynx",
+      "Teen Titans Go!"
+     ],
+     "recorded_rank": 2
+    },
+    {
+     "id": "s25",
+     "query": "Земфира Прости меня моя любовь",
+     "songs": [],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": null
+    },
+    {
+     "id": "s26",
+     "query": "Сплин Гранатовый альбом",
+     "songs": [
+      {
+       "artist": "Сплин — Гранатовый альбом",
+       "title": "Выхода нет",
+       "album": "Выхода нет"
+      },
+      {
+       "artist": "Сплин. Гранатовый альбом (1998)",
+       "title": "1.Весь этот бред",
+       "album": "1.Весь этот бред"
+      },
+      {
+       "artist": "Сплин - Гранатовый альбом",
+       "title": "Бог устал нас любить",
+       "album": "Бог устал нас любить"
+      },
+      {
+       "artist": "Сплин - Гранатовый альбом",
+       "title": "Джим",
+       "album": "Джим"
+      },
+      {
+       "artist": "Сплин (\"Гранатовый альбом\")",
+       "title": "Коктейли Третьей Мировой",
+       "album": "Гранатовый альбом"
+      },
+      {
+       "artist": "Сплин — Гранатовый альбом",
+       "title": "Орбит без сахара",
+       "album": "Орбит без сахара"
+      },
+      {
+       "artist": "Сплин - Гранатовый альбом",
+       "title": "Приходи",
+       "album": "Приходи"
+      },
+      {
+       "artist": "Сплин - Гранатовый альбом",
+       "title": "Свет горел всю ночь",
+       "album": "Свет горел всю ночь"
+      },
+      {
+       "artist": "Сплин - Гранатовый альбом",
+       "title": "Коктейли третьей мировой",
+       "album": "Коктейли третьей мировой"
+      },
+      {
+       "artist": "Сплин",
+       "title": "Гранатовый альбом (1998)",
+       "album": "Гранатовый альбом (1998)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Сплин",
+       "name": "Гранатовый альбом"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s27",
+     "query": "Radiohead OK Computer",
+     "songs": [
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "2 - Paranoid android",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "6 - Karma police",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "10 - No surprises",
+       "album": "10 - No surprises"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "1 - Airbag",
+       "album": "1 - Airbag"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "11 - Lucky",
+       "album": "11 - Lucky"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "4 - Exit music (for a film)",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "5 - Let down",
+       "album": "OK Computer"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "8 - Electioneering",
+       "album": "8 - Electioneering"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "12 - The tourist",
+       "album": "12 - The tourist"
+      },
+      {
+       "artist": "RADIOHEAD (OK COMPUTER)",
+       "title": "7 - Fitter happier",
+       "album": "7 - Fitter happier"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Radiohead",
+       "name": "OK Computer"
+      },
+      {
+       "artist": "Radiohead",
+       "name": "OK Computer OKNOTOK 1997 2017"
+      },
+      {
+       "artist": "Mother Falcon",
+       "name": "MF Computer (Radiohead's OK Computer Reimagined)"
+      },
+      {
+       "artist": "Vitamin String Quartet",
+       "name": "Strung Out On OK Computer: VSQ Performs Radiohead"
+      }
+     ],
+     "artists": [
+      "Thom Yorke",
+      "Mavi"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s28",
+     "query": "Молчат Дома Этажи",
+     "songs": [
+      {
+       "artist": "молчат дома",
+       "title": "Этажи",
+       "album": "Этажи"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "Молчат Дома - Этажи FULL ALBUM (Molchat Doma - Etazhi)",
+       "album": "Молчат Дома - Этажи FULL ALBUM (Molchat Doma - Etazhi)"
+      },
+      {
+       "artist": "Molchat Doma",
+       "title": "дома молчат",
+       "album": "С крыш наших домов"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "дома молчат",
+       "album": "дома молчат"
+      },
+      {
+       "artist": "NEGAGARIN",
+       "title": "Молчат дома",
+       "album": "Молчат дома"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "Судно (Борис Рижий)",
+       "album": "Судно (Борис Рижий)"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "тоска",
+       "album": "тоска"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "клетка",
+       "album": "клетка"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "Танцевать",
+       "album": "Танцевать"
+      },
+      {
+       "artist": "молчат дома",
+       "title": "на дне",
+       "album": "на дне"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": null
+    },
+    {
+     "id": "s29",
+     "query": "Billie Eilish bad guy",
+     "songs": [
+      {
+       "artist": "Billie Eilish",
+       "title": "bad guy",
+       "album": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?"
+      },
+      {
+       "artist": "BREGA FUNK",
+       "title": "Billie Eilish - Bad Guy (Funk Version)",
+       "album": "Billie Eilish - Bad Guy (Funk Version)"
+      },
+      {
+       "artist": "Billie Eilish: Bad Guy (Live)",
+       "title": "SNL",
+       "album": "SNL"
+      },
+      {
+       "artist": "Billie Eilish: „Bad Guy“",
+       "title": "Chilly Gonzales Pop Music Masterclass",
+       "album": "Chilly Gonzales Pop Music Masterclass"
+      },
+      {
+       "artist": "CloudKid",
+       "title": "Billie Eilish - bad guy (PatrickReza Remix)",
+       "album": "Billie Eilish - bad guy (PatrickReza Remix)"
+      },
+      {
+       "artist": "Kitty Eilish x The Kiffness",
+       "title": "Bath Cat (Billie Eilish Bad Guy Parody)",
+       "album": "Bath Cat (Billie Eilish Bad Guy Parody)"
+      },
+      {
+       "artist": "BrutishHeavyMusic",
+       "title": "PSY-TRANCE ◉ Billie Eilish - bad guy (Middle-D Remix)",
+       "album": "PSY-TRANCE ◉ Billie Eilish - bad guy (Middle-D Remix)"
+      },
+      {
+       "artist": "PatrickReza Remix",
+       "title": "Billie Eilish - bad guy (PatrickReza Remix)",
+       "album": "Billie Eilish - bad guy (PatrickReza Remix)"
+      },
+      {
+       "artist": "Samy Jebari",
+       "title": "Billie Eilish - Bad Guy (Samy Jebari Remix)",
+       "album": "Billie Eilish - Bad Guy (Samy Jebari Remix)"
+      },
+      {
+       "artist": "TrapMusicHDTV",
+       "title": "Billie Eilish - bad guy (dachaio remix)",
+       "album": "Billie Eilish - bad guy (dachaio remix)"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s30",
+     "query": "The Weeknd Blinding Lights",
+     "songs": [
+      {
+       "artist": "The Weeknd",
+       "title": "Blinding Lights",
+       "album": "After Hours"
+      },
+      {
+       "artist": "The Weeknd",
+       "title": "Blinding Lights (Live On The 2020 MTV VMAs)",
+       "album": "Blinding Lights (Live On The 2020 MTV VMAs)"
+      },
+      {
+       "artist": "Dawshan Music",
+       "title": "The Weeknd Blinding Lights (Muslim Version)",
+       "album": "The Weeknd Blinding Lights (Muslim Version)"
+      },
+      {
+       "artist": "extended version",
+       "title": "The Weeknd - Blinding Lights (Extended Version)",
+       "album": "The Weeknd - Blinding Lights (Extended Version)"
+      },
+      {
+       "artist": "DripReport",
+       "title": "The Weeknd - Blinding Lights (INDIAN VERSION)",
+       "album": "The Weeknd - Blinding Lights (INDIAN VERSION)"
+      },
+      {
+       "artist": "The Weeknd: Blinding Lights (Live)",
+       "title": "SNL",
+       "album": "SNL"
+      },
+      {
+       "artist": "The Weeknd ; Blinding Lights",
+       "title": "español",
+       "album": "español"
+      },
+      {
+       "artist": "the weeknd blinding lights",
+       "title": "The Weeknd - Blinding Lights (Slowed + Reverb)",
+       "album": "The Weeknd - Blinding Lights (Slowed + Reverb)"
+      },
+      {
+       "artist": "The Weeknd",
+       "title": "Blinding Lights (80s Remix)",
+       "album": "Blinding Lights (Remix)"
+      },
+      {
+       "artist": "Adam Emond",
+       "title": "the weeknd blinding lights but every other beat is missing",
+       "album": "the weeknd blinding lights but every other beat is missing"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "The Weeknd",
+       "name": "Blinding Lights"
+      },
+      {
+       "artist": "Pancadão GD Som",
+       "name": "Seleção 26"
+      }
+     ],
+     "artists": [
+      "The Weeknd"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s31",
+     "query": "Queen Bohemian Rhapsody",
+     "songs": [
+      {
+       "artist": "Queen",
+       "title": "Bohemian Rhapsody",
+       "album": "A Night At The Opera"
+      },
+      {
+       "artist": "Live Aid",
+       "title": "Queen - Bohemian Rhapsody (Live Aid 1985)",
+       "album": "Queen - Bohemian Rhapsody (Live Aid 1985)"
+      },
+      {
+       "artist": "017",
+       "title": "Queen - Bohemian Rhapsody",
+       "album": "Queen - Bohemian Rhapsody"
+      },
+      {
+       "artist": "020",
+       "title": "Queen - Bohemian Rhapsody",
+       "album": "Queen - Bohemian Rhapsody"
+      },
+      {
+       "artist": "NEA ZIXNH",
+       "title": "Queen - Bohemian Rhapsody 1981 Live Video Full HD",
+       "album": "Queen - Bohemian Rhapsody 1981 Live Video Full HD"
+      },
+      {
+       "artist": "Dartmouth Aires",
+       "title": "Medley: Killer Queen / Bohemian Rhapsody / Somebody To Love",
+       "album": "Medley: Killer Queen / Bohemian Rhapsody / Somebody To Love"
+      },
+      {
+       "artist": "The Dartmouth aires",
+       "title": "Medley: Killer Queen / Bohemian Rhapsody / Somebody To Love",
+       "album": "Medley: Killer Queen / Bohemian Rhapsody / Somebody To Love"
+      },
+      {
+       "artist": "Queen",
+       "title": "163 Queen - Bohemian Rhapsody",
+       "album": "A Night At The Opera"
+      },
+      {
+       "artist": "@ Rock",
+       "title": "Цитата: Queen - Bohemian Rhapsody",
+       "album": "Цитата: Queen - Bohemian Rhapsody"
+      },
+      {
+       "artist": "Queen",
+       "title": "Don't Stop Me Now - Remastered 2011",
+       "album": "Jazz"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Queen",
+       "name": "Bohemian Rhapsody (The Original Soundtrack)"
+      },
+      {
+       "artist": "Queen",
+       "name": "A Night At The Opera (Deluxe Edition)"
+      },
+      {
+       "artist": "Queen",
+       "name": "Live at Wembley Stadium"
+      },
+      {
+       "artist": "Queen",
+       "name": "Queen Budapest"
+      },
+      {
+       "artist": "Queen",
+       "name": "Greatest Hits"
+      },
+      {
+       "artist": "Queen",
+       "name": "On Fire: Live At The Bowl"
+      },
+      {
+       "artist": "Queen",
+       "name": "Queen Rock Montreal"
+      },
+      {
+       "artist": "Queen",
+       "name": "A Night At The Odeon"
+      },
+      {
+       "artist": "Glee Cast",
+       "name": "Glee Throwbacks"
+      }
+     ],
+     "artists": [
+      "Queen",
+      "Freddie Mercury",
+      "The Muppets",
+      "Bohemian Rhapsody"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s32",
+     "query": "MACAN Запах духов",
+     "songs": [
+      {
+       "artist": "Macan",
+       "title": "Запах духов",
+       "album": "I AM 2"
+      },
+      {
+       "artist": "УбитыйСчастьем",
+       "title": "Запах духов",
+       "album": "Запах духов"
+      },
+      {
+       "artist": "Саша Пайро",
+       "title": "Запах духов",
+       "album": "Запах духов"
+      },
+      {
+       "artist": "MIDIBlack",
+       "title": "Запах Духов",
+       "album": "Зазеркалье"
+      },
+      {
+       "artist": "Kenjebek Nurdolday",
+       "title": "Запах духов",
+       "album": "Запах духов"
+      },
+      {
+       "artist": "Indi Edilbayeva",
+       "title": "Запах духов",
+       "album": "Запах духов"
+      },
+      {
+       "artist": "THRILL PILL",
+       "title": "Запах Твоих Духов",
+       "album": "ГРУСТНОЕ"
+      },
+      {
+       "artist": "Ginex(SoM) feat. Кто PROтив",
+       "title": "А твой запах духов я не могу забыть",
+       "album": "А твой запах духов я не могу забыть"
+      },
+      {
+       "artist": "Jumpday",
+       "title": "Запах твоих духов",
+       "album": "Запах твоих духов"
+      },
+      {
+       "artist": "Дельфин",
+       "title": "Я слышу шёпот её губ, тонкий запах духов. Я слышу шорох платья и звуки шагов. Когда она спит, я слышу то, что ей снится. Я даже слышу, как она поднимает ресницы. Если вдруг она в подушку ночью тихо заплачет. Я сосчитаю, сколько слёз от меня она прячет...",
+       "album": "Я слышу шёпот её губ, тонкий запах духов. Я слышу шорох платья и звуки шагов. Когда она спит, я слышу то, что ей снится. Я даже слышу, как она поднимает ресницы. Если вдруг она в подушку ночью тихо заплачет. Я сосчитаю, сколько слёз от меня она прячет..."
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Macan",
+       "name": "I AM 2"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s33",
+     "query": "Icegergert Не виновен",
+     "songs": [
+      {
+       "artist": "Icegergert",
+       "title": "Не виновен",
+       "album": "AMEN"
+      },
+      {
+       "artist": "Пасквиль",
+       "title": "Не виновен",
+       "album": "Не виновен"
+      },
+      {
+       "artist": "Billy's Band",
+       "title": "Не виновен",
+       "album": "Не виновен"
+      },
+      {
+       "artist": "Владимир Кузьмин",
+       "title": "Не виновен",
+       "album": "Не виновен"
+      },
+      {
+       "artist": "zapomni",
+       "title": "Не виновен",
+       "album": "Не виновен"
+      },
+      {
+       "artist": "юностиплач",
+       "title": "(не) виновен",
+       "album": "(не) виновен"
+      },
+      {
+       "artist": "bayu eko purnomo",
+       "title": "Не виновен",
+       "album": "Не виновен"
+      },
+      {
+       "artist": "Icegergert",
+       "title": "Не добро пожаловать",
+       "album": "Глаз Бога"
+      },
+      {
+       "artist": "Тоше Проески",
+       "title": "Јас не сум виновен",
+       "album": "Јас не сум виновен"
+      },
+      {
+       "artist": "Choix",
+       "title": "Виновен не ты",
+       "album": "Распитые за ваши грехи"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Icegergert",
+       "name": "AMEN"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s34",
+     "query": "Stray Kids Irreplaceable",
+     "songs": [
+      {
+       "artist": "Stray Kids",
+       "title": "Irreplaceable",
+       "album": "SKZ-REPLAY 2026 Pt.2"
+      },
+      {
+       "artist": "Stray Kids “Irreplaceable\" M",
+       "title": "V Teaser",
+       "album": "V Teaser"
+      },
+      {
+       "artist": "JYP Entertainment",
+       "title": "Stray Kids \"Irreplaceable\" M/V",
+       "album": "Stray Kids \"Irreplaceable\" M/V"
+      },
+      {
+       "artist": "JYP Entertainment",
+       "title": "Stray Kids “Irreplaceable\" M/V Teaser",
+       "album": "Stray Kids “Irreplaceable\" M/V Teaser"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "Stray Kids",
+       "album": "ATE"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "God’s Menu",
+       "album": "IN LIFE"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "MANIAC",
+       "album": "ODDINARY"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "Back Door",
+       "album": "IN LIFE"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "LALALALA",
+       "album": "ROCK-STAR"
+      },
+      {
+       "artist": "Stray Kids",
+       "title": "Thunderous",
+       "album": "NOEASY"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Stray Kids",
+       "name": "SKZ-REPLAY 2026 Pt.2"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "THIS & THAT"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "KARMA"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "ATE"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "HOP"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "NOEASY"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "ROCK-STAR"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "SKZ-REPLAY"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "ODDINARY"
+      },
+      {
+       "artist": "Stray Kids",
+       "name": "5-STAR"
+      }
+     ],
+     "artists": [
+      "Stray Kids",
+      "HAN",
+      "SEUNGMIN",
+      "I.N",
+      "Felix",
+      "Felix of Stray Kids"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s35",
+     "query": "MACAN I AM 2",
+     "songs": [
+      {
+       "artist": "Macan",
+       "title": "I AM 2 - Intro",
+       "album": "I AM 2 - Intro"
+      },
+      {
+       "artist": "Macan",
+       "title": "I AM",
+       "album": "I AM"
+      },
+      {
+       "artist": "Lizzo",
+       "title": "2 Be Loved (Am I Ready)",
+       "album": "Special"
+      },
+      {
+       "artist": "Slightly Stoopid",
+       "title": "2 AM",
+       "album": "Chronchitis"
+      },
+      {
+       "artist": "Swavay",
+       "title": "2 AM",
+       "album": "Pure Infinity"
+      },
+      {
+       "artist": "Che Ecru",
+       "title": "2 AM",
+       "album": "buries"
+      },
+      {
+       "artist": "Arizona Zervas",
+       "title": "2 AM",
+       "album": "2 AM"
+      },
+      {
+       "artist": "Lonestar Void",
+       "title": "2 Am",
+       "album": "Far From Lonestar"
+      },
+      {
+       "artist": "Antonio Barret",
+       "title": "2 AM",
+       "album": "2 AM"
+      },
+      {
+       "artist": "Cold Hart",
+       "title": "2 Am",
+       "album": "2 Am"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Macan",
+       "name": "I AM 2"
+      },
+      {
+       "artist": "Macan",
+       "name": "I AM"
+      },
+      {
+       "artist": "Amado Edilson",
+       "name": "O Melhor da Vaquejada, Vol. 2"
+      },
+      {
+       "artist": "Adriano Celentano",
+       "name": "I Miei Americani Tre Puntini 2 (Remastered 2012)"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s36",
+     "query": "Lady Gaga Abracadabra",
+     "songs": [
+      {
+       "artist": "Lady Gaga",
+       "title": "Abracadabra",
+       "album": "Abracadabra"
+      },
+      {
+       "artist": "Lady Gaga: Abracadabra (Live)",
+       "title": "SNL",
+       "album": "SNL"
+      },
+      {
+       "artist": "Lady Gaga",
+       "title": "Abracadabra - Gesaffelstein Remix",
+       "album": "Abracadabra (Gesaffelstein Remix)"
+      },
+      {
+       "artist": "The Howard Stern Show",
+       "title": "Lady Gaga “Abracadabra” Live on the Stern Show",
+       "album": "Lady Gaga “Abracadabra” Live on the Stern Show"
+      },
+      {
+       "artist": "𝐌𝐎𝐑𝐙𝐄𝐋𝐃𝐀𝐍𝐎",
+       "title": "Lady Gaga – Abracadabra/Judas (Live Studio version of Coachella 2025)",
+       "album": "Lady Gaga – Abracadabra/Judas (Live Studio version of Coachella 2025)"
+      },
+      {
+       "artist": "Theomatica",
+       "title": "Lady Gaga - Abracadabra (Extended Club Version - Theomatica Remix)",
+       "album": "Lady Gaga - Abracadabra (Extended Club Version - Theomatica Remix)"
+      },
+      {
+       "artist": "WerTayin",
+       "title": "Lady Gaga - Abracadabra (Slowed + Reverb)",
+       "album": "Lady Gaga - Abracadabra (Slowed + Reverb)"
+      },
+      {
+       "artist": "DJ Factory",
+       "title": "Lady Gaga - Abracadabra x Sweet Dreams (Funk Remix)",
+       "album": "Lady Gaga - Abracadabra x Sweet Dreams (Funk Remix)"
+      },
+      {
+       "artist": "nugman",
+       "title": "Lady Gaga - Abracadabra x Venus (mashup by nugman)",
+       "album": "Lady Gaga - Abracadabra x Venus (mashup by nugman)"
+      },
+      {
+       "artist": "Preslley Legendas",
+       "title": "⁴ᵏ Lady Gaga - Abracadabra + Judas (Copacabana) (Tradução)",
+       "album": "⁴ᵏ Lady Gaga - Abracadabra + Judas (Copacabana) (Tradução)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Lady Gaga",
+       "name": "A Star Is Born Soundtrack"
+      }
+     ],
+     "artists": [
+      "Lady Gaga"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s37",
+     "query": "Shortparis Страшно",
+     "songs": [
+      {
+       "artist": "Shortparis",
+       "title": "Страшно",
+       "album": "Страшно"
+      },
+      {
+       "artist": "СМЫСЛ КЛИПА SHORTPARIS",
+       "title": "СТРАШНО",
+       "album": "СТРАШНО"
+      },
+      {
+       "artist": "Shortparis <24.03.19, вскр>",
+       "title": "Страшно",
+       "album": "Страшно"
+      },
+      {
+       "artist": "Shortparis",
+       "title": "«Страшно». Вечерний Ургант. 21.02.2019",
+       "album": "«Страшно». Вечерний Ургант. 21.02.2019"
+      },
+      {
+       "artist": "Вечерний Ургант. Shortparis",
+       "title": "«Страшно». 21.02.2019",
+       "album": "«Страшно». 21.02.2019"
+      },
+      {
+       "artist": "«Все хотят свободной дискуссии». SHORTPARIS в Онеге",
+       "title": "Вопрос о клипе «Страшно»",
+       "album": "Вопрос о клипе «Страшно»"
+      },
+      {
+       "artist": "Shortparis",
+       "title": "Стыд, Страшно (Фестиваль Боль 2019)",
+       "album": "Стыд, Страшно (Фестиваль Боль 2019)"
+      },
+      {
+       "artist": "Shortparis",
+       "title": "Страшно  / хореографам - респект",
+       "album": "Страшно  / хореографам - респект"
+      },
+      {
+       "artist": "Первая четверть",
+       "title": "2019. Shortparis — «Страшно»",
+       "album": "2019. Shortparis — «Страшно»"
+      },
+      {
+       "artist": "Shortparis",
+       "title": "Туту",
+       "album": "Пасха"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s38",
+     "query": "Буерак Страсть к курению",
+     "songs": [
+      {
+       "artist": "Буерак",
+       "title": "Страсть к курению",
+       "album": "Страсть к курению"
+      },
+      {
+       "artist": "Страсть к курению",
+       "title": "Буерак",
+       "album": "Буерак"
+      },
+      {
+       "artist": "В. Цой (Буерак)",
+       "title": "Страсть к курению",
+       "album": "Страсть к курению"
+      },
+      {
+       "artist": "Буерак",
+       "title": "страсть к курению (speed up)",
+       "album": "Slowed + Reverb / Speed Up"
+      },
+      {
+       "artist": "Буерак",
+       "title": "Страсть к Курению (Сat Off mix)",
+       "album": "Страсть к Курению (Сat Off mix)"
+      },
+      {
+       "artist": "Буерак",
+       "title": "Страсть к курению (Slowed + Reverb)",
+       "album": "Slowed + Reverb / Speed Up"
+      },
+      {
+       "artist": "Буерак",
+       "title": "Моя страсть к курению",
+       "album": "Моя страсть к курению"
+      },
+      {
+       "artist": "Буерак (Buerak)",
+       "title": "Страсть к Курению Subtitulos al español.",
+       "album": "Страсть к Курению Subtitulos al español."
+      },
+      {
+       "artist": "kanash",
+       "title": "Страсть к Калабрии (Alex Gaudino, Crystal Waters - Destination Calabria + Буерак - Страсть к Курению)",
+       "album": "Страсть к Калабрии (Alex Gaudino, Crystal Waters - Destination Calabria + Буерак - Страсть к Курению)"
+      },
+      {
+       "artist": "Буерак",
+       "title": "Страсть к Курению / Разбор песни на гитаре / Табы",
+       "album": "Страсть к Курению / Разбор песни на гитаре / Табы"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s39",
+     "query": "Хадн дадн Белорусская",
+     "songs": [
+      {
+       "artist": "Хадн дадн",
+       "title": "Белорусская",
+       "album": "Ностальгия"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Мы сегодня дома",
+       "album": "Тайный альбом"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Храмомама",
+       "album": "Ностальгия"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Звёзды на плечах",
+       "album": "Ностальгия"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Киви кошелёк",
+       "album": "Ляоакын"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Москва",
+       "album": "Тайный альбом"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Как целовались с тобой",
+       "album": "Ностальгия"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Куда зачем",
+       "album": "Португальский альбом"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Совершенна",
+       "album": "Тайный альбом"
+      },
+      {
+       "artist": "Хадн дадн",
+       "title": "Ночной ларёк",
+       "album": "Ностальгия"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s40",
+     "query": "ssshhhiiittt! Танцы",
+     "songs": [
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "Танцы",
+       "album": "Последнее лето (Часть 2)"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "танцы speed up",
+       "album": "танцы speed up"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "Танцы (hardstyle remix)",
+       "album": "Танцы (hardstyle remix)"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "танцы + тебя нет (LIVE) / ТЫСЛЫШАЛ",
+       "album": "танцы + тебя нет (LIVE) / ТЫСЛЫШАЛ"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "🄴  Танцы",
+       "album": "🄴  Танцы"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "танцы (slowed)",
+       "album": "танцы (slowed)"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "Танцы (slowed + reverb)",
+       "album": "Танцы (slowed + reverb)"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "восемь",
+       "album": "Я так ненавижу это"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "корабль",
+       "album": "Я так ненавижу это"
+      },
+      {
+       "artist": "ssshhhiiittt!",
+       "title": "самый грустный",
+       "album": "Remastered"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s41",
+     "query": "Hallelujah",
+     "songs": [
+      {
+       "artist": "Jeff Buckley",
+       "title": "Hallelujah",
+       "album": "Grace"
+      },
+      {
+       "artist": "Paramore",
+       "title": "Hallelujah",
+       "album": "Riot!"
+      },
+      {
+       "artist": "Leonard Cohen",
+       "title": "Hallelujah",
+       "album": "The Essential Leonard Cohen"
+      },
+      {
+       "artist": "Rufus Wainwright",
+       "title": "Hallelujah",
+       "album": "Shrek (Music From The Original Motion Picture)"
+      },
+      {
+       "artist": "Pentatonix",
+       "title": "Hallelujah",
+       "album": "Hallelujah"
+      },
+      {
+       "artist": "Panic! at the Disco",
+       "title": "Hallelujah",
+       "album": "Death of a Bachelor"
+      },
+      {
+       "artist": "Chief Keef",
+       "title": "Hallelujah",
+       "album": "Finally Rich"
+      },
+      {
+       "artist": "Alexandra Burke",
+       "title": "Hallelujah",
+       "album": "Overcome"
+      },
+      {
+       "artist": "Ye",
+       "title": "HALLELUJAH",
+       "album": "HALLELUJAH"
+      },
+      {
+       "artist": "John Cale",
+       "title": "Hallelujah",
+       "album": "Hallelujah (Fragments Single Version)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Igorrr",
+       "name": "Hallelujah"
+      },
+      {
+       "artist": "Leonard Cohen",
+       "name": "Hallelujah & Songs from His Albums"
+      },
+      {
+       "artist": "Axel Rudi Pell",
+       "name": "Hallelujah"
+      },
+      {
+       "artist": "Jeff Buckley",
+       "name": "Hallelujah"
+      }
+     ],
+     "artists": [
+      "Pentatonix",
+      "Leonard Cohen",
+      "hallelujah",
+      "Hallelujah",
+      "Hallelujah!",
+      "Jeff Buckley",
+      "Leona Lewis",
+      "Vianney",
+      "Gustavo Dudamel",
+      "Alexandra Burke"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s42",
+     "query": "Кукушка",
+     "songs": [
+      {
+       "artist": "Kino",
+       "title": "Кукушка",
+       "album": "Кукушка"
+      },
+      {
+       "artist": "Кино",
+       "title": "Кукушка",
+       "album": "Легенда"
+      },
+      {
+       "artist": "Полина Гагарина",
+       "title": "Кукушка",
+       "album": "Кукушка"
+      },
+      {
+       "artist": "Земфира",
+       "title": "Кукушка",
+       "album": "Кукушка"
+      },
+      {
+       "artist": "Zемфира",
+       "title": "Кукушка",
+       "album": "Кукушка"
+      },
+      {
+       "artist": "Виктор Цой",
+       "title": "Кукушка",
+       "album": "Виктор Цой и Группа Кино. Полная Дискография"
+      },
+      {
+       "artist": "Би-2",
+       "title": "Кукушка",
+       "album": "Кукушка"
+      },
+      {
+       "artist": "Ольга Кормухина",
+       "title": "Кукушка",
+       "album": "Падаю в небо"
+      },
+      {
+       "artist": "Руставели",
+       "title": "Кукушка",
+       "album": "Иди и смотри"
+      },
+      {
+       "artist": "Слот",
+       "title": "Кукушка",
+       "album": "200 кВт"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Пилот",
+       "name": "Кукушка"
+      },
+      {
+       "artist": "Марина Хлебникова",
+       "name": "Кукушка. Военные песни"
+      },
+      {
+       "artist": "Игорь Слуцкий",
+       "name": "Кукушки"
+      }
+     ],
+     "artists": [
+      "Кукушка",
+      "Маша Кукушкина",
+      "Василиса Кукояка",
+      "Куколка",
+      "Полетевшая кукушка",
+      "Часовая кукушка",
+      "Звук часов кукушка"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s43",
+     "query": "Yesterday",
+     "songs": [
+      {
+       "artist": "The Beatles",
+       "title": "Yesterday",
+       "album": "1 (Remastered 2015)"
+      },
+      {
+       "artist": "Lil Peep",
+       "title": "yesterday",
+       "album": "crybaby"
+      },
+      {
+       "artist": "Atmosphere",
+       "title": "Yesterday",
+       "album": "When Life Gives You Lemons, You Paint That Shit Gold"
+      },
+      {
+       "artist": "J Dilla",
+       "title": "Yesterday",
+       "album": "Jay Love Japan"
+      },
+      {
+       "artist": "Leona Lewis",
+       "title": "Yesterday",
+       "album": "Spirit"
+      },
+      {
+       "artist": "Noname",
+       "title": "Yesterday",
+       "album": "Telefone"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Yesterday",
+       "album": "Evolve"
+      },
+      {
+       "artist": "Staind",
+       "title": "Yesterday",
+       "album": "14 Shades of Grey"
+      },
+      {
+       "artist": "Loyle Carner",
+       "title": "Yesterday",
+       "album": "Yesterday"
+      },
+      {
+       "artist": "Chief.",
+       "title": "Yesterday",
+       "album": "Chillhop Daydreams"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Loyle Carner",
+       "name": "Yesterday's Gone"
+      },
+      {
+       "artist": "Kenny Loggins",
+       "name": "Yesterday, Today, Tomorrow - The Greatest Hits Of Kenny Loggins"
+      },
+      {
+       "artist": "Tyler Shaw",
+       "name": "Yesterday (Deluxe Expanded)"
+      },
+      {
+       "artist": "Worldtraveller",
+       "name": "Yesterday"
+      },
+      {
+       "artist": "Imaginary Future",
+       "name": "Yesterday"
+      }
+     ],
+     "artists": [
+      "The Beatles",
+      "Yesterday & Tomorrow",
+      "Yesterday",
+      "Y&T",
+      "Lil Happy Lil Sad",
+      "guardin",
+      "yesterdayboy",
+      "Lorn",
+      "Yesterdayneverhappened",
+      "ṣoftheart"
+     ],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s44",
+     "query": "Nirvana The Man Who Sold the World unplugged",
+     "songs": [
+      {
+       "artist": "Nirvana",
+       "title": "The Man Who Sold the World Unplugged",
+       "album": "MTV Unplugged In New York (25th Anniversary)"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "The Man Who Sold The World - MTV Unplugged",
+       "album": "The Man Who Sold The World - MTV Unplugged"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "The Man Who Sold The World - Live - MTV Unplugged",
+       "album": "The Man Who Sold The World - Live - MTV Unplugged"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "Man Who Sold The World [Live, MTV Unplugged]",
+       "album": "Man Who Sold The World [Live, MTV Unplugged]"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "Man Who Sold The World (unplugged)",
+       "album": "Man Who Sold The World (unplugged)"
+      },
+      {
+       "artist": "Arrow Classic Rock",
+       "title": "De Muziek van je Leven: NIRVANA-THE MAN WHO SOLD THE WORLD (UNPLUGGED)",
+       "album": "De Muziek van je Leven: NIRVANA-THE MAN WHO SOLD THE WORLD (UNPLUGGED)"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "The Man Who Sold the World",
+       "album": "MTV Unplugged In New York (25th Anniversary)"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "the man who sold the world - live",
+       "album": "Nirvana"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "Man Who Sold the World",
+       "album": "Man Who Sold the World"
+      },
+      {
+       "artist": "Nirvana",
+       "title": "The Man Who Sold The World (Live Acoustic)",
+       "album": "The Man Who Sold The World (Live Acoustic)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "David Bowie",
+       "name": "The Man Who Sold the World (2015 Remaster)"
+      },
+      {
+       "artist": "David Bowie",
+       "name": "Metrobolist (aka The Man Who Sold The World) (2020 Mix)"
+      },
+      {
+       "artist": "Nirvana",
+       "name": "MTV Unplugged In New York (25th Anniversary)"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s45",
+     "query": "Lana Del Rey Summertime Sadness Cedric Gervais remix",
+     "songs": [
+      {
+       "artist": "DFM radio",
+       "title": "Lana-Del-Rey-Summertime-Sadness-Cedric-Gervais-Remix",
+       "album": "Lana-Del-Rey-Summertime-Sadness-Cedric-Gervais-Remix"
+      },
+      {
+       "artist": "Radio record",
+       "title": "Lana-Del-Rey-Summertime-Sadness-Cedric-Gervais-Remix",
+       "album": "Lana-Del-Rey-Summertime-Sadness-Cedric-Gervais-Remix"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime Sadness (Lana Del Rey vs. Cedric Gervais) - Cedric Gervais Remix",
+       "album": "Ibiza Anthems"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime Sadness (Lana Del Rey Vs. Cedric Gervais) - Cedric Gervais Remix / Radio Edit",
+       "album": "Summertime Sadness (Lana Del Rey Vs. Cedric Gervais) - Cedric Gervais Remix / Radio Edit"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime Sadness [Lana Del Rey vs. Cedric Gervais] - Cedric Gervais Extended Remix",
+       "album": "Pride Party Playlist 2023"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime Sadness (Cedric Gervais Vocal Down Mix)",
+       "album": "Summertime Sadness (Cedric Gervais Vocal Down Mix)"
+      },
+      {
+       "artist": "Cedric Gervais",
+       "title": "Summertime Sadness [Lana Del Rey vs. Cedric Gervais]",
+       "album": "Summertime Sadness [Lana Del Rey vs. Cedric Gervais]"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Young And Beautiful [Lana Del Rey vs. Cedric Gervais] - Cedric Gervais Remix Radio Edit",
+       "album": "Feel The Beat"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime Sadness",
+       "album": "Born To Die"
+      },
+      {
+       "artist": "Lana Del Rey",
+       "title": "Summertime Sadness - Sped Up",
+       "album": "Summertime Sadness (Sped Up)"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 3
+    },
+    {
+     "id": "s46",
+     "query": "Imagine Dragons Believer Kaskade remix",
+     "songs": [
+      {
+       "artist": "Imagine Dragons",
+       "title": "Believer - Kaskade Remix",
+       "album": "Believer (Kaskade Remix)"
+      },
+      {
+       "artist": "Kaskade, Imagine Dragons",
+       "title": "Believer (Kaskade Remix)",
+       "album": "Believer (Kaskade Remix)"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Believer",
+       "album": "Evolve"
+      },
+      {
+       "artist": "Believer",
+       "title": "Imagine Dragons",
+       "album": "Imagine Dragons"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Shots - Broiler Remix",
+       "album": "Shots EP"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "It's Time - Passion Pit Remix",
+       "album": "Night Visions (Expanded Edition / Super Deluxe)"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Demons - TELYKast Remix",
+       "album": "Demons (TELYKast Remix)"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Thunder (With K.Flay) - Official Remix",
+       "album": "Thunder (With K.Flay) - Official Remix"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Bones - twocolors Remix",
+       "album": "Bones (twocolors Remix)"
+      },
+      {
+       "artist": "Imagine Dragons",
+       "title": "Gold - Jorgen Odegard Remix",
+       "album": "Gold (Jorgen Odegard Remix)"
+      }
+     ],
+     "albums": [],
+     "artists": [],
+     "recorded_rank": 1
+    },
+    {
+     "id": "s47",
+     "query": "Eagles Hotel California live",
+     "songs": [
+      {
+       "artist": "Eagles",
+       "title": "hotel california live",
+       "album": "hotel california live"
+      },
+      {
+       "artist": "Eagles",
+       "title": "Hotel California - Live On MTV, 1994",
+       "album": "Hell Freezes Over (Remaster 2018)"
+      },
+      {
+       "artist": "Eagles",
+       "title": "Hotel California (Live Acoustic)",
+       "album": "Hotel California (Live Acoustic)"
+      },
+      {
+       "artist": "The Eagles",
+       "title": "Hotel California (live)",
+       "album": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "The Eagles",
+       "title": "Hotel California (Live Acoustic)",
+       "album": "Hotel California (Live Acoustic)"
+      },
+      {
+       "artist": "Eagles",
+       "title": "Eagles   Hotel California  Live Acoustic",
+       "album": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "The Eagles",
+       "title": "Eagles   Hotel California  Live Acoustic",
+       "album": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "Eagles",
+       "title": "Hotel California - 2013 Remaster",
+       "album": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "The Eagles",
+       "title": "Hotel California",
+       "album": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "Eagles",
+       "title": "Hotel California (unplugged)",
+       "album": "Hotel California (unplugged)"
+      }
+     ],
+     "albums": [
+      {
+       "artist": "Eagles",
+       "name": "Hell Freezes Over (Remaster 2018)"
+      },
+      {
+       "artist": "Eagles",
+       "name": "Hotel California (40th Anniversary Expanded Edition)"
+      },
+      {
+       "artist": "Eagles",
+       "name": "Live From The Forum MMXVIII"
+      },
+      {
+       "artist": "Eagles",
+       "name": "Eagles Live"
+      }
+     ],
+     "artists": [],
+     "recorded_rank": 1
+    }
+   ]
+  }
+ ]
+}
