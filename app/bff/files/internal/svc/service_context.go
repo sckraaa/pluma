@@ -31,6 +31,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/cdn"
 	"github.com/teamgram/teamgram-server/pkg/ipcountry"
 	"github.com/teamgram/teamgram-server/pkg/staticmap"
+	"github.com/teamgram/teamgram-server/pkg/userbox"
 	"github.com/teamgram/teamgram-server/pkg/webfile"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/kv"
@@ -56,6 +57,9 @@ type ServiceContext struct {
 	// cdn runs the origin, the preparation of the files and the checks and
 	// budget of the deliveries; nil when the CDN is off.
 	cdn *cdn.Runtime
+	// MusicFiles checks the requests for the documents of the Music section
+	// (task 135); nil: every document is an ordinary one.
+	MusicFiles *MusicFiles
 	// Business checks the uploads of a connected bot of Telegram Business
 	// for a chat of its account (task 105).
 	Business *business.Store
@@ -70,19 +74,24 @@ func NewServiceContext(c config.Config, plugin1 plugin.ThumbFilesPlugin, plugin2
 		webFiles.Register(mtproto.Predicate_inputWebFileGeoPointLocation, NewGeoSource(maps))
 	}
 	d := dao.New(c)
-	runtime, err := startCDN(c, d)
-	logx.Must(err)
 	db := sqlx.NewMySQL(&c.Mysql)
+	boxes, err := userbox.Open(c.Mysql.DSN)
+	logx.Must(err)
+	music, err := newMusicFiles(c.MusicFileKey, boxes, d.AuthsessionClient)
+	logx.Must(err)
+	runtime, err := startCDN(c, d, music.Store)
+	logx.Must(err)
 	s := &ServiceContext{
-		Config:   c,
-		Dao:      d,
-		Plugin1:  plugin1,
-		Plugin2:  plugin2,
-		Attached: attached.NewStore(db),
-		Business: business.NewStore(db),
-		WebFiles: webFiles,
-		Maps:     maps,
-		cdn:      runtime,
+		Config:     c,
+		Dao:        d,
+		Plugin1:    plugin1,
+		Plugin2:    plugin2,
+		Attached:   attached.NewStore(db),
+		Business:   business.NewStore(db),
+		WebFiles:   webFiles,
+		MusicFiles: music,
+		Maps:       maps,
+		cdn:        runtime,
 	}
 	if runtime != nil {
 		s.CDN = runtime.Home
@@ -105,7 +114,7 @@ func (s *ServiceContext) Stop() {
 // for the client's address (task 109, cached by pkg/ipcountry). A wrong
 // Cdn block, or an origin address in use, stops the start instead of
 // leaving the CDN silently off.
-func startCDN(c config.Config, d *dao.Dao) (*cdn.Runtime, error) {
+func startCDN(c config.Config, d *dao.Dao, music MusicStore) (*cdn.Runtime, error) {
 	set, err := c.Cdn.Parse()
 	if err != nil || set == nil {
 		return nil, err
@@ -114,7 +123,7 @@ func startCDN(c config.Config, d *dao.Dao) (*cdn.Runtime, error) {
 	if err != nil {
 		return nil, err
 	}
-	files := &cdnFiles{media: d.MediaClient, encrypted: d.SecretChats, dfs: d.DfsClient}
+	files := &cdnFiles{media: d.MediaClient, encrypted: d.SecretChats, dfs: d.DfsClient, music: music}
 	r, err := cdn.Start(cdn.NewMySQLStore(sqlx.NewMySQL(&c.Mysql)), set, files, files, caps, ipcountry.New(d.AuthsessionClient))
 	if err != nil {
 		return nil, err

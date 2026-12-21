@@ -45,4 +45,24 @@ var (
 		Help:      "Calls waiting for a slot of the engine.",
 		Labels:    []string{},
 	})
+	metricStreamInflight = metric.NewGaugeVec(&metric.GaugeVecOpts{
+		Namespace: "music",
+		Name:      "source_inflight",
+		Help:      "Recordings being taken from the source now.",
+		Labels:    []string{},
+	})
+	metricStreamQueued = metric.NewGaugeVec(&metric.GaugeVecOpts{
+		Namespace: "music",
+		Name:      "source_queued",
+		Help:      "Recordings waiting for their turn at the source.",
+		Labels:    []string{},
+	})
+)
+
+// gateGauges are the gauges of a gate.
+type gateGauges struct{ inflight, queued metric.GaugeVec }
+
+var (
+	callGauges   = &gateGauges{inflight: metricInflight, queued: metricQueued}
+	streamGauges = &gateGauges{inflight: metricStreamInflight, queued: metricStreamQueued}
 )

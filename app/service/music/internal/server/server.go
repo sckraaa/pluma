@@ -33,6 +33,11 @@ var configFile = flag.String("f", "etc/music.yaml", "the config file")
 
 type Server struct {
 	grpcSrv *zrpc.RpcServer
+	svcCtx  *svc.ServiceContext
+	// upkeep ends the upkeep of the cache of audio files, done is closed
+	// once it ended.
+	upkeep context.CancelFunc
+	done   chan struct{}
 }
 
 func New() *Server {
@@ -58,7 +63,15 @@ func (s *Server) Initialize() error {
 		logx.Errorf("music: the engine does not answer yet: %v", err)
 	}
 	cancel()
+	s.svcCtx = ctx
 	s.grpcSrv = grpc.New(ctx, c.RpcServerConf)
+
+	upkeep, stop := context.WithCancel(context.Background())
+	s.upkeep, s.done = stop, make(chan struct{})
+	go func() {
+		defer close(s.done)
+		ctx.Files.Run(upkeep)
+	}()
 
 	go func() {
 		go s.grpcSrv.Start()
@@ -71,4 +84,9 @@ func (s *Server) RunLoop() {
 
 func (s *Server) Destroy() {
 	s.grpcSrv.Stop()
+	// The fetches let go of their tracks, so that the next process need not
+	// wait for their leases to run out.
+	s.upkeep()
+	s.svcCtx.Files.Stop()
+	<-s.done
 }

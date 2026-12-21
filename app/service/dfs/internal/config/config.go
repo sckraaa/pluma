@@ -27,4 +27,14 @@ type Config struct {
 	SSDB     kv.KvConf
 	// Parts of uploads on disk (task 057).
 	Parts model.PartsConf `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Music is where the audio files of the Music section are read (task
+	// 135, docs/ops/music.md).
+	Music MusicConf `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+}
+
+// MusicConf is Music of dfs.yaml.
+type MusicConf struct {
+	// Dir is the music directory the music service writes, mounted
+	// read-only; empty: there is no Music section here.
+	Dir string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }

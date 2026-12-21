@@ -54,6 +54,9 @@ type Runtime struct {
 	// redirects of Home (edge_bytes_est) and writes cdn_delivery_usage,
 	// which the routes read to leave out a delivery over its budget.
 	Usage *Usage
+	// MusicUsage is the part of that traffic that was music, with a budget
+	// of its own: the share CDN_MUSIC_SHARE of each delivery's.
+	MusicUsage *Usage
 	// Health checks the deliveries; the redirects read its outcome from
 	// cdn_deliveries.
 	Health *Health
@@ -84,12 +87,14 @@ func Start(store Store, set *Settings, sizer Sizer, reader FileReader, caps Caps
 		return nil, err
 	}
 	r := &Runtime{
-		Home:   home,
-		Usage:  NewUsage(store, set.Deliveries),
-		Health: NewHealth(store, set),
-		done:   make(chan struct{}),
+		Home:       home,
+		Usage:      NewUsage(store, set.Deliveries),
+		MusicUsage: NewMusicUsage(store, set),
+		Health:     NewHealth(store, set),
+		done:       make(chan struct{}),
 	}
-	home.Observe(r.Usage)
+	home.Observe(redirectCounts{all: r.Usage, music: r.MusicUsage})
+	home.musicOver = r.MusicUsage.OverBudget
 	ReportDevHTTP(set)
 
 	byID := map[int32]Target{}
@@ -116,6 +121,7 @@ func Start(store Store, set *Settings, sizer Sizer, reader FileReader, caps Caps
 		if err != nil {
 			return nil, err
 		}
+		origin.music = r.MusicUsage
 		if ln, err = net.Listen("tcp", set.Origin.Listen); err != nil {
 			return nil, fmt.Errorf("cdn: origin: %w", err)
 		}
@@ -145,6 +151,7 @@ func Start(store Store, set *Settings, sizer Sizer, reader FileReader, caps Caps
 	}
 	run(r.Health.Run)
 	run(r.Usage.Run)
+	run(r.MusicUsage.Run)
 	run(func(ctx context.Context) { gaugeQueue(ctx, store, byID) })
 	if r.origin != nil {
 		wg.Add(1)

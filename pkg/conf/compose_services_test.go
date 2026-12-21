@@ -436,6 +436,10 @@ var optionalVars = map[string]bool{
 	"CDN_DEV_ALLOW_HTTP":    true,
 	"CDN_HEALTH_EVERY":      true,
 	"CDN_AVOID_TTL":         true,
+	"CDN_MUSIC_SHARE":       true,
+	// The key of the file references of the Music section (task 135): no
+	// track plays without it.
+	"MUSIC_FILE_KEY": true,
 	// Delivery 202 of the Russian node (task 109): off without its URL;
 	// its monthly budget defaults in defaultVars.
 	"CDN_RU_BASE_URL":    true,

@@ -23,6 +23,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/dfs/dfs"
 	"github.com/teamgram/teamgram-server/app/service/media/media"
 	"github.com/teamgram/teamgram-server/pkg/cdn"
+	"github.com/teamgram/teamgram-server/pkg/musicfiles"
 	"github.com/teamgram/teamgram-server/pkg/secretchat"
 )
 
@@ -43,6 +44,7 @@ type encryptedFiles interface {
 // dfsSource is what cdnFiles asks dfs.
 type dfsSource interface {
 	DfsDownloadFile(ctx context.Context, in *dfs.TLDfsDownloadFile) (*mtproto.Upload_File, error)
+	DfsDownloadMusicFile(ctx context.Context, in *dfs.TLDfsDownloadMusicFile) (*mtproto.Upload_File, error)
 }
 
 // cdnFiles is the cdn.Sizer and cdn.FileReader of files.
@@ -50,6 +52,9 @@ type cdnFiles struct {
 	media     mediaSource
 	encrypted encryptedFiles
 	dfs       dfsSource
+	// music tells the documents of the Music section, which dfs reads from
+	// its music directory (task 135); nil: there are none.
+	music MusicStore
 }
 
 var (
@@ -62,6 +67,13 @@ var (
 func (s *cdnFiles) FileSize(ctx context.Context, loc *mtproto.InputFileLocation) (int64, error) {
 	switch loc.GetPredicateName() {
 	case mtproto.Predicate_inputDocumentFileLocation:
+		music, err := s.musicFile(ctx, loc)
+		if err != nil {
+			return 0, err
+		}
+		if music != nil {
+			return music.Size, nil
+		}
 		doc, err := s.media.MediaGetDocument(ctx, &media.TLMediaGetDocument{Id: loc.GetId()})
 		if err != nil {
 			return 0, fmt.Errorf("media.getDocument: %w", err)
@@ -121,7 +133,39 @@ func photoSize(photo *mtproto.Photo, thumb string) (int64, error) {
 
 // ReadPart reads a part of a file from dfs, as upload.getFile does.
 func (s *cdnFiles) ReadPart(ctx context.Context, loc *mtproto.InputFileLocation, offset int64, limit int32) ([]byte, error) {
+	music, err := s.musicFile(ctx, loc)
+	if err != nil {
+		return nil, err
+	}
+	if music != nil {
+		return s.readMusic(ctx, music, offset, limit)
+	}
 	f, err := s.dfs.DfsDownloadFile(ctx, &dfs.TLDfsDownloadFile{Location: loc, Offset: offset, Limit: limit})
+	if err != nil {
+		return nil, err
+	}
+	return f.GetBytes(), nil
+}
+
+// musicFile returns the document of the Music section loc names, nil for
+// any other file.
+func (s *cdnFiles) musicFile(ctx context.Context, loc *mtproto.InputFileLocation) (*musicfiles.File, error) {
+	if s.music == nil || loc.GetPredicateName() != mtproto.Predicate_inputDocumentFileLocation {
+		return nil, nil
+	}
+	return s.music.File(ctx, loc.GetId())
+}
+
+// readMusic reads a part of an audio file; cdn.ErrNoFile once it left the
+// cache of the music service.
+func (s *cdnFiles) readMusic(ctx context.Context, m *musicfiles.File, offset int64, limit int32) ([]byte, error) {
+	if !m.Ready() {
+		return nil, cdn.ErrNoFile
+	}
+	f, err := s.dfs.DfsDownloadMusicFile(ctx, &dfs.TLDfsDownloadMusicFile{Path: m.Path, Size: m.Size, Offset: offset, Limit: limit})
+	if mtproto.StatusErrEqual(err, mtproto.ErrFileReferenceExpired) {
+		return nil, cdn.ErrNoFile
+	}
 	if err != nil {
 		return nil, err
 	}

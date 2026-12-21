@@ -1,0 +1,512 @@
+// Copyright 2026 The Pluma Authors
+//  All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package renditions
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/binary"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"io"
+	"math"
+	"os"
+	"path/filepath"
+	"time"
+
+	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
+	"github.com/teamgram/teamgram-server/pkg/musicfiles"
+
+	"github.com/zeromicro/go-zero/core/logx"
+)
+
+const (
+	// bookTimeout bounds the statements that must run though the fetch
+	// they belong to ended.
+	bookTimeout = 10 * time.Second
+	// transfers is how many times a recording is read before a fetch that
+	// breaks off fails.
+	transfers = 2
+	// probes is how many tracks fetched before are tried to tell whether
+	// the source works.
+	probes = 2
+	// maxEngineIDs bounds the ids of a track the engine is asked by.
+	maxEngineIDs = 5
+)
+
+var (
+	errLeaseLost = errors.New("renditions: another process holds the track")
+	errStalled   = errors.New("renditions: the source stopped sending")
+	errShort     = errors.New("renditions: the recording broke off")
+	errTooLarge  = errors.New("renditions: the recording is over the limit of a file")
+)
+
+// fetch fetches the track from the source into the cache. It returns nil
+// once the track has a file, whoever fetched it.
+func (f *Files) fetch(trackID int64) error {
+	start := f.now()
+	ctx, cancel := context.WithTimeoutCause(f.ctx, f.timing.total, errStalled)
+	defer cancel()
+	done, err := f.fetchLeased(ctx, trackID)
+	switch {
+	case err == nil && !done:
+		return nil // another process fetched it
+	case err == nil:
+		metricFetches.Inc("ok")
+		metricFetchSeconds.ObserveFloat(f.now().Sub(start).Seconds())
+		return nil
+	case f.ctx.Err() != nil:
+		metricFetches.Inc("interrupted")
+		return fmt.Errorf("%w: the service is stopping", ErrUnavailable)
+	case errors.Is(err, ErrGone):
+		metricFetches.Inc("gone")
+		logx.Infof("renditions: track %d has no recording at the source: %v", trackID, err)
+		return err
+	case errors.Is(err, ErrNoSpace):
+		metricFetches.Inc("no_space")
+	case errors.Is(err, ErrUnavailable):
+		metricFetches.Inc("unavailable")
+		logx.Infof("renditions: track %d not fetched: %v", trackID, err)
+		return err
+	default:
+		metricFetches.Inc("error")
+	}
+	logx.Errorf("renditions: track %d not fetched: %v", trackID, err)
+	return err
+}
+
+// fetchLeased takes the lease of the track, waiting while another process
+// holds it, and fetches the track. It returns false without an error when
+// the track got a file meanwhile.
+func (f *Files) fetchLeased(ctx context.Context, trackID int64) (bool, error) {
+	var id [16]byte
+	if _, err := rand.Read(id[:]); err != nil {
+		return false, fmt.Errorf("renditions: %w", err)
+	}
+	owner := hex.EncodeToString(id[:])
+	for {
+		ok, err := f.acquire(ctx, trackID, owner)
+		if err != nil {
+			return false, err
+		}
+		// Looked at with the lease held or not: the holder before may just
+		// have finished.
+		r, rerr := f.ready(ctx, trackID)
+		gone, gerr := f.gone(ctx, trackID)
+		if ok {
+			defer f.letGo(trackID, owner)
+		}
+		switch {
+		case rerr != nil || gerr != nil:
+			return false, errors.Join(rerr, gerr)
+		case r != nil:
+			return false, nil
+		case gone:
+			return false, ErrGone
+		}
+		if ok {
+			break
+		}
+		select {
+		case <-time.After(f.timing.poll):
+		case <-ctx.Done():
+			return false, fmt.Errorf("%w: %w", ErrUnavailable, context.Cause(ctx))
+		}
+	}
+
+	ctx, cancel := context.WithCancelCause(ctx)
+	renewed := make(chan struct{})
+	go func() {
+		defer close(renewed)
+		f.renew(ctx, trackID, owner, cancel)
+	}()
+	defer func() {
+		cancel(nil)
+		<-renewed
+	}()
+
+	release, err := f.engine.StreamSlot(ctx)
+	if err != nil {
+		return false, fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	defer release()
+	for attempt := 1; ; attempt++ {
+		err = f.transfer(ctx, cancel, trackID, owner)
+		if err == nil {
+			return true, nil
+		}
+		if attempt == transfers || ctx.Err() != nil || !errors.Is(err, errShort) {
+			return false, err
+		}
+	}
+}
+
+// acquire takes the lease of the track for owner; false while another holds
+// it.
+func (f *Files) acquire(ctx context.Context, trackID int64, owner string) (bool, error) {
+	now := f.millis()
+	until := now + f.timing.lease.Milliseconds()
+	ok, err := f.exec(ctx, "INSERT IGNORE INTO music_fetches (track_id, kind, owner, lease_until, started_at) VALUES (?, ?, ?, ?, ?)",
+		trackID, KindYT, owner, until, now)
+	if ok || err != nil {
+		return ok, err
+	}
+	return f.exec(ctx, "UPDATE music_fetches SET owner = ?, lease_until = ?, started_at = ? WHERE track_id = ? AND kind = ? AND lease_until <= ?",
+		owner, until, now, trackID, KindYT, now)
+}
+
+// renew keeps the lease until ctx ends; a lease that is lost ends ctx.
+func (f *Files) renew(ctx context.Context, trackID int64, owner string, cancel context.CancelCauseFunc) {
+	t := time.NewTicker(f.timing.renew)
+	defer t.Stop()
+	until := f.now().Add(f.timing.lease)
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-t.C:
+		}
+		next := f.now().Add(f.timing.lease)
+		ok, err := f.exec(ctx, "UPDATE music_fetches SET lease_until = ? WHERE track_id = ? AND kind = ? AND owner = ?",
+			next.UnixMilli(), trackID, KindYT, owner)
+		switch {
+		case ok:
+			until = next
+		case err == nil, f.now().After(until):
+			cancel(errLeaseLost)
+			return
+		}
+	}
+}
+
+// letGo gives the lease up, also when the service stops: the next process
+// need not wait for it to run out.
+func (f *Files) letGo(trackID int64, owner string) {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(f.ctx), bookTimeout)
+	defer cancel()
+	if _, err := f.exec(ctx, "DELETE FROM music_fetches WHERE track_id = ? AND kind = ? AND owner = ?", trackID, KindYT, owner); err != nil {
+		logx.Errorf("renditions: the lease of track %d: %v", trackID, err)
+	}
+}
+
+// watch ends ctx through cancel when nothing arrived from the source for
+// timing.stall; alive puts it off.
+func (f *Files) watch(cancel context.CancelCauseFunc) (alive func(), stop func()) {
+	t := time.AfterFunc(f.timing.stall, func() { cancel(errStalled) })
+	return func() { t.Reset(f.timing.stall) }, func() { t.Stop() }
+}
+
+// transfer takes the recording of the track from the source once and stores
+// it.
+func (f *Files) transfer(ctx context.Context, cancel context.CancelCauseFunc, trackID int64, owner string) error {
+	alive, stop := f.watch(cancel)
+	defer stop()
+	s, err := f.open(ctx, trackID, alive)
+	if err != nil {
+		return cause(ctx, err)
+	}
+	defer s.Body.Close()
+	switch {
+	case s.Size <= 0:
+		// The engine always says it (summary.md, "Реклама"); without it a
+		// recording cut short could not be told from a whole one.
+		return fmt.Errorf("%w: a recording of unknown length", ErrUnavailable)
+	case s.Size > f.cfg.MaxFileBytes || s.Size > f.cfg.MaxBytes:
+		return errors.Join(fmt.Errorf("%w: %w: %d bytes", ErrGone, errTooLarge, s.Size), f.mark(ctx, trackID))
+	}
+	written, err := f.reserve(ctx, s.Size)
+	if err != nil {
+		return err
+	}
+	defer written()
+
+	part := filepath.Join(f.tmp(), owner+".part")
+	defer func() { _ = os.Remove(part) }() // moved away when all went well
+	info, err := f.write(part, s, alive)
+	switch {
+	case errors.Is(err, errNotWhole):
+		// The bytes came in full and are no m4a: such a recording cannot
+		// be played on every client (ADR 0077 §4).
+		return errors.Join(fmt.Errorf("%w: %w", ErrGone, err), f.mark(ctx, trackID))
+	case err != nil:
+		return cause(ctx, err)
+	}
+	return cause(ctx, f.register(ctx, trackID, owner, part, s.Size, info))
+}
+
+// cause is err with the reason ctx ended, if it did.
+func cause(ctx context.Context, err error) error {
+	if err == nil || ctx.Err() == nil {
+		return err
+	}
+	return fmt.Errorf("%w: %w: %w", ErrUnavailable, context.Cause(ctx), err)
+}
+
+// write writes the recording to path and checks that it is whole.
+func (f *Files) write(path string, s *engine.Stream, alive func()) (*sound, error) {
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_TRUNC|os.O_RDWR, 0o600)
+	if err != nil {
+		return nil, fmt.Errorf("renditions: %w", err)
+	}
+	defer file.Close()
+	n, err := io.Copy(file, &aliveReader{r: io.LimitReader(s.Body, s.Size), alive: alive})
+	var pe *os.PathError
+	switch {
+	case errors.As(err, &pe):
+		return nil, fmt.Errorf("renditions: %w", err)
+	case err != nil:
+		return nil, fmt.Errorf("%w: %w: %v", ErrUnavailable, errShort, err)
+	case n != s.Size:
+		return nil, fmt.Errorf("%w: %w: %d bytes of %d", ErrUnavailable, errShort, n, s.Size)
+	}
+	if err := file.Sync(); err != nil {
+		return nil, fmt.Errorf("renditions: %w", err)
+	}
+	info, err := inspect(file, s.Size)
+	if err != nil {
+		return nil, err
+	}
+	if err := file.Close(); err != nil {
+		return nil, fmt.Errorf("renditions: %w", err)
+	}
+	return info, nil
+}
+
+// aliveReader calls alive with every read that brought something.
+type aliveReader struct {
+	r     io.Reader
+	alive func()
+}
+
+func (a *aliveReader) Read(p []byte) (int, error) {
+	n, err := a.r.Read(p)
+	if n > 0 {
+		a.alive()
+	}
+	return n, err
+}
+
+// register moves the file into its place and makes it the track's: a new
+// document. The file is there before the row, so a row never names a file
+// that was not written; a file without its row (a crash between the two) is
+// removed by sweep.
+func (f *Files) register(ctx context.Context, trackID int64, owner, part string, size int64, info *sound) error {
+	id, err := f.ids.NextId(ctx)
+	if err != nil {
+		return fmt.Errorf("renditions: an id for a document: %w", err)
+	}
+	hash, err := accessHash()
+	if err != nil {
+		return err
+	}
+	name := musicfiles.Path(id)
+	path := filepath.Join(f.cfg.Dir, filepath.FromSlash(name))
+	if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
+		return fmt.Errorf("renditions: %w", err)
+	}
+	if err := os.Rename(part, path); err != nil {
+		return fmt.Errorf("renditions: %w", err)
+	}
+	if err := f.insert(ctx, trackID, owner, id, hash, name, size, info); err != nil {
+		// Whether a commit that failed was applied is not known: a row
+		// left without its file is found out by hand.
+		return errors.Join(err, os.Remove(path))
+	}
+	f.sourceWorked()
+	return nil
+}
+
+func (f *Files) insert(ctx context.Context, trackID int64, owner string, id, hash int64, name string, size int64, info *sound) error {
+	tx, err := f.db.BeginTx(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("renditions: %w", err)
+	}
+	defer func() { _ = tx.Rollback() }()
+	var held string
+	if err := tx.QueryRowContext(ctx, "SELECT owner FROM music_fetches WHERE track_id = ? AND kind = ? FOR UPDATE", trackID, KindYT).Scan(&held); err != nil {
+		return fmt.Errorf("renditions: the lease of track %d: %w", trackID, err)
+	}
+	if held != owner {
+		return fmt.Errorf("%w: %w", ErrUnavailable, errLeaseLost)
+	}
+	now := f.millis()
+	bitrate := int64(0)
+	if info.seconds > 0 {
+		bitrate = int64(math.Round(float64(size) * 8 / info.seconds / 1000))
+	}
+	if _, err := tx.ExecContext(ctx,
+		"INSERT INTO music_renditions (document_id, access_hash, track_id, kind, codec, bitrate, duration, path, size, state, ready_track_id, created_at, handed_at)"+
+			" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+		id, hash, trackID, KindYT, CodecAAC, bitrate, int64(math.Round(info.seconds)), name, size, musicfiles.StateReady, trackID, now, now); err != nil {
+		return fmt.Errorf("renditions: %w", err)
+	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM music_unavailable_tracks WHERE track_id = ?", trackID); err != nil {
+		return fmt.Errorf("renditions: %w", err)
+	}
+	if err := tx.Commit(); err != nil {
+		return fmt.Errorf("renditions: %w", err)
+	}
+	return nil
+}
+
+// accessHash makes the access hash of a document as dfs makes those of
+// uploaded files: the type of the storage in the high half, which for an m4a
+// is storage.filePartial (GetStorageFileTypeConstructor of dfs), and 32
+// random bits.
+func accessHash() (int64, error) {
+	var b [4]byte
+	if _, err := rand.Read(b[:]); err != nil {
+		return 0, fmt.Errorf("renditions: %w", err)
+	}
+	return int64(mtproto.CRC32_storage_filePartial)<<32 | int64(binary.BigEndian.Uint32(b[:])), nil
+}
+
+// open asks the source for the recording of the track. The word that there
+// is none is taken only when it was given twice with a pause between, by
+// every id the engine knows the track by and after the catalog was searched
+// for it again, and while the source plays another track: the engine
+// answers "no source" too when its helper is away for a moment, when
+// YouTube is out of reach and for an id it forgot. The track is then marked
+// and ErrGone returned.
+func (f *Files) open(ctx context.Context, trackID int64, alive func()) (*engine.Stream, error) {
+	s, err := f.openAny(ctx, trackID, alive)
+	if !errors.Is(err, engine.ErrNoSource) {
+		return s, f.opened(ctx, trackID, err)
+	}
+	select {
+	case <-time.After(f.timing.secondLook):
+	case <-ctx.Done():
+		return nil, err
+	}
+	alive()
+	if ferr := f.reg.FindTrackAgain(ctx, trackID); ferr != nil {
+		if errors.Is(ferr, registry.ErrUnavailable) {
+			return nil, fmt.Errorf("%w: %w", ErrUnavailable, ferr)
+		}
+		return nil, ferr
+	}
+	s, err = f.openAny(ctx, trackID, alive)
+	if !errors.Is(err, engine.ErrNoSource) {
+		return s, f.opened(ctx, trackID, err)
+	}
+	works, perr := f.sourceWorks(ctx, trackID, alive)
+	if perr != nil {
+		return nil, perr
+	}
+	if !works {
+		return nil, fmt.Errorf("%w: no source, and no other track shows that the source works", ErrUnavailable)
+	}
+	return nil, errors.Join(fmt.Errorf("%w: %w", ErrGone, err), f.mark(ctx, trackID))
+}
+
+// opened turns the error of an attempt that gave no "no source" into one of
+// this package.
+func (f *Files) opened(ctx context.Context, trackID int64, err error) error {
+	switch {
+	case err == nil:
+		f.sourceWorked()
+		return nil
+	case errors.Is(err, engine.ErrFormat):
+		// A recording in another format is none for the clients (ADR 0077
+		// §4), and it did come from the source.
+		return errors.Join(fmt.Errorf("%w: %w", ErrGone, err), f.mark(ctx, trackID))
+	case errors.Is(err, engine.ErrUnavailable):
+		return fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	return err
+}
+
+// openAny asks for the track by each id of the engine in turn.
+func (f *Files) openAny(ctx context.Context, trackID int64, alive func()) (*engine.Stream, error) {
+	ids, err := f.reg.TrackEngineIDs(ctx, trackID)
+	if err != nil {
+		return nil, err
+	}
+	none := engine.ErrNoSource
+	for _, id := range ids[:min(len(ids), maxEngineIDs)] {
+		alive()
+		s, err := f.engine.OpenStream(ctx, id)
+		switch {
+		case err == nil:
+			return s, nil
+		case errors.Is(err, engine.ErrFormat):
+			none = err
+		case !errors.Is(err, engine.ErrNoSource):
+			return nil, err
+		}
+	}
+	return nil, none
+}
+
+func (f *Files) sourceWorked() {
+	f.mu.Lock()
+	f.lastOK = f.now()
+	f.mu.Unlock()
+}
+
+// sourceWorks tells whether the source gives recordings now: it gave one
+// within timing.works, or it gives one of the tracks fetched last, which is
+// asked for and not read.
+func (f *Files) sourceWorks(ctx context.Context, except int64, alive func()) (bool, error) {
+	f.mu.Lock()
+	recent := !f.lastOK.IsZero() && f.now().Sub(f.lastOK) < f.timing.works
+	f.mu.Unlock()
+	if recent {
+		return true, nil
+	}
+	rows, err := f.db.QueryContext(ctx,
+		"SELECT track_id FROM music_renditions WHERE track_id <> ? GROUP BY track_id ORDER BY MAX(created_at) DESC LIMIT ?", except, probes)
+	if err != nil {
+		return false, fmt.Errorf("renditions: %w", err)
+	}
+	defer rows.Close()
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return false, fmt.Errorf("renditions: %w", err)
+		}
+		ids = append(ids, id)
+	}
+	if err := rows.Err(); err != nil {
+		return false, fmt.Errorf("renditions: %w", err)
+	}
+	for _, id := range ids {
+		s, err := f.openAny(ctx, id, alive)
+		switch {
+		case err == nil:
+			s.Body.Close()
+			f.sourceWorked()
+			return true, nil
+		case errors.Is(err, engine.ErrFormat):
+			return true, nil
+		case !errors.Is(err, engine.ErrNoSource):
+			return false, fmt.Errorf("%w: %w", ErrUnavailable, err)
+		}
+	}
+	return false, nil
+}
+
+// mark marks the track as one the source has no recording of.
+func (f *Files) mark(ctx context.Context, trackID int64) error {
+	now := f.millis()
+	_, err := f.exec(ctx, "INSERT INTO music_unavailable_tracks (track_id, since, checked_at) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE checked_at = VALUES(checked_at)",
+		trackID, now, now)
+	return err
+}

@@ -71,7 +71,7 @@ func TestBffConfigCdn(t *testing.T) {
 		}
 		if set.Origin.Listen != DefaultOriginListen || set.Origin.MaxConcurrent != DefaultOriginMax ||
 			set.URLTTL != 6*time.Hour || set.HealthEvery != time.Minute || set.AvoidTTL != time.Hour ||
-			set.MinFileSize != 1<<20 || len(set.Kinds) != 2 || set.DevAllowHTTP {
+			set.MinFileSize != 1<<20 || len(set.Kinds) != 3 || set.MusicShare != DefaultMusicShare || set.DevAllowHTTP {
 			t.Fatalf("%s: settings %+v", f, set)
 		}
 		if _, ok := set.Delivery(202); ok {

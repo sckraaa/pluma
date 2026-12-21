@@ -54,4 +54,7 @@ type Config struct {
 	// deliveries, their route, the origin and the limits; off without a
 	// delivery with a BaseURL. Its tables are in the database of Mysql.
 	Cdn cdn.Config `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// MusicFileKey checks the file references of the documents of the Music
+	// section (task 135, pkg/musicfiles); empty: none of them is served.
+	MusicFileKey string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }

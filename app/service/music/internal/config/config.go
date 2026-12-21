@@ -20,6 +20,7 @@ import (
 
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
 	"github.com/zeromicro/go-zero/zrpc"
 )
 
@@ -33,6 +34,11 @@ type Config struct {
 	// CoverWait is how long an answer waits for covers not stored yet;
 	// the rest are stored in the background for the next answer.
 	CoverWait time.Duration `json:",default=2s"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Renditions is the cache of the audio files (task 135,
+	// migrate-20261222-music-135.sql).
+	Renditions renditions.Config
+	// IdGen gives the ids of their documents.
+	IdGen zrpc.RpcClientConf
 	// Dfs and Media store the covers as photos of Pluma.
 	Dfs   zrpc.RpcClientConf
 	Media zrpc.RpcClientConf

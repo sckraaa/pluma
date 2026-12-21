@@ -60,3 +60,8 @@ SSDB:
 Parts:
   Dir: ../data/parts
   MinFreeBytes: 1073741824
+# The audio files of the Music section (task 135, docs/ops/music.md), written
+# by the music service (Renditions.Dir of music.yaml) and only read here;
+# without that service the directory need not exist.
+Music:
+  Dir: ../data/music

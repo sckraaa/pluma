@@ -176,6 +176,10 @@ services:
       CDN_DEV_ALLOW_HTTP: ${CDN_DEV_ALLOW_HTTP:-}
       CDN_HEALTH_EVERY: ${CDN_HEALTH_EVERY:-}
       CDN_AVOID_TTL: ${CDN_AVOID_TTL:-}
+      CDN_MUSIC_SHARE: ${CDN_MUSIC_SHARE:-}
+      # The key of the file references of the Music section (task 135,
+      # docs/ops/music.md); empty: no track plays.
+      MUSIC_FILE_KEY: ${MUSIC_FILE_KEY:-}
 
   # Prepares Garage for dfs (pkg/garage) and exits: node layout, the dfs
   # key, the buckets. Idempotent; dfs starts only after it succeeded.
@@ -493,6 +497,10 @@ services:
       CDN_DEV_ALLOW_HTTP: ${CDN_DEV_ALLOW_HTTP:-}
       CDN_HEALTH_EVERY: ${CDN_HEALTH_EVERY:-}
       CDN_AVOID_TTL: ${CDN_AVOID_TTL:-}
+      CDN_MUSIC_SHARE: ${CDN_MUSIC_SHARE:-}
+      # The key of the file references of the Music section (task 135,
+      # docs/ops/music.md); empty: no track plays.
+      MUSIC_FILE_KEY: ${MUSIC_FILE_KEY:-}
     stop_grace_period: 30s
     depends_on:
       sync:

@@ -168,8 +168,16 @@ func (s *Service) PlumaMusicClearHistory(context.Context, *mtproto.TLPlumaMusicC
 
 // PlumaMusicGetTrackFile
 // plumaMusic.getTrackFile id:long quality:PlumaMusicQuality = plumaMusic.TrackFile;
-func (s *Service) PlumaMusicGetTrackFile(context.Context, *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetTrackFile(ctx context.Context, request *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getTrackFile - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetTrackFile(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetTrackClip

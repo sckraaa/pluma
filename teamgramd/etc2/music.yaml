@@ -5,7 +5,7 @@ Etcd:
     - etcd:2379
   Key: service.music
 # An answer may wait for one call of the engine (Engine.Timeout) and a
-# little for covers (CoverWait).
+# little for covers (CoverWait), or for a track to come (Renditions.Wait).
 Timeout: 20000
 Log:
   ServiceName: service.music
@@ -39,7 +39,28 @@ Engine:
   Slots: 4
   Queue: 64
   Timeout: 15s
+  # Recordings taken from the source at once, and how many more may wait
+  # (the YouTube helper runs 5 yt-dlp at once).
+  Streams: 5
+  StreamQueue: 64
 CoverWait: 2s
+
+# The cache of the audio files (task 135, migrate-20261222-music-135.sql,
+# docs/ops/music.md): Dir is the directory dfs reads too (Music.Dir of
+# dfs.yaml). MaxBytes is the limit of the files, 20 GiB; MinFreeBytes stays
+# free on their disk. Wait is how long plumaMusic.getTrackFile waits for a
+# track to come before it answers MUSIC_TRACK_PREPARING.
+Renditions:
+  Dir: /srv/pluma-music
+  MaxBytes: 21474836480
+  MinFreeBytes: 1073741824
+  Wait: 8s
+IdGen:
+  Timeout: 2000
+  Etcd:
+    Hosts:
+      - etcd:2379
+    Key: service.idgen
 
 # The covers are stored as photos of Pluma.
 Dfs:

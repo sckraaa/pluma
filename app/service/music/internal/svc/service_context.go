@@ -21,10 +21,12 @@ import (
 
 	"github.com/teamgram/marmota/pkg/net/rpcx"
 	dfs_client "github.com/teamgram/teamgram-server/app/service/dfs/client"
+	idgen_client "github.com/teamgram/teamgram-server/app/service/idgen/client"
 	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/config"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
 	"github.com/teamgram/teamgram-server/pkg/webfetch"
 
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
@@ -36,6 +38,8 @@ type ServiceContext struct {
 	Config   config.Config
 	Engine   *engine.Client
 	Registry *registry.Registry
+	// Files is the cache of the audio files (task 135).
+	Files *renditions.Files
 }
 
 // NewServiceContext connects the service. A configuration that cannot work
@@ -58,10 +62,17 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		Dfs:   dfs_client.NewDfsClient(rpcx.GetCachedRpcClient(c.Dfs)),
 		Media: media_client.NewMediaClient(rpcx.GetCachedRpcClient(c.Media)),
 	}}
+	reg := registry.New(db, e, photos)
+	ids := idgen_client.NewIDGenClient2(rpcx.GetCachedRpcClient(c.IdGen))
+	files, err := renditions.New(c.Renditions, db, e, reg, &ids)
+	if err != nil {
+		return nil, err
+	}
 	return &ServiceContext{
 		Config:   c,
 		Engine:   e,
-		Registry: registry.New(db, e, photos),
+		Registry: reg,
+		Files:    files,
 	}, nil
 }
 

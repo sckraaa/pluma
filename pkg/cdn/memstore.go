@@ -34,6 +34,7 @@ type MemStore struct {
 	replicas map[replicaKey]*Replica
 	health   map[int32]*DeliveryHealth
 	usage    map[usageKey]*DeliveryUsage
+	music    map[usageKey]*DeliveryUsage
 }
 
 type replicaKey struct {
@@ -56,6 +57,7 @@ func NewMemStore() *MemStore {
 		replicas: map[replicaKey]*Replica{},
 		health:   map[int32]*DeliveryHealth{},
 		usage:    map[usageKey]*DeliveryUsage{},
+		music:    map[usageKey]*DeliveryUsage{},
 	}
 }
 
@@ -265,6 +267,19 @@ func (m *MemStore) MarkFailed(_ context.Context, c *Claim, reason string, nextTr
 	return true, nil
 }
 
+func (m *MemStore) Drop(_ context.Context, c *Claim) (bool, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.err != nil {
+		return false, m.err
+	}
+	if m.held(c) == nil {
+		return false, nil
+	}
+	delete(m.replicas, replicaKey{c.File.RowId, c.TargetId})
+	return true, nil
+}
+
 func (m *MemStore) MarkAbsent(_ context.Context, rowId int64, targetId int32, now int64) (bool, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -320,6 +335,14 @@ func (m *MemStore) PutDeliveryHealth(_ context.Context, h *DeliveryHealth) error
 }
 
 func (m *MemStore) AddUsage(_ context.Context, dcId int32, month string, originBytes, edgeBytesEst int64) error {
+	return m.addUsage(m.usage, dcId, month, originBytes, edgeBytesEst)
+}
+
+func (m *MemStore) AddMusicUsage(_ context.Context, dcId int32, month string, originBytes, edgeBytesEst int64) error {
+	return m.addUsage(m.music, dcId, month, originBytes, edgeBytesEst)
+}
+
+func (m *MemStore) addUsage(usage map[usageKey]*DeliveryUsage, dcId int32, month string, originBytes, edgeBytesEst int64) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if m.err != nil {
@@ -328,10 +351,10 @@ func (m *MemStore) AddUsage(_ context.Context, dcId int32, month string, originB
 	if err := checkUsage(month, originBytes, edgeBytesEst); err != nil {
 		return err
 	}
-	u, ok := m.usage[usageKey{dcId, month}]
+	u, ok := usage[usageKey{dcId, month}]
 	if !ok {
 		u = &DeliveryUsage{DcId: dcId, Month: month}
-		m.usage[usageKey{dcId, month}] = u
+		usage[usageKey{dcId, month}] = u
 	}
 	u.OriginBytes += originBytes
 	u.EdgeBytesEst += edgeBytesEst
@@ -339,12 +362,20 @@ func (m *MemStore) AddUsage(_ context.Context, dcId int32, month string, originB
 }
 
 func (m *MemStore) Usage(_ context.Context, dcId int32, month string) (DeliveryUsage, error) {
+	return m.readUsage(m.usage, dcId, month)
+}
+
+func (m *MemStore) MusicUsage(_ context.Context, dcId int32, month string) (DeliveryUsage, error) {
+	return m.readUsage(m.music, dcId, month)
+}
+
+func (m *MemStore) readUsage(usage map[usageKey]*DeliveryUsage, dcId int32, month string) (DeliveryUsage, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if m.err != nil {
 		return DeliveryUsage{}, m.err
 	}
-	if u, ok := m.usage[usageKey{dcId, month}]; ok {
+	if u, ok := usage[usageKey{dcId, month}]; ok {
 		return *u, nil
 	}
 	return DeliveryUsage{DcId: dcId, Month: month}, nil

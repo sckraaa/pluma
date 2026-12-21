@@ -99,6 +99,9 @@ type Track struct {
 	AlbumID   int64
 	ArtistID  int64
 	Explicit  bool
+	// Unavailable is a track the source has no recording of
+	// (music_unavailable_tracks, kept by package renditions).
+	Unavailable bool
 	// Album is the title of AlbumID, Cover its cover; both empty without
 	// an album.
 	Album string

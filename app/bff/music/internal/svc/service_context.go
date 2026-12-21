@@ -18,17 +18,31 @@ package svc
 import (
 	"github.com/teamgram/marmota/pkg/net/rpcx"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/config"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
+	"github.com/teamgram/teamgram-server/pkg/musicfiles"
+
+	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-zero/core/stores/kv"
 )
 
 type ServiceContext struct {
 	Config config.Config
 	Music  musicclient.MusicClient
+	// FileKey signs the file references of the tracks; nil: no track is
+	// handed out.
+	FileKey *musicfiles.Key
+	// Limits bounds the requests of each user.
+	Limits limits.Taker
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
+	key, err := musicfiles.NewKey(c.FileKey)
+	logx.Must(err)
 	return &ServiceContext{
-		Config: c,
-		Music:  musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
+		Config:  c,
+		FileKey: key,
+		Limits:  limits.New(kv.NewStore(c.KV)),
+		Music:   musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
 	}
 }

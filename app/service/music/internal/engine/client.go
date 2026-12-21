@@ -83,6 +83,9 @@ const (
 	placeholderID  = "0000000000000000000000"
 	placeholderTTL = time.Hour
 
+	// DefaultStreams is Config.Streams when it is not set.
+	DefaultStreams = 5
+
 	// coverQueue is how many covers may wait for a slot of the covers.
 	coverQueue = 32
 )
@@ -115,6 +118,12 @@ type Config struct {
 	Queue int `json:",default=64"` //nolint:staticcheck // as above
 	// Timeout bounds one call, its wait in the queue included.
 	Timeout time.Duration `json:",default=15s"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Streams is how many recordings the whole service takes from the
+	// source at once (stream.go), StreamQueue how many more may wait. They
+	// are apart from Slots: a stream lasts seconds and must not keep a user
+	// from the catalog. The YouTube helper runs 5 yt-dlp at once.
+	Streams     int `json:",default=5"`  //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	StreamQueue int `json:",default=64"` //nolint:staticcheck // as above
 }
 
 // Client calls the engine.
@@ -129,7 +138,9 @@ type Client struct {
 	// gate (coverSlots), so that the covers of a long list never take the
 	// engine from the calls a user waits for.
 	covers *gate
-	now    func() time.Time
+	// streams bounds the recordings taken from the source (StreamSlot).
+	streams *gate
+	now     func() time.Time
 
 	bootMu   sync.Mutex
 	bootTry  time.Time // the last attempt to create the account
@@ -152,6 +163,12 @@ func New(c Config) (*Client, error) {
 	if c.Slots <= 0 || c.Queue < 0 || c.Timeout <= 0 {
 		return nil, fmt.Errorf("engine: slots %d, queue %d, timeout %v", c.Slots, c.Queue, c.Timeout)
 	}
+	if c.Streams == 0 {
+		c.Streams = DefaultStreams
+	}
+	if c.Streams < 0 || c.StreamQueue < 0 {
+		return nil, fmt.Errorf("engine: streams %d, queue of streams %d", c.Streams, c.StreamQueue)
+	}
 	return &Client{
 		base:     strings.TrimRight(c.URL, "/"),
 		user:     c.User,
@@ -164,9 +181,10 @@ func New(c Config) (*Client, error) {
 			MaxIdleConnsPerHost: c.Slots,
 			IdleConnTimeout:     90 * time.Second,
 		}},
-		gate:   newGate(c.Slots, c.Queue, true),
-		covers: newGate(coverSlots(c.Slots), coverQueue, false),
-		now:    time.Now,
+		gate:    newGate(c.Slots, c.Queue, callGauges),
+		covers:  newGate(coverSlots(c.Slots), coverQueue, nil),
+		streams: newGate(c.Streams, c.StreamQueue, streamGauges),
+		now:     time.Now,
 	}, nil
 }
 
@@ -405,10 +423,24 @@ func (c *Client) callOnce(ctx context.Context, method string, params url.Values,
 	return c.decode(resp, out)
 }
 
-// get sends a Subsonic GET with the service's credentials: a new salt and
+// get sends a Subsonic GET (send) and refuses every answer but HTTP 200.
+func (c *Client) get(ctx context.Context, method string, params url.Values) (*http.Response, error) {
+	resp, err := c.send(ctx, method, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxDrain))
+		resp.Body.Close()
+		return nil, fmt.Errorf("%w: %s answered HTTP %d", ErrUnavailable, method, resp.StatusCode)
+	}
+	return resp, nil
+}
+
+// send sends a Subsonic GET with the service's credentials: a new salt and
 // its token for every call (u, t, s). The address carries them, so no
 // error of this client ever includes it.
-func (c *Client) get(ctx context.Context, method string, params url.Values) (*http.Response, error) {
+func (c *Client) send(ctx context.Context, method string, params url.Values) (*http.Response, error) {
 	q := url.Values{}
 	for k, v := range params {
 		q[k] = v
@@ -432,11 +464,6 @@ func (c *Client) get(ctx context.Context, method string, params url.Values) (*ht
 	resp, err := c.http.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %s: %v", ErrUnavailable, method, scrub(err))
-	}
-	if resp.StatusCode != http.StatusOK {
-		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxDrain))
-		resp.Body.Close()
-		return nil, fmt.Errorf("%w: %s answered HTTP %d", ErrUnavailable, method, resp.StatusCode)
 	}
 	return resp, nil
 }

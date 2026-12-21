@@ -25,4 +25,5 @@ const (
 	CRC32_dfs_uploadRingtoneFile       TLConstructor = 45335985    // 0x2b3c5b1
 	CRC32_dfs_uploadedProfilePhoto     TLConstructor = -1549129612 // 0xa3aa2874
 	CRC32_dfs_importDocument           TLConstructor = -912818358  // 0xc9977f4a pluma: task 024
+	CRC32_dfs_downloadMusicFile        TLConstructor = -137863533  // 0xf7c85e93 pluma: task 135
 )
