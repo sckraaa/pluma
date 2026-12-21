@@ -29,6 +29,7 @@ const (
 	KindDocument  FileKind = 1 // inputDocumentFileLocation
 	KindPhoto     FileKind = 2 // inputPhotoFileLocation, one size of the photo
 	KindEncrypted FileKind = 3 // inputEncryptedFileLocation, a secret chat file
+	KindMusic     FileKind = 4 // an audio file of the Music section (music.go), also an inputDocumentFileLocation
 )
 
 // FileKey identifies a file of cdn_files.
@@ -58,6 +59,9 @@ func Wants(req *mtproto.TLUploadGetFile) bool {
 //   - a size of a photo (thumb_size is the size; a photo has no file
 //     without one);
 //   - a secret chat file.
+//
+// A document of the Music section is KindDocument here too: only the caller
+// knows it is one, and asks by RedirectMusic (music.go).
 //
 // Avatars (inputPeerPhotoFileLocation), sticker set thumbnails, group call
 // streams, secure, takeout and legacy locations stay at home.

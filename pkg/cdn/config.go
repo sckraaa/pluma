@@ -48,7 +48,7 @@ type Config struct {
 	// MinFileSize is CDN_MIN_FILE_SIZE, a multiple of 1 MiB ("1048576").
 	MinFileSize string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	// Kinds are the kinds of files that go through the CDN, CDN_KINDS
-	// ("document,photo"); the files of secret chats never do.
+	// ("document,photo,music"); the files of secret chats never do.
 	Kinds string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	// DevAllowHTTP is CDN_DEV_ALLOW_HTTP: "1" lets a delivery have an
 	// http:// BaseURL. Only the stand of the e2e tests sets it.
@@ -59,6 +59,9 @@ type Config struct {
 	// AvoidTTL is how long a key avoids a delivery its client fell back
 	// from, CDN_AVOID_TTL ("1h").
 	AvoidTTL string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// MusicShare is the part of the monthly budget of each delivery that
+	// music may take, in percent, CDN_MUSIC_SHARE ("40").
+	MusicShare string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }
 
 // DeliveryConfig is a delivery in Config.
@@ -108,10 +111,11 @@ const (
 	DefaultOriginMax       = 16
 	DefaultURLTTL          = 6 * time.Hour
 	DefaultPrepareRateMbit = 800
-	DefaultKinds           = "document,photo"
+	DefaultKinds           = "document,photo,music"
 	DefaultHealthEvery     = time.Minute
 	DefaultAvoidTTL        = time.Hour
 	DefaultMonthlyGB       = 800
+	DefaultMusicShare      = 40
 
 	minURLTTL        = 10 * time.Second
 	maxURLTTL        = 24 * time.Hour
@@ -141,6 +145,9 @@ type Settings struct {
 	DevAllowHTTP bool
 	HealthEvery  time.Duration
 	AvoidTTL     time.Duration
+	// MusicShare is the part of the budget of a delivery music may take,
+	// in percent.
+	MusicShare int64
 }
 
 // OriginSettings are the parsed OriginConfig.
@@ -216,6 +223,9 @@ func (c Config) Parse() (*Settings, error) {
 	}
 	if s.Kinds, err = parseKinds(c.Kinds); err != nil {
 		return nil, err
+	}
+	if s.MusicShare, err = intOr(c.MusicShare, DefaultMusicShare); err != nil || s.MusicShare < 1 || s.MusicShare > 100 {
+		return nil, fmt.Errorf("cdn: CDN_MUSIC_SHARE %q: percent from 1 to 100", c.MusicShare)
 	}
 
 	var ids []int32
@@ -415,7 +425,7 @@ func (c OriginConfig) parse(s *Settings) error {
 }
 
 // kindNames are the names of CDN_KINDS.
-var kindNames = map[string]FileKind{"document": KindDocument, "photo": KindPhoto}
+var kindNames = map[string]FileKind{"document": KindDocument, "photo": KindPhoto, "music": KindMusic}
 
 // parseKinds parses CDN_KINDS, names separated by commas.
 func parseKinds(v string) ([]FileKind, error) {
@@ -433,7 +443,7 @@ func parseKinds(v string) ([]FileKind, error) {
 		}
 		k, ok := kindNames[name]
 		if !ok {
-			return nil, fmt.Errorf("cdn: CDN_KINDS: unknown kind %q, want document or photo", name)
+			return nil, fmt.Errorf("cdn: CDN_KINDS: unknown kind %q, want document, photo or music", name)
 		}
 		if !slices.Contains(kinds, k) {
 			kinds = append(kinds, k)

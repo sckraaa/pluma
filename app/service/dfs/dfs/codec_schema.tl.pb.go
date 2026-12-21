@@ -96,6 +96,11 @@ var clazzIdRegisters2 = map[int32]func() mtproto.TLObject{
 			Constructor: -912818358,
 		}
 	},
+	-137863533: func() mtproto.TLObject { // 0xf7c85e93 pluma: task 135
+		return &TLDfsDownloadMusicFile{
+			Constructor: -137863533,
+		}
+	},
 }
 
 func NewTLObjectByClassID(classId int32) mtproto.TLObject {
@@ -858,6 +863,50 @@ func (m *TLDfsImportDocument) Decode(dBuf *mtproto.DecodeBuf) error {
 		}
 		m.Attributes = v8
 
+		return dBuf.GetError()
+
+	default:
+		// log.Errorf("")
+	}
+	return dBuf.GetError()
+}
+
+// TLDfsDownloadMusicFile (pluma: task 135)
+///////////////////////////////////////////////////////////////////////////////
+
+func (m *TLDfsDownloadMusicFile) Encode(x *mtproto.EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xf7c85e93:
+		x.UInt(0xf7c85e93)
+
+		// no flags
+
+		x.String(m.GetPath())
+		x.Long(m.GetSize())
+		x.Long(m.GetOffset())
+		x.Int(m.GetLimit())
+
+	default:
+		// log.Errorf("")
+	}
+
+	return nil
+}
+
+func (m *TLDfsDownloadMusicFile) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLDfsDownloadMusicFile) Decode(dBuf *mtproto.DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xf7c85e93:
+
+		// not has flags
+
+		m.Path = dBuf.String()
+		m.Size = dBuf.Long()
+		m.Offset = dBuf.Long()
+		m.Limit = dBuf.Int()
 		return dBuf.GetError()
 
 	default:

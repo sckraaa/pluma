@@ -26,6 +26,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -43,7 +44,28 @@ const (
 	FaultHTTP
 	// FaultSubsonic answers a Subsonic error 0 ("a generic error").
 	FaultSubsonic
+	// FaultBlocked answers as the engine does while the source refuses the
+	// server: HTTP 404 and a Subsonic error 70 that says so.
+	FaultBlocked
+	// FaultLimited answers HTTP 429 and a Subsonic error 0, as while the
+	// source limits the rate of the server.
+	FaultLimited
 )
+
+// Recording is what the stream of a song gives.
+type Recording struct {
+	Data []byte
+	// Type is the content type, audio/mp4 when empty.
+	Type string
+	// CutAt ends the connection after so many bytes, CutTimes times (0:
+	// never).
+	CutAt, CutTimes int
+	// Fails answers so many requests with "no source" first.
+	Fails int
+	// Hold, when not nil, is waited for before the first byte, as the
+	// source is.
+	Hold chan struct{}
+}
 
 // Engine is the double. Its fields may be set before the first call and,
 // under Lock, later.
@@ -61,6 +83,13 @@ type Engine struct {
 	TopSongs    map[string][]engine.Song
 	Covers      map[string][]byte
 	Placeholder []byte
+	// Recordings are the streams by the song's id; a song without one has
+	// no source. Search is what search3 answers for a query.
+	Recordings map[string]*Recording
+	Search     map[string][]engine.Song
+	// Ranged counts the streams asked for with a Range, of which the
+	// engine keeps copies on its disk.
+	Ranged int
 
 	// Delay holds the answers of a method (getAlbum…) that long; Faults
 	// make a method fail.
@@ -86,6 +115,8 @@ func New() *Engine {
 		TopSongs:    map[string][]engine.Song{},
 		Covers:      map[string][]byte{},
 		Placeholder: []byte("placeholder picture"),
+		Recordings:  map[string]*Recording{},
+		Search:      map[string][]engine.Song{},
 		Delay:       map[string]time.Duration{},
 		Faults:      map[string]Fault{},
 		Calls:       map[string]int{},
@@ -147,6 +178,17 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 	case FaultSubsonic:
 		failed(w, 0, "A generic error.")
 		return
+	case FaultBlocked:
+		failedHTTP(w, http.StatusNotFound, 70, "Songs from the web are blocked on this server right now.")
+		return
+	case FaultLimited:
+		w.Header().Set("Retry-After", "60")
+		failedHTTP(w, http.StatusTooManyRequests, 0, "Too many songs from the web right now. Try again in a few minutes.")
+		return
+	}
+	if method == "stream" {
+		e.stream(w, r)
+		return
 	}
 	e.Lock()
 	defer e.Unlock()
@@ -171,6 +213,8 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 		}
 	case "getTopSongs":
 		ok200(w, map[string]any{"topSongs": map[string]any{"song": e.TopSongs[q.Get("artist")]}})
+	case "search3":
+		ok200(w, map[string]any{"searchResult3": map[string]any{"song": e.Search[q.Get("query")]}})
 	case "getCoverArt":
 		img, found := e.Covers[q.Get("id")]
 		if !found {
@@ -181,6 +225,54 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 	default:
 		failed(w, 0, "Unknown method")
 	}
+}
+
+// stream gives the recording of a song, whole.
+func (e *Engine) stream(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query()
+	e.Lock()
+	if !e.authorized(q.Get("u"), q.Get("t"), q.Get("s")) {
+		e.Unlock()
+		failed(w, 40, "Wrong username or password")
+		return
+	}
+	if r.Header.Get("Range") != "" {
+		e.Ranged++
+	}
+	rec, ok := e.Recordings[q.Get("id")]
+	if ok && rec.Fails > 0 {
+		rec.Fails--
+		ok = false
+	}
+	if !ok {
+		e.Unlock()
+		failedHTTP(w, http.StatusNotFound, 70, "No playable source found for this track")
+		return
+	}
+	data, typ, hold, cut := rec.Data, rec.Type, rec.Hold, 0
+	if rec.CutTimes > 0 {
+		rec.CutTimes--
+		cut = rec.CutAt
+	}
+	e.Unlock()
+	if hold != nil {
+		select {
+		case <-hold:
+		case <-r.Context().Done():
+			return
+		}
+	}
+	if typ == "" {
+		typ = "audio/mp4"
+	}
+	w.Header().Set("Content-Type", typ)
+	w.Header().Set("Content-Length", strconv.Itoa(len(data)))
+	if cut > 0 {
+		_, _ = w.Write(data[:cut])
+		_ = http.NewResponseController(w).Flush()
+		panic(http.ErrAbortHandler)
+	}
+	_, _ = w.Write(data)
 }
 
 // bootstrap creates the first account, as the engine does while it has
@@ -226,7 +318,12 @@ func ok200(w http.ResponseWriter, fields map[string]any) {
 }
 
 func failed(w http.ResponseWriter, code int, message string) {
+	failedHTTP(w, http.StatusOK, code, message)
+}
+
+func failedHTTP(w http.ResponseWriter, status, code int, message string) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(map[string]any{"subsonic-response": map[string]any{
 		"status": "failed", "version": "1.16.1",
 		"error": map[string]any{"code": code, "message": message},

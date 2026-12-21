@@ -120,7 +120,9 @@ type Origin struct {
 	set    *Settings
 	reader FileReader
 	usage  UsageCounter
-	now    func() time.Time
+	// music counts the bytes of music files besides usage; nil: not apart.
+	music UsageCounter
+	now   func() time.Time
 	// busy bounds the requests that read files (MaxConcurrent): past it,
 	// 503.
 	busy chan struct{}
@@ -222,7 +224,7 @@ func (o *Origin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	defer metricOriginInflight.Dec()
 
 	cw := &countingWriter{ResponseWriter: w}
-	dc, err := o.serve(cw, r)
+	dc, kind, err := o.serve(cw, r)
 	status := strconv.Itoa(cw.statusCode())
 	if err != nil {
 		status = "aborted"
@@ -232,6 +234,9 @@ func (o *Origin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		metricOriginBytes.Add(float64(cw.n))
 		if dc != 0 {
 			o.usage.CountOrigin(dc, cw.n)
+			if kind == KindMusic && o.music != nil {
+				o.music.CountOrigin(dc, cw.n)
+			}
 		}
 	}
 	logx.WithContext(r.Context()).WithDuration(time.Since(start)).Infof("cdn origin: %s %s, %d bytes", r.Method, status, cw.n)
@@ -244,25 +249,26 @@ func (o *Origin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 // serve answers r; it returns the delivery the bytes are counted for (0
-// for none) and an error when the read of the file failed mid-answer.
-func (o *Origin) serve(w http.ResponseWriter, r *http.Request) (int32, error) {
+// for none), the kind of the file (0 for none) and an error when the read of
+// the file failed mid-answer.
+func (o *Origin) serve(w http.ResponseWriter, r *http.Request) (int32, FileKind, error) {
 	h := w.Header()
 	h.Set("Cache-Control", "no-store") // an answer that is not an object is never kept
 	access := o.match([]byte(r.Header.Get(OriginAuthHeader)))
 	if access == nil {
 		http.Error(w, "forbidden", http.StatusForbidden)
-		return 0, nil
+		return 0, 0, nil
 	}
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
 		h.Set("Allow", "GET, HEAD")
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return 0, nil
+		return 0, 0, nil
 	}
 	// A path with %-escapes is not one the signers make.
 	path := r.URL.Path
 	if r.URL.RawPath != "" {
 		http.NotFound(w, r)
-		return 0, nil
+		return 0, 0, nil
 	}
 
 	var dc int32
@@ -273,7 +279,7 @@ func (o *Origin) serve(w http.ResponseWriter, r *http.Request) (int32, error) {
 	case objectPathRe.MatchString(path):
 		if access.plain == nil {
 			http.NotFound(w, r)
-			return 0, nil
+			return 0, 0, nil
 		}
 		dc = access.plain.ID
 	case len(access.signed) > 0 && signedPathRe.MatchString(path):
@@ -282,14 +288,14 @@ func (o *Origin) serve(w http.ResponseWriter, r *http.Request) (int32, error) {
 		dc, path, bucket, status = o.verify(access.signed, path)
 		if status != 0 {
 			http.Error(w, http.StatusText(status), status)
-			return 0, nil
+			return 0, 0, nil
 		}
 		// The URL stops working at bucket: the CDN keeps the object as
 		// long, not longer.
 		cacheControl = "public, max-age=" + strconv.FormatInt(max(bucket-o.now().Unix(), 0), 10)
 	default:
 		http.NotFound(w, r)
-		return 0, nil
+		return 0, 0, nil
 	}
 
 	h.Set("Content-Type", "application/octet-stream") // set, so that ServeContent does not sniff; http.Error sets its own
@@ -297,7 +303,7 @@ func (o *Origin) serve(w http.ResponseWriter, r *http.Request) (int32, error) {
 		h.Set("Cache-Control", cacheControl)
 		h.Set("ETag", canaryETag)
 		http.ServeContent(w, r, "", time.Time{}, bytes.NewReader(canaryBytes))
-		return dc, nil
+		return dc, 0, nil
 	}
 
 	select {
@@ -306,26 +312,34 @@ func (o *Origin) serve(w http.ResponseWriter, r *http.Request) (int32, error) {
 	default:
 		h.Set("Retry-After", "1")
 		http.Error(w, "busy", http.StatusServiceUnavailable)
-		return 0, nil
+		return 0, 0, nil
 	}
 	id, _ := hex.DecodeString(path[len("/o/"):]) // the pattern checked it
 	f, err := o.store.ByToken(r.Context(), id)
 	if err != nil {
 		logx.WithContext(r.Context()).Errorf("cdn origin: find the file: %v", err)
 		http.Error(w, "internal error", http.StatusInternalServerError)
-		return 0, nil
+		return 0, 0, nil
 	}
 	// A file that is not prepared, or whose kind no longer goes through
 	// the CDN (a secret chat file never does), is not there.
 	if f == nil || f.Hashes == nil || !f.HasKey() || !o.set.AllowsKind(f.Key.Kind) || f.Size <= 0 || f.Size > MaxCipherSize {
 		http.NotFound(w, r)
-		return 0, nil
+		return 0, 0, nil
+	}
+	if f.Key.Kind == KindMusic {
+		// It may have left its cache since it was prepared: known before
+		// the status is sent, that is a 404 and not a cut connection.
+		if _, err = o.reader.ReadPart(r.Context(), Location(f.Key), 0, musicProbe); errors.Is(err, ErrNoFile) {
+			http.NotFound(w, r)
+			return 0, 0, nil
+		}
 	}
 	cr, err := newCipherReader(r.Context(), o.reader, f)
 	if err != nil {
 		logx.WithContext(r.Context()).Errorf("cdn origin: file row %d: %v", f.RowId, err)
 		http.Error(w, "internal error", http.StatusInternalServerError)
-		return 0, nil
+		return 0, 0, nil
 	}
 	h.Set("Cache-Control", cacheControl)
 	h.Set("ETag", `"`+hex.EncodeToString(id)+`"`)
@@ -335,11 +349,11 @@ func (o *Origin) serve(w http.ResponseWriter, r *http.Request) (int32, error) {
 			// The CDN dropped the request, which ended the read: nothing
 			// failed here, and net/http closes the connection of a short
 			// body by itself.
-			return dc, nil
+			return dc, f.Key.Kind, nil
 		}
-		return dc, fmt.Errorf("file row %d: %w", f.RowId, err)
+		return dc, f.Key.Kind, fmt.Errorf("file row %d: %w", f.RowId, err)
 	}
-	return dc, nil
+	return dc, f.Key.Kind, nil
 }
 
 // plainID is the delivery the canary of /c/v1 with this value is counted

@@ -2,12 +2,12 @@
 
 Раздел «Музыка» (ADR 0077, задача 128). Клиенты говорят с ним только по MTProto: методы `plumaMusic.*` обслуживает bff (`app/bff/music`), а он передаёт каталог сервису `music` (`app/service/music`). Сервис `music` — единственный, кто вызывает музыкальный движок: сервер OpenSubsonic с каталогом, поиском и потоком с YouTube. Движок не виден ни из интернета, ни клиентам, ни другим сервисам Pluma. Мессенджер от музыки не зависит: без сервиса или без движка bff отвечает на методы музыки `400 MUSIC_UNAVAILABLE`, всё остальное работает как раньше.
 
-Этот документ — стенд и запуск (задачи 132, 134). Дом — срез `music.slice`, том кэша, адрес выхода на YouTube, метрики и алерты, порядок обновления образов — дописывает задача 133.
+Этот документ — стенд и запуск (задачи 132, 134) и звуковые файлы (задача 135). Дом — срез `music.slice`, том кэша, адрес выхода на YouTube, метрики и алерты, порядок обновления образов — дописывает задача 133.
 
 ## Состав (`docker-compose.music.yaml`)
 | Контейнер | Образ | Сети | Память по умолчанию | Что делает |
 |---|---|---|---|---|
-| `music` | образ сервисов Pluma (`TEAMGRAM_IMAGE`) | `teamgram_net` (адрес `PLUMA_MUSIC_IP`, по умолчанию 172.20.255.11), `music_net` | `MUSIC_MEMORY` = 256m | реестр каталога в MySQL, обложки через dfs и media, вызовы движка |
+| `music` | образ сервисов Pluma (`TEAMGRAM_IMAGE`) | `teamgram_net` (адрес `PLUMA_MUSIC_IP`, по умолчанию 172.20.255.11), `music_net` | `MUSIC_MEMORY` = 256m | реестр каталога в MySQL, обложки через dfs и media, вызовы движка, кэш звуковых файлов (`MUSIC_FILES`, по умолчанию том `music_files`) |
 | `music-engine` | движок, официальный образ по digest (`MUSIC_ENGINE_IMAGE`) | `music_net` | `MUSIC_ENGINE_MEMORY` = 768m, `MUSIC_ENGINE_CPUS` = 2 | каталог, поиск, обложки, поток с YouTube |
 | `music-ytdlp` | помощник движка для YouTube (yt-dlp за HTTP), официальный образ по digest (`MUSIC_YTDLP_IMAGE`) | `music_net` | `MUSIC_YTDLP_MEMORY` = 384m, `MUSIC_YTDLP_CPUS` = 2 | адреса и поток звука с YouTube |
 
@@ -43,17 +43,34 @@
 - Сервис называет себя своим именем клиента `pluma-music` и User-Agent `Pluma-Music/1.0`, не именем движка: это запрещают правила товарного знака движка; закреплено тестом `TestOwnName`.
 
 ## Включение
-1. Миграция `teamgramd/deploy/sql/migrate-20261221-music.sql` (реестр: `music_tracks`, `music_albums`, `music_artists` и служебные таблицы); сервис migrate применяет её сам, повторный запуск безопасен.
-2. В `.env`: `MUSIC_ENGINE_PASSWORD=<openssl rand -hex 32>`; пределы и адрес — по умолчанию (`.env.example`, раздел «Music»).
+1. Миграция `teamgramd/deploy/sql/migrate-20261221-music.sql` (реестр: `music_tracks`, `music_albums`, `music_artists` и служебные таблицы) и `migrate-20261222-music-135.sql` (звуковые файлы: `music_renditions`, `music_fetches`, `music_unavailable_tracks`; учёт CDN `cdn_music_usage`); сервис migrate применяет их сам, повторный запуск безопасен.
+2. В `.env`: `MUSIC_ENGINE_PASSWORD=<openssl rand -hex 32>` и `MUSIC_FILE_KEY=<openssl rand -hex 32>` (без него ни один трек не включится: `MUSIC_UNAVAILABLE`, в журнале bff «no MUSIC_FILE_KEY»); пределы и адрес — по умолчанию (`.env.example`, раздел «Music»).
 3. Запуск — файл добавляется к команде сервисов последним:
 
    ```bash
-   docker compose -f docker-compose.yaml -f docker-compose.public-ip.yaml -f docker-compose.music.yaml up -d music-ytdlp music-engine music
-   docker compose -f docker-compose.yaml -f docker-compose.public-ip.yaml up -d bff session
+   docker compose -f docker-compose.yaml -f docker-compose.public-ip.yaml -f docker-compose.music.yaml up -d dfs music-ytdlp music-engine music
+   docker compose -f docker-compose.yaml -f docker-compose.public-ip.yaml -f docker-compose.music.yaml up -d bff session
    ```
 
    bff и session перезапускаются ради маршрута `/mtproto.RPCPlumaMusic` и клиента `MusicClient` (`bff.yaml`); без запущенного `music` bff работает и отвечает `MUSIC_UNAVAILABLE`.
 4. Проверка: в журнале `music` нет «the engine does not answer yet» после старта движка (первый запуск движка занимает десятки секунд); метрики `music_engine_calls_total{result}`, `music_engine_inflight`, `music_engine_queued` на порту 20681.
+
+   С этого момента `docker-compose.music.yaml` добавляется к **каждой** команде сервисов: он подключает к dfs каталог музыки (только чтение). Команда без него пересоздаст dfs без каталога, и `upload.getFile` треков начнёт отвечать `FILE_REFERENCE_EXPIRED`.
+
+## Звуковые файлы (задача 135)
+`plumaMusic.getTrackFile` отдаёт трек документом, байты — обычным `upload.getFile` по диапазонам. Файла нет — сервис `music` забирает запись у движка целиком одним запросом без `Range` (с `Range` движок сохранил бы свою копию на диске) и кладёт в кэш; dfs читает файл с диска, в Garage ничего не копируется.
+
+- **Ожидание.** Запрос ждёт загрузку до `Renditions.Wait` = 8 с, дальше `400 MUSIC_TRACK_PREPARING`, а загрузка продолжается; клиент спрашивает снова. Это обычный случай, а не сбой: по замеру 2026-12-21 примерно каждый шестой холодный старт занимает 7–11 с.
+- **Одна загрузка на трек** — на все одновременные запросы, в том числе после перезапуска и при двух процессах: аренда строки `music_fetches` на 20 с, продлевается каждые 5 с. Остановленный сервис отпускает её сразу, после убитого она кончается сама через 20 с.
+- **Предел загрузок** с источника — общий на сервер: `Engine.Streams` = 5 (столько yt-dlp держит помощник), в очереди `Engine.StreamQueue` = 64; каталог в этой очереди не стоит. Ограничение на человека — 60 `getTrackFile` в минуту, дальше `FLOOD_WAIT_X`.
+- **Кэш** — `renditions/<xx>/<id документа>.m4a` в каталоге `Renditions.Dir`, предел `Renditions.MaxBytes` = 20 ГиБ и `MinFreeBytes` = 1 ГиБ свободного места на диске. Не хватает места — уходят файлы, которые дольше всех не выдавали; выданное за последние 24 часа уходит последним, но тоже уходит: предел диска сильнее. Раз в час сервис освобождает место до 90 % (только из невыданного за сутки), убирает файлы без строк и недописанные части, забывает строки вытесненных файлов старше 30 дней. Вытесненный трек, который попросили снова, — новый документ.
+- **Место.** По умолчанию — том Docker `music_files` на общем диске. Дома задать `MUSIC_FILES` — каталог на своём томе с жёстким размером (задача 133).
+- **Файл пропал или повреждён** на диске: `upload.getFile` отвечает `FILE_REFERENCE_EXPIRED` (не пустым файлом), следующий `getTrackFile` сам качает трек заново. Каталог не смонтирован — строки не трогаются, в журнале «is its disk mounted?».
+- **Трека нет у источника** — `MUSIC_TRACK_UNAVAILABLE` и флаг `unavailable` в `plumaMusicTrack` (строка `music_unavailable_tracks`). Ставится, только если источник отказал дважды, поиск по названию не помог и источник в это время отдаёт другой трек; когда YouTube не отвечает целиком, треки не помечаются, ответ — `MUSIC_UNAVAILABLE`. Проверка снова — раз в сутки. Снять пометку вручную: `DELETE FROM music_unavailable_tracks WHERE track_id = …`.
+- **Доступ.** Документ музыки читает только тот, кому его выдал `getTrackFile`: клиент с `pluma_music`, верный `access_hash` и `file_reference` (6 часов, подписана `MUSIC_FILE_KEY`). Смена ключа безвредна: клиенты один раз спросят файл заново.
+- **Метрики** (порт 20681): `music_track_files_total{result}` — `cached`, `fetched`, `preparing`, `gone`, `unavailable`, `error`; `music_fetches_total{result}`, `music_fetch_seconds`; `music_source_inflight`, `music_source_queued`; `music_cache_bytes`, `music_cache_limit_bytes`, `music_cache_files`; `music_evictions_total{reason}` — `age`, `limit` (кэш мал: вытесняется то, что слушали сегодня), `lost` (файл пропал с диска); `music_unavailable_tracks`. Рост `music_fetches_total{result="unavailable"}` без `ok` — YouTube или yt-dlp не работает.
+- **Очистить кэш:** остановить `music`, удалить содержимое `renditions/`, выполнить `UPDATE music_renditions SET state = 2, ready_track_id = NULL, evicted_at = UNIX_TIMESTAMP() * 1000 WHERE state = 1`, запустить `music`.
+- CDN: `docs/ops/cdn.md`, раздел «Музыка». Если в `.env` дома `CDN_KINDS` задана явно — дописать `music`.
 
 ## Защита движка
 - Общий предел одновременных вызовов движка на весь сервис и очередь за ним (`Engine.Slots` = 4, `Engine.Queue` = 64 в `music.yaml`): вызов сверх очереди сразу получает `MUSIC_UNAVAILABLE`, а не ждёт за медленным движком. Каждый вызов ограничен `Engine.Timeout` = 15 с, ожидание в очереди включено.

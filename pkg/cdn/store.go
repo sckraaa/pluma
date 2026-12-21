@@ -79,6 +79,10 @@ type Replica struct {
 // (cdn_replicas.priority 1); 0 is the rest.
 const PriorityFirst int8 = 1
 
+// PriorityMusic is the priority of the music files: after every other (task
+// 135, ADR 0077 §4).
+const PriorityMusic int8 = -1
+
 // Claim is a preparation a preparer holds by lease, with its file. Attempts
 // and LeaseUntil fence the claim: every change made through it applies
 // only while the row is still in the state the claim left it in, so a
@@ -169,6 +173,9 @@ type Store interface {
 	// bytes): queued again from nextTryAt, or failed for good with
 	// nextTryAt 0 (see RetryAt); false if c no longer holds it.
 	MarkFailed(ctx context.Context, c *Claim, reason string, nextTryAt, now int64) (bool, error)
+	// Drop removes the preparation of c: its file is gone for good and
+	// nobody will ask for it again; false if c no longer holds it.
+	Drop(ctx context.Context, c *Claim) (bool, error)
 	// MarkAbsent makes the ready preparation of the file of rowId for
 	// targetId absent; false if it was not ready.
 	MarkAbsent(ctx context.Context, rowId int64, targetId int32, now int64) (bool, error)
@@ -188,6 +195,11 @@ type Store interface {
 	// Usage returns the traffic of delivery dcId in month; zero for a
 	// month without any.
 	Usage(ctx context.Context, dcId int32, month string) (DeliveryUsage, error)
+	// AddMusicUsage and MusicUsage are AddUsage and Usage of the part of
+	// that traffic that was music, kept apart (cdn_music_usage); AddUsage
+	// counts it too.
+	AddMusicUsage(ctx context.Context, dcId int32, month string, originBytes, edgeBytesEst int64) error
+	MusicUsage(ctx context.Context, dcId int32, month string) (DeliveryUsage, error)
 }
 
 // maxUnhealthyReason is the width of cdn_deliveries.unhealthy_reason.

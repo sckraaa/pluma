@@ -59,6 +59,10 @@ type Config struct {
 	// MusicClient is the music service (task 134, ADR 0077); without it the
 	// catalog answers MUSIC_UNAVAILABLE and nothing else changes.
 	MusicClient zrpc.RpcClientConf
+	// MusicFileKey signs the file references of the tracks (task 135,
+	// pkg/musicfiles), shared by music (signing) and files (checking).
+	// Empty: no track is handed out.
+	MusicFileKey string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 
 	// ApiApps are the applications that may log in (task 124, pkg/apiapp,
 	// docs/ops/clients.md): the apps of Pluma.

@@ -55,6 +55,8 @@ type memReader struct {
 	// started is told of every read that starts.
 	started chan struct{}
 	reads   int
+	// gone are the files that left the cache of the music service.
+	gone map[FileKey]bool
 }
 
 func newMemReader() *memReader {
@@ -97,6 +99,9 @@ func (m *memReader) ReadPart(ctx context.Context, loc *mtproto.InputFileLocation
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.reads++
+	if key, ok := Key(loc); ok && m.gone[key] {
+		return nil, ErrNoFile
+	}
 	if limit != ReadChunkSize || offset < 0 || offset%int64(limit) != 0 {
 		return nil, fmt.Errorf("a part of %d at %d", limit, offset)
 	}
@@ -686,7 +691,7 @@ func TestOriginClientGone(t *testing.T) {
 	cancel()
 	req := httptest.NewRequestWithContext(ctx, http.MethodGet, ObjectPath(f.Secrets.Token), nil)
 	req.Header.Set(OriginAuthHeader, e.auth)
-	if _, err := e.origin.serve(httptest.NewRecorder(), req); err != nil {
+	if _, _, err := e.origin.serve(httptest.NewRecorder(), req); err != nil {
 		t.Errorf("a request the CDN dropped: %v, want no failed read", err)
 	}
 	if e.reader.readCount() != 0 {

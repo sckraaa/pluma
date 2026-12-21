@@ -16,6 +16,7 @@
 package config
 
 import (
+	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
 
@@ -24,4 +25,10 @@ type Config struct {
 	// MusicClient is the music service (app/service/music). It may be
 	// absent: the catalog then answers MUSIC_UNAVAILABLE.
 	MusicClient zrpc.RpcClientConf
+	// FileKey signs the file references of the tracks (task 135,
+	// pkg/musicfiles); empty: no track is handed out.
+	FileKey string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// KV counts the requests of each user (internal/limits); the Redis of
+	// bff.
+	KV kv.KvConf `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }

@@ -32,6 +32,7 @@ type MusicClient interface {
 	PlumaMusicGetTracks(ctx context.Context, in *mtproto.TLPlumaMusicGetTracks) (*mtproto.Vector_PlumaMusicTrack, error)
 	PlumaMusicGetAlbum(ctx context.Context, in *mtproto.TLPlumaMusicGetAlbum) (*mtproto.PlumaMusic_AlbumFull, error)
 	PlumaMusicGetArtist(ctx context.Context, in *mtproto.TLPlumaMusicGetArtist) (*mtproto.PlumaMusic_ArtistFull, error)
+	PlumaMusicGetTrackFile(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error)
 }
 
 type defaultMusicClient struct {
@@ -73,4 +74,13 @@ func (m *defaultMusicClient) PlumaMusicGetAlbum(ctx context.Context, in *mtproto
 // plumaMusic.getArtist id:long = plumaMusic.ArtistFull;
 func (m *defaultMusicClient) PlumaMusicGetArtist(ctx context.Context, in *mtproto.TLPlumaMusicGetArtist) (*mtproto.PlumaMusic_ArtistFull, error) {
 	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetArtist(outgoing(ctx), in)
+}
+
+// PlumaMusicGetTrackFile
+// plumaMusic.getTrackFile id:long quality:PlumaMusicQuality = plumaMusic.TrackFile;
+//
+// The document comes without a file_reference: bff makes it for the user
+// who asked (pkg/musicfiles).
+func (m *defaultMusicClient) PlumaMusicGetTrackFile(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetTrackFile(outgoing(ctx), in)
 }

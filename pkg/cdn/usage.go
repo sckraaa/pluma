@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/zeromicro/go-zero/core/logx"
+	"github.com/zeromicro/go-zero/core/metric"
 )
 
 // Rhythm and bounds of the budget (task 107, "Здоровье и бюджет").
@@ -58,7 +59,7 @@ const (
 // and UTC is taken: the 200 GB between the default budget and the free
 // terabyte cover the hours either way.
 type Usage struct {
-	store  Store
+	table  usageTable
 	now    func() time.Time
 	limits map[int32]int64 // by delivery
 
@@ -71,12 +72,25 @@ type Usage struct {
 	stored map[usageKey]DeliveryUsage
 
 	seen *edgeSeen
+
+	bytes metric.GaugeVec // by delivery and kind
+}
+
+// usageTable is a table of usage, with AddUsage and Usage of the Store.
+type usageTable interface {
+	AddUsage(ctx context.Context, dcId int32, month string, originBytes, edgeBytesEst int64) error
+	Usage(ctx context.Context, dcId int32, month string) (DeliveryUsage, error)
 }
 
 // NewUsage returns the budget of deliveries over store.
 func NewUsage(store Store, deliveries []Delivery) *Usage {
+	return newUsage(store, deliveries, metricUsage, metricUsageLimit)
+}
+
+func newUsage(table usageTable, deliveries []Delivery, bytes, limits metric.GaugeVec) *Usage {
 	u := &Usage{
-		store:   store,
+		table:   table,
+		bytes:   bytes,
 		now:     time.Now,
 		limits:  map[int32]int64{},
 		pending: map[usageKey]*DeliveryUsage{},
@@ -85,7 +99,7 @@ func NewUsage(store Store, deliveries []Delivery) *Usage {
 	}
 	for _, d := range deliveries {
 		u.limits[d.ID] = d.MonthlyBytes
-		metricUsageLimit.Set(float64(d.MonthlyBytes), dcLabel(d.ID))
+		limits.Set(float64(d.MonthlyBytes), dcLabel(d.ID))
 	}
 	return u
 }
@@ -169,7 +183,7 @@ func (u *Usage) Flush(ctx context.Context) error {
 		if p.OriginBytes == 0 && p.EdgeBytesEst == 0 {
 			continue
 		}
-		if err := u.store.AddUsage(ctx, k.dcId, k.month, p.OriginBytes, p.EdgeBytesEst); err != nil {
+		if err := u.table.AddUsage(ctx, k.dcId, k.month, p.OriginBytes, p.EdgeBytesEst); err != nil {
 			errs = append(errs, fmt.Errorf("delivery %d, %s: %w", k.dcId, k.month, err))
 			u.mu.Lock()
 			q, ok := u.pending[k]
@@ -186,7 +200,7 @@ func (u *Usage) Flush(ctx context.Context) error {
 	month := UsageMonth(u.now())
 	stored := map[usageKey]DeliveryUsage{}
 	for dc := range u.limits {
-		got, err := u.store.Usage(ctx, dc, month)
+		got, err := u.table.Usage(ctx, dc, month)
 		if err != nil {
 			errs = append(errs, fmt.Errorf("delivery %d, %s: %w", dc, month, err))
 			// The last totals stay: a month without them counts from the
@@ -205,8 +219,8 @@ func (u *Usage) Flush(ctx context.Context) error {
 	u.mu.Unlock()
 	for dc := range u.limits {
 		o, e := u.total(dc, month)
-		metricUsage.Set(float64(o), dcLabel(dc), usageKindOrigin)
-		metricUsage.Set(float64(e), dcLabel(dc), usageKindEdgeEst)
+		u.bytes.Set(float64(o), dcLabel(dc), usageKindOrigin)
+		u.bytes.Set(float64(e), dcLabel(dc), usageKindEdgeEst)
 	}
 	return errors.Join(errs...)
 }

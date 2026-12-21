@@ -20,12 +20,20 @@ import (
 	"encoding/base64"
 	"errors"
 	"reflect"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/proto/mtproto/rpc/metadata"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/svc"
+	"github.com/teamgram/teamgram-server/pkg/musicfiles"
 
+	"github.com/alicebob/miniredis/v2"
+	"github.com/zeromicro/go-zero/core/stores/cache"
+	"github.com/zeromicro/go-zero/core/stores/kv"
+	"github.com/zeromicro/go-zero/core/stores/redis"
 	"google.golang.org/grpc/codes"
 	grpcmd "google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
@@ -37,6 +45,7 @@ var served = map[string]bool{
 	"PlumaMusicGetTracks":      true,
 	"PlumaMusicGetAlbum":       true,
 	"PlumaMusicGetArtist":      true,
+	"PlumaMusicGetTrackFile":   true,
 }
 
 // TestNotServed: every method of RPCPlumaMusic the session routes to bff
@@ -68,6 +77,8 @@ type music struct {
 	err  error
 	md   *metadata.RpcMetadata
 	gotQ string
+	// files counts the calls of getTrackFile.
+	files int
 }
 
 func (m *music) PlumaMusicGetSuggestions(ctx context.Context, in *mtproto.TLPlumaMusicGetSuggestions) (*mtproto.Vector_String, error) {
@@ -139,5 +150,82 @@ func TestServed(t *testing.T) {
 		if !mtproto.StatusErrEqual(err, c.want) {
 			t.Errorf("%s: %v, want %v", c.name, err, c.want)
 		}
+	}
+}
+
+func (m *music) PlumaMusicGetTrackFile(_ context.Context, in *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error) {
+	m.files++
+	if m.err != nil {
+		return nil, m.err
+	}
+	return mtproto.MakeTLPlumaMusicTrackFile(&mtproto.PlumaMusic_TrackFile{
+		Document: mtproto.MakeTLDocument(&mtproto.Document{Id: in.GetId() * 100, AccessHash: 5, FileReference: []byte{}}).To_Document(),
+	}).To_PlumaMusic_TrackFile(), nil
+}
+
+// TestGetTrackFile: the document of a track gets a file_reference of the
+// user who asked; the errors of the service pass, a user who asks too often
+// waits, and without the key nothing is handed out.
+func TestGetTrackFile(t *testing.T) {
+	mr := miniredis.RunT(t)
+	key, err := musicfiles.NewKey(strings.Repeat("k", 32))
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := &music{}
+	counters := limits.New(kv.NewStore(kv.KvConf{cache.NodeConf{RedisConf: redis.RedisConf{Host: mr.Addr(), Type: redis.NodeType}, Weight: 100}}))
+	s := New(&svc.ServiceContext{Music: m, FileKey: key, Limits: counters})
+	user := callerCtx(t, 42, false)
+	get := func(ctx context.Context) (*mtproto.PlumaMusic_TrackFile, error) {
+		return s.PlumaMusicGetTrackFile(ctx, &mtproto.TLPlumaMusicGetTrackFile{Id: 3})
+	}
+	r, err := get(user)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ref := r.GetDocument().GetFileReference()
+	if err := key.Check(ref, 42, 300, time.Now()); err != nil {
+		t.Errorf("the reference: %v", err)
+	}
+	if err := key.Check(ref, 43, 300, time.Now()); err == nil {
+		t.Error("the reference is another user's too")
+	}
+	if _, err := get(callerCtx(t, 43, true)); !errors.Is(err, mtproto.ErrBotMethodInvalid) {
+		t.Errorf("a bot: %v", err)
+	}
+	for _, want := range []error{mtproto.ErrMusicTrackPreparing, mtproto.ErrMusicTrackUnavailable, mtproto.ErrMusicTrackInvalid, mtproto.ErrMusicUnavailable} {
+		m.err = want
+		if _, err := get(user); !mtproto.StatusErrEqual(err, want) {
+			t.Errorf("%v, want %v", err, want)
+		}
+	}
+	m.err = nil
+
+	for range limits.TrackFile.Calls {
+		if _, err = get(user); err != nil {
+			break
+		}
+	}
+	if err == nil || !strings.Contains(err.Error(), "FLOOD_WAIT_") {
+		t.Fatalf("after %d calls: %v, want FLOOD_WAIT_X", m.files, err)
+	}
+	if m.files != int(limits.TrackFile.Calls) {
+		t.Errorf("%d calls reached the service, want %d", m.files, limits.TrackFile.Calls)
+	}
+	if _, err := get(callerCtx(t, 44, false)); err != nil {
+		t.Errorf("another user: %v", err)
+	}
+	mr.FastForward(time.Duration(limits.TrackFile.Window) * time.Second)
+	if _, err := get(user); err != nil {
+		t.Errorf("in the next window: %v", err)
+	}
+	mr.Close()
+	if _, err := get(user); err != nil {
+		t.Errorf("without the counters: %v", err)
+	}
+
+	s = New(&svc.ServiceContext{Music: m, Limits: counters})
+	if _, err := get(user); !errors.Is(err, mtproto.ErrMusicUnavailable) {
+		t.Errorf("without a key: %v", err)
 	}
 }

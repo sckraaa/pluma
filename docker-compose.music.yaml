@@ -2,7 +2,7 @@
 # engine behind it, in the first release's mode, stream only. Added to the
 # services command after the other compose files:
 #
-#   docker compose -f docker-compose.yaml ... -f docker-compose.music.yaml up -d music music-engine music-ytdlp
+#   docker compose -f docker-compose.yaml ... -f docker-compose.music.yaml up -d dfs music music-engine music-ytdlp
 #
 # Three containers:
 #   - music, app/service/music from the image of the services: the only
@@ -38,9 +38,11 @@ services:
     restart: ${TEAMGRAM_RESTART:-unless-stopped}
     working_dir: /app/bin
     command: ["./music", "-f=../etc2/music.yaml"]
-    # It keeps nothing on disk: the registry is in MySQL, the covers go to
-    # dfs.
+    # It writes only the audio files (docs/ops/music.md): the registry is in
+    # MySQL, the covers go to dfs.
     read_only: true
+    volumes:
+      - ${MUSIC_FILES:-music_files}:/srv/pluma-music
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/20680"]
       interval: 10s
@@ -68,6 +70,12 @@ services:
       media:
         condition: service_healthy
     stop_grace_period: 20s
+
+  # dfs reads the audio files for upload.getFile (Music.Dir of dfs.yaml): it
+  # is recreated when this file is added to the services command.
+  dfs:
+    volumes:
+      - ${MUSIC_FILES:-music_files}:/srv/pluma-music:ro
 
   music-engine:
     mem_limit: ${MUSIC_ENGINE_MEMORY:-768m}
@@ -151,6 +159,9 @@ networks:
     driver: bridge
 
 volumes:
+  # The cache of the audio files, up to Renditions.MaxBytes of music.yaml
+  # (20 GiB); MUSIC_FILES names a directory of a disk of its own instead.
+  music_files:
   music_engine_data:
   music_ytdlp_bin:
   music_ytdlp_cache:

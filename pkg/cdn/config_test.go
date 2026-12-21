@@ -41,7 +41,7 @@ func TestConfigDefaults(t *testing.T) {
 		t.Fatalf("delivery %+v", d)
 	}
 	if s.URLTTL != 6*time.Hour || s.PrepareBytesPerSecond != 100_000_000 || s.MinFileSize != 1<<20 ||
-		!slices.Equal(s.Kinds, []FileKind{KindDocument, KindPhoto}) || s.DevAllowHTTP || s.HealthEvery != time.Minute || s.AvoidTTL != time.Hour {
+		!slices.Equal(s.Kinds, []FileKind{KindDocument, KindPhoto, KindMusic}) || s.MusicShare != 40 || s.DevAllowHTTP || s.HealthEvery != time.Minute || s.AvoidTTL != time.Hour {
 		t.Fatalf("settings %+v", s)
 	}
 	if s.Origin.Listen != "0.0.0.0:20480" || s.Origin.MaxConcurrent != 16 || string(s.Origin.AuthValue) != c.Origin.AuthValue {
@@ -157,6 +157,9 @@ func TestConfigRejects(t *testing.T) {
 		"min size not MiB":         func(c *Config) { c.MinFileSize = "1000000" },
 		"encrypted kind":           func(c *Config) { c.Kinds = "document,encrypted" },
 		"unknown kind":             func(c *Config) { c.Kinds = "video" },
+		"no share of music":        func(c *Config) { c.MusicShare = "0" },
+		"a share over all":         func(c *Config) { c.MusicShare = "101" },
+		"a share of no number":     func(c *Config) { c.MusicShare = "half" },
 		"zero prepare rate":        func(c *Config) { c.PrepareRateMbit = "0" },
 		"health every 0":           func(c *Config) { c.HealthEvery = "0s" },
 		"avoid TTL 2 days":         func(c *Config) { c.AvoidTTL = "48h" },

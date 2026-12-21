@@ -284,6 +284,10 @@ func (s *MySQLStore) MarkFailed(ctx context.Context, c *Claim, reason string, ne
 		state, nextTryAt, clip(reason, maxLastError), now, c.File.RowId, c.TargetId, c.Attempts, c.LeaseUntil)
 }
 
+func (s *MySQLStore) Drop(ctx context.Context, c *Claim) (bool, error) {
+	return s.exec(ctx, "delete from cdn_replicas"+claimHeld, c.File.RowId, c.TargetId, c.Attempts, c.LeaseUntil)
+}
+
 func (s *MySQLStore) MarkAbsent(ctx context.Context, rowId int64, targetId int32, now int64) (bool, error) {
 	return s.exec(ctx, "update cdn_replicas set state = 3, updated_at = ? where file_row_id = ? and target_id = ? and state = 2",
 		now, rowId, targetId)
@@ -338,11 +342,20 @@ func (s *MySQLStore) PutDeliveryHealth(ctx context.Context, h *DeliveryHealth) e
 // AddUsage adds in one statement, so concurrent additions of several bff
 // processes all count.
 func (s *MySQLStore) AddUsage(ctx context.Context, dcId int32, month string, originBytes, edgeBytesEst int64) error {
+	return s.addUsage(ctx, "cdn_delivery_usage", dcId, month, originBytes, edgeBytesEst)
+}
+
+func (s *MySQLStore) AddMusicUsage(ctx context.Context, dcId int32, month string, originBytes, edgeBytesEst int64) error {
+	return s.addUsage(ctx, "cdn_music_usage", dcId, month, originBytes, edgeBytesEst)
+}
+
+// addUsage adds to a table of usage, cdn_delivery_usage or cdn_music_usage.
+func (s *MySQLStore) addUsage(ctx context.Context, table string, dcId int32, month string, originBytes, edgeBytesEst int64) error {
 	if err := checkUsage(month, originBytes, edgeBytesEst); err != nil {
 		return err
 	}
 	_, err := s.db.Exec(ctx,
-		"insert into cdn_delivery_usage(dc_id, month, origin_bytes, edge_bytes_est) values (?, ?, ?, ?)"+
+		"insert into "+table+"(dc_id, month, origin_bytes, edge_bytes_est) values (?, ?, ?, ?)"+
 			" on duplicate key update origin_bytes = origin_bytes + values(origin_bytes),"+
 			" edge_bytes_est = edge_bytes_est + values(edge_bytes_est)",
 		dcId, month, originBytes, edgeBytesEst)
@@ -350,13 +363,21 @@ func (s *MySQLStore) AddUsage(ctx context.Context, dcId int32, month string, ori
 }
 
 func (s *MySQLStore) Usage(ctx context.Context, dcId int32, month string) (DeliveryUsage, error) {
+	return s.readUsage(ctx, "cdn_delivery_usage", dcId, month)
+}
+
+func (s *MySQLStore) MusicUsage(ctx context.Context, dcId int32, month string) (DeliveryUsage, error) {
+	return s.readUsage(ctx, "cdn_music_usage", dcId, month)
+}
+
+func (s *MySQLStore) readUsage(ctx context.Context, table string, dcId int32, month string) (DeliveryUsage, error) {
 	u := DeliveryUsage{DcId: dcId, Month: month}
 	var r struct {
 		OriginBytes  int64 `db:"origin_bytes"`
 		EdgeBytesEst int64 `db:"edge_bytes_est"`
 	}
 	err := s.db.QueryRowPartial(ctx, &r,
-		"select origin_bytes, edge_bytes_est from cdn_delivery_usage where dc_id = ? and month = ?", dcId, month)
+		"select origin_bytes, edge_bytes_est from "+table+" where dc_id = ? and month = ?", dcId, month)
 	switch {
 	case errors.Is(err, sqlx.ErrNotFound):
 		return u, nil

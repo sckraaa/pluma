@@ -385,6 +385,7 @@ func (s *Server) Initialize() error {
 			KV:                c.KV,
 			Maps:              c.Maps,
 			Cdn:               c.Cdn,
+			MusicFileKey:      c.MusicFileKey,
 		}, catalog_helper.SetThumbFiles(c.Mysql, c.MediaClient), nil) // the thumbnails of the sets users make (task 084)
 		mtproto.RegisterRPCFilesServer(grpcServer, s.files)
 
@@ -810,6 +811,8 @@ func (s *Server) Initialize() error {
 		mtproto.RegisterRPCPlumaMusicServer(grpcServer, music_helper.New(music_helper.Config{
 			RpcServerConf: c.RpcServerConf,
 			MusicClient:   c.MusicClient,
+			FileKey:       c.MusicFileKey,
+			KV:            c.KV,
 		}))
 
 		// clientmodels_helper: the models the clients run themselves

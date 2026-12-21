@@ -39,6 +39,7 @@ var rpcContextRegisters = map[string]RPCContextTuple{
 	"TLDfsUploadRingtoneFile":       RPCContextTuple{"/mtproto.RPCDfs/dfs_uploadRingtoneFile", func() interface{} { return new(mtproto.Document) }},
 	"TLDfsUploadedProfilePhoto":     RPCContextTuple{"/mtproto.RPCDfs/dfs_uploadedProfilePhoto", func() interface{} { return new(mtproto.Photo) }},
 	"TLDfsImportDocument":           RPCContextTuple{"/mtproto.RPCDfs/dfs_importDocument", func() interface{} { return new(mtproto.Document) }},
+	"TLDfsDownloadMusicFile":        RPCContextTuple{"/mtproto.RPCDfs/dfs_downloadMusicFile", func() interface{} { return new(mtproto.Upload_File) }},
 }
 
 func FindRPCContextTuple(t interface{}) *RPCContextTuple {

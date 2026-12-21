@@ -72,6 +72,9 @@ func (c *FilesCore) UploadGetFile(in *mtproto.TLUploadGetFile) (*mtproto.Upload_
 		//	file_reference:bytes
 		//	thumb_size:string = InputFileLocation;
 		//
+		if r, music, err := c.getMusicFile(in, offset); music {
+			return r, err
+		}
 	case mtproto.Predicate_inputSecureFileLocation:
 		// inputSecureFileLocation#cbc7ee28
 		//	id:long

@@ -25,8 +25,9 @@ import (
 // trackColumns are the columns scanTracks reads: a track with the title and
 // the cover of its album.
 const trackColumns = "t.id, t.title, t.performer, t.duration, t.album_id, t.artist_id, t.explicit," +
-	" COALESCE(a.title, ''), COALESCE(a.engine_id, ''), COALESCE(a.cover_state, 0), a.cover_photo, COALESCE(a.cover_checked_at, 0)" +
-	" FROM music_tracks t LEFT JOIN music_albums a ON a.id = t.album_id"
+	" COALESCE(a.title, ''), COALESCE(a.engine_id, ''), COALESCE(a.cover_state, 0), a.cover_photo, COALESCE(a.cover_checked_at, 0), u.track_id IS NOT NULL" +
+	" FROM music_tracks t LEFT JOIN music_albums a ON a.id = t.album_id" +
+	" LEFT JOIN music_unavailable_tracks u ON u.track_id = t.id"
 
 // scanTracks reads the rows of trackColumns; the tracks of one album share
 // one Cover.
@@ -44,7 +45,7 @@ func scanTracks(rows *sql.Rows) (map[int64]*Track, []*Track, error) {
 			checkedAt int64
 		)
 		if err := rows.Scan(&t.ID, &t.Title, &t.Performer, &t.Duration, &t.AlbumID, &t.ArtistID, &t.Explicit,
-			&t.Album, &engineID, &state, &photo, &checkedAt); err != nil {
+			&t.Album, &engineID, &state, &photo, &checkedAt, &t.Unavailable); err != nil {
 			return nil, nil, fmt.Errorf("registry: tracks: %w", err)
 		}
 		if t.AlbumID != 0 && t.Album != "" {
