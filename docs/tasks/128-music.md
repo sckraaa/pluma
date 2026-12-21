@@ -175,3 +175,18 @@
 
 ## Результат
 (заполняется по завершении)
+
+### 130. Свои конструкторы и возможность
+
+Свои конструкторы и методы Pluma живут в `tools/tllayergen/schema/pluma_own.tl` (49 конструкторов, 22 метода, раздел `// capability: music 1`). Генератор проверяет номер каждой строки (CRC32 канонической строки; правило сверено со всеми строками `api_232…237.tl`) и отказывается от строки без раздела возможности, от имени без `pluma`, от имени или номера, занятого слоем или кодеком, от слоя, в имени которого есть `pluma`, от двух имён с одним классом Go, от поля-адреса и от чужого типа поля вне списка проверенных (`Photo`, `Document`, `User`). Строки добавлены в кодек на слоях 232–237; повторный запуск ничего не меняет. `layercompat.For/EncodeFor(obj, layer, caps)` проверяют возможность до слоя и при слое 0, а объект в виде класса кодека (`TLXxx`) судят как его объединение: без `pluma_music` музыкальное медиа становится `messageMediaUnsupported`, свои обновления и `updatePrivacy` с новым ключом выпадают, `updates` из одних своих обновлений не уходит (с `seq` — уходит пустым), цельный свой ответ — `rpc_error` 400 `ERR_ENTERPRISE_IS_BLOCKED`. Возможность берётся из `initConnection.params` самой сессии, иначе из параметров ключа; изменение сохраняется в `auths.params`, неудачная запись повторяется при следующем `initConnection`. `pkg/tlstrict` — декодер только по `api_<слой>.tl` и служебным сообщениям MTProto.
+
+Решения к подтверждению: ответы `plumaMusic.albumFull`, `artistFull`, `playlistFull`, `playlistFullNotModified` (иначе класс Go совпадает с `plumaMusicAlbum` и др.); номера записаны в файле; правило «имя содержит `pluma`»; пространство `plumaMusic.` в camelCase.
+
+«Фильтр выключен — тест упал» (временная правка через `go test -overlay`, рабочее дерево не менялось):
+- все отправки сессии с `Caps{Music: 1}`: `client_caps_test.go:271: the extension got media messageMediaPlumaTrack and updates [updateNewMessage updatePlumaUserListening]`; `:273: … constructor 4febfc20 at 52 (updates.updates[0].updateNewMessage.message.message.media) is not in the schema`;
+- `misfitOf` не спрашивает возможность: падают `TestEveryOwnPredicateOnEveryLayer`, `TestOwnPredicateWithoutCapabilityEntry`, `TestLayerZeroNeverCarriesOwn`, `TestOwnClassFormNeverGoesWithoutCapability` и три теста сессии; `own_class_test.go:135: inputMediaPlumaAlbum as a class at layer 232 without the capability: the body has the id of inputMediaPlumaAlbum`;
+- возвращён ранний выход при `layer <= 0`: `own_test.go:526: inputMediaPlumaAlbum: not found clazzId by (inputMediaPlumaAlbum, 0), want ErrNoCapability`;
+- класс не судится как объединение: `own_class_test.go:55: inputMediaPlumaAlbum as a class at layer 232 without the capability: panic: runtime error: invalid memory address or nil pointer dereference`;
+- свой ответ снова 500: `client_caps_test.go:310: the extension was answered rpc(TLRpcError) error: code = 500 desc = INTERNAL_SERVER_ERROR`.
+
+Не сделано здесь: обработчики и маршрут `plumaMusic.*` (134–140); 22 метода в api-coverage — `missing` до них.
