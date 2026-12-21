@@ -454,6 +454,79 @@ func TestCoverWait(t *testing.T) {
 	}
 }
 
+// TestCoversOfLongList: one answer starts at most maxCoverFetches covers;
+// a cover the busy engine was not asked for keeps its state and is fetched
+// for a later answer, not marked failed for an hour.
+func TestCoversOfLongList(t *testing.T) {
+	// Two slots: the covers may take one of them.
+	f := setup(t, func(c *engine.Config) { c.Slots, c.Queue = 2, 4 })
+	ctx := context.Background()
+	const albums = 40
+	var songs []engine.Song
+	for i := range albums {
+		id := fmt.Sprintf("al%d", i)
+		f.engine.Covers[id] = jpegOf(t, 32)
+		songs = append(songs, song(fmt.Sprintf("s%d", i), "Кино", fmt.Sprintf("Песня %d", i), 200, fmt.Sprintf("Альбом %d", i), id))
+	}
+	ids, err := f.r.RegisterSongs(ctx, songs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	list, err := f.r.Tracks(ctx, ids)
+	if err != nil || len(list) != albums {
+		t.Fatalf("tracks %d, %v", len(list), err)
+	}
+	covers := make([]*Cover, 0, albums)
+	for _, tr := range list {
+		covers = append(covers, tr.Cover)
+	}
+
+	// Both slots taken by calls of users.
+	f.engine.Lock()
+	f.engine.Delay["getAlbum"] = 1500 * time.Millisecond
+	f.engine.Unlock()
+	var wg sync.WaitGroup
+	for range 2 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, _ = f.r.engine.Album(ctx, "missing")
+		}()
+	}
+	deadline := time.Now().Add(2 * time.Second)
+	for f.engine.CallsOf("getAlbum") < 2 && time.Now().Before(deadline) {
+		time.Sleep(5 * time.Millisecond)
+	}
+	f.r.EnsureCovers(ctx, covers, time.Second)
+	if n := f.engine.CallsOf("getCoverArt"); n != 0 {
+		t.Errorf("%d calls of getCoverArt with the engine busy, want 0", n)
+	}
+	if n := f.count(t, "SELECT COUNT(*) FROM music_albums WHERE cover_state <> 0"); n != 0 {
+		t.Errorf("%d covers changed state without the engine asked", n)
+	}
+	wg.Wait()
+
+	// The engine free: the first maxCoverFetches covers, and the
+	// placeholder once.
+	list, _ = f.r.Tracks(ctx, ids)
+	covers = covers[:0]
+	for _, tr := range list {
+		covers = append(covers, tr.Cover)
+	}
+	f.r.EnsureCovers(ctx, covers, 10*time.Second)
+	if n := f.engine.CallsOf("getCoverArt"); n != maxCoverFetches+1 {
+		t.Errorf("%d calls of getCoverArt, want %d", n, maxCoverFetches+1)
+	}
+	if n := f.count(t, "SELECT COUNT(*) FROM music_albums WHERE cover_state = 1"); n != maxCoverFetches {
+		t.Errorf("%d covers stored, want %d", n, maxCoverFetches)
+	}
+	for i, c := range covers {
+		if (len(c.Photo) != 0) != (i < maxCoverFetches) {
+			t.Errorf("cover %d: photo %q", i, c.Photo)
+		}
+	}
+}
+
 func TestSuggestions(t *testing.T) {
 	f := setup(t, nil)
 	ctx := context.Background()

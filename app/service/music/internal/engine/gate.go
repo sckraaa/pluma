@@ -24,6 +24,11 @@ import (
 // ErrBusy is a call refused because the queue of the engine is full.
 var ErrBusy = errors.New("engine: the queue of calls is full")
 
+// ErrNoSlot marks a call that never reached the engine: refused at once
+// (ErrBusy) or out of time while it waited for a slot. The engine said
+// nothing about the item asked for.
+var ErrNoSlot = errors.New("engine: no slot")
+
 // gate bounds the calls of the whole service to the engine (ADR 0077 §3):
 // at most slots at once, the others wait in a queue of at most queue calls,
 // in the order they came as far as the runtime keeps it; a call past the
@@ -32,28 +37,33 @@ type gate struct {
 	slots  chan struct{}
 	queue  int64
 	queued atomic.Int64
+	// metered gates count in the metrics of the calls to the engine; the
+	// gate of the covers, an inner bound, does not.
+	metered bool
 }
 
-func newGate(slots, queue int) *gate {
-	return &gate{slots: make(chan struct{}, slots), queue: int64(queue)}
+func newGate(slots, queue int, metered bool) *gate {
+	return &gate{slots: make(chan struct{}, slots), queue: int64(queue), metered: metered}
 }
 
 // acquire takes a slot, waiting for one in the queue while ctx allows. The
 // caller calls release once it is done with the engine.
 func (g *gate) acquire(ctx context.Context) (func(), error) {
-	select {
-	case g.slots <- struct{}{}:
-		return g.taken(), nil
-	default:
+	if release, ok := g.tryAcquire(); ok {
+		return release, nil
 	}
 	if g.queued.Add(1) > g.queue {
 		g.queued.Add(-1)
 		return nil, ErrBusy
 	}
-	metricQueued.Inc()
+	if g.metered {
+		metricQueued.Inc()
+	}
 	defer func() {
 		g.queued.Add(-1)
-		metricQueued.Dec()
+		if g.metered {
+			metricQueued.Dec()
+		}
 	}()
 	select {
 	case g.slots <- struct{}{}:
@@ -63,8 +73,21 @@ func (g *gate) acquire(ctx context.Context) (func(), error) {
 	}
 }
 
+// tryAcquire takes a free slot without waiting, if there is one.
+func (g *gate) tryAcquire() (func(), bool) {
+	select {
+	case g.slots <- struct{}{}:
+		return g.taken(), true
+	default:
+		return nil, false
+	}
+}
+
 // taken counts a slot taken and returns its release.
 func (g *gate) taken() func() {
+	if !g.metered {
+		return func() { <-g.slots }
+	}
 	metricInflight.Inc()
 	return func() {
 		metricInflight.Dec()

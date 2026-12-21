@@ -107,3 +107,22 @@ func TestSetPrivacyPassesTheNamedPeers(t *testing.T) {
 		t.Errorf("peers of the answer %s, want %s", got, want)
 	}
 }
+
+// A privacy key the server does not keep, such as the own
+// inputPrivacyKeyPlumaListening the codec decodes, is PRIVACY_KEY_INVALID
+// (400) in account.getPrivacy and account.setPrivacy, never a panic that
+// the gRPC server turns into a 500 the clients send again.
+func TestPrivacyKeyNotKept(t *testing.T) {
+	c, _, _ := newCore()
+	key := mtproto.MakeTLInputPrivacyKeyPlumaListening(nil).To_InputPrivacyKey()
+	if _, err := c.AccountGetPrivacy(&mtproto.TLAccountGetPrivacy{Key: key}); err != mtproto.ErrPrivacyKeyInvalid {
+		t.Errorf("account.getPrivacy: %v, want PRIVACY_KEY_INVALID", err)
+	}
+	_, err := c.AccountSetPrivacy(&mtproto.TLAccountSetPrivacy{
+		Key:   key,
+		Rules: []*mtproto.InputPrivacyRule{mtproto.MakeTLInputPrivacyValueAllowAll(nil).To_InputPrivacyRule()},
+	})
+	if err != mtproto.ErrPrivacyKeyInvalid {
+		t.Errorf("account.setPrivacy: %v, want PRIVACY_KEY_INVALID", err)
+	}
+}

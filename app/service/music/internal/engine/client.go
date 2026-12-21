@@ -82,6 +82,9 @@ const (
 	// which a cover of the catalog is compared against.
 	placeholderID  = "0000000000000000000000"
 	placeholderTTL = time.Hour
+
+	// coverQueue is how many covers may wait for a slot of the covers.
+	coverQueue = 32
 )
 
 var (
@@ -122,7 +125,11 @@ type Client struct {
 	timeout  time.Duration
 	http     *http.Client
 	gate     *gate
-	now      func() time.Time
+	// covers bounds the covers fetched at once to part of the slots of
+	// gate (coverSlots), so that the covers of a long list never take the
+	// engine from the calls a user waits for.
+	covers *gate
+	now    func() time.Time
 
 	bootMu   sync.Mutex
 	bootTry  time.Time // the last attempt to create the account
@@ -157,8 +164,9 @@ func New(c Config) (*Client, error) {
 			MaxIdleConnsPerHost: c.Slots,
 			IdleConnTimeout:     90 * time.Second,
 		}},
-		gate: newGate(c.Slots, c.Queue),
-		now:  time.Now,
+		gate:   newGate(c.Slots, c.Queue, true),
+		covers: newGate(coverSlots(c.Slots), coverQueue, false),
+		now:    time.Now,
 	}, nil
 }
 
@@ -212,12 +220,40 @@ func (c *Client) TopSongs(ctx context.Context, name string, count int) ([]Song, 
 	return out.TopSongs.Songs, nil
 }
 
+// coverSlots is how many of the slots covers may take at once: at most
+// half, at least one.
+func coverSlots(slots int) int {
+	return max(1, slots/2)
+}
+
+// acquireCover takes a slot for a cover: one of the covers' own, waited for
+// in their own queue, and then a free slot of the gate, never a place in
+// its queue. A cover is fetched for a later answer, so it yields to the
+// calls of users: with no free slot it is refused at once (ErrBusy).
+func (c *Client) acquireCover(ctx context.Context) (func(), error) {
+	releaseCover, err := c.covers.acquire(ctx)
+	if err != nil {
+		return nil, err
+	}
+	release, ok := c.gate.tryAcquire()
+	if !ok {
+		releaseCover()
+		return nil, ErrBusy
+	}
+	return func() {
+		release()
+		releaseCover()
+	}, nil
+}
+
 // CoverArt returns the cover of the engine's cover id at about size
 // pixels, ErrNoCover when the engine has none: it answers a missing cover
-// with its own placeholder picture, which is recognized by its bytes.
+// with its own placeholder picture, which is recognized by its bytes. A
+// cover yields to the other calls (acquireCover): with the engine busy it
+// fails with ErrNoSlot.
 func (c *Client) CoverArt(ctx context.Context, id string, size int) ([]byte, error) {
 	var img []byte
-	err := c.slot(ctx, "getCoverArt", func(ctx context.Context) error {
+	err := c.run(ctx, "getCoverArt", c.acquireCover, func(ctx context.Context) error {
 		return c.withAccount(ctx, func(ctx context.Context) error {
 			var err error
 			img, err = c.cover(ctx, id, size)
@@ -328,17 +364,23 @@ func (c *Client) withAccount(ctx context.Context, fn func(context.Context) error
 // slot runs fn with a slot of the gate, within the timeout of a call, and
 // counts the result.
 func (c *Client) slot(ctx context.Context, method string, fn func(context.Context) error) error {
+	return c.run(ctx, method, c.gate.acquire, fn)
+}
+
+// run runs fn with a slot taken by acquire, within the timeout of a call,
+// and counts the result.
+func (c *Client) run(ctx context.Context, method string, acquire func(context.Context) (func(), error), fn func(context.Context) error) error {
 	start := c.now()
 	ctx, cancel := context.WithTimeout(ctx, c.timeout)
 	defer cancel()
-	release, err := c.gate.acquire(ctx)
+	release, err := acquire(ctx)
 	if err != nil {
 		result := "unavailable"
 		if errors.Is(err, ErrBusy) {
 			result = "busy"
 		}
 		metricCalls.Inc(method, result)
-		return fmt.Errorf("%w: %s: no slot: %w", ErrUnavailable, method, err)
+		return fmt.Errorf("%w: %s: %w: %w", ErrUnavailable, method, ErrNoSlot, err)
 	}
 	err = fn(ctx)
 	release()

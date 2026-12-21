@@ -53,8 +53,15 @@ const maxAttempts = 3
 // lookup and the insert: every step is an upsert or a lookup, so running it
 // again is safe, and the next attempt finds what the other one added.
 func (r *Registry) registerSongRetrying(ctx context.Context, s *engine.Song, albumID int64) (int64, error) {
+	return retrying(func() (int64, error) { return r.registerSong(ctx, s, albumID) })
+}
+
+// retrying runs fn, again while it fails on a deadlock or a duplicate key,
+// at most maxAttempts times in all. fn must be safe to run again: upserts
+// and lookups.
+func retrying(fn func() (int64, error)) (int64, error) {
 	for attempt := 1; ; attempt++ {
-		id, err := r.registerSong(ctx, s, albumID)
+		id, err := fn()
 		if err == nil || attempt == maxAttempts || (!isDeadlock(err) && !isDuplicate(err)) {
 			return id, err
 		}

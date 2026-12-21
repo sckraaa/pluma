@@ -287,3 +287,73 @@ func TestCoverMakesAccount(t *testing.T) {
 		t.Fatalf("cover: %q, %v", img, err)
 	}
 }
+
+// TestCoversYield: the covers of a long list take at most half of the
+// slots and never a place in the queue, so the calls of users made while
+// they are fetched get the engine; a cover refused so fails with
+// ErrNoSlot.
+func TestCoversYield(t *testing.T) {
+	e := enginetest.New()
+	defer e.Close()
+	e.Albums["al1"] = &engine.Album{ID: "al1", Name: "A"}
+	c := newClient(t, e, func(c *engine.Config) { c.Slots, c.Queue = 4, 8 })
+	ctx := context.Background()
+	if err := c.Ping(ctx); err != nil {
+		t.Fatal(err)
+	}
+	e.Lock()
+	e.Delay["getCoverArt"] = 100 * time.Millisecond
+	e.Unlock()
+
+	const covers = 100
+	var wg sync.WaitGroup
+	coverErrs := make(chan error, covers)
+	for i := range covers {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, err := c.CoverArt(ctx, "cover"+string(rune('a'+i%26))+string(rune('a'+i/26)), 1000)
+			coverErrs <- err
+		}()
+	}
+	deadline := time.Now().Add(2 * time.Second)
+	for e.CallsOf("getCoverArt") == 0 && time.Now().Before(deadline) {
+		time.Sleep(5 * time.Millisecond)
+	}
+	// As many calls of users as the free slots and the whole queue hold.
+	albumErrs := make(chan error, 2+8)
+	for range 2 + 8 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			_, err := c.Album(ctx, "al1")
+			albumErrs <- err
+		}()
+	}
+	wg.Wait()
+	close(coverErrs)
+	close(albumErrs)
+	for err := range albumErrs {
+		if err != nil {
+			t.Errorf("an album asked while covers are fetched: %v", err)
+		}
+	}
+	refused := 0
+	for err := range coverErrs {
+		switch {
+		case err == nil, errors.Is(err, engine.ErrNoCover):
+		case errors.Is(err, engine.ErrNoSlot) && errors.Is(err, engine.ErrUnavailable):
+			refused++
+		default:
+			t.Errorf("a cover: %v", err)
+		}
+	}
+	if refused == 0 {
+		t.Error("no cover was refused: the covers had no bound")
+	}
+	e.Lock()
+	defer e.Unlock()
+	if e.MaxInflight > 4 {
+		t.Errorf("%d calls at once, want at most 4", e.MaxInflight)
+	}
+}

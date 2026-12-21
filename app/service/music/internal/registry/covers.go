@@ -47,6 +47,10 @@ const (
 	coverRecheck = 7 * 24 * time.Hour
 	// coverTimeout bounds the fetch and the storing of one cover.
 	coverTimeout = 30 * time.Second
+	// maxCoverFetches bounds the covers one answer starts to fetch, the
+	// first ones of the answer, which a client shows first; the others
+	// are fetched for the answers after it.
+	maxCoverFetches = 16
 )
 
 // due reports whether the cover is to be fetched now.
@@ -67,6 +71,7 @@ func (c *Cover) due(now time.Time) bool {
 // them at most wait. A cover that takes longer is stored all the same, in
 // the background, for the next answer: a request is never held up long by
 // a cover, and every cover is fetched once however many requests show it.
+// At most maxCoverFetches covers are started by one call.
 func (r *Registry) EnsureCovers(ctx context.Context, covers []*Cover, wait time.Duration) {
 	now := r.now()
 	type pending struct {
@@ -82,6 +87,9 @@ func (r *Registry) EnsureCovers(ctx context.Context, covers []*Cover, wait time.
 		key := strconv.Itoa(c.kind) + ":" + strconv.FormatInt(c.id, 10)
 		if p, ok := byKey[key]; ok {
 			p.covers = append(p.covers, c)
+			continue
+		}
+		if len(order) == maxCoverFetches {
 			continue
 		}
 		ch := r.covers.DoChan(key, func() (any, error) {
@@ -133,6 +141,11 @@ func (r *Registry) fetchCover(ctx context.Context, c *Cover) ([]byte, error) {
 	img, err := r.engine.CoverArt(ctx, c.engineID, CoverSize)
 	if errors.Is(err, engine.ErrNoCover) {
 		return nil, errors.Join(errNoCover, record(coverNone, nil))
+	}
+	if errors.Is(err, engine.ErrNoSlot) {
+		// The engine was busy with other calls and was not asked: the
+		// cover keeps its state and is fetched for a later answer.
+		return nil, err
 	}
 	if err != nil {
 		logx.WithContext(ctx).Infof("registry: cover of %s %d not fetched: %v", table, c.id, err)

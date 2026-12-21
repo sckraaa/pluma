@@ -202,11 +202,13 @@ func (r *Registry) loadArtist(ctx context.Context, a *Artist) error {
 		}
 		artistID := a.ID
 		if identity.ArtistKey(main.Name) != "" && identity.ArtistKey(main.Name) != identity.ArtistKey(ea.Name) {
-			if artistID, err = r.upsertArtist(ctx, r.db, main.Name, main.ID); err != nil {
+			// Loads of artists alongside upsert the same albums and
+			// artists and may meet in a deadlock: retried as songs are.
+			if artistID, err = retrying(func() (int64, error) { return r.upsertArtist(ctx, r.db, main.Name, main.ID) }); err != nil {
 				return err
 			}
 		}
-		if _, err := r.upsertAlbum(ctx, r.db, albumRecord{
+		record := albumRecord{
 			title:       al.Name,
 			performer:   performer,
 			artistID:    artistID,
@@ -214,7 +216,8 @@ func (r *Registry) loadArtist(ctx context.Context, a *Artist) error {
 			year:        al.Year,
 			tracksCount: al.SongCount,
 			duration:    al.Duration,
-		}); err != nil {
+		}
+		if _, err := retrying(func() (int64, error) { return r.upsertAlbum(ctx, r.db, record) }); err != nil {
 			return err
 		}
 	}
