@@ -18059,6 +18059,361 @@ var clazzIdRegisters2 = map[int32]func() TLObject{
 			Constructor: 513165041,
 		}
 	},
+	-1046506698: func() TLObject { // 0xc19f9336
+		o := MakeTLPlumaMusicTrack(nil)
+		o.Data2.Constructor = -1046506698
+		return o
+	},
+	1837652020: func() TLObject { // 0x6d885834
+		o := MakeTLPlumaMusicAlbum(nil)
+		o.Data2.Constructor = 1837652020
+		return o
+	},
+	-731327002: func() TLObject { // 0xd468d5e6
+		o := MakeTLPlumaMusicArtist(nil)
+		o.Data2.Constructor = -731327002
+		return o
+	},
+	-237264947: func() TLObject { // 0xf1db9fcd
+		o := MakeTLPlumaMusicPlaylist(nil)
+		o.Data2.Constructor = -237264947
+		return o
+	},
+	-2001156641: func() TLObject { // 0x88b8c5df
+		o := MakeTLInputPlumaMusicPlaylist(nil)
+		o.Data2.Constructor = -2001156641
+		return o
+	},
+	1950604970: func() TLObject { // 0x7443deaa
+		o := MakeTLInputPlumaMusicTrack(nil)
+		o.Data2.Constructor = 1950604970
+		return o
+	},
+	1412699208: func() TLObject { // 0x54341448
+		o := MakeTLInputPlumaMusicAlbum(nil)
+		o.Data2.Constructor = 1412699208
+		return o
+	},
+	73255908: func() TLObject { // 0x45dcbe4
+		o := MakeTLInputPlumaMusicArtist(nil)
+		o.Data2.Constructor = 73255908
+		return o
+	},
+	-999799003: func() TLObject { // 0xc4684725
+		o := MakeTLInputPlumaMusicItemPlaylist(nil)
+		o.Data2.Constructor = -999799003
+		return o
+	},
+	-1494728394: func() TLObject { // 0xa6e84136
+		o := MakeTLPlumaMusicFilterAll(nil)
+		o.Data2.Constructor = -1494728394
+		return o
+	},
+	-1334248283: func() TLObject { // 0xb078fca5
+		o := MakeTLPlumaMusicFilterTracks(nil)
+		o.Data2.Constructor = -1334248283
+		return o
+	},
+	-254001961: func() TLObject { // 0xf0dc3cd7
+		o := MakeTLPlumaMusicFilterAlbums(nil)
+		o.Data2.Constructor = -254001961
+		return o
+	},
+	-433785845: func() TLObject { // 0xe624f40b
+		o := MakeTLPlumaMusicFilterArtists(nil)
+		o.Data2.Constructor = -433785845
+		return o
+	},
+	-538645219: func() TLObject { // 0xdfe4ed1d
+		o := MakeTLPlumaMusicFilterPlaylists(nil)
+		o.Data2.Constructor = -538645219
+		return o
+	},
+	-9884470: func() TLObject { // 0xff692cca
+		o := MakeTLPlumaMusicChartCis(nil)
+		o.Data2.Constructor = -9884470
+		return o
+	},
+	-513136829: func() TLObject { // 0xe16a2743
+		o := MakeTLPlumaMusicChartWorld(nil)
+		o.Data2.Constructor = -513136829
+		return o
+	},
+	-1667161591: func() TLObject { // 0x9ca12209
+		o := MakeTLPlumaMusicChartPluma(nil)
+		o.Data2.Constructor = -1667161591
+		return o
+	},
+	499294095: func() TLObject { // 0x1dc29f8f
+		o := MakeTLPlumaMusicQualityLow(nil)
+		o.Data2.Constructor = 499294095
+		return o
+	},
+	-1956467783: func() TLObject { // 0x8b62abb9
+		o := MakeTLPlumaMusicQualityHigh(nil)
+		o.Data2.Constructor = -1956467783
+		return o
+	},
+	171786483: func() TLObject { // 0xa3d40f3
+		o := MakeTLPlumaMusicQualityLossless(nil)
+		o.Data2.Constructor = 171786483
+		return o
+	},
+	-599801097: func() TLObject { // 0xdc3fc2f7
+		o := MakeTLPlumaMusicPlaybackPlaying(nil)
+		o.Data2.Constructor = -599801097
+		return o
+	},
+	-597412192: func() TLObject { // 0xdc6436a0
+		o := MakeTLPlumaMusicPlaybackPaused(nil)
+		o.Data2.Constructor = -597412192
+		return o
+	},
+	-605375561: func() TLObject { // 0xdbeab3b7
+		o := MakeTLPlumaMusicPlaybackStopped(nil)
+		o.Data2.Constructor = -605375561
+		return o
+	},
+	-1145939043: func() TLObject { // 0xbbb25b9d
+		o := MakeTLPlumaMusicSection(nil)
+		o.Data2.Constructor = -1145939043
+		return o
+	},
+	411961407: func() TLObject { // 0x188e083f
+		o := MakeTLPlumaMusicLyricsLine(nil)
+		o.Data2.Constructor = 411961407
+		return o
+	},
+	-325625160: func() TLObject { // 0xec975ab8
+		o := MakeTLPlumaUserListening(nil)
+		o.Data2.Constructor = -325625160
+		return o
+	},
+	-437520865: func() TLObject { // 0xe5ebf61f
+		o := MakeTLPlumaMusicHome(nil)
+		o.Data2.Constructor = -437520865
+		return o
+	},
+	1977699471: func() TLObject { // 0x75e14c8f
+		o := MakeTLPlumaMusicHomeNotModified(nil)
+		o.Data2.Constructor = 1977699471
+		return o
+	},
+	-422947116: func() TLObject { // 0xe6ca56d4
+		o := MakeTLPlumaMusicItems(nil)
+		o.Data2.Constructor = -422947116
+		return o
+	},
+	735806215: func() TLObject { // 0x2bdb8307
+		o := MakeTLPlumaMusicItemsNotModified(nil)
+		o.Data2.Constructor = 735806215
+		return o
+	},
+	2041802996: func() TLObject { // 0x79b370f4
+		o := MakeTLPlumaMusicAlbumFull(nil)
+		o.Data2.Constructor = 2041802996
+		return o
+	},
+	1921366319: func() TLObject { // 0x7285b92f
+		o := MakeTLPlumaMusicArtistFull(nil)
+		o.Data2.Constructor = 1921366319
+		return o
+	},
+	1689524209: func() TLObject { // 0x64b417f1
+		o := MakeTLPlumaMusicPlaylistFull(nil)
+		o.Data2.Constructor = 1689524209
+		return o
+	},
+	-1669279083: func() TLObject { // 0x9c80d295
+		o := MakeTLPlumaMusicPlaylistFullNotModified(nil)
+		o.Data2.Constructor = -1669279083
+		return o
+	},
+	812021649: func() TLObject { // 0x30667791
+		o := MakeTLPlumaMusicLibraryIds(nil)
+		o.Data2.Constructor = 812021649
+		return o
+	},
+	1938577255: func() TLObject { // 0x738c5767
+		o := MakeTLPlumaMusicLibraryIdsNotModified(nil)
+		o.Data2.Constructor = 1938577255
+		return o
+	},
+	-578281611: func() TLObject { // 0xdd881f75
+		o := MakeTLPlumaMusicLyrics(nil)
+		o.Data2.Constructor = -578281611
+		return o
+	},
+	1837396170: func() TLObject { // 0x6d8470ca
+		o := MakeTLPlumaMusicTrackFile(nil)
+		o.Data2.Constructor = 1837396170
+		return o
+	},
+	228824376: func() TLObject { // 0xda39538
+		o := MakeTLInputMediaPlumaTrack(nil)
+		o.Data2.Constructor = 228824376
+		return o
+	},
+	1558034645: func() TLObject { // 0x5cddb8d5
+		o := MakeTLInputMediaPlumaAlbum(nil)
+		o.Data2.Constructor = 1558034645
+		return o
+	},
+	-1849903957: func() TLObject { // 0x91bcb4ab
+		o := MakeTLInputMediaPlumaPlaylist(nil)
+		o.Data2.Constructor = -1849903957
+		return o
+	},
+	1340865568: func() TLObject { // 0x4febfc20
+		o := MakeTLMessageMediaPlumaTrack(nil)
+		o.Data2.Constructor = 1340865568
+		return o
+	},
+	-1850125180: func() TLObject { // 0x91b95484
+		o := MakeTLMessageMediaPlumaAlbum(nil)
+		o.Data2.Constructor = -1850125180
+		return o
+	},
+	-940839456: func() TLObject { // 0xc7ebede0
+		o := MakeTLMessageMediaPlumaPlaylist(nil)
+		o.Data2.Constructor = -940839456
+		return o
+	},
+	864169044: func() TLObject { // 0x33822c54
+		o := MakeTLInputPrivacyKeyPlumaListening(nil)
+		o.Data2.Constructor = 864169044
+		return o
+	},
+	1837295789: func() TLObject { // 0x6d82e8ad
+		o := MakeTLPrivacyKeyPlumaListening(nil)
+		o.Data2.Constructor = 1837295789
+		return o
+	},
+	-1605110769: func() TLObject { // 0xa053f40f
+		o := MakeTLUpdatePlumaMusicTrack(nil)
+		o.Data2.Constructor = -1605110769
+		return o
+	},
+	-1317770945: func() TLObject { // 0xb174693f
+		o := MakeTLUpdatePlumaMusicLibrary(nil)
+		o.Data2.Constructor = -1317770945
+		return o
+	},
+	1635281629: func() TLObject { // 0x61786add
+		o := MakeTLUpdatePlumaUserListening(nil)
+		o.Data2.Constructor = 1635281629
+		return o
+	},
+	1380970983: func() TLObject { // 0x524ff1e7
+		return &TLPlumaMusicGetHome{
+			Constructor: 1380970983,
+		}
+	},
+	-1046727142: func() TLObject { // 0xc19c361a
+		return &TLPlumaMusicSearch{
+			Constructor: -1046727142,
+		}
+	},
+	-1287228712: func() TLObject { // 0xb34672d8
+		return &TLPlumaMusicGetSuggestions{
+			Constructor: -1287228712,
+		}
+	},
+	-1042738997: func() TLObject { // 0xc1d910cb
+		return &TLPlumaMusicGetTracks{
+			Constructor: -1042738997,
+		}
+	},
+	1593562474: func() TLObject { // 0x5efbd56a
+		return &TLPlumaMusicGetAlbum{
+			Constructor: 1593562474,
+		}
+	},
+	-739431637: func() TLObject { // 0xd3ed2b2b
+		return &TLPlumaMusicGetArtist{
+			Constructor: -739431637,
+		}
+	},
+	1479346955: func() TLObject { // 0x582d0b0b
+		return &TLPlumaMusicGetChart{
+			Constructor: 1479346955,
+		}
+	},
+	-198325991: func() TLObject { // 0xf42dc919
+		return &TLPlumaMusicGetRadio{
+			Constructor: -198325991,
+		}
+	},
+	-492555263: func() TLObject { // 0xe2a43401
+		return &TLPlumaMusicGetLyrics{
+			Constructor: -492555263,
+		}
+	},
+	-1815140022: func() TLObject { // 0x93cf294a
+		return &TLPlumaMusicGetLibrary{
+			Constructor: -1815140022,
+		}
+	},
+	1601584232: func() TLObject { // 0x5f763c68
+		return &TLPlumaMusicGetLibraryIds{
+			Constructor: 1601584232,
+		}
+	},
+	1922759418: func() TLObject { // 0x729afafa
+		return &TLPlumaMusicSaveToLibrary{
+			Constructor: 1922759418,
+		}
+	},
+	873231100: func() TLObject { // 0x340c72fc
+		return &TLPlumaMusicCreatePlaylist{
+			Constructor: 873231100,
+		}
+	},
+	-671145795: func() TLObject { // 0xd7ff20bd
+		return &TLPlumaMusicEditPlaylist{
+			Constructor: -671145795,
+		}
+	},
+	1783600731: func() TLObject { // 0x6a4f965b
+		return &TLPlumaMusicDeletePlaylist{
+			Constructor: 1783600731,
+		}
+	},
+	-1749324873: func() TLObject { // 0x97bb6bb7
+		return &TLPlumaMusicGetPlaylist{
+			Constructor: -1749324873,
+		}
+	},
+	1152194729: func() TLObject { // 0x44ad18a9
+		return &TLPlumaMusicGetHistory{
+			Constructor: 1152194729,
+		}
+	},
+	-1381255714: func() TLObject { // 0xadabb5de
+		return &TLPlumaMusicClearHistory{
+			Constructor: -1381255714,
+		}
+	},
+	52246666: func() TLObject { // 0x31d388a
+		return &TLPlumaMusicGetTrackFile{
+			Constructor: 52246666,
+		}
+	},
+	873524707: func() TLObject { // 0x3410ede3
+		return &TLPlumaMusicGetTrackClip{
+			Constructor: 873524707,
+		}
+	},
+	441087482: func() TLObject { // 0x1a4a75fa
+		return &TLPlumaMusicReportPlayback{
+			Constructor: 441087482,
+		}
+	},
+	1301913893: func() TLObject { // 0x4d99a125
+		return &TLPlumaMusicGetListening{
+			Constructor: 1301913893,
+		}
+	},
 }
 
 func NewTLObjectByClassID(classId int32) TLObject {

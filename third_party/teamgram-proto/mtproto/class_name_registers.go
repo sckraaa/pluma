@@ -2938,6 +2938,77 @@ const (
 	Predicate_feed_translatePosts                                = "feed_translatePosts"
 	Predicate_feed_getHiddenChannels                             = "feed_getHiddenChannels"
 	Predicate_feed_setChannelHidden                              = "feed_setChannelHidden"
+	Predicate_plumaMusicTrack                                    = "plumaMusicTrack"
+	Predicate_plumaMusicAlbum                                    = "plumaMusicAlbum"
+	Predicate_plumaMusicArtist                                   = "plumaMusicArtist"
+	Predicate_plumaMusicPlaylist                                 = "plumaMusicPlaylist"
+	Predicate_inputPlumaMusicPlaylist                            = "inputPlumaMusicPlaylist"
+	Predicate_inputPlumaMusicTrack                               = "inputPlumaMusicTrack"
+	Predicate_inputPlumaMusicAlbum                               = "inputPlumaMusicAlbum"
+	Predicate_inputPlumaMusicArtist                              = "inputPlumaMusicArtist"
+	Predicate_inputPlumaMusicItemPlaylist                        = "inputPlumaMusicItemPlaylist"
+	Predicate_plumaMusicFilterAll                                = "plumaMusicFilterAll"
+	Predicate_plumaMusicFilterTracks                             = "plumaMusicFilterTracks"
+	Predicate_plumaMusicFilterAlbums                             = "plumaMusicFilterAlbums"
+	Predicate_plumaMusicFilterArtists                            = "plumaMusicFilterArtists"
+	Predicate_plumaMusicFilterPlaylists                          = "plumaMusicFilterPlaylists"
+	Predicate_plumaMusicChartCis                                 = "plumaMusicChartCis"
+	Predicate_plumaMusicChartWorld                               = "plumaMusicChartWorld"
+	Predicate_plumaMusicChartPluma                               = "plumaMusicChartPluma"
+	Predicate_plumaMusicQualityLow                               = "plumaMusicQualityLow"
+	Predicate_plumaMusicQualityHigh                              = "plumaMusicQualityHigh"
+	Predicate_plumaMusicQualityLossless                          = "plumaMusicQualityLossless"
+	Predicate_plumaMusicPlaybackPlaying                          = "plumaMusicPlaybackPlaying"
+	Predicate_plumaMusicPlaybackPaused                           = "plumaMusicPlaybackPaused"
+	Predicate_plumaMusicPlaybackStopped                          = "plumaMusicPlaybackStopped"
+	Predicate_plumaMusicSection                                  = "plumaMusicSection"
+	Predicate_plumaMusicLyricsLine                               = "plumaMusicLyricsLine"
+	Predicate_plumaUserListening                                 = "plumaUserListening"
+	Predicate_plumaMusic_home                                    = "plumaMusic_home"
+	Predicate_plumaMusic_homeNotModified                         = "plumaMusic_homeNotModified"
+	Predicate_plumaMusic_items                                   = "plumaMusic_items"
+	Predicate_plumaMusic_itemsNotModified                        = "plumaMusic_itemsNotModified"
+	Predicate_plumaMusic_albumFull                               = "plumaMusic_albumFull"
+	Predicate_plumaMusic_artistFull                              = "plumaMusic_artistFull"
+	Predicate_plumaMusic_playlistFull                            = "plumaMusic_playlistFull"
+	Predicate_plumaMusic_playlistFullNotModified                 = "plumaMusic_playlistFullNotModified"
+	Predicate_plumaMusic_libraryIds                              = "plumaMusic_libraryIds"
+	Predicate_plumaMusic_libraryIdsNotModified                   = "plumaMusic_libraryIdsNotModified"
+	Predicate_plumaMusic_lyrics                                  = "plumaMusic_lyrics"
+	Predicate_plumaMusic_trackFile                               = "plumaMusic_trackFile"
+	Predicate_inputMediaPlumaTrack                               = "inputMediaPlumaTrack"
+	Predicate_inputMediaPlumaAlbum                               = "inputMediaPlumaAlbum"
+	Predicate_inputMediaPlumaPlaylist                            = "inputMediaPlumaPlaylist"
+	Predicate_messageMediaPlumaTrack                             = "messageMediaPlumaTrack"
+	Predicate_messageMediaPlumaAlbum                             = "messageMediaPlumaAlbum"
+	Predicate_messageMediaPlumaPlaylist                          = "messageMediaPlumaPlaylist"
+	Predicate_inputPrivacyKeyPlumaListening                      = "inputPrivacyKeyPlumaListening"
+	Predicate_privacyKeyPlumaListening                           = "privacyKeyPlumaListening"
+	Predicate_updatePlumaMusicTrack                              = "updatePlumaMusicTrack"
+	Predicate_updatePlumaMusicLibrary                            = "updatePlumaMusicLibrary"
+	Predicate_updatePlumaUserListening                           = "updatePlumaUserListening"
+	Predicate_plumaMusic_getHome                                 = "plumaMusic_getHome"
+	Predicate_plumaMusic_search                                  = "plumaMusic_search"
+	Predicate_plumaMusic_getSuggestions                          = "plumaMusic_getSuggestions"
+	Predicate_plumaMusic_getTracks                               = "plumaMusic_getTracks"
+	Predicate_plumaMusic_getAlbum                                = "plumaMusic_getAlbum"
+	Predicate_plumaMusic_getArtist                               = "plumaMusic_getArtist"
+	Predicate_plumaMusic_getChart                                = "plumaMusic_getChart"
+	Predicate_plumaMusic_getRadio                                = "plumaMusic_getRadio"
+	Predicate_plumaMusic_getLyrics                               = "plumaMusic_getLyrics"
+	Predicate_plumaMusic_getLibrary                              = "plumaMusic_getLibrary"
+	Predicate_plumaMusic_getLibraryIds                           = "plumaMusic_getLibraryIds"
+	Predicate_plumaMusic_saveToLibrary                           = "plumaMusic_saveToLibrary"
+	Predicate_plumaMusic_createPlaylist                          = "plumaMusic_createPlaylist"
+	Predicate_plumaMusic_editPlaylist                            = "plumaMusic_editPlaylist"
+	Predicate_plumaMusic_deletePlaylist                          = "plumaMusic_deletePlaylist"
+	Predicate_plumaMusic_getPlaylist                             = "plumaMusic_getPlaylist"
+	Predicate_plumaMusic_getHistory                              = "plumaMusic_getHistory"
+	Predicate_plumaMusic_clearHistory                            = "plumaMusic_clearHistory"
+	Predicate_plumaMusic_getTrackFile                            = "plumaMusic_getTrackFile"
+	Predicate_plumaMusic_getTrackClip                            = "plumaMusic_getTrackClip"
+	Predicate_plumaMusic_reportPlayback                          = "plumaMusic_reportPlayback"
+	Predicate_plumaMusic_getListening                            = "plumaMusic_getListening"
 )
 
 var clazzNameRegisters2 = map[string]map[int]int32{
@@ -207487,6 +207558,574 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 	Predicate_updateSimBindState: {
 		237: -978470203, // c5adbac5
 	},
+	Predicate_inputMediaPlumaAlbum: {
+		237: 1558034645, // 5cddb8d5
+		236: 1558034645, // 5cddb8d5
+		235: 1558034645, // 5cddb8d5
+		234: 1558034645, // 5cddb8d5
+		233: 1558034645, // 5cddb8d5
+		232: 1558034645, // 5cddb8d5
+	},
+	Predicate_inputMediaPlumaPlaylist: {
+		237: -1849903957, // 91bcb4ab
+		236: -1849903957, // 91bcb4ab
+		235: -1849903957, // 91bcb4ab
+		234: -1849903957, // 91bcb4ab
+		233: -1849903957, // 91bcb4ab
+		232: -1849903957, // 91bcb4ab
+	},
+	Predicate_inputMediaPlumaTrack: {
+		237: 228824376, // 0da39538
+		236: 228824376, // 0da39538
+		235: 228824376, // 0da39538
+		234: 228824376, // 0da39538
+		233: 228824376, // 0da39538
+		232: 228824376, // 0da39538
+	},
+	Predicate_inputPlumaMusicAlbum: {
+		237: 1412699208, // 54341448
+		236: 1412699208, // 54341448
+		235: 1412699208, // 54341448
+		234: 1412699208, // 54341448
+		233: 1412699208, // 54341448
+		232: 1412699208, // 54341448
+	},
+	Predicate_inputPlumaMusicArtist: {
+		237: 73255908, // 045dcbe4
+		236: 73255908, // 045dcbe4
+		235: 73255908, // 045dcbe4
+		234: 73255908, // 045dcbe4
+		233: 73255908, // 045dcbe4
+		232: 73255908, // 045dcbe4
+	},
+	Predicate_inputPlumaMusicItemPlaylist: {
+		237: -999799003, // c4684725
+		236: -999799003, // c4684725
+		235: -999799003, // c4684725
+		234: -999799003, // c4684725
+		233: -999799003, // c4684725
+		232: -999799003, // c4684725
+	},
+	Predicate_inputPlumaMusicPlaylist: {
+		237: -2001156641, // 88b8c5df
+		236: -2001156641, // 88b8c5df
+		235: -2001156641, // 88b8c5df
+		234: -2001156641, // 88b8c5df
+		233: -2001156641, // 88b8c5df
+		232: -2001156641, // 88b8c5df
+	},
+	Predicate_inputPlumaMusicTrack: {
+		237: 1950604970, // 7443deaa
+		236: 1950604970, // 7443deaa
+		235: 1950604970, // 7443deaa
+		234: 1950604970, // 7443deaa
+		233: 1950604970, // 7443deaa
+		232: 1950604970, // 7443deaa
+	},
+	Predicate_inputPrivacyKeyPlumaListening: {
+		237: 864169044, // 33822c54
+		236: 864169044, // 33822c54
+		235: 864169044, // 33822c54
+		234: 864169044, // 33822c54
+		233: 864169044, // 33822c54
+		232: 864169044, // 33822c54
+	},
+	Predicate_messageMediaPlumaAlbum: {
+		237: -1850125180, // 91b95484
+		236: -1850125180, // 91b95484
+		235: -1850125180, // 91b95484
+		234: -1850125180, // 91b95484
+		233: -1850125180, // 91b95484
+		232: -1850125180, // 91b95484
+	},
+	Predicate_messageMediaPlumaPlaylist: {
+		237: -940839456, // c7ebede0
+		236: -940839456, // c7ebede0
+		235: -940839456, // c7ebede0
+		234: -940839456, // c7ebede0
+		233: -940839456, // c7ebede0
+		232: -940839456, // c7ebede0
+	},
+	Predicate_messageMediaPlumaTrack: {
+		237: 1340865568, // 4febfc20
+		236: 1340865568, // 4febfc20
+		235: 1340865568, // 4febfc20
+		234: 1340865568, // 4febfc20
+		233: 1340865568, // 4febfc20
+		232: 1340865568, // 4febfc20
+	},
+	Predicate_plumaMusicAlbum: {
+		237: 1837652020, // 6d885834
+		236: 1837652020, // 6d885834
+		235: 1837652020, // 6d885834
+		234: 1837652020, // 6d885834
+		233: 1837652020, // 6d885834
+		232: 1837652020, // 6d885834
+	},
+	Predicate_plumaMusicArtist: {
+		237: -731327002, // d468d5e6
+		236: -731327002, // d468d5e6
+		235: -731327002, // d468d5e6
+		234: -731327002, // d468d5e6
+		233: -731327002, // d468d5e6
+		232: -731327002, // d468d5e6
+	},
+	Predicate_plumaMusicChartCis: {
+		237: -9884470, // ff692cca
+		236: -9884470, // ff692cca
+		235: -9884470, // ff692cca
+		234: -9884470, // ff692cca
+		233: -9884470, // ff692cca
+		232: -9884470, // ff692cca
+	},
+	Predicate_plumaMusicChartPluma: {
+		237: -1667161591, // 9ca12209
+		236: -1667161591, // 9ca12209
+		235: -1667161591, // 9ca12209
+		234: -1667161591, // 9ca12209
+		233: -1667161591, // 9ca12209
+		232: -1667161591, // 9ca12209
+	},
+	Predicate_plumaMusicChartWorld: {
+		237: -513136829, // e16a2743
+		236: -513136829, // e16a2743
+		235: -513136829, // e16a2743
+		234: -513136829, // e16a2743
+		233: -513136829, // e16a2743
+		232: -513136829, // e16a2743
+	},
+	Predicate_plumaMusicFilterAlbums: {
+		237: -254001961, // f0dc3cd7
+		236: -254001961, // f0dc3cd7
+		235: -254001961, // f0dc3cd7
+		234: -254001961, // f0dc3cd7
+		233: -254001961, // f0dc3cd7
+		232: -254001961, // f0dc3cd7
+	},
+	Predicate_plumaMusicFilterAll: {
+		237: -1494728394, // a6e84136
+		236: -1494728394, // a6e84136
+		235: -1494728394, // a6e84136
+		234: -1494728394, // a6e84136
+		233: -1494728394, // a6e84136
+		232: -1494728394, // a6e84136
+	},
+	Predicate_plumaMusicFilterArtists: {
+		237: -433785845, // e624f40b
+		236: -433785845, // e624f40b
+		235: -433785845, // e624f40b
+		234: -433785845, // e624f40b
+		233: -433785845, // e624f40b
+		232: -433785845, // e624f40b
+	},
+	Predicate_plumaMusicFilterPlaylists: {
+		237: -538645219, // dfe4ed1d
+		236: -538645219, // dfe4ed1d
+		235: -538645219, // dfe4ed1d
+		234: -538645219, // dfe4ed1d
+		233: -538645219, // dfe4ed1d
+		232: -538645219, // dfe4ed1d
+	},
+	Predicate_plumaMusicFilterTracks: {
+		237: -1334248283, // b078fca5
+		236: -1334248283, // b078fca5
+		235: -1334248283, // b078fca5
+		234: -1334248283, // b078fca5
+		233: -1334248283, // b078fca5
+		232: -1334248283, // b078fca5
+	},
+	Predicate_plumaMusicLyricsLine: {
+		237: 411961407, // 188e083f
+		236: 411961407, // 188e083f
+		235: 411961407, // 188e083f
+		234: 411961407, // 188e083f
+		233: 411961407, // 188e083f
+		232: 411961407, // 188e083f
+	},
+	Predicate_plumaMusicPlaybackPaused: {
+		237: -597412192, // dc6436a0
+		236: -597412192, // dc6436a0
+		235: -597412192, // dc6436a0
+		234: -597412192, // dc6436a0
+		233: -597412192, // dc6436a0
+		232: -597412192, // dc6436a0
+	},
+	Predicate_plumaMusicPlaybackPlaying: {
+		237: -599801097, // dc3fc2f7
+		236: -599801097, // dc3fc2f7
+		235: -599801097, // dc3fc2f7
+		234: -599801097, // dc3fc2f7
+		233: -599801097, // dc3fc2f7
+		232: -599801097, // dc3fc2f7
+	},
+	Predicate_plumaMusicPlaybackStopped: {
+		237: -605375561, // dbeab3b7
+		236: -605375561, // dbeab3b7
+		235: -605375561, // dbeab3b7
+		234: -605375561, // dbeab3b7
+		233: -605375561, // dbeab3b7
+		232: -605375561, // dbeab3b7
+	},
+	Predicate_plumaMusicPlaylist: {
+		237: -237264947, // f1db9fcd
+		236: -237264947, // f1db9fcd
+		235: -237264947, // f1db9fcd
+		234: -237264947, // f1db9fcd
+		233: -237264947, // f1db9fcd
+		232: -237264947, // f1db9fcd
+	},
+	Predicate_plumaMusicQualityHigh: {
+		237: -1956467783, // 8b62abb9
+		236: -1956467783, // 8b62abb9
+		235: -1956467783, // 8b62abb9
+		234: -1956467783, // 8b62abb9
+		233: -1956467783, // 8b62abb9
+		232: -1956467783, // 8b62abb9
+	},
+	Predicate_plumaMusicQualityLossless: {
+		237: 171786483, // 0a3d40f3
+		236: 171786483, // 0a3d40f3
+		235: 171786483, // 0a3d40f3
+		234: 171786483, // 0a3d40f3
+		233: 171786483, // 0a3d40f3
+		232: 171786483, // 0a3d40f3
+	},
+	Predicate_plumaMusicQualityLow: {
+		237: 499294095, // 1dc29f8f
+		236: 499294095, // 1dc29f8f
+		235: 499294095, // 1dc29f8f
+		234: 499294095, // 1dc29f8f
+		233: 499294095, // 1dc29f8f
+		232: 499294095, // 1dc29f8f
+	},
+	Predicate_plumaMusicSection: {
+		237: -1145939043, // bbb25b9d
+		236: -1145939043, // bbb25b9d
+		235: -1145939043, // bbb25b9d
+		234: -1145939043, // bbb25b9d
+		233: -1145939043, // bbb25b9d
+		232: -1145939043, // bbb25b9d
+	},
+	Predicate_plumaMusicTrack: {
+		237: -1046506698, // c19f9336
+		236: -1046506698, // c19f9336
+		235: -1046506698, // c19f9336
+		234: -1046506698, // c19f9336
+		233: -1046506698, // c19f9336
+		232: -1046506698, // c19f9336
+	},
+	Predicate_plumaMusic_albumFull: {
+		237: 2041802996, // 79b370f4
+		236: 2041802996, // 79b370f4
+		235: 2041802996, // 79b370f4
+		234: 2041802996, // 79b370f4
+		233: 2041802996, // 79b370f4
+		232: 2041802996, // 79b370f4
+	},
+	Predicate_plumaMusic_artistFull: {
+		237: 1921366319, // 7285b92f
+		236: 1921366319, // 7285b92f
+		235: 1921366319, // 7285b92f
+		234: 1921366319, // 7285b92f
+		233: 1921366319, // 7285b92f
+		232: 1921366319, // 7285b92f
+	},
+	Predicate_plumaMusic_clearHistory: {
+		237: -1381255714, // adabb5de
+		236: -1381255714, // adabb5de
+		235: -1381255714, // adabb5de
+		234: -1381255714, // adabb5de
+		233: -1381255714, // adabb5de
+		232: -1381255714, // adabb5de
+	},
+	Predicate_plumaMusic_createPlaylist: {
+		237: 873231100, // 340c72fc
+		236: 873231100, // 340c72fc
+		235: 873231100, // 340c72fc
+		234: 873231100, // 340c72fc
+		233: 873231100, // 340c72fc
+		232: 873231100, // 340c72fc
+	},
+	Predicate_plumaMusic_deletePlaylist: {
+		237: 1783600731, // 6a4f965b
+		236: 1783600731, // 6a4f965b
+		235: 1783600731, // 6a4f965b
+		234: 1783600731, // 6a4f965b
+		233: 1783600731, // 6a4f965b
+		232: 1783600731, // 6a4f965b
+	},
+	Predicate_plumaMusic_editPlaylist: {
+		237: -671145795, // d7ff20bd
+		236: -671145795, // d7ff20bd
+		235: -671145795, // d7ff20bd
+		234: -671145795, // d7ff20bd
+		233: -671145795, // d7ff20bd
+		232: -671145795, // d7ff20bd
+	},
+	Predicate_plumaMusic_getAlbum: {
+		237: 1593562474, // 5efbd56a
+		236: 1593562474, // 5efbd56a
+		235: 1593562474, // 5efbd56a
+		234: 1593562474, // 5efbd56a
+		233: 1593562474, // 5efbd56a
+		232: 1593562474, // 5efbd56a
+	},
+	Predicate_plumaMusic_getArtist: {
+		237: -739431637, // d3ed2b2b
+		236: -739431637, // d3ed2b2b
+		235: -739431637, // d3ed2b2b
+		234: -739431637, // d3ed2b2b
+		233: -739431637, // d3ed2b2b
+		232: -739431637, // d3ed2b2b
+	},
+	Predicate_plumaMusic_getChart: {
+		237: 1479346955, // 582d0b0b
+		236: 1479346955, // 582d0b0b
+		235: 1479346955, // 582d0b0b
+		234: 1479346955, // 582d0b0b
+		233: 1479346955, // 582d0b0b
+		232: 1479346955, // 582d0b0b
+	},
+	Predicate_plumaMusic_getHistory: {
+		237: 1152194729, // 44ad18a9
+		236: 1152194729, // 44ad18a9
+		235: 1152194729, // 44ad18a9
+		234: 1152194729, // 44ad18a9
+		233: 1152194729, // 44ad18a9
+		232: 1152194729, // 44ad18a9
+	},
+	Predicate_plumaMusic_getHome: {
+		237: 1380970983, // 524ff1e7
+		236: 1380970983, // 524ff1e7
+		235: 1380970983, // 524ff1e7
+		234: 1380970983, // 524ff1e7
+		233: 1380970983, // 524ff1e7
+		232: 1380970983, // 524ff1e7
+	},
+	Predicate_plumaMusic_getLibrary: {
+		237: -1815140022, // 93cf294a
+		236: -1815140022, // 93cf294a
+		235: -1815140022, // 93cf294a
+		234: -1815140022, // 93cf294a
+		233: -1815140022, // 93cf294a
+		232: -1815140022, // 93cf294a
+	},
+	Predicate_plumaMusic_getLibraryIds: {
+		237: 1601584232, // 5f763c68
+		236: 1601584232, // 5f763c68
+		235: 1601584232, // 5f763c68
+		234: 1601584232, // 5f763c68
+		233: 1601584232, // 5f763c68
+		232: 1601584232, // 5f763c68
+	},
+	Predicate_plumaMusic_getListening: {
+		237: 1301913893, // 4d99a125
+		236: 1301913893, // 4d99a125
+		235: 1301913893, // 4d99a125
+		234: 1301913893, // 4d99a125
+		233: 1301913893, // 4d99a125
+		232: 1301913893, // 4d99a125
+	},
+	Predicate_plumaMusic_getLyrics: {
+		237: -492555263, // e2a43401
+		236: -492555263, // e2a43401
+		235: -492555263, // e2a43401
+		234: -492555263, // e2a43401
+		233: -492555263, // e2a43401
+		232: -492555263, // e2a43401
+	},
+	Predicate_plumaMusic_getPlaylist: {
+		237: -1749324873, // 97bb6bb7
+		236: -1749324873, // 97bb6bb7
+		235: -1749324873, // 97bb6bb7
+		234: -1749324873, // 97bb6bb7
+		233: -1749324873, // 97bb6bb7
+		232: -1749324873, // 97bb6bb7
+	},
+	Predicate_plumaMusic_getRadio: {
+		237: -198325991, // f42dc919
+		236: -198325991, // f42dc919
+		235: -198325991, // f42dc919
+		234: -198325991, // f42dc919
+		233: -198325991, // f42dc919
+		232: -198325991, // f42dc919
+	},
+	Predicate_plumaMusic_getSuggestions: {
+		237: -1287228712, // b34672d8
+		236: -1287228712, // b34672d8
+		235: -1287228712, // b34672d8
+		234: -1287228712, // b34672d8
+		233: -1287228712, // b34672d8
+		232: -1287228712, // b34672d8
+	},
+	Predicate_plumaMusic_getTrackClip: {
+		237: 873524707, // 3410ede3
+		236: 873524707, // 3410ede3
+		235: 873524707, // 3410ede3
+		234: 873524707, // 3410ede3
+		233: 873524707, // 3410ede3
+		232: 873524707, // 3410ede3
+	},
+	Predicate_plumaMusic_getTrackFile: {
+		237: 52246666, // 031d388a
+		236: 52246666, // 031d388a
+		235: 52246666, // 031d388a
+		234: 52246666, // 031d388a
+		233: 52246666, // 031d388a
+		232: 52246666, // 031d388a
+	},
+	Predicate_plumaMusic_getTracks: {
+		237: -1042738997, // c1d910cb
+		236: -1042738997, // c1d910cb
+		235: -1042738997, // c1d910cb
+		234: -1042738997, // c1d910cb
+		233: -1042738997, // c1d910cb
+		232: -1042738997, // c1d910cb
+	},
+	Predicate_plumaMusic_home: {
+		237: -437520865, // e5ebf61f
+		236: -437520865, // e5ebf61f
+		235: -437520865, // e5ebf61f
+		234: -437520865, // e5ebf61f
+		233: -437520865, // e5ebf61f
+		232: -437520865, // e5ebf61f
+	},
+	Predicate_plumaMusic_homeNotModified: {
+		237: 1977699471, // 75e14c8f
+		236: 1977699471, // 75e14c8f
+		235: 1977699471, // 75e14c8f
+		234: 1977699471, // 75e14c8f
+		233: 1977699471, // 75e14c8f
+		232: 1977699471, // 75e14c8f
+	},
+	Predicate_plumaMusic_items: {
+		237: -422947116, // e6ca56d4
+		236: -422947116, // e6ca56d4
+		235: -422947116, // e6ca56d4
+		234: -422947116, // e6ca56d4
+		233: -422947116, // e6ca56d4
+		232: -422947116, // e6ca56d4
+	},
+	Predicate_plumaMusic_itemsNotModified: {
+		237: 735806215, // 2bdb8307
+		236: 735806215, // 2bdb8307
+		235: 735806215, // 2bdb8307
+		234: 735806215, // 2bdb8307
+		233: 735806215, // 2bdb8307
+		232: 735806215, // 2bdb8307
+	},
+	Predicate_plumaMusic_libraryIds: {
+		237: 812021649, // 30667791
+		236: 812021649, // 30667791
+		235: 812021649, // 30667791
+		234: 812021649, // 30667791
+		233: 812021649, // 30667791
+		232: 812021649, // 30667791
+	},
+	Predicate_plumaMusic_libraryIdsNotModified: {
+		237: 1938577255, // 738c5767
+		236: 1938577255, // 738c5767
+		235: 1938577255, // 738c5767
+		234: 1938577255, // 738c5767
+		233: 1938577255, // 738c5767
+		232: 1938577255, // 738c5767
+	},
+	Predicate_plumaMusic_lyrics: {
+		237: -578281611, // dd881f75
+		236: -578281611, // dd881f75
+		235: -578281611, // dd881f75
+		234: -578281611, // dd881f75
+		233: -578281611, // dd881f75
+		232: -578281611, // dd881f75
+	},
+	Predicate_plumaMusic_playlistFull: {
+		237: 1689524209, // 64b417f1
+		236: 1689524209, // 64b417f1
+		235: 1689524209, // 64b417f1
+		234: 1689524209, // 64b417f1
+		233: 1689524209, // 64b417f1
+		232: 1689524209, // 64b417f1
+	},
+	Predicate_plumaMusic_playlistFullNotModified: {
+		237: -1669279083, // 9c80d295
+		236: -1669279083, // 9c80d295
+		235: -1669279083, // 9c80d295
+		234: -1669279083, // 9c80d295
+		233: -1669279083, // 9c80d295
+		232: -1669279083, // 9c80d295
+	},
+	Predicate_plumaMusic_reportPlayback: {
+		237: 441087482, // 1a4a75fa
+		236: 441087482, // 1a4a75fa
+		235: 441087482, // 1a4a75fa
+		234: 441087482, // 1a4a75fa
+		233: 441087482, // 1a4a75fa
+		232: 441087482, // 1a4a75fa
+	},
+	Predicate_plumaMusic_saveToLibrary: {
+		237: 1922759418, // 729afafa
+		236: 1922759418, // 729afafa
+		235: 1922759418, // 729afafa
+		234: 1922759418, // 729afafa
+		233: 1922759418, // 729afafa
+		232: 1922759418, // 729afafa
+	},
+	Predicate_plumaMusic_search: {
+		237: -1046727142, // c19c361a
+		236: -1046727142, // c19c361a
+		235: -1046727142, // c19c361a
+		234: -1046727142, // c19c361a
+		233: -1046727142, // c19c361a
+		232: -1046727142, // c19c361a
+	},
+	Predicate_plumaMusic_trackFile: {
+		237: 1837396170, // 6d8470ca
+		236: 1837396170, // 6d8470ca
+		235: 1837396170, // 6d8470ca
+		234: 1837396170, // 6d8470ca
+		233: 1837396170, // 6d8470ca
+		232: 1837396170, // 6d8470ca
+	},
+	Predicate_plumaUserListening: {
+		237: -325625160, // ec975ab8
+		236: -325625160, // ec975ab8
+		235: -325625160, // ec975ab8
+		234: -325625160, // ec975ab8
+		233: -325625160, // ec975ab8
+		232: -325625160, // ec975ab8
+	},
+	Predicate_privacyKeyPlumaListening: {
+		237: 1837295789, // 6d82e8ad
+		236: 1837295789, // 6d82e8ad
+		235: 1837295789, // 6d82e8ad
+		234: 1837295789, // 6d82e8ad
+		233: 1837295789, // 6d82e8ad
+		232: 1837295789, // 6d82e8ad
+	},
+	Predicate_updatePlumaMusicLibrary: {
+		237: -1317770945, // b174693f
+		236: -1317770945, // b174693f
+		235: -1317770945, // b174693f
+		234: -1317770945, // b174693f
+		233: -1317770945, // b174693f
+		232: -1317770945, // b174693f
+	},
+	Predicate_updatePlumaMusicTrack: {
+		237: -1605110769, // a053f40f
+		236: -1605110769, // a053f40f
+		235: -1605110769, // a053f40f
+		234: -1605110769, // a053f40f
+		233: -1605110769, // a053f40f
+		232: -1605110769, // a053f40f
+	},
+	Predicate_updatePlumaUserListening: {
+		237: 1635281629, // 61786add
+		236: 1635281629, // 61786add
+		235: 1635281629, // 61786add
+		234: 1635281629, // 61786add
+		233: 1635281629, // 61786add
+		232: 1635281629, // 61786add
+	},
 }
 
 var clazzIdNameRegisters2 = map[int32]string{
@@ -211096,6 +211735,77 @@ var clazzIdNameRegisters2 = map[int32]string{
 	-422086306:  Predicate_feed_translatePosts,                      // e6d7795e
 	-310642645:  Predicate_feed_getHiddenChannels,                   // ed7bf82b
 	513165041:   Predicate_feed_setChannelHidden,                    // 1e9646f1
+	-1046506698: Predicate_plumaMusicTrack,                          // c19f9336
+	1837652020:  Predicate_plumaMusicAlbum,                          // 6d885834
+	-731327002:  Predicate_plumaMusicArtist,                         // d468d5e6
+	-237264947:  Predicate_plumaMusicPlaylist,                       // f1db9fcd
+	-2001156641: Predicate_inputPlumaMusicPlaylist,                  // 88b8c5df
+	1950604970:  Predicate_inputPlumaMusicTrack,                     // 7443deaa
+	1412699208:  Predicate_inputPlumaMusicAlbum,                     // 54341448
+	73255908:    Predicate_inputPlumaMusicArtist,                    // 045dcbe4
+	-999799003:  Predicate_inputPlumaMusicItemPlaylist,              // c4684725
+	-1494728394: Predicate_plumaMusicFilterAll,                      // a6e84136
+	-1334248283: Predicate_plumaMusicFilterTracks,                   // b078fca5
+	-254001961:  Predicate_plumaMusicFilterAlbums,                   // f0dc3cd7
+	-433785845:  Predicate_plumaMusicFilterArtists,                  // e624f40b
+	-538645219:  Predicate_plumaMusicFilterPlaylists,                // dfe4ed1d
+	-9884470:    Predicate_plumaMusicChartCis,                       // ff692cca
+	-513136829:  Predicate_plumaMusicChartWorld,                     // e16a2743
+	-1667161591: Predicate_plumaMusicChartPluma,                     // 9ca12209
+	499294095:   Predicate_plumaMusicQualityLow,                     // 1dc29f8f
+	-1956467783: Predicate_plumaMusicQualityHigh,                    // 8b62abb9
+	171786483:   Predicate_plumaMusicQualityLossless,                // 0a3d40f3
+	-599801097:  Predicate_plumaMusicPlaybackPlaying,                // dc3fc2f7
+	-597412192:  Predicate_plumaMusicPlaybackPaused,                 // dc6436a0
+	-605375561:  Predicate_plumaMusicPlaybackStopped,                // dbeab3b7
+	-1145939043: Predicate_plumaMusicSection,                        // bbb25b9d
+	411961407:   Predicate_plumaMusicLyricsLine,                     // 188e083f
+	-325625160:  Predicate_plumaUserListening,                       // ec975ab8
+	-437520865:  Predicate_plumaMusic_home,                          // e5ebf61f
+	1977699471:  Predicate_plumaMusic_homeNotModified,               // 75e14c8f
+	-422947116:  Predicate_plumaMusic_items,                         // e6ca56d4
+	735806215:   Predicate_plumaMusic_itemsNotModified,              // 2bdb8307
+	2041802996:  Predicate_plumaMusic_albumFull,                     // 79b370f4
+	1921366319:  Predicate_plumaMusic_artistFull,                    // 7285b92f
+	1689524209:  Predicate_plumaMusic_playlistFull,                  // 64b417f1
+	-1669279083: Predicate_plumaMusic_playlistFullNotModified,       // 9c80d295
+	812021649:   Predicate_plumaMusic_libraryIds,                    // 30667791
+	1938577255:  Predicate_plumaMusic_libraryIdsNotModified,         // 738c5767
+	-578281611:  Predicate_plumaMusic_lyrics,                        // dd881f75
+	1837396170:  Predicate_plumaMusic_trackFile,                     // 6d8470ca
+	228824376:   Predicate_inputMediaPlumaTrack,                     // 0da39538
+	1558034645:  Predicate_inputMediaPlumaAlbum,                     // 5cddb8d5
+	-1849903957: Predicate_inputMediaPlumaPlaylist,                  // 91bcb4ab
+	1340865568:  Predicate_messageMediaPlumaTrack,                   // 4febfc20
+	-1850125180: Predicate_messageMediaPlumaAlbum,                   // 91b95484
+	-940839456:  Predicate_messageMediaPlumaPlaylist,                // c7ebede0
+	864169044:   Predicate_inputPrivacyKeyPlumaListening,            // 33822c54
+	1837295789:  Predicate_privacyKeyPlumaListening,                 // 6d82e8ad
+	-1605110769: Predicate_updatePlumaMusicTrack,                    // a053f40f
+	-1317770945: Predicate_updatePlumaMusicLibrary,                  // b174693f
+	1635281629:  Predicate_updatePlumaUserListening,                 // 61786add
+	1380970983:  Predicate_plumaMusic_getHome,                       // 524ff1e7
+	-1046727142: Predicate_plumaMusic_search,                        // c19c361a
+	-1287228712: Predicate_plumaMusic_getSuggestions,                // b34672d8
+	-1042738997: Predicate_plumaMusic_getTracks,                     // c1d910cb
+	1593562474:  Predicate_plumaMusic_getAlbum,                      // 5efbd56a
+	-739431637:  Predicate_plumaMusic_getArtist,                     // d3ed2b2b
+	1479346955:  Predicate_plumaMusic_getChart,                      // 582d0b0b
+	-198325991:  Predicate_plumaMusic_getRadio,                      // f42dc919
+	-492555263:  Predicate_plumaMusic_getLyrics,                     // e2a43401
+	-1815140022: Predicate_plumaMusic_getLibrary,                    // 93cf294a
+	1601584232:  Predicate_plumaMusic_getLibraryIds,                 // 5f763c68
+	1922759418:  Predicate_plumaMusic_saveToLibrary,                 // 729afafa
+	873231100:   Predicate_plumaMusic_createPlaylist,                // 340c72fc
+	-671145795:  Predicate_plumaMusic_editPlaylist,                  // d7ff20bd
+	1783600731:  Predicate_plumaMusic_deletePlaylist,                // 6a4f965b
+	-1749324873: Predicate_plumaMusic_getPlaylist,                   // 97bb6bb7
+	1152194729:  Predicate_plumaMusic_getHistory,                    // 44ad18a9
+	-1381255714: Predicate_plumaMusic_clearHistory,                  // adabb5de
+	52246666:    Predicate_plumaMusic_getTrackFile,                  // 031d388a
+	873524707:   Predicate_plumaMusic_getTrackClip,                  // 3410ede3
+	441087482:   Predicate_plumaMusic_reportPlayback,                // 1a4a75fa
+	1301913893:  Predicate_plumaMusic_getListening,                  // 4d99a125
 }
 
 func GetClazzID(clazzName string, layer int) int32 {
