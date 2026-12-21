@@ -180,12 +180,28 @@ func (s *Service) PlumaMusicGetTrackClip(context.Context, *mtproto.TLPlumaMusicG
 
 // PlumaMusicReportPlayback
 // plumaMusic.reportPlayback id:long position:int state:PlumaMusicPlaybackState = Bool;
-func (s *Service) PlumaMusicReportPlayback(context.Context, *mtproto.TLPlumaMusicReportPlayback) (*mtproto.Bool, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicReportPlayback(ctx context.Context, request *mtproto.TLPlumaMusicReportPlayback) (*mtproto.Bool, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.reportPlayback - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicReportPlayback(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetListening
 // plumaMusic.getListening id:Vector<InputUser> = Vector<PlumaUserListening>;
-func (s *Service) PlumaMusicGetListening(context.Context, *mtproto.TLPlumaMusicGetListening) (*mtproto.Vector_PlumaUserListening, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetListening(ctx context.Context, request *mtproto.TLPlumaMusicGetListening) (*mtproto.Vector_PlumaUserListening, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getListening - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetListening(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }

@@ -16,6 +16,9 @@
 package config
 
 import (
+	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+
+	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
 
@@ -24,4 +27,9 @@ type Config struct {
 	// MusicClient is the music service (app/service/music). It may be
 	// absent: the catalog then answers MUSIC_UNAVAILABLE.
 	MusicClient zrpc.RpcClientConf
+	// What the users listen to (task 140, pkg/listening): the state in KV,
+	// who may see it by UserClient, the updates by SyncClient.
+	KV         kv.KvConf
+	UserClient zrpc.RpcClientConf
+	SyncClient sync_client.OutboxConf
 }

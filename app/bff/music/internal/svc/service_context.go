@@ -16,19 +16,41 @@
 package svc
 
 import (
+	"context"
+	"time"
+
 	"github.com/teamgram/marmota/pkg/net/rpcx"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/config"
+	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+	user_client "github.com/teamgram/teamgram-server/app/service/biz/user/client"
 	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
+	"github.com/teamgram/teamgram-server/pkg/listening"
 )
+
+// PlayRecorder keeps what the users played: their history and the chart of
+// Pluma (task 137).
+type PlayRecorder interface {
+	// RecordPlay records that userID began to play the track trackID at at.
+	RecordPlay(ctx context.Context, userID, trackID int64, at time.Time) error
+}
 
 type ServiceContext struct {
 	Config config.Config
 	Music  musicclient.MusicClient
+	Users  user_client.UserClient
+	Sync   sync_client.SyncClient
+	// Listening is what the users listen to now (task 140).
+	Listening *listening.Store
+	// Plays records the plays; nil: they are not recorded.
+	Plays PlayRecorder
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	return &ServiceContext{
-		Config: c,
-		Music:  musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
+		Config:    c,
+		Music:     musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
+		Users:     user_client.NewUserClient(rpcx.GetCachedRpcClient(c.UserClient)),
+		Sync:      sync_client.MustNewSyncOutboxClient(c.SyncClient),
+		Listening: listening.MustNewStore(c.KV),
 	}
 }

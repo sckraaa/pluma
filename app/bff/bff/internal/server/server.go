@@ -101,6 +101,9 @@ type Server struct {
 	translation *translation_helper.Background
 	// files runs the pusher and the prober of the CDN (task 102).
 	files *files_helper.Module
+	// music is the Music section with the worker that tells what a user
+	// listens to (task 140).
+	music *music_helper.Module
 }
 
 func New() *Server {
@@ -420,6 +423,7 @@ func (s *Server) Initialize() error {
 				SyncClient:    syncClient,
 				ChannelClient: c.BizServiceClient,
 				Mysql:         c.Mysql,
+				KV:            c.KV,
 			},
 			nil,
 			// The blocklist of stories (task 084).
@@ -702,6 +706,7 @@ func (s *Server) Initialize() error {
 				ChatClient:        c.BizServiceClient,
 				DialogClient:      c.BizServiceClient,
 				SyncClient:        syncClient,
+				KV:                c.KV,
 			}))
 
 		// savedmessagedialogshelper
@@ -807,10 +812,14 @@ func (s *Server) Initialize() error {
 		// music_helper: the Music section (task 134, ADR 0077 §6); the
 		// catalog is the music service's, the methods not served yet
 		// answer ERR_ENTERPRISE_IS_BLOCKED.
-		mtproto.RegisterRPCPlumaMusicServer(grpcServer, music_helper.New(music_helper.Config{
+		s.music = music_helper.New(music_helper.Config{
 			RpcServerConf: c.RpcServerConf,
 			MusicClient:   c.MusicClient,
-		}))
+			KV:            c.KV,
+			UserClient:    c.BizServiceClient,
+			SyncClient:    syncClient,
+		})
+		mtproto.RegisterRPCPlumaMusicServer(grpcServer, s.music)
 
 		// clientmodels_helper: the models the clients run themselves
 		// (task 121).
@@ -865,6 +874,9 @@ func (s *Server) Destroy() {
 	}
 	if s.files != nil {
 		s.files.Stop()
+	}
+	if s.music != nil {
+		s.music.Stop()
 	}
 	s.grpcSrv.Stop()
 }

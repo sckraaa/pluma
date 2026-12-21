@@ -142,6 +142,69 @@ func TestPrivacyWithSeq(t *testing.T) {
 	}
 }
 
+// The key of what the user listens to in the Music section (task 140, ADR
+// 0077 §9) lives where the others do: everybody by default, stored and
+// pushed with seq as privacyKeyPlumaListening, read with the user by whoever
+// shows it, and apart from the music of the profile.
+func TestPrivacyOfListening(t *testing.T) {
+	c := userCore(t)
+	u, _ := newUser(t, "Alice")
+	friend, _ := newUser(t, "Bob")
+	stranger, _ := newUser(t, "Carol")
+	sees := func(key int, viewer int64) bool {
+		t.Helper()
+		r, err := c.UserGetMutableUsersV2(&user.TLUserGetMutableUsersV2{Id: []int64{u, viewer}, Privacy: true, HasTo: true, To: []int64{u, viewer}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		alice, ok := r.GetImmutableUser(u)
+		v, ok2 := r.GetImmutableUser(viewer)
+		if !ok || !ok2 {
+			t.Fatal("no user")
+		}
+		return alice.CheckPrivacyFor(key, v)
+	}
+	set := func(key int32, rules ...*mtproto.PrivacyRule) {
+		t.Helper()
+		if _, err := c.UserSetPrivacy(&user.TLUserSetPrivacy{UserId: u, KeyType: key, Rules: rules}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	nobody := mtproto.MakeTLPrivacyValueDisallowAll(nil).To_PrivacyRule()
+
+	got, err := c.UserGetPrivacy(&user.TLUserGetPrivacy{UserId: u, KeyType: mtproto.PLUMA_LISTENING})
+	if err != nil || len(got.GetDatas()) != 1 || got.GetDatas()[0].GetPredicateName() != mtproto.Predicate_privacyValueAllowAll {
+		t.Fatalf("default rules %v, %v", got, err)
+	}
+	if !sees(mtproto.PLUMA_LISTENING, stranger) {
+		t.Error("a stranger may not see it by default")
+	}
+	set(mtproto.SAVED_MUSIC, nobody)
+	if !sees(mtproto.PLUMA_LISTENING, stranger) || sees(mtproto.SAVED_MUSIC, stranger) {
+		t.Error("the music of the profile and what the user listens to share a rule")
+	}
+
+	rules := []*mtproto.PrivacyRule{
+		mtproto.MakeTLPrivacyValueAllowUsers(&mtproto.PrivacyRule{Users: []int64{friend}}).To_PrivacyRule(),
+		nobody,
+	}
+	set(mtproto.PLUMA_LISTENING, rules...)
+	if got, err = c.UserGetPrivacy(&user.TLUserGetPrivacy{UserId: u, KeyType: mtproto.PLUMA_LISTENING}); err != nil || !samePrivacyRules(got.GetDatas(), rules) {
+		t.Errorf("stored rules %v, %v; want %v", got, err, rules)
+	}
+	if !sees(mtproto.PLUMA_LISTENING, friend) || sees(mtproto.PLUMA_LISTENING, stranger) {
+		t.Error("nobody but the friend: the friend may not see it or a stranger may")
+	}
+	pushes := seqPushes(t, u)
+	if len(pushes) != 2 {
+		t.Fatalf("%d pushes, want 2", len(pushes))
+	}
+	if p := pushes[1].update; p.GetPredicateName() != mtproto.Predicate_updatePrivacy ||
+		p.GetKey().GetPredicateName() != mtproto.Predicate_privacyKeyPlumaListening || !samePrivacyRules(p.GetRules(), rules) {
+		t.Errorf("push %v", p)
+	}
+}
+
 func TestBlocksWithSeq(t *testing.T) {
 	c := userCore(t)
 	u, _ := newUser(t, "Alice")

@@ -25,8 +25,8 @@ func TestSignUpPrivacyRules(t *testing.T) {
 	if !ok {
 		t.Fatal("no new user")
 	}
-	if n := len(u.GetKeysPrivacyRules()); n != 14 {
-		t.Errorf("%d privacy keys, want 14", n)
+	if n := len(u.GetKeysPrivacyRules()); n != 15 {
+		t.Errorf("%d privacy keys, want 15", n)
 	}
 	for key, want := range map[int]bool{
 		mtproto.ADDED_BY_PHONE: true,
@@ -34,6 +34,8 @@ func TestSignUpPrivacyRules(t *testing.T) {
 		mtproto.PROFILE_PHOTO:  true,
 		mtproto.PHONE_NUMBER:   false, // nobody by default
 		mtproto.BIRTHDAY:       false, // contacts by default
+		// Everybody by default (the owner's choice, ADR 0077 §9).
+		mtproto.PLUMA_LISTENING: true,
 	} {
 		if got := u.CheckPrivacy(key, viewer); got != want {
 			t.Errorf("key %d for a stranger: %v, want %v", key, got, want)

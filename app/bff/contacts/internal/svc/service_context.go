@@ -19,10 +19,20 @@
 package svc
 
 import (
+	"context"
+	"time"
+
 	"github.com/teamgram/teamgram-server/app/bff/contacts/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/contacts/internal/dao"
 	"github.com/teamgram/teamgram-server/app/bff/contacts/plugin"
+	"github.com/teamgram/teamgram-server/pkg/listening"
 )
+
+// Listening is told that who sees what a user listens to changed
+// (listening.Store).
+type Listening interface {
+	RuleChanged(ctx context.Context, userId int64, now time.Time) error
+}
 
 type ServiceContext struct {
 	Config config.Config
@@ -31,12 +41,16 @@ type ServiceContext struct {
 	// Stories is the blocklist of stories (task 084); nil where the
 	// stories are not served.
 	Stories plugin.StoriesBlocklist
+	// Listening hides from each other what two users listen to once one
+	// blocks the other (task 140).
+	Listening Listening
 }
 
 func NewServiceContext(c config.Config, plugin plugin.ContactsPlugin) *ServiceContext {
 	return &ServiceContext{
-		Config: c,
-		Dao:    dao.New(c),
-		Plugin: plugin,
+		Config:    c,
+		Dao:       dao.New(c),
+		Plugin:    plugin,
+		Listening: listening.MustNewStore(c.KV),
 	}
 }

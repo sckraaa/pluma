@@ -17,8 +17,10 @@ package core
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/teamgram/proto/mtproto"
 	chatpb "github.com/teamgram/teamgram-server/app/service/biz/chat/chat"
@@ -108,13 +110,87 @@ func TestSetPrivacyPassesTheNamedPeers(t *testing.T) {
 	}
 }
 
-// A privacy key the server does not keep, such as the own
-// inputPrivacyKeyPlumaListening the codec decodes, is PRIVACY_KEY_INVALID
-// (400) in account.getPrivacy and account.setPrivacy, never a panic that
-// the gRPC server turns into a 500 the clients send again.
+func (f *privacyUsers) UserGetPrivacy(_ context.Context, in *userpb.TLUserGetPrivacy) (*userpb.Vector_PrivacyRule, error) {
+	out := &userpb.Vector_PrivacyRule{}
+	for _, s := range f.set {
+		if s.GetKeyType() == in.GetKeyType() {
+			out.Datas = s.GetRules()
+		}
+	}
+	return out, nil
+}
+
+// fakeListening keeps whose rule of what they listen to changed, and what
+// was stored by then.
+type fakeListening struct {
+	changed []int64
+	err     error
+}
+
+func (f *fakeListening) RuleChanged(_ context.Context, userId int64, _ time.Time) error {
+	f.changed = append(f.changed, userId)
+	return f.err
+}
+
+// The key of what the user listens to (task 140) is a key like the others,
+// apart from the music of the profile: everybody until it is set, then what
+// was set. A change of it, and of no other key, is told to pkg/listening,
+// whose failure does not undo the rule that is stored.
+func TestPrivacyOfListening(t *testing.T) {
+	c, fake, _ := newCore()
+	users := &privacyUsers{fakeUsers: fake}
+	c.svcCtx.Dao.UserClient = users
+	c.svcCtx.Dao.ChatClient = privacyChats{}
+	told := &fakeListening{err: errors.New("redis is down")}
+	c.svcCtx.Listening = told
+	listening := mtproto.MakeTLInputPrivacyKeyPlumaListening(nil).To_InputPrivacyKey()
+	savedMusic := mtproto.MakeTLInputPrivacyKeySavedMusic(nil).To_InputPrivacyKey()
+	get := func(key *mtproto.InputPrivacyKey) string {
+		t.Helper()
+		r, err := c.AccountGetPrivacy(&mtproto.TLAccountGetPrivacy{Key: key})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var names []string
+		for _, rule := range r.GetRules() {
+			names = append(names, rule.GetPredicateName())
+		}
+		return fmt.Sprint(names)
+	}
+	set := func(key *mtproto.InputPrivacyKey, rules ...*mtproto.InputPrivacyRule) {
+		t.Helper()
+		if _, err := c.AccountSetPrivacy(&mtproto.TLAccountSetPrivacy{Key: key, Rules: rules}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	if got := get(listening); got != "[privacyValueAllowAll]" {
+		t.Errorf("the default is %s", got)
+	}
+	set(savedMusic, mtproto.MakeTLInputPrivacyValueDisallowAll(nil).To_InputPrivacyRule())
+	if got := get(listening); got != "[privacyValueAllowAll]" || len(told.changed) != 0 {
+		t.Errorf("after a change of savedMusic: %s, told %v", got, told.changed)
+	}
+	set(listening,
+		mtproto.MakeTLInputPrivacyValueAllowUsers(&mtproto.InputPrivacyRule{Users: inputUsers(2)}).To_InputPrivacyRule(),
+		mtproto.MakeTLInputPrivacyValueDisallowAll(nil).To_InputPrivacyRule())
+	if got := get(listening); got != "[privacyValueAllowUsers privacyValueDisallowAll]" {
+		t.Errorf("after the change: %s", got)
+	}
+	if got := users.set[len(users.set)-1].GetKeyType(); got != mtproto.PLUMA_LISTENING {
+		t.Errorf("stored under key %d", got)
+	}
+	if fmt.Sprint(told.changed) != "[1]" {
+		t.Errorf("told of the changes of %v, want of user 1 once", told.changed)
+	}
+}
+
+// A privacy key the server does not keep is PRIVACY_KEY_INVALID (400) in
+// account.getPrivacy and account.setPrivacy, never a panic that the gRPC
+// server turns into a 500 the clients send again.
 func TestPrivacyKeyNotKept(t *testing.T) {
 	c, _, _ := newCore()
-	key := mtproto.MakeTLInputPrivacyKeyPlumaListening(nil).To_InputPrivacyKey()
+	key := &mtproto.InputPrivacyKey{PredicateName: "inputPrivacyKeyUnknown"}
 	if _, err := c.AccountGetPrivacy(&mtproto.TLAccountGetPrivacy{Key: key}); err != mtproto.ErrPrivacyKeyInvalid {
 		t.Errorf("account.getPrivacy: %v, want PRIVACY_KEY_INVALID", err)
 	}

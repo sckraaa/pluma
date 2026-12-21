@@ -34,8 +34,9 @@ const (
 	// .4 cached only three keys for them. The public photo (task 051) needs
 	// none: an entry cached before it has none, as no account had one. .6
 	// carries the stories of the user and no longer says stories_unavailable
-	// (task 084).
-	cacheUserDataKeyPrefix = "user_data.6"
+	// (task 084). .7 has the rules of PLUMA_LISTENING (task 140): a key
+	// without rules hides what it guards.
+	cacheUserDataKeyPrefix = "user_data.7"
 	cachePhoneUserPrefix   = "phone_user.1"
 )
 
