@@ -33,6 +33,7 @@ import (
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"github.com/teamgram/teamgram-server/pkg/botwidgets"
 	"github.com/teamgram/teamgram-server/pkg/polls"
+	"github.com/teamgram/teamgram-server/pkg/videotimestamp"
 
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )
@@ -281,6 +282,9 @@ func (c *MessagesCore) makeForwardMessages(
 		// jni/twidget/widget-sandbox/docs/tgw-format.md, "Who may send").
 		widget := botwidgets.Is(m.GetMedia())
 		m.Media = botwidgets.ForForward(m.GetMedia())
+		// A video shared from a moment starts there for the one it is
+		// forwarded to (video_timestamp; Android ShareAlert.java:2412-2416).
+		videotimestamp.Forward(m.GetMedia(), request.GetVideoTimestamp())
 		// TODO(@benqi): rid is 0
 
 		if m.GetGroupedId() != nil {

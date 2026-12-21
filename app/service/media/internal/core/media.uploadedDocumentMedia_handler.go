@@ -13,6 +13,7 @@ import (
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/dfs/dfs"
 	"github.com/teamgram/teamgram-server/app/service/media/media"
+	"github.com/teamgram/teamgram-server/pkg/videotimestamp"
 )
 
 // MediaUploadedDocumentMedia
@@ -79,8 +80,9 @@ func (c *MediaCore) MediaUploadedDocumentMedia(in *media.TLMediaUploadedDocument
 
 	// messageMediaDocument#7c4414d3 flags:# document:flags.0?Document caption:flags.1?string ttl_seconds:flags.2?int = MessageMedia;
 	return mtproto.MakeTLMessageMediaDocument(&mtproto.MessageMedia{
-		Spoiler:    in.GetMedia().GetSpoiler(),
-		Document:   document,
-		TtlSeconds: in.GetMedia().GetTtlSeconds(),
+		Spoiler:        in.GetMedia().GetSpoiler(),
+		Document:       document,
+		VideoTimestamp: videotimestamp.Of(in.GetMedia().GetVideoTimestamp(), document),
+		TtlSeconds:     in.GetMedia().GetTtlSeconds(),
 	}).To_MessageMedia(), nil
 }

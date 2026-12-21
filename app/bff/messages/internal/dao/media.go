@@ -16,6 +16,7 @@ import (
 	mediapb "github.com/teamgram/teamgram-server/app/service/media/media"
 	"github.com/teamgram/teamgram-server/pkg/mediaerr"
 	"github.com/teamgram/teamgram-server/pkg/phonenumber"
+	"github.com/teamgram/teamgram-server/pkg/videotimestamp"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -171,7 +172,8 @@ func GetMessageMedia(ctx context.Context, d MediaHelper, userId, ownerId int64, 
 		messageMedia = mtproto.MakeTLMessageMediaDocument(&mtproto.MessageMedia{
 			Document: document3,
 			// Caption:    media.To_InputMediaDocument().GetCaption(),
-			TtlSeconds: media.To_InputMediaDocument().GetTtlSeconds(),
+			VideoTimestamp: videotimestamp.Of(media.GetVideoTimestamp(), document3),
+			TtlSeconds:     media.To_InputMediaDocument().GetTtlSeconds(),
 		}).To_MessageMedia()
 	case mtproto.Predicate_inputMediaVenue:
 		// inputMediaVenue#c13d1c11

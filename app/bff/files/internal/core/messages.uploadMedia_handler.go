@@ -28,6 +28,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/business"
 	"github.com/teamgram/teamgram-server/pkg/mediaerr"
 	"github.com/teamgram/teamgram-server/pkg/phonenumber"
+	"github.com/teamgram/teamgram-server/pkg/videotimestamp"
 )
 
 // MessagesUploadMedia
@@ -184,7 +185,8 @@ func (c *FilesCore) makeMediaByInputMedia(media *mtproto.InputMedia) (messageMed
 		messageMedia = mtproto.MakeTLMessageMediaDocument(&mtproto.MessageMedia{
 			Document: document3,
 			// Caption:    media.To_InputMediaDocument().GetCaption(),
-			TtlSeconds: media.To_InputMediaDocument().GetTtlSeconds(),
+			VideoTimestamp: videotimestamp.Of(media.GetVideoTimestamp(), document3),
+			TtlSeconds:     media.To_InputMediaDocument().GetTtlSeconds(),
 		}).To_MessageMedia()
 	case mtproto.Predicate_inputMediaVenue:
 		// inputMediaVenue#c13d1c11
