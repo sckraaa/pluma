@@ -16,19 +16,44 @@
 package svc
 
 import (
+	"context"
+
 	"github.com/teamgram/marmota/pkg/net/rpcx"
+	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/config"
+	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+	"github.com/teamgram/teamgram-server/app/messenger/sync/sync"
+	user_client "github.com/teamgram/teamgram-server/app/service/biz/user/client"
+	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
+
+	"github.com/zeromicro/go-zero/core/stores/kv"
 )
+
+// Sync pushes updates to sessions: the sync client.
+type Sync interface {
+	SyncUpdatesNotMe(ctx context.Context, in *sync.TLSyncUpdatesNotMe) (*mtproto.Void, error)
+}
+
+// Users reads users: the user client.
+type Users interface {
+	UserGetMutableUsers(ctx context.Context, in *userpb.TLUserGetMutableUsers) (*userpb.Vector_ImmutableUser, error)
+}
 
 type ServiceContext struct {
 	Config config.Config
 	Music  musicclient.MusicClient
+	Users  Users
+	Sync   Sync
+	KV     kv.Store
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	return &ServiceContext{
 		Config: c,
 		Music:  musicclient.NewMusicClient(rpcx.GetCachedRpcClient(c.MusicClient)),
+		Users:  user_client.NewUserClient(rpcx.GetCachedRpcClient(c.UserClient)),
+		Sync:   sync_client.MustNewSyncOutboxClient(c.SyncClient),
+		KV:     kv.NewStore(c.KV),
 	}
 }

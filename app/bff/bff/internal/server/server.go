@@ -810,6 +810,9 @@ func (s *Server) Initialize() error {
 		mtproto.RegisterRPCPlumaMusicServer(grpcServer, music_helper.New(music_helper.Config{
 			RpcServerConf: c.RpcServerConf,
 			MusicClient:   c.MusicClient,
+			UserClient:    c.BizServiceClient,
+			SyncClient:    syncClient,
+			KV:            c.KV,
 		}))
 
 		// clientmodels_helper: the models the clients run themselves

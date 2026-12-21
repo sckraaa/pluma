@@ -114,56 +114,128 @@ func (s *Service) PlumaMusicGetLyrics(context.Context, *mtproto.TLPlumaMusicGetL
 
 // PlumaMusicGetLibrary
 // plumaMusic.getLibrary filter:PlumaMusicFilter offset:string limit:int hash:long = plumaMusic.Items;
-func (s *Service) PlumaMusicGetLibrary(context.Context, *mtproto.TLPlumaMusicGetLibrary) (*mtproto.PlumaMusic_Items, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetLibrary(ctx context.Context, request *mtproto.TLPlumaMusicGetLibrary) (*mtproto.PlumaMusic_Items, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getLibrary - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetLibrary(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetLibraryIds
 // plumaMusic.getLibraryIds hash:long = plumaMusic.LibraryIds;
-func (s *Service) PlumaMusicGetLibraryIds(context.Context, *mtproto.TLPlumaMusicGetLibraryIds) (*mtproto.PlumaMusic_LibraryIds, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetLibraryIds(ctx context.Context, request *mtproto.TLPlumaMusicGetLibraryIds) (*mtproto.PlumaMusic_LibraryIds, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getLibraryIds - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetLibraryIds(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicSaveToLibrary
 // plumaMusic.saveToLibrary flags:# unsave:flags.0?true item:InputPlumaMusicItem = Bool;
-func (s *Service) PlumaMusicSaveToLibrary(context.Context, *mtproto.TLPlumaMusicSaveToLibrary) (*mtproto.Bool, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicSaveToLibrary(ctx context.Context, request *mtproto.TLPlumaMusicSaveToLibrary) (*mtproto.Bool, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.saveToLibrary - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicSaveToLibrary(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicCreatePlaylist
 // plumaMusic.createPlaylist flags:# title:string about:flags.0?string tracks:Vector<long> = PlumaMusicPlaylist;
-func (s *Service) PlumaMusicCreatePlaylist(context.Context, *mtproto.TLPlumaMusicCreatePlaylist) (*mtproto.PlumaMusicPlaylist, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicCreatePlaylist(ctx context.Context, request *mtproto.TLPlumaMusicCreatePlaylist) (*mtproto.PlumaMusicPlaylist, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.createPlaylist - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicCreatePlaylist(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicEditPlaylist
 // plumaMusic.editPlaylist flags:# playlist:InputPlumaMusicPlaylist title:flags.0?string about:flags.1?string add:flags.2?Vector<long> remove:flags.3?Vector<long> order:flags.4?Vector<long> = PlumaMusicPlaylist;
-func (s *Service) PlumaMusicEditPlaylist(context.Context, *mtproto.TLPlumaMusicEditPlaylist) (*mtproto.PlumaMusicPlaylist, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicEditPlaylist(ctx context.Context, request *mtproto.TLPlumaMusicEditPlaylist) (*mtproto.PlumaMusicPlaylist, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.editPlaylist - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicEditPlaylist(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicDeletePlaylist
 // plumaMusic.deletePlaylist playlist:InputPlumaMusicPlaylist = Bool;
-func (s *Service) PlumaMusicDeletePlaylist(context.Context, *mtproto.TLPlumaMusicDeletePlaylist) (*mtproto.Bool, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicDeletePlaylist(ctx context.Context, request *mtproto.TLPlumaMusicDeletePlaylist) (*mtproto.Bool, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.deletePlaylist - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicDeletePlaylist(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetPlaylist
 // plumaMusic.getPlaylist playlist:InputPlumaMusicPlaylist offset:int limit:int hash:long = plumaMusic.PlaylistFull;
-func (s *Service) PlumaMusicGetPlaylist(context.Context, *mtproto.TLPlumaMusicGetPlaylist) (*mtproto.PlumaMusic_PlaylistFull, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetPlaylist(ctx context.Context, request *mtproto.TLPlumaMusicGetPlaylist) (*mtproto.PlumaMusic_PlaylistFull, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getPlaylist - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetPlaylist(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetHistory
 // plumaMusic.getHistory offset:string limit:int = plumaMusic.Items;
-func (s *Service) PlumaMusicGetHistory(context.Context, *mtproto.TLPlumaMusicGetHistory) (*mtproto.PlumaMusic_Items, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetHistory(ctx context.Context, request *mtproto.TLPlumaMusicGetHistory) (*mtproto.PlumaMusic_Items, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getHistory - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetHistory(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicClearHistory
 // plumaMusic.clearHistory = Bool;
-func (s *Service) PlumaMusicClearHistory(context.Context, *mtproto.TLPlumaMusicClearHistory) (*mtproto.Bool, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicClearHistory(ctx context.Context, request *mtproto.TLPlumaMusicClearHistory) (*mtproto.Bool, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.clearHistory - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicClearHistory(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetTrackFile

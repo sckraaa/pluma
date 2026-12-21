@@ -25,6 +25,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/config"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
+	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 	"github.com/teamgram/teamgram-server/pkg/webfetch"
 
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
@@ -36,6 +37,8 @@ type ServiceContext struct {
 	Config   config.Config
 	Engine   *engine.Client
 	Registry *registry.Registry
+	// Library is what each user saved, their playlists and history.
+	Library *musiclibrary.Store
 }
 
 // NewServiceContext connects the service. A configuration that cannot work
@@ -62,6 +65,7 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		Config:   c,
 		Engine:   e,
 		Registry: registry.New(db, e, photos),
+		Library:  musiclibrary.New(db),
 	}, nil
 }
 

@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/config"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/core"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/server/grpc"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/svc"
 	"github.com/teamgram/teamgram-server/pkg/conf"
@@ -33,6 +34,8 @@ var configFile = flag.String("f", "etc/music.yaml", "the config file")
 
 type Server struct {
 	grpcSrv *zrpc.RpcServer
+	// stop ends the work of the background.
+	stop context.CancelFunc
 }
 
 func New() *Server {
@@ -58,6 +61,9 @@ func (s *Server) Initialize() error {
 		logx.Errorf("music: the engine does not answer yet: %v", err)
 	}
 	cancel()
+	background, stop := context.WithCancel(context.Background())
+	s.stop = stop
+	core.MeasureLibraries(background, ctx.Library)
 	s.grpcSrv = grpc.New(ctx, c.RpcServerConf)
 
 	go func() {
@@ -70,5 +76,6 @@ func (s *Server) RunLoop() {
 }
 
 func (s *Server) Destroy() {
+	s.stop()
 	s.grpcSrv.Stop()
 }
