@@ -8378,6 +8378,28 @@ service RPCNotServed {
   rpc account_getSimBindState(TL_account_getSimBindState) returns (Updates) {}
   rpc account_reportSimState(TL_account_reportSimState) returns (Updates) {}
   rpc account_reportSimBindDiagnostics(TL_account_reportSimBindDiagnostics) returns (Updates) {}
+  rpc plumaMusic_getHome(TL_plumaMusic_getHome) returns (plumaMusic_Home) {}
+  rpc plumaMusic_search(TL_plumaMusic_search) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getSuggestions(TL_plumaMusic_getSuggestions) returns (Vector_String) {}
+  rpc plumaMusic_getTracks(TL_plumaMusic_getTracks) returns (Vector_PlumaMusicTrack) {}
+  rpc plumaMusic_getAlbum(TL_plumaMusic_getAlbum) returns (plumaMusic_AlbumFull) {}
+  rpc plumaMusic_getArtist(TL_plumaMusic_getArtist) returns (plumaMusic_ArtistFull) {}
+  rpc plumaMusic_getChart(TL_plumaMusic_getChart) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getRadio(TL_plumaMusic_getRadio) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getLyrics(TL_plumaMusic_getLyrics) returns (plumaMusic_Lyrics) {}
+  rpc plumaMusic_getLibrary(TL_plumaMusic_getLibrary) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getLibraryIds(TL_plumaMusic_getLibraryIds) returns (plumaMusic_LibraryIds) {}
+  rpc plumaMusic_saveToLibrary(TL_plumaMusic_saveToLibrary) returns (Bool) {}
+  rpc plumaMusic_createPlaylist(TL_plumaMusic_createPlaylist) returns (PlumaMusicPlaylist) {}
+  rpc plumaMusic_editPlaylist(TL_plumaMusic_editPlaylist) returns (PlumaMusicPlaylist) {}
+  rpc plumaMusic_deletePlaylist(TL_plumaMusic_deletePlaylist) returns (Bool) {}
+  rpc plumaMusic_getPlaylist(TL_plumaMusic_getPlaylist) returns (plumaMusic_PlaylistFull) {}
+  rpc plumaMusic_getHistory(TL_plumaMusic_getHistory) returns (plumaMusic_Items) {}
+  rpc plumaMusic_clearHistory(TL_plumaMusic_clearHistory) returns (Bool) {}
+  rpc plumaMusic_getTrackFile(TL_plumaMusic_getTrackFile) returns (plumaMusic_TrackFile) {}
+  rpc plumaMusic_getTrackClip(TL_plumaMusic_getTrackClip) returns (Document) {}
+  rpc plumaMusic_reportPlayback(TL_plumaMusic_reportPlayback) returns (Bool) {}
+  rpc plumaMusic_getListening(TL_plumaMusic_getListening) returns (Vector_PlumaUserListening) {}
 }
 
 message TL_messages_inviteUsersToBot {
@@ -8686,4 +8708,146 @@ message TL_feed_setChannelHidden {
   TLConstructor constructor = 1;
   InputChannel channel = 3;
   Bool hidden = 4;
+}
+
+message TL_plumaMusic_getHome {
+  TLConstructor constructor = 1;
+  int64 hash = 3;
+}
+
+message TL_plumaMusic_search {
+  TLConstructor constructor = 1;
+  string q = 3;
+  PlumaMusicFilter filter = 4;
+  string offset = 5;
+  int32 limit = 6;
+}
+
+message TL_plumaMusic_getSuggestions {
+  TLConstructor constructor = 1;
+  string q = 3;
+}
+
+message TL_plumaMusic_getTracks {
+  TLConstructor constructor = 1;
+  repeated int64 id = 3;
+}
+
+message Vector_PlumaMusicTrack {
+  repeated PlumaMusicTrack datas = 1;
+}
+
+message TL_plumaMusic_getAlbum {
+  TLConstructor constructor = 1;
+  int64 id = 3;
+}
+
+message TL_plumaMusic_getArtist {
+  TLConstructor constructor = 1;
+  int64 id = 3;
+}
+
+message TL_plumaMusic_getChart {
+  TLConstructor constructor = 1;
+  PlumaMusicChart chart = 3;
+  string offset = 4;
+  int32 limit = 5;
+  int64 hash = 6;
+}
+
+message TL_plumaMusic_getRadio {
+  TLConstructor constructor = 1;
+  int64 track_id = 3;
+  int32 limit = 4;
+}
+
+message TL_plumaMusic_getLyrics {
+  TLConstructor constructor = 1;
+  int64 track_id = 3;
+}
+
+message TL_plumaMusic_getLibrary {
+  TLConstructor constructor = 1;
+  PlumaMusicFilter filter = 3;
+  string offset = 4;
+  int32 limit = 5;
+  int64 hash = 6;
+}
+
+message TL_plumaMusic_getLibraryIds {
+  TLConstructor constructor = 1;
+  int64 hash = 3;
+}
+
+message TL_plumaMusic_saveToLibrary {
+  TLConstructor constructor = 1;
+  bool unsave = 3;
+  InputPlumaMusicItem item = 4;
+}
+
+message TL_plumaMusic_createPlaylist {
+  TLConstructor constructor = 1;
+  string title = 3;
+  google.protobuf.StringValue about = 4;
+  repeated int64 tracks = 5;
+}
+
+message TL_plumaMusic_editPlaylist {
+  TLConstructor constructor = 1;
+  InputPlumaMusicPlaylist playlist = 3;
+  google.protobuf.StringValue title = 4;
+  google.protobuf.StringValue about = 5;
+  repeated int64 add = 6;
+  repeated int64 remove = 7;
+  repeated int64 order = 8;
+}
+
+message TL_plumaMusic_deletePlaylist {
+  TLConstructor constructor = 1;
+  InputPlumaMusicPlaylist playlist = 3;
+}
+
+message TL_plumaMusic_getPlaylist {
+  TLConstructor constructor = 1;
+  InputPlumaMusicPlaylist playlist = 3;
+  int32 offset = 4;
+  int32 limit = 5;
+  int64 hash = 6;
+}
+
+message TL_plumaMusic_getHistory {
+  TLConstructor constructor = 1;
+  string offset = 3;
+  int32 limit = 4;
+}
+
+message TL_plumaMusic_clearHistory {
+  TLConstructor constructor = 1;
+}
+
+message TL_plumaMusic_getTrackFile {
+  TLConstructor constructor = 1;
+  int64 id = 3;
+  PlumaMusicQuality quality = 4;
+}
+
+message TL_plumaMusic_getTrackClip {
+  TLConstructor constructor = 1;
+  int64 id = 3;
+}
+
+message TL_plumaMusic_reportPlayback {
+  TLConstructor constructor = 1;
+  int64 id = 3;
+  int32 position = 4;
+  PlumaMusicPlaybackState state = 5;
+}
+
+message TL_plumaMusic_getListening {
+  TLConstructor constructor = 1;
+  repeated InputUser id = 3;
+}
+
+message Vector_PlumaUserListening {
+  repeated PlumaUserListening datas = 1;
 }

@@ -24,6 +24,7 @@ import (
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"github.com/teamgram/teamgram-server/app/service/status/status"
 	"github.com/teamgram/teamgram-server/pkg/cdn"
+	"github.com/teamgram/teamgram-server/pkg/layercompat"
 
 	"github.com/zeromicro/go-zero/core/contextx"
 	"github.com/zeromicro/go-zero/core/jsonx"
@@ -121,6 +122,14 @@ type MainAuthWrapper struct {
 	nextPushId           int64
 	cb                   *MainAuthWrapperManager
 	tmpRpcApiMessageList []*rpcApiMessage
+
+	// clientUnsaved: the last write of client to authsession failed.
+	clientUnsaved bool
+
+	// keyCaps of the params they were parsed from.
+	keyCapsParams string
+	keyCapsValue  layercompat.Caps
+	keyCapsKnown  bool
 
 	// unboundTempKey: this wrapper serves a temporary key that
 	// auth.bindTempAuthKey has not bound yet; authKeyId is that temporary
@@ -235,7 +244,9 @@ func (m *MainAuthWrapper) applyAuthStateData(ctx context.Context, kData *authses
 		return
 	}
 
-	if client := kData.GetClient(); client != nil {
+	// A client whose last write failed is newer than the stored one, which
+	// would bring back the params it replaced (keyCaps).
+	if client := kData.GetClient(); client != nil && !m.clientUnsaved {
 		m.client = client
 	}
 	if pushId := kData.GetAndroidPushSessionId(); pushId != nil {
@@ -484,6 +495,12 @@ func (m *MainAuthWrapper) onUpdateInitConnection(ctx context.Context, clientIp s
 			if cdn.PlumaCdnVersion(m.client.Params) != cdn.PlumaCdnVersion(params) {
 				clientNeedUpdate = true
 			}
+			// The capabilities are stored too (ADR 0077 §6): a session
+			// that sends no initConnection of its own is served by them,
+			// here after a restart and in bff.
+			if layercompat.CapsFromParams(m.client.Params) != layercompat.CapsFromParams(params) {
+				clientNeedUpdate = true
+			}
 			m.client.Params = params
 		}
 	}
@@ -494,8 +511,8 @@ func (m *MainAuthWrapper) onUpdateInitConnection(ctx context.Context, clientIp s
 		return
 	}
 
-	if clientNeedUpdate {
-		m.cb.Dao.AuthsessionClient.AuthsessionSetInitConnection(ctx, &authsession.TLAuthsessionSetInitConnection{
+	if clientNeedUpdate || m.clientUnsaved {
+		_, err := m.cb.Dao.AuthsessionClient.AuthsessionSetInitConnection(ctx, &authsession.TLAuthsessionSetInitConnection{
 			AuthKeyId:      m.authKeyId,
 			Ip:             clientIp,
 			ApiId:          m.ApiId(),
@@ -508,6 +525,13 @@ func (m *MainAuthWrapper) onUpdateInitConnection(ctx context.Context, clientIp s
 			Proxy:          m.Proxy(),
 			Params:         m.Params(),
 		})
+		// What was not stored is stored by the next initConnection, though
+		// it brings nothing new: the stored capabilities are what bff and
+		// this service after a restart serve the key by.
+		m.clientUnsaved = err != nil
+		if err != nil {
+			logx.WithContext(ctx).Errorf("onUpdateInitConnection(%d) - the client is not stored: %v", m.authKeyId, err)
+		}
 	}
 
 	m.refreshAuthStateIfNeeded(ctx)
@@ -554,6 +578,18 @@ func (m *MainAuthWrapper) onSetMainUpdatesSession(ctx context.Context, sess *ses
 		m.mainUpdatesSession = sess
 	}
 	m.setOnline(ctx)
+}
+
+// keyCaps are the capabilities of the key: those of the last initConnection
+// any of its sessions sent, or the ones stored for it. A session that sent
+// none of its own is served by them (session.clientCaps). The stored params
+// are parsed once per value.
+func (m *MainAuthWrapper) keyCaps() layercompat.Caps {
+	params := m.getClient().GetParams()
+	if !m.keyCapsKnown || m.keyCapsParams != params {
+		m.keyCapsParams, m.keyCapsValue, m.keyCapsKnown = params, layercompat.CapsFromParams(params), true
+	}
+	return m.keyCapsValue
 }
 
 func (m *MainAuthWrapper) Layer() int32 {

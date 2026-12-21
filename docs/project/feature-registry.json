@@ -6685,5 +6685,14 @@
   "decision": "not_needed",
   "priority": "later",
   "why": "ИИ-редактора в Pluma нет (задача 079), флаг spam сервер не ставит, так что клиенты эти методы не вызывают."
+ },
+ {
+  "name": "plumaMusic.getHome, plumaMusic.search, plumaMusic.getSuggestions, plumaMusic.getTracks, plumaMusic.getAlbum, plumaMusic.getArtist, plumaMusic.getChart, plumaMusic.getRadio, plumaMusic.getLyrics, plumaMusic.getLibrary, plumaMusic.getLibraryIds, plumaMusic.saveToLibrary, plumaMusic.createPlaylist, plumaMusic.editPlaylist, plumaMusic.deletePlaylist, plumaMusic.getPlaylist, plumaMusic.getHistory, plumaMusic.clearHistory, plumaMusic.getTrackFile, plumaMusic.getTrackClip, plumaMusic.reportPlayback, plumaMusic.getListening",
+  "group": "music",
+  "feature": "Раздел «Музыка»: каталог, поиск, чарты, радио, тексты, библиотека и плейлисты, файл трека и клип, «что слушает»",
+  "used_by": "Собственные методы Pluma (ADR 0077 §6, tools/tllayergen/schema/pluma_own.tl): их вызывают только сборки с признаком pluma_music, официальные клиенты Telegram их не знают",
+  "decision": "implement",
+  "priority": "normal",
+  "why": "Задача 130 добавила методы в схему и кодек на слоях 232–237 без обработчиков: до задач 134–140 они перечислены в RPCNotServed, маршрута у них нет, и сессия отвечает ERR_ENTERPRISE_IS_BLOCKED (400). Обработчики — задачи 134–140: каталог — 134, файл трека — 135, поиск — 136, медиатека, плейлисты и история — 137, главная, чарты, радио и тексты — 138, «что слушает» — 140."
  }
 ]

@@ -31,7 +31,7 @@ func decodeAt233(t *testing.T, o mtproto.TLObject, into interface {
 	Decode(*mtproto.DecodeBuf) error
 }) []byte {
 	t.Helper()
-	b, err := EncodeFor(o, 233)
+	b, err := EncodeFor(o, 233, NoCaps)
 	if err != nil {
 		t.Fatal(err)
 	}

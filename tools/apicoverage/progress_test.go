@@ -91,6 +91,39 @@ func TestProgressLeavesOutNotNeeded(t *testing.T) {
 	}
 }
 
+// Pluma's own methods are no part of Telegram's API: they leave the count
+// whatever their status.
+func TestProgressLeavesOutOwnMethods(t *testing.T) {
+	ms := []*method{
+		{TLName: "plumaMusic.getHome", NS: "plumaMusic", Status: "missing"},
+		{TLName: "plumaMusic.search", NS: "plumaMusic", Status: "ok"},
+		{TLName: "messages.getHistory", NS: "messages", Status: "ok"},
+		{TLName: "messages.getOnlines", NS: "messages", Status: "missing"},
+	}
+	b, err := renderProgress(ms, "237", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got struct {
+		Total int `json:"total"`
+		Ok    int `json:"ok"`
+		Areas []struct {
+			Key string `json:"key"`
+		} `json:"areas"`
+	}
+	if err := json.Unmarshal(b, &got); err != nil {
+		t.Fatal(err)
+	}
+	if got.Total != 2 || got.Ok != 1 {
+		t.Errorf("total %d, ok %d; want 2 and 1", got.Total, got.Ok)
+	}
+	for _, a := range got.Areas {
+		if strings.Contains(a.Key, "pluma") {
+			t.Errorf("an area of Pluma's own methods: %s", a.Key)
+		}
+	}
+}
+
 // Payments and Telegram Business count under "other", and group calls apart
 // from calls one to one.
 func TestProgressAreas(t *testing.T) {
