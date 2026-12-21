@@ -553,3 +553,25 @@ func TestUnsavedClientOutlivesAuthStateRefresh(t *testing.T) {
 		t.Errorf("after a failed write and a refresh the key has %+v", got)
 	}
 }
+
+// A message with a track that reached a session before its initConnection
+// was a message it does not support; asked for again after it, the message
+// has its track: it is stored whole and shown to each session by what the
+// session reads at that moment (task 139).
+func TestTrackIsReadAgainAfterInitConnection(t *testing.T) {
+	ctx := context.Background()
+	w, sessions := newCapsWrapper(t, &fakeAuthsessionClient{}, testSessionId)
+	sess := sessions[0]
+	w.onUpdateLayer(ctx, capsTestLayer)
+
+	const pushId, reqMsgId = 120, testBindMsgId + 400
+	sess.sendPushToQueue(ctx, testGatewayId, pushId, musicPush())
+	if media, _ := mediaAndUpdates(t, queuedBody(sess, pushId)); media != mtproto.Predicate_messageMediaUnsupported {
+		t.Errorf("before initConnection: %s", media)
+	}
+	sendInitConnection(t, sess, testBindMsgId+100, withMusic)
+	sess.sendRpcResultToQueue(ctx, testGatewayId, reqMsgId, musicAnswer())
+	if got := answeredMedia(t, queuedBody(sess, reqMsgId)); got != mtproto.Predicate_messageMediaPlumaTrack {
+		t.Errorf("after initConnection: %s", got)
+	}
+}

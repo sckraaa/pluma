@@ -25,8 +25,8 @@ import (
 // getSearchResultsPositions are asked for: the empty filter and the
 // mentions filter are not supported by them
 // (core.telegram.org/method/messages.getSearchResultsCalendar).
-func calendarKind(f *mtproto.MessagesFilter) (int32, error) {
-	kind, ok := msgsearch.KindOf(f)
+func (c *MessagesCore) calendarKind(f *mtproto.MessagesFilter) (int32, error) {
+	kind, ok := c.searchKind(f)
 	if !ok || kind == msgsearch.KindEmpty || kind == msgsearch.KindMyMentions {
 		return 0, mtproto.ErrFilterNotSupported
 	}
@@ -39,7 +39,7 @@ func calendarKind(f *mtproto.MessagesFilter) (int32, error) {
 // up by the period's min_msg_id (SparseMessageList.swift); a period whose
 // message went meanwhile is left out.
 func (c *MessagesCore) searchCalendar(in *mtproto.TLMessagesGetSearchResultsCalendar) (*mtproto.Messages_SearchResultsCalendar, error) {
-	kind, err := calendarKind(in.Filter)
+	kind, err := c.calendarKind(in.Filter)
 	if err != nil {
 		return nil, err
 	}
@@ -121,7 +121,7 @@ func (c *MessagesCore) boxCalendar(in *mtproto.TLMessagesGetSearchResultsCalenda
 
 // searchPositions answers messages.getSearchResultsPositions.
 func (c *MessagesCore) searchPositions(in *mtproto.TLMessagesGetSearchResultsPositions) (*mtproto.Messages_SearchResultsPositions, error) {
-	kind, err := calendarKind(in.Filter)
+	kind, err := c.calendarKind(in.Filter)
 	if err != nil {
 		return nil, err
 	}

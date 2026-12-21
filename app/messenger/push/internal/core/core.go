@@ -25,6 +25,7 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/messenger/push/internal/notify"
+	"github.com/teamgram/teamgram-server/pkg/layercompat"
 	"github.com/teamgram/teamgram-server/pkg/pushcrypt"
 	"github.com/teamgram/teamgram-server/pkg/pushdevices"
 	"github.com/teamgram/teamgram-server/pkg/pushprovider"
@@ -43,6 +44,8 @@ type Authorizations interface {
 	UserOf(ctx context.Context, authKeyId int64) (int64, error)
 	// LastActive returns when the authorization was last active.
 	LastActive(ctx context.Context, authKeyId int64) (time.Time, error)
+	// Caps returns what the client of the key reads beyond its layer.
+	Caps(ctx context.Context, authKeyId int64) (layercompat.Caps, error)
 }
 
 // Settings are the notification settings of a user.
@@ -348,7 +351,27 @@ func (c *Core) notify(ctx context.Context, n *notify.Notification, d *pushdevice
 		cp.Silent = true
 		n = &cp
 	}
+	if s.previews {
+		n = c.forClient(ctx, n, d)
+	}
 	c.deliver(ctx, n, d, !s.previews)
+}
+
+// forClient is n as the client of d shows the message it is about: one that
+// does not read the messages of the Music section (task 139), or that is not
+// known to, is notified as of a message it does not support.
+func (c *Core) forClient(ctx context.Context, n *notify.Notification, d *pushdevices.Device) *notify.Notification {
+	if !n.Music() {
+		return n
+	}
+	caps, err := c.Authorizations.Caps(ctx, d.AuthKeyId)
+	if err != nil {
+		logx.WithContext(ctx).Errorf("push: the client of key %d: %v", d.AuthKeyId, err)
+	}
+	if caps.Music > 0 {
+		return n
+	}
+	return n.WithoutMusic()
 }
 
 type dialogSettings struct {
@@ -515,7 +538,7 @@ func (c *Core) deliver(ctx context.Context, n *notify.Notification, d *pushdevic
 }
 
 func (c *Core) sendFCM(ctx context.Context, n *notify.Notification, d *pushdevices.Device, hideText bool) (pushprovider.Outcome, error) {
-	payload, err := notify.Android(n, hideText)
+	payload, err := notify.Android(n, d.LangCode, hideText)
 	if err != nil {
 		return pushprovider.OutcomeRejected, err
 	}

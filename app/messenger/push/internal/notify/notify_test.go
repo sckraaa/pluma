@@ -23,6 +23,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )
 
@@ -110,7 +111,7 @@ type android struct {
 
 func androidOf(t *testing.T, n *Notification, hide bool) android {
 	t.Helper()
-	b, err := Android(n, hide)
+	b, err := Android(n, "ru", hide)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -519,5 +520,85 @@ func TestEncrypted(t *testing.T) {
 	}}).To_Updates()
 	if r := EncryptedFromUpdates(me, req); r == nil || r.EncryptedKey != "ENCRYPTION_REQUEST" || r.PeerId != 77 {
 		t.Fatalf("request: %+v", r)
+	}
+}
+
+// A track, an album or a playlist of the Music section goes to Android as a
+// text, since a loc_key it does not know shows nothing, and to iOS as the
+// same line; a client that does not read the section is notified as of a
+// message it does not support.
+func TestMusicSection(t *testing.T) {
+	track := musicmedia.Track(&mtproto.PlumaMusicTrack{Title: "Song", Performer: "Band"}, nil)
+	lp := musicmedia.Album(&mtproto.PlumaMusicAlbum{Title: "LP", Performer: "Band"})
+	road := musicmedia.Playlist(&mtproto.PlumaMusicPlaylist{Title: "Road"})
+	for _, c := range []struct {
+		media   *mtproto.MessageMedia
+		caption string
+		lang    string
+		want    string
+	}{
+		{track, "", "ru", "🎵 Band — Song"},
+		{track, "море", "ru", "🎵 Band — Song, море"},
+		{lp, "", "ru", "💿 Альбом: Band — LP"},
+		{lp, "", "sv", "💿 Album: Band — LP"},
+		{road, "", "sv", "🎶 Spellista: Road"},
+		{road, "", "", "🎶 Playlist: Road"},
+	} {
+		n := one(t, updates(message(1, media(c.media), text(c.caption))))
+		if !n.Music() {
+			t.Fatalf("%q: %+v is not of the section", c.want, n)
+		}
+		for _, hide := range []bool{false, true} {
+			b, err := Android(n, c.lang, hide)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var a android
+			if err = json.Unmarshal(b, &a); err != nil {
+				t.Fatal(err)
+			}
+			key, args := "MESSAGE_TEXT", []string{"Анна Каренина", c.want}
+			if hide {
+				key, args = "MESSAGE_NOTEXT", args[:1]
+			}
+			if a.LocKey != key || !reflect.DeepEqual(a.LocArgs, args) {
+				t.Errorf("android, hidden %v: %s %q, want %s %q", hide, a.LocKey, a.LocArgs, key, args)
+			}
+		}
+		if _, m := iosOf(t, n, c.lang, HideNone); func() string { _, b := alertOf(m); return b }() != c.want {
+			t.Errorf("ios: %v, want %q", m["aps"], c.want)
+		}
+
+		old := n.WithoutMusic()
+		key, args := "MESSAGE_NOTEXT", []string{"Анна Каренина"}
+		if c.caption != "" {
+			key, args = "MESSAGE_TEXT", append(args, c.caption)
+		}
+		if a := androidOf(t, old, false); a.LocKey != key || !reflect.DeepEqual(a.LocArgs, args) {
+			t.Errorf("without the section: %s %q, want %s %q", a.LocKey, a.LocArgs, key, args)
+		}
+		if !n.Music() {
+			t.Error("the notification the devices share was changed")
+		}
+	}
+
+	// In a group, in a channel and pinned.
+	n := one(t, updates(message(9, inGroup, from(boris), media(track))))
+	if a := androidOf(t, n, false); a.LocKey != "CHAT_MESSAGE_TEXT" || !reflect.DeepEqual(a.LocArgs, []string{"Борис", "Дача", "🎵 Band — Song"}) {
+		t.Errorf("a group: %+v", a)
+	}
+	n = one(t, channelUpdates(message(9, inChannel, post, media(track))))
+	if a := androidOf(t, n, false); a.LocKey != "CHANNEL_MESSAGE_TEXT" || !reflect.DeepEqual(a.LocArgs, []string{"Новости", "🎵 Band — Song"}) {
+		t.Errorf("a channel: %+v", a)
+	}
+	n = one(t, updates(service(13, mtproto.MakeTLMessageActionPinMessage(nil).To_MessageAction(), func(m *mtproto.Message) {
+		m.ReplyTo = mtproto.MakeTLMessageReplyHeader(&mtproto.MessageReplyHeader{ReplyToMsgId: 3}).To_MessageReplyHeader()
+	})))
+	n.SetPinned(message(3, media(track)))
+	if a := androidOf(t, n, false); a.LocKey != "PINNED_TEXT" || a.LocArgs[len(a.LocArgs)-1] != "🎵 Band — Song" {
+		t.Errorf("pinned: %+v", a)
+	}
+	if a := androidOf(t, n.WithoutMusic(), false); a.LocKey != "PINNED_NOTEXT" {
+		t.Errorf("pinned, without the section: %+v", a)
 	}
 }

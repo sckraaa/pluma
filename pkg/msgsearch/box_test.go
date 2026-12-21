@@ -13,7 +13,7 @@ import (
 func TestBoxSource(t *testing.T) {
 	q := BoxQuery{UserId: 7, PeerType: mtproto.PEER_USER, PeerId: 9, Kind: KindEmpty, Q: "кот", FromId: 9}
 	s := q.Source()
-	for _, want := range []string{"user_id = ?", "dialog_id1 = ?", "REGEXP_LIKE(message, ?, 'i')", "sender_user_id = ?", "'$.predicate_name'"} {
+	for _, want := range []string{"user_id = ?", "dialog_id1 = ?", "REGEXP_LIKE(CONCAT_WS(' ', message, ", "sender_user_id = ?", "'$.predicate_name'"} {
 		if !strings.Contains(s.Where, want) {
 			t.Errorf("no %q in %q", want, s.Where)
 		}

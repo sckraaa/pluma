@@ -31,7 +31,7 @@ import (
 // needs q or from_id (SEARCH_QUERY_EMPTY). A limit of 0 answers with the
 // count alone (core.telegram.org/method/messages.search).
 func (c *MessagesCore) searchChannel(in *mtproto.TLMessagesSearch, channelId int64, limit int32) (*mtproto.Messages_Messages, error) {
-	mediaType, ok := msgsearch.KindOf(in.Filter)
+	mediaType, ok := c.searchKind(in.Filter)
 	if !ok {
 		return nil, mtproto.ErrInputFilterInvalid
 	}

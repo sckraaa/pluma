@@ -49,4 +49,11 @@ type Config struct {
 	// logincode.Invalidator).
 	LoginCode logincode.Config
 	KV        kv.KvConf
+	// MusicClient is the music service, whose tracks, albums and playlists
+	// messages carry (task 139). It may be absent: such a send then answers
+	// MUSIC_UNAVAILABLE and every other one goes on.
+	MusicClient zrpc.RpcClientConf
+	// AuthsessionClient tells whether the client of a key reads the messages
+	// of the Music section (task 139).
+	AuthsessionClient zrpc.RpcClientConf
 }

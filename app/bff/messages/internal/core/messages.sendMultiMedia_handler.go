@@ -24,6 +24,7 @@ import (
 	"github.com/teamgram/proto/mtproto"
 	msgpb "github.com/teamgram/teamgram-server/app/messenger/msg/msg/msg"
 	"github.com/teamgram/teamgram-server/pkg/business"
+	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 
 	"github.com/zeromicro/go-zero/core/contextx"
 	"github.com/zeromicro/go-zero/core/threading"
@@ -207,6 +208,14 @@ func (c *MessagesCore) MessagesSendMultiMedia(in *mtproto.TLMessagesSendMultiMed
 		if err != nil {
 			c.Logger.Errorf("messages.sendMultiMedia: %v", err)
 			return nil, err
+		}
+		if musicmedia.Is(outMessage.Media) {
+			// The items of the Music section sent together are messages of
+			// their own (task 139). A client that does not read them shows a
+			// note in place of each, and a group is made by grouped_id alone,
+			// whatever is in it (iOS ChatHistoryEntriesForView.swift:263-300,
+			// Web K bubbles.ts:9664-9677, which draws one bubble for all).
+			outMessage.GroupedId = nil
 		}
 		//outMessage, _ = c.fixMessageEntities(c.MD.UserId, peer, true, outMessage, func() bool {
 		//	hasBot := c.MD.IsBot

@@ -21,6 +21,7 @@ package svc
 import (
 	"github.com/teamgram/teamgram-server/app/bff/userchannelprofiles/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/userchannelprofiles/internal/dao"
+	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 	"github.com/teamgram/teamgram-server/pkg/presence"
 	"github.com/zeromicro/go-zero/core/stores/kv"
 )
@@ -29,6 +30,10 @@ type ServiceContext struct {
 	Config config.Config
 	*dao.Dao
 	Presence *presence.Store
+	// MusicCopies tells the files the server keeps of the tracks of the
+	// Music section from the audio files of the users (task 139); nil: the
+	// server keeps none.
+	MusicCopies musicmedia.Copies
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
