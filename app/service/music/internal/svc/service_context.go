@@ -1,0 +1,85 @@
+// Copyright 2026 The Pluma Authors
+//  All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package svc
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/teamgram/marmota/pkg/net/rpcx"
+	dfs_client "github.com/teamgram/teamgram-server/app/service/dfs/client"
+	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/config"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
+	"github.com/teamgram/teamgram-server/pkg/webfetch"
+
+	"github.com/zeromicro/go-zero/core/stores/sqlx"
+	"google.golang.org/protobuf/proto"
+)
+
+// ServiceContext is what the handlers share.
+type ServiceContext struct {
+	Config   config.Config
+	Engine   *engine.Client
+	Registry *registry.Registry
+}
+
+// NewServiceContext connects the service. A configuration that cannot work
+// stops it at its start; an engine that does not answer does not: the
+// service answers from the registry and MUSIC_UNAVAILABLE for the rest.
+func NewServiceContext(c config.Config) (*ServiceContext, error) {
+	e, err := engine.New(c.Engine)
+	if err != nil {
+		return nil, err
+	}
+	db, err := sqlx.NewMysql(c.Mysql.DSN).RawDB()
+	if err != nil {
+		return nil, fmt.Errorf("music: mysql: %w", err)
+	}
+	if c.Mysql.Active > 0 {
+		db.SetMaxOpenConns(c.Mysql.Active)
+		db.SetMaxIdleConns(c.Mysql.Active)
+	}
+	photos := Photos{RPCPhotos: webfetch.RPCPhotos{
+		Dfs:   dfs_client.NewDfsClient(rpcx.GetCachedRpcClient(c.Dfs)),
+		Media: media_client.NewMediaClient(rpcx.GetCachedRpcClient(c.Media)),
+	}}
+	return &ServiceContext{
+		Config:   c,
+		Engine:   e,
+		Registry: registry.New(db, e, photos),
+	}, nil
+}
+
+// Photos stores covers as photos of no user, as the previews of links are
+// (pkg/webfetch), and keeps each as the protobuf of its mtproto.Photo.
+type Photos struct {
+	webfetch.RPCPhotos
+}
+
+// UploadPhoto stores jpeg and returns the protobuf of its photo.
+func (p Photos) UploadPhoto(ctx context.Context, jpeg []byte) ([]byte, error) {
+	photo, err := p.RPCPhotos.UploadPhoto(ctx, jpeg)
+	if err != nil {
+		return nil, err
+	}
+	b, err := proto.Marshal(photo)
+	if err != nil {
+		return nil, fmt.Errorf("music: a photo of a cover: %w", err)
+	}
+	return b, nil
+}

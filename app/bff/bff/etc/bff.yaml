@@ -198,6 +198,14 @@ StatusClient:
     Hosts:
       - 127.0.0.1:2379
     Key: service.status
+# The music service of the Music section (task 134,
+# docker-compose.music.yaml); bff starts without it and answers
+# MUSIC_UNAVAILABLE.
+MusicClient:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: service.music
 
 # Pushes are rows of mq_outbox in the database of Mysql (ADR 0012).
 SyncClient:
