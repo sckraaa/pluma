@@ -262,6 +262,11 @@ MusicClient:
 # no track plays (MUSIC_UNAVAILABLE).
 MusicFileKey: "${MUSIC_FILE_KEY}"
 
+# Whose data the radio of the Music section stands on and its licence, which
+# asks for this line (CC BY-NC 4.0, docs/ops/music.md): the clients show it in
+# their About (pluma_music_radio_credit of the app config). Empty: no line.
+MusicRadioCredit: "Octo Music Graph, CC BY-NC 4.0"
+
 # Pushes are rows of mq_outbox in the database of Mysql (ADR 0012).
 SyncClient:
   Topic: "Sync-T"

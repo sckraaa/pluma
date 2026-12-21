@@ -63,6 +63,10 @@ type Config struct {
 	// pkg/musicfiles), shared by music (signing) and files (checking).
 	// Empty: no track is handed out.
 	MusicFileKey string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// MusicRadioCredit names whose data the radio of the section stands on
+	// and its licence (task 138), pluma_music_radio_credit of the app
+	// config; no line in the clients without it.
+	MusicRadioCredit string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 
 	// ApiApps are the applications that may log in (task 124, pkg/apiapp,
 	// docs/ops/clients.md): the apps of Pluma.

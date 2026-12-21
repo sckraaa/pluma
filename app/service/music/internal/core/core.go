@@ -86,6 +86,7 @@ func (c *MusicCore) track(t *registry.Track) *mtproto.PlumaMusicTrack {
 	m := &mtproto.PlumaMusicTrack{
 		Explicit:    t.Explicit,
 		Unavailable: t.Unavailable,
+		HasLyrics:   t.HasLyrics,
 		Id:          t.ID,
 		Title:       t.Title,
 		Performer:   t.Performer,

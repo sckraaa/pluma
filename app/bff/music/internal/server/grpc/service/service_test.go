@@ -44,6 +44,10 @@ import (
 var served = map[string]bool{
 	"PlumaMusicSearch":         true,
 	"PlumaMusicGetSuggestions": true,
+	"PlumaMusicGetHome":        true,
+	"PlumaMusicGetChart":       true,
+	"PlumaMusicGetRadio":       true,
+	"PlumaMusicGetLyrics":      true,
 	"PlumaMusicGetTracks":      true,
 	"PlumaMusicGetAlbum":       true,
 	"PlumaMusicGetArtist":      true,
@@ -95,6 +99,8 @@ type music struct {
 	files int
 	// searches counts the calls of search.
 	searches int
+	// asked counts the calls of getRadio and getLyrics.
+	asked int
 }
 
 func (m *music) PlumaMusicGetSuggestions(ctx context.Context, in *mtproto.TLPlumaMusicGetSuggestions) (*mtproto.Vector_String, error) {
@@ -177,6 +183,83 @@ func (m *music) PlumaMusicGetTrackFile(_ context.Context, in *mtproto.TLPlumaMus
 	return mtproto.MakeTLPlumaMusicTrackFile(&mtproto.PlumaMusic_TrackFile{
 		Document: mtproto.MakeTLDocument(&mtproto.Document{Id: in.GetId() * 100, AccessHash: 5, FileReference: []byte{}}).To_Document(),
 	}).To_PlumaMusic_TrackFile(), nil
+}
+
+func (m *music) PlumaMusicGetHome(ctx context.Context, _ *mtproto.TLPlumaMusicGetHome) (*mtproto.PlumaMusic_Home, error) {
+	m.md = metadata.RpcMetadataFromIncoming(ctx)
+	return mtproto.MakeTLPlumaMusicHome(nil).To_PlumaMusic_Home(), m.err
+}
+
+func (m *music) PlumaMusicGetChart(context.Context, *mtproto.TLPlumaMusicGetChart) (*mtproto.PlumaMusic_Items, error) {
+	return mtproto.MakeTLPlumaMusicItems(nil).To_PlumaMusic_Items(), m.err
+}
+
+func (m *music) PlumaMusicGetRadio(context.Context, *mtproto.TLPlumaMusicGetRadio) (*mtproto.PlumaMusic_Items, error) {
+	m.asked++
+	return mtproto.MakeTLPlumaMusicItems(nil).To_PlumaMusic_Items(), m.err
+}
+
+func (m *music) PlumaMusicGetLyrics(context.Context, *mtproto.TLPlumaMusicGetLyrics) (*mtproto.PlumaMusic_Lyrics, error) {
+	m.asked++
+	return mtproto.MakeTLPlumaMusicLyrics(nil).To_PlumaMusic_Lyrics(), m.err
+}
+
+// TestHomeRadioLyrics: the home, the charts, the radio and the lyrics go to
+// the music service for people alone; the last two, which may ask the
+// engine, are bounded for each user.
+func TestHomeRadioLyrics(t *testing.T) {
+	mr := miniredis.RunT(t)
+	m := &music{}
+	s := New(&svc.ServiceContext{Music: m, Limits: limits.New(kv.NewStore(kv.KvConf{cache.NodeConf{RedisConf: redis.RedisConf{Host: mr.Addr(), Type: redis.NodeType}, Weight: 100}}))})
+	calls := map[string]func(context.Context) error{
+		"getHome": func(ctx context.Context) error {
+			_, err := s.PlumaMusicGetHome(ctx, &mtproto.TLPlumaMusicGetHome{})
+			return err
+		},
+		"getChart": func(ctx context.Context) error {
+			_, err := s.PlumaMusicGetChart(ctx, &mtproto.TLPlumaMusicGetChart{})
+			return err
+		},
+		"getRadio": func(ctx context.Context) error {
+			_, err := s.PlumaMusicGetRadio(ctx, &mtproto.TLPlumaMusicGetRadio{TrackId: 1})
+			return err
+		},
+		"getLyrics": func(ctx context.Context) error {
+			_, err := s.PlumaMusicGetLyrics(ctx, &mtproto.TLPlumaMusicGetLyrics{TrackId: 1})
+			return err
+		},
+	}
+	user := callerCtx(t, 42, false)
+	for name, call := range calls {
+		if err := call(user); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+		if err := call(callerCtx(t, 43, true)); !errors.Is(err, mtproto.ErrBotMethodInvalid) {
+			t.Errorf("%s of a bot: %v", name, err)
+		}
+		m.err = status.Error(codes.Unavailable, "connection refused")
+		if err := call(callerCtx(t, 44, false)); !errors.Is(err, mtproto.ErrMusicUnavailable) {
+			t.Errorf("%s without the service: %v", name, err)
+		}
+		m.err = nil
+	}
+	if m.md.GetUserId() != 42 && m.md.GetUserId() != 44 {
+		t.Errorf("the service saw the user %d", m.md.GetUserId())
+	}
+	for name, l := range map[string]limits.Limit{"getRadio": limits.Radio, "getLyrics": limits.Lyrics} {
+		m.asked = 0
+		other := callerCtx(t, 45, false)
+		var err error
+		// A slow machine may earn a token or two while the burst is spent.
+		for range l.Burst + 5 {
+			if err = calls[name](other); err != nil {
+				break
+			}
+		}
+		if err == nil || !strings.Contains(err.Error(), "FLOOD_WAIT_") || m.asked < l.Burst || m.asked > l.Burst+3 {
+			t.Errorf("%s: %v after %d calls, want FLOOD_WAIT_X after %d", name, err, m.asked, l.Burst)
+		}
+	}
 }
 
 // TestGetTrackFile: the document of a track gets a file_reference of the

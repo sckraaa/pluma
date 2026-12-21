@@ -58,9 +58,11 @@ const (
 	// MaxArtistAlbums bounds the albums of an artist that are answered.
 	MaxArtistAlbums = 100
 	// maxText bounds a name kept: a title longer than this is cut; that of
-	// an artist and a search key at the length of their columns.
+	// an artist, a genre (music_albums.genre) and a search key at the length
+	// of their columns.
 	maxText      = 500
 	maxName      = 255
+	maxGenre     = 64
 	maxSearchKey = 512
 	// loadTimeout bounds the reading of an album or an artist from the
 	// engine that a request started; the request may stop waiting before.
@@ -84,6 +86,9 @@ type Registry struct {
 	engine *engine.Client
 	photos Photos
 	now    func() time.Time
+	// lyricsAgain is how long after an undecided answer the engine is asked
+	// for the words once more.
+	lyricsAgain time.Duration
 
 	loads  singleflight.Group
 	covers singleflight.Group
@@ -91,7 +96,7 @@ type Registry struct {
 
 // New returns the registry in db, filled from e, with covers stored by p.
 func New(db *sql.DB, e *engine.Client, p Photos) *Registry {
-	return &Registry{db: db, engine: e, photos: p, now: time.Now}
+	return &Registry{db: db, engine: e, photos: p, now: time.Now, lyricsAgain: lyricsAgain}
 }
 
 // Track is a track of the registry.
@@ -106,6 +111,9 @@ type Track struct {
 	// Unavailable is a track the source has no recording of
 	// (music_unavailable_tracks, kept by package renditions).
 	Unavailable bool
+	// HasLyrics is a track whose words are known (Lyrics); not known yet and
+	// known to have none both leave it false.
+	HasLyrics bool
 	// Album is the title of AlbumID, Cover its cover; both empty without
 	// an album.
 	Album string

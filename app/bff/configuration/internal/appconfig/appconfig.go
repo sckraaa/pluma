@@ -294,6 +294,19 @@ func (c *AppConfig) WithMentionAllMaxMembers(n int) *AppConfig {
 	}})
 }
 
+// plumaMusicRadioCreditKey names whose data the radio of the Music section
+// stands on and its licence (task 138), read by the patched clients: they
+// show it in their About, in the text of their key PlumaMusicRadioSource,
+// as the licence, CC BY-NC, asks.
+const plumaMusicRadioCreditKey = "pluma_music_radio_credit" //nolint:gosec // a key of the app config, no credential
+
+// WithMusicRadioCredit returns the config with pluma_music_radio_credit set
+// to credit, in place when the file has the key and at the end otherwise,
+// and a hash of its own.
+func (c *AppConfig) WithMusicRadioCredit(credit string) *AppConfig {
+	return c.withStrings([]stringKey{{key: plumaMusicRadioCreditKey, value: credit}})
+}
+
 // jsonString is s as a JSON value.
 func jsonString(s string) *mtproto.JSONValue {
 	return mtproto.MakeTLJsonString(&mtproto.JSONValue{Value_STRING: s}).To_JSONValue()

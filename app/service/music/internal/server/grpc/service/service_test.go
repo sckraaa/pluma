@@ -30,6 +30,10 @@ func TestNotServed(t *testing.T) {
 	served := map[string]bool{
 		"PlumaMusicSearch":         true,
 		"PlumaMusicGetSuggestions": true,
+		"PlumaMusicGetHome":        true,
+		"PlumaMusicGetChart":       true,
+		"PlumaMusicGetRadio":       true,
+		"PlumaMusicGetLyrics":      true,
 		"PlumaMusicGetTracks":      true,
 		"PlumaMusicGetAlbum":       true,
 		"PlumaMusicGetArtist":      true,
@@ -61,7 +65,7 @@ func TestNotServed(t *testing.T) {
 			t.Errorf("%s: %v, want ERR_ENTERPRISE_IS_BLOCKED", m.Name, err)
 		}
 	}
-	if n != 7 {
-		t.Errorf("%d methods not served, want 7", n)
+	if n != 3 {
+		t.Errorf("%d methods not served, want 3", n)
 	}
 }

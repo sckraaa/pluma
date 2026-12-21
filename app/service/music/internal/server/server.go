@@ -77,6 +77,7 @@ func (s *Server) startBackground() {
 	s.stop, s.background = stop, threading.NewRoutineGroup()
 	s.background.RunSafe(func() { s.svcCtx.Files.Run(ctx) })
 	s.background.RunSafe(func() { core.MeasureLibraries(ctx, s.svcCtx.Library) })
+	s.background.RunSafe(func() { s.svcCtx.Home.Run(ctx) })
 	s.background.RunSafe(func() {
 		n, err := s.svcCtx.Registry.UpdateSearchKeys(ctx)
 		if n > 0 {

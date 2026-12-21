@@ -270,6 +270,7 @@ func (s *Server) Initialize() error {
 			Maps:                c.Maps,
 			Edge:                c.Edge,
 			Probe:               c.Probe,
+			MusicRadioCredit:    c.MusicRadioCredit,
 		})
 		mtproto.RegisterRPCConfigurationServer(grpcServer, configuration)
 		mtproto.RegisterRPCPromoDataServer(grpcServer, configuration)

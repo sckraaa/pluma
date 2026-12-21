@@ -55,6 +55,13 @@ var (
 	Listening = Limit{Name: "listening", Every: 2 * time.Second, Burst: 20}
 )
 
+// Radio and Lyrics are the limits of plumaMusic.getRadio and getLyrics (task
+// 138): each may ask the engine and its sources.
+var (
+	Radio  = Limit{Name: "radio", Every: 2 * time.Second, Burst: 30}
+	Lyrics = Limit{Name: "lyrics", Every: time.Second, Burst: 60}
+)
+
 // Taker counts a call.
 type Taker interface {
 	// Take counts a call of user under l; FLOOD_WAIT_X past the limit.

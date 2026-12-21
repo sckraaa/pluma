@@ -25,6 +25,7 @@ import (
 	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/config"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/home"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/search"
@@ -47,6 +48,8 @@ type ServiceContext struct {
 	Files *renditions.Files
 	// Library is what each user saved, their playlists and history.
 	Library *musiclibrary.Store
+	// Home makes the charts, the home screen and the radio (task 138).
+	Home *home.Home
 }
 
 // NewServiceContext connects the service. A configuration that cannot work
@@ -75,13 +78,19 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 	if err != nil {
 		return nil, err
 	}
+	library := musiclibrary.New(db)
+	lists, err := home.New(c.Charts, reg, library, e)
+	if err != nil {
+		return nil, err
+	}
 	return &ServiceContext{
 		Config:   c,
 		Engine:   e,
 		Registry: reg,
 		Search:   search.New(e, reg, kv.NewStore(c.KV), c.SearchWait),
 		Files:    files,
-		Library:  musiclibrary.New(db),
+		Library:  library,
+		Home:     lists,
 	}, nil
 }
 

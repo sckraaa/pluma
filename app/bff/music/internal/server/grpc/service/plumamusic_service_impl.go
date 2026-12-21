@@ -28,8 +28,16 @@ import (
 
 // PlumaMusicGetHome
 // plumaMusic.getHome hash:long = plumaMusic.Home;
-func (s *Service) PlumaMusicGetHome(context.Context, *mtproto.TLPlumaMusicGetHome) (*mtproto.PlumaMusic_Home, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetHome(ctx context.Context, request *mtproto.TLPlumaMusicGetHome) (*mtproto.PlumaMusic_Home, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getHome - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetHome(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicSearch
@@ -104,20 +112,44 @@ func (s *Service) PlumaMusicGetArtist(ctx context.Context, request *mtproto.TLPl
 
 // PlumaMusicGetChart
 // plumaMusic.getChart chart:PlumaMusicChart offset:string limit:int hash:long = plumaMusic.Items;
-func (s *Service) PlumaMusicGetChart(context.Context, *mtproto.TLPlumaMusicGetChart) (*mtproto.PlumaMusic_Items, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetChart(ctx context.Context, request *mtproto.TLPlumaMusicGetChart) (*mtproto.PlumaMusic_Items, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getChart - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetChart(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetRadio
 // plumaMusic.getRadio track_id:long limit:int = plumaMusic.Items;
-func (s *Service) PlumaMusicGetRadio(context.Context, *mtproto.TLPlumaMusicGetRadio) (*mtproto.PlumaMusic_Items, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetRadio(ctx context.Context, request *mtproto.TLPlumaMusicGetRadio) (*mtproto.PlumaMusic_Items, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getRadio - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetRadio(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetLyrics
 // plumaMusic.getLyrics track_id:long = plumaMusic.Lyrics;
-func (s *Service) PlumaMusicGetLyrics(context.Context, *mtproto.TLPlumaMusicGetLyrics) (*mtproto.PlumaMusic_Lyrics, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetLyrics(ctx context.Context, request *mtproto.TLPlumaMusicGetLyrics) (*mtproto.PlumaMusic_Lyrics, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getLyrics - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetLyrics(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicGetLibrary

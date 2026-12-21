@@ -133,7 +133,8 @@ func (s *Store) History(ctx context.Context, userID int64, after HistoryOffset, 
 	return tracks, count, next, nil
 }
 
-// ClearHistory deletes the history of userID.
+// ClearHistory deletes the history of userID and the lists made of it, which
+// are then made again of what is left.
 func (s *Store) ClearHistory(ctx context.Context, userID int64) error {
 	return s.inTx(ctx, "clear the history", func(tx *sql.Tx) error {
 		if _, err := tx.ExecContext(ctx,
@@ -141,7 +142,9 @@ func (s *Store) ClearHistory(ctx context.Context, userID int64) error {
 			userID, s.now().UnixMilli()); err != nil {
 			return err
 		}
-		_, err := tx.ExecContext(ctx, "DELETE FROM music_plays WHERE user_id = ?", userID)
-		return err
+		if _, err := tx.ExecContext(ctx, "DELETE FROM music_plays WHERE user_id = ?", userID); err != nil {
+			return err
+		}
+		return deletePersonal(ctx, tx, userID)
 	})
 }

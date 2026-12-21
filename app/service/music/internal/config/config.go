@@ -20,6 +20,7 @@ import (
 
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/home"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
 	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
@@ -43,6 +44,9 @@ type Config struct {
 	// Renditions is the cache of the audio files (task 135,
 	// migrate-20261222-music-135.sql).
 	Renditions renditions.Config
+	// Charts is what the charts are made of (task 138,
+	// migrate-20261222-music-138.sql).
+	Charts home.Charts
 	// IdGen gives the ids of their documents.
 	IdGen zrpc.RpcClientConf
 	// Dfs and Media store the covers as photos of Pluma.

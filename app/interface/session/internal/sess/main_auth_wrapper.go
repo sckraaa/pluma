@@ -881,14 +881,15 @@ func (m *MainAuthWrapper) userIsBot(ctx context.Context, userId int64) (bool, er
 // the server and so must not hold up the requests of the key behind them:
 // those waiting for a bot's answer (task 070, app/bff/bots; a widget's
 // request, task 106), upload.getWebFile, which may fetch the file from
-// another host first (ADR 0062, p. 5), and the album, the artist, the file of
-// a track and the search of the Music section, which the music engine may be
-// asked for first (tasks 134-136).
+// another host first (ADR 0062, p. 5), and the album, the artist, the search,
+// the file and the lyrics of a track and the radio of the Music section,
+// which the music engine may be asked for first (tasks 134-136, 138).
 func runsAside(req mtproto.TLObject) bool {
 	switch req.(type) {
 	case *mtproto.TLMessagesGetBotCallbackAnswer, *mtproto.TLMessagesGetInlineBotResults, *mtproto.TLUploadGetWebFile,
 		*mtproto.TLMessagesGetBotWidgetQueryAnswer,
-		*mtproto.TLPlumaMusicGetAlbum, *mtproto.TLPlumaMusicGetArtist, *mtproto.TLPlumaMusicGetTrackFile, *mtproto.TLPlumaMusicSearch:
+		*mtproto.TLPlumaMusicGetAlbum, *mtproto.TLPlumaMusicGetArtist, *mtproto.TLPlumaMusicGetTrackFile, *mtproto.TLPlumaMusicSearch,
+		*mtproto.TLPlumaMusicGetRadio, *mtproto.TLPlumaMusicGetLyrics:
 		return true
 	}
 	return false

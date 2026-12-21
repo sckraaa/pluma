@@ -108,10 +108,11 @@ func TestMusicCatalog(t *testing.T) {
 	if !mtclient.IsRPCError(err, "MUSIC_ARTIST_INVALID") {
 		t.Errorf("plumaMusic.getArtist of an unknown id: %v", err)
 	}
-	_, err = c.Invoke(ctx, &mtproto.TLPlumaMusicGetHome{
-		Constructor: c.Constructor(mtproto.Predicate_plumaMusic_getHome),
+	_, err = c.Invoke(ctx, &mtproto.TLPlumaMusicGetTrackClip{
+		Constructor: c.Constructor(mtproto.Predicate_plumaMusic_getTrackClip),
+		Id:          unknown,
 	})
 	if !mtclient.IsRPCError(err, "ERR_ENTERPRISE_IS_BLOCKED") {
-		t.Errorf("plumaMusic.getHome, not served yet: %v", err)
+		t.Errorf("plumaMusic.getTrackClip, not served yet: %v", err)
 	}
 }

@@ -56,6 +56,9 @@ services:
       # The password of the music service's account in the engine; the
       # service creates the account on the engine's first start.
       MUSIC_ENGINE_PASSWORD: ${MUSIC_ENGINE_PASSWORD:?set MUSIC_ENGINE_PASSWORD in .env (openssl rand -hex 32)}
+      # What the charts are merged from (Charts of music.yaml).
+      MUSIC_CHART_CIS: ${MUSIC_CHART_CIS:-}
+      MUSIC_CHART_WORLD: ${MUSIC_CHART_WORLD:-}
       # With a second network go-zero must be told which address to register
       # in etcd (see bff in docker-compose.maps.yaml).
       POD_IP: ${PLUMA_MUSIC_IP:-172.20.255.11}
@@ -114,6 +117,12 @@ services:
       # controllers/subsonic/media.rs), and the music service stores them
       # as photos of Pluma.
       Subsonic__CoverBadge: "false"
+      # The words of the songs, off by default: the open source with times
+      # first, the others for what it has not. One answer with times is
+      # enough: the clients show lines, not words.
+      Metadata__FetchLyrics: "true"
+      Metadata__LyricsSources: lrclib,kugou,lyricsovh
+      Metadata__PreferWordTimedLyrics: "false"
     volumes:
       # Its database (accounts, the ids it handed out) and its cover cache.
       - music_engine_data:/app/config
