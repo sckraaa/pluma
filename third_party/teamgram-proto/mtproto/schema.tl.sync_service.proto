@@ -7521,6 +7521,33 @@ service RPCPayments {
       returns (Updates) {}
 }
 
+// pluma: task 134 (ADR 0077 §6). The methods of the Music section, moved
+// out of RPCNotServed into a service of their own for bff music to serve.
+service RPCPlumaMusic {
+  rpc plumaMusic_getHome(TL_plumaMusic_getHome) returns (plumaMusic_Home) {}
+  rpc plumaMusic_search(TL_plumaMusic_search) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getSuggestions(TL_plumaMusic_getSuggestions) returns (Vector_String) {}
+  rpc plumaMusic_getTracks(TL_plumaMusic_getTracks) returns (Vector_PlumaMusicTrack) {}
+  rpc plumaMusic_getAlbum(TL_plumaMusic_getAlbum) returns (plumaMusic_AlbumFull) {}
+  rpc plumaMusic_getArtist(TL_plumaMusic_getArtist) returns (plumaMusic_ArtistFull) {}
+  rpc plumaMusic_getChart(TL_plumaMusic_getChart) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getRadio(TL_plumaMusic_getRadio) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getLyrics(TL_plumaMusic_getLyrics) returns (plumaMusic_Lyrics) {}
+  rpc plumaMusic_getLibrary(TL_plumaMusic_getLibrary) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getLibraryIds(TL_plumaMusic_getLibraryIds) returns (plumaMusic_LibraryIds) {}
+  rpc plumaMusic_saveToLibrary(TL_plumaMusic_saveToLibrary) returns (Bool) {}
+  rpc plumaMusic_createPlaylist(TL_plumaMusic_createPlaylist) returns (PlumaMusicPlaylist) {}
+  rpc plumaMusic_editPlaylist(TL_plumaMusic_editPlaylist) returns (PlumaMusicPlaylist) {}
+  rpc plumaMusic_deletePlaylist(TL_plumaMusic_deletePlaylist) returns (Bool) {}
+  rpc plumaMusic_getPlaylist(TL_plumaMusic_getPlaylist) returns (plumaMusic_PlaylistFull) {}
+  rpc plumaMusic_getHistory(TL_plumaMusic_getHistory) returns (plumaMusic_Items) {}
+  rpc plumaMusic_clearHistory(TL_plumaMusic_clearHistory) returns (Bool) {}
+  rpc plumaMusic_getTrackFile(TL_plumaMusic_getTrackFile) returns (plumaMusic_TrackFile) {}
+  rpc plumaMusic_getTrackClip(TL_plumaMusic_getTrackClip) returns (Document) {}
+  rpc plumaMusic_reportPlayback(TL_plumaMusic_reportPlayback) returns (Bool) {}
+  rpc plumaMusic_getListening(TL_plumaMusic_getListening) returns (Vector_PlumaUserListening) {}
+}
+
 service RPCPolls {
   rpc messages_sendVote(TL_messages_sendVote) returns (Updates) {}
   rpc messages_getPollResults(TL_messages_getPollResults) returns (Updates) {}
@@ -8378,28 +8405,6 @@ service RPCNotServed {
   rpc account_getSimBindState(TL_account_getSimBindState) returns (Updates) {}
   rpc account_reportSimState(TL_account_reportSimState) returns (Updates) {}
   rpc account_reportSimBindDiagnostics(TL_account_reportSimBindDiagnostics) returns (Updates) {}
-  rpc plumaMusic_getHome(TL_plumaMusic_getHome) returns (plumaMusic_Home) {}
-  rpc plumaMusic_search(TL_plumaMusic_search) returns (plumaMusic_Items) {}
-  rpc plumaMusic_getSuggestions(TL_plumaMusic_getSuggestions) returns (Vector_String) {}
-  rpc plumaMusic_getTracks(TL_plumaMusic_getTracks) returns (Vector_PlumaMusicTrack) {}
-  rpc plumaMusic_getAlbum(TL_plumaMusic_getAlbum) returns (plumaMusic_AlbumFull) {}
-  rpc plumaMusic_getArtist(TL_plumaMusic_getArtist) returns (plumaMusic_ArtistFull) {}
-  rpc plumaMusic_getChart(TL_plumaMusic_getChart) returns (plumaMusic_Items) {}
-  rpc plumaMusic_getRadio(TL_plumaMusic_getRadio) returns (plumaMusic_Items) {}
-  rpc plumaMusic_getLyrics(TL_plumaMusic_getLyrics) returns (plumaMusic_Lyrics) {}
-  rpc plumaMusic_getLibrary(TL_plumaMusic_getLibrary) returns (plumaMusic_Items) {}
-  rpc plumaMusic_getLibraryIds(TL_plumaMusic_getLibraryIds) returns (plumaMusic_LibraryIds) {}
-  rpc plumaMusic_saveToLibrary(TL_plumaMusic_saveToLibrary) returns (Bool) {}
-  rpc plumaMusic_createPlaylist(TL_plumaMusic_createPlaylist) returns (PlumaMusicPlaylist) {}
-  rpc plumaMusic_editPlaylist(TL_plumaMusic_editPlaylist) returns (PlumaMusicPlaylist) {}
-  rpc plumaMusic_deletePlaylist(TL_plumaMusic_deletePlaylist) returns (Bool) {}
-  rpc plumaMusic_getPlaylist(TL_plumaMusic_getPlaylist) returns (plumaMusic_PlaylistFull) {}
-  rpc plumaMusic_getHistory(TL_plumaMusic_getHistory) returns (plumaMusic_Items) {}
-  rpc plumaMusic_clearHistory(TL_plumaMusic_clearHistory) returns (Bool) {}
-  rpc plumaMusic_getTrackFile(TL_plumaMusic_getTrackFile) returns (plumaMusic_TrackFile) {}
-  rpc plumaMusic_getTrackClip(TL_plumaMusic_getTrackClip) returns (Document) {}
-  rpc plumaMusic_reportPlayback(TL_plumaMusic_reportPlayback) returns (Bool) {}
-  rpc plumaMusic_getListening(TL_plumaMusic_getListening) returns (Vector_PlumaUserListening) {}
 }
 
 message TL_messages_inviteUsersToBot {
