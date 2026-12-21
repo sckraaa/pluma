@@ -56,6 +56,9 @@ type Config struct {
 	SyncClient              SyncClientConf
 	DfsClient               zrpc.RpcClientConf
 	StatusClient            zrpc.RpcClientConf
+	// MusicClient is the music service (task 134, ADR 0077); without it the
+	// catalog answers MUSIC_UNAVAILABLE and nothing else changes.
+	MusicClient zrpc.RpcClientConf
 
 	// ApiApps are the applications that may log in (task 124, pkg/apiapp,
 	// docs/ops/clients.md): the apps of Pluma.

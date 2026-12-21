@@ -880,12 +880,14 @@ func (m *MainAuthWrapper) userIsBot(ctx context.Context, userId int64) (bool, er
 // runsAside tells the requests that may take seconds for a reason outside
 // the server and so must not hold up the requests of the key behind them:
 // those waiting for a bot's answer (task 070, app/bff/bots; a widget's
-// request, task 106), and upload.getWebFile, which may fetch the file from
-// another host first (ADR 0062, p. 5).
+// request, task 106), upload.getWebFile, which may fetch the file from
+// another host first (ADR 0062, p. 5), and the album and the artist of the
+// Music section, which the music engine may be asked for first (task 134).
 func runsAside(req mtproto.TLObject) bool {
 	switch req.(type) {
 	case *mtproto.TLMessagesGetBotCallbackAnswer, *mtproto.TLMessagesGetInlineBotResults, *mtproto.TLUploadGetWebFile,
-		*mtproto.TLMessagesGetBotWidgetQueryAnswer:
+		*mtproto.TLMessagesGetBotWidgetQueryAnswer,
+		*mtproto.TLPlumaMusicGetAlbum, *mtproto.TLPlumaMusicGetArtist:
 		return true
 	}
 	return false

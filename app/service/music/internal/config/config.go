@@ -1,0 +1,39 @@
+// Copyright 2026 The Pluma Authors
+//  All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package config
+
+import (
+	"time"
+
+	"github.com/teamgram/marmota/pkg/stores/sqlx"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/zeromicro/go-zero/zrpc"
+)
+
+// Config is music.yaml.
+type Config struct {
+	zrpc.RpcServerConf
+	// Mysql keeps the registry of the catalog (migrate-20261221-music.sql).
+	Mysql sqlx.Config
+	// Engine is the music engine and the service's account in it.
+	Engine engine.Config
+	// CoverWait is how long an answer waits for covers not stored yet;
+	// the rest are stored in the background for the next answer.
+	CoverWait time.Duration `json:",default=2s"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Dfs and Media store the covers as photos of Pluma.
+	Dfs   zrpc.RpcClientConf
+	Media zrpc.RpcClientConf
+}

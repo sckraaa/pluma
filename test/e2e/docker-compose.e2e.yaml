@@ -372,6 +372,27 @@ services:
       - "127.0.0.1:${SFU_TCP_PORT:?run test/e2e/run.sh up}:20601/tcp"
     restart: "no"
 
+  # The Music section (docker-compose.music.yaml, task 132): the stand has
+  # no fixed subnet, so the music service cannot hold its fixed address of
+  # teamgram_net; the engine and its helper join teamgram_net instead of
+  # music_net, and the service, on one network, registers its only address
+  # in etcd. run.sh starts the engine only with E2E_MUSIC_ENGINE=1.
+  music:
+    environment:
+      POD_IP: ""
+    networks: !override
+      - teamgram_net
+
+  music-engine:
+    networks: !override
+      - teamgram_net
+    restart: "no"
+
+  music-ytdlp:
+    networks: !override
+      - teamgram_net
+    restart: "no"
+
   push:
     # The config with the endpoints of fakepush, written by run.sh.
     volumes:

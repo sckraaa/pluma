@@ -1,0 +1,191 @@
+// Copyright 2026 The Pluma Authors
+//  All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package service
+
+import (
+	"context"
+
+	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/core"
+)
+
+// The methods of the Music section that are not served yet answer
+// ERR_ENTERPRISE_IS_BLOCKED (400), as the session answers a method no
+// service serves: a 500 would be sent again by the clients.
+
+// PlumaMusicGetHome
+// plumaMusic.getHome hash:long = plumaMusic.Home;
+func (s *Service) PlumaMusicGetHome(context.Context, *mtproto.TLPlumaMusicGetHome) (*mtproto.PlumaMusic_Home, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicSearch
+// plumaMusic.search q:string filter:PlumaMusicFilter offset:string limit:int = plumaMusic.Items;
+func (s *Service) PlumaMusicSearch(context.Context, *mtproto.TLPlumaMusicSearch) (*mtproto.PlumaMusic_Items, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetSuggestions
+// plumaMusic.getSuggestions q:string = Vector<string>;
+func (s *Service) PlumaMusicGetSuggestions(ctx context.Context, request *mtproto.TLPlumaMusicGetSuggestions) (*mtproto.Vector_String, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getSuggestions - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetSuggestions(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicGetTracks
+// plumaMusic.getTracks id:Vector<long> = Vector<PlumaMusicTrack>;
+func (s *Service) PlumaMusicGetTracks(ctx context.Context, request *mtproto.TLPlumaMusicGetTracks) (*mtproto.Vector_PlumaMusicTrack, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getTracks - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetTracks(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicGetAlbum
+// plumaMusic.getAlbum id:long = plumaMusic.AlbumFull;
+func (s *Service) PlumaMusicGetAlbum(ctx context.Context, request *mtproto.TLPlumaMusicGetAlbum) (*mtproto.PlumaMusic_AlbumFull, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getAlbum - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetAlbum(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicGetArtist
+// plumaMusic.getArtist id:long = plumaMusic.ArtistFull;
+func (s *Service) PlumaMusicGetArtist(ctx context.Context, request *mtproto.TLPlumaMusicGetArtist) (*mtproto.PlumaMusic_ArtistFull, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getArtist - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetArtist(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicGetChart
+// plumaMusic.getChart chart:PlumaMusicChart offset:string limit:int hash:long = plumaMusic.Items;
+func (s *Service) PlumaMusicGetChart(context.Context, *mtproto.TLPlumaMusicGetChart) (*mtproto.PlumaMusic_Items, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetRadio
+// plumaMusic.getRadio track_id:long limit:int = plumaMusic.Items;
+func (s *Service) PlumaMusicGetRadio(context.Context, *mtproto.TLPlumaMusicGetRadio) (*mtproto.PlumaMusic_Items, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetLyrics
+// plumaMusic.getLyrics track_id:long = plumaMusic.Lyrics;
+func (s *Service) PlumaMusicGetLyrics(context.Context, *mtproto.TLPlumaMusicGetLyrics) (*mtproto.PlumaMusic_Lyrics, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetLibrary
+// plumaMusic.getLibrary filter:PlumaMusicFilter offset:string limit:int hash:long = plumaMusic.Items;
+func (s *Service) PlumaMusicGetLibrary(context.Context, *mtproto.TLPlumaMusicGetLibrary) (*mtproto.PlumaMusic_Items, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetLibraryIds
+// plumaMusic.getLibraryIds hash:long = plumaMusic.LibraryIds;
+func (s *Service) PlumaMusicGetLibraryIds(context.Context, *mtproto.TLPlumaMusicGetLibraryIds) (*mtproto.PlumaMusic_LibraryIds, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicSaveToLibrary
+// plumaMusic.saveToLibrary flags:# unsave:flags.0?true item:InputPlumaMusicItem = Bool;
+func (s *Service) PlumaMusicSaveToLibrary(context.Context, *mtproto.TLPlumaMusicSaveToLibrary) (*mtproto.Bool, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicCreatePlaylist
+// plumaMusic.createPlaylist flags:# title:string about:flags.0?string tracks:Vector<long> = PlumaMusicPlaylist;
+func (s *Service) PlumaMusicCreatePlaylist(context.Context, *mtproto.TLPlumaMusicCreatePlaylist) (*mtproto.PlumaMusicPlaylist, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicEditPlaylist
+// plumaMusic.editPlaylist flags:# playlist:InputPlumaMusicPlaylist title:flags.0?string about:flags.1?string add:flags.2?Vector<long> remove:flags.3?Vector<long> order:flags.4?Vector<long> = PlumaMusicPlaylist;
+func (s *Service) PlumaMusicEditPlaylist(context.Context, *mtproto.TLPlumaMusicEditPlaylist) (*mtproto.PlumaMusicPlaylist, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicDeletePlaylist
+// plumaMusic.deletePlaylist playlist:InputPlumaMusicPlaylist = Bool;
+func (s *Service) PlumaMusicDeletePlaylist(context.Context, *mtproto.TLPlumaMusicDeletePlaylist) (*mtproto.Bool, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetPlaylist
+// plumaMusic.getPlaylist playlist:InputPlumaMusicPlaylist offset:int limit:int hash:long = plumaMusic.PlaylistFull;
+func (s *Service) PlumaMusicGetPlaylist(context.Context, *mtproto.TLPlumaMusicGetPlaylist) (*mtproto.PlumaMusic_PlaylistFull, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetHistory
+// plumaMusic.getHistory offset:string limit:int = plumaMusic.Items;
+func (s *Service) PlumaMusicGetHistory(context.Context, *mtproto.TLPlumaMusicGetHistory) (*mtproto.PlumaMusic_Items, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicClearHistory
+// plumaMusic.clearHistory = Bool;
+func (s *Service) PlumaMusicClearHistory(context.Context, *mtproto.TLPlumaMusicClearHistory) (*mtproto.Bool, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetTrackFile
+// plumaMusic.getTrackFile id:long quality:PlumaMusicQuality = plumaMusic.TrackFile;
+func (s *Service) PlumaMusicGetTrackFile(context.Context, *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetTrackClip
+// plumaMusic.getTrackClip id:long = Document;
+func (s *Service) PlumaMusicGetTrackClip(context.Context, *mtproto.TLPlumaMusicGetTrackClip) (*mtproto.Document, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicReportPlayback
+// plumaMusic.reportPlayback id:long position:int state:PlumaMusicPlaybackState = Bool;
+func (s *Service) PlumaMusicReportPlayback(context.Context, *mtproto.TLPlumaMusicReportPlayback) (*mtproto.Bool, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}
+
+// PlumaMusicGetListening
+// plumaMusic.getListening id:Vector<InputUser> = Vector<PlumaUserListening>;
+func (s *Service) PlumaMusicGetListening(context.Context, *mtproto.TLPlumaMusicGetListening) (*mtproto.Vector_PlumaUserListening, error) {
+	return nil, mtproto.ErrEnterpriseIsBlocked
+}

@@ -2745,6 +2745,25 @@ var (
 	ErrMigratedToChannel = status.Error(ErrNotReturnClient, "MIGRATED_TO_CHANNEL")
 )
 
+// pluma: the errors of the Music section (task 134, ADR 0077 §6). Telegram
+// has no such section: the names are this server's. Every one is a 400, never
+// a 500: tgnet sends a request that got a 500 again unless it asked to fail
+// (Android jni/tgnet/ConnectionsManager.cpp:1241-1257).
+var (
+	// ErrMusicUnavailable
+	// | 400 | MUSIC_UNAVAILABLE | The catalog cannot be reached now: the engine is down or overloaded. |
+	ErrMusicUnavailable = status.Error(ErrBadRequest, "MUSIC_UNAVAILABLE")
+	// ErrMusicTrackInvalid
+	// | 400 | MUSIC_TRACK_INVALID | No track has this id. |
+	ErrMusicTrackInvalid = status.Error(ErrBadRequest, "MUSIC_TRACK_INVALID")
+	// ErrMusicAlbumInvalid
+	// | 400 | MUSIC_ALBUM_INVALID | No album has this id. |
+	ErrMusicAlbumInvalid = status.Error(ErrBadRequest, "MUSIC_ALBUM_INVALID")
+	// ErrMusicArtistInvalid
+	// | 400 | MUSIC_ARTIST_INVALID | No artist has this id. |
+	ErrMusicArtistInvalid = status.Error(ErrBadRequest, "MUSIC_ARTIST_INVALID")
+)
+
 // NewErrRedirectToX
 // REDIRECT_TO_SERVER
 // ErrRedirectToServer = status.Error(ErrNotReturnClient, "REDIRECT_TO_SERVER")

@@ -80,6 +80,9 @@ func TestRPCTimeouts(t *testing.T) {
 				{"bff", []string{"MediaClient", "Timeout"}, "media"},
 				{"bff", []string{"DfsClient", "Timeout"}, "dfs"},
 				{"media", []string{"Dfs", "Timeout"}, "dfs"},
+				{"bff", []string{"MusicClient", "Timeout"}, "music"},
+				{"music", []string{"Dfs", "Timeout"}, "dfs"},
+				{"music", []string{"Media", "Timeout"}, "media"},
 			} {
 				if got, need := timeout(c.client, c.path...), server(c.server); got < need {
 					t.Errorf("%s %v = %d ms, below the %s server deadline %d ms", c.client, c.path, got, c.server, need)

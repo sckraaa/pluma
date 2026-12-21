@@ -114,6 +114,7 @@ BFFProxyClients:
     "/mtproto.RPCPreparedInlineMessages": "bff.bff"
     "/mtproto.RPCBotWidgets": "bff.bff"
     "/mtproto.RPCFeed": "bff.bff"
+    "/mtproto.RPCPlumaMusic": "bff.bff"
     "/mtproto.RPCClientModels": "bff.bff"
     #"/mtproto.RPCInternalBot": "bff.bff"
     "/mtproto.RPCContacts": "bff.bff"

@@ -1,0 +1,53 @@
+Name: service.music
+ListenOn: 127.0.0.1:20680
+Etcd:
+  Hosts:
+    - 127.0.0.1:2379
+  Key: service.music
+# An answer may wait for one call of the engine (Engine.Timeout) and a
+# little for covers (CoverWait).
+Timeout: 20000
+Log:
+  ServiceName: service.music
+  Mode: file
+  Path: ../logs/music
+  # debug is for troubleshooting; no level logs what users search or play.
+  Level: info
+#Prometheus:
+#  Host: 0.0.0.0
+#  Port: 20681
+#  Path: /metrics
+
+# The registry of the catalog (migrate-20261221-music.sql).
+Mysql:
+  DSN: "teamgram:${MYSQL_PASSWORD}@tcp(127.0.0.1:3306)/teamgram?charset=utf8mb4&parseTime=true"
+  Active: 8
+  Idle: 8
+  IdleTimeout: 4h
+
+# The music engine, published on this host only, and the
+# service's account in it, which the service creates on the engine's first
+# start (docs/ops/music.md).
+Engine:
+  URL: http://127.0.0.1:5274
+  User: pluma
+  Password: "${MUSIC_ENGINE_PASSWORD}"
+  # Calls at once for the whole service, and how many more may wait.
+  Slots: 4
+  Queue: 64
+  Timeout: 15s
+CoverWait: 2s
+
+# The covers are stored as photos of Pluma.
+Dfs:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: service.dfs
+  Timeout: 120000
+Media:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:2379
+    Key: service.media
+  Timeout: 120000

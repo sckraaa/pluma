@@ -74,6 +74,12 @@ func TestComposeServices(t *testing.T) {
 			t.Fatalf("%s: %v", f, err)
 		}
 		for name, svc := range overlay.Services {
+			if !strings.Contains(svc.Image, "${TEAMGRAM_IMAGE") {
+				// A container of another image beside the services (the
+				// music engine of docker-compose.music.yaml): no service
+				// of ours, none of these rules.
+				continue
+			}
 			if _, ok := compose.Services[name]; ok {
 				t.Errorf("%s: %s is a service of docker-compose.yaml already", f, name)
 			}
@@ -164,7 +170,9 @@ func TestComposeServices(t *testing.T) {
 		var got []string
 		for v := range s.Environment {
 			got = append(got, v)
-			if !needed[v] {
+			// POD_IP is go-zero's own, the address it registers in etcd
+			// (TestComposeServicesRegisteredAddress).
+			if !needed[v] && v != "POD_IP" {
 				t.Errorf("%s gets %s, which its config does not use", name, v)
 			}
 		}
@@ -298,8 +306,9 @@ func listenPort(t *testing.T, name string) string {
 
 // overlayComposeFiles add services of the services image to
 // docker-compose.yaml, each started only where its operator sets it up: the
-// releases of the client apps (task 054, docs/ops/releases.md).
-var overlayComposeFiles = []string{"docker-compose.releases.yaml"}
+// releases of the client apps (task 054, docs/ops/releases.md) and the
+// music service (task 134, docs/ops/music.md).
+var overlayComposeFiles = []string{"docker-compose.releases.yaml", "docker-compose.music.yaml"}
 
 // optionalVars are the variables a service may get empty: settings that are
 // off when empty, not secrets. Each of them is passed as ${NAME:-}.

@@ -1,0 +1,234 @@
+// Copyright 2026 The Pluma Authors
+//  All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package enginetest is an HTTP double of the music engine for tests: the
+// Subsonic calls the music service makes and the creation of its account,
+// with the answers of the real engine's form (the stand of 2026-12-21,
+// docs/ops/music.md), and the faults a test asks for: a slow call, a
+// failing one.
+package enginetest
+
+import (
+	"crypto/md5" //nolint:gosec // the Subsonic token is md5(password + salt) by the protocol
+	"encoding/hex"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+)
+
+// Fault is what a method answers instead of its answer.
+type Fault int
+
+const (
+	// FaultNone answers.
+	FaultNone Fault = iota
+	// FaultHTTP answers HTTP 500.
+	FaultHTTP
+	// FaultSubsonic answers a Subsonic error 0 ("a generic error").
+	FaultSubsonic
+)
+
+// Engine is the double. Its fields may be set before the first call and,
+// under Lock, later.
+type Engine struct {
+	sync.Mutex
+	Server *httptest.Server
+
+	// User and Password are the account, once created (Bootstrap) or
+	// given.
+	User, Password string
+	// Albums, Artists by the engine's id; TopSongs by the artist's name;
+	// Covers by the cover id, Placeholder for any other.
+	Albums      map[string]*engine.Album
+	Artists     map[string]*engine.Artist
+	TopSongs    map[string][]engine.Song
+	Covers      map[string][]byte
+	Placeholder []byte
+
+	// Delay holds the answers of a method (getAlbum…) that long; Faults
+	// make a method fail.
+	Delay  map[string]time.Duration
+	Faults map[string]Fault
+
+	// Calls counts the calls of each method, Clients and Agents record
+	// the client names and the User-Agents seen, MaxInflight the most
+	// calls at once.
+	Calls       map[string]int
+	Clients     map[string]bool
+	Agents      map[string]bool
+	Bootstraps  int
+	inflight    int
+	MaxInflight int
+}
+
+// New starts a double without an account.
+func New() *Engine {
+	e := &Engine{
+		Albums:      map[string]*engine.Album{},
+		Artists:     map[string]*engine.Artist{},
+		TopSongs:    map[string][]engine.Song{},
+		Covers:      map[string][]byte{},
+		Placeholder: []byte("placeholder picture"),
+		Delay:       map[string]time.Duration{},
+		Faults:      map[string]Fault{},
+		Calls:       map[string]int{},
+		Clients:     map[string]bool{},
+		Agents:      map[string]bool{},
+	}
+	e.Server = httptest.NewServer(http.HandlerFunc(e.serve))
+	return e
+}
+
+// Close stops the double.
+func (e *Engine) Close() { e.Server.Close() }
+
+// CallsOf returns how many calls method had.
+func (e *Engine) CallsOf(method string) int {
+	e.Lock()
+	defer e.Unlock()
+	return e.Calls[method]
+}
+
+func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
+	e.Lock()
+	e.Agents[r.UserAgent()] = true
+	if r.URL.Path == "/api/admin/accounts/bootstrap" {
+		e.bootstrap(w, r)
+		e.Unlock()
+		return
+	}
+	method, ok := strings.CutPrefix(r.URL.Path, "/rest/")
+	method = strings.TrimSuffix(method, ".view")
+	if !ok {
+		e.Unlock()
+		http.NotFound(w, r)
+		return
+	}
+	q := r.URL.Query()
+	e.Calls[method]++
+	e.Clients[q.Get("c")] = true
+	e.inflight++
+	e.MaxInflight = max(e.MaxInflight, e.inflight)
+	delay, fault := e.Delay[method], e.Faults[method]
+	e.Unlock()
+	defer func() {
+		e.Lock()
+		e.inflight--
+		e.Unlock()
+	}()
+	if delay > 0 {
+		select {
+		case <-time.After(delay):
+		case <-r.Context().Done():
+			return
+		}
+	}
+	switch fault {
+	case FaultHTTP:
+		http.Error(w, "engine failure", http.StatusInternalServerError)
+		return
+	case FaultSubsonic:
+		failed(w, 0, "A generic error.")
+		return
+	}
+	e.Lock()
+	defer e.Unlock()
+	if !e.authorized(q.Get("u"), q.Get("t"), q.Get("s")) || q.Get("f") != "json" || q.Get("v") == "" || q.Get("c") == "" {
+		failed(w, 40, "Wrong username or password")
+		return
+	}
+	switch method {
+	case "ping":
+		ok200(w, nil)
+	case "getAlbum":
+		if a, found := e.Albums[q.Get("id")]; found {
+			ok200(w, map[string]any{"album": a})
+		} else {
+			failed(w, 70, "Album not found")
+		}
+	case "getArtist":
+		if a, found := e.Artists[q.Get("id")]; found {
+			ok200(w, map[string]any{"artist": a})
+		} else {
+			failed(w, 70, "Artist not found")
+		}
+	case "getTopSongs":
+		ok200(w, map[string]any{"topSongs": map[string]any{"song": e.TopSongs[q.Get("artist")]}})
+	case "getCoverArt":
+		img, found := e.Covers[q.Get("id")]
+		if !found {
+			img = e.Placeholder
+		}
+		w.Header().Set("Content-Type", "image/jpeg")
+		_, _ = w.Write(img)
+	default:
+		failed(w, 0, "Unknown method")
+	}
+}
+
+// bootstrap creates the first account, as the engine does while it has
+// none (its controllers/admin/accounts.rs).
+func (e *Engine) bootstrap(w http.ResponseWriter, r *http.Request) {
+	e.Bootstraps++
+	if r.Method != http.MethodPost || r.Header.Get("X-Octo-Admin") == "" {
+		http.Error(w, "forbidden", http.StatusForbidden)
+		return
+	}
+	if e.User != "" {
+		http.Error(w, "an owner exists", http.StatusConflict)
+		return
+	}
+	var body struct {
+		Username string `json:"username"`
+		Password string `json:"password"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.Username == "" || body.Password == "" {
+		http.Error(w, "bad body", http.StatusBadRequest)
+		return
+	}
+	e.User, e.Password = body.Username, body.Password
+	w.Header().Set("Content-Type", "application/json")
+	_, _ = w.Write([]byte(`{"ok":true}`))
+}
+
+func (e *Engine) authorized(u, t, s string) bool {
+	if e.User == "" || u != e.User || s == "" {
+		return false
+	}
+	sum := md5.Sum([]byte(e.Password + s)) //nolint:gosec // see the import
+	return t == hex.EncodeToString(sum[:])
+}
+
+func ok200(w http.ResponseWriter, fields map[string]any) {
+	resp := map[string]any{"status": "ok", "version": "1.16.1", "openSubsonic": true}
+	for k, v := range fields {
+		resp[k] = v
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	_ = json.NewEncoder(w).Encode(map[string]any{"subsonic-response": resp})
+}
+
+func failed(w http.ResponseWriter, code int, message string) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	_ = json.NewEncoder(w).Encode(map[string]any{"subsonic-response": map[string]any{
+		"status": "failed", "version": "1.16.1",
+		"error": map[string]any{"code": code, "message": message},
+	}})
+}
