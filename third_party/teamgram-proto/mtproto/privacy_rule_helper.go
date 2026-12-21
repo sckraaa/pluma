@@ -110,6 +110,11 @@ const (
 	STAR_GIFTS_AUTO_SAVE = 12
 	NO_PAID_MESSAGES     = 13
 	SAVED_MUSIC          = 14
+
+	// pluma: what the user listens to in the Music section
+	// (inputPrivacyKeyPlumaListening, task 140, ADR 0077 §9). Pluma's own
+	// keys are numbered from 100, away from the numbers of Telegram's.
+	PLUMA_LISTENING = 100
 )
 
 func FromInputPrivacyKeyType(k *InputPrivacyKey) int {
@@ -142,9 +147,10 @@ func FromInputPrivacyKeyType(k *InputPrivacyKey) int {
 		return NO_PAID_MESSAGES
 	case Predicate_inputPrivacyKeySavedMusic:
 		return SAVED_MUSIC
+	case Predicate_inputPrivacyKeyPlumaListening: // pluma: task 140
+		return PLUMA_LISTENING
 	}
-	// pluma: a key this server does not keep (inputPrivacyKeyPlumaListening
-	// and any other the codec decodes) is KEY_TYPE_INVALID, which the
+	// pluma: a key this server does not keep is KEY_TYPE_INVALID, which the
 	// handlers answer PRIVACY_KEY_INVALID (400), not a panic (a 500, which
 	// the clients send again).
 	return KEY_TYPE_INVALID
@@ -180,6 +186,8 @@ func ToPrivacyKey(keyType int) (key *PrivacyKey) {
 		key = MakeTLPrivacyKeyNoPaidMessages(nil).To_PrivacyKey()
 	case SAVED_MUSIC:
 		key = MakeTLPrivacyKeySavedMusic(nil).To_PrivacyKey()
+	case PLUMA_LISTENING: // pluma: task 140
+		key = MakeTLPrivacyKeyPlumaListening(nil).To_PrivacyKey()
 	default:
 		panic("type is invalid")
 	}
