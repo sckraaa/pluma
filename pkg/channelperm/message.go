@@ -38,6 +38,14 @@ func MessageActions(m *mtproto.Message) []Action {
 		out = append(out, SendPhotos)
 	case mtproto.Predicate_messageMediaDocument:
 		out = append(out, documentAction(media.GetDocument()))
+	case mtproto.Predicate_messageMediaPlumaTrack,
+		mtproto.Predicate_messageMediaPlumaAlbum,
+		mtproto.Predicate_messageMediaPlumaPlaylist:
+		// The Music section (task 139): music goes under send_audios
+		// ("If set, does not allow a user to send audios in a
+		// supergroup/chat", core.telegram.org/constructor/chatBannedRights),
+		// whether it is a file or an item of the section.
+		out = append(out, SendAudios)
 	case mtproto.Predicate_messageMediaPoll, mtproto.Predicate_messageMediaToDo:
 		// A checklist is posted under the right to post polls
 		// (tdesktop PeerData::canCreateTodoLists).

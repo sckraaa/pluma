@@ -52,3 +52,25 @@ func TestGetMediaTypeCalls(t *testing.T) {
 		}
 	}
 }
+
+// pluma: TestGetMediaTypeMusic: a track of the Music section is music, with a
+// link in its caption too; an album and a playlist are cards, not rows of a
+// list of music.
+func TestGetMediaTypeMusic(t *testing.T) {
+	link := []*MessageEntity{MakeTLMessageEntityUrl(&MessageEntity{Length: 5}).To_MessageEntity()}
+	for _, c := range []struct {
+		media    *MessageMedia
+		entities []*MessageEntity
+		want     int32
+	}{
+		{MakeTLMessageMediaPlumaTrack(&MessageMedia{}).To_MessageMedia(), nil, MEDIA_MUSIC},
+		{MakeTLMessageMediaPlumaTrack(&MessageMedia{}).To_MessageMedia(), link, MEDIA_MUSIC},
+		{MakeTLMessageMediaPlumaAlbum(&MessageMedia{}).To_MessageMedia(), nil, MEDIA_EMPTY},
+		{MakeTLMessageMediaPlumaPlaylist(&MessageMedia{}).To_MessageMedia(), nil, MEDIA_EMPTY},
+	} {
+		m := MakeTLMessage(&Message{Id: 1, Media: c.media, Entities: c.entities}).To_Message()
+		if got := GetMediaType(m); got != c.want {
+			t.Errorf("%s: media type %d, want %d", c.media.GetPredicateName(), got, c.want)
+		}
+	}
+}

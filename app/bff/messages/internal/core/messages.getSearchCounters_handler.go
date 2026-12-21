@@ -33,7 +33,7 @@ func (c *MessagesCore) MessagesGetSearchCounters(in *mtproto.TLMessagesGetSearch
 	}
 	for _, filter := range in.GetFilters() {
 		var n int32
-		if kind, ok := msgsearch.KindOf(filter); ok {
+		if kind, ok := c.searchKind(filter); ok {
 			var err error
 			if n, err = c.searchCount(in, peer, kind); err != nil {
 				c.Logger.Errorf("messages.getSearchCounters - error: %v", err)

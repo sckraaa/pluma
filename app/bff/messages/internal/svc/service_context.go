@@ -23,9 +23,11 @@ import (
 
 	"github.com/teamgram/marmota/pkg/net/rpcx"
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
+	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/bff/messages/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/messages/internal/dao"
 	"github.com/teamgram/teamgram-server/app/bff/messages/plugin"
+	authsession_client "github.com/teamgram/teamgram-server/app/service/authsession/client"
 	dfs_client "github.com/teamgram/teamgram-server/app/service/dfs/client"
 	"github.com/teamgram/teamgram-server/pkg/botgames"
 	"github.com/teamgram/teamgram-server/pkg/botstore"
@@ -33,7 +35,9 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/business"
 	"github.com/teamgram/teamgram-server/pkg/catalog/attached"
 	"github.com/teamgram/teamgram-server/pkg/catalog/stickerlists"
+	"github.com/teamgram/teamgram-server/pkg/layercompat"
 	"github.com/teamgram/teamgram-server/pkg/logincode"
+	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 	"github.com/teamgram/teamgram-server/pkg/outbox"
 	"github.com/teamgram/teamgram-server/pkg/sendas"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
@@ -58,6 +62,20 @@ type LoginDomains interface {
 // account has sent to a chat (logincode.Invalidator, task 098).
 type LoginCodes interface {
 	Invalidate(ctx context.Context, phone string, codes []string) (int, error)
+}
+
+// MusicCatalog is what a message takes from the music service (task 139):
+// the methods of mtproto.RPCPlumaMusic, with the caller's metadata.
+type MusicCatalog interface {
+	PlumaMusicGetTracks(ctx context.Context, in *mtproto.TLPlumaMusicGetTracks) (*mtproto.Vector_PlumaMusicTrack, error)
+	PlumaMusicGetAlbum(ctx context.Context, in *mtproto.TLPlumaMusicGetAlbum) (*mtproto.PlumaMusic_AlbumFull, error)
+	PlumaMusicGetPlaylist(ctx context.Context, in *mtproto.TLPlumaMusicGetPlaylist) (*mtproto.PlumaMusic_PlaylistFull, error)
+}
+
+// Clients reads the capabilities the client of a permanent key declared
+// (layercompat.Caps, task 139).
+type Clients interface {
+	Caps(ctx context.Context, permAuthKeyId int64) (layercompat.Caps, error)
 }
 
 type ServiceContext struct {
@@ -102,6 +120,15 @@ type ServiceContext struct {
 	// and inputMediaWidgetId names (task 106).
 	Widgets botwidgets.Store
 
+	// Music is the catalog messages take tracks, albums and playlists from
+	// (task 139).
+	Music MusicCatalog
+	// MusicCopies tells the files the server keeps of the tracks from the
+	// documents of the users (task 139); nil: the server keeps none.
+	MusicCopies musicmedia.Copies
+	// Clients tells what the client of a key reads (task 139).
+	Clients Clients
+
 	// Business checks what a connected bot of Telegram Business does for
 	// its account through its connection (task 105).
 	Business *business.Store
@@ -138,6 +165,8 @@ func NewServiceContext(c config.Config, plugin plugin.MessagesPlugin, stories pl
 		Games:        bots,
 		Widgets:      bots,
 		Business:     business.NewStore(db),
+		Music:        dao.NewMusic(rpcx.GetCachedRpcClient(c.MusicClient)),
+		Clients:      dao.NewClients(authsession_client.NewAuthsessionClient(rpcx.GetCachedRpcClient(c.AuthsessionClient))),
 		WebPages: webpage.NewService(db, webpage.RPCPhotos{
 			Dfs:   dfs_client.NewDfsClient(rpcx.GetCachedRpcClient(c.DfsClient)),
 			Media: d.MediaClient,

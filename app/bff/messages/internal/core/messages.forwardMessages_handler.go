@@ -32,6 +32,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/biz/message/message"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"github.com/teamgram/teamgram-server/pkg/botwidgets"
+	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 	"github.com/teamgram/teamgram-server/pkg/polls"
 	"github.com/teamgram/teamgram-server/pkg/videotimestamp"
 
@@ -285,6 +286,8 @@ func (c *MessagesCore) makeForwardMessages(
 		// A video shared from a moment starts there for the one it is
 		// forwarded to (video_timestamp; Android ShareAlert.java:2412-2416).
 		videotimestamp.Forward(m.GetMedia(), request.GetVideoTimestamp())
+		// So does a track of the Music section (task 139).
+		musicmedia.Forward(m.GetMedia(), request.GetVideoTimestamp())
 		// TODO(@benqi): rid is 0
 
 		if m.GetGroupedId() != nil {
@@ -462,14 +465,14 @@ func (c *MessagesCore) senderName(userId int64) (string, error) {
 	return strings.TrimSpace(u.FirstName() + " " + u.LastName()), nil
 }
 
-// hasCaption tells whether the text of m is the caption of its photo or
-// file, which drop_media_captions strips.
+// hasCaption tells whether the text of m is the caption of its photo, file
+// or item of the Music section, which drop_media_captions strips.
 func hasCaption(m *mtproto.Message) bool {
 	switch m.GetMedia().GetPredicateName() {
 	case mtproto.Predicate_messageMediaPhoto, mtproto.Predicate_messageMediaDocument:
 		return true
 	}
-	return false
+	return musicmedia.Is(m.GetMedia())
 }
 
 // channelForwardSource loads the messages ids of a channel the account

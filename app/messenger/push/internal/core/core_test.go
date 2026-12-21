@@ -19,12 +19,15 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"sort"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/pkg/layercompat"
+	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 	"github.com/teamgram/teamgram-server/pkg/pushcrypt"
 	"github.com/teamgram/teamgram-server/pkg/pushdevices"
 	"github.com/teamgram/teamgram-server/pkg/pushprovider"
@@ -50,6 +53,17 @@ func (f fakeOnline) OnlineAuthorizations(context.Context, int64) (map[int64]bool
 type fakeAuths struct {
 	owners map[int64]int64
 	active map[int64]time.Time
+	caps   map[int64]layercompat.Caps
+	err    error // of Caps
+	asked  int   // how many times Caps was
+	mu     sync.Mutex
+}
+
+func (f *fakeAuths) Caps(_ context.Context, k int64) (layercompat.Caps, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.asked++
+	return f.caps[k], f.err
 }
 
 func (f *fakeAuths) UserOf(_ context.Context, k int64) (int64, error) { return f.owners[k], nil }
@@ -489,5 +503,38 @@ func TestChannelMemberDeadline(t *testing.T) {
 	e.take(t)
 	if left := e.pushes.left; left < EventDeadline-e.channels.delay/2 {
 		t.Errorf("the member's pushes had %v of %v", left, EventDeadline)
+	}
+}
+
+// Each device is notified of a track as its own client shows the message:
+// the track where the client reads the Music section, a message without text
+// where it does not or it cannot be told. Other messages ask about no client.
+func TestTrackByClient(t *testing.T) {
+	e := newEnv(t)
+	ctx := context.Background()
+	track := newMessage(5, mtproto.MakePeerUser(anna), "")
+	track.Updates[0].Message_MESSAGE.Media = musicmedia.Track(&mtproto.PlumaMusicTrack{Title: "Song", Performer: "Band"}, nil)
+
+	e.auths.caps = map[int64]layercompat.Caps{keyFCM: {Music: 1}}
+	e.core.Handle(ctx, &Event{UserId: me, Updates: track})
+	got := e.take(t)
+	if a := got["fcm-token"]; a["loc_key"] != "MESSAGE_TEXT" || a["loc_args"].([]any)[1] != "🎵 Band — Song" {
+		t.Errorf("a client with the section: %v", a)
+	}
+	if _, body := iosAlert(got["apns-token"]); body != "Сообщение" {
+		t.Errorf("a client without the section: %q", body)
+	}
+
+	e.auths.err = errors.New("authsession is down")
+	e.auths.caps = nil
+	e.core.Handle(ctx, &Event{UserId: me, Updates: track})
+	if a := e.take(t)["fcm-token"]; a["loc_key"] != "MESSAGE_NOTEXT" {
+		t.Errorf("the client is not known: %v", a)
+	}
+
+	e.auths.asked = 0
+	e.core.Handle(ctx, &Event{UserId: me, Updates: newMessage(6, mtproto.MakePeerUser(anna), "привет")})
+	if e.take(t); e.auths.asked != 0 {
+		t.Errorf("a text asked about the clients %d times", e.auths.asked)
 	}
 }

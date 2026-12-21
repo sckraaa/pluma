@@ -26,6 +26,8 @@ import (
 	"unicode/utf8"
 
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/pkg/langpack"
+	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 )
 
 // Kind is what a notification is about.
@@ -74,6 +76,14 @@ const (
 	ContentContact Content = "CONTACT"
 	ContentPoll    Content = "POLL"
 	ContentQuiz    Content = "QUIZ"
+
+	// The Music section (task 139). None is a loc_key: Android logs a key it
+	// does not know and shows nothing (PushListenerController.java:1434-1439),
+	// so a track goes to it as a text, which every build shows, in the
+	// language of the device (musicText).
+	ContentTrack    Content = "PLUMA_TRACK"
+	ContentAlbum    Content = "PLUMA_ALBUM"
+	ContentPlaylist Content = "PLUMA_PLAYLIST"
 )
 
 // Action of a basic group, the loc_key after "CHAT_".
@@ -116,6 +126,9 @@ type Notification struct {
 	// Text is the message text, sticker emoji, contact name or poll
 	// question; for KindPinned, of the pinned message.
 	Text string
+	// Caption is the text of a message of the Music section, whose Text is
+	// the name of the track, the album or the playlist.
+	Caption string
 	// Album or Forwarded: Count messages in one notification.
 	Album     bool
 	Forwarded bool
@@ -161,7 +174,69 @@ func (n *Notification) NeedsPinned() bool { return n.Kind == KindPinned && n.Pin
 
 // SetPinned sets the content of the pinned message m.
 func (n *Notification) SetPinned(m *mtproto.Message) {
+	n.setContent(m)
+}
+
+// setContent sets what the message m carries.
+func (n *Notification) setContent(m *mtproto.Message) {
 	n.Content, n.Text = content(m)
+	if n.Music() {
+		n.Caption = truncate(m.GetMessage())
+	}
+}
+
+// Music tells whether n shows an item of the Music section.
+func (n *Notification) Music() bool {
+	return n.Content == ContentTrack || n.Content == ContentAlbum || n.Content == ContentPlaylist
+}
+
+// WithoutMusic is n for a device whose client does not read the messages of
+// the Music section: it shows messageMediaUnsupported in the chat, and its
+// notification is the one of such a message.
+func (n *Notification) WithoutMusic() *Notification {
+	if !n.Music() {
+		return n
+	}
+	out := *n
+	out.Content, out.Text = plainContent(n.Caption)
+	out.Caption = ""
+	return &out
+}
+
+// inWords is n with an item of the Music section as a text in lang.
+func (n *Notification) inWords(lang string) *Notification {
+	if !n.Music() {
+		return n
+	}
+	out := *n
+	out.Content, out.Text = ContentText, truncate(musicText(n, lang))
+	return &out
+}
+
+// musicText is the line of an item of the Music section in lang: its kind
+// and name, then the caption, as the captions of photos follow their label.
+func musicText(n *Notification, lang string) string {
+	var line string
+	switch n.Content {
+	case ContentTrack:
+		line = langpack.MusicPushTrack(n.Text, lang)
+	case ContentAlbum:
+		line = langpack.MusicPushAlbum(n.Text, lang)
+	case ContentPlaylist:
+		line = langpack.MusicPushPlaylist(n.Text, lang)
+	}
+	if n.Caption != "" {
+		line += ", " + n.Caption
+	}
+	return line
+}
+
+// plainContent is a message that is its text alone.
+func plainContent(text string) (Content, string) {
+	if text == "" {
+		return ContentNoText, ""
+	}
+	return ContentText, text
 }
 
 // EncryptedFromUpdates returns the notification that a secret chat update
@@ -418,7 +493,7 @@ func fromMessage(userId int64, m *mtproto.Message, names, titles map[int64]strin
 		}
 		return n
 	}
-	n.Content, n.Text = content(m)
+	n.setContent(m)
 	switch {
 	case m.GetGroupedId() != nil && m.GetGroupedId().GetValue() != 0:
 		n.Album, n.Count, n.groupedId = true, 1, m.GetGroupedId().GetValue()
@@ -487,10 +562,13 @@ func content(m *mtproto.Message) (Content, string) {
 	media := m.GetMedia()
 	switch media.GetPredicateName() {
 	case "", mtproto.Predicate_messageMediaEmpty, mtproto.Predicate_messageMediaWebPage, mtproto.Predicate_messageMediaUnsupported:
-		if text == "" {
-			return ContentNoText, ""
-		}
-		return ContentText, text
+		return plainContent(text)
+	case mtproto.Predicate_messageMediaPlumaTrack:
+		return ContentTrack, truncate(musicmedia.Name(media))
+	case mtproto.Predicate_messageMediaPlumaAlbum:
+		return ContentAlbum, truncate(musicmedia.Name(media))
+	case mtproto.Predicate_messageMediaPlumaPlaylist:
+		return ContentPlaylist, truncate(musicmedia.Name(media))
 	case mtproto.Predicate_messageMediaPhoto:
 		return ContentPhoto, text
 	case mtproto.Predicate_messageMediaDocument:
@@ -513,10 +591,7 @@ func content(m *mtproto.Message) (Content, string) {
 	case mtproto.Predicate_messageMediaDice:
 		return ContentText, media.GetEmoticon()
 	}
-	if text != "" {
-		return ContentText, text
-	}
-	return ContentNoText, ""
+	return plainContent(text)
 }
 
 func documentContent(media *mtproto.MessageMedia) Content {

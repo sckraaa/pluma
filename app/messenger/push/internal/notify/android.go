@@ -32,7 +32,9 @@ type androidPayload struct {
 
 // Android returns the payload of n for Android (to be encrypted). hideText
 // leaves the text out (show_previews off): MESSAGE_NOTEXT and the like.
-func Android(n *Notification, hideText bool) ([]byte, error) {
+// lang is the language of the device, for the texts that have no loc_key.
+func Android(n *Notification, lang string, hideText bool) ([]byte, error) {
+	n = n.inWords(lang)
 	key, args := LocKey(n, hideText)
 	if args == nil {
 		args = []string{}

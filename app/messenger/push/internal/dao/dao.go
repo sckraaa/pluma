@@ -33,6 +33,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	status_client "github.com/teamgram/teamgram-server/app/service/status/client"
 	"github.com/teamgram/teamgram-server/app/service/status/status"
+	"github.com/teamgram/teamgram-server/pkg/layercompat"
 
 	"google.golang.org/protobuf/proto"
 )
@@ -86,6 +87,16 @@ func (a *Authorizations) LastActive(ctx context.Context, authKeyId int64) (time.
 		return time.Time{}, err
 	}
 	return time.Unix(int64(r.GetDateActive()), 0), nil
+}
+
+// Caps reads the params of the last initConnection of the key, which the
+// session keeps in authsession (sess.MainAuthWrapper).
+func (a *Authorizations) Caps(ctx context.Context, authKeyId int64) (layercompat.Caps, error) {
+	r, err := a.Client.AuthsessionGetAuthStateData(ctx, &authsession.TLAuthsessionGetAuthStateData{AuthKeyId: authKeyId})
+	if err != nil {
+		return layercompat.NoCaps, err
+	}
+	return layercompat.CapsFromParams(r.GetClient().GetParams()), nil
 }
 
 // Settings reads the notification settings of the user service.

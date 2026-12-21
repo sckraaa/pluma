@@ -47,7 +47,7 @@ func (c *MessagesCore) MessagesSearch(in *mtproto.TLMessagesSearch) (*mtproto.Me
 		return c.searchChannel(in, peer.PeerId, limit)
 	}
 
-	kind, ok := msgsearch.KindOf(in.Filter)
+	kind, ok := c.searchKind(in.Filter)
 	if !ok {
 		err := mtproto.ErrInputFilterInvalid
 		c.Logger.Errorf("messages.search - error: %v", err)

@@ -15,7 +15,10 @@ import (
 
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 	"github.com/teamgram/teamgram-server/pkg/testinfra"
+
+	"github.com/zeromicro/go-zero/core/jsonx"
 )
 
 var itDB *testinfra.MySQL
@@ -428,5 +431,63 @@ func TestPostsQuota(t *testing.T) {
 	tomorrow := now.Add(24 * time.Hour)
 	if st, err = TakePostsSlot(ctx, f.db, f.user, "new day", tomorrow); err != nil || st.GetRemains() != PostsDaily-1 {
 		t.Fatalf("a new day: %v %v", st, err)
+	}
+}
+
+// stored is media as msg keeps it with a message.
+func stored(t *testing.T, media *mtproto.MessageMedia) string {
+	t.Helper()
+	data, err := jsonx.MarshalToString(media)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return data
+}
+
+// What was sent from the Music section (task 139): a track is among the
+// music of the chat, but not for a client that does not read it; a track, an
+// album and a playlist are found by their titles and performers in a search
+// of text, with the caption or without one.
+func TestSearchMusicSection(t *testing.T) {
+	f := newBoxFixture(t)
+	file := f.add(rowOpts{kind: mtproto.MEDIA_MUSIC, media: doc("a.mp3", `,{"title":{"value":"Звезда"},"performer":{"value":"Кино"}}`)})
+	track := f.add(rowOpts{kind: mtproto.MEDIA_MUSIC, text: "послушай", media: stored(t, musicmedia.Track(mtproto.MakeTLPlumaMusicTrack(
+		&mtproto.PlumaMusicTrack{Id: 11, Title: `Группа "крови"`, Performer: "Кино", Duration: 285}).To_PlumaMusicTrack(), nil))})
+	album := f.add(rowOpts{media: stored(t, musicmedia.Album(mtproto.MakeTLPlumaMusicAlbum(
+		&mtproto.PlumaMusicAlbum{Id: 21, Title: "Ночь", Performer: "Кино"}).To_PlumaMusicAlbum()))})
+	playlist := f.add(rowOpts{media: stored(t, musicmedia.Playlist(mtproto.MakeTLPlumaMusicPlaylist(
+		&mtproto.PlumaMusicPlaylist{Id: 5, Title: "В дорогу"}).To_PlumaMusicPlaylist()))})
+	text := f.add(rowOpts{text: "идём в кино"})
+	photo := f.add(rowOpts{kind: mtproto.MEDIA_PHOTOS_ONLY, media: `{"predicate_name":"messageMediaPhoto"}`})
+
+	for name, c := range map[string]struct {
+		kind int32
+		q    string
+		want []int32
+	}{
+		"music":                    {mtproto.MEDIA_MUSIC, "", []int32{track, file}},
+		"music by performer":       {mtproto.MEDIA_MUSIC, "кино", []int32{track, file}},
+		"music by title":           {mtproto.MEDIA_MUSIC, "крови группа", []int32{track}},
+		"music by caption":         {mtproto.MEDIA_MUSIC, "послушай", []int32{track}},
+		"files":                    {KindMusicFiles, "", []int32{file}},
+		"files by performer":       {KindMusicFiles, "кино", []int32{file}},
+		"files by a track's title": {KindMusicFiles, "крови", nil},
+		"text by performer":        {KindEmpty, "кино", []int32{text, album, track}},
+		"text by title":            {KindEmpty, "крови", []int32{track}},
+		"text by album":            {KindEmpty, "кино ночь", []int32{album}},
+		"text by playlist":         {KindEmpty, "дорогу", []int32{playlist}},
+		"text by caption and name": {KindEmpty, "послушай кино", []int32{track}},
+	} {
+		q := f.query()
+		q.Kind, q.Q = c.kind, c.q
+		if got := f.ids(q); !slices.Equal(got, c.want) {
+			t.Errorf("%s: %v, want %v", name, got, c.want)
+		}
+	}
+
+	q := f.query()
+	Columns{}.WithoutSectionTracks(&q.Extra)
+	if got, want := f.ids(q), []int32{photo, text, playlist, album, file}; !slices.Equal(got, want) {
+		t.Errorf("without the section's tracks: %v, want %v", got, want)
 	}
 }

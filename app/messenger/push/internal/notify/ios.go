@@ -117,6 +117,7 @@ func IOS(n *Notification, lang string, hide Hide) (*IOSPush, error) {
 		return &IOSPush{Payload: payload, Alert: true, ThreadId: threadId(n), Placeholder: t.newMessage}, nil
 	}
 
+	n = n.inWords(lang)
 	title, body := iosText(n, t, hide)
 	aps := iosAps{
 		Alert:    &iosAlert{Title: title, Body: body},

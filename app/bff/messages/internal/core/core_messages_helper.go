@@ -200,6 +200,12 @@ func (c *MessagesCore) makeMediaByInputMedia(media *mtproto.InputMedia) (message
 			Id: id.GetId(),
 		})
 
+		// pluma: a file the server keeps of a track goes as the track (task
+		// 139).
+		if messageMedia, err = c.trackOfCopy(document3, media.GetVideoTimestamp()); err != nil || messageMedia != nil {
+			return
+		}
+
 		// messageMediaDocument#7c4414d3 flags:# document:flags.0?Document caption:flags.1?string ttl_seconds:flags.2?int = MessageMedia;
 		messageMedia = mtproto.MakeTLMessageMediaDocument(&mtproto.MessageMedia{
 			Spoiler:  media.To_InputMediaDocument().GetSpoiler(),
@@ -339,6 +345,11 @@ func (c *MessagesCore) makeMediaByInputMedia(media *mtproto.InputMedia) (message
 		if err = polls.CheckTodo(media.GetTodo()); err == nil {
 			messageMedia = polls.TodoMedia(media.GetTodo(), nil)
 		}
+	case mtproto.Predicate_inputMediaPlumaTrack,
+		mtproto.Predicate_inputMediaPlumaAlbum,
+		mtproto.Predicate_inputMediaPlumaPlaylist:
+		// pluma: the Music section (task 139).
+		messageMedia, err = c.makeMusicMedia(media)
 	default:
 		err = mtproto.ErrMediaInvalid
 	}

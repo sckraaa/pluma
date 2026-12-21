@@ -30,6 +30,9 @@ const (
 	KindPoll        = int32(102)
 	KindMyMentions  = int32(103)
 	KindMissedCalls = int32(104)
+	// KindMusicFiles is inputMessagesFilterMusic of a session that does not
+	// read the Music section's messages (task 139): the audio files alone.
+	KindMusicFiles = int32(105)
 )
 
 // KindOf is the kind the filter asks for; ok is false for a filter no kind
@@ -138,6 +141,9 @@ func (c Columns) Kind(w *Where, kind int32) {
 		c.mediaIn(w, mtproto.Predicate_messageMediaContact)
 	case KindPoll:
 		c.mediaIn(w, mtproto.Predicate_messageMediaPoll)
+	case KindMusicFiles:
+		w.And(c.col("message_filter_type")+" = ?", mtproto.MEDIA_MUSIC)
+		c.mediaIn(w, mtproto.Predicate_messageMediaDocument)
 	default:
 		w.And(c.col("message_filter_type")+" = ?", kind)
 	}
@@ -151,6 +157,14 @@ func (c Columns) audio(w *Where, flag string) {
 	w.And("JSON_CONTAINS(JSON_EXTRACT("+c.col("message_data")+", '$.media.document.attributes'), ?)", `{"`+flag+`":true}`)
 }
 
+// WithoutSectionTracks leaves the tracks of the Music section out of w, a
+// search over several kinds of media by a session that does not read them
+// (task 139). The section's albums and playlists have no kind of their own.
+func (c Columns) WithoutSectionTracks(w *Where) {
+	w.And("NOT ("+c.col("message_filter_type")+" = ? AND JSON_UNQUOTE(JSON_EXTRACT("+c.col("message_data")+", '$.media.predicate_name')) = ?)",
+		mtproto.MEDIA_MUSIC, mtproto.Predicate_messageMediaPlumaTrack)
+}
+
 func (c Columns) mediaIn(w *Where, predicates ...string) {
 	args := make([]any, len(predicates))
 	for i, p := range predicates {
@@ -160,23 +174,51 @@ func (c Columns) mediaIn(w *Where, predicates ...string) {
 		strings.Repeat(", ?", len(predicates)-1)+")", args...)
 }
 
-// Text narrows w to the messages that match q (Patterns). For the kinds
-// of the file lists a file's name and the title and performer of a track
-// are searched with the caption: those lists search by name (Android
+// fileNames are a file's name and the title and performer of an audio file.
+var fileNames = []string{
+	"$.media.document.attributes[*].file_name",
+	"$.media.document.attributes[*].title.value",
+	"$.media.document.attributes[*].performer.value",
+}
+
+// sectionNames are the titles and performers in the snapshots of the Music
+// section (pkg/musicmedia).
+var sectionNames = []string{
+	"$.media.track.title", "$.media.track.performer",
+	"$.media.album.title", "$.media.album.performer",
+	"$.media.playlist.title",
+}
+
+// namesOf are the names searched along with the text of the messages of
+// kind. The lists of files and of music search by name (Android
 // SharedMediaLayout, iOS AttachmentFileController with
-// messages.searchSentMedia).
+// messages.searchSentMedia). A search of text finds what was sent from the
+// Music section by its title and performer: such a message often has no
+// text at all (ADR 0077 §7).
+func namesOf(kind int32) []string {
+	switch kind {
+	case KindEmpty:
+		return sectionNames
+	case mtproto.MEDIA_FILE, KindMusicFiles:
+		return fileNames
+	case mtproto.MEDIA_MUSIC:
+		return append(append([]string{}, fileNames...), sectionNames...)
+	}
+	return nil
+}
+
+// Text narrows w to the messages that match q (Patterns), in their text or
+// caption and in the names of their media (namesOf).
 func (c Columns) Text(w *Where, kind int32, q string) {
 	patterns := Patterns(q)
 	if len(patterns) == 0 {
 		return
 	}
 	expr := c.col("message")
-	if kind == mtproto.MEDIA_FILE || kind == mtproto.MEDIA_MUSIC {
-		data := c.col("message_data")
-		expr = "CONCAT_WS(' ', " + c.col("message") +
-			", JSON_EXTRACT(" + data + ", '$.media.document.attributes[*].file_name')" +
-			", JSON_EXTRACT(" + data + ", '$.media.document.attributes[*].title.value')" +
-			", JSON_EXTRACT(" + data + ", '$.media.document.attributes[*].performer.value'))"
+	if names := namesOf(kind); len(names) > 0 {
+		// One JSON_EXTRACT of all the paths: an array of those there are,
+		// NULL, which CONCAT_WS skips, when there are none.
+		expr = "CONCAT_WS(' ', " + expr + ", JSON_EXTRACT(" + c.col("message_data") + ", '" + strings.Join(names, "', '") + "'))"
 	}
 	for _, p := range patterns {
 		w.And("REGEXP_LIKE("+expr+", ?, 'i')", p)

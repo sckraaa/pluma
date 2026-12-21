@@ -595,6 +595,9 @@ func (s *Server) Initialize() error {
 			// Only the HMAC key of the login codes (task 098).
 			LoginCode: logincode.Config{HmacKey: c.LoginCode.HmacKey},
 			KV:        c.KV,
+			// What messages carry of the Music section (task 139).
+			MusicClient:       c.MusicClient,
+			AuthsessionClient: c.AuthSessionClient,
 		}, nil, userStories)
 		mtproto.RegisterRPCMessagesServer(grpcServer, messagesService)
 		// pluma: task 062
