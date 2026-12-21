@@ -21,7 +21,6 @@ package core
 import (
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/biz/user/user"
-	"github.com/teamgram/teamgram-server/app/service/media/media"
 )
 
 // UsersGetSavedMusicByID
@@ -64,16 +63,14 @@ func (c *UserChannelProfilesCore) UsersGetSavedMusicByID(in *mtproto.TLUsersGetS
 		return empty, nil
 	}
 
-	dList, err := c.svcCtx.Dao.MediaClient.MediaGetDocumentList(c.ctx, &media.TLMediaGetDocumentList{
-		IdList: idList,
-	})
+	documents, err := c.savedMusicDocuments(idList)
 	if err != nil {
 		c.Logger.Errorf("users.getSavedMusicByID - error: %v", err)
 		return nil, err
 	}
 
 	return mtproto.MakeTLUsersSavedMusic(&mtproto.Users_SavedMusic{
-		Count:     int32(len(dList.GetDatas())),
-		Documents: dList.GetDatas(),
+		Count:     int32(len(documents)),
+		Documents: documents,
 	}).To_Users_SavedMusic(), nil
 }
