@@ -32,4 +32,13 @@ func TestForwardTopic(t *testing.T) {
 	if got := forwardTopicHeader(user, wrapperspb.Int32(9), nil); got != nil {
 		t.Errorf("a forward to a user: %v", got)
 	}
+	// 0 is no topic, as a client may send it.
+	zero := mtproto.MakeTLInputReplyToMessage(&mtproto.InputReplyTo{TopMsgId: wrapperspb.Int32(0)}).To_InputReplyTo()
+	if got := forwardTopicHeader(channel, wrapperspb.Int32(0), zero); got != nil {
+		t.Errorf("a forward with top_msg_id 0: %v", got)
+	}
+	topic := mtproto.MakeTLInputReplyToMessage(&mtproto.InputReplyTo{TopMsgId: wrapperspb.Int32(9)}).To_InputReplyTo()
+	if got := forwardTopicHeader(channel, wrapperspb.Int32(0), topic); got.GetReplyToTopId().GetValue() != 9 {
+		t.Errorf("a forward with top_msg_id 0 and the topic in reply_to: %v", got)
+	}
 }

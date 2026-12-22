@@ -36,10 +36,10 @@ func (c *MessagesCore) MessagesReadMentions(in *mtproto.TLMessagesReadMentions) 
 	switch peer.PeerType {
 	case mtproto.PEER_SELF, mtproto.PEER_USER, mtproto.PEER_CHAT:
 	case mtproto.PEER_CHANNEL:
-		if top := in.GetTopMsgId(); top != nil {
+		if top := in.GetTopMsgId().GetValue(); top != 0 {
 			// The mentions of a topic (task 060).
 			return c.svcCtx.Dao.Channel.ChannelReadTopicMentions(c.ctx, &channelpb.TLChannelReadTopicMentions{
-				SelfId: c.MD.UserId, PermAuthKeyId: c.MD.PermAuthKeyId, ChannelId: peer.PeerId, TopMsgId: top.GetValue(),
+				SelfId: c.MD.UserId, PermAuthKeyId: c.MD.PermAuthKeyId, ChannelId: peer.PeerId, TopMsgId: top,
 			})
 		}
 		// A channel's mentions, all at once (task 043, biz channel.readMentions).

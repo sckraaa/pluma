@@ -112,9 +112,47 @@ func TestSearch(t *testing.T) {
 		t.Errorf("a hashtag in a supergroup: %s", ids(r))
 	}
 
+	// Web names no topic with top_msg_id 0 (appMessagesManager.ts:15028,
+	// 15113).
+	for _, in := range []struct {
+		peer *mtproto.InputPeer
+		q    string
+		want int32
+	}{{peer, "#отпуск", tag}, {chPeer, "#отпуск", inGroup}} {
+		o, err := alice.c.Invoke(ctx, &mtproto.TLMessagesSearch{
+			Constructor: alice.c.Constructor(mtproto.Predicate_messages_search),
+			Peer:        in.peer, Q: in.q, Filter: emptyFilter(alice.c), TopMsgId: wrapperspb.Int32(0), Limit: 20,
+		})
+		if err != nil {
+			t.Fatalf("messages.search with top_msg_id 0: %v", err)
+		}
+		if r := messagesOf(t, o); ids(r) != fmt.Sprint([]int32{in.want}) {
+			t.Errorf("top_msg_id 0: %s want %d", ids(r), in.want)
+		}
+	}
+	for _, in := range []struct {
+		name string
+		req  mtproto.TLObject
+	}{
+		{"readMentions", &mtproto.TLMessagesReadMentions{Constructor: alice.c.Constructor(mtproto.Predicate_messages_readMentions), Peer: chPeer, TopMsgId: wrapperspb.Int32(0)}},
+		{"getUnreadMentions", &mtproto.TLMessagesGetUnreadMentions{Constructor: alice.c.Constructor(mtproto.Predicate_messages_getUnreadMentions), Peer: chPeer, TopMsgId: wrapperspb.Int32(0), Limit: 10}},
+		{"readReactions", &mtproto.TLMessagesReadReactions{Constructor: alice.c.Constructor(mtproto.Predicate_messages_readReactions), Peer: chPeer, TopMsgId: wrapperspb.Int32(0)}},
+		{"getUnreadReactions", &mtproto.TLMessagesGetUnreadReactions{Constructor: alice.c.Constructor(mtproto.Predicate_messages_getUnreadReactions), Peer: chPeer, TopMsgId: wrapperspb.Int32(0), Limit: 10}},
+		{"unpinAllMessages", &mtproto.TLMessagesUnpinAllMessages{Constructor: alice.c.Constructor(mtproto.Predicate_messages_unpinAllMessages), Peer: chPeer, TopMsgId: wrapperspb.Int32(0)}},
+		{"sendMessage", &mtproto.TLMessagesSendMessage{
+			Constructor: alice.c.Constructor(mtproto.Predicate_messages_sendMessage), Peer: chPeer, Message: "ответ", RandomId: randomID(),
+			ReplyTo: &mtproto.InputReplyTo{Constructor: alice.c.Constructor(mtproto.Predicate_inputReplyToMessage), ReplyToMsgId: inGroup, TopMsgId: wrapperspb.Int32(0)},
+		}},
+	} {
+		if _, err := alice.c.Invoke(ctx, in.req); err != nil {
+			t.Errorf("messages.%s with top_msg_id 0: %v", in.name, err)
+		}
+	}
+
 	raw, err := alice.c.InvokeRaw(ctx, &mtproto.TLMessagesGetSearchCounters{
 		Constructor: alice.c.Constructor(mtproto.Predicate_messages_getSearchCounters),
 		Peer:        chPeer,
+		TopMsgId:    wrapperspb.Int32(0),
 		Filters:     []*mtproto.MessagesFilter{emptyFilter(alice.c)},
 	})
 	if err != nil {

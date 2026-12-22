@@ -52,6 +52,9 @@ func TestDraftReplyToOlderLayers(t *testing.T) {
 	if r.GetReplyToMsgId() != 5 || r.GetTopMsgId().GetValue() != 9 {
 		t.Errorf("reply %v", r)
 	}
+	if r := draftReplyTo(&mtproto.TLMessagesSaveDraft{TopMsgId: mtproto.MakeFlagsInt32(0)}); r != nil {
+		t.Errorf("top_msg_id 0: %v", r)
+	}
 	if r := draftReplyTo(&mtproto.TLMessagesSaveDraft{}); r != nil {
 		t.Errorf("reply of a draft with none: %v", r)
 	}

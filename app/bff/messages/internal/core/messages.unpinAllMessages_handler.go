@@ -41,10 +41,10 @@ func (c *MessagesCore) MessagesUnpinAllMessages(in *mtproto.TLMessagesUnpinAllMe
 		return nil, err
 	}
 
-	if top := in.GetTopMsgId(); top != nil && peer.PeerType == mtproto.PEER_CHANNEL {
+	if top := in.GetTopMsgId().GetValue(); top != 0 && peer.PeerType == mtproto.PEER_CHANNEL {
 		// The messages of one topic (task 060).
 		return c.svcCtx.Dao.Channel.ChannelUnpinAllTopicMessages(c.ctx, &channelpb.TLChannelUnpinAllTopicMessages{
-			SelfId: c.MD.UserId, PermAuthKeyId: c.MD.PermAuthKeyId, ChannelId: peer.PeerId, TopMsgId: top.GetValue(),
+			SelfId: c.MD.UserId, PermAuthKeyId: c.MD.PermAuthKeyId, ChannelId: peer.PeerId, TopMsgId: top,
 		})
 	}
 

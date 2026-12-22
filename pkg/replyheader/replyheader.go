@@ -59,7 +59,7 @@ type Source interface {
 // forum, core.telegram.org/api/forum) to biz, which resolves it (task 060);
 // it means nothing in the other chats.
 func WithTopic(h *mtproto.MessageReplyHeader, peer *mtproto.PeerUtil, replyTo *mtproto.InputReplyTo) *mtproto.MessageReplyHeader {
-	if h != nil && peer.PeerType == mtproto.PEER_CHANNEL && replyTo.GetTopMsgId() != nil {
+	if h != nil && peer.PeerType == mtproto.PEER_CHANNEL && replyTo.GetTopMsgId().GetValue() != 0 {
 		h.ReplyToTopId = replyTo.GetTopMsgId()
 	}
 	return h
