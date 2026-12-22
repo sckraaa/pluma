@@ -47,6 +47,9 @@ type connContext struct {
 	// keyQuery: the auth key of this connection is being read from
 	// authsession (queryAuthKey).
 	keyQuery *pendingKeyQuery
+	// sends are the messages of this connection on their way to session, in
+	// the order they came.
+	sends *sendQueue
 
 	// edge: the connection came to the Edge entry (task 109): its address
 	// is in the upgrade request (edgeUpgrade) and it is pinged.
@@ -77,6 +80,7 @@ func newConnContext() *connContext {
 	return &connContext{
 		codec:    nil,
 		clientIp: "",
+		sends:    new(sendQueue),
 	}
 }
 
