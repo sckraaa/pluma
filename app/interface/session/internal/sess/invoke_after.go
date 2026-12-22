@@ -27,9 +27,11 @@ const (
 	invokeAfterUnseenWait = 500 * time.Millisecond
 )
 
-// The requests one session may have waiting, and their size.
+// The requests one session may have waiting, and their size. When the first of
+// a chain fails, all those behind it are answered at once, before anything is
+// sent: their answers must fit in the outgoing queue, which drops the oldest.
 const (
-	maxInvokeAfterWaiting = 1000
+	maxInvokeAfterWaiting = maxOutgoingQueueSize * 3 / 4
 	maxInvokeAfterBytes   = 4 << 20
 )
 

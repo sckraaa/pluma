@@ -501,6 +501,26 @@ func TestInvokeAfterLimits(t *testing.T) {
 	h.wantError(big, waitTimeout)
 }
 
+// A failure ends the longest chain there may be, and every request of it is
+// answered: the answers wait in the outgoing queue, which drops the oldest.
+func TestInvokeAfterLongChainFails(t *testing.T) {
+	h := newAfterHarness(t)
+	h.w.rpcLimiter = nil // the requests of the test are over it
+	first := h.msg(sendText("first"))
+	h.take(first)
+	chain := []testMsg{first}
+	for range maxInvokeAfterWaiting {
+		m := h.msg(after(t, chain[len(chain)-1].id, sendText("next")))
+		h.take(m)
+		chain = append(chain, m)
+	}
+	h.answer(first, refused())
+	h.wantError(first, "400 PEER_ID_INVALID")
+	for _, m := range chain[1:] {
+		h.wantError(m, waitFailed)
+	}
+}
+
 func TestEncodedOutcome(t *testing.T) {
 	for _, tc := range []struct {
 		result mtproto.TLObject
