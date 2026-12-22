@@ -102,9 +102,15 @@ backup_now() {
 	else
 		log "no $SECRETS_DIR: server keys skipped"
 	fi
-	backup_music
 	metric backup_last_success_timestamp_seconds "$(date +%s)"
 	metric backup_last_duration_seconds "$(($(date +%s) - start))"
+	# After the messenger's: what fails here fails neither its backup nor the
+	# weekly check of it.
+	if backup_music; then
+		metric backup_music_last_success_timestamp_seconds "$(date +%s)"
+	else
+		log "the data of the music engine was not backed up"
+	fi
 	log "done in $(($(date +%s) - start))s"
 }
 

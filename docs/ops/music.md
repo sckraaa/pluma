@@ -89,7 +89,7 @@
 12. `docker inspect -f '{{.HostConfig.CgroupParent}}' pluma-music-engine-1` — `music.slice`; `systemctl status music.slice` — `max: 2.5G`.
 13. Через две минуты Prometheus: `music_canary_ok` = 1, `music_backend_up` = 1 для `engine` и `clips`, `pluma_music_volume_mounted` = 1, `pluma_music_rules_up` = 1.
 14. Клиент с разделом «Музыка»: поиск, трек, клип (`docs/project/TESTING-BACKLOG.md`).
-15. На следующее утро: `docker compose -f docker-compose-env.yaml run --rm backup snapshots` показывает снимок `music`.
+15. На следующее утро: `docker compose -f docker-compose-env.yaml -f docker-compose.public-ip.yaml run --rm backup snapshots` показывает снимок `music`.
 
 С шага 8 `docker-compose.music.yaml` входит в **каждую** команду сервисов, которая может пересоздать `dfs` или `bff`: он подключает к dfs каталог музыки (только чтение). Команда без него пересоздаст dfs без каталога, и `upload.getFile` треков начнёт отвечать `FILE_REFERENCE_EXPIRED`; остальные файлы это не затрагивает.
 
@@ -109,8 +109,8 @@
 1. **Только клипы:** `MUSIC_CLIPS_URL=off` в `.env`, `$C2 up -d music`. У треков пропадает признак клипа.
 2. **Убрать раздел у всех клиентов:** `MUSIC_ENABLED=off` в `.env`, `$C2 up -d --no-build bff`. Клиенты перестают показывать раздел, новые треки в чаты не отправляются, серверная часть остаётся.
 3. **Остановить музыку:** `$C2 stop music music-engine music-ytdlp music-clips`. Методы отвечают `MUSIC_UNAVAILABLE`, пузыри треков в чатах рисуются, мессенджер не затронут. Сработает `MusicServiceGone` — поставить Silence на сутки. Обратно — `$C2 up -d`.
-4. **Вернуть прежнюю версию сервисов:** `pluma-deploy.sh` с прежним коммитом. Миграции не откатываются: они только добавляют таблицы и колонки, прежние версии их не замечают.
-5. **Убрать совсем:** закомментировать в `.env` `MUSIC_ENGINE_PASSWORD`, выкатить (скрипт уберёт наложение, dfs пересоздастся без каталога), `docker rm -f` четырёх контейнеров, `pluma-music-host uninstall`. Файл тома остаётся; освободить 40 ГиБ — `rm /var/lib/pluma-music/volume.img`. Данные движка перед этим: `backup now`.
+4. **Вернуть прежнюю версию сервисов:** `pluma-deploy.sh` с прежним коммитом. Если в том коммите музыки ещё не было, скрипт пишет «music: not in this commit» и выкладывает остальное без неё; оставшиеся контейнеры музыки убрать как в шаге 5. Миграции не откатываются: они только добавляют таблицы и колонки, прежние версии их не замечают.
+5. **Убрать совсем:** закомментировать в `.env` `MUSIC_ENGINE_PASSWORD`, выкатить (скрипт уберёт наложение, dfs пересоздастся без каталога), `docker rm -f` четырёх контейнеров, остановить `backup` (он держит том), `pluma-music-host uninstall`, закомментировать `MUSIC_ENGINE_DATA` и запустить `backup` заново («Том», `$C1`). Файл тома остаётся; освободить 40 ГиБ — `rm /var/lib/pluma-music/volume.img`. Данные движка перед этим, пока том подключён: `backup now`.
 
 ## Том
 Всё, что пишет музыка, лежит на одном томе жёсткого размера — 40 ГиБ (решение владельца 2026-12-21). Том — файловая система ext4 в файле `/var/lib/pluma-music/volume.img`, подключённом как диск в `/srv/pluma-music`. Диск дома переразбивать не нужно, а выйти за размер файла запись не может, что бы ни сломалось. Файл занимает свои 40 ГиБ сразу (`fallocate`), поэтому мессенджер не обнаружит однажды, что место доела музыка.
@@ -123,9 +123,9 @@
 | `clips/` | клип, пока он собирается, и кэш yt-dlp; пишет пользователь 65532 | два клипа сразу |
 
 - Делает том `teamgramd/deploy/music/host.sh install`; настройки — `/etc/pluma-music.env` (размер, подсеть, скорость канала). Он же ставит службы: монтирование, правила сети, метрики раз в минуту.
-- **Docker стартует после тома, но от него не зависит.** Том не подключился — мессенджер работает, контейнеры видят пустые каталоги, закрытые для записи (`chattr +i`), так что на диск мессенджера ничего не пишется; не играет только музыка, алерт `MusicVolumeNotMounted`. Починить: `systemctl status 'srv-pluma\x2dmusic.mount'`, `fsck.ext4 -f /var/lib/pluma-music/volume.img` (при отключённом томе), `systemctl start 'srv-pluma\x2dmusic.mount'`, затем `$C2 up -d --force-recreate dfs music music-engine music-ytdlp music-clips` — запущенные контейнеры держат пустые каталоги.
+- **Docker стартует после тома, но от него не зависит.** Том не подключился — мессенджер работает, контейнеры видят пустые каталоги, закрытые для записи (`chattr +i`), так что на диск мессенджера ничего не пишется; не играет только музыка, алерт `MusicVolumeNotMounted`. Починить: `systemctl status 'srv-pluma\x2dmusic.mount'`, `fsck.ext4 -f /var/lib/pluma-music/volume.img` (при отключённом томе), `systemctl start 'srv-pluma\x2dmusic.mount'`, затем `$C2 up -d --force-recreate dfs music music-engine music-ytdlp music-clips` и `$C1 up -d --no-build --force-recreate backup` — запущенные контейнеры держат пустые каталоги. `$C1` здесь и ниже — `docker compose -f docker-compose-env.yaml -f docker-compose.public-ip.yaml`.
 - **Полон.** Кэши сами останавливаются на 30 ГиБ и раз в час опускаются до 27; `MusicVolumeFilling` (больше 80 % два часа) значит, что растёт что-то другое: `pluma_music_volume_used_bytes` по каталогам. `music` держит 1 ГиБ свободным (`MinFreeBytes`) и вытесняет старое, если его нет.
-- **Увеличить:** остановить пять контейнеров выше, `systemctl stop 'srv-pluma\x2dmusic.mount'`, `fallocate -l 60G /var/lib/pluma-music/volume.img`, `e2fsck -f …`, `resize2fs …`, `SIZE_GIB=60` в `/etc/pluma-music.env`, запустить всё обратно. Пределы кэшей — в `music.yaml`. Уменьшить — только пересоздать: кэш не жалко, данные движка — `restore-music` ниже.
+- **Увеличить:** остановить пять контейнеров выше и `$C1 stop backup` (он тоже держит том), `systemctl stop 'srv-pluma\x2dmusic.mount'`, убедиться, что `losetup -j /var/lib/pluma-music/volume.img` ничего не печатает (иначе том ещё занят, и `resize2fs` его испортит), `fallocate -l 60G /var/lib/pluma-music/volume.img`, `e2fsck -f …`, `resize2fs …`, `SIZE_GIB=60` в `/etc/pluma-music.env`, запустить всё обратно, как в «Починить» выше. Пределы кэшей — в `music.yaml`. Уменьшить — только пересоздать: кэш не жалко, данные движка — `restore-music` ниже.
 - Сам файл тома в копии не входит; `fstrim.timer` его не трогает (тома нет в `/etc/fstab`).
 
 ## Сеть
@@ -164,6 +164,7 @@
 | `MusicChartsStale` | чарт старше двух суток | «Чарты, главная, радио, тексты» |
 | `MusicVolumeFilling`, `MusicVolumeNotMounted` | том заполнен больше чем на 80 % или не подключён | «Том» |
 | `MusicRulesMissing` | контейнеры музыки видят домашнюю сеть | «Сеть» |
+| `MusicBackupMissing` | данные движка не копировались больше двух суток; остальной бэкап при этом цел | «Копии данных движка» |
 | `TunnelSaturated` | туннель до VPS отдаёт больше 85 % канала | «Канал» |
 | `MusicHostStatsStale` | таймер метрик хоста стоит, алерты тома и канала слепы | `systemctl status pluma-music-stat.timer pluma-music-stat.service` |
 
@@ -198,7 +199,7 @@ yt-dlp помощника вернуть к версии образа: оста�
 
 ```bash
 $C2 stop music-engine
-docker compose -f docker-compose-env.yaml run --rm -v /srv/pluma-music/engine:/restore backup restore-music /restore
+docker compose -f docker-compose-env.yaml -f docker-compose.public-ip.yaml run --rm -v /srv/pluma-music/engine:/restore backup restore-music /restore
 cd /srv/pluma-music/engine && last=$(ls -d backups/*/ | tail -n 1) && rm -f accounts.db* userdata.db* library.db* && cp "$last"accounts.db "$last"userdata.db .
 $C2 start music-engine
 ```

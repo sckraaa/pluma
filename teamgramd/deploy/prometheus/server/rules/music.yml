@@ -121,6 +121,16 @@ groups:
           summary: "The music containers can reach the private networks of the house"
           description: "systemctl restart pluma-music-rules; pluma-music-host check. docs/ops/music.md, «Сеть»"
 
+      # The nightly backup is good without it (backup.sh); a server that has
+      # never copied it has no metric.
+      - alert: MusicBackupMissing
+        expr: time() - backup_music_last_success_timestamp_seconds > 50 * 3600
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "The data of the music engine were last backed up {{ $value | humanizeDuration }} ago"
+          description: "docker compose logs backup. docs/ops/music.md, «Копии данных движка»"
+
       # The line of the house carries everything of Pluma: with it full, the
       # messages and calls suffer from what is downloaded.
       - alert: TunnelSaturated

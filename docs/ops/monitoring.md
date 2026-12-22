@@ -151,7 +151,7 @@
 | `MusicSourceLimited` | YouTube отказывает домашнему адресу |
 | `MusicServiceGone`, `MusicBackendDown` | нет контейнера `music`; не отвечает движок или загрузчик клипов |
 | `MusicFetchesFailing`, `MusicClipsFailing`, `MusicChartsStale` | не идут треки, клипы, чарты |
-| `MusicVolumeFilling`, `MusicVolumeNotMounted`, `MusicRulesMissing`, `MusicHostStatsStale` | том музыки, правила её сети, метрики хоста |
+| `MusicVolumeFilling`, `MusicVolumeNotMounted`, `MusicRulesMissing`, `MusicBackupMissing`, `MusicHostStatsStale` | том музыки, правила её сети, копия данных движка, метрики хоста |
 | `TunnelSaturated` | туннель до VPS 10 минут отдаёт больше 85 % домашнего канала — касается всей Pluma, не только музыки |
 
 ## Страна адреса клиента
