@@ -124,91 +124,35 @@ func (c *session) onInvokeWithLayer(ctx context.Context, gatewayId, clientIp str
 }
 
 func (c *session) onInvokeAfterMsg(ctx context.Context, gatewayId, clientIp string, msgId *inboxMsg, request *mtproto.TLInvokeAfterMsg, chain invokeChain) {
-	logx.WithContext(ctx).Infof("onInvokeAfterMsg - request data: {sess: %s, conn_id: %s, msg_id: %d, seq_no: %d}",
+	logx.WithContext(ctx).Infof("onInvokeAfterMsg - request data: {sess: %s, conn_id: %s, msg_id: %d, seq_no: %d, after: %d}",
 		c,
 		gatewayId,
 		msgId.msgId,
-		msgId.seqNo)
+		msgId.seqNo,
+		request.GetMsgId())
 
 	query, next, ok := c.decodeInvokeQuery(ctx, gatewayId, msgId, "invokeAfterMsg", request.GetQuery(), chain)
 	if !ok {
 		return
 	}
 
-	c.processMsg(ctx, gatewayId, clientIp, msgId, query, next)
+	c.processAfter(ctx, clientIp, msgId, []int64{request.GetMsgId()}, query, next, len(request.GetQuery()))
 }
 
 func (c *session) onInvokeAfterMsgs(ctx context.Context, gatewayId, clientIp string, msgId *inboxMsg, request *mtproto.TLInvokeAfterMsgs, chain invokeChain) {
-	logx.WithContext(ctx).Infof("onInvokeAfterMsgs - request data: {sess: %s, conn_id: %s, msg_id: %d, seq_no: %d}",
+	logx.WithContext(ctx).Infof("onInvokeAfterMsgs - request data: {sess: %s, conn_id: %s, msg_id: %d, seq_no: %d, after: %d messages}",
 		c,
 		gatewayId,
 		msgId.msgId,
-		msgId.seqNo)
+		msgId.seqNo,
+		len(request.GetMsgIds()))
 
 	query, next, ok := c.decodeInvokeQuery(ctx, gatewayId, msgId, "invokeAfterMsgs", request.GetQuery(), chain)
 	if !ok {
 		return
 	}
 
-	/*
-		if invokeAfterMsgs.GetQuery() == nil {
-			logx.Errorf("invokeAfterMsgs Query is nil, query: {%v}", invokeAfterMsgs)
-			return
-		}
-
-		dbuf := mtproto.NewDecodeBuf(invokeAfterMsgs.Query)
-		query := dbuf.Object()
-		if query == nil {
-			logx.Errorf("Decode query error: %s", hex.EncodeToString(invokeAfterMsgs.Query))
-			return
-		}
-
-		if len(invokeAfterMsgs.MsgIds) == 0 {
-			// TODO(@benqi): invalid msgIds, ignore??
-
-			messages[i].Object = query
-		} else {
-			var maxMsgId = invokeAfterMsgs.MsgIds[0]
-			for j := 1; j < len(invokeAfterMsgs.MsgIds); j++ {
-				if maxMsgId > invokeAfterMsgs.MsgIds[j] {
-					maxMsgId = invokeAfterMsgs.MsgIds[j]
-				}
-			}
-
-
-			var found = false
-			for j := 0; j < i; j++ {
-				if messages[j].MsgId == maxMsgId {
-					messages[i].Object = query
-					found = true
-					break
-				}
-			}
-
-			if !found {
-				for j := i + 1; j < len(messages); j++ {
-					if messages[j].MsgId == maxMsgId {
-						// c.messages[i].Object = query
-						messages[i].Object = query
-						found = true
-						messages = append(messages, messages[i])
-
-						// set messages[i] = nil, will ignore this.
-						messages[i] = nil
-						break
-					}
-				}
-			}
-
-			if !found {
-				// TODO(@benqi): backup message, wait.
-
-				messages[i].Object = query
-			}
-		}
-	*/
-
-	c.processMsg(ctx, gatewayId, clientIp, msgId, query, next)
+	c.processAfter(ctx, clientIp, msgId, request.GetMsgIds(), query, next, len(request.GetQuery()))
 }
 
 func (c *session) onInvokeWithoutUpdates(ctx context.Context, gatewayId, clientIp string, msgId *inboxMsg, request *mtproto.TLInvokeWithoutUpdates, chain invokeChain) {

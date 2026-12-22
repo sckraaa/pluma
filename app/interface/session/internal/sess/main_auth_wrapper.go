@@ -113,7 +113,8 @@ type MainAuthWrapper struct {
 	sessionDataChan      chan interface{} // receive from client
 	rpcDataChan          chan interface{}
 	rpcQueue             *queue2.SyncQueue
-	asideRuns            sync.WaitGroup // requests run aside the queue of the key (runsAside)
+	fileQueue            *queue2.SyncQueue // the parts of files (movesFile)
+	asideRuns            sync.WaitGroup    // what runs aside rpcQueue: the requests of runsAside, fileQueue
 	finish               sync.WaitGroup
 	running              *syncx.AtomicBool
 	onlineExpired        int64
@@ -180,6 +181,7 @@ func newMainAuthWrapper(mainAuthKeyId int64, authUserId int64, state int, client
 		sessionDataChan:      make(chan interface{}, 4096),
 		rpcDataChan:          make(chan interface{}, 4096),
 		rpcQueue:             queue2.NewSyncQueue(),
+		fileQueue:            queue2.NewSyncQueue(),
 		finish:               sync.WaitGroup{},
 		running:              syncx.NewAtomicBool(),
 		cb:                   cb,
@@ -687,7 +689,12 @@ func (m *MainAuthWrapper) String() string {
 func (m *MainAuthWrapper) Start() {
 	m.running.Set(true)
 	m.finish.Add(2)
+	m.asideRuns.Add(1)
 	go m.rpcRunLoop()
+	go func() {
+		defer m.asideRuns.Done()
+		m.runRequests(m.fileQueue)
+	}()
 	go m.runLoop()
 }
 
@@ -704,6 +711,7 @@ func (m *MainAuthWrapper) runLoop() {
 		}
 		m.finish.Done()
 		m.rpcQueue.Close()
+		m.fileQueue.Close()
 		close(m.closeChan)
 		// Do not close sessionDataChan here to avoid panics from senders writing to a closed channel.
 		m.finish.Wait()
@@ -730,6 +738,7 @@ func (m *MainAuthWrapper) runLoop() {
 				})
 			case *syncRpcResultDataCtx:
 				threading.RunSafe(func() {
+					defer m.flushRpcRequests()
 					m.onSyncRpcResultData(ctxData.ctx, &ctxData.syncRpcResultData)
 				})
 			case *syncDataCtx:
@@ -755,6 +764,8 @@ func (m *MainAuthWrapper) runLoop() {
 			}
 		case rpcMessages, _ := <-m.rpcDataChan:
 			threading.RunSafe(func() {
+				// Those that waited for this answer (invokeAfterMsg).
+				defer m.flushRpcRequests()
 				rpcResult, _ := rpcMessages.(*rpcApiMessage)
 				_ = rpcResult
 				if sess, ok := rpcResult.sessList.sessions[rpcResult.sessionId]; ok {
@@ -766,6 +777,7 @@ func (m *MainAuthWrapper) runLoop() {
 			})
 		case <-ticker.C:
 			threading.RunSafe(func() {
+				defer m.flushRpcRequests()
 				m.onTimer(context.Background())
 			})
 		}
@@ -780,10 +792,16 @@ func (m *MainAuthWrapper) rpcRunLoop() {
 		m.finish.Done()
 		close(m.rpcDataChan)
 	}()
+	m.runRequests(m.rpcQueue)
+	logx.Infof("%s -> quit rpcRunLoop...", m)
+}
+
+// runRequests runs the requests of queue one after another, until it is
+// closed.
+func (m *MainAuthWrapper) runRequests(queue *queue2.SyncQueue) {
 	for {
-		apiRequest := m.rpcQueue.Pop()
+		apiRequest := queue.Pop()
 		if apiRequest == nil {
-			logx.Infof("%s -> quit rpcRunLoop...", m)
 			return
 		} else {
 			threading.RunSafe(func() {
@@ -947,8 +965,38 @@ func (m *MainAuthWrapper) startAside(request *rpcApiMessage, md *metadata.RpcMet
 	})
 }
 
-func (m *MainAuthWrapper) sendToRpcQueue(ctx context.Context, rpcMessage []*rpcApiMessage) {
-	m.rpcQueue.Push(rpcMessage)
+// movesFile tells the requests that carry a part of a file. They run one
+// after another in a queue of their own: there are many at once, each reads
+// or writes up to a megabyte, and the messages sent during a transfer do not
+// wait behind them (task 163).
+func movesFile(req mtproto.TLObject) bool {
+	switch req.(type) {
+	case *mtproto.TLUploadSaveFilePart, *mtproto.TLUploadSaveBigFilePart, *mtproto.TLUploadGetFile,
+		*mtproto.TLUploadGetFileHashes, *mtproto.TLUploadGetCdnFile, *mtproto.TLUploadGetCdnFileHashes,
+		*mtproto.TLUploadReuploadCdnFile:
+		return true
+	}
+	return false
+}
+
+// flushRpcRequests hands the requests the sessions have accepted
+// (session.onRpcRequestIn) to the queues that run them.
+func (m *MainAuthWrapper) flushRpcRequests() {
+	var requests, files []*rpcApiMessage
+	for _, r := range m.tmpRpcApiMessageList {
+		if movesFile(r.reqMsg) {
+			files = append(files, r)
+		} else {
+			requests = append(requests, r)
+		}
+	}
+	m.tmpRpcApiMessageList = nil
+	if len(requests) > 0 {
+		m.rpcQueue.Push(requests)
+	}
+	if len(files) > 0 {
+		m.fileQueue.Push(files)
+	}
 }
 
 func (m *MainAuthWrapper) onTimer(ctx context.Context) {
