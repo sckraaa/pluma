@@ -106,9 +106,14 @@ func (s *videoSource) counts() (searches, taken int) {
 }
 
 // keptPhotos stores pictures as the photo 77 and remembers their size.
-type keptPhotos struct{ last image.Config }
+type keptPhotos struct {
+	mu   sync.Mutex
+	last image.Config
+}
 
 func (p *keptPhotos) UploadPhoto(_ context.Context, b []byte) ([]byte, error) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
 	var err error
 	if p.last, err = jpeg.DecodeConfig(bytes.NewReader(b)); err != nil {
 		return nil, err
