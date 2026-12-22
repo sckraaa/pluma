@@ -43,10 +43,12 @@ func (c *MusicCore) userListening(userID int64, st listening.State) *mtproto.Plu
 
 // allowedViewers returns those of viewers who may see what owner listens to:
 // owner's rule of PLUMA_LISTENING lets them and neither has blocked the
-// other. Nobody sees a deleted account or the support ghost (ADR 0048)
+// other. One the section is off for (ADR 0077 §11) sees nothing of it.
+// Nobody sees a deleted account or the support ghost (ADR 0048)
 // listen. A viewer who could not be checked is not among them, and the error
 // says that there is one.
 func (c *MusicCore) allowedViewers(owner int64, viewers []int64) ([]int64, error) {
+	viewers = slices.DeleteFunc(slices.Clone(viewers), func(id int64) bool { return !c.svcCtx.Config.Section.On(id) })
 	if len(viewers) == 0 {
 		return nil, nil
 	}

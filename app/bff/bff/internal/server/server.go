@@ -122,7 +122,7 @@ func (s *Server) Initialize() error {
 	if err := userbox.CheckRPCTimeout("BizServiceClient.Timeout", c.BizServiceClient.Timeout, dialog.MaxBoxOpTime); err != nil {
 		return err
 	}
-	musicOn, err := c.MusicOn()
+	music, err := c.Music()
 	if err != nil {
 		return err
 	}
@@ -275,7 +275,7 @@ func (s *Server) Initialize() error {
 			Edge:                c.Edge,
 			Probe:               c.Probe,
 			MusicRadioCredit:    c.MusicRadioCredit,
-			Music:               musicOn,
+			Music:               music,
 		})
 		mtproto.RegisterRPCConfigurationServer(grpcServer, configuration)
 		mtproto.RegisterRPCPromoDataServer(grpcServer, configuration)
@@ -607,7 +607,7 @@ func (s *Server) Initialize() error {
 			KV:        c.KV,
 			// What messages carry of the Music section (task 139).
 			MusicClient:       c.MusicClient,
-			Music:             musicOn,
+			Music:             music,
 			AuthsessionClient: c.AuthSessionClient,
 		}, nil, userStories)
 		mtproto.RegisterRPCMessagesServer(grpcServer, messagesService)
@@ -831,6 +831,7 @@ func (s *Server) Initialize() error {
 			Mysql:         c.Mysql,
 			UserClient:    c.BizServiceClient,
 			SyncClient:    syncClient,
+			Section:       music,
 		})
 		mtproto.RegisterRPCPlumaMusicServer(grpcServer, s.music)
 

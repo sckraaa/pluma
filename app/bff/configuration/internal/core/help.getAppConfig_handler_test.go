@@ -28,6 +28,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/svc"
 	"github.com/teamgram/teamgram-server/app/service/authsession/authsession"
 	"github.com/teamgram/teamgram-server/pkg/ipcountry"
+	"github.com/teamgram/teamgram-server/pkg/musicswitch"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -206,5 +207,56 @@ func TestHelpGetAppConfigProbeByCountry(t *testing.T) {
 	}
 	if len(hashes) != 3 {
 		t.Errorf("%d hashes for three countries (RU, DE, none)", len(hashes))
+	}
+}
+
+// hasMusic tells whether the config has pluma_music.
+func hasMusic(cfg *mtproto.JSONValue) bool {
+	for _, kv := range cfg.GetValue_VECTORJSONOBJECTVALUE() {
+		if kv.GetKey() == "pluma_music" {
+			return true
+		}
+	}
+	return false
+}
+
+// help.getAppConfig has pluma_music for those the Music section is on for
+// (ADR 0077 §11), in both constructors and with a hash of its own: a client
+// it is turned on for takes the new config.
+func TestHelpGetAppConfigMusic(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		music  musicswitch.Switch
+		userID int64
+		want   bool
+	}{
+		{"off", musicswitch.Switch{}, 7, false},
+		{"on for everyone", musicswitch.Everyone(), 7, true},
+		{"on for everyone, not signed in", musicswitch.Everyone(), 0, true},
+		{"on for the user", musicswitch.Users(7, 8), 7, true},
+		{"on for others", musicswitch.Users(8), 7, false},
+		{"on for some, not signed in", musicswitch.Users(8), 0, false},
+	} {
+		c := newAppConfigCore(t, nil, &fakeCountries{}, "")
+		c.MD.UserId = tc.userID
+		before, err := c.HelpGetAppConfig61E3F854(&mtproto.TLHelpGetAppConfig61E3F854{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		c.svcCtx.Config.Music = tc.music
+		r, err := c.HelpGetAppConfig61E3F854(&mtproto.TLHelpGetAppConfig61E3F854{Hash: before.GetHash()})
+		if err != nil {
+			t.Fatal(err)
+		}
+		old, err := c.HelpGetAppConfig98914110(&mtproto.TLHelpGetAppConfig98914110{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := hasMusic(r.GetConfig()); got != tc.want || hasMusic(old) != tc.want {
+			t.Errorf("%s: pluma_music %v, in the older constructor %v, want %v", tc.name, got, hasMusic(old), tc.want)
+		}
+		if changed := r.GetPredicateName() == mtproto.Predicate_help_appConfig; changed != tc.want {
+			t.Errorf("%s: a client with the config without music gets %s", tc.name, r.GetPredicateName())
+		}
 	}
 }

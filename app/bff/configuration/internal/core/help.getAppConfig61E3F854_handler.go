@@ -34,7 +34,8 @@ func (c *ConfigurationCore) HelpGetAppConfig61E3F854(in *mtproto.TLHelpGetAppCon
 // and pluma_probe of that country (task 113, ADR 0073 §7). The country is
 // looked up only when one of them depends on it; an unknown one (no
 // address, no GeoIP answer) gets the record "*" of EDGE_ROUTES and an
-// empty country in pluma_probe.
+// empty country in pluma_probe. Those the Music section is on for have
+// pluma_music (ADR 0077 §11).
 func (c *ConfigurationCore) appConfig() *appconfig.AppConfig {
 	cfg := c.svcCtx.AppConfig.Current(c.ctx)
 	edges, probe := c.svcCtx.Edges, c.svcCtx.Probe
@@ -42,5 +43,9 @@ func (c *ConfigurationCore) appConfig() *appconfig.AppConfig {
 	if edges.ByCountry() || probe != nil {
 		country = c.svcCtx.Countries.Country(c.ctx, c.MD.GetClientAddr())
 	}
-	return probe.Config(edges.Config(cfg, country), country)
+	cfg = probe.Config(edges.Config(cfg, country), country)
+	if c.svcCtx.Config.Music.On(c.MD.GetUserId()) {
+		cfg = cfg.WithMusic()
+	}
+	return cfg
 }

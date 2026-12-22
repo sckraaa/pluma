@@ -18,6 +18,7 @@ package config
 import (
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+	"github.com/teamgram/teamgram-server/pkg/musicswitch"
 
 	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
@@ -42,4 +43,7 @@ type Config struct {
 	KV kv.KvConf
 	// Mysql has the listening history (pkg/musiclibrary).
 	Mysql sqlx.Config
+	// Section is whom the Music section is on for (ADR 0077 §11): the others
+	// are not told what a user listens to.
+	Section musicswitch.Switch `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }

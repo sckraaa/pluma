@@ -26,6 +26,7 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/proto/mtproto/rpc/metadata"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 	"github.com/teamgram/teamgram-server/app/bff/music/internal/svc"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
@@ -35,6 +36,7 @@ import (
 	musicclient "github.com/teamgram/teamgram-server/app/service/music/client"
 	"github.com/teamgram/teamgram-server/pkg/listening"
 	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
+	"github.com/teamgram/teamgram-server/pkg/musicswitch"
 
 	"github.com/alicebob/miniredis/v2"
 	"github.com/zeromicro/go-zero/core/logx"
@@ -200,7 +202,7 @@ func newStand(t *testing.T) *stand {
 		catalog: &catalog{},
 		plays:   &plays{},
 	}
-	s.svcCtx = &svc.ServiceContext{Music: s.catalog, Users: s.world, Sync: s.world, Listening: store, Plays: s.plays, Limits: limits.New(kv.NewStore(conf))}
+	s.svcCtx = &svc.ServiceContext{Config: config.Config{Section: musicswitch.Everyone()}, Music: s.catalog, Users: s.world, Sync: s.world, Listening: store, Plays: s.plays, Limits: limits.New(kv.NewStore(conf))}
 	s.worker = &ListeningWorker{svcCtx: s.svcCtx}
 	return s
 }
@@ -414,6 +416,17 @@ func TestGetListening(t *testing.T) {
 	if !strings.Contains(fmt.Sprint(err), "FLOOD_WAIT_") {
 		t.Errorf("past the limit: %v", err)
 	}
+}
+
+// While the section is on for some users only (ADR 0077 §11), the others are
+// neither pushed nor given what one of them listens to.
+func TestListeningOfTheSectionForSome(t *testing.T) {
+	s := newStand(t)
+	s.svcCtx.Config.Section = musicswitch.Users(alice, bob)
+	s.played(20 * time.Second)
+	s.want("the push", s.work(0), "2: 1 track 1")
+	s.want("on for bob", s.asks(bob, alice), "1 track 1")
+	s.want("off for dave", s.asks(dave, alice), "1 nothing")
 }
 
 // A rule with exceptions, and one that changes while the track is seen:

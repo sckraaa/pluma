@@ -15,19 +15,20 @@
 
 package config
 
-import "fmt"
+import (
+	"fmt"
 
-// MusicOn reports whether the Music section is on (ADR 0077 §11): the app
-// config then has pluma_music, by which the clients show the section, and
-// messages with its tracks, albums and playlists are sent. Another value
-// than "on", "off" and none is an error, which stops the start: a section
-// left off by a misspelling would not show why.
-func (c Config) MusicOn() (bool, error) {
-	switch c.MusicEnabled {
-	case "on":
-		return true, nil
-	case "off", "":
-		return false, nil
+	"github.com/teamgram/teamgram-server/pkg/musicswitch"
+)
+
+// Music returns whom the Music section is on for (ADR 0077 §11): their app
+// config has pluma_music, by which the clients show the section, they send
+// messages with its tracks, albums and playlists, and they are told what
+// others listen to. A value that is not one of MUSIC_ENABLED stops the start.
+func (c Config) Music() (musicswitch.Switch, error) {
+	s, err := musicswitch.Parse(c.MusicEnabled)
+	if err != nil {
+		return musicswitch.Switch{}, fmt.Errorf("MUSIC_ENABLED: %w", err)
 	}
-	return false, fmt.Errorf("MUSIC_ENABLED is %q, want on or off", c.MusicEnabled)
+	return s, nil
 }

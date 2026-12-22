@@ -68,8 +68,9 @@ type Config struct {
 	// config; no line in the clients without it.
 	MusicRadioCredit string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 
-	// MusicEnabled is MUSIC_ENABLED, whether the Music section is on for
-	// everyone ("on"; "off" or empty: off), see MusicOn.
+	// MusicEnabled is MUSIC_ENABLED, whom the Music section is on for:
+	// everyone ("on"), the users of the listed ids, or nobody ("off" or
+	// empty), see Music.
 	MusicEnabled string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 
 	// ApiApps are the applications that may log in (task 124, pkg/apiapp,

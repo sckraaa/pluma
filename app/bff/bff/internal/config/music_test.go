@@ -15,17 +15,18 @@
 
 package config
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
-func TestMusicOn(t *testing.T) {
-	for value, want := range map[string]bool{"": false, "off": false, "on": true} {
-		if got, err := (Config{MusicEnabled: value}).MusicOn(); err != nil || got != want {
-			t.Errorf("%q: %v, %v, want %v", value, got, err, want)
+func TestMusic(t *testing.T) {
+	for value, want := range map[string]bool{"": false, "off": false, "on": true, "7,8": true, "8": false} {
+		if got, err := (Config{MusicEnabled: value}).Music(); err != nil || got.On(7) != want {
+			t.Errorf("%q: %v, %v, want %v", value, got.On(7), err, want)
 		}
 	}
-	for _, value := range []string{"true", "1", "ON", " on"} {
-		if on, err := (Config{MusicEnabled: value}).MusicOn(); err == nil || on {
-			t.Errorf("%q: %v, no error", value, on)
-		}
+	if s, err := (Config{MusicEnabled: "yes"}).Music(); err == nil || !strings.Contains(err.Error(), "MUSIC_ENABLED") || s.On(7) {
+		t.Errorf("another value: %v", err)
 	}
 }

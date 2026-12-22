@@ -22,6 +22,7 @@ import (
 	"github.com/teamgram/marmota/pkg/stores/sqlx"
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
 	"github.com/teamgram/teamgram-server/pkg/logincode"
+	"github.com/teamgram/teamgram-server/pkg/musicswitch"
 	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
@@ -53,9 +54,9 @@ type Config struct {
 	// messages carry (task 139). It may be absent: such a send then answers
 	// MUSIC_UNAVAILABLE and every other one goes on.
 	MusicClient zrpc.RpcClientConf
-	// Music is whether the Music section is on (ADR 0077 §11): without it no
-	// message with an item of the section is sent.
-	Music bool `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Music is whom the Music section is on for (ADR 0077 §11): the others
+	// send no message with an item of the section.
+	Music musicswitch.Switch `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	// AuthsessionClient tells whether the client of a key reads the messages
 	// of the Music section (task 139).
 	AuthsessionClient zrpc.RpcClientConf

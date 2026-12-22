@@ -37,6 +37,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/business"
 	"github.com/teamgram/teamgram-server/pkg/layercompat"
 	"github.com/teamgram/teamgram-server/pkg/msgsearch"
+	"github.com/teamgram/teamgram-server/pkg/musicswitch"
 	"github.com/teamgram/teamgram-server/pkg/sendas"
 
 	"github.com/zeromicro/go-zero/core/logx"
@@ -201,7 +202,7 @@ func newMusicEnv() *musicEnv {
 		copies: &trackCopies{tracks: map[int64]int64{}}, clients: &keyClients{caps: layercompat.Caps{Music: 1}},
 	}
 	e.svc = &svc.ServiceContext{
-		Config:      config.Config{Music: true},
+		Config:      config.Config{Music: musicswitch.Everyone()},
 		Dao:         &dao.Dao{MsgClient: e.msg, MessageClient: e.box, MediaClient: musicFiles{}, IDGenClient2: idgen_client.NewIDGenClient2(musicIds{})},
 		SendAs:      sendas.New(nil),
 		Music:       e.catalog,
@@ -463,8 +464,14 @@ func TestMusicFilterByClient(t *testing.T) {
 // While the section is off (ADR 0077 §11) none of it is sent, a file of a
 // track neither; the users' files go as ever.
 func TestSendMusicWhileOff(t *testing.T) {
+	for name, off := range map[string]musicswitch.Switch{"for everyone": {}, "for the sender": musicswitch.Users(1 << 40)} {
+		t.Run(name, func(t *testing.T) { sendMusicWhileOff(t, off) })
+	}
+}
+
+func sendMusicWhileOff(t *testing.T, off musicswitch.Switch) {
 	e := newMusicEnv()
-	e.svc.Config.Music = false
+	e.svc.Config.Music = off
 	e.copies.tracks[33] = 11
 	for name, media := range map[string]*mtproto.InputMedia{
 		"a track": inputTrack(11, nil), "an album": inputAlbum(21), "a playlist": inputPlaylist(), "a file of a track": inputFile(33, nil),
@@ -475,6 +482,10 @@ func TestSendMusicWhileOff(t *testing.T) {
 	}
 	if m, err := e.send(inputFile(31, nil), ""); err != nil || m.GetMedia().GetDocument().GetId() != 31 {
 		t.Errorf("a file: %v, %v", m, err)
+	}
+	e.svc.Config.Music = musicswitch.Users(e.core(false).MD.UserId)
+	if m, err := e.send(inputTrack(11, nil), ""); err != nil || m.GetMedia().GetPredicateName() != mtproto.Predicate_messageMediaPlumaTrack {
+		t.Errorf("a track of one of those it is on for: %v, %v", m, err)
 	}
 }
 

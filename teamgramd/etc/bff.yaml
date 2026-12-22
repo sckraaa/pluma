@@ -262,9 +262,10 @@ MusicClient:
 # no track plays (MUSIC_UNAVAILABLE).
 MusicFileKey: "${MUSIC_FILE_KEY}"
 
-# Whether the Music section is on for everyone (ADR 0077 §11): on has the
-# clients show it (pluma_music of the app config) and lets its tracks, albums
-# and playlists be sent to chats; off or empty is off (docs/ops/music.md).
+# Whom the Music section is on for (ADR 0077 §11): on is everyone, ids of
+# users separated by commas are those users only, off or empty is nobody.
+# Their clients show it (pluma_music of the app config) and send its tracks,
+# albums and playlists to chats (docs/ops/music.md).
 MusicEnabled: "${MUSIC_ENABLED}"
 
 # Whose data the radio of the Music section stands on and its licence, which

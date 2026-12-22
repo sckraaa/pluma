@@ -36,14 +36,14 @@ const musicWait = 8 * time.Second
 // ADR 0077 §7): a snapshot of the catalog as it is now, of the client's
 // message only the id and the second to start from. The section is the
 // users': a bot, or a bot that writes for an account, sends none of it; and
-// while the section is off nobody does (ADR 0077 §11), for the clients that
-// know its messages do not show the section either. A message sent before
+// one the section is off for does not either (ADR 0077 §11), whose client
+// does not show the section. A message sent before
 // that stays, and is forwarded as any other.
 func (c *MessagesCore) makeMusicMedia(in *mtproto.InputMedia) (*mtproto.MessageMedia, error) {
 	if c.MD.IsBot {
 		return nil, mtproto.ErrMediaInvalid
 	}
-	if !c.svcCtx.Config.Music {
+	if !c.svcCtx.Config.Music.On(c.MD.UserId) {
 		return nil, mtproto.ErrMusicUnavailable
 	}
 	switch in.GetPredicateName() {
@@ -112,7 +112,7 @@ func (c *MessagesCore) trackOfCopy(documentId int64, document *mtproto.Document,
 	if id == 0 {
 		return nil, nil
 	}
-	if !c.svcCtx.Config.Music {
+	if !c.svcCtx.Config.Music.On(c.MD.UserId) {
 		return nil, mtproto.ErrMusicUnavailable
 	}
 	return c.trackMedia(id, startTs)
