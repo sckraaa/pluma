@@ -126,7 +126,7 @@ type Files struct {
 	mu      sync.Mutex
 	stopped bool
 	flights map[int64]*flight
-	// lastOK is when the source last gave a recording.
+	// lastOK is when the source was asked for the last recording it gave.
 	lastOK time.Time
 
 	space    sync.Mutex // held while room is made for a file
@@ -146,9 +146,6 @@ type timing struct {
 	// secondLook is the wait before a source that had no recording is
 	// asked again.
 	secondLook time.Duration
-	// works is how recent a recording must be to show that the source
-	// works.
-	works time.Duration
 }
 
 var defaultTiming = timing{
@@ -158,7 +155,6 @@ var defaultTiming = timing{
 	total:      15 * time.Minute,
 	stall:      90 * time.Second,
 	secondLook: 2 * time.Second,
-	works:      10 * time.Minute,
 }
 
 // flight is a fetch of a track the requests of this process wait for.

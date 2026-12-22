@@ -21,11 +21,7 @@ package svc
 import (
 	"github.com/teamgram/teamgram-server/app/bff/userchannelprofiles/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/userchannelprofiles/internal/dao"
-	"github.com/teamgram/teamgram-server/pkg/musicfiles"
-	"github.com/teamgram/teamgram-server/pkg/musicmedia"
 	"github.com/teamgram/teamgram-server/pkg/presence"
-	"github.com/teamgram/teamgram-server/pkg/userbox"
-	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/kv"
 )
 
@@ -33,20 +29,12 @@ type ServiceContext struct {
 	Config config.Config
 	*dao.Dao
 	Presence *presence.Store
-	// MusicCopies tells the files the server keeps of the tracks of the
-	// Music section from the audio files of the users (task 139).
-	MusicCopies musicmedia.Copies
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
-	db, err := userbox.Open(c.Mysql.DSN)
-	logx.Must(err)
-	copies, err := musicfiles.NewStore(db)
-	logx.Must(err)
 	return &ServiceContext{
-		Config:      c,
-		Dao:         dao.New(c),
-		Presence:    presence.NewStore(kv.NewStore(c.KV)),
-		MusicCopies: copies,
+		Config:   c,
+		Dao:      dao.New(c),
+		Presence: presence.NewStore(kv.NewStore(c.KV)),
 	}
 }

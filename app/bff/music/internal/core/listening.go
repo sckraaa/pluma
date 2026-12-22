@@ -16,7 +16,7 @@
 package core
 
 import (
-	"sync"
+	"slices"
 
 	"github.com/teamgram/proto/mtproto"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
@@ -77,34 +77,23 @@ func (c *MusicCore) allowedViewers(owner int64, viewers []int64) ([]int64, error
 	if err != nil {
 		return nil, err
 	}
-	blocked := make(map[int64]bool, len(mine.GetDatas()))
-	for _, id := range mine.GetDatas() {
-		blocked[id] = true
-	}
+	may = slices.DeleteFunc(may, func(id int64) bool { return slices.Contains(mine.GetDatas(), id) })
 
-	var (
-		mu sync.Mutex
-		g  errgroup.Group
-	)
+	// Each check writes its own element.
+	sees := make([]bool, len(may))
+	var g errgroup.Group
 	g.SetLimit(16)
-	for _, id := range may {
-		if blocked[id] {
-			continue
-		}
+	for i, id := range may {
 		g.Go(func() error {
 			b, err := c.svcCtx.Users.UserBlockedByUser(c.ctx, &userpb.TLUserBlockedByUser{UserId: id, PeerUserId: owner})
-			if err != nil || mtproto.FromBool(b) {
-				mu.Lock()
-				blocked[id] = true
-				mu.Unlock()
-			}
+			sees[i] = err == nil && !mtproto.FromBool(b)
 			return err
 		})
 	}
 	err = g.Wait()
 	out := make([]int64, 0, len(may))
-	for _, id := range may {
-		if !blocked[id] {
+	for i, id := range may {
+		if sees[i] {
 			out = append(out, id)
 		}
 	}

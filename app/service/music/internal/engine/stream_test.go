@@ -138,11 +138,11 @@ func TestSearch(t *testing.T) {
 		Albums:  []engine.Album{{ID: "al1", Name: "Ночь"}},
 		Artists: []engine.Artist{{ID: "ar1", Name: "Кино"}},
 	}
-	r, err := c.Search(t.Context(), "кино", engine.Counts{Songs: 1, Artists: 5})
-	if err != nil || len(r.Songs) != 1 || r.Songs[0].ID != "s1" || len(r.Albums) != 0 || len(r.Artists) != 1 || r.Artists[0].Name != "Кино" {
+	r, err := c.Search(t.Context(), "кино", engine.Counts{Songs: 20, Artists: 5})
+	if err != nil || len(r.Songs) != 2 || r.Songs[0].ID != "s1" || len(r.Albums) != 0 || len(r.Artists) != 1 || r.Artists[0].Name != "Кино" {
 		t.Errorf("%+v, %v", r, err)
 	}
-	if r, err = c.Search(t.Context(), "ничего", engine.Counts{Songs: 5}); err != nil || len(r.Songs) != 0 {
+	if r, err = c.Search(t.Context(), "ничего", engine.Counts{Songs: 20}); err != nil || len(r.Songs) != 0 {
 		t.Errorf("nothing found: %+v, %v", r, err)
 	}
 }

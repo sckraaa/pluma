@@ -308,13 +308,27 @@ var scenarios = map[string]func(p *player){
 	},
 	"a short track is heard to its end without a heartbeat": func(p *player) {
 		p.report(phone, Playing, 1, 40, 0)
-		p.until(60) // the state is over at 45
+		p.until(45) // the end of the state
 		p.wantPlays(p.report(phone, Stopped, 1, 0, 0), "track 1 from 0 heard 45")
+	},
+	"a late heartbeat still counts": func(p *player) {
+		p.report(phone, Playing, 1, 600, 0)
+		p.until(90)
+		p.wantPlays(p.report(phone, Playing, 1, 600, 90), "track 1 from 0 heard 90")
 	},
 	"a silent player that comes back goes on with the play": func(p *player) {
 		p.report(phone, Playing, 1, 600, 0)
+		p.until(60)
+		p.report(phone, Playing, 1, 600, 60)
 		p.until(200)
-		p.wantPlays(p.report(phone, Playing, 1, 600, 200), "track 1 from 0 heard 90")
+		p.wantPlays(p.report(phone, Playing, 1, 600, 200), "track 1 from 0 heard 60")
+		p.until(230)
+		p.wantPlays(p.report(phone, Playing, 1, 600, 230), "track 1 from 0 heard 90")
+	},
+	"a player killed at once has not played the track": func(p *player) {
+		p.report(phone, Playing, 1, 300, 0)
+		p.until(1200)
+		p.wantPlays(p.report(phone, Playing, 2, 300, 0), "track 1 from 0 heard 0, track 2 from 1200 heard 0")
 	},
 	"a track resumed after half an hour is another play": func(p *player) {
 		p.report(phone, Playing, 1, 300, 0)

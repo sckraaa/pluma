@@ -113,13 +113,13 @@ func (s *Store) Page(ctx context.Context, userID int64, kind Kind, before int64,
 		where, args = where+" AND kind = ?", append(args, kind)
 	}
 	p := &Page{}
-	if err := s.db.QueryRowContext(ctx, "SELECT COUNT(*) FROM music_library WHERE "+where, args...).Scan(&p.Count); err != nil { //nolint:gosec // where is one of two constants
+	if err := s.db.QueryRowContext(ctx, "SELECT COUNT(*) FROM music_library WHERE "+where, args...).Scan(&p.Count); err != nil {
 		return nil, fmt.Errorf("music library: count: %w", err)
 	}
 	if before > 0 {
 		where, args = where+" AND id < ?", append(args, before)
 	}
-	rows, err := s.db.QueryContext(ctx, "SELECT id, kind, item_id FROM music_library WHERE "+where+" ORDER BY id DESC LIMIT ?", append(args, limit+1)...) //nolint:gosec // as above
+	rows, err := s.db.QueryContext(ctx, "SELECT id, kind, item_id FROM music_library WHERE "+where+" ORDER BY id DESC LIMIT ?", append(args, limit+1)...) //nolint:gosec // where is one of two constants
 	if err != nil {
 		return nil, fmt.Errorf("music library: page: %w", err)
 	}

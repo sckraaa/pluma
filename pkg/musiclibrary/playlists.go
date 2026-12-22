@@ -222,7 +222,7 @@ func addTracks(ctx context.Context, tx *sql.Tx, id int64, tracks []int64, positi
 			args = append(args, id, t, position)
 			position++
 		}
-		if _, err := tx.ExecContext(ctx, "INSERT INTO music_playlist_tracks (playlist_id, track_id, position) VALUES "+
+		if _, err := tx.ExecContext(ctx, "INSERT INTO music_playlist_tracks (playlist_id, track_id, position) VALUES "+ //nolint:gosec // only placeholders are joined into the query
 			strings.TrimSuffix(strings.Repeat("(?,?,?),", len(chunk)), ","), args...); err != nil {
 			return err
 		}
@@ -234,7 +234,7 @@ func addTracks(ctx context.Context, tx *sql.Tx, id int64, tracks []int64, positi
 func checkTracks(ctx context.Context, tx *sql.Tx, tracks []int64) error {
 	for chunk := range slices.Chunk(tracks, batch) {
 		var n int
-		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM music_tracks WHERE id IN ("+placeholders(len(chunk))+")", anys(chunk)...).Scan(&n); err != nil { //nolint:gosec // only placeholders are joined into the query
+		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM music_tracks WHERE id IN ("+placeholders(len(chunk))+")", anys(chunk)...).Scan(&n); err != nil {
 			return err
 		}
 		if n != len(chunk) {
@@ -275,7 +275,7 @@ func deletePlaylist(ctx context.Context, tx *sql.Tx, id int64) error {
 // well.
 func lockPlaylist(ctx context.Context, tx *sql.Tx, id, accessHash int64, lock string) (int64, error) {
 	var owner int64
-	err := tx.QueryRowContext(ctx, "SELECT owner_id FROM music_playlists WHERE id = ? AND access_hash = ? "+lock, id, accessHash).Scan(&owner) //nolint:gosec // lock is a constant of the callers
+	err := tx.QueryRowContext(ctx, "SELECT owner_id FROM music_playlists WHERE id = ? AND access_hash = ? "+lock, id, accessHash).Scan(&owner)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, ErrPlaylist
 	}

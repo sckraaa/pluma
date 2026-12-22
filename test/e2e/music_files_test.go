@@ -229,3 +229,51 @@ func TestMusicTrackFromSource(t *testing.T) {
 		t.Error("the file came back under the id of the lost one")
 	}
 }
+
+// TestMusicHelperAway: a source that goes away right after it gave a track
+// does not make the next one unavailable: the answer is that the music is not
+// there now, and the track plays when the source is back (task 135). It needs
+// the engine and the internet.
+func TestMusicHelperAway(t *testing.T) {
+	if os.Getenv("PLUMA_E2E_MUSIC_ENGINE") == "" {
+		t.Skip("needs the music engine: E2E_MUSIC_ENGINE=1")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Minute)
+	defer cancel()
+	phones := testPhones(t, 1)
+	alice := musicListener(ctx, t, phones[0], "Alice")
+	ask := func(track int64) error {
+		t.Helper()
+		for {
+			_, err := getTrackFile(ctx, alice, track)
+			if !mtclient.IsRPCError(err, "MUSIC_TRACK_PREPARING") {
+				return err
+			}
+			sleepCtx(ctx, t, time.Second)
+		}
+	}
+	played := seedTrack(t, "Queen", "Bohemian Rhapsody", 354)
+	if err := ask(played); err != nil {
+		t.Fatalf("plumaMusic.getTrackFile: %v", err)
+	}
+	t.Cleanup(func() { restore(t) })
+	stack(t, "stop", "music-ytdlp")
+	next := seedTrack(t, "Adele", "Hello", 295)
+	if err := ask(next); !mtclient.IsRPCError(err, "MUSIC_UNAVAILABLE") {
+		t.Errorf("without the helper: %v, want MUSIC_UNAVAILABLE", err)
+	}
+	if n := stackSQL(t, fmt.Sprintf("SELECT COUNT(*) FROM music_unavailable_tracks WHERE track_id = %d", next)); n != "0" {
+		t.Error("the track is marked as one without a recording")
+	}
+	stack(t, "start", "music-ytdlp")
+	for {
+		err := ask(next)
+		if err == nil {
+			break
+		}
+		if !mtclient.IsRPCError(err, "MUSIC_UNAVAILABLE") {
+			t.Fatalf("with the helper back: %v", err)
+		}
+		sleepCtx(ctx, t, 2*time.Second)
+	}
+}

@@ -112,6 +112,11 @@ type Engine struct {
 	MaxInflight int
 }
 
+// outsideSongs is the least songCount of a search3 that brings songs: asked
+// for fewer, the engine looks through its own library alone, which is empty
+// (seen on the stand of 2026-12-22: 12 bring none, 13 bring 13).
+const outsideSongs = 13
+
 // New starts a double without an account.
 func New() *Engine {
 	e := &Engine{
@@ -223,6 +228,9 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 		ok200(w, map[string]any{"topSongs": map[string]any{"song": e.TopSongs[q.Get("artist")]}})
 	case "search3":
 		r := e.Search[q.Get("query")]
+		if n, err := strconv.Atoi(q.Get("songCount")); err != nil || n < outsideSongs {
+			r.Songs = nil
+		}
 		ok200(w, map[string]any{"searchResult3": engine.SearchResult{
 			Songs:   first(r.Songs, q.Get("songCount")),
 			Albums:  first(r.Albums, q.Get("albumCount")),

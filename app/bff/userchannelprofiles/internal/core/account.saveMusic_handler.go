@@ -27,10 +27,12 @@ import (
 // AccountSaveMusic puts a track on the caller's profile, moves it or takes
 // it off (core.telegram.org/method/account.saveMusic, users only). A track
 // that is added must be a music file the server has, with its access_hash:
-// DOCUMENT_INVALID otherwise, and for the file of a track of the Music
-// section. One that is taken off is not looked up, so
-// that a track whose file is gone can still leave the list. after_id only
-// names a track of the list: when it is not one, the answer is boolFalse.
+// DOCUMENT_INVALID otherwise. The file of a track of the Music section is
+// refused too: the profile keeps its tracks and that file is a cache that
+// goes (task 139, ADR 0077 §7), which is why it is not among the documents of
+// media. One that is taken off is not looked up, so that a track whose file is
+// gone can still leave the list. after_id only names a track of the list:
+// when it is not one, the answer is boolFalse.
 func (c *UserChannelProfilesCore) AccountSaveMusic(in *mtproto.TLAccountSaveMusic) (*mtproto.Bool, error) {
 	if c.MD.GetIsBot() {
 		err := mtproto.ErrBotMethodInvalid
@@ -50,19 +52,6 @@ func (c *UserChannelProfilesCore) AccountSaveMusic(in *mtproto.TLAccountSaveMusi
 			if afterId = after.GetId(); after.GetPredicateName() != mtproto.Predicate_inputDocument || afterId == 0 {
 				return mtproto.BoolFalse, nil
 			}
-		}
-		// The profile keeps its tracks, and the file of a track of the Music
-		// section is a cache that goes: it is not put there (task 139, ADR
-		// 0077 §7).
-		track, err := c.svcCtx.MusicCopies.TrackOfDocument(c.ctx, id.GetId())
-		if err != nil {
-			c.Logger.Errorf("account.saveMusic - the track of document %d: %v", id.GetId(), err)
-			return nil, mtproto.ErrInternalServerError
-		}
-		if track != 0 {
-			err = mtproto.ErrDocumentInvalid
-			c.Logger.Errorf("account.saveMusic - document %d is a file of the Music section: %v", id.GetId(), err)
-			return nil, err
 		}
 		doc, err := c.svcCtx.Dao.MediaClient.MediaGetDocument(c.ctx, &media.TLMediaGetDocument{Id: id.GetId()})
 		if err != nil {

@@ -25,6 +25,8 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/cdn"
 	"github.com/teamgram/teamgram-server/pkg/musicfiles"
 	"github.com/teamgram/teamgram-server/pkg/secretchat"
+
+	"github.com/zeromicro/go-zero/core/logx"
 )
 
 // The sources of the CDN at home (task 102): the sizes of the files from
@@ -67,10 +69,7 @@ var (
 func (s *cdnFiles) FileSize(ctx context.Context, loc *mtproto.InputFileLocation) (int64, error) {
 	switch loc.GetPredicateName() {
 	case mtproto.Predicate_inputDocumentFileLocation:
-		music, err := s.musicFile(ctx, loc)
-		if err != nil {
-			return 0, err
-		}
+		music, unknown := s.musicFile(ctx, loc)
 		if music != nil {
 			return music.Size, nil
 		}
@@ -79,6 +78,9 @@ func (s *cdnFiles) FileSize(ctx context.Context, loc *mtproto.InputFileLocation)
 			return 0, fmt.Errorf("media.getDocument: %w", err)
 		}
 		if doc == nil || doc.GetPredicateName() != mtproto.Predicate_document {
+			if unknown != nil {
+				return 0, unknown // it may be music
+			}
 			return 0, cdn.ErrNoFile
 		}
 		return doc.GetSize2_INT64(), nil
@@ -133,11 +135,10 @@ func photoSize(photo *mtproto.Photo, thumb string) (int64, error) {
 
 // ReadPart reads a part of a file from dfs, as upload.getFile does.
 func (s *cdnFiles) ReadPart(ctx context.Context, loc *mtproto.InputFileLocation, offset int64, limit int32) ([]byte, error) {
-	music, err := s.musicFile(ctx, loc)
-	if err != nil {
-		return nil, err
-	}
-	if music != nil {
+	// One that could not be looked up is read as any document: dfs has no
+	// file under the id of a music document, and the caller tries again
+	// after a part without bytes.
+	if music, _ := s.musicFile(ctx, loc); music != nil {
 		return s.readMusic(ctx, music, offset, limit)
 	}
 	f, err := s.dfs.DfsDownloadFile(ctx, &dfs.TLDfsDownloadFile{Location: loc, Offset: offset, Limit: limit})
@@ -148,12 +149,19 @@ func (s *cdnFiles) ReadPart(ctx context.Context, loc *mtproto.InputFileLocation,
 }
 
 // musicFile returns the document of the Music section loc names, nil for
-// any other file.
+// any other file. An error, which is logged here, says that it is not known
+// whether the document is of the section: the ordinary files must not fail
+// with the music tables (as in getMusicFile of the core).
 func (s *cdnFiles) musicFile(ctx context.Context, loc *mtproto.InputFileLocation) (*musicfiles.File, error) {
 	if s.music == nil || loc.GetPredicateName() != mtproto.Predicate_inputDocumentFileLocation {
 		return nil, nil
 	}
-	return s.music.File(ctx, loc.GetId())
+	f, err := s.music.File(ctx, loc.GetId())
+	if err != nil {
+		logx.WithContext(ctx).Errorf("cdn: %v", err)
+		return nil, err
+	}
+	return f, nil
 }
 
 // readMusic reads a part of an audio file; cdn.ErrNoFile once it left the

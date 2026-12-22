@@ -41,7 +41,7 @@ func batch[T any](ctx context.Context, r *Registry, what, query string, ids []in
 	for i, v := range ids {
 		args[i] = v
 	}
-	rows, err := r.db.QueryContext(ctx, query+" WHERE id IN ("+placeholders(len(ids))+")", args...) //nolint:gosec // only placeholders are joined into the query
+	rows, err := r.db.QueryContext(ctx, query+" WHERE id IN ("+placeholders(len(ids))+")", args...)
 	if err != nil {
 		return nil, fmt.Errorf("registry: %s: %w", what, err)
 	}

@@ -328,7 +328,6 @@ func (f *Files) register(ctx context.Context, trackID int64, owner, part string,
 		// left without its file is found out by hand.
 		return errors.Join(err, os.Remove(path))
 	}
-	f.sourceWorked()
 	return nil
 }
 
@@ -380,15 +379,16 @@ func accessHash() (int64, error) {
 // open asks the source for the recording of the track. The word that there
 // is none is taken only when it was given twice with a pause between, by
 // every id the engine knows the track by and after the catalog was searched
-// for it again, and while the source plays another track: the engine
-// answers "no source" too when its helper is away for a moment, when
-// YouTube is out of reach and for an id it forgot. The track is then marked
-// and ErrGone returned.
+// for it again, and while the source plays another track, asked for after
+// this one was refused: the engine answers "no source" too when its helper is
+// away for a moment, when YouTube is out of reach and for an id it forgot.
+// The track is then marked and ErrGone returned.
 func (f *Files) open(ctx context.Context, trackID int64, alive func()) (*engine.Stream, error) {
 	s, err := f.openAny(ctx, trackID, alive)
 	if !errors.Is(err, engine.ErrNoSource) {
 		return s, f.opened(ctx, trackID, err)
 	}
+	refused := f.now()
 	select {
 	case <-time.After(f.timing.secondLook):
 	case <-ctx.Done():
@@ -405,7 +405,7 @@ func (f *Files) open(ctx context.Context, trackID int64, alive func()) (*engine.
 	if !errors.Is(err, engine.ErrNoSource) {
 		return s, f.opened(ctx, trackID, err)
 	}
-	works, perr := f.sourceWorks(ctx, trackID, alive)
+	works, perr := f.sourceWorks(ctx, trackID, refused, alive)
 	if perr != nil {
 		return nil, perr
 	}
@@ -420,7 +420,6 @@ func (f *Files) open(ctx context.Context, trackID int64, alive func()) (*engine.
 func (f *Files) opened(ctx context.Context, trackID int64, err error) error {
 	switch {
 	case err == nil:
-		f.sourceWorked()
 		return nil
 	case errors.Is(err, engine.ErrFormat):
 		// A recording in another format is none for the clients (ADR 0077
@@ -441,9 +440,11 @@ func (f *Files) openAny(ctx context.Context, trackID int64, alive func()) (*engi
 	none := engine.ErrNoSource
 	for _, id := range ids[:min(len(ids), maxEngineIDs)] {
 		alive()
+		asked := f.now()
 		s, err := f.engine.OpenStream(ctx, id)
 		switch {
 		case err == nil:
+			f.sourceWorked(asked)
 			return s, nil
 		case errors.Is(err, engine.ErrFormat):
 			none = err
@@ -454,20 +455,24 @@ func (f *Files) openAny(ctx context.Context, trackID int64, alive func()) (*engi
 	return nil, none
 }
 
-func (f *Files) sourceWorked() {
+// sourceWorked keeps when the source was asked for a recording it gave.
+func (f *Files) sourceWorked(asked time.Time) {
 	f.mu.Lock()
-	f.lastOK = f.now()
-	f.mu.Unlock()
+	defer f.mu.Unlock()
+	if asked.After(f.lastOK) {
+		f.lastOK = asked
+	}
 }
 
-// sourceWorks tells whether the source gives recordings now: it gave one
-// within timing.works, or it gives one of the tracks fetched last, which is
-// asked for and not read.
-func (f *Files) sourceWorks(ctx context.Context, except int64, alive func()) (bool, error) {
+// sourceWorks tells whether the source gives recordings after the moment it
+// refused one: it gave one it was asked for since, or it gives one of the
+// tracks fetched last, which is asked for and not read. What it gave before
+// proves nothing: a source that goes away refuses the next track at once.
+func (f *Files) sourceWorks(ctx context.Context, except int64, refused time.Time, alive func()) (bool, error) {
 	f.mu.Lock()
-	recent := !f.lastOK.IsZero() && f.now().Sub(f.lastOK) < f.timing.works
+	since := f.lastOK.After(refused)
 	f.mu.Unlock()
-	if recent {
+	if since {
 		return true, nil
 	}
 	rows, err := f.db.QueryContext(ctx,
@@ -492,7 +497,6 @@ func (f *Files) sourceWorks(ctx context.Context, except int64, alive func()) (bo
 		switch {
 		case err == nil:
 			s.Body.Close()
-			f.sourceWorked()
 			return true, nil
 		case errors.Is(err, engine.ErrFormat):
 			return true, nil

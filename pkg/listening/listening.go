@@ -37,7 +37,10 @@
 //
 // The play is counted beside the state (hear below): when it began and how
 // long the track was heard, by the clock of the server between the reports,
-// so that neither a pause nor a skipped part counts. It outlives the state:
+// so that neither a pause nor a skipped part counts. The time after a report
+// counts once the next one comes while the state may still be shown: a player
+// that went silent for longer may have been killed at once, so what followed
+// its last report is not heard. The play outlives the state:
 // a track paused for longer than PauseHide is hidden from the viewers and
 // still the same play when it goes on.
 //
@@ -117,7 +120,7 @@ func userKey(prefix string, userId int64) string { return prefix + strconv.Forma
 //	p_start, p_heard                 when it began, how long it was heard,
 //	p_pos, p_at, p_until             where the track was at the last report,
 //	                                 the moment of it (none: paused) and until
-//	                                 when it may be taken to sound after it
+//	                                 when the next one shows that it sounded
 //	p_last                           the last report of the play
 //
 // Moments are unix milliseconds of the caller's clock (ARGV[1]).
@@ -214,9 +217,11 @@ end
 local function hear()
   if get('p_track') ~= '' and now >= num('p_last') + PLAY then forget() end
   if get('p_at') == '' then return end
-  local d = math.max(math.min(now, num('p_until')) - num('p_at'), 0)
-  set('p_heard', num('p_heard') + d)
-  set('p_pos', num('p_pos') + d / 1000)
+  if now <= num('p_until') then
+    local d = math.max(now - num('p_at'), 0)
+    set('p_heard', num('p_heard') + d)
+    set('p_pos', num('p_pos') + d / 1000)
+  end
   set('p_at', now)
 end
 local function play()
@@ -386,8 +391,8 @@ type Play struct {
 	TrackId int64
 	// StartedAt is when it began, the same in every report of the play.
 	StartedAt time.Time
-	// Heard is how long the track has sounded up to the report. A player
-	// that went silent is taken to have played until the state ran out.
+	// Heard is how long the track has sounded up to the report, without the
+	// time after a report that none followed before the state ran out.
 	Heard time.Duration
 }
 

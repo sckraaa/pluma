@@ -25,9 +25,17 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/identity"
 )
 
-// findAgainRows is how many rows of a search are looked at for a track whose
-// ids the engine no longer plays, an album or an artist it no longer knows.
-const findAgainRows = 10
+const (
+	// findAgainRows is how many rows of a search are looked at for an album
+	// or an artist the engine no longer knows.
+	findAgainRows = 10
+	// findAgainSongs is the same for a track whose ids it no longer plays.
+	// Asked for 12 songs or fewer the engine looks through its own library
+	// alone, which is empty here (seen on the stand of 2026-12-22; albums
+	// and artists have no such bound): as many as the search asks for
+	// (search.counts).
+	findAgainSongs = 20
+)
 
 // TrackEngineIDs returns the ids the engine knows the track by, the one it
 // is asked by first; none for a track the registry does not have.
@@ -53,7 +61,7 @@ func (r *Registry) FindTrackAgain(ctx context.Context, id int64) error {
 	if err != nil {
 		return fmt.Errorf("registry: track %d: %w", id, err)
 	}
-	res, err := r.engine.Search(ctx, performer+" "+title, engine.Counts{Songs: findAgainRows})
+	res, err := r.engine.Search(ctx, performer+" "+title, engine.Counts{Songs: findAgainSongs})
 	if err != nil {
 		return fmt.Errorf("%w: %w", ErrUnavailable, err)
 	}

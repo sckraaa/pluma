@@ -350,7 +350,6 @@ func (f *Files) recheckTrack(ctx context.Context, trackID int64) error {
 	switch {
 	case err == nil:
 		s.Body.Close()
-		f.sourceWorked()
 		_, err = f.exec(ctx, "DELETE FROM music_unavailable_tracks WHERE track_id = ?", trackID)
 		return err
 	case errors.Is(err, engine.ErrNoSource), errors.Is(err, engine.ErrFormat):

@@ -28,6 +28,8 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/pkg/mentionall"
+
+	"gopkg.in/yaml.v3"
 )
 
 // jsonOf returns v as encoding/json would decode it.
@@ -57,6 +59,23 @@ func jsonOf(t *testing.T, v *mtproto.JSONValue) any {
 	}
 	t.Fatalf("JSON value %s", v.GetPredicateName())
 	return nil
+}
+
+// radioCredit is MusicRadioCredit of the bff.yaml the stand's one is made of
+// (run.sh).
+func radioCredit(t *testing.T) string {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join("..", "..", "teamgramd", "etc2", "bff.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var c struct {
+		MusicRadioCredit string `yaml:"MusicRadioCredit"`
+	}
+	if err = yaml.Unmarshal(data, &c); err != nil {
+		t.Fatal(err)
+	}
+	return c.MusicRadioCredit
 }
 
 // The app config (task 015): help.getAppConfig gives the whole of
@@ -108,6 +127,12 @@ func TestAppConfig(t *testing.T) {
 		t.Errorf("pluma_mention_all_max_members %v, want %d", m["pluma_mention_all_max_members"], mentionall.MaxMembers)
 	}
 	delete(got.(map[string]any), "pluma_mention_all_max_members")
+	// Whose data the radio of the Music section stands on (task 138).
+	credit := radioCredit(t)
+	if m, _ := got.(map[string]any); credit == "" || m["pluma_music_radio_credit"] != credit {
+		t.Errorf("pluma_music_radio_credit %q, want MusicRadioCredit of bff.yaml %q", m["pluma_music_radio_credit"], credit)
+	}
+	delete(got.(map[string]any), "pluma_music_radio_credit")
 	if !reflect.DeepEqual(got, any(want)) {
 		t.Errorf("help.getAppConfig: %v, want app_config.json %v", got, want)
 	}
@@ -152,6 +177,7 @@ func TestAppConfig(t *testing.T) {
 	}
 	delete(oldGot.(map[string]any), "pluma_probe")
 	delete(oldGot.(map[string]any), "pluma_mention_all_max_members")
+	delete(oldGot.(map[string]any), "pluma_music_radio_credit")
 	if got := oldGot; !reflect.DeepEqual(got, any(want)) {
 		t.Errorf("help.getAppConfig (JSONValue): %v, want app_config.json %v", got, want)
 	}

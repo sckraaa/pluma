@@ -100,7 +100,7 @@ func getListening(ctx context.Context, t *testing.T, u *user, of *mtproto.InputU
 // profile; once the user hides it everybody who saw it is told at once that
 // there is nothing, and nobody it is hidden from sees it again; a block
 // hides it both ways. A build without the Music section is told nothing: no
-// state, no key, no update.
+// state (its getListening is an empty list), no key, no update.
 func TestMusicListening(t *testing.T) {
 	t.Parallel()
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
@@ -147,11 +147,17 @@ func TestMusicListening(t *testing.T) {
 			t.Errorf("%s sees track %d", name, l.GetTrack().GetId())
 		}
 	}
-	if _, err := oldBob.c.InvokeRaw(ctx, &mtproto.TLPlumaMusicGetListening{
+	raw, err := oldBob.c.InvokeRaw(ctx, &mtproto.TLPlumaMusicGetListening{
 		Constructor: oldBob.c.Constructor(mtproto.Predicate_plumaMusic_getListening),
 		Id:          []*mtproto.InputUser{inputUserOf(ctx, t, oldBob, alice)},
-	}); !mtclient.IsRPCError(err, "ERR_ENTERPRISE_IS_BLOCKED") {
-		t.Errorf("a build without the section asked: %v", err)
+	})
+	if err != nil {
+		t.Fatalf("a build without the section asked: %v", err)
+	}
+	// The objects it does not know are left out of the list, whose elements
+	// it could not read (layercompat, TestOwnVectorAnswerWithoutCapability).
+	if list, err := mtclient.DecodeVector(raw); err != nil || len(list) != 0 {
+		t.Errorf("a build without the section was given %d entries, %v", len(list), err)
 	}
 
 	// Hidden from everybody: whoever saw it is told that it is over.

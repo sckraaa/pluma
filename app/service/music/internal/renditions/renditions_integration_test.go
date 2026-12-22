@@ -456,6 +456,43 @@ func TestNotGone(t *testing.T) {
 			t.Fatalf("%v, want ErrGone and the mark", err)
 		}
 	})
+	t.Run("a source that went away a moment after a recording", func(t *testing.T) {
+		e := newEnv(t, nil)
+		f := e.files(nil)
+		played, a, b := e.track(1, true), e.track(2, false), e.track(3, false)
+		e.must(f.Get(t.Context(), played))
+		e.record(1, nil)
+		for _, id := range []int64{a, b} {
+			if _, err := f.Get(t.Context(), id); !errors.Is(err, ErrUnavailable) {
+				t.Errorf("%v, want ErrUnavailable", err)
+			}
+			if e.unavailable(id) {
+				t.Error("marked by a recording older than the refusal")
+			}
+		}
+	})
+	t.Run("a recording asked for before the refusal", func(t *testing.T) {
+		e := newEnv(t, nil)
+		f := e.files(nil)
+		slow, id := e.track(1, false), e.track(2, false)
+		hold := make(chan struct{})
+		e.record(1, &enginetest.Recording{Data: recording(1), Hold: hold})
+		f.timing.secondLook = time.Second
+		got := make(chan error, 1)
+		go func() { _, err := f.Get(t.Context(), slow); got <- err }()
+		eventually(t, "the first asked", func() bool { return e.engine.CallsOf("stream") == 1 })
+		refused := make(chan error, 1)
+		go func() { _, err := f.Get(t.Context(), id); refused <- err }()
+		eventually(t, "the second refused", func() bool { return e.engine.CallsOf("stream") == 2 })
+		close(hold)
+		if err := <-got; err != nil {
+			t.Fatal(err)
+		}
+		e.record(1, nil)
+		if err := <-refused; !errors.Is(err, ErrUnavailable) || e.unavailable(id) {
+			t.Errorf("%v, want ErrUnavailable and no mark", err)
+		}
+	})
 	for name, fault := range map[string]enginetest.Fault{
 		"blocked": enginetest.FaultBlocked, "limited": enginetest.FaultLimited, "failing": enginetest.FaultHTTP, "an error": enginetest.FaultSubsonic,
 	} {
