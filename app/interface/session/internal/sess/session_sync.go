@@ -58,7 +58,7 @@ func (c *session) onSyncRpcResultData(ctx context.Context, reqMsgId int64, data 
 	logx.WithContext(ctx).Debugf("onSyncRpcResultData]]>> - req_msg_id: %d, %d bytes", reqMsgId, len(data))
 	c.pendingQueue.Remove(reqMsgId)
 	gatewayId := c.getGatewayId()
-	c.sendPushRpcResultToQueue(gatewayId, reqMsgId, data)
+	c.sendPushRpcResultToQueue(ctx, gatewayId, reqMsgId, data)
 }
 
 func (c *session) onSyncSessionData(ctx context.Context, obj mtproto.TLObject) {

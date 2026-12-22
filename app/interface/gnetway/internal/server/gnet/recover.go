@@ -76,14 +76,20 @@ func (s *Server) trigger(connId int64, cb func(c gnet.Conn)) {
 // panic in task closes that connection.
 func (s *Server) submit(connId int64, task func()) error {
 	return s.pool.Submit(func() {
-		defer func() {
-			if r := recover(); r != nil {
-				logRecoveredPanic(connId, "worker", r)
-				s.trigger(connId, func(c gnet.Conn) {
-					_ = c.Close()
-				})
-			}
-		}()
-		task()
+		s.runTask(connId, task)
 	})
+}
+
+// runTask runs task on behalf of connection connId; a panic in it closes that
+// connection.
+func (s *Server) runTask(connId int64, task func()) {
+	defer func() {
+		if r := recover(); r != nil {
+			logRecoveredPanic(connId, "worker", r)
+			s.trigger(connId, func(c gnet.Conn) {
+				_ = c.Close()
+			})
+		}
+	}()
+	task()
 }

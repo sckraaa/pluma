@@ -513,6 +513,10 @@ func TestWithTopic(t *testing.T) {
 	if got := WithTopic(sameChatReply(3, nil), user, in); got.GetReplyToTopId() != nil {
 		t.Errorf("to a user: %v", got)
 	}
+	in.TopMsgId = wrapperspb.Int32(0)
+	if got := WithTopic(sameChatReply(3, nil), channel, in); got.GetReplyToTopId() != nil {
+		t.Errorf("top_msg_id 0: %v", got)
+	}
 }
 
 // A quote of a rich text arrives as fragments (layer 232); they are kept on

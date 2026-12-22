@@ -125,6 +125,9 @@ func TestOfficialClientWrappers(t *testing.T) {
 	query = encode(&mtproto.TLInvokeWithLayer{Constructor: mtproto.CRC32_invokeWithLayer, Layer: 228, Query: query})
 	query = encode(&mtproto.TLInvokeAfterMsg{Constructor: mtproto.CRC32_invokeAfterMsg, MsgId: testBindMsgId, Query: query})
 
+	// The message it follows has succeeded.
+	sess.inQueue.AddMsgId(testBindMsgId).state = RECEIVED
+	sess.requestDone(context.Background(), testBindMsgId, outcomeSucceeded)
 	processEncoded(t, sess, testBindMsgId+12, query)
 	if len(w.tmpRpcApiMessageList) != 1 {
 		t.Fatalf("%d requests queued, want 1", len(w.tmpRpcApiMessageList))

@@ -179,7 +179,9 @@ func (s *Server) OnClose(c gnet.Conn, err error) (action gnet.Action) {
 	// Same routing as the data of this key (an unbound temporary key has its
 	// own session wrapper).
 	routeKey, permAuthKeyId := authKey.sessionRoute()
-	if err := s.pool.Submit(func() {
+	// After the messages the connection sent: session must not see one of
+	// them after the end of their connection.
+	if err := s.submitInOrder(c.ConnId(), ctx.sends, 0, true, func() {
 		closeCtx, span := otel.Tracer("gnetway").Start(context.Background(), "SessionCloseSession")
 		defer span.End()
 		err := s.svcCtx.Dao.SessionDispatcher.CloseSession(closeCtx, routeKey, &session.TLSessionCloseSession{
@@ -443,7 +445,7 @@ func (s *Server) onEncryptedMessage(c gnet.Conn, ctx *connContext, authKey *auth
 	// restricted wrapper, whatever perm_auth_key_id they name.
 	routeKey, data := newSessionClientData(s.svcCtx.GatewayId, authKey, connType, clientIp, sessionId, salt, mtpRwaData[16:])
 
-	if err := s.submit(connId, func() {
+	if err := s.submitInOrder(connId, ctx.sends, len(data.Payload), false, func() {
 		defer func() {
 			logx.WithDuration(timex.Since(since)).Infof("onEncryptedMessage: %s", c)
 		}()
@@ -468,7 +470,10 @@ func (s *Server) onEncryptedMessage(c gnet.Conn, ctx *connContext, authKey *auth
 			})
 		}
 	}); err != nil {
-		logx.Errorf("onEncryptedMessage - pool.Submit error: %v, connId: %d", err, connId)
+		// Left out, the message would be overtaken by those behind it: the
+		// connection ends, and the client sends again what was not
+		// acknowledged.
+		return err
 	}
 
 	return nil

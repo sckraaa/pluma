@@ -62,7 +62,7 @@ func (c *MessagesCore) searchCount(in *mtproto.TLMessagesGetSearchCounters, peer
 		}
 		return n.GetV(), nil
 	}
-	if in.GetTopMsgId() != nil {
+	if in.GetTopMsgId().GetValue() != 0 {
 		// A box has no threads.
 		return 0, nil
 	}

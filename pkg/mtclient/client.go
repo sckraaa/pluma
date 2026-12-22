@@ -141,6 +141,9 @@ type Client struct {
 	err        error         // why the client stopped
 	closing    bool
 
+	joined      []Transport // the other connections of the session (Join)
+	joinedReads sync.WaitGroup
+
 	done chan struct{} // closed when the read loop stops
 }
 
@@ -238,9 +241,14 @@ func (c *Client) Layer() int32 { return c.cfg.Layer }
 func (c *Client) Close() error {
 	c.mu.Lock()
 	c.closing = true
+	joined := c.joined
 	c.mu.Unlock()
 	err := c.t.Close()
+	for _, t := range joined {
+		err = errors.Join(err, t.Close())
+	}
 	<-c.done
+	c.joinedReads.Wait()
 	return err
 }
 
@@ -249,7 +257,8 @@ func (c *Client) Close() error {
 // remembers: they are acknowledged again and otherwise ignored, so a repeated
 // update is never queued twice. A server repeats a message only when it got
 // no acknowledgement for it in time, which in a short exchange with this
-// client (acks go out within ackDelay) should not happen: tests can expect 0.
+// client (acks go out within ackDelay) should not happen: tests can expect 0. They are not counted once the
+// session has several connections (Join): the server answers on each of them.
 func (c *Client) Duplicates() int {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -411,7 +420,9 @@ func (c *Client) ackMsgLocked() outMsg {
 
 // writeLocked encrypts and sends msgs: one message as is, several in a
 // msg_container whose msg_id is greater than theirs.
-func (c *Client) writeLocked(msgs []outMsg) error {
+func (c *Client) writeLocked(msgs []outMsg) error { return c.writeToLocked(c.t, msgs) }
+
+func (c *Client) writeToLocked(t Transport, msgs []outMsg) error {
 	m := msgs[0]
 	if len(msgs) > 1 {
 		x := mtproto.NewEncodeBuf(512)
@@ -446,7 +457,7 @@ func (c *Client) writeLocked(msgs []outMsg) error {
 	p = binary.LittleEndian.AppendUint64(p, uint64(c.key.ID))
 	p = append(p, msgKey...)
 	p = append(p, encrypted...)
-	return c.t.WritePacket(p)
+	return t.WritePacket(p)
 }
 
 func (c *Client) newMsgIDLocked() int64 {
@@ -472,15 +483,19 @@ func (c *Client) logf(format string, args ...any) {
 
 func (c *Client) readLoop() {
 	defer close(c.done)
+	c.readFrom(c.t)
+}
+
+func (c *Client) readFrom(t Transport) {
 	for {
-		p, err := c.t.ReadPacket()
+		p, err := t.ReadPacket()
 		if err != nil {
 			c.stop(err)
 			return
 		}
 		if err = c.handlePacket(p); err != nil {
 			c.stop(err)
-			_ = c.t.Close()
+			_ = t.Close()
 			return
 		}
 	}
@@ -550,7 +565,9 @@ func (c *Client) handleMessageLocked(msgID int64, seqno int32, body []byte) erro
 		}
 	}
 	if !c.received.add(msgID) {
-		c.duplicates++
+		if len(c.joined) == 0 {
+			c.duplicates++
+		}
 		c.logf("<- msg_id=%d received before or too old: ignored", msgID)
 		return nil
 	}

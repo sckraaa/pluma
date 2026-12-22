@@ -92,7 +92,7 @@ func (c *MessagesCore) MessagesSearch(in *mtproto.TLMessagesSearch) (*mtproto.Me
 		c.Logger.Errorf("messages.search - error: %v", err)
 		return nil, err
 	}
-	if in.GetTopMsgId() != nil {
+	if in.GetTopMsgId().GetValue() != 0 {
 		// Only a channel has threads: a user's box has none to look in.
 		return emptyMessages(), nil
 	}
