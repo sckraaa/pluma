@@ -35,6 +35,7 @@ func TestRunsAside(t *testing.T) {
 		{&mtproto.TLPlumaMusicGetAlbum{}, true},
 		{&mtproto.TLPlumaMusicGetArtist{}, true},
 		{&mtproto.TLPlumaMusicGetTrackFile{}, true},
+		{&mtproto.TLPlumaMusicGetTrackClip{}, true},
 		{&mtproto.TLPlumaMusicSearch{}, true},
 		{&mtproto.TLPlumaMusicGetRadio{}, true},
 		{&mtproto.TLPlumaMusicGetLyrics{}, true},

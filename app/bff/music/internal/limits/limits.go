@@ -46,6 +46,9 @@ var (
 	Search = Limit{Name: "search", Every: time.Second / 5, Burst: 20}
 	// TrackFile is the limit of plumaMusic.getTrackFile.
 	TrackFile = Limit{Name: "track_file", Every: time.Second, Burst: 60}
+	// TrackClip is the limit of plumaMusic.getTrackClip. A video that is
+	// being prepared is asked for again every few seconds.
+	TrackClip = Limit{Name: "track_clip", Every: 6 * time.Second, Burst: 10}
 	// PlaylistEdit is the limit of the methods that write a playlist.
 	PlaylistEdit = Limit{Name: "playlist_edit", Every: 2 * time.Second, Burst: 30}
 	// Playback is the limit of plumaMusic.reportPlayback. The burst lets a

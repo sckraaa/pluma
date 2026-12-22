@@ -1,0 +1,141 @@
+# The Music section (tasks 133 and 155, ADR 0077 §2, docs/ops/music.md). The
+# metrics are the music service's (music_*, app/service/music) and those
+# teamgramd/deploy/music/host.sh writes on the home server (pluma_music_*,
+# pluma_tunnel_*). The engine behind the service and the service of the
+# videos are on a network Prometheus is not on: music_backend_up tells of
+# them. A server without music has none of the series, and none of these
+# fires. The messenger does not depend on any of it, so all are warnings.
+groups:
+  - name: music
+    rules:
+      # The service is found by DNS, so a container that is not there has no
+      # target and no ServiceDown: this is a target that was there within a
+      # day. Music turned off on purpose fires it for a day: a Silence.
+      - alert: MusicServiceGone
+        expr: |
+          count(max_over_time(up{job="service.music"}[1d])) > 0
+          unless
+          count(up{job="service.music"}) > 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "The music service is gone: the section answers \"unavailable\""
+          description: "docker compose ps -a music; docker compose logs --tail=100 music. A services command without docker-compose.music.yaml removes nothing but leaves dfs without the audio files. docs/ops/music.md, «Тревоги»"
+
+      - alert: MusicBackendDown
+        expr: music_backend_up == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.backend }} behind the music service does not answer"
+          description: "engine: no search, no new tracks, what is in the cache plays; clips: no new videos. docker compose ps music-engine music-ytdlp music-clips and their logs. docs/ops/music.md, «Тревоги»"
+
+      # The canary failed, and twice more, 10 minutes apart: new tracks do
+      # not play for anybody.
+      - alert: MusicCanaryFailing
+        expr: music_canary_ok == 0
+        for: 25m
+        labels: {severity: warning}
+        annotations:
+          summary: "No track comes from YouTube: new tracks do not play"
+          description: "Why: increase(music_canary_total[1h]) by result. limited: YouTube refuses the address, it passes by itself; no_source or cut: usually yt-dlp is behind YouTube, its version and the pinned images: docs/ops/music.md, «Обновление закреплённых версий»"
+
+      # YouTube refuses the address of the house for a while. A series that
+      # appeared within the window is counted too: go-zero makes one with its
+      # first event, which increase does not see.
+      - alert: MusicSourceLimited
+        expr: |
+          sum(increase(music_engine_calls_total{method="stream", result="limited"}[15m])) > 0
+          or
+          count(music_engine_calls_total{method="stream", result="limited"} unless music_engine_calls_total{method="stream", result="limited"} offset 15m) > 0
+          or
+          sum(increase(music_clip_lookups_total{result="limited"}[15m])) > 0
+          or
+          count(music_clip_lookups_total{result="limited"} unless music_clip_lookups_total{result="limited"} offset 15m) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "YouTube limits the address of the server: tracks out of the cache wait or do not play"
+          description: "The helper and the service of the videos leave YouTube alone for 1 to 15 minutes by themselves. If it comes back for hours: fewer recordings at once (Engine.Streams of music.yaml), no videos (MUSIC_CLIPS_URL=off). docs/ops/music.md, «Адрес ограничен»"
+
+      # More than half of at least five fetches of tracks in half an hour
+      # failed for another reason than that the source has none.
+      - alert: MusicFetchesFailing
+        expr: |
+          sum(increase(music_fetches_total[30m])) >= 5
+          and
+          sum(increase(music_fetches_total{result=~"unavailable|error|no_space"}[30m]))
+            / sum(increase(music_fetches_total[30m])) > 0.5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than half of the tracks do not come from the source"
+          description: "sum by (result) (increase(music_fetches_total[30m])); the log of music, lines renditions:. no_space: the volume. docs/ops/music.md, «Тревоги»"
+
+      - alert: MusicClipsFailing
+        expr: |
+          sum(increase(music_clip_fetches_total[2h])) >= 3
+          and
+          sum(increase(music_clip_fetches_total{result=~"unavailable|error|no_space"}[2h]))
+            / sum(increase(music_clip_fetches_total[2h])) > 0.5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than half of the music videos do not come from the source"
+          description: "docker compose logs --tail=50 music-clips says why, in the words of yt-dlp; usually its pinned version is behind YouTube. docs/ops/music.md, «Обновление закреплённых версий»"
+
+      # Older than two days: the daily job of the charts does not get them.
+      - alert: MusicChartsStale
+        expr: time() - music_chart_updated_timestamp_seconds > 2 * 24 * 3600
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "The music chart {{ $labels.chart }} is {{ $value | humanizeDuration }} old"
+          description: "The log of music, lines about charts; the engine. docs/ops/music.md, «Чарты, главная, радио, тексты»"
+
+  # What host.sh writes on the home server.
+  - name: music-host
+    rules:
+      # The caches stop at 30 GiB of the 40 and come down to 27 once an hour:
+      # past 80 % for two hours something else grows there.
+      - alert: MusicVolumeFilling
+        expr: 1 - pluma_music_volume_avail_bytes / pluma_music_volume_size_bytes > 0.8
+        for: 2h
+        labels: {severity: warning}
+        annotations:
+          summary: "The music volume is {{ $value | humanizePercentage }} full"
+          description: "Which directory: pluma_music_volume_used_bytes. At 100 % the older tracks leave the cache for the new ones, and the engine may stop: its data are there too. docs/ops/music.md, «Том»"
+
+      - alert: MusicVolumeNotMounted
+        expr: pluma_music_volume_mounted == 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "The music volume is not mounted: no track plays"
+          description: "pluma-music-host check; systemctl status 'srv-pluma\\x2dmusic.mount'. After mounting recreate the music containers and dfs. docs/ops/music.md, «Том»"
+
+      - alert: MusicRulesMissing
+        expr: pluma_music_rules_up == 0
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "The music containers can reach the private networks of the house"
+          description: "systemctl restart pluma-music-rules; pluma-music-host check. docs/ops/music.md, «Сеть»"
+
+      # The line of the house carries everything of Pluma: with it full, the
+      # messages and calls suffer from what is downloaded.
+      - alert: TunnelSaturated
+        expr: rate(pluma_tunnel_transmit_bytes_total[5m]) / pluma_tunnel_capacity_bytes > 0.85
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "The tunnel {{ $labels.interface }} sends {{ $value | humanizePercentage }} of what the line can"
+          description: "What is downloaded: rate(pluma_cdn_redirects_total[10m]) by result (files served from home), the clips and tracks of music. docs/ops/music.md, «Канал»"
+
+      # The timer stopped: the alerts above are blind.
+      - alert: MusicHostStatsStale
+        expr: time() - pluma_music_stats_timestamp_seconds > 600
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "The metrics of the music volume and the tunnel are {{ $value | humanizeDuration }} old"
+          description: "systemctl status pluma-music-stat.timer pluma-music-stat.service. docs/ops/music.md, «Тревоги»"

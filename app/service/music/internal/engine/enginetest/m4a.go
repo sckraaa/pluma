@@ -55,3 +55,36 @@ func M4A(seconds, size int, seed byte) []byte {
 		box("moof"), box("mdat", second),
 	}, nil)
 }
+
+// Clip is a whole MP4 file with H.264 pictures of width by height and AAC
+// sound of seconds, its index first, as the service music-clips gives, with
+// size bytes of data that nothing can play. The bytes depend on seed.
+func Clip(seconds, width, height, size int, seed byte) []byte {
+	const timescale = 1000
+	u32 := func(v ...uint32) []byte {
+		var b []byte
+		for _, x := range v {
+			b = binary.BigEndian.AppendUint32(b, x)
+		}
+		return b
+	}
+	box := func(typ string, payload ...[]byte) []byte {
+		p := bytes.Join(payload, nil)
+		return append(append(u32(uint32(len(p)+8)), typ...), p...)
+	}
+	trak := func(entry string, w, h int) []byte {
+		return box("trak",
+			box("tkhd", make([]byte, 76), u32(uint32(w)<<16, uint32(h)<<16)),
+			box("mdia", box("minf", box("stbl", box("stsd", u32(0, 1), box(entry, make([]byte, 28)))))))
+	}
+	data := make([]byte, size)
+	for i := range data {
+		data[i] = byte(i) ^ seed
+	}
+	return bytes.Join([][]byte{
+		box("ftyp", []byte("isom"), u32(512), []byte("isomiso2avc1mp41")),
+		box("moov", box("mvhd", u32(0, 0, 0, timescale, uint32(seconds*timescale)), make([]byte, 80)),
+			trak("avc1", width, height), trak("mp4a", 0, 0)),
+		box("mdat", data),
+	}, nil)
+}

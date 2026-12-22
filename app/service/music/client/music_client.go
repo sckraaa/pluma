@@ -34,6 +34,7 @@ type MusicClient interface {
 	PlumaMusicGetAlbum(ctx context.Context, in *mtproto.TLPlumaMusicGetAlbum) (*mtproto.PlumaMusic_AlbumFull, error)
 	PlumaMusicGetArtist(ctx context.Context, in *mtproto.TLPlumaMusicGetArtist) (*mtproto.PlumaMusic_ArtistFull, error)
 	PlumaMusicGetTrackFile(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error)
+	PlumaMusicGetTrackClip(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackClip) (*mtproto.Document, error)
 	PlumaMusicGetLibrary(ctx context.Context, in *mtproto.TLPlumaMusicGetLibrary) (*mtproto.PlumaMusic_Items, error)
 	PlumaMusicGetLibraryIds(ctx context.Context, in *mtproto.TLPlumaMusicGetLibraryIds) (*mtproto.PlumaMusic_LibraryIds, error)
 	PlumaMusicSaveToLibrary(ctx context.Context, in *mtproto.TLPlumaMusicSaveToLibrary) (*mtproto.Bool, error)
@@ -106,6 +107,14 @@ func (m *defaultMusicClient) PlumaMusicGetArtist(ctx context.Context, in *mtprot
 // who asked (pkg/musicfiles).
 func (m *defaultMusicClient) PlumaMusicGetTrackFile(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error) {
 	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetTrackFile(outgoing(ctx), in)
+}
+
+// PlumaMusicGetTrackClip is plumaMusic.getTrackClip id:long = Document;
+//
+// The document comes without a file_reference, as that of
+// PlumaMusicGetTrackFile.
+func (m *defaultMusicClient) PlumaMusicGetTrackClip(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackClip) (*mtproto.Document, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetTrackClip(outgoing(ctx), in)
 }
 
 // PlumaMusicGetLibrary is plumaMusic.getLibrary filter:PlumaMusicFilter offset:string limit:int hash:long = plumaMusic.Items;

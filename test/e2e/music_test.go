@@ -59,8 +59,7 @@ func stringVector(t *testing.T, raw []byte) []string {
 // TestMusicCatalog: the methods of the catalog reach the music service
 // through the session and bff (the route of session.yaml, the service of
 // bff, the music service in etcd) and answer from its registry, with or
-// without the engine; the methods not served yet answer
-// ERR_ENTERPRISE_IS_BLOCKED (task 134).
+// without the engine (task 134).
 func TestMusicCatalog(t *testing.T) {
 	t.Parallel()
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
@@ -112,7 +111,7 @@ func TestMusicCatalog(t *testing.T) {
 		Constructor: c.Constructor(mtproto.Predicate_plumaMusic_getTrackClip),
 		Id:          unknown,
 	})
-	if !mtclient.IsRPCError(err, "ERR_ENTERPRISE_IS_BLOCKED") {
-		t.Errorf("plumaMusic.getTrackClip, not served yet: %v", err)
+	if !mtclient.IsRPCError(err, "MUSIC_TRACK_INVALID") {
+		t.Errorf("plumaMusic.getTrackClip of an unknown id: %v", err)
 	}
 }

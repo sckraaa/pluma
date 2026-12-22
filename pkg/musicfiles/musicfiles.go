@@ -40,10 +40,16 @@ const (
 	// RenditionsDir is the directory of the audio files in the music
 	// directory.
 	RenditionsDir = "renditions"
-	// MimeType is the type of every file: AAC in MP4 (ADR 0077 §4).
+	// MimeType is the type of every audio file: AAC in MP4 (ADR 0077 §4).
 	MimeType = "audio/mp4"
-	// Ext is the extension of every file.
+	// Ext is the extension of every audio file.
 	Ext = ".m4a"
+
+	// ClipsDir is the directory of the music videos (task 155), H.264 and
+	// AAC in MP4, ClipMimeType their type and ClipExt their extension.
+	ClipsDir     = "clips"
+	ClipMimeType = "video/mp4"
+	ClipExt      = ".mp4"
 
 	// shards is into how many directories the files are spread.
 	shards = 256
@@ -51,14 +57,24 @@ const (
 
 // Path is the path of the file of a document in the music directory, with
 // slashes: renditions/<shard>/<document id>.m4a.
-func Path(documentID int64) string {
-	return fmt.Sprintf("%s/%02x/%d%s", RenditionsDir, uint64(documentID)%shards, documentID, Ext)
+func Path(documentID int64) string { return pathOf(RenditionsDir, Ext, documentID) }
+
+// ClipPath is Path of a music video.
+func ClipPath(documentID int64) string { return pathOf(ClipsDir, ClipExt, documentID) }
+
+func pathOf(dir, ext string, documentID int64) string {
+	return fmt.Sprintf("%s/%02x/%d%s", dir, uint64(documentID)%shards, documentID, ext)
 }
 
 // DocumentOf is the document of a file name Path makes, false for another
 // name.
-func DocumentOf(name string) (int64, bool) {
-	digits, ok := strings.CutSuffix(name, Ext)
+func DocumentOf(name string) (int64, bool) { return documentOf(name, Ext) }
+
+// ClipOf is DocumentOf of a music video.
+func ClipOf(name string) (int64, bool) { return documentOf(name, ClipExt) }
+
+func documentOf(name, ext string) (int64, bool) {
+	digits, ok := strings.CutSuffix(name, ext)
 	if !ok {
 		return 0, false
 	}

@@ -35,10 +35,12 @@ groups:
         annotations:
           summary: "{{ $labels.job }}: {{ $value | humanizePercentage }} of RPCs fail with server errors"
 
+      # Not the volume of the music: a cache of a hard size that is meant to
+      # be nearly full, and that nothing else is on (music.yml).
       - alert: DiskSpaceLow
         expr: |
-          node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|iso9660|virtiofs|nfs.*|fuse.*"}
-            / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|iso9660|virtiofs|nfs.*|fuse.*"} < 0.15
+          node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|iso9660|virtiofs|nfs.*|fuse.*", mountpoint!="/srv/pluma-music"}
+            / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|iso9660|virtiofs|nfs.*|fuse.*", mountpoint!="/srv/pluma-music"} < 0.15
         for: 10m
         labels: {severity: warning}
         annotations:
@@ -46,8 +48,8 @@ groups:
 
       - alert: DiskSpaceCritical
         expr: |
-          node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|iso9660|virtiofs|nfs.*|fuse.*"}
-            / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|iso9660|virtiofs|nfs.*|fuse.*"} < 0.05
+          node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs|iso9660|virtiofs|nfs.*|fuse.*", mountpoint!="/srv/pluma-music"}
+            / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs|iso9660|virtiofs|nfs.*|fuse.*", mountpoint!="/srv/pluma-music"} < 0.05
         for: 5m
         labels: {severity: critical}
         annotations:

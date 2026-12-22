@@ -91,6 +91,19 @@ func TestDownloadMusicFile(t *testing.T) {
 			if err == nil && !bytes.Equal(f.GetBytes(), c.want) {
 				t.Fatalf("%d bytes, want %d", len(f.GetBytes()), len(c.want))
 			}
+			if err == nil && f.GetType().GetPredicateName() != mtproto.Predicate_storage_filePartial {
+				t.Errorf("the type of a sound: %v", f.GetType())
+			}
 		})
+	}
+
+	// A music video is answered as an uploaded mp4 is.
+	if err := os.MkdirAll(filepath.Join(dir, "clips", "07"), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	write("clips/07/7.mp4", data)
+	f, err := core(dir).DfsDownloadMusicFile(&dfs.TLDfsDownloadMusicFile{Path: "clips/07/7.mp4", Size: size, Offset: 4096, Limit: 4096})
+	if err != nil || !bytes.Equal(f.GetBytes(), data[4096:8192]) || f.GetType().GetPredicateName() != mtproto.Predicate_storage_fileMp4 {
+		t.Errorf("a video: %v, %v", f.GetType(), err)
 	}
 }

@@ -25,6 +25,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/svc"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/watch"
 	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 
 	_ "github.com/go-sql-driver/mysql"
@@ -52,7 +53,7 @@ func TestDestroy(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := New()
-	s.svcCtx = &svc.ServiceContext{Engine: e, Registry: reg, Files: files, Library: musiclibrary.New(db)}
+	s.svcCtx = &svc.ServiceContext{Engine: e, Registry: reg, Files: files, Watch: watch.New(watch.Canary{Query: "song", Every: time.Hour}, e, map[string]watch.Backend{"engine": e}), Library: musiclibrary.New(db)}
 	s.startBackground()
 	done := make(chan struct{})
 	go func() {

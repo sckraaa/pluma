@@ -44,7 +44,6 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/testinfra"
 	"github.com/testcontainers/testcontainers-go"
 	tcexec "github.com/testcontainers/testcontainers-go/exec"
-	"github.com/testcontainers/testcontainers-go/wait"
 )
 
 // ubuntuImage is the release of the Russian node (Ubuntu 26.04 LTS, amf),
@@ -680,52 +679,15 @@ func TestRelayAlertRulesFire(t *testing.T) {
 	promtoolTest(t, "../../prometheus/server/rules/groupcalls.yml", "groupcalls-relay.test.yml")
 }
 
-// promtoolTest runs promtool test rules of the Prometheus image at home on
-// the rules file with the tests of testdata/<tests>, which name the rules
-// by the file's base name.
+// promtoolTest runs promtool on the rules file with the tests of
+// testdata/<tests>, which name the rules by the file's base name.
 func promtoolTest(t *testing.T, rulesFile, tests string) {
 	t.Helper()
-	ctx := context.Background()
-	image, err := testinfra.ComposeImage("prometheus")
+	out, err := testinfra.TestAlertRules(t.Context(), rulesFile, filepath.Join("testdata", tests))
 	if err != nil {
 		t.Fatal(err)
 	}
-	rules, err := os.ReadFile(rulesFile)
-	if err != nil {
-		t.Fatal(err)
-	}
-	testFile, err := os.ReadFile(filepath.Join("testdata", tests))
-	if err != nil {
-		t.Fatal(err)
-	}
-	c, err := testinfra.RunImage(ctx, image,
-		testcontainers.WithEntrypoint("promtool"),
-		testcontainers.WithCmd("test", "rules", "/rules/"+tests),
-		testcontainers.WithFiles(
-			testcontainers.ContainerFile{Reader: strings.NewReader(string(rules)), ContainerFilePath: "/rules/" + filepath.Base(rulesFile), FileMode: 0o644},
-			testcontainers.ContainerFile{Reader: strings.NewReader(string(testFile)), ContainerFilePath: "/rules/" + tests, FileMode: 0o644},
-		),
-		testcontainers.WithWaitStrategy(wait.ForExit().WithExitTimeout(2*time.Minute)),
-	)
-	if c != nil {
-		t.Cleanup(func() { _ = c.Terminate(context.Background()) })
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
-	st, err := c.State(ctx)
-	if err != nil {
-		t.Fatal(err)
-	}
-	logs, err := c.Logs(ctx)
-	if err != nil {
-		t.Fatal(err)
-	}
-	out, _ := io.ReadAll(logs)
-	if st.ExitCode != 0 {
-		t.Fatalf("promtool test rules: exit %d\n%s", st.ExitCode, out)
-	}
-	t.Logf("promtool: %s", strings.TrimSpace(string(out)))
+	t.Logf("promtool: %s", out)
 }
 
 // fakeSFU stands in for the SFU behind the relay of group calls: it

@@ -114,6 +114,9 @@ type Track struct {
 	// HasLyrics is a track whose words are known (Lyrics); not known yet and
 	// known to have none both leave it false.
 	HasLyrics bool
+	// HasClip is a track known to have a music video (music_clips, kept by
+	// package renditions); one never looked for has none.
+	HasClip bool
 	// Album is the title of AlbumID, Cover its cover; both empty without
 	// an album.
 	Album string

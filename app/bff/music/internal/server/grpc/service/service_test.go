@@ -52,6 +52,7 @@ var served = map[string]bool{
 	"PlumaMusicGetAlbum":       true,
 	"PlumaMusicGetArtist":      true,
 	"PlumaMusicGetTrackFile":   true,
+	"PlumaMusicGetTrackClip":   true,
 	"PlumaMusicGetLibrary":     true,
 	"PlumaMusicGetLibraryIds":  true,
 	"PlumaMusicSaveToLibrary":  true,
@@ -183,6 +184,14 @@ func (m *music) PlumaMusicGetTrackFile(_ context.Context, in *mtproto.TLPlumaMus
 	return mtproto.MakeTLPlumaMusicTrackFile(&mtproto.PlumaMusic_TrackFile{
 		Document: mtproto.MakeTLDocument(&mtproto.Document{Id: in.GetId() * 100, AccessHash: 5, FileReference: []byte{}}).To_Document(),
 	}).To_PlumaMusic_TrackFile(), nil
+}
+
+func (m *music) PlumaMusicGetTrackClip(_ context.Context, in *mtproto.TLPlumaMusicGetTrackClip) (*mtproto.Document, error) {
+	m.files++
+	if m.err != nil {
+		return nil, m.err
+	}
+	return mtproto.MakeTLDocument(&mtproto.Document{Id: in.GetId() * 100, AccessHash: 5, FileReference: []byte{}}).To_Document(), nil
 }
 
 func (m *music) PlumaMusicGetHome(ctx context.Context, _ *mtproto.TLPlumaMusicGetHome) (*mtproto.PlumaMusic_Home, error) {
@@ -358,5 +367,58 @@ func TestSearch(t *testing.T) {
 	}
 	if err == nil || !strings.Contains(err.Error(), "FLOOD_WAIT_1") {
 		t.Errorf("after %d searches: %v, want FLOOD_WAIT_1", m.searches, err)
+	}
+}
+
+// TestGetTrackClip: the video of a track is handed out as its sound is: with
+// a file_reference of the user who asked, within a limit of its own, and
+// not at all without the key or the service.
+func TestGetTrackClip(t *testing.T) {
+	mr := miniredis.RunT(t)
+	key, err := musicfiles.NewKey(strings.Repeat("k", 32))
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := &music{}
+	counters := limits.New(kv.NewStore(kv.KvConf{cache.NodeConf{RedisConf: redis.RedisConf{Host: mr.Addr(), Type: redis.NodeType}, Weight: 100}}))
+	s := New(&svc.ServiceContext{Music: m, FileKey: key, Limits: counters})
+	get := func(ctx context.Context) (*mtproto.Document, error) {
+		return s.PlumaMusicGetTrackClip(ctx, &mtproto.TLPlumaMusicGetTrackClip{Id: 3})
+	}
+	user := callerCtx(t, 42, false)
+	d, err := get(user)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := key.Check(d.GetFileReference(), 42, 300, time.Now()); err != nil {
+		t.Errorf("the reference: %v", err)
+	}
+	if err := key.Check(d.GetFileReference(), 43, 300, time.Now()); err == nil {
+		t.Error("the reference is another user's too")
+	}
+	if _, err := get(callerCtx(t, 43, true)); !errors.Is(err, mtproto.ErrBotMethodInvalid) {
+		t.Errorf("a bot: %v", err)
+	}
+	for _, want := range []error{mtproto.ErrMusicTrackPreparing, mtproto.ErrMusicTrackUnavailable, mtproto.ErrMusicTrackInvalid, mtproto.ErrMusicUnavailable} {
+		m.err = want
+		if _, err := get(user); !mtproto.StatusErrEqual(err, want) {
+			t.Errorf("%v, want %v", err, want)
+		}
+	}
+	m.err = nil
+	for range limits.TrackClip.Burst {
+		if _, err = get(user); err != nil {
+			break
+		}
+	}
+	if err == nil || !strings.Contains(err.Error(), "FLOOD_WAIT_") || m.files != limits.TrackClip.Burst {
+		t.Errorf("after %d calls: %v, want FLOOD_WAIT_X after %d", m.files, err, limits.TrackClip.Burst)
+	}
+	if _, err := s.PlumaMusicGetTrackFile(user, &mtproto.TLPlumaMusicGetTrackFile{Id: 3}); err != nil {
+		t.Errorf("the sound past the limit of the videos: %v", err)
+	}
+	s = New(&svc.ServiceContext{Music: m, Limits: counters})
+	if _, err := get(callerCtx(t, 44, false)); !errors.Is(err, mtproto.ErrMusicUnavailable) {
+		t.Errorf("without a key: %v", err)
 	}
 }

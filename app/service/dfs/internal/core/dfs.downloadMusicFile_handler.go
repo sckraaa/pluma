@@ -19,11 +19,13 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/dfs/dfs"
 	"github.com/teamgram/teamgram-server/app/service/dfs/internal/model"
+	"github.com/teamgram/teamgram-server/pkg/musicfiles"
 )
 
 // DfsDownloadMusicFile
@@ -49,9 +51,13 @@ func (c *DfsCore) DfsDownloadMusicFile(in *dfs.TLDfsDownloadMusicFile) (*mtproto
 		c.Logger.Errorf("dfs.downloadMusicFile - %v", err)
 		return nil, mtproto.ErrFileReferenceExpired
 	}
+	// As an uploaded m4a or mp4 is answered (GetStorageFileTypeConstructor).
+	storage := int32(mtproto.CRC32_storage_filePartial)
+	if strings.HasSuffix(in.GetPath(), musicfiles.ClipExt) {
+		storage = int32(mtproto.CRC32_storage_fileMp4)
+	}
 	return mtproto.MakeTLUploadFile(&mtproto.Upload_File{
-		// As an uploaded m4a is answered (GetStorageFileTypeConstructor).
-		Type:  model.MakeStorageFileType(int32(mtproto.CRC32_storage_filePartial)),
+		Type:  model.MakeStorageFileType(storage),
 		Mtime: int32(time.Now().Unix()),
 		Bytes: b,
 	}).To_Upload_File(), nil

@@ -294,8 +294,16 @@ func (s *Service) PlumaMusicGetTrackFile(ctx context.Context, request *mtproto.T
 
 // PlumaMusicGetTrackClip
 // plumaMusic.getTrackClip id:long = Document;
-func (s *Service) PlumaMusicGetTrackClip(context.Context, *mtproto.TLPlumaMusicGetTrackClip) (*mtproto.Document, error) {
-	return nil, mtproto.ErrEnterpriseIsBlocked
+func (s *Service) PlumaMusicGetTrackClip(ctx context.Context, request *mtproto.TLPlumaMusicGetTrackClip) (*mtproto.Document, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getTrackClip - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetTrackClip(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
 }
 
 // PlumaMusicReportPlayback

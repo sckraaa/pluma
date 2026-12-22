@@ -142,6 +142,18 @@
 | `CdnOriginBusy` | больше 1 % запросов Gcore к источнику за 15 минут получили 503: все места заняты |
 | `CdnDevHttp` (critical) | выдача работает по `http://` (`CDN_DEV_ALLOW_HTTP=1`): так можно только стенду e2e; релизные клиенты такой URL отвергают |
 
+## Музыка
+Правила — `teamgramd/deploy/prometheus/server/rules/music.yml` (задача 133), цель — `music:20681` по DNS (`service.music`): без `docker-compose.music.yaml` цели нет и ничего не срабатывает. Метрики тома, правил сети и туннеля до VPS пишет хост (`pluma-music-host stat`, раз в минуту) в каталог textfile node-exporter; туннель виден только так — node-exporter живёт в своей сети. Панели — строка «Music» дашборда. Перечень алертов и что делать — `docs/ops/music.md`, «Тревоги».
+
+| Алерт | Что значит |
+|---|---|
+| `MusicCanaryFailing` | раз в час сервис берёт с YouTube известную песню; трижды подряд не вышло — новые треки не играют |
+| `MusicSourceLimited` | YouTube отказывает домашнему адресу |
+| `MusicServiceGone`, `MusicBackendDown` | нет контейнера `music`; не отвечает движок или загрузчик клипов |
+| `MusicFetchesFailing`, `MusicClipsFailing`, `MusicChartsStale` | не идут треки, клипы, чарты |
+| `MusicVolumeFilling`, `MusicVolumeNotMounted`, `MusicRulesMissing`, `MusicHostStatsStale` | том музыки, правила её сети, метрики хоста |
+| `TunnelSaturated` | туннель до VPS 10 минут отдаёт больше 85 % домашнего канала — касается всей Pluma, не только музыки |
+
 ## Страна адреса клиента
 Маршрут клиента по стране (края `pluma_edge`, выдачи CDN; задача 109, ADR 0072) берёт страну у authsession (`authsession.getIpCountry`, та же база GeoIP, что у мест сессий) через кэш `pkg/ipcountry` в bff: 10 000 адресов на час. Метрика bff (адресов в ней и в логах нет):
 - `pluma_ipcountry_errors_total` — запросы страны, на которые authsession не ответил; такой клиент получает маршрут неизвестной страны (`*`), ответ не кэшируется. Рост — смотреть authsession (`docker logs` и строки `ipcountry:` в логе bff). Без базы GeoIP ошибок нет: страна просто пустая, это видно по алерту `GeoIPStale`.

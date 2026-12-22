@@ -32,7 +32,8 @@
 #                Google instead of test/e2e/fakepush (a phone or an emulator
 #                with Google Play services gets the notifications)
 #   E2E_APNS_KEY, E2E_APNS_KEY_ID, E2E_APNS_TEAM_ID  the same for APNs
-#   E2E_MUSIC_ENGINE=1  also start the music engine and its YouTube helper
+#   E2E_MUSIC_ENGINE=1  also start the music engine, its YouTube helper and
+#                the service of the music videos
 #                (docker-compose.music.yaml, docs/ops/music.md): the music
 #                tests that need the real catalog run (PLUMA_E2E_MUSIC_ENGINE);
 #                they reach the internet. Without it the music service runs
@@ -121,10 +122,11 @@ TEAMGRAM_SERVICES=(idgen status authsession dfs media music biz msg sync push bf
 # Services outside the teamgram image that must not exit during the run either.
 OWN_SERVICES=(sfu web rufiles)
 # The music engine and its helper (task 132), official images pinned by
-# digest, only with E2E_MUSIC_ENGINE=1: they need the internet. They are
-# pulled once and kept by `down`, as the images of the infrastructure are.
+# digest, and our service of the music videos (task 155), only with
+# E2E_MUSIC_ENGINE=1: they need the internet. The first two are pulled once
+# and kept by `down`, as the images of the infrastructure are.
 if [[ ${E2E_MUSIC_ENGINE:-} == 1 ]]; then
-	OWN_SERVICES+=(music-engine music-ytdlp)
+	OWN_SERVICES+=(music-engine music-ytdlp music-clips)
 fi
 SERVICES=(mysql redis kafka kafka-init etcd garage jaeger migrate storage-init fakepush fakecodes fakestt faketranslate fakemail fakemaps fakeinline fakecdn "${OWN_SERVICES[@]}" "${TEAMGRAM_SERVICES[@]}")
 
@@ -145,6 +147,7 @@ export E2E_FAKEMAPS_IMAGE=${E2E_FAKEMAPS_IMAGE:-pluma-e2e-fakemaps:$E2E_PROJECT}
 export E2E_FAKEINLINE_IMAGE=${E2E_FAKEINLINE_IMAGE:-pluma-e2e-fakeinline:$E2E_PROJECT}
 export E2E_FAKECDN_IMAGE=${E2E_FAKECDN_IMAGE:-pluma-e2e-fakecdn:$E2E_PROJECT}
 export E2E_RUFILES_IMAGE=${E2E_RUFILES_IMAGE:-pluma-e2e-rufiles:$E2E_PROJECT}
+export PLUMA_MUSIC_CLIPS_IMAGE=${PLUMA_MUSIC_CLIPS_IMAGE:-pluma-e2e-music-clips:$E2E_PROJECT}
 export PLUMA_SFU_IMAGE=${PLUMA_SFU_IMAGE:-pluma-e2e-sfu:$E2E_PROJECT}
 # A crash must fail the test, not be hidden by a restart.
 export TEAMGRAM_RESTART=${TEAMGRAM_RESTART:-no}
@@ -636,7 +639,7 @@ cmd_down() {
 		compose down --volumes --remove-orphans --timeout 60 || true
 	fi
 	if [[ ${E2E_KEEP_IMAGE:-} != 1 ]]; then
-		docker image rm "$TEAMGRAM_IMAGE" "$PLUMA_BACKUP_IMAGE" "$E2E_FAKEPUSH_IMAGE" "$E2E_FAKECODES_IMAGE" "$E2E_FAKESTT_IMAGE" "$E2E_FAKETRANSLATE_IMAGE" "$E2E_FAKEMAIL_IMAGE" "$E2E_FAKEMAPS_IMAGE" "$E2E_FAKEINLINE_IMAGE" "$E2E_FAKECDN_IMAGE" "$E2E_RUFILES_IMAGE" "$PLUMA_SFU_IMAGE" >/dev/null 2>&1 || true
+		docker image rm "$TEAMGRAM_IMAGE" "$PLUMA_BACKUP_IMAGE" "$E2E_FAKEPUSH_IMAGE" "$E2E_FAKECODES_IMAGE" "$E2E_FAKESTT_IMAGE" "$E2E_FAKETRANSLATE_IMAGE" "$E2E_FAKEMAIL_IMAGE" "$E2E_FAKEMAPS_IMAGE" "$E2E_FAKEINLINE_IMAGE" "$E2E_FAKECDN_IMAGE" "$E2E_RUFILES_IMAGE" "$PLUMA_MUSIC_CLIPS_IMAGE" "$PLUMA_SFU_IMAGE" >/dev/null 2>&1 || true
 	fi
 	rm -f "$ENV_FILE" "$KEY_FILE" "$OAUTH_KEY_FILE" "$APNS_KEY_FILE" "$FCM_CREDENTIALS_FILE" "$PUSH_CONFIG" "$BFF_CONFIG"
 	rm -rf "$SFU_CERTS" "$GROUPCALLS_CERTS" "$RUFILES_TLS" "$RUFILES_CA" "$RELEASES_SECRETS"

@@ -34,6 +34,9 @@ var (
 	// music-prototype eval/youtube/summary.md) and for an id it does not
 	// know, so one answer is not yet the word on the song.
 	ErrNoSource = errors.New("engine: no source plays the song")
+	// ErrLimited is the source refusing this server for a while, whatever
+	// the song; it is an ErrUnavailable.
+	ErrLimited = fmt.Errorf("%w: the source refuses this address for now", ErrUnavailable)
 	// ErrFormat is a recording in another format than AAC in MP4.
 	ErrFormat = errors.New("engine: the recording is not AAC in MP4")
 )
@@ -86,6 +89,8 @@ func (c *Client) OpenStream(ctx context.Context, id string) (*Stream, error) {
 		metricCalls.Inc("stream", "ok")
 	case errors.Is(err, ErrNoSource), errors.Is(err, ErrFormat):
 		metricCalls.Inc("stream", "not_found")
+	case errors.Is(err, ErrLimited):
+		metricCalls.Inc("stream", "limited")
 	default:
 		metricCalls.Inc("stream", "unavailable")
 	}
@@ -133,10 +138,12 @@ func streamError(resp *http.Response) error {
 		return errCredentials
 	case e.Code == codeNotFound && !strings.Contains(strings.ToLower(e.Message), "blocked"):
 		return ErrNoSource
-	default:
+	case e.Code == codeNotFound, resp.StatusCode == http.StatusTooManyRequests:
 		// The source refuses the server for now ("Songs from the web are
 		// blocked on this server", "Too many songs from the web right now"):
 		// that says nothing about the song.
+		return fmt.Errorf("%w: stream: HTTP %d, Subsonic error %d: %s", ErrLimited, resp.StatusCode, e.Code, e.Message)
+	default:
 		return fmt.Errorf("%w: stream: HTTP %d, Subsonic error %d: %s", ErrUnavailable, resp.StatusCode, e.Code, e.Message)
 	}
 }

@@ -76,6 +76,10 @@ func (s *Server) startBackground() {
 	ctx, stop := context.WithCancel(context.Background())
 	s.stop, s.background = stop, threading.NewRoutineGroup()
 	s.background.RunSafe(func() { s.svcCtx.Files.Run(ctx) })
+	if s.svcCtx.Clips != nil {
+		s.background.RunSafe(func() { s.svcCtx.Clips.Run(ctx) })
+	}
+	s.background.RunSafe(func() { s.svcCtx.Watch.Run(ctx) })
 	s.background.RunSafe(func() { core.MeasureLibraries(ctx, s.svcCtx.Library) })
 	s.background.RunSafe(func() { s.svcCtx.Home.Run(ctx) })
 	s.background.RunSafe(func() {
@@ -98,6 +102,9 @@ func (s *Server) Destroy() {
 	// The fetches let go of their tracks, so that the next process need not
 	// wait for their leases to run out.
 	s.svcCtx.Files.Stop()
+	if s.svcCtx.Clips != nil {
+		s.svcCtx.Clips.Stop()
+	}
 	s.background.Wait()
 	// Last: it closes the log.
 	s.grpcSrv.Stop()

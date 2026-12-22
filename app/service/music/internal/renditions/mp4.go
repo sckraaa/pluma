@@ -23,27 +23,66 @@ import (
 	"math"
 )
 
-// errNotWhole is a file that is no whole MP4 with AAC sound.
-var errNotWhole = errors.New("renditions: not a whole AAC file in MP4")
+// errNotWhole is a file that is no whole MP4 of the format of its kind.
+var errNotWhole = errors.New("renditions: not a whole MP4 file of the format")
 
 // maxHeader bounds the boxes read into memory: moov and sidx are a few KB
 // even for an hour of sound (music-prototype eval/youtube/summary.md).
 const maxHeader = 8 << 20
 
-// sound is what an MP4 file says of itself.
-type sound struct {
-	// seconds is the length of the sound, 0 when the file does not say.
+// media is what an MP4 file says of itself, and what its document needs
+// beside it.
+type media struct {
+	// seconds is the length, 0 when the file does not say.
 	seconds float64
+	// aac is a track of AAC sound, h264 one of H.264 pictures of width by
+	// height as they are shown.
+	aac, h264     bool
+	width, height int32
+	// other is a track of sound or pictures in another codec.
+	other bool
+	// indexed is a file whose index comes before its data, which a client
+	// can play while it still comes.
+	indexed bool
+
+	// preview is the protobuf of the mtproto.Photo of a music video,
+	// previewID its id.
+	preview   []byte
+	previewID int64
+}
+
+// inspectAudio checks a recording of the sound of a track.
+func inspectAudio(r io.ReaderAt, size int64) (*media, error) {
+	m, err := inspect(r, size)
+	if err == nil && !m.aac {
+		err = fmt.Errorf("%w: no AAC sound", errNotWhole)
+	}
+	return m, err
+}
+
+// inspectClip checks a music video: H.264 and AAC, the index first.
+func inspectClip(r io.ReaderAt, size int64) (*media, error) {
+	m, err := inspect(r, size)
+	switch {
+	case err != nil:
+		return nil, err
+	case !m.h264 || !m.aac || m.other:
+		return nil, fmt.Errorf("%w: H.264 %t, AAC %t, another codec %t", errNotWhole, m.h264, m.aac, m.other)
+	case !m.indexed:
+		return nil, fmt.Errorf("%w: the index comes last", errNotWhole)
+	case m.width <= 0 || m.height <= 0:
+		return nil, fmt.Errorf("%w: a picture of %d x %d", errNotWhole, m.width, m.height)
+	}
+	return m, nil
 }
 
 // inspect walks the boxes of an MP4 file of size bytes (ISO/IEC 14496-12):
 // they must fill it exactly, so a file cut short is found out even if its
-// length was not known beforehand, and its sound must be AAC. The recordings
-// of the source are fragmented: ftyp, moov, sidx, then moof and mdat in
-// turn.
-func inspect(r io.ReaderAt, size int64) (*sound, error) {
-	s := &sound{}
-	var hasMoov, hasData, hasAAC bool
+// length was not known beforehand. The recordings of the source are
+// fragmented: ftyp, moov, sidx, then moof and mdat in turn.
+func inspect(r io.ReaderAt, size int64) (*media, error) {
+	s := &media{}
+	var hasMoov, hasData bool
 	for at := int64(0); at < size; {
 		typ, header, length, err := boxAt(r, at, size)
 		if err != nil {
@@ -65,20 +104,15 @@ func inspect(r io.ReaderAt, size int64) (*sound, error) {
 				s.seconds = max(s.seconds, sidxSeconds(b))
 				break
 			}
-			hasMoov = true
-			seconds, aac := moov(b)
-			s.seconds = max(s.seconds, seconds)
-			hasAAC = hasAAC || aac
+			hasMoov, s.indexed = true, !hasData
+			moov(b, s)
 		case "mdat":
 			hasData = true
 		}
 		at += length
 	}
-	switch {
-	case !hasMoov || !hasData:
+	if !hasMoov || !hasData {
 		return nil, fmt.Errorf("%w: moov %t, mdat %t", errNotWhole, hasMoov, hasData)
-	case !hasAAC:
-		return nil, fmt.Errorf("%w: no AAC sound", errNotWhole)
 	}
 	return s, nil
 }
@@ -129,15 +163,18 @@ func children(b []byte, fn func(typ string, payload []byte)) {
 	}
 }
 
-// moov reads the length a moov names (mvhd, or mehd of a fragmented file)
-// and whether a track of it is AAC (mp4a).
-func moov(b []byte) (seconds float64, aac bool) {
+// moov reads into m the length a moov names (mvhd, or mehd of a fragmented
+// file), the codecs of its tracks and the size of its pictures.
+func moov(b []byte, m *media) {
 	var timescale, duration, fragments uint64
+	var width, height int32 // of the track being read
 	var walk func(typ string, p []byte)
 	walk = func(typ string, p []byte) {
 		switch typ {
 		case "trak", "mdia", "minf", "stbl", "mvex":
 			children(p, walk)
+		case "tkhd":
+			width, height = shownSize(p)
 		case "mvhd":
 			timescale, duration = timeAndLength(p, 8, 16)
 		case "mehd":
@@ -147,19 +184,38 @@ func moov(b []byte) (seconds float64, aac bool) {
 				fragments = uint64(binary.BigEndian.Uint32(p[4:]))
 			}
 		case "stsd":
-			if len(p) >= 8 {
-				children(p[8:], func(entry string, _ []byte) { aac = aac || entry == "mp4a" })
+			if len(p) < 8 {
+				return
 			}
+			children(p[8:], func(entry string, _ []byte) {
+				switch entry {
+				case "mp4a":
+					m.aac = true
+				case "avc1", "avc3":
+					m.h264, m.width, m.height = true, width, height
+				default:
+					m.other = true
+				}
+			})
 		}
 	}
 	children(b, walk)
 	if timescale == 0 {
-		return 0, aac
+		return
 	}
 	if duration == math.MaxUint32 || duration == math.MaxUint64 { // not known
 		duration = 0
 	}
-	return float64(max(duration, fragments)) / float64(timescale), aac
+	m.seconds = max(m.seconds, float64(max(duration, fragments))/float64(timescale))
+}
+
+// shownSize reads the size of the pictures of a track from its tkhd: its
+// last two fields, 16.16 fixed point.
+func shownSize(p []byte) (width, height int32) {
+	if len(p) < 8 {
+		return 0, 0
+	}
+	return int32(binary.BigEndian.Uint32(p[len(p)-8:]) >> 16), int32(binary.BigEndian.Uint32(p[len(p)-4:]) >> 16)
 }
 
 // timeAndLength reads the timescale and the duration of a mvhd, which

@@ -33,6 +33,16 @@ scrape_configs:
         port: 9379
         refresh_interval: 60s
 
+  # The optional music service (docker-compose.music.yaml, task 134): by DNS
+  # as well. The engine behind it and the service of the videos are on a
+  # network of their own: music_backend_up of the music service tells of them.
+  - job_name: service.music
+    dns_sd_configs:
+      - names: ["music"]
+        type: A
+        port: 20681
+        refresh_interval: 60s
+
   # The SFU of group calls (docker-compose.sfu.yaml, task 093): by DNS as
   # well. A node on another machine (the edge of task 096) comes from a
   # target file of this host, PLUMA_PROMETHEUS_TARGETS/sfu*.json.

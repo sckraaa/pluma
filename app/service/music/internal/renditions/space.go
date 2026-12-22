@@ -56,7 +56,7 @@ const (
 // asked for the longest go first; those handed out within Protected are the
 // last, and go too when nothing else is left: the limit of the disk is
 // stronger (ADR 0077 §4).
-func (f *Files) reserve(ctx context.Context, size int64) (written func(), err error) {
+func (f *cache) reserve(ctx context.Context, size int64) (written func(), err error) {
 	f.space.Lock()
 	defer f.space.Unlock()
 	for {
@@ -88,13 +88,13 @@ func (f *Files) reserve(ctx context.Context, size int64) (written func(), err er
 }
 
 // used is what the files of the cache take and how many they are.
-func (f *Files) used(ctx context.Context) (bytes, files int64, err error) {
-	err = f.db.QueryRowContext(ctx, "SELECT COALESCE(SUM(size), 0), COUNT(*) FROM music_renditions WHERE state = ?", musicfiles.StateReady).Scan(&bytes, &files)
+func (f *cache) used(ctx context.Context) (bytes, files int64, err error) {
+	err = f.db.QueryRowContext(ctx, "SELECT COALESCE(SUM(size), 0), COUNT(*) FROM music_renditions WHERE state = ? AND kind = ?", musicfiles.StateReady, f.kind.name).Scan(&bytes, &files)
 	if err != nil {
 		return 0, 0, fmt.Errorf("renditions: %w", err)
 	}
-	metricCacheBytes.Set(float64(bytes))
-	metricCacheFiles.Set(float64(files))
+	f.kind.metrics.bytes.Set(float64(bytes))
+	f.kind.metrics.files.Set(float64(files))
 	return bytes, files, nil
 }
 
@@ -108,9 +108,9 @@ func freeBytes(dir string) (int64, error) {
 
 // evictOldest evicts the file not handed out for the longest, and only one
 // not handed out since before when that is not 0; false when there is none.
-func (f *Files) evictOldest(ctx context.Context, before int64) (bool, error) {
+func (f *cache) evictOldest(ctx context.Context, before int64) (bool, error) {
 	for {
-		query, args := "SELECT "+renditionColumns+" WHERE state = ?", []any{musicfiles.StateReady}
+		query, args := "SELECT "+renditionColumns+" WHERE state = ? AND kind = ?", []any{musicfiles.StateReady, f.kind.name}
 		if before != 0 {
 			query, args = query+" AND handed_at < ?", append(args, before)
 		}
@@ -136,13 +136,13 @@ func (f *Files) evictOldest(ctx context.Context, before int64) (bool, error) {
 // evict takes the file out of the cache unless it was handed out since r was
 // read; false then. The row goes first: the file is not handed out any more
 // when it is removed.
-func (f *Files) evict(ctx context.Context, r *Rendition, reason string) (bool, error) {
+func (f *cache) evict(ctx context.Context, r *Rendition, reason string) (bool, error) {
 	ok, err := f.exec(ctx, "UPDATE music_renditions SET state = ?, ready_track_id = NULL, evicted_at = ? WHERE document_id = ? AND state = ? AND handed_at = ?",
 		musicfiles.StateEvicted, f.millis(), r.DocumentID, musicfiles.StateReady, r.handedAt)
 	if err != nil || !ok {
 		return false, err
 	}
-	metricEvictions.Inc(reason)
+	f.kind.metrics.evictions.Inc(reason)
 	if err := os.Remove(filepath.Join(f.cfg.Dir, filepath.FromSlash(r.path))); err != nil && !errors.Is(err, os.ErrNotExist) {
 		// The sweep removes it as a file without a row.
 		return true, fmt.Errorf("renditions: %w", err)
@@ -150,12 +150,12 @@ func (f *Files) evict(ctx context.Context, r *Rendition, reason string) (bool, e
 	return true, nil
 }
 
-// Run keeps the cache in order until ctx is done.
-func (f *Files) Run(ctx context.Context) {
-	t := time.NewTicker(sweepEvery)
+// every runs job now and then once in period, until ctx is done.
+func every(ctx context.Context, period time.Duration, job func(context.Context)) {
+	t := time.NewTicker(period)
 	defer t.Stop()
 	for {
-		f.sweep(ctx)
+		job(ctx)
 		select {
 		case <-ctx.Done():
 			return
@@ -166,7 +166,7 @@ func (f *Files) Run(ctx context.Context) {
 
 // sweep does each of the upkeeps; one that fails is logged and does not keep
 // the others from running.
-func (f *Files) sweep(ctx context.Context) {
+func (f *cache) sweep(ctx context.Context) {
 	for _, job := range []struct {
 		name string
 		run  func(context.Context) error
@@ -174,17 +174,26 @@ func (f *Files) sweep(ctx context.Context) {
 		{"files without a row", f.sweepFiles},
 		{"room", f.trim},
 		{"old rows", f.purge},
-		{"unavailable tracks", f.recheck},
 	} {
 		if err := job.run(ctx); err != nil && ctx.Err() == nil {
-			logx.WithContext(ctx).Errorf("renditions: the sweep of %s: %v", job.name, err)
+			logx.WithContext(ctx).Errorf("renditions: %s: the sweep of %s: %v", f.kind.name, job.name, err)
 		}
+	}
+}
+
+// Run keeps the cache in order until ctx is done.
+func (f *Files) Run(ctx context.Context) { every(ctx, sweepEvery, f.sweep) }
+
+func (f *Files) sweep(ctx context.Context) {
+	f.cache.sweep(ctx)
+	if err := f.recheck(ctx); err != nil && ctx.Err() == nil {
+		logx.WithContext(ctx).Errorf("renditions: the unavailable tracks: %v", err)
 	}
 }
 
 // sweepFiles removes the unfinished files whose writer is gone and the files
 // no row names, and evicts the rows whose file is not there.
-func (f *Files) sweepFiles(ctx context.Context) error {
+func (f *cache) sweepFiles(ctx context.Context) error {
 	parts, err := os.ReadDir(f.tmp())
 	if err != nil {
 		return err
@@ -199,7 +208,7 @@ func (f *Files) sweepFiles(ctx context.Context) error {
 	}
 
 	ready := map[int64]*Rendition{}
-	rows, err := f.db.QueryContext(ctx, "SELECT "+renditionColumns+" WHERE state = ?", musicfiles.StateReady)
+	rows, err := f.db.QueryContext(ctx, "SELECT "+renditionColumns+" WHERE state = ? AND kind = ?", musicfiles.StateReady, f.kind.name)
 	if err != nil {
 		return errors.Join(append(errs, err)...)
 	}
@@ -225,7 +234,7 @@ func (f *Files) sweepFiles(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		id, ours := musicfiles.DocumentOf(e.Name())
+		id, ours := f.kind.documentOf(e.Name())
 		if e.IsDir() || !ours {
 			return nil
 		}
@@ -269,7 +278,7 @@ func olderThan(e fs.DirEntry, now time.Time, age time.Duration) (bool, error) {
 
 // trim makes room down to trimTo of the limit with the files not handed out
 // within Protected.
-func (f *Files) trim(ctx context.Context) error {
+func (f *cache) trim(ctx context.Context) error {
 	f.space.Lock()
 	defer f.space.Unlock()
 	for {
@@ -289,7 +298,7 @@ func (f *Files) trim(ctx context.Context) error {
 
 // purge forgets the files that left the cache long ago and the leases
 // nobody let go.
-func (f *Files) purge(ctx context.Context) error {
+func (f *cache) purge(ctx context.Context) error {
 	now := f.now()
 	_, err := f.exec(ctx, "DELETE FROM music_renditions WHERE state = ? AND evicted_at < ?", musicfiles.StateEvicted, now.Add(-keepEvicted).UnixMilli())
 	_, lerr := f.exec(ctx, "DELETE FROM music_fetches WHERE lease_until < ?", now.Add(-time.Hour).UnixMilli())
@@ -324,7 +333,7 @@ func (f *Files) recheck(ctx context.Context) error {
 }
 
 func (f *Files) dueRechecks(ctx context.Context) ([]int64, error) {
-	rows, err := f.db.QueryContext(ctx, "SELECT track_id FROM music_unavailable_tracks WHERE checked_at <= ? ORDER BY checked_at LIMIT ?",
+	rows, err := f.db.QueryContext(ctx, "SELECT track_id FROM music_unavailable_tracks WHERE checked_at <= ? AND removed_at = 0 ORDER BY checked_at LIMIT ?",
 		f.now().Add(-Recheck).UnixMilli(), recheckBatch)
 	if err != nil {
 		return nil, err
@@ -350,7 +359,7 @@ func (f *Files) recheckTrack(ctx context.Context, trackID int64) error {
 	switch {
 	case err == nil:
 		s.Body.Close()
-		_, err = f.exec(ctx, "DELETE FROM music_unavailable_tracks WHERE track_id = ?", trackID)
+		_, err = f.exec(ctx, "DELETE FROM music_unavailable_tracks WHERE track_id = ? AND removed_at = 0", trackID)
 		return err
 	case errors.Is(err, engine.ErrNoSource), errors.Is(err, engine.ErrFormat):
 		return f.mark(ctx, trackID)

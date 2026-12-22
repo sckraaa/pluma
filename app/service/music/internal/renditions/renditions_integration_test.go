@@ -437,6 +437,20 @@ func TestNotGone(t *testing.T) {
 		e.record(1, &enginetest.Recording{Data: recording(1), Fails: 1})
 		e.must(f.Get(t.Context(), id))
 	})
+	t.Run("no source for a moment by an id found anew", func(t *testing.T) {
+		e := newEnv(t, nil)
+		f := e.files(nil)
+		played, id := e.track(1, true), e.track(2, false)
+		e.must(f.Get(t.Context(), played))
+		e.engine.Lock()
+		e.engine.Search["Artist Song 2"] = engine.SearchResult{Songs: []engine.Song{{ID: "new", Title: "Song 2", Artist: "Artist", Duration: 201}}}
+		e.engine.Recordings["new"] = &enginetest.Recording{Data: recording(2), Fails: 1}
+		e.engine.Unlock()
+		e.must(f.Get(t.Context(), id))
+		if e.unavailable(id) {
+			t.Error("marked by one refusal")
+		}
+	})
 	t.Run("a source that has nothing at all", func(t *testing.T) {
 		e := newEnv(t, nil)
 		f := e.files(nil)
