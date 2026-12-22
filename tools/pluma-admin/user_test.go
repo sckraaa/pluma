@@ -206,6 +206,7 @@ func TestLoadsUserConfig(t *testing.T) {
 	t.Setenv("CDN_AVOID_TTL", "")
 	t.Setenv("CDN_MUSIC_SHARE", "")
 	t.Setenv("MUSIC_FILE_KEY", "")
+	t.Setenv("MUSIC_ENABLED", "")
 	t.Setenv("SEARXNG_URL", "")
 	t.Setenv("INLINE_IMPORT_DAILY_BYTES", "")
 	t.Setenv("KLIPY_API_KEY", "")

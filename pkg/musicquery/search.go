@@ -53,6 +53,9 @@ type Answer struct {
 	// one had answered. The answer holds what the earlier ones found and
 	// must not be cached; nil when every variant tried answered.
 	Incomplete error
+	// lone is set for a song by its title alone that nothing else in the
+	// answer speaks for (ranked.lone).
+	lone bool
 }
 
 // confidentCoverage is the share of the query's words the top row must carry
@@ -61,7 +64,9 @@ const confidentCoverage = 0.85
 
 // Search asks the engine for the variants of query in order and stops at
 // the first answer that is confident; the rows of all variants tried are
-// ranked together. The error of the first call is returned as it is (the
+// ranked together. A song title in Latin letters that only a cover answers
+// ("gruppa krovi") is not left there: the title in Cyrillic is asked for
+// too, for the one who is covered may be found by it alone. The error of the first call is returned as it is (the
 // engine cannot be reached); a later failure ends the search with what was
 // found and is reported in Answer.Incomplete; a cancelled ctx returns its
 // error. A query without letters or digits returns an empty answer and
@@ -84,11 +89,18 @@ func Search(ctx context.Context, e Engine, query string) (Answer, error) {
 		}
 		merged.merge(res)
 		ans := Rank(query, variants[:i+1], merged)
-		if ans.Confident || i == len(variants)-1 {
+		if i == len(variants)-1 || ans.Confident && !onlyCovered(ans, v, variants[i+1]) {
 			return ans, nil
 		}
 	}
 	return Rank(query, variants, merged), nil
+}
+
+// onlyCovered reports whether ans to the variant v, a title in Latin
+// letters, may be covers of a song that the next variant finds by its title
+// in Cyrillic.
+func onlyCovered(ans Answer, v, next Variant) bool {
+	return ans.lone && next.Kind == VariantTranslit && ScriptOf(v.Text) == ScriptLatin
 }
 
 // Rank orders the rows of r for query, whose variants tried are tried, and
@@ -103,6 +115,7 @@ func Rank(query string, tried []Variant, r Results) Answer {
 		}
 	}
 	m := rank(forms, r)
+	ans.lone = m.lone
 
 	songOrder := order(m.songs)
 	albumOrder := order(m.albums)
@@ -128,6 +141,11 @@ func Rank(query string, tried []Variant, r Results) Answer {
 	case ans.Intent == IntentAlbum && album != nil && album.coverage >= 0.5:
 		ans.Top = KindAlbum
 		ans.Confident = exactAlbum
+	case album != nil && album.another:
+		// "The Dark Side of the Moon" is a band too, but the album of Pink
+		// Floyd to whoever asks for it.
+		ans.Top = KindAlbum
+		ans.Confident = true
 	case exactArtist && (song == nil || song.artist || !exactSong):
 		// An artist's name; but "Yesterday" is the song when the artist
 		// called "Yesterday" has no song in the answer.

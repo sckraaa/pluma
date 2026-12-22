@@ -60,6 +60,9 @@ type ServiceContext struct {
 	// MusicFiles checks the requests for the documents of the Music section
 	// (task 135); nil: every document is an ordinary one.
 	MusicFiles *MusicFiles
+	// Access counts the files read with a wrong access_hash (task 162);
+	// nil: nothing is counted.
+	Access *FileAccess
 	// Business checks the uploads of a connected bot of Telegram Business
 	// for a chat of its account (task 105).
 	Business *business.Store
@@ -79,6 +82,8 @@ func NewServiceContext(c config.Config, plugin1 plugin.ThumbFilesPlugin, plugin2
 	logx.Must(err)
 	music, err := newMusicFiles(c.MusicFileKey, boxes, d.AuthsessionClient)
 	logx.Must(err)
+	access, err := NewFileAccess(d.MediaClient)
+	logx.Must(err)
 	runtime, err := startCDN(c, d, music.Store)
 	logx.Must(err)
 	s := &ServiceContext{
@@ -90,6 +95,7 @@ func NewServiceContext(c config.Config, plugin1 plugin.ThumbFilesPlugin, plugin2
 		Business:   business.NewStore(db),
 		WebFiles:   webFiles,
 		MusicFiles: music,
+		Access:     access,
 		Maps:       maps,
 		cdn:        runtime,
 	}

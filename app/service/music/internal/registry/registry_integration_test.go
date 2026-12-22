@@ -380,8 +380,8 @@ func TestCovers(t *testing.T) {
 	if list[2].Cover.Photo != nil {
 		t.Errorf("the placeholder became a cover: %q", list[2].Cover.Photo)
 	}
-	if n := f.engine.CallsOf("getCoverArt"); n != 3 {
-		t.Errorf("%d calls of getCoverArt, want 3 (two covers, one placeholder)", n)
+	if n := f.engine.CallsOf("getCoverArt"); n != 4 {
+		t.Errorf("%d calls of getCoverArt, want 4 (two covers, two placeholders)", n)
 	}
 	if n := f.count(t, "SELECT COUNT(*) FROM music_albums WHERE cover_state = 2"); n != 1 {
 		t.Errorf("%d albums without a cover, want 1", n)
@@ -393,7 +393,7 @@ func TestCovers(t *testing.T) {
 		t.Fatal(err)
 	}
 	f.r.EnsureCovers(ctx, []*Cover{list[0].Cover, list[1].Cover}, time.Second)
-	if string(list[0].Cover.Photo) != "photo 1" || f.engine.CallsOf("getCoverArt") != 3 {
+	if string(list[0].Cover.Photo) != "photo 1" || f.engine.CallsOf("getCoverArt") != 4 {
 		t.Errorf("again: %q, %d calls", list[0].Cover.Photo, f.engine.CallsOf("getCoverArt"))
 	}
 
@@ -508,16 +508,16 @@ func TestCoversOfLongList(t *testing.T) {
 	}
 	wg.Wait()
 
-	// The engine free: the first maxCoverFetches covers, and the
-	// placeholder once.
+	// The engine free: the first maxCoverFetches covers, and the two
+	// placeholders once.
 	list, _ = f.r.Tracks(ctx, ids)
 	covers = covers[:0]
 	for _, tr := range list {
 		covers = append(covers, tr.Cover)
 	}
 	f.r.EnsureCovers(ctx, covers, 10*time.Second)
-	if n := f.engine.CallsOf("getCoverArt"); n != maxCoverFetches+1 {
-		t.Errorf("%d calls of getCoverArt, want %d", n, maxCoverFetches+1)
+	if n := f.engine.CallsOf("getCoverArt"); n != maxCoverFetches+2 {
+		t.Errorf("%d calls of getCoverArt, want %d", n, maxCoverFetches+2)
 	}
 	if n := f.count(t, "SELECT COUNT(*) FROM music_albums WHERE cover_state = 1"); n != maxCoverFetches {
 		t.Errorf("%d covers stored, want %d", n, maxCoverFetches)

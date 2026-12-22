@@ -440,6 +440,8 @@ var optionalVars = map[string]bool{
 	// The key of the file references of the Music section (task 135): no
 	// track plays without it.
 	"MUSIC_FILE_KEY": true,
+	// The switch of the section (ADR 0077 §11): off when empty.
+	"MUSIC_ENABLED": true,
 	// The countries of the charts (task 138): their defaults when empty.
 	"MUSIC_CHART_CIS":   true,
 	"MUSIC_CHART_WORLD": true,

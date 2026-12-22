@@ -78,6 +78,9 @@ type Config struct {
 	// pluma_music_radio_credit of the app config (task 138,
 	// docs/ops/music.md); no key without it.
 	MusicRadioCredit string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Music is whether the Music section is on, pluma_music of the app
+	// config (ADR 0077 §11); no key without it.
+	Music bool `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }
 
 // EdgeConfig is the Edge block of bff.yaml, parsed by appconfig.ParseEdges

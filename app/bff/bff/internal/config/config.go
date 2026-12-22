@@ -68,6 +68,10 @@ type Config struct {
 	// config; no line in the clients without it.
 	MusicRadioCredit string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 
+	// MusicEnabled is MUSIC_ENABLED, whether the Music section is on for
+	// everyone ("on"; "off" or empty: off), see MusicOn.
+	MusicEnabled string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+
 	// ApiApps are the applications that may log in (task 124, pkg/apiapp,
 	// docs/ops/clients.md): the apps of Pluma.
 	ApiApps apiapp.Config

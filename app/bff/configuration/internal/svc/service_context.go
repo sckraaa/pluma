@@ -110,6 +110,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	// The largest supergroup whose "@all" mentions its members, the limit
 	// msg holds the sends to (task 119).
 	appConfig = appConfig.WithMentionAllMaxMembers(mentionall.MaxMembers)
+	if c.Music {
+		appConfig = appConfig.WithMusic()
+	}
 	if c.MusicRadioCredit != "" {
 		appConfig = appConfig.WithMusicRadioCredit(c.MusicRadioCredit)
 	}

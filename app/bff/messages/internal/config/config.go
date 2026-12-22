@@ -53,6 +53,9 @@ type Config struct {
 	// messages carry (task 139). It may be absent: such a send then answers
 	// MUSIC_UNAVAILABLE and every other one goes on.
 	MusicClient zrpc.RpcClientConf
+	// Music is whether the Music section is on (ADR 0077 §11): without it no
+	// message with an item of the section is sent.
+	Music bool `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	// AuthsessionClient tells whether the client of a key reads the messages
 	// of the Music section (task 139).
 	AuthsessionClient zrpc.RpcClientConf

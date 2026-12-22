@@ -15,7 +15,11 @@
 
 package appconfig
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/teamgram/proto/mtproto"
+)
 
 // The credit of the radio's data (task 138) is a string at the end of the
 // config, with a hash of its own; the file's config is not changed.
@@ -27,6 +31,26 @@ func TestWithMusicRadioCredit(t *testing.T) {
 		t.Errorf("keys %s", k)
 	}
 	if got.Hash == base.Hash || got.Hash == 0 || got.Hash == base.WithMusicRadioCredit("another").Hash {
+		t.Errorf("hash %d, the file's %d", got.Hash, base.Hash)
+	}
+	if k := keyList(base); k != "a" {
+		t.Errorf("the file's config has keys %s", k)
+	}
+}
+
+// The switch of the section is a boolean of the config, only when it is on.
+func TestWithMusic(t *testing.T) {
+	base := mustParse(t, `{"a": 1}`)
+	got := base.WithMusic()
+	if k := keyList(got); k != "a,"+plumaMusicKey {
+		t.Fatalf("keys %s", k)
+	}
+	for _, kv := range got.Config.GetValue_VECTORJSONOBJECTVALUE() {
+		if v := kv.GetValue(); kv.GetKey() == plumaMusicKey && (v.GetPredicateName() != mtproto.Predicate_jsonBool || !mtproto.FromBool(v.GetValue_BOOL())) {
+			t.Errorf("pluma_music is %v, want true", v)
+		}
+	}
+	if got.Hash == base.Hash || got.Hash == 0 {
 		t.Errorf("hash %d, the file's %d", got.Hash, base.Hash)
 	}
 	if k := keyList(base); k != "a" {

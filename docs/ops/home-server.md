@@ -148,7 +148,7 @@ docker run --rm --network <сеть 172.20.0.0/16> alpine wget -qO- -T5 http://1
   - `music.slice` рядом с `pluma.slice` (`MemoryMax=2560M`, половинный вес процессора и диска): ставит `teamgramd/deploy/music/host.sh install`, в `.env` — `MUSIC_CGROUP_PARENT=music.slice`;
   - том жёсткого размера 40 ГиБ — файл `/var/lib/pluma-music/volume.img`, подключённый в `/srv/pluma-music`; Docker стартует после него (`docker.service.d/20-pluma-music.conf`, `Wants=`), но без него мессенджер работает;
   - **выход на YouTube — прямо с домашнего адреса, мимо туннеля**: сеть `music_net` 172.30.50.0/24 не входит в правило `from 172.20.0.0/16` (решение владельца 2026-12-21, исключение из ADR 0061). Частные сети этим контейнерам закрывает служба `pluma-music-rules` в `DOCKER-USER`;
-  - `.env` дома (только имена): `MUSIC_ENGINE_PASSWORD`, `MUSIC_FILE_KEY`, `PLUMA_MUSIC_CLIPS_IMAGE`, `MUSIC_CGROUP_PARENT`, `MUSIC_FILES`, `MUSIC_ENGINE_DATA`, `MUSIC_YTDLP_DATA`, `MUSIC_CLIPS_WORK`;
+  - `.env` дома (только имена): `MUSIC_ENGINE_PASSWORD`, `MUSIC_FILE_KEY`, `MUSIC_ENABLED`, `PLUMA_MUSIC_CLIPS_IMAGE`, `MUSIC_CGROUP_PARENT`, `MUSIC_FILES`, `MUSIC_ENGINE_DATA`, `MUSIC_YTDLP_DATA`, `MUSIC_CLIPS_WORK`;
   - после включения любая команда compose, пересоздающая `dfs` или `bff`, включает `-f docker-compose.music.yaml`, иначе dfs потеряет каталог музыки; то же делает `pluma-deploy.sh`, как только в `.env` есть секреты и том создан.
 - Сайты владельца: `/srv/pluma-caddy-sites/*.caddy`. В `sckra.dev.caddy` upstream — `10.77.0.1:3000`, это `site-relay` края.
 

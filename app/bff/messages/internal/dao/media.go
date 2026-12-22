@@ -164,9 +164,15 @@ func GetMessageMedia(ctx context.Context, d MediaHelper, userId, ownerId int64, 
 		//	query:flags.1?string = InputMedia;
 
 		id := media.To_InputMediaDocument().GetId_INPUTDOCUMENT()
-		document3, _ := d.MediaGetDocument(ctx, &mediapb.TLMediaGetDocument{
+		document3, err2 := d.MediaGetDocument(ctx, &mediapb.TLMediaGetDocument{
 			Id: id.GetId(),
 		})
+		if err2 != nil {
+			logx.WithContext(ctx).Errorf("the document of a message: %v", err2)
+		}
+		if err = mediaerr.Document(document3, err2, mtproto.ErrMediaEmpty); err != nil {
+			return
+		}
 
 		// messageMediaDocument#7c4414d3 flags:# document:flags.0?Document caption:flags.1?string ttl_seconds:flags.2?int = MessageMedia;
 		messageMedia = mtproto.MakeTLMessageMediaDocument(&mtproto.MessageMedia{

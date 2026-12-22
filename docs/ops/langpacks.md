@@ -90,6 +90,14 @@ systemctl start pluma-langpacks.service && journalctl -u pluma-langpacks.service
 
 ## Свои строки Pluma (ADR 0046)
 - Тексты патчей клиентов, которых нет у Telegram (экраны кода входа, задача 076; ошибка шифрования группового звонка, задача 094), лежат в `pkg/langpack/own.json` и добавляются при каждом `import` к пакетам `android`, `ios`, `tdesktop`, `webk` без замены «Telegram». У каждого ключа — текст на всех 42 языках пакетов (`pkg/langpack/languages.json`); строка «in English, no translation» в выводе `import` — ошибка, её быть не должно.
+- **Строки раздела «Музыка».** Источник — таблица клиентов `music/strings.json`, одна на пять репозиториев; в ней только языки, которые клиенты вшивают. На сервер её переносит `tools/musicstrings`:
+  ```bash
+  go run ./tools/musicstrings ../pluma-web/music/strings.json                       # чего не хватает; ошибка, если не хватает
+  go run ./tools/musicstrings -todo todo.json ../pluma-web/music/strings.json       # недостающие переводы — в файл, пустыми
+  go run ./tools/musicstrings -more todo.json -write ../pluma-web/music/strings.json  # заполненный файл и таблица — в own.json и patchkeys.json
+  go test ./pkg/langpack ./tools/musicstrings
+  ```
+  Команда показывает новые строки, тексты, которые в таблице стали другими, и языки без перевода; если изменился английский текст, остальные языки нужны заново. Пока чего-то не хватает, `-write` ничего не пишет.
 - **После выката версии, где `own.json` изменился, повторить `import` последнего снимка** (команда выше, без `fetch`): иначе клиенты получат новые строки только со следующим плановым обновлением.
 - Строки Telegram, которым Pluma даёт другой текст (статус аккаунта поддержки «сервисный аккаунт», задача 080), лежат в `pkg/langpack/override.json`: при `import` их текст заменяет текст Telegram в пакетах `android`, `ios`, `tdesktop`, `webk`. Правило то же: после выката версии, где этот файл изменился, повторить `import` последнего снимка:
   ```bash

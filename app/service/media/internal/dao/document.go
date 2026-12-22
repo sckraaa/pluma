@@ -139,7 +139,10 @@ func (m *Dao) MakeDocumentByDO(
 	document = document.FixData()
 }
 
-func (m *Dao) GetDocumentById(ctx context.Context, id int64) *mtproto.Document {
+// GetDocumentById returns the document of id, documentEmpty for an id there is
+// none by. A read that failed is an error, not a missing document: what a
+// client is told of the two is not the same.
+func (m *Dao) GetDocumentById(ctx context.Context, id int64) (*mtproto.Document, error) {
 	var (
 		key      = genCacheDocumentKey(id)
 		document = new(mtproto.Document)
@@ -159,15 +162,18 @@ func (m *Dao) GetDocumentById(ctx context.Context, id int64) *mtproto.Document {
 		m.MakeDocumentByDO(ctx, v.(*mtproto.Document), id, do, nil, nil)
 		return nil
 	})
-	if err != nil {
+	switch {
+	case errors.Is(err, sqlc.ErrNotFound):
 		document = mtproto.MakeTLDocumentEmpty(&mtproto.Document{
 			Id: id,
 		}).To_Document()
-	} else {
+	case err != nil:
+		return nil, err
+	default:
 		document = document.FixData()
 	}
 
-	return document
+	return document, nil
 }
 
 func (m *Dao) GetDocumentListByIdList(ctx context.Context, idList []int64) []*mtproto.Document {

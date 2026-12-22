@@ -196,13 +196,22 @@ func (c *MessagesCore) makeMediaByInputMedia(media *mtproto.InputMedia) (message
 		//	query:flags.1?string = InputMedia;
 
 		id := media.To_InputMediaDocument().GetId_INPUTDOCUMENT()
-		document3, _ := c.svcCtx.Dao.MediaClient.MediaGetDocument(c.ctx, &mediapb.TLMediaGetDocument{
+		document3, err2 := c.svcCtx.Dao.MediaClient.MediaGetDocument(c.ctx, &mediapb.TLMediaGetDocument{
 			Id: id.GetId(),
 		})
+
+		if err2 != nil {
+			c.Logger.Errorf("the document of a message: %v", err2)
+			err = mediaerr.Document(nil, err2, mtproto.ErrMediaEmpty)
+			return
+		}
 
 		// pluma: a file the server keeps of a track goes as the track (task
 		// 139).
 		if messageMedia, err = c.trackOfCopy(id.GetId(), document3, media.GetVideoTimestamp()); err != nil || messageMedia != nil {
+			return
+		}
+		if err = mediaerr.Document(document3, nil, mtproto.ErrMediaEmpty); err != nil {
 			return
 		}
 

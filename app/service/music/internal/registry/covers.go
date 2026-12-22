@@ -128,7 +128,7 @@ func (r *Registry) fetchCover(ctx context.Context, c *Cover) ([]byte, error) {
 		table = "music_artists"
 	}
 	record := func(state int, photo []byte) error {
-		_, err := r.db.ExecContext(ctx, "UPDATE "+table+" SET cover_state = ?, cover_photo = ?, cover_checked_at = ? WHERE id = ?", // table is a constant of this function
+		_, err := r.db.ExecContext(ctx, "UPDATE "+table+" SET cover_state = ?, cover_photo = ?, cover_checked_at = ?, cover_recognized = 1 WHERE id = ?", // table is a constant of this function
 			state, photo, r.millis(), c.id)
 		if err != nil {
 			return fmt.Errorf("registry: cover of %s %d: %w", table, c.id, err)

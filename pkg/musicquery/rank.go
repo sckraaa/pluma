@@ -57,6 +57,10 @@ const (
 	weightArtistPartial = 10
 	weightAlbumWord     = 0.5
 	weightPosition      = 0.3
+	// The place counts for the first rows only. The rows of a later variant
+	// and of the registry come after all those of the first: "Кино — Группа
+	// крови" is no worse an answer to "gruppa krovi" for being the 24th.
+	maxPosition = 10
 
 	bonusAskedVersion   = 8
 	penaltyMissingAsked = 12
@@ -76,6 +80,15 @@ const (
 	consensusTitleCap   = 8
 	consensusArtistStep = 3
 	consensusArtistCap  = 9
+
+	// For the albums of such a query: the album called as the best song and
+	// by its artist ("Кино — Группа крови" next to a cover's album of that
+	// name), and, when the query is also the name of an artist, the album
+	// called so by another artist the answer names although the query does
+	// not ("Pink Floyd" for "the dark side of the moon", which is a band
+	// too).
+	bonusAlbumOfSong    = 6
+	bonusAlbumByAnother = 10
 
 	// Scores of artist rows.
 	artistExactScore = 100
@@ -103,6 +116,11 @@ const (
 	matchPrefix = 0.8
 	matchTypo   = 0.7
 )
+
+// positionCost is what the place of a row in the engine's answer costs it.
+func positionCost(pos int) float64 {
+	return weightPosition * float64(min(pos, maxPosition))
+}
 
 // tokenScore is how well the query word q matches the row word r.
 func tokenScore(q, r string, prefix bool) float64 {
@@ -236,6 +254,7 @@ type match struct {
 	spelling string   // and its spelling
 	extra    bool     // the name has words beyond its base ("I AM 2 (Intro)")
 	named    bool     // the names of the row have every word of the query
+	another  bool     // an album raised by bonusAlbumByAnother
 }
 
 // rankContext is what the ranking of one variant knows about the whole
@@ -247,7 +266,10 @@ type rankContext struct {
 	// query. nil for a query of a title alone.
 	artist []string
 	// artistOnly is a query that is the name of an artist credited on a
-	// song row, and nothing more.
+	// song row, and nothing more. A name that is only like the query's must
+	// have at least as many rows as there are songs called as the query:
+	// "gruppa krovi" is the song everybody plays, not the band "Grupa
+	// Krovi" with two others.
 	artistOnly bool
 	// groups counts song rows by base title (see consensus); nil when the
 	// query shows an artist.
@@ -401,7 +423,7 @@ func (ctx *rankContext) scoreRow(r *row, pos int, support int) match {
 	if ctx.rareSpelling(r) || m.artist && ctx.rareCredit(m.credit, m.spelling) {
 		m.score -= penaltyTypo
 	}
-	m.score += weightCoverage*m.coverage + weightComplete*m.complete - m.penalty - weightPosition*float64(pos)
+	m.score += weightCoverage*m.coverage + weightComplete*m.complete - m.penalty - positionCost(pos)
 	if support > 0 && m.coverage >= 0.5 {
 		g := ctx.groups[strings.Join(r.base, " ")]
 		m.score += min(consensusTitleCap, consensusTitleStep*float64(g-1))
@@ -629,7 +651,7 @@ func artistMatch(q *queryForm, name string, pos int) match {
 	if versionsOf(Tokens(name))&versionCover&^q.asked != 0 {
 		m.penalty += artistCoverAct
 	}
-	m.score -= m.penalty + weightPosition*float64(pos)
+	m.score -= m.penalty + positionCost(pos)
 	return m
 }
 
@@ -650,6 +672,9 @@ type ranked struct {
 	songs, albums, artists []match
 	// titleOnly: no variant shows an artist of the query.
 	titleOnly bool
+	// lone: the best song of a query of a title alone is one that no other
+	// release or cover of the answer speaks for.
+	lone bool
 }
 
 // rank scores every row of r against every variant and keeps each row's
@@ -696,9 +721,16 @@ func rank(forms []queryForm, r Results) ranked {
 		}
 		// The query is an artist whose songs the answer has: their own
 		// order stands, the consensus of covers is not needed.
+		called := 0
+		for i := range songs {
+			if m := songs[i].base; len(m) == len(q.keys) && containsAll(m, q.keys) {
+				called++
+			}
+		}
 		for i := range songs {
 			for _, c := range songs[i].credits {
-				if ok, used, _, _ := q.matchCredit(c); ok && len(used) >= q.required() {
+				if ok, used, quality, _ := q.matchCredit(c); ok && len(used) >= q.required() &&
+					(quality == matchExact || total(popular[strings.Join(c, " ")]) >= called) {
 					ctx.artistOnly = true
 				}
 			}
@@ -723,6 +755,14 @@ func rank(forms []queryForm, r Results) ranked {
 		for i := range albums {
 			alm[i] = ctx.scoreRow(&albums[i], i, 0)
 		}
+		if ctx.artist == nil {
+			ctx.preferAlbums(songs, sm, albums, alm, r.Artists)
+		}
+		if support != nil && len(sm) > 0 {
+			if best := bestIndex(sm); support[best] < 2 {
+				out.lone = true
+			}
+		}
 		bestOf(out.songs, sm)
 		bestOf(out.albums, alm)
 		bestOf(out.artists, am)
@@ -730,9 +770,59 @@ func rank(forms []queryForm, r Results) ranked {
 	return out
 }
 
-// consensus counts song rows by base title and, for each row, the rows of
-// its title group that are credited to one of its artists or whose album
-// names one of them.
+// preferAlbums raises the album that a query without an artist means among
+// those called so (bonusAlbumOfSong, bonusAlbumByAnother).
+func (ctx *rankContext) preferAlbums(songs []row, sm []match, albums []row, alm []match, artists []Artist) {
+	var song *row
+	if !ctx.artistOnly && len(sm) > 0 {
+		if best := bestIndex(sm); full(&sm[best]) {
+			song = &songs[best]
+		}
+	}
+	for i := range albums {
+		a := &albums[i]
+		if !full(&alm[i]) || alm[i].artist {
+			continue
+		}
+		if song != nil && slices.Equal(a.base, song.base) && sharesArtist(a, song) {
+			alm[i].score += bonusAlbumOfSong
+		}
+		if !ctx.artistOnly {
+			continue
+		}
+		for _, x := range artists {
+			if credited(a, keyTokens(x.Name)) {
+				alm[i].score += bonusAlbumByAnother
+				alm[i].another = true
+				break
+			}
+		}
+	}
+}
+
+func bestIndex(ms []match) int {
+	best := 0
+	for i := range ms {
+		if ms[i].score > ms[best].score {
+			best = i
+		}
+	}
+	return best
+}
+
+func sharesArtist(a, b *row) bool {
+	for _, c := range a.credits {
+		if credited(b, c) {
+			return true
+		}
+	}
+	return false
+}
+
+// consensus counts song rows by base title and, for each row, the releases
+// of its title group that are credited to one of its artists or whose album
+// names one of them. The rows of one release count once: a cover that comes
+// with its slowed and sped up versions speaks for nobody but itself.
 func consensus(songs []row) (map[string]int, []int) {
 	groups := make(map[string]int, len(songs))
 	keys := make([]string, len(songs))
@@ -742,14 +832,13 @@ func consensus(songs []row) (map[string]int, []int) {
 	}
 	support := make([]int, len(songs))
 	for i := range songs {
+		releases := map[string]bool{}
 		for j := range songs {
-			if keys[i] != keys[j] {
-				continue
-			}
-			if j == i || sharesCredit(&songs[i], &songs[j]) {
-				support[i]++
+			if keys[i] == keys[j] && (j == i || sharesCredit(&songs[i], &songs[j])) {
+				releases[releaseOf(&songs[j])] = true
 			}
 		}
+		support[i] = len(releases)
 	}
 	return groups, support
 }
@@ -769,4 +858,13 @@ func sharesCredit(a, b *row) bool {
 		}
 	}
 	return false
+}
+
+// releaseOf names the release of a song: its artist and its album.
+func releaseOf(r *row) string {
+	artist := ""
+	if len(r.credits) > 0 {
+		artist = strings.Join(r.credits[0], " ")
+	}
+	return artist + "|" + strings.Join(r.album, " ")
 }

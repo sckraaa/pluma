@@ -30,7 +30,6 @@ import (
 	"context"
 	"crypto/md5" //nolint:gosec // the Subsonic token is md5(password + salt) by the protocol; the call never leaves music_net
 	"crypto/rand"
-	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -77,11 +76,6 @@ const (
 	// bootstrapEvery bounds the attempts to create the service's account
 	// while the engine refuses its credentials.
 	bootstrapEvery = time.Minute
-	// placeholderID names no cover: the engine answers it with the picture
-	// it draws for any missing cover (its media.rs serve_placeholder),
-	// which a cover of the catalog is compared against.
-	placeholderID  = "0000000000000000000000"
-	placeholderTTL = time.Hour
 
 	// DefaultStreams is Config.Streams when it is not set.
 	DefaultStreams = 5
@@ -152,9 +146,9 @@ type Client struct {
 	bootTry  time.Time // the last attempt to create the account
 	bootDone time.Time // when it was last created
 
-	coverMu       sync.Mutex
-	placeholder   [sha256.Size]byte
-	placeholderAt time.Time
+	coverMu        sync.Mutex
+	placeholders   []placeholder
+	placeholdersAt time.Time
 }
 
 // New returns a client of the engine of c.
@@ -297,7 +291,7 @@ func (c *Client) acquireCover(ctx context.Context) (func(), error) {
 
 // CoverArt returns the cover of the engine's cover id at about size
 // pixels, ErrNoCover when the engine has none: it answers a missing cover
-// with its own placeholder picture, which is recognized by its bytes. A
+// with a picture it draws itself, which is recognized (placeholder.go). A
 // cover yields to the other calls (acquireCover): with the engine busy it
 // fails with ErrNoSlot.
 func (c *Client) CoverArt(ctx context.Context, id string, size int) ([]byte, error) {
@@ -309,11 +303,11 @@ func (c *Client) CoverArt(ctx context.Context, id string, size int) ([]byte, err
 			if err != nil {
 				return err
 			}
-			sum, err := c.placeholderSum(ctx)
+			drawn, err := c.drawnPlaceholders(ctx)
 			if err != nil {
 				return err
 			}
-			if sha256.Sum256(img) == sum {
+			if isPlaceholder(img, drawn) {
 				return ErrNoCover
 			}
 			return nil
@@ -323,28 +317,6 @@ func (c *Client) CoverArt(ctx context.Context, id string, size int) ([]byte, err
 		return nil, err
 	}
 	return img, nil
-}
-
-// placeholderSum is the hash of the engine's picture of a missing cover,
-// asked again every placeholderTTL (a new engine may draw another).
-func (c *Client) placeholderSum(ctx context.Context) ([sha256.Size]byte, error) {
-	c.coverMu.Lock()
-	defer c.coverMu.Unlock()
-	if !c.placeholderAt.IsZero() && c.now().Sub(c.placeholderAt) < placeholderTTL {
-		return c.placeholder, nil
-	}
-	img, err := c.cover(ctx, placeholderID, 0)
-	if err != nil {
-		if errors.Is(err, ErrNoCover) {
-			// An engine that answers a missing cover with an error rather
-			// than a picture: no picture is the placeholder.
-			c.placeholder, c.placeholderAt = [sha256.Size]byte{}, c.now()
-			return c.placeholder, nil
-		}
-		return [sha256.Size]byte{}, err
-	}
-	c.placeholder, c.placeholderAt = sha256.Sum256(img), c.now()
-	return c.placeholder, nil
 }
 
 // cover fetches a cover in the slot of its caller.

@@ -22,6 +22,7 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/proto/mtproto/rpc/metadata"
+	"github.com/teamgram/teamgram-server/app/bff/messages/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/messages/internal/dao"
 	"github.com/teamgram/teamgram-server/app/bff/messages/internal/svc"
 	msg_client "github.com/teamgram/teamgram-server/app/messenger/msg/msg/client"
@@ -128,7 +129,13 @@ type musicFiles struct {
 	media_client.MediaClient
 }
 
+// lostDocument is an id media fails to read.
+const lostDocument = int64(30)
+
 func (musicFiles) MediaGetDocument(_ context.Context, in *mediapb.TLMediaGetDocument) (*mtproto.Document, error) {
+	if in.GetId() == lostDocument {
+		return nil, status.Error(codes.Unavailable, "no connection")
+	}
 	d := &mtproto.Document{Id: in.GetId(), AccessHash: 1}
 	if in.GetId() > 32 {
 		return mtproto.MakeTLDocumentEmpty(d).To_Document(), nil
@@ -194,6 +201,7 @@ func newMusicEnv() *musicEnv {
 		copies: &trackCopies{tracks: map[int64]int64{}}, clients: &keyClients{caps: layercompat.Caps{Music: 1}},
 	}
 	e.svc = &svc.ServiceContext{
+		Config:      config.Config{Music: true},
 		Dao:         &dao.Dao{MsgClient: e.msg, MessageClient: e.box, MediaClient: musicFiles{}, IDGenClient2: idgen_client.NewIDGenClient2(musicIds{})},
 		SendAs:      sendas.New(nil),
 		Music:       e.catalog,
@@ -449,5 +457,44 @@ func TestMusicFilterByClient(t *testing.T) {
 	}
 	if !isSentMediaKind(msgsearch.KindMusicFiles) {
 		t.Error("messages.searchSentMedia refuses the filter of music of a client without the section")
+	}
+}
+
+// While the section is off (ADR 0077 §11) none of it is sent, a file of a
+// track neither; the users' files go as ever.
+func TestSendMusicWhileOff(t *testing.T) {
+	e := newMusicEnv()
+	e.svc.Config.Music = false
+	e.copies.tracks[33] = 11
+	for name, media := range map[string]*mtproto.InputMedia{
+		"a track": inputTrack(11, nil), "an album": inputAlbum(21), "a playlist": inputPlaylist(), "a file of a track": inputFile(33, nil),
+	} {
+		if _, err := e.send(media, ""); !errors.Is(err, mtproto.ErrMusicUnavailable) || len(e.msg.sent) != 0 {
+			t.Errorf("%s: %v, %d sent", name, err, len(e.msg.sent))
+		}
+	}
+	if m, err := e.send(inputFile(31, nil), ""); err != nil || m.GetMedia().GetDocument().GetId() != 31 {
+		t.Errorf("a file: %v, %v", m, err)
+	}
+}
+
+// A document there is not is MEDIA_EMPTY, sent alone or in an album, never a
+// message with documentEmpty; one that could not be read is an error the
+// clients repeat.
+func TestSendUnknownDocument(t *testing.T) {
+	e := newMusicEnv()
+	for id, want := range map[int64]error{77: mtproto.ErrMediaEmpty, lostDocument: mtproto.ErrInternalServerError} {
+		if _, err := e.send(inputFile(id, nil), "caption"); !errors.Is(err, want) || len(e.msg.sent) != 0 {
+			t.Errorf("document %d: %v, want %v; %d sent", id, err, want, len(e.msg.sent))
+		}
+		single := func(id int64) *mtproto.InputSingleMedia {
+			return mtproto.MakeTLInputSingleMedia(&mtproto.InputSingleMedia{Media: inputFile(id, nil), RandomId: id}).To_InputSingleMedia()
+		}
+		_, err := e.core(false).MessagesSendMultiMedia(&mtproto.TLMessagesSendMultiMedia{
+			Peer: toUser(8), MultiMedia: []*mtproto.InputSingleMedia{single(31), single(id)},
+		})
+		if !errors.Is(err, want) || len(e.msg.sent) != 0 {
+			t.Errorf("an album with document %d: %v, want %v; %d sent", id, err, want, len(e.msg.sent))
+		}
 	}
 }

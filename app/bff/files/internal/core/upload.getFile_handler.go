@@ -136,6 +136,10 @@ func (c *FilesCore) UploadGetFile(in *mtproto.TLUploadGetFile) (*mtproto.Upload_
 		return nil, mtproto.ErrLocationInvalid
 	}
 
+	// Whoever knows the id of a document or a photo gets it, by any
+	// access_hash: counted here, to be refused later (task 162).
+	c.svcCtx.Access.Look(c.ctx, c.MD.GetLangpack(), location, offset)
+
 	// A large file prepared for the origin is redirected to an HTTPS
 	// delivery when the client sent pluma_cdn (task 107, ADR 0071); any
 	// other is served from home, and queued for its preparation if it may

@@ -21,9 +21,14 @@
 package enginetest
 
 import (
+	"bytes"
 	"crypto/md5" //nolint:gosec // the Subsonic token is md5(password + salt) by the protocol
 	"encoding/hex"
 	"encoding/json"
+	"image"
+	"image/color"
+	"image/draw"
+	"image/jpeg"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -77,12 +82,16 @@ type Engine struct {
 	// given.
 	User, Password string
 	// Albums, Artists by the engine's id; TopSongs by the artist's name;
-	// Covers by the cover id, Placeholder for any other.
+	// Covers by the cover id. For any other the engine draws a picture:
+	// Placeholder for an item of its catalog, PlainPlaceholder for the id
+	// NoItem, which names nothing.
 	Albums      map[string]*engine.Album
 	Artists     map[string]*engine.Artist
 	TopSongs    map[string][]engine.Song
 	Covers      map[string][]byte
 	Placeholder []byte
+	// PlainPlaceholder is not the picture of a catalog item.
+	PlainPlaceholder []byte
 	// Recordings are the streams by the song's id; a song without one has
 	// no source. Search is what search3 answers for a query.
 	Recordings map[string]*Recording
@@ -117,24 +126,44 @@ type Engine struct {
 // (seen on the stand of 2026-12-22: 12 bring none, 13 bring 13).
 const outsideSongs = 13
 
+// NoItem is an id the engine has nothing by.
+const NoItem = "0000000000000000000000"
+
+// Drawn is the picture the engine draws for a missing cover, side pixels
+// wide: black, with a mark in the middle for an item of its catalog.
+func Drawn(side int, marked bool) []byte {
+	img := image.NewRGBA(image.Rect(0, 0, side, side))
+	draw.Draw(img, img.Bounds(), image.Black, image.Point{}, draw.Src)
+	if marked {
+		mark := image.Rect(side*35/100, side*35/100, side*65/100, side*65/100)
+		draw.Draw(img, mark, image.NewUniform(color.RGBA{R: 0x7a, G: 0x4d, B: 0xf5, A: 0xff}), image.Point{}, draw.Src)
+	}
+	var b bytes.Buffer
+	if err := jpeg.Encode(&b, img, &jpeg.Options{Quality: 85}); err != nil {
+		panic(err) // a picture of this size always encodes
+	}
+	return b.Bytes()
+}
+
 // New starts a double without an account.
 func New() *Engine {
 	e := &Engine{
-		Albums:      map[string]*engine.Album{},
-		Artists:     map[string]*engine.Artist{},
-		TopSongs:    map[string][]engine.Song{},
-		Covers:      map[string][]byte{},
-		Placeholder: []byte("placeholder picture"),
-		Recordings:  map[string]*Recording{},
-		Search:      map[string]engine.SearchResult{},
-		Charts:      map[string][]engine.Song{},
-		Similar:     map[string][]engine.Song{},
-		Lyrics:      map[string]*engine.Lyrics{},
-		Delay:       map[string]time.Duration{},
-		Faults:      map[string]Fault{},
-		Calls:       map[string]int{},
-		Clients:     map[string]bool{},
-		Agents:      map[string]bool{},
+		Albums:           map[string]*engine.Album{},
+		Artists:          map[string]*engine.Artist{},
+		TopSongs:         map[string][]engine.Song{},
+		Covers:           map[string][]byte{},
+		Placeholder:      Drawn(600, true),
+		PlainPlaceholder: Drawn(600, false),
+		Recordings:       map[string]*Recording{},
+		Search:           map[string]engine.SearchResult{},
+		Charts:           map[string][]engine.Song{},
+		Similar:          map[string][]engine.Song{},
+		Lyrics:           map[string]*engine.Lyrics{},
+		Delay:            map[string]time.Duration{},
+		Faults:           map[string]Fault{},
+		Calls:            map[string]int{},
+		Clients:          map[string]bool{},
+		Agents:           map[string]bool{},
 	}
 	e.Server = httptest.NewServer(http.HandlerFunc(e.serve))
 	return e
@@ -255,6 +284,9 @@ func (e *Engine) serve(w http.ResponseWriter, r *http.Request) {
 		img, found := e.Covers[q.Get("id")]
 		if !found {
 			img = e.Placeholder
+			if q.Get("id") == NoItem {
+				img = e.PlainPlaceholder
+			}
 		}
 		w.Header().Set("Content-Type", "image/jpeg")
 		_, _ = w.Write(img)

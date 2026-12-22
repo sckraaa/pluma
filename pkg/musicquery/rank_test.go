@@ -257,6 +257,16 @@ func TestRankAlbumsAndArtists(t *testing.T) {
 	if a.Top != KindSong {
 		t.Errorf("Yesterday: top %s, want song", a.Top)
 	}
+	// An album called as a band.
+	moon := "The Dark Side of the Moon"
+	a = rankQuery("the dark side of the moon", Results{
+		Songs:   songs([3]string{moon, "Misty Mountains", "Metamorphosis"}),
+		Albums:  []Album{{ID: "1", Artist: moon, Name: "Metamorphosis"}, {ID: "2", Artist: "Martin Miller", Name: moon}, {ID: "3", Artist: "Pink Floyd", Name: moon}},
+		Artists: []Artist{{ID: "1", Name: moon}, {ID: "2", Name: "Pink Floyd"}},
+	})
+	if a.Top != KindAlbum || a.Albums[0].ID != "3" {
+		t.Errorf("an album called as a band: top %s, albums %+v", a.Top, a.Albums)
+	}
 	// Nothing found.
 	a = rankQuery("zemfira iskala", Results{})
 	if a.Confident || len(a.Songs)+len(a.Albums)+len(a.Artists) != 0 {
@@ -270,9 +280,10 @@ func TestRankTopKindEvalSet(t *testing.T) {
 	set := loadEvalSet(t)
 	var rows engineRows
 	loadJSON(t, "testdata/engine-rows.json", &rows)
-	for _, run := range []string{"no-lastfm-2026-12-21-v2", "lastfm-2026-12-21-paced-retry"} {
-		for i := range set.Search {
-			q := &set.Search[i]
+	for _, run := range evalRuns {
+		queries := queriesOf(&set, run)
+		for i := range queries {
+			q := &queries[i]
 			res, _, _ := rows.results(run, q.ID)
 			before := judgeRank(&set, q, engineOrder(res))
 			if before == 0 {

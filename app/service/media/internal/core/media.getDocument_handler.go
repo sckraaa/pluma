@@ -17,7 +17,11 @@ import (
 // MediaGetDocument
 // media.getDocument id:long = Document;
 func (c *MediaCore) MediaGetDocument(in *media.TLMediaGetDocument) (*mtproto.Document, error) {
-	document := c.svcCtx.Dao.GetDocumentById(c.ctx, in.GetId())
+	document, err := c.svcCtx.Dao.GetDocumentById(c.ctx, in.GetId())
+	if err != nil {
+		c.Logger.Errorf("media.getDocument - error: %v", err)
+		return nil, err
+	}
 
 	return document, nil
 }

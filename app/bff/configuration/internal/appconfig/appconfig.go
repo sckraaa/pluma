@@ -294,6 +294,20 @@ func (c *AppConfig) WithMentionAllMaxMembers(n int) *AppConfig {
 	}})
 }
 
+// plumaMusicKey has the patched clients show the Music section (ADR 0077
+// §11): a boolean, absent while the section is off.
+const plumaMusicKey = "pluma_music"
+
+// WithMusic returns the config with pluma_music true, in place when the file
+// has the key and at the end otherwise, and a hash of its own.
+func (c *AppConfig) WithMusic() *AppConfig {
+	return c.withValues([]keyValue{{
+		key:   plumaMusicKey,
+		value: mtproto.MakeTLJsonBool(&mtproto.JSONValue{Value_BOOL: mtproto.BoolTrue}).To_JSONValue(),
+		text:  "true",
+	}})
+}
+
 // plumaMusicRadioCreditKey names whose data the radio of the Music section
 // stands on and its licence (task 138), read by the patched clients: they
 // show it in their About, in the text of their key PlumaMusicRadioSource,

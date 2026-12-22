@@ -23,6 +23,7 @@ import (
 	"database/sql"
 	"errors"
 	"image"
+	"image/draw"
 	"image/jpeg"
 	"testing"
 	"time"
@@ -55,10 +56,14 @@ func (photos) UploadPhoto(context.Context, []byte) ([]byte, error) {
 }
 
 // jpegBytes is a JPEG picture large enough for a cover.
+// jpegBytes is a cover: a black square would be the engine's picture of a
+// missing one.
 func jpegBytes(t *testing.T) []byte {
 	t.Helper()
+	img := image.NewRGBA(image.Rect(0, 0, 400, 400))
+	draw.Draw(img, img.Bounds(), image.White, image.Point{}, draw.Src)
 	var b bytes.Buffer
-	if err := jpeg.Encode(&b, image.NewRGBA(image.Rect(0, 0, 400, 400)), nil); err != nil {
+	if err := jpeg.Encode(&b, img, nil); err != nil {
 		t.Fatal(err)
 	}
 	return b.Bytes()

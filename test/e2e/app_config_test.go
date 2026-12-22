@@ -127,6 +127,12 @@ func TestAppConfig(t *testing.T) {
 		t.Errorf("pluma_mention_all_max_members %v, want %d", m["pluma_mention_all_max_members"], mentionall.MaxMembers)
 	}
 	delete(got.(map[string]any), "pluma_mention_all_max_members")
+	// The Music section is on in the stand (MUSIC_ENABLED of run.sh, ADR
+	// 0077 §11): the boolean true, for the older constructor too (below).
+	if m, _ := got.(map[string]any); m["pluma_music"] != true {
+		t.Errorf("pluma_music %v, want true", m["pluma_music"])
+	}
+	delete(got.(map[string]any), "pluma_music")
 	// Whose data the radio of the Music section stands on (task 138).
 	credit := radioCredit(t)
 	if m, _ := got.(map[string]any); credit == "" || m["pluma_music_radio_credit"] != credit {
@@ -178,6 +184,10 @@ func TestAppConfig(t *testing.T) {
 	delete(oldGot.(map[string]any), "pluma_probe")
 	delete(oldGot.(map[string]any), "pluma_mention_all_max_members")
 	delete(oldGot.(map[string]any), "pluma_music_radio_credit")
+	if m, _ := oldGot.(map[string]any); m["pluma_music"] != true {
+		t.Errorf("pluma_music (JSONValue) %v, want true", m["pluma_music"])
+	}
+	delete(oldGot.(map[string]any), "pluma_music")
 	if got := oldGot; !reflect.DeepEqual(got, any(want)) {
 		t.Errorf("help.getAppConfig (JSONValue): %v, want app_config.json %v", got, want)
 	}
