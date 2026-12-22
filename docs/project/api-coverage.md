@@ -7,7 +7,7 @@
 
 ## Summary
 
-    layer 237: 999 methods — ok 640, partial 7, blocked 92, notimpl 1, fake 0, missing 259 (ok = 64.1%); with a conformance scenario 9
+    layer 237: 999 methods — ok 641, partial 7, blocked 92, notimpl 1, fake 0, missing 258 (ok = 64.2%); with a conformance scenario 9
 
 | namespace | total | ok | partial | blocked | notimpl | fake | missing | scenario |
 |---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@
 | payments | 90 | 0 | 1 | 4 | 0 | 0 | 85 | 0 |
 | phone | 45 | 33 | 1 | 11 | 0 | 0 | 0 | 0 |
 | photos | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
-| plumaMusic | 22 | 21 | 0 | 0 | 0 | 0 | 1 | 0 |
+| plumaMusic | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 | predefined | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
 | premium | 5 | 2 | 0 | 3 | 0 | 0 | 0 | 0 |
 | smsjobs | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
@@ -999,7 +999,7 @@
 | `plumaMusic.getPlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.getPlaylist_handler.go:24 |
 | `plumaMusic.getRadio` | ok |  | app/bff/music/internal/core/plumaMusic.getRadio_handler.go:25 |
 | `plumaMusic.getSuggestions` | ok |  | app/bff/music/internal/core/plumaMusic.getSuggestions_handler.go:24 |
-| `plumaMusic.getTrackClip` | missing |  |  |
+| `plumaMusic.getTrackClip` | ok |  | app/bff/music/internal/core/plumaMusic.getTrackClip_handler.go:30 |
 | `plumaMusic.getTrackFile` | ok |  | app/bff/music/internal/core/plumaMusic.getTrackFile_handler.go:30 |
 | `plumaMusic.getTracks` | ok |  | app/bff/music/internal/core/plumaMusic.getTracks_handler.go:24 |
 | `plumaMusic.reportPlayback` | ok |  | app/bff/music/internal/core/plumaMusic.reportPlayback_handler.go:42 |
