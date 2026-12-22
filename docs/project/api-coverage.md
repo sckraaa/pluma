@@ -7,7 +7,7 @@
 
 ## Summary
 
-    layer 237: 999 methods — ok 623, partial 7, blocked 92, notimpl 1, fake 0, missing 276 (ok = 62.4%); with a conformance scenario 9
+    layer 237: 999 methods — ok 640, partial 7, blocked 92, notimpl 1, fake 0, missing 259 (ok = 64.1%); with a conformance scenario 9
 
 | namespace | total | ok | partial | blocked | notimpl | fake | missing | scenario |
 |---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@
 | payments | 90 | 0 | 1 | 4 | 0 | 0 | 85 | 0 |
 | phone | 45 | 33 | 1 | 11 | 0 | 0 | 0 | 0 |
 | photos | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
-| plumaMusic | 22 | 4 | 0 | 0 | 0 | 0 | 18 | 0 |
+| plumaMusic | 22 | 21 | 0 | 0 | 0 | 0 | 1 | 0 |
 | predefined | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
 | premium | 5 | 2 | 0 | 3 | 0 | 0 | 0 | 0 |
 | smsjobs | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
@@ -139,7 +139,7 @@
 | `account.resolveBusinessChatLink` | ok |  | app/bff/business/internal/core/account.resolveBusinessChatLink_handler.go:65 |
 | `account.saveAutoDownloadSettings` | ok |  | app/bff/autodownload/internal/core/account.saveAutoDownloadSettings_handler.go:35 |
 | `account.saveAutoSaveSettings` | missing |  |  |
-| `account.saveMusic` | ok |  | app/bff/userchannelprofiles/internal/core/account.saveMusic_handler.go:33 |
+| `account.saveMusic` | ok |  | app/bff/userchannelprofiles/internal/core/account.saveMusic_handler.go:36 |
 | `account.saveRingtone` | ok |  | app/bff/catalog/internal/core/account.saveRingtone_handler.go:40 |
 | `account.saveSecureValue` | blocked |  | app/bff/passport/internal/core/account.saveSecureValue_handler.go:27 |
 | `account.saveTheme` | ok |  | app/bff/catalog/internal/core/account.saveTheme_handler.go:26 |
@@ -154,7 +154,7 @@
 | `account.setContentSettings` | ok |  | app/bff/nsfw/internal/core/account.setContentSettings_handler.go:28 |
 | `account.setGlobalPrivacySettings` | ok |  | app/bff/privacysettings/internal/core/account.setGlobalPrivacySettings_handler.go:28 |
 | `account.setMainProfileTab` | ok |  | app/bff/userchannelprofiles/internal/core/account.setMainProfileTab_handler.go:28 |
-| `account.setPrivacy` | ok |  | app/bff/privacysettings/internal/core/account.setPrivacy_handler.go:29 |
+| `account.setPrivacy` | ok |  | app/bff/privacysettings/internal/core/account.setPrivacy_handler.go:31 |
 | `account.setReactionsNotifySettings` | ok |  | app/bff/notification/internal/core/account.setReactionsNotifySettings_handler.go:35 |
 | `account.toggleConnectedBotPaused` | ok |  | app/bff/business/internal/core/account.toggleConnectedBotPaused_handler.go:34 |
 | `account.toggleNoPaidMessagesException` | missing |  |  |
@@ -412,7 +412,7 @@
 |---|---|---|---|
 | `contacts.acceptContact` | ok |  | app/bff/contacts/internal/core/contacts.acceptContact_handler.go:36 |
 | `contacts.addContact` | ok |  | app/bff/contacts/internal/core/contacts.addContact_handler.go:36 |
-| `contacts.block` | ok |  | app/bff/contacts/internal/core/contacts.block_handler.go:31 |
+| `contacts.block` | ok |  | app/bff/contacts/internal/core/contacts.block_handler.go:33 |
 | `contacts.blockFromReplies` | missing |  |  |
 | `contacts.deleteByPhones` | ok |  | app/bff/contacts/internal/core/contacts.deleteByPhones_handler.go:27 |
 | `contacts.deleteContacts` | ok |  | app/bff/contacts/internal/core/contacts.deleteContacts_handler.go:28 |
@@ -592,7 +592,7 @@
 | `messages.editWidgetData` | ok |  | app/bff/bots/internal/core/messages.editWidgetData_handler.go:36 |
 | `messages.exportChatInvite` | ok |  | app/bff/chatinvites/internal/core/messages.exportChatInvite_handler.go:28 |
 | `messages.faveSticker` | ok |  | app/bff/catalog/internal/core/messages.faveSticker_handler.go:31 |
-| `messages.forwardMessages` | ok |  | app/bff/messages/internal/core/messages.forwardMessages_handler.go:43 |
+| `messages.forwardMessages` | ok |  | app/bff/messages/internal/core/messages.forwardMessages_handler.go:44 |
 | `messages.getAdminsWithInvites` | ok |  | app/bff/chatinvites/internal/core/messages.getAdminsWithInvites_handler.go:29 |
 | `messages.getAllChats` | ok |  | app/bff/chats/internal/core/messages.getAllChats_handler.go:29 |
 | `messages.getAllDrafts` | ok |  | app/bff/drafts/internal/core/messages.getAllDrafts_handler.go:31 |
@@ -769,7 +769,7 @@
 | `messages.sendInlineBotResult` | ok |  | app/bff/bots/internal/core/messages.inline_handlers.go:519 |
 | `messages.sendMedia` | ok |  | app/bff/messages/internal/core/messages.sendMedia_handler.go:37 |
 | `messages.sendMessage` | ok | yes | app/bff/messages/internal/core/messages.sendMessage_handler.go:34 |
-| `messages.sendMultiMedia` | ok |  | app/bff/messages/internal/core/messages.sendMultiMedia_handler.go:35 |
+| `messages.sendMultiMedia` | ok |  | app/bff/messages/internal/core/messages.sendMultiMedia_handler.go:36 |
 | `messages.sendPaidReaction` | missing |  |  |
 | `messages.sendQuickReplyMessages` | ok |  | app/bff/business/internal/core/messages.sendQuickReplyMessages_handler.go:38 |
 | `messages.sendReaction` | ok |  | app/bff/catalog/internal/core/messages.sendReaction_handler.go:34 |
@@ -983,28 +983,28 @@
 
 | method | status | scenario | handler |
 |---|---|---|---|
-| `plumaMusic.clearHistory` | missing |  |  |
-| `plumaMusic.createPlaylist` | missing |  |  |
-| `plumaMusic.deletePlaylist` | missing |  |  |
-| `plumaMusic.editPlaylist` | missing |  |  |
+| `plumaMusic.clearHistory` | ok |  | app/bff/music/internal/core/plumaMusic.clearHistory_handler.go:24 |
+| `plumaMusic.createPlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.createPlaylist_handler.go:25 |
+| `plumaMusic.deletePlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.deletePlaylist_handler.go:25 |
+| `plumaMusic.editPlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.editPlaylist_handler.go:25 |
 | `plumaMusic.getAlbum` | ok |  | app/bff/music/internal/core/plumaMusic.getAlbum_handler.go:24 |
 | `plumaMusic.getArtist` | ok |  | app/bff/music/internal/core/plumaMusic.getArtist_handler.go:24 |
-| `plumaMusic.getChart` | missing |  |  |
-| `plumaMusic.getHistory` | missing |  |  |
-| `plumaMusic.getHome` | missing |  |  |
-| `plumaMusic.getLibrary` | missing |  |  |
-| `plumaMusic.getLibraryIds` | missing |  |  |
-| `plumaMusic.getListening` | missing |  |  |
-| `plumaMusic.getLyrics` | missing |  |  |
-| `plumaMusic.getPlaylist` | missing |  |  |
-| `plumaMusic.getRadio` | missing |  |  |
+| `plumaMusic.getChart` | ok |  | app/bff/music/internal/core/plumaMusic.getChart_handler.go:24 |
+| `plumaMusic.getHistory` | ok |  | app/bff/music/internal/core/plumaMusic.getHistory_handler.go:24 |
+| `plumaMusic.getHome` | ok |  | app/bff/music/internal/core/plumaMusic.getHome_handler.go:24 |
+| `plumaMusic.getLibrary` | ok |  | app/bff/music/internal/core/plumaMusic.getLibrary_handler.go:24 |
+| `plumaMusic.getLibraryIds` | ok |  | app/bff/music/internal/core/plumaMusic.getLibraryIds_handler.go:24 |
+| `plumaMusic.getListening` | ok |  | app/bff/music/internal/core/plumaMusic.getListening_handler.go:38 |
+| `plumaMusic.getLyrics` | ok |  | app/bff/music/internal/core/plumaMusic.getLyrics_handler.go:25 |
+| `plumaMusic.getPlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.getPlaylist_handler.go:24 |
+| `plumaMusic.getRadio` | ok |  | app/bff/music/internal/core/plumaMusic.getRadio_handler.go:25 |
 | `plumaMusic.getSuggestions` | ok |  | app/bff/music/internal/core/plumaMusic.getSuggestions_handler.go:24 |
 | `plumaMusic.getTrackClip` | missing |  |  |
-| `plumaMusic.getTrackFile` | missing |  |  |
+| `plumaMusic.getTrackFile` | ok |  | app/bff/music/internal/core/plumaMusic.getTrackFile_handler.go:30 |
 | `plumaMusic.getTracks` | ok |  | app/bff/music/internal/core/plumaMusic.getTracks_handler.go:24 |
-| `plumaMusic.reportPlayback` | missing |  |  |
-| `plumaMusic.saveToLibrary` | missing |  |  |
-| `plumaMusic.search` | missing |  |  |
+| `plumaMusic.reportPlayback` | ok |  | app/bff/music/internal/core/plumaMusic.reportPlayback_handler.go:42 |
+| `plumaMusic.saveToLibrary` | ok |  | app/bff/music/internal/core/plumaMusic.saveToLibrary_handler.go:24 |
+| `plumaMusic.search` | ok |  | app/bff/music/internal/core/plumaMusic.search_handler.go:25 |
 
 ### predefined
 
