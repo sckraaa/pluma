@@ -1,7 +1,7 @@
 # Builds the images a server runs and pushes them to GHCR, tagged with the
 # commit (docs/ops/deployment.md): the teamgram services (Dockerfile),
-# alertpush, backup, iosinstall, codes, stt, translate and sfu. A server
-# names the commit it runs in its .env and only pulls; nothing is built on
+# alertpush, backup, iosinstall, codes, stt, translate, music-clips and sfu.
+# A server names the commit it runs in its .env and only pulls; nothing is built on
 # it.
 # linux/amd64 only, the architecture of the server. CI calls it for a push
 # to master once everything has passed; a manual run builds the commit it is
@@ -46,6 +46,8 @@ jobs:
             dockerfile: teamgramd/deploy/stt/Dockerfile
           - name: pluma-translate
             dockerfile: teamgramd/deploy/translate/Dockerfile
+          - name: pluma-music-clips
+            dockerfile: teamgramd/deploy/music/clips.Dockerfile
           - name: pluma-sfu
             dockerfile: teamgramd/deploy/sfu/Dockerfile
     steps:

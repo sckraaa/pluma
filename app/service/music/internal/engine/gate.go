@@ -37,13 +37,13 @@ type gate struct {
 	slots  chan struct{}
 	queue  int64
 	queued atomic.Int64
-	// metered gates count in the metrics of the calls to the engine; the
-	// gate of the covers, an inner bound, does not.
-	metered bool
+	// gauges show how full the gate is; nil for the gate of the covers, an
+	// inner bound.
+	gauges *gateGauges
 }
 
-func newGate(slots, queue int, metered bool) *gate {
-	return &gate{slots: make(chan struct{}, slots), queue: int64(queue), metered: metered}
+func newGate(slots, queue int, gauges *gateGauges) *gate {
+	return &gate{slots: make(chan struct{}, slots), queue: int64(queue), gauges: gauges}
 }
 
 // acquire takes a slot, waiting for one in the queue while ctx allows. The
@@ -56,13 +56,13 @@ func (g *gate) acquire(ctx context.Context) (func(), error) {
 		g.queued.Add(-1)
 		return nil, ErrBusy
 	}
-	if g.metered {
-		metricQueued.Inc()
+	if g.gauges != nil {
+		g.gauges.queued.Inc()
 	}
 	defer func() {
 		g.queued.Add(-1)
-		if g.metered {
-			metricQueued.Dec()
+		if g.gauges != nil {
+			g.gauges.queued.Dec()
 		}
 	}()
 	select {
@@ -85,12 +85,12 @@ func (g *gate) tryAcquire() (func(), bool) {
 
 // taken counts a slot taken and returns its release.
 func (g *gate) taken() func() {
-	if !g.metered {
+	if g.gauges == nil {
 		return func() { <-g.slots }
 	}
-	metricInflight.Inc()
+	g.gauges.inflight.Inc()
 	return func() {
-		metricInflight.Dec()
+		g.gauges.inflight.Dec()
 		<-g.slots
 	}
 }

@@ -47,7 +47,7 @@ func (c *MessagesCore) MessagesSearch(in *mtproto.TLMessagesSearch) (*mtproto.Me
 		return c.searchChannel(in, peer.PeerId, limit)
 	}
 
-	kind, ok := msgsearch.KindOf(in.Filter)
+	kind, ok := c.searchKind(in.Filter)
 	if !ok {
 		err := mtproto.ErrInputFilterInvalid
 		c.Logger.Errorf("messages.search - error: %v", err)
@@ -92,7 +92,7 @@ func (c *MessagesCore) MessagesSearch(in *mtproto.TLMessagesSearch) (*mtproto.Me
 		c.Logger.Errorf("messages.search - error: %v", err)
 		return nil, err
 	}
-	if in.GetTopMsgId() != nil {
+	if in.GetTopMsgId().GetValue() != 0 {
 		// Only a channel has threads: a user's box has none to look in.
 		return emptyMessages(), nil
 	}

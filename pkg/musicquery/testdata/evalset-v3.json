@@ -1,14 +1,16 @@
 {
-  "version": "2.0",
-  "created": "2026-12-21",
+  "version": "3.0",
+  "created": "2026-12-22",
   "notes": [
     "Version 2.0 (2026-12-21) replaces 1.0 after an independent check. Changes: (1) s39 asked for 'Хадн дадн Киевская'; the band has no song of that name (Deezer lists its 32 releases, the track lists of its albums were read; the metro-station song is 'Белорусская' on the album 'Ностальгия'), so the empty answer in 1.0 was the right answer to a wrong question. The query is now 'Хадн дадн Белорусская', written from Deezer's track list and not tried on the stand before the run. (2) Aliases: 'Виктор Цой' counts as Кино (the same recordings are credited both ways), 'Arija' as Ария. Everything else is as in 1.0. Checked against catalogs during the review: Буерак 'Страсть к курению' (Deezer), Stray Kids 'Irreplaceable' (iTunes us, released 2026-12-17), Земфира 'Искала' and the album 'Этажи' of Molchat Doma (Deezer, under the Cyrillic and Latin artist name).",
     "Expected answers were written before the set was run. Exceptions, stated honestly: (1) while bringing the stand up, the queries 'Кино Группа крови', 'Кино', 'Земфира', 'Radiohead' and the radio of 'Кино — Группа крови' had already been seen; their expectations are common knowledge and were not adjusted to the output. (2) The class recent takes four of its five items from the stand's own Apple chart snapshot of 2026-12-21 (kz 'Popular right now', us 'Best New Songs'), because the author cannot vouch for 2026 releases from memory; the chart proves the track exists and is current, the release year itself is not verified.",
     "confidence: high = the author is sure the artist/title/album exists under this name; medium = sure of the work, less sure of the exact spelling or that catalogs carry it; low = the expected behaviour itself is a guess (for example a wrong keyboard layout).",
     "primary = the result type a listener wants for this query; hit rates are counted on it. Ranks for the other listed types are reported next to it.",
-    "Radio neighbours are artists a good radio for the seed could plausibly include. They are a plausibility check, not ground truth: a radio can be good with none of them."
+    "Radio neighbours are artists a good radio for the seed could plausibly include. They are a plausibility check, not ground truth: a radio can be good with none of them.",
+    "Version 3 adds s48-s71 (task 161): transliteration, the wrong keyboard layout (class \"layout\") and albums, where the engine alone is weakest. s01-s47 are those of version 2."
   ],
   "aliases": {
+    "Виктор Цой": ["Viktor Tsoi", "Viktor Tsoy", "Victor Tsoi"],
     "Кино": ["Kino", "KINO", "Виктор Цой", "Виктор Цой и Кино", "Viktor Tsoi"],
     "Земфира": ["Zemfira"],
     "Сплин": ["Splean", "Splin"],
@@ -259,7 +261,31 @@
     {"id": "s44", "class": "version", "query": "Nirvana The Man Who Sold the World unplugged", "primary": "song", "expect": {"song": {"artists": ["Nirvana"], "titles": ["The Man Who Sold the World"], "version_words": ["unplugged", "live"]}}, "confidence": "high"},
     {"id": "s45", "class": "version", "query": "Lana Del Rey Summertime Sadness Cedric Gervais remix", "primary": "song", "expect": {"song": {"artists": ["Lana Del Rey"], "titles": ["Summertime Sadness"], "version_words": ["cedric gervais"]}}, "confidence": "high"},
     {"id": "s46", "class": "version", "query": "Imagine Dragons Believer Kaskade remix", "primary": "song", "expect": {"song": {"artists": ["Imagine Dragons"], "titles": ["Believer"], "version_words": ["kaskade"]}}, "confidence": "high"},
-    {"id": "s47", "class": "version", "query": "Eagles Hotel California live", "primary": "song", "expect": {"song": {"artists": ["Eagles"], "titles": ["Hotel California"], "version_words": ["live"]}}, "confidence": "high"}
+    {"id": "s47", "class": "version", "query": "Eagles Hotel California live", "primary": "song", "expect": {"song": {"artists": ["Eagles"], "titles": ["Hotel California"], "version_words": ["live"]}}, "confidence": "high"},
+    {"id": "s48", "class": "translit", "query": "gruppa krovi", "primary": "song", "expect": {"song": {"artists": ["Кино"], "titles": ["Группа крови", "Gruppa krovi"]}}, "confidence": "high", "note": "the title alone: the covers must not come before the original"},
+    {"id": "s49", "class": "translit", "query": "viktor tsoi", "primary": "artist", "expect": {"artist": {"names": ["Виктор Цой"]}}, "confidence": "high", "note": "the artist himself, not the credits that carry his name"},
+    {"id": "s50", "class": "translit", "query": "splin vyhoda net", "primary": "song", "expect": {"song": {"artists": ["Сплин"], "titles": ["Выхода нет", "Vyhoda net"]}}, "confidence": "high"},
+    {"id": "s51", "class": "translit", "query": "mumiy troll vladivostok 2000", "primary": "song", "expect": {"song": {"artists": ["Мумий Тролль"], "titles": ["Владивосток 2000", "Vladivostok 2000"]}}, "confidence": "high"},
+    {"id": "s52", "class": "translit", "query": "nautilus pompilius krylya", "primary": "song", "expect": {"song": {"artists": ["Наутилус Помпилиус"], "titles": ["Крылья", "Krylya"]}}, "confidence": "high"},
+    {"id": "s53", "class": "translit", "query": "agata kristi kak na voyne", "primary": "song", "expect": {"song": {"artists": ["Агата Кристи"], "titles": ["Как на войне", "Kak na voyne"]}}, "confidence": "high"},
+    {"id": "s54", "class": "translit", "query": "bi-2 polkovniku nikto ne pishet", "primary": "song", "expect": {"song": {"artists": ["Би-2"], "titles": ["Полковнику никто не пишет", "Polkovniku nikto ne pishet"]}}, "confidence": "high"},
+    {"id": "s55", "class": "translit", "query": "zemfira", "primary": "artist", "expect": {"artist": {"names": ["Земфира"]}}, "confidence": "high"},
+    {"id": "s56", "class": "translit", "query": "zvezda po imeni solntse", "primary": "song", "expect": {"song": {"artists": ["Кино"], "titles": ["Звезда по имени Солнце", "Zvezda po imeni Solntse"]}}, "confidence": "high", "note": "the title alone"},
+    {"id": "s57", "class": "translit", "query": "korol i shut lesnik", "primary": "song", "expect": {"song": {"artists": ["Король и Шут"], "titles": ["Лесник", "Lesnik"]}}, "confidence": "high"},
+    {"id": "s58", "class": "layout", "query": "dbrnjh wjq", "primary": "artist", "expect": {"artist": {"names": ["Виктор Цой"]}}, "confidence": "high", "note": "'виктор цой' typed in the Latin layout"},
+    {"id": "s59", "class": "layout", "query": "ptvabhf bcrfkf", "primary": "song", "expect": {"song": {"artists": ["Земфира"], "titles": ["Искала"]}}, "confidence": "high", "note": "'земфира искала'"},
+    {"id": "s60", "class": "layout", "query": "cgkby ds[jlf ytn", "primary": "song", "expect": {"song": {"artists": ["Сплин"], "titles": ["Выхода нет"]}}, "confidence": "high", "note": "'сплин выхода нет'"},
+    {"id": "s61", "class": "layout", "query": "rjhjkm b ien ktcybr", "primary": "song", "expect": {"song": {"artists": ["Король и Шут"], "titles": ["Лесник"]}}, "confidence": "high", "note": "'король и шут лесник'"},
+    {"id": "s62", "class": "layout", "query": "йгуут ищруьшфт крфзыщвн", "primary": "song", "expect": {"song": {"artists": ["Queen"], "titles": ["Bohemian Rhapsody"]}}, "confidence": "high", "note": "'queen bohemian rhapsody' typed in the Russian layout"},
+    {"id": "s63", "class": "layout", "query": "кфвшщруфв скууз", "primary": "song", "expect": {"song": {"artists": ["Radiohead"], "titles": ["Creep"]}}, "confidence": "high", "note": "'radiohead creep'"},
+    {"id": "s64", "class": "album", "query": "nirvana nevermind", "primary": "album", "expect": {"album": {"artists": ["Nirvana"], "names": ["Nevermind"]}}, "confidence": "high"},
+    {"id": "s65", "class": "album", "query": "the dark side of the moon", "primary": "album", "expect": {"album": {"artists": ["Pink Floyd"], "names": ["The Dark Side of the Moon"]}}, "confidence": "high", "note": "the title alone"},
+    {"id": "s66", "class": "album", "query": "кино черный альбом", "primary": "album", "expect": {"album": {"artists": ["Кино"], "names": ["Чёрный альбом", "Черный альбом", "Кино (Чёрный альбом)", "Кино"]}}, "confidence": "high"},
+    {"id": "s67", "class": "album", "query": "агата кристи опиум", "primary": "album", "expect": {"album": {"artists": ["Агата Кристи"], "names": ["Опиум"]}}, "confidence": "high", "note": "the catalog the stand searches has the single \"Опиум для никого\" and no album of this name"},
+    {"id": "s68", "class": "album", "query": "мумий тролль морская", "primary": "album", "expect": {"album": {"artists": ["Мумий Тролль"], "names": ["Морская"]}}, "confidence": "high"},
+    {"id": "s69", "class": "album", "query": "kino zvezda po imeni solntse album", "primary": "album", "expect": {"album": {"artists": ["Кино"], "names": ["Звезда по имени Солнце"]}}, "confidence": "high", "note": "transliterated, with the word \"album\""},
+    {"id": "s70", "class": "album", "query": "cgkby uhfyfnjdsq fkm,jv", "primary": "album", "expect": {"album": {"artists": ["Сплин"], "names": ["Гранатовый альбом"]}}, "confidence": "high", "note": "'сплин гранатовый альбом' typed in the Latin layout"},
+    {"id": "s71", "class": "album", "query": "the beatles abbey road", "primary": "album", "expect": {"album": {"artists": ["The Beatles"], "names": ["Abbey Road"]}}, "confidence": "high"}
   ],
   "radio": [
     {"id": "r01", "kind": "track", "genre": "ru-rock", "seed": {"artist": "Кино", "title": "Группа крови"}, "neighbours": ["ДДТ", "Наутилус Помпилиус", "Алиса", "Аквариум", "Агата Кристи", "Сплин", "Би-2", "Пикник", "Зоопарк", "Король и Шут"], "confidence": "high"},

@@ -16,6 +16,10 @@
 package config
 
 import (
+	"github.com/teamgram/marmota/pkg/stores/sqlx"
+	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+
+	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
 
@@ -24,4 +28,18 @@ type Config struct {
 	// MusicClient is the music service (app/service/music). It may be
 	// absent: the catalog then answers MUSIC_UNAVAILABLE.
 	MusicClient zrpc.RpcClientConf
+	// FileKey signs the file references of the tracks (task 135,
+	// pkg/musicfiles); empty: no track is handed out.
+	FileKey string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// UserClient reads the owner of a playlist and who may see what a user
+	// listens to.
+	UserClient zrpc.RpcClientConf
+	// SyncClient tells the caller's other sessions of a changed library, and
+	// others of what the caller listens to.
+	SyncClient sync_client.OutboxConf
+	// KV is the Redis of bff: it counts the requests of each user
+	// (internal/limits) and keeps what the users listen to (pkg/listening).
+	KV kv.KvConf
+	// Mysql has the listening history (pkg/musiclibrary).
+	Mysql sqlx.Config
 }

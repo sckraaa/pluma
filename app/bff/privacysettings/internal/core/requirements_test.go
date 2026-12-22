@@ -116,7 +116,7 @@ func newCore() (*PrivacySettingsCore, *fakeUsers, *fakeDialogs) {
 	dialogs := &fakeDialogs{chats: map[int64][]int64{4: {1}}}
 	return &PrivacySettingsCore{
 		ctx:    ctx,
-		svcCtx: &svc.ServiceContext{Dao: &dao.Dao{UserClient: users, DialogClient: dialogs}},
+		svcCtx: &svc.ServiceContext{Dao: &dao.Dao{UserClient: users, DialogClient: dialogs}, Listening: &fakeListening{}},
 		Logger: logx.WithContext(ctx),
 		MD:     &metadata.RpcMetadata{UserId: 1},
 	}, users, dialogs

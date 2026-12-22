@@ -13,8 +13,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package mediaerr is the answer to a client whose uploaded media could
-// not be stored.
+// Package mediaerr is the answer to a client whose media could not be stored
+// or is not there.
 package mediaerr
 
 import (
@@ -33,4 +33,27 @@ func ForClient(err error) error {
 		return err
 	}
 	return mtproto.ErrMediaInvalid
+}
+
+// Document is what a client is answered for a document it named by its id,
+// as media.getDocument gave it: nil for one that is there, unknown for an id
+// there is none by. A read that failed is INTERNAL_SERVER_ERROR (500): the
+// clients repeat such a request, where they give up a message refused with a
+// 400.
+//
+// unknown is the error the method documents: MEDIA_EMPTY of
+// messages.sendMedia, sendMultiMedia and editMessage, MEDIA_INVALID of
+// messages.uploadMedia (core.telegram.org/method/…, "Possible errors"). The
+// clients treat both as any other refusal and mark the message as not sent:
+// what they try again with is FILE_REFERENCE_… alone (tdesktop
+// api_sending.cpp:335-347, iOS PendingMessageManager.swift:1559, Android
+// FileRefController.java:2348-2354).
+func Document(d *mtproto.Document, err, unknown error) error {
+	if err != nil {
+		return mtproto.ErrInternalServerError
+	}
+	if d.GetPredicateName() != mtproto.Predicate_document {
+		return unknown
+	}
+	return nil
 }

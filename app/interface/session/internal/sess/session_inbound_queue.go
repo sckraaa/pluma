@@ -211,7 +211,19 @@ type inboxMsg struct {
 	msgId int64
 	seqNo int32
 	state byte
+	// outcome tells how the request ended, for those that wait for it
+	// (invokeAfterQueue).
+	outcome requestOutcome
 }
+
+// requestOutcome is how a request ended.
+type requestOutcome byte
+
+const (
+	outcomeNone      requestOutcome = iota // no answer yet, or none is due
+	outcomeSucceeded                       // answered with a result
+	outcomeFailed                          // answered with an rpc_error
+)
 
 func (m *inboxMsg) ChangeState(s byte) {
 	m.state = s

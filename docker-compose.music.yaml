@@ -2,20 +2,25 @@
 # engine behind it, in the first release's mode, stream only. Added to the
 # services command after the other compose files:
 #
-#   docker compose -f docker-compose.yaml ... -f docker-compose.music.yaml up -d music music-engine music-ytdlp
+#   docker compose -f docker-compose.yaml ... -f docker-compose.music.yaml up -d dfs music music-engine music-ytdlp music-clips
 #
-# Three containers:
+# and from then on to every services command, since it gives dfs the audio
+# files (docs/ops/music.md, "Выкладка").
+#
+# Four containers:
 #   - music, app/service/music from the image of the services: the only
 #     caller of the engine (ADR 0077 §1.6); bff reaches it over etcd;
 #   - music-engine, the engine, an OpenSubsonic server: catalog, search,
 #     the stream from YouTube; it sees neither users nor phone numbers, only
 #     the one account of the music service;
 #   - music-ytdlp, the engine's YouTube helper (yt-dlp behind HTTP), which
-#     only the engine calls.
-# The engine and its helper are on music_net alone and publish no port:
-# nothing outside this file reaches them, the clients least of all. Both
-# images are the engine's official builds, unmodified, pinned by digest
-# (ADR 0077 §2); a new release is a new digest here, docs/ops/music.md
+#     only the engine calls;
+#   - music-clips, app/ops/musicclips, our own image with yt-dlp and ffmpeg:
+#     the music videos (task 155), which only the music service calls.
+# All but music are on music_net alone and publish no port: nothing outside
+# this file reaches them, the clients least of all. The images of the engine
+# and its helper are the engine's official builds, unmodified, pinned by
+# digest (ADR 0077 §2); a new release is a new digest here, docs/ops/music.md
 # says how it is checked first.
 #
 # The engine runs as the release wants it (ADR 0077 §3): its own server
@@ -25,22 +30,28 @@
 # Only m4a comes from YouTube: the helper's format selector without the
 # WebM fallback.
 #
-# Limits: MUSIC_MEMORY, MUSIC_ENGINE_MEMORY, MUSIC_YTDLP_MEMORY and the CPUs
-# in .env (.env.example has the defaults), never an edit of this file on a
-# server.
+# Limits: MUSIC_MEMORY, MUSIC_ENGINE_MEMORY, MUSIC_YTDLP_MEMORY,
+# MUSIC_CLIPS_MEMORY and the CPUs in .env (.env.example has the defaults),
+# never an edit of this file on a server. On the home server the containers
+# are in a slice of their own, apart from the messenger's
+# (MUSIC_CGROUP_PARENT=music.slice, docs/ops/memory.md), and everything they
+# write is on one volume of a hard size (MUSIC_FILES, MUSIC_ENGINE_DATA,
+# MUSIC_YTDLP_DATA, MUSIC_CLIPS_WORK; teamgramd/deploy/music/host.sh).
 services:
   music:
     mem_limit: ${MUSIC_MEMORY:-256m}
     memswap_limit: ${MUSIC_MEMORY:-256m}
-    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    cgroup_parent: ${MUSIC_CGROUP_PARENT:-}
     image: ${TEAMGRAM_IMAGE:-pluma-teamgram:local}
     pull_policy: never
     restart: ${TEAMGRAM_RESTART:-unless-stopped}
     working_dir: /app/bin
     command: ["./music", "-f=../etc2/music.yaml"]
-    # It keeps nothing on disk: the registry is in MySQL, the covers go to
-    # dfs.
+    # It writes only the audio files (docs/ops/music.md): the registry is in
+    # MySQL, the covers go to dfs.
     read_only: true
+    volumes:
+      - ${MUSIC_FILES:-music_files}:/srv/pluma-music
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/20680"]
       interval: 10s
@@ -50,9 +61,18 @@ services:
       retries: 3
     environment:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
       # The password of the music service's account in the engine; the
       # service creates the account on the engine's first start.
       MUSIC_ENGINE_PASSWORD: ${MUSIC_ENGINE_PASSWORD:?set MUSIC_ENGINE_PASSWORD in .env (openssl rand -hex 32)}
+      # What the charts are merged from (Charts of music.yaml).
+      MUSIC_CHART_CIS: ${MUSIC_CHART_CIS:-}
+      MUSIC_CHART_WORLD: ${MUSIC_CHART_WORLD:-}
+      # The service of the music videos, "off" for none; and the song that
+      # is taken from the source once an hour to know that it works, "off"
+      # for never (Canary of music.yaml).
+      MUSIC_CLIPS_URL: ${MUSIC_CLIPS_URL:-http://music-clips:9381}
+      MUSIC_CANARY: ${MUSIC_CANARY:-Queen Bohemian Rhapsody}
       # With a second network go-zero must be told which address to register
       # in etcd (see bff in docker-compose.maps.yaml).
       POD_IP: ${PLUMA_MUSIC_IP:-172.20.255.11}
@@ -69,11 +89,17 @@ services:
         condition: service_healthy
     stop_grace_period: 20s
 
+  # dfs reads the audio files for upload.getFile (Music.Dir of dfs.yaml): it
+  # is recreated when this file is added to the services command.
+  dfs:
+    volumes:
+      - ${MUSIC_FILES:-music_files}:/srv/pluma-music:ro
+
   music-engine:
     mem_limit: ${MUSIC_ENGINE_MEMORY:-768m}
     memswap_limit: ${MUSIC_ENGINE_MEMORY:-768m}
     cpus: ${MUSIC_ENGINE_CPUS:-2}
-    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    cgroup_parent: ${MUSIC_CGROUP_PARENT:-}
     image: ${MUSIC_ENGINE_IMAGE:-ghcr.io/winters27/octo@sha256:50248ce9a5d060d58efc469ac49766f92b07a4a27da62273915b3a4d321f50ed}
     restart: unless-stopped
     read_only: true
@@ -105,9 +131,15 @@ services:
       # controllers/subsonic/media.rs), and the music service stores them
       # as photos of Pluma.
       Subsonic__CoverBadge: "false"
+      # The words of the songs, off by default: the open source with times
+      # first, the others for what it has not. One answer with times is
+      # enough: the clients show lines, not words.
+      Metadata__FetchLyrics: "true"
+      Metadata__LyricsSources: lrclib,kugou,lyricsovh
+      Metadata__PreferWordTimedLyrics: "false"
     volumes:
       # Its database (accounts, the ids it handed out) and its cover cache.
-      - music_engine_data:/app/config
+      - ${MUSIC_ENGINE_DATA:-music_engine_data}:/app/config
     networks:
       - music_net
     depends_on:
@@ -118,7 +150,7 @@ services:
     mem_limit: ${MUSIC_YTDLP_MEMORY:-384m}
     memswap_limit: ${MUSIC_YTDLP_MEMORY:-384m}
     cpus: ${MUSIC_YTDLP_CPUS:-2}
-    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    cgroup_parent: ${MUSIC_CGROUP_PARENT:-}
     image: ${MUSIC_YTDLP_IMAGE:-ghcr.io/winters27/octo-yt-dlp-shim@sha256:6018d31e36f53bff93ed6b223894206189e65e8339784b3e2d209a7854c82a5d}
     restart: unless-stopped
     read_only: true
@@ -134,24 +166,58 @@ services:
       YTDLP_AUDIO_FORMAT: 140/bestaudio[ext=m4a]
       # yt-dlp runs from the volume below, so the copy it updates itself to
       # when YouTube changes outlives a recreated container.
-      YTDLP_PATH: /opt/ytdlp/yt-dlp
-      META_DB_PATH: /var/lib/ytshim/meta.db
+      YTDLP_PATH: /data/bin/yt-dlp
+      META_DB_PATH: /data/meta/meta.db
+      XDG_CACHE_HOME: /data/cache
     volumes:
-      - music_ytdlp_bin:/opt/ytdlp
-      - music_ytdlp_cache:/root/.cache/yt-dlp
-      - music_ytdlp_meta:/var/lib/ytshim
+      - ${MUSIC_YTDLP_DATA:-music_ytdlp}:/data
     networks:
       - music_net
     stop_grace_period: 20s
 
+  # The music videos. The limit is the measured need of two at once
+  # (docs/ops/music.md, "Клипы"): the JavaScript engine yt-dlp runs for
+  # YouTube takes most of it.
+  music-clips:
+    mem_limit: ${MUSIC_CLIPS_MEMORY:-1024m}
+    memswap_limit: ${MUSIC_CLIPS_MEMORY:-1024m}
+    cpus: ${MUSIC_CLIPS_CPUS:-2}
+    cgroup_parent: ${MUSIC_CGROUP_PARENT:-}
+    build:
+      context: .
+      dockerfile: teamgramd/deploy/music/clips.Dockerfile
+    # On a server the image CI built (docs/ops/deployment.md).
+    image: ${PLUMA_MUSIC_CLIPS_IMAGE:-pluma-music-clips:local}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      # Where a video is put together before it is sent and removed, and the
+      # cache of yt-dlp; written by the user 65532.
+      - ${MUSIC_CLIPS_WORK:-music_clips_work}:/work
+    networks:
+      - music_net
+    stop_grace_period: 10s
+
 networks:
-  # The engine and its helper reach the internet (the catalogs, YouTube)
-  # from here; docs/ops/music.md says which address they leave from.
+  # The containers that reach the internet (the catalogs, YouTube) go out
+  # from here. At home that is the line of the house itself, not the tunnel
+  # to the edge: only the containers of teamgram_net, 172.20.0.0/16, are sent
+  # into it (teamgramd/deploy/edge/tunnel.sh). The subnet is fixed for the
+  # rules that keep these containers off the house's own network
+  # (teamgramd/deploy/music/host.sh, MUSIC_SUBNET there too).
   music_net:
     driver: bridge
+    ipam:
+      config:
+        - subnet: ${MUSIC_SUBNET:-172.30.50.0/24}
 
 volumes:
+  # The caches of the audio files and the music videos, up to
+  # Renditions.MaxBytes and Clips.MaxBytes of music.yaml (20 and 10 GiB);
+  # MUSIC_FILES names a directory of a disk of its own instead, and so on.
+  music_files:
   music_engine_data:
-  music_ytdlp_bin:
-  music_ytdlp_cache:
-  music_ytdlp_meta:
+  music_ytdlp:
+  music_clips_work:

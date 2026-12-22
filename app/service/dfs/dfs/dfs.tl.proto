@@ -35,6 +35,8 @@ enum TLConstructor {
   CRC32_dfs_uploadedProfilePhoto = -1549129612;
   // pluma: task 024
   CRC32_dfs_importDocument = -912818358;
+  // pluma: task 135
+  CRC32_dfs_downloadMusicFile = -137863533;
 }
 
 //--------------------------------------------------------------------------------------------
@@ -157,6 +159,21 @@ message TL_dfs_importDocument {
 }
 
 //--------------------------------------------------------------------------------------------
+// pluma: dfs.downloadMusicFile path:string size:long offset:long limit:int = upload.File;
+//
+// A part of a file of the Music section (task 135, ADR 0077 §4): path names
+// it in the music directory (Music.Dir of dfs.yaml), size is its whole
+// length as it was registered. Unlike dfs.downloadFile, a file that is
+// missing or of another length is an error, FILE_REFERENCE_EXPIRED.
+message TL_dfs_downloadMusicFile {
+  TLConstructor constructor = 1;
+  string path = 3;
+  int64 size = 4;
+  int64 offset = 5;
+  int32 limit = 6;
+}
+
+//--------------------------------------------------------------------------------------------
 // Vector api result type
 
 //--------------------------------------------------------------------------------------------
@@ -184,4 +201,6 @@ service RPCDfs {
   rpc dfs_uploadedProfilePhoto(TL_dfs_uploadedProfilePhoto)
       returns (mtproto.Photo) {}
   rpc dfs_importDocument(TL_dfs_importDocument) returns (mtproto.Document) {}
+  rpc dfs_downloadMusicFile(TL_dfs_downloadMusicFile)
+      returns (mtproto.upload_File) {}
 }

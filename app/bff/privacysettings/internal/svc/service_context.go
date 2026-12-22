@@ -19,18 +19,30 @@
 package svc
 
 import (
+	"context"
+	"time"
+
 	"github.com/teamgram/teamgram-server/app/bff/privacysettings/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/privacysettings/internal/dao"
+	"github.com/teamgram/teamgram-server/pkg/listening"
 )
+
+// Listening is told that the rule of who sees what a user listens to
+// changed (listening.Store).
+type Listening interface {
+	RuleChanged(ctx context.Context, userId int64, now time.Time) error
+}
 
 type ServiceContext struct {
 	Config config.Config
 	*dao.Dao
+	Listening Listening
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
 	return &ServiceContext{
-		Config: c,
-		Dao:    dao.New(c),
+		Config:    c,
+		Dao:       dao.New(c),
+		Listening: listening.MustNewStore(c.KV),
 	}
 }

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Backups of Pluma (ADR 0013, docs/ops/backup.md): a consistent MySQL dump and
 # the object storage files, encrypted by restic and sent to an S3-compatible
-# store outside the server; once a week the latest dump is restored into a
+# store outside the server, with the data of the music engine where there is
+# one (docs/ops/music.md); once a week the latest dump is restored into a
 # throwaway MySQL and checked. Results go to node-exporter's textfile
 # collector as backup_* metrics (alerts BackupMissing, RestoreCheckFailed).
 #
@@ -12,6 +13,7 @@
 #   backup.sh restore-mysql [ID]    load a dump (default: latest) into the live MySQL
 #   backup.sh restore-files DIR [ID] restore the files snapshot into DIR
 #   backup.sh restore-secrets DIR [ID] restore the server keys into DIR
+#   backup.sh restore-music DIR [ID] restore the data of the music engine into DIR
 
 set -euo pipefail
 
@@ -22,6 +24,7 @@ MYSQL_HOST=${MYSQL_HOST:-mysql}
 DATABASE=${MYSQL_DATABASE:-teamgram}
 FILES_DIR=${FILES_DIR:-/data/files}
 SECRETS_DIR=${SECRETS_DIR:-/data/secrets} # the server RSA key: clients pin it
+MUSIC_DIR=${MUSIC_DIR:-/data/music-engine}   # empty on a server without music
 FILES_EXCLUDE=${FILES_EXCLUDE:-}             # a pattern of files not to copy
 TEXTFILE_DIR=${TEXTFILE_DIR:-/textfile}
 BACKUP_AT=${BACKUP_AT:-03:30}          # UTC, HH:MM
@@ -55,6 +58,25 @@ ensure_repo() {
 	return 1
 }
 
+# backup_music copies the data of the music engine: its accounts, the ids it
+# gave out and the consistent copies it makes of its databases itself, daily
+# and at its start, in backups/. The live databases (SQLite with a log
+# beside) must not be copied as files, and what it can fetch again (copies
+# of songs, samples) and its log are left out. A server without music has an
+# empty directory here.
+backup_music() {
+	if [[ ! -d $MUSIC_DIR/backups ]]; then
+		log "no data of a music engine in $MUSIC_DIR: skipped"
+		return 0
+	fi
+	log "backing up the data of the music engine"
+	restic backup --host "$HOST_TAG" --tag music \
+		--exclude "$MUSIC_DIR/*.db" --exclude "$MUSIC_DIR/*.db-*" --exclude "$MUSIC_DIR/*.db.lock" \
+		--exclude "$MUSIC_DIR/preview-copies" --exclude "$MUSIC_DIR/heard-samples" \
+		--exclude "$MUSIC_DIR/crash-reports" --exclude "$MUSIC_DIR/server.log" \
+		"$MUSIC_DIR"
+}
+
 backup_now() {
 	local start
 	start=$(date +%s)
@@ -82,6 +104,13 @@ backup_now() {
 	fi
 	metric backup_last_success_timestamp_seconds "$(date +%s)"
 	metric backup_last_duration_seconds "$(($(date +%s) - start))"
+	# After the messenger's: what fails here fails neither its backup nor the
+	# weekly check of it.
+	if backup_music; then
+		metric backup_music_last_success_timestamp_seconds "$(date +%s)"
+	else
+		log "the data of the music engine was not backed up"
+	fi
 	log "done in $(($(date +%s) - start))s"
 }
 
@@ -185,8 +214,12 @@ restore-secrets)
 	: "${2:?restore-secrets DIR [ID]}"
 	restic restore --host "$HOST_TAG" --tag secrets "${3:-latest}:$SECRETS_DIR" --target "$2"
 	;;
+restore-music)
+	: "${2:?restore-music DIR [ID]}"
+	restic restore --host "$HOST_TAG" --tag music "${3:-latest}:$MUSIC_DIR" --target "$2"
+	;;
 *)
-	echo "usage: backup.sh run|now|check-restore|prune|snapshots|restore-mysql [ID]|restore-files DIR [ID]|restore-secrets DIR [ID]" >&2
+	echo "usage: backup.sh run|now|check-restore|prune|snapshots|restore-mysql [ID]|restore-files DIR [ID]|restore-secrets DIR [ID]|restore-music DIR [ID]" >&2
 	exit 2
 	;;
 esac

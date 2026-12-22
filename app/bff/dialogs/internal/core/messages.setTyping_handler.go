@@ -134,7 +134,7 @@ func (c *DialogsCore) channelTyping(channelId int64, in *mtproto.TLMessagesSetTy
 		FromId:    mtproto.MakePeerUser(c.MD.UserId),
 		Action:    in.Action,
 	}).To_Update()
-	if top := in.GetTopMsgId(); top != nil {
+	if top := in.GetTopMsgId(); top.GetValue() != 0 {
 		u.TopMsgId_FLAGINT32 = top
 	}
 	updates := mtproto.MakeTLUpdateShort(&mtproto.Updates{Update: u, Date: date}).To_Updates()

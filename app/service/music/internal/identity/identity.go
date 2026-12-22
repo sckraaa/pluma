@@ -27,8 +27,11 @@
 //
 // Normalization folds case, ё into е, punctuation, brackets, accents and
 // Cyrillic into Latin letters, so "Кино — Группа крови" and "Kino - Gruppa
-// krovi" meet on one key. The same normalization makes the search key of the
-// registry.
+// krovi" meet on one key. It is stricter than the search key of the registry
+// (pkg/musicquery.SearchKey), which also reads the spellings people type:
+// there "Eva" is "Ewa", "Max" is "Maks", "Цой" is "Coy". A search only shows a
+// row too many for that; here it would make two artists one for good, while
+// a spelling this package does not fold costs a second row at most.
 package identity
 
 import (
@@ -285,23 +288,6 @@ func AlbumKey(performer, title string) string {
 // artists of one name are one artist of the registry.
 func ArtistKey(name string) string {
 	return Normalize(name)
-}
-
-// SearchKey is the search form of the words of a record: every part
-// normalized and joined by a space.
-func SearchKey(parts ...string) string {
-	var b strings.Builder
-	for _, p := range parts {
-		n := Normalize(p)
-		if n == "" {
-			continue
-		}
-		if b.Len() > 0 {
-			b.WriteByte(' ')
-		}
-		b.WriteString(n)
-	}
-	return b.String()
 }
 
 // ValidISRC returns code in its canonical form (upper case, no dashes) and

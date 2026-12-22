@@ -436,6 +436,15 @@ var optionalVars = map[string]bool{
 	"CDN_DEV_ALLOW_HTTP":    true,
 	"CDN_HEALTH_EVERY":      true,
 	"CDN_AVOID_TTL":         true,
+	"CDN_MUSIC_SHARE":       true,
+	// The key of the file references of the Music section (task 135): no
+	// track plays without it.
+	"MUSIC_FILE_KEY": true,
+	// The switch of the section (ADR 0077 §11): off when empty.
+	"MUSIC_ENABLED": true,
+	// The countries of the charts (task 138): their defaults when empty.
+	"MUSIC_CHART_CIS":   true,
+	"MUSIC_CHART_WORLD": true,
 	// Delivery 202 of the Russian node (task 109): off without its URL;
 	// its monthly budget defaults in defaultVars.
 	"CDN_RU_BASE_URL":    true,
@@ -456,6 +465,10 @@ var defaultVars = map[string]string{
 	// The monthly budget of delivery 202 (task 109), GB: a bound against a
 	// runaway, not the provider's (docs/ops/cdn.md).
 	"CDN_RU_MONTHLY_GB": "2000",
+	// The service of the music videos (task 155) and the song of the hourly
+	// canary of the source (task 133); "off" turns each off.
+	"MUSIC_CLIPS_URL": "http://music-clips:9381",
+	"MUSIC_CANARY":    "Queen Bohemian Rhapsody",
 }
 
 // passed tells whether val, the compose value of the variable name, gives it

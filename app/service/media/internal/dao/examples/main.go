@@ -52,7 +52,10 @@ func GetCacheDocument(svcCtx *svc.ServiceContext) {
 		&document2,
 		cacheIdKey,
 		func(ctx context.Context, conn *sqlx.DB, v interface{}) error {
-			document := svcCtx.Dao.GetDocumentById(ctx, cacheId)
+			document, err := svcCtx.Dao.GetDocumentById(ctx, cacheId)
+			if err != nil {
+				return err
+			}
 			*v.(**mtproto.Document) = document
 			return nil
 		})

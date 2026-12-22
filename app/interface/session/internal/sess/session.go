@@ -133,6 +133,9 @@ type session struct {
 	canSync         bool
 	isHttp          bool
 	httpQueue       *httpRequestQueue
+	// after holds the requests in invokeAfterMsg(s) whose messages are not
+	// done yet.
+	after *invokeAfterQueue
 	// caps are the capabilities of the session's own initConnection and
 	// capsOwn says that it sent one (clientCaps).
 	caps    layercompat.Caps
@@ -159,6 +162,7 @@ func newSession(sessionId int64, sessList *SessionList) *session {
 		canSync:         false,
 		isHttp:          false,
 		httpQueue:       newHttpRequestQueue(),
+		after:           newInvokeAfterQueue(),
 	}
 
 	return sess
@@ -309,8 +313,7 @@ func (c *session) onSessionMessageData(ctx context.Context, gatewayId, clientIp 
 	}
 
 	defer func() {
-		c.sessList.cb.sendToRpcQueue(ctx, c.sessList.cb.tmpRpcApiMessageList)
-		c.sessList.cb.tmpRpcApiMessageList = []*rpcApiMessage{}
+		c.sessList.cb.flushRpcRequests()
 
 		c.sendQueueToGateway(ctx, gatewayId)
 		c.inQueue.Shrink()
@@ -342,6 +345,7 @@ func (c *session) onSessionMessageData(ctx context.Context, gatewayId, clientIp 
 			if inMsg.state == NONE {
 				// 第一次收到
 				c.processMsg(ctx, gatewayId, clientIp, inMsg, m2.Object, invokeChain{})
+				c.serviceMsgDone(ctx, inMsg)
 			} else {
 				// Duplicate message: for large RPC replies, prefer sending MsgDetailedInfo
 				// instead of resending the full answer.
@@ -433,6 +437,8 @@ func (c *session) onTimer(ctx context.Context) bool {
 	// log.Debugf("onTimer - c: %s, outQ len: %d", c.String(), c.outQueue.oMsgs.Len())
 	gatewayId := c.getGatewayId()
 
+	c.expireAfter(time.Now())
+
 	timeoutIdList := c.pendingQueue.OnTimer()
 	for _, id := range timeoutIdList {
 		c.sendRpcResult(
@@ -491,8 +497,16 @@ func (c *session) sendRpcResultToQueue(ctx context.Context, gatewayId string, re
 		ReqMsgId: reqMsgId,
 		Result:   result,
 	}
+	outcome := outcomeSucceeded
+	if _, failed := result.(*mtproto.TLRpcError); failed {
+		outcome = outcomeFailed
+	}
+	// Those that wait for the request go on once its answer is queued.
+	defer func() { c.requestDone(ctx, reqMsgId, outcome) }()
+
 	body, err := layercompat.EncodeFor(rpcResult, c.sessList.cb.Layer(), c.clientCaps())
 	if err != nil {
+		outcome = outcomeFailed
 		// Never a part of an object: the client gets an error for its
 		// request instead.
 		rpcErr := mtproto.ErrInternalServerError
@@ -529,7 +543,7 @@ func (c *session) sendRpcResultToQueue(ctx context.Context, gatewayId string, re
 // sendPushRpcResultToQueue queues a result that is already encoded, so nothing
 // here can fit it to the session: an answer that may hold a constructor of
 // Pluma's own must not come this way (layercompat.EncodeFor, clientCaps).
-func (c *session) sendPushRpcResultToQueue(gatewayId string, reqMsgId int64, result []byte) {
+func (c *session) sendPushRpcResultToQueue(ctx context.Context, gatewayId string, reqMsgId int64, result []byte) {
 	//rpcResult := &mtproto.TLRpcResult{
 	//	ReqMsgId: reqMsgId,
 	//	Result:   result,
@@ -543,6 +557,7 @@ func (c *session) sendPushRpcResultToQueue(gatewayId string, reqMsgId int64, res
 	}
 	c.outQueue.AddRpcResultMsg(reqMsgId, rawMsg)
 	// cb(rawMsg)
+	c.requestDone(ctx, reqMsgId, encodedOutcome(result))
 }
 
 func (c *session) sendPushToQueue(ctx context.Context, gatewayId string, pushMsgId int64, pushMsg mtproto.TLObject) {

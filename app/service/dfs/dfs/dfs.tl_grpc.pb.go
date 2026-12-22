@@ -42,6 +42,7 @@ const (
 	RPCDfs_DfsUploadRingtoneFile_FullMethodName       = "/dfs.RPCDfs/dfs_uploadRingtoneFile"
 	RPCDfs_DfsUploadedProfilePhoto_FullMethodName     = "/dfs.RPCDfs/dfs_uploadedProfilePhoto"
 	RPCDfs_DfsImportDocument_FullMethodName           = "/dfs.RPCDfs/dfs_importDocument"
+	RPCDfs_DfsDownloadMusicFile_FullMethodName        = "/dfs.RPCDfs/dfs_downloadMusicFile"
 )
 
 // RPCDfsClient is the client API for RPCDfs service.
@@ -61,6 +62,7 @@ type RPCDfsClient interface {
 	DfsUploadRingtoneFile(ctx context.Context, in *TLDfsUploadRingtoneFile, opts ...grpc.CallOption) (*mtproto.Document, error)
 	DfsUploadedProfilePhoto(ctx context.Context, in *TLDfsUploadedProfilePhoto, opts ...grpc.CallOption) (*mtproto.Photo, error)
 	DfsImportDocument(ctx context.Context, in *TLDfsImportDocument, opts ...grpc.CallOption) (*mtproto.Document, error)
+	DfsDownloadMusicFile(ctx context.Context, in *TLDfsDownloadMusicFile, opts ...grpc.CallOption) (*mtproto.Upload_File, error)
 }
 
 type rPCDfsClient struct {
@@ -201,6 +203,16 @@ func (c *rPCDfsClient) DfsImportDocument(ctx context.Context, in *TLDfsImportDoc
 	return out, nil
 }
 
+func (c *rPCDfsClient) DfsDownloadMusicFile(ctx context.Context, in *TLDfsDownloadMusicFile, opts ...grpc.CallOption) (*mtproto.Upload_File, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(mtproto.Upload_File)
+	err := c.cc.Invoke(ctx, RPCDfs_DfsDownloadMusicFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RPCDfsServer is the server API for RPCDfs service.
 // All implementations should embed UnimplementedRPCDfsServer
 // for forward compatibility.
@@ -218,6 +230,7 @@ type RPCDfsServer interface {
 	DfsUploadRingtoneFile(context.Context, *TLDfsUploadRingtoneFile) (*mtproto.Document, error)
 	DfsUploadedProfilePhoto(context.Context, *TLDfsUploadedProfilePhoto) (*mtproto.Photo, error)
 	DfsImportDocument(context.Context, *TLDfsImportDocument) (*mtproto.Document, error)
+	DfsDownloadMusicFile(context.Context, *TLDfsDownloadMusicFile) (*mtproto.Upload_File, error)
 }
 
 // UnimplementedRPCDfsServer should be embedded to have
@@ -265,6 +278,9 @@ func (UnimplementedRPCDfsServer) DfsUploadedProfilePhoto(context.Context, *TLDfs
 }
 func (UnimplementedRPCDfsServer) DfsImportDocument(context.Context, *TLDfsImportDocument) (*mtproto.Document, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DfsImportDocument not implemented")
+}
+func (UnimplementedRPCDfsServer) DfsDownloadMusicFile(context.Context, *TLDfsDownloadMusicFile) (*mtproto.Upload_File, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DfsDownloadMusicFile not implemented")
 }
 func (UnimplementedRPCDfsServer) testEmbeddedByValue() {}
 
@@ -520,6 +536,24 @@ func _RPCDfs_DfsImportDocument_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RPCDfs_DfsDownloadMusicFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLDfsDownloadMusicFile)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCDfsServer).DfsDownloadMusicFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCDfs_DfsDownloadMusicFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCDfsServer).DfsDownloadMusicFile(ctx, req.(*TLDfsDownloadMusicFile))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RPCDfs_ServiceDesc is the grpc.ServiceDesc for RPCDfs service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -578,6 +612,10 @@ var RPCDfs_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "dfs_importDocument",
 			Handler:    _RPCDfs_DfsImportDocument_Handler,
+		},
+		{
+			MethodName: "dfs_downloadMusicFile",
+			Handler:    _RPCDfs_DfsDownloadMusicFile_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

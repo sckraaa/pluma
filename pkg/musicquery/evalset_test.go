@@ -27,10 +27,43 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
-// The evaluation set of the Music search (testdata/evalset-v2.json, version
-// 2.0 of 2026-12-21) and the rows the engine answered its queries with in two
-// recorded runs (testdata/engine-rows.json). The judge below is the one the
-// runs were scored with, so a rank here is the rank the runs report.
+// The evaluation set of the Music search (testdata/evalset-v3.json, version
+// 3.0 of 2026-12-22: the 47 queries of version 2 and 24 of transliteration,
+// the wrong keyboard layout and albums) and the rows its queries were
+// answered with in three recorded runs (testdata/engine-rows.json). The judge
+// below is the one the first two runs were scored with, so a rank here is the
+// rank they report.
+
+// evalRuns are the recorded runs. The first two are of the engine alone and
+// have the queries of version 2, the third is of the service and has the new
+// ones.
+var evalRuns = []string{"no-lastfm-2026-12-21-v2", "lastfm-2026-12-21-paced-retry", "stand-2026-12-22"}
+
+const (
+	evalQueries   = 71
+	engineQueries = 47
+)
+
+// retyped are the queries of the set typed with the wrong keyboard layout on
+// purpose, by what was meant.
+var retyped = map[string]string{
+	"s21": "кино группа крови",
+	"s58": "виктор цой",
+	"s59": "земфира искала",
+	"s60": "сплин выхода нет",
+	"s61": "король и шут лесник",
+	"s62": "queen bohemian rhapsody",
+	"s63": "radiohead creep",
+	"s70": "сплин гранатовый альбом",
+}
+
+// queriesOf are the queries of the set that the run has.
+func queriesOf(set *evalSet, run string) []evalQuery {
+	if run == "stand-2026-12-22" {
+		return set.Search[engineQueries:]
+	}
+	return set.Search[:engineQueries]
+}
 
 type evalSet struct {
 	Version string              `json:"version"`
@@ -94,9 +127,9 @@ func loadJSON(t *testing.T, path string, v any) {
 func loadEvalSet(t *testing.T) evalSet {
 	t.Helper()
 	var s evalSet
-	loadJSON(t, "testdata/evalset-v2.json", &s)
-	if s.Version != "2.0" || len(s.Search) != 47 {
-		t.Fatalf("evalset: version %q with %d queries, want 2.0 with 47", s.Version, len(s.Search))
+	loadJSON(t, "testdata/evalset-v3.json", &s)
+	if s.Version != "3.0" || len(s.Search) != evalQueries {
+		t.Fatalf("evalset: version %q with %d queries, want 3.0 with %d", s.Version, len(s.Search), evalQueries)
 	}
 	return s
 }
@@ -295,10 +328,11 @@ func TestRankEvalSet(t *testing.T) {
 	set := loadEvalSet(t)
 	var rows engineRows
 	loadJSON(t, "testdata/engine-rows.json", &rows)
-	for _, run := range []string{"no-lastfm-2026-12-21-v2", "lastfm-2026-12-21-paced-retry"} {
+	for _, run := range evalRuns {
 		firsts, present := 0, 0
-		for i := range set.Search {
-			q := &set.Search[i]
+		queries := queriesOf(&set, run)
+		for i := range queries {
+			q := &queries[i]
 			res, recorded, ok := rows.results(run, q.ID)
 			if !ok {
 				t.Fatalf("%s %s: no recorded rows", run, q.ID)
@@ -308,7 +342,7 @@ func TestRankEvalSet(t *testing.T) {
 				t.Fatalf("%s %s: the judge gives rank %d to the engine's order, the run recorded %d", run, q.ID, before, *recorded)
 			}
 			after := judgeRank(&set, q, Rank(q.Query, Variants(q.Query), res))
-			if before == 0 {
+			if before == 0 && after == 0 {
 				continue
 			}
 			present++
@@ -316,7 +350,7 @@ func TestRankEvalSet(t *testing.T) {
 				firsts++
 			}
 			switch {
-			case after == 0 || after > before:
+			case after == 0 || before != 0 && after > before:
 				t.Errorf("%s %s %q: rank %d, the engine had it at %d", run, q.ID, q.Query, after, before)
 			case after != 1 && knownUndecidable[q.ID] == "":
 				t.Errorf("%s %s %q: rank %d, want 1 (the engine had it at %d)", run, q.ID, q.Query, after, before)

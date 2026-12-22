@@ -19,6 +19,8 @@
 package core
 
 import (
+	"time"
+
 	"github.com/teamgram/proto/mtproto"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 )
@@ -99,6 +101,20 @@ func (c *ContactsCore) ContactsBlock(in *mtproto.TLContactsBlock) (*mtproto.Bool
 		c.Logger.Errorf("contacts.block - error: %v", err)
 		return nil, err
 	}
+	c.hideListening(blockId.PeerId)
 
 	return mtproto.BoolTrue, nil
+}
+
+// hideListening has a user the caller has just blocked and the caller told
+// at once that the other listens to nothing, if one saw what the other
+// listens to (task 140). The block is stored by now: without this they see
+// the track until its expires, 90 s at most.
+func (c *ContactsCore) hideListening(blocked int64) {
+	now := time.Now()
+	for _, id := range []int64{c.MD.UserId, blocked} {
+		if err := c.svcCtx.Listening.RuleChanged(c.ctx, id, now); err != nil {
+			c.Logger.Errorf("contacts.block - error: %v", err)
+		}
+	}
 }

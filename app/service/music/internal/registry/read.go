@@ -25,8 +25,11 @@ import (
 // trackColumns are the columns scanTracks reads: a track with the title and
 // the cover of its album.
 const trackColumns = "t.id, t.title, t.performer, t.duration, t.album_id, t.artist_id, t.explicit," +
-	" COALESCE(a.title, ''), COALESCE(a.engine_id, ''), COALESCE(a.cover_state, 0), a.cover_photo, COALESCE(a.cover_checked_at, 0)" +
-	" FROM music_tracks t LEFT JOIN music_albums a ON a.id = t.album_id"
+	" COALESCE(a.title, ''), COALESCE(a.engine_id, ''), COALESCE(a.cover_state, 0), a.cover_photo, COALESCE(a.cover_checked_at, 0), u.track_id IS NOT NULL, COALESCE(w.state, 0) > 0, COALESCE(v.state, 0) > 0" +
+	" FROM music_tracks t LEFT JOIN music_albums a ON a.id = t.album_id" +
+	" LEFT JOIN music_unavailable_tracks u ON u.track_id = t.id" +
+	" LEFT JOIN music_lyrics w ON w.track_id = t.id" +
+	" LEFT JOIN music_clips v ON v.track_id = t.id"
 
 // scanTracks reads the rows of trackColumns; the tracks of one album share
 // one Cover.
@@ -44,7 +47,7 @@ func scanTracks(rows *sql.Rows) (map[int64]*Track, []*Track, error) {
 			checkedAt int64
 		)
 		if err := rows.Scan(&t.ID, &t.Title, &t.Performer, &t.Duration, &t.AlbumID, &t.ArtistID, &t.Explicit,
-			&t.Album, &engineID, &state, &photo, &checkedAt); err != nil {
+			&t.Album, &engineID, &state, &photo, &checkedAt, &t.Unavailable, &t.HasLyrics, &t.HasClip); err != nil {
 			return nil, nil, fmt.Errorf("registry: tracks: %w", err)
 		}
 		if t.AlbumID != 0 && t.Album != "" {
@@ -160,25 +163,32 @@ func (r *Registry) artistAlbums(ctx context.Context, artistID int64) ([]*Album, 
 	return out, nil
 }
 
-// artist returns the artist of id, nil if the registry has none.
-func (r *Registry) artist(ctx context.Context, id int64) (*Artist, error) {
+const artistColumns = "id, name, engine_id, loaded_at, cover_state, cover_photo, cover_checked_at FROM music_artists"
+
+func scanArtist(scan func(...any) error) (*Artist, error) {
 	a := &Artist{}
 	c := &Cover{kind: kindArtist}
 	var photo []byte
-	err := r.db.QueryRowContext(ctx,
-		"SELECT id, name, engine_id, loaded_at, cover_state, cover_photo, cover_checked_at FROM music_artists WHERE id = ?", id).
-		Scan(&a.ID, &a.Name, &a.engineID, &a.loadedAt, &c.state, &photo, &c.checkedAt)
-	if errors.Is(err, sql.ErrNoRows) {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, fmt.Errorf("registry: artist %d: %w", id, err)
+	if err := scan(&a.ID, &a.Name, &a.engineID, &a.loadedAt, &c.state, &photo, &c.checkedAt); err != nil {
+		return nil, err
 	}
 	c.id, c.engineID = a.ID, a.engineID
 	if c.state == coverStored {
 		c.Photo = photo
 	}
 	a.Cover = c
+	return a, nil
+}
+
+// artist returns the artist of id, nil if the registry has none.
+func (r *Registry) artist(ctx context.Context, id int64) (*Artist, error) {
+	a, err := scanArtist(r.db.QueryRowContext(ctx, "SELECT "+artistColumns+" WHERE id = ?", id).Scan)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("registry: artist %d: %w", id, err)
+	}
 	return a, nil
 }
 

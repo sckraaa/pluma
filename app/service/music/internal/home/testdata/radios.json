@@ -1,0 +1,388 @@
+[
+ {
+  "id": "r01",
+  "seed": {
+   "artist": "Кино",
+   "title": "Группа крови"
+  },
+  "tracks": [
+   {
+    "artist": "Агата Кристи",
+    "title": "Как на войне"
+   },
+   {
+    "artist": "Король и Шут",
+    "title": "Кукла колдуна"
+   },
+   {
+    "artist": "Дурной Вкус",
+    "title": "Пластинки"
+   },
+   {
+    "artist": "Кино",
+    "title": "Звезда по имени Солнце"
+   },
+   {
+    "artist": "ДДТ",
+    "title": "Что такое осень"
+   },
+   {
+    "artist": "Мумий Тролль",
+    "title": "Владивосток 2000"
+   },
+   {
+    "artist": "Смысловые Галлюцинации",
+    "title": "Вечно молодой"
+   },
+   {
+    "artist": "Кино",
+    "title": "Спокойная ночь"
+   },
+   {
+    "artist": "Би-2",
+    "title": "Полковнику никто не пишет"
+   },
+   {
+    "artist": "AP$ENT",
+    "title": "Можно я с тобой"
+   },
+   {
+    "artist": "Виктор Цой",
+    "title": "Последний Герой"
+   },
+   {
+    "artist": "Кино",
+    "title": "В наших глазах"
+   },
+   {
+    "artist": "Molchat Doma",
+    "title": "Судно (Борис Рыжий)"
+   },
+   {
+    "artist": "Nautilus Pompilius",
+    "title": "Скованные одной цепью"
+   },
+   {
+    "artist": "Gruppa Viktor",
+    "title": "Zvezda po imeni Solntse"
+   },
+   {
+    "artist": "Кино",
+    "title": "Закрой за мной дверь, я ухожу"
+   },
+   {
+    "artist": "Виктор Салтыков",
+    "title": "Белая ночь"
+   },
+   {
+    "artist": "Алиса",
+    "title": "Веретено"
+   },
+   {
+    "artist": "Kiss",
+    "title": "I Was Made For Lovin' You"
+   },
+   {
+    "artist": "Кино",
+    "title": "Последний герой"
+   },
+   {
+    "artist": "Nautilus Pompilius",
+    "title": "Прогулки по воде"
+   },
+   {
+    "artist": "ДДТ",
+    "title": "В последнюю осень"
+   },
+   {
+    "artist": "Ляпис Трубецкой",
+    "title": "Воины света"
+   },
+   {
+    "artist": "Кино",
+    "title": "Война"
+   },
+   {
+    "artist": "Агата Кристи",
+    "title": "Опиум для никого"
+   },
+   {
+    "artist": "SadSvit",
+    "title": "Касета"
+   },
+   {
+    "artist": "Алиса",
+    "title": "Трасса Е-95"
+   },
+   {
+    "artist": "Кино",
+    "title": "Хочу перемен"
+   },
+   {
+    "artist": "Billy Idol",
+    "title": "Eyes Without A Face"
+   },
+   {
+    "artist": "Кино",
+    "title": "Лето"
+   }
+  ]
+ },
+ {
+  "id": "r08",
+  "seed": {
+   "artist": "MiyaGi",
+   "title": "I Got Love"
+  },
+  "tracks": [
+   {
+    "artist": "MATRANG",
+    "title": "Медуза"
+   },
+   {
+    "artist": "Рем Дигга",
+    "title": "Танцы На Краю"
+   },
+   {
+    "artist": "Адлер Коцба, Timran",
+    "title": "Запах моей женщины"
+   },
+   {
+    "artist": "Miyagi & Andy Panda",
+    "title": "Kosandra"
+   },
+   {
+    "artist": "Джаро & Ханза",
+    "title": "Ты мой кайф"
+   },
+   {
+    "artist": "Рем Дигга",
+    "title": "Сандали"
+   },
+   {
+    "artist": "Jah Khalib",
+    "title": "Доча"
+   },
+   {
+    "artist": "Miyagi & Andy Panda",
+    "title": "Патрон"
+   },
+   {
+    "artist": "Xcho",
+    "title": "Ты и Я"
+   },
+   {
+    "artist": "Рем Дигга",
+    "title": "Морская"
+   },
+   {
+    "artist": "HammAli & Navai",
+    "title": "Пустите меня на танцпол"
+   },
+   {
+    "artist": "Miyagi & Эндшпиль",
+    "title": "Люби меня (feat. Sимптом)"
+   },
+   {
+    "artist": "Allj, Feduk",
+    "title": "Розовое вино"
+   },
+   {
+    "artist": "Mr Lambo",
+    "title": "Mango"
+   },
+   {
+    "artist": "Грибы",
+    "title": "Тает лёд"
+   },
+   {
+    "artist": "Miyagi",
+    "title": "Minor"
+   },
+   {
+    "artist": "Konfuz",
+    "title": "Кайф ты поймала"
+   },
+   {
+    "artist": "Zvonkiy",
+    "title": "Голоса"
+   },
+   {
+    "artist": "ЗОМБ",
+    "title": "Даже не половина"
+   },
+   {
+    "artist": "Miyagi",
+    "title": "Там ревели горы"
+   },
+   {
+    "artist": "IVAN VALEEV",
+    "title": "Novella"
+   },
+   {
+    "artist": "Рем Дигга",
+    "title": "Тюльпан"
+   },
+   {
+    "artist": "Al Fakher",
+    "title": "#MUZYKADLJADUSHI"
+   },
+   {
+    "artist": "Miyagi",
+    "title": "Captain"
+   },
+   {
+    "artist": "Miyagi & Эндшпиль",
+    "title": "Fire Man"
+   },
+   {
+    "artist": "Miyagi & Эндшпиль",
+    "title": "Фея"
+   },
+   {
+    "artist": "Miyagi & Эндшпиль",
+    "title": "Пронзай"
+   },
+   {
+    "artist": "Miyagi & Эндшпиль",
+    "title": "Голгофа"
+   },
+   {
+    "artist": "Miyagi & Эндшпиль, NERAK",
+    "title": "Именно та"
+   },
+   {
+    "artist": "Miyagi & Эндшпиль",
+    "title": "Половина моя"
+   }
+  ]
+ },
+ {
+  "id": "r19",
+  "seed": {
+   "artist": "Oxxxymiron"
+  },
+  "tracks": [
+   {
+    "artist": "ATL",
+    "title": "Серпантин"
+   },
+   {
+    "artist": "Markul",
+    "title": "Серпантин"
+   },
+   {
+    "artist": "Каста",
+    "title": "Вокруг шум"
+   },
+   {
+    "artist": "Horus",
+    "title": "Очертя"
+   },
+   {
+    "artist": "Oxxxymiron",
+    "title": "Не от мира сего"
+   },
+   {
+    "artist": "Markul",
+    "title": "Худший друг"
+   },
+   {
+    "artist": "Noize MC",
+    "title": "Вселенная бесконечна?"
+   },
+   {
+    "artist": "Miyagi",
+    "title": "Там ревели горы"
+   },
+   {
+    "artist": "ATL",
+    "title": "Марабу"
+   },
+   {
+    "artist": "Markul",
+    "title": "Blues"
+   },
+   {
+    "artist": "Noize MC",
+    "title": "Спящая красавица"
+   },
+   {
+    "artist": "Oxxxymiron",
+    "title": "Город под подошвой"
+   },
+   {
+    "artist": "BOOKER",
+    "title": "Я понимаю"
+   },
+   {
+    "artist": "Зараза, SLIMUS",
+    "title": "Ботиночки"
+   },
+   {
+    "artist": "Noize MC",
+    "title": "Светлая полоса"
+   },
+   {
+    "artist": "ЛСП",
+    "title": "Шиншиллы"
+   },
+   {
+    "artist": "BOOKER",
+    "title": "Пора завязывать"
+   },
+   {
+    "artist": "Oxxxymiron",
+    "title": "Красота и Уродство"
+   },
+   {
+    "artist": "Noize MC",
+    "title": "Страна дождей"
+   },
+   {
+    "artist": "Луперкаль",
+    "title": "Гонзо"
+   },
+   {
+    "artist": "ATL",
+    "title": "Танцуйте"
+   },
+   {
+    "artist": "БИ-2",
+    "title": "Пора возвращаться домой (feat. Oxxxymiron)"
+   },
+   {
+    "artist": "Noize MC",
+    "title": "Не все дома"
+   },
+   {
+    "artist": "Loqiemean",
+    "title": "дыхалка"
+   },
+   {
+    "artist": "PHARAOH",
+    "title": "Black Siemens"
+   },
+   {
+    "artist": "BOOKER",
+    "title": "ДЖАНК"
+   },
+   {
+    "artist": "SQWOZ BAB",
+    "title": "ОЗЕРО В ЛЕСУ"
+   },
+   {
+    "artist": "ЛСП",
+    "title": "Ползать"
+   },
+   {
+    "artist": "Скриптонит",
+    "title": "Чистый (OST «Псих»)"
+   },
+   {
+    "artist": "Markul",
+    "title": "Отрицание"
+   }
+  ]
+ }
+]

@@ -43,10 +43,19 @@ type Answer struct {
 	// the query and is not another version or an upload of the release.
 	Confident bool
 	Results
+	// Named tells of each row, list by list in the same order, whether its
+	// own names (the performer and the title, not the album) have every
+	// word of the query, up to a typo or the word being typed. A row a
+	// person has in their library goes first when it is named; one that
+	// only came along ("Кукушка" for "Кино Группа крови") does not.
+	Named struct{ Songs, Albums, Artists []bool }
 	// Incomplete is the error of a variant that failed after an earlier
 	// one had answered. The answer holds what the earlier ones found and
 	// must not be cached; nil when every variant tried answered.
 	Incomplete error
+	// lone is set for a song by its title alone that nothing else in the
+	// answer speaks for (ranked.lone).
+	lone bool
 }
 
 // confidentCoverage is the share of the query's words the top row must carry
@@ -55,7 +64,9 @@ const confidentCoverage = 0.85
 
 // Search asks the engine for the variants of query in order and stops at
 // the first answer that is confident; the rows of all variants tried are
-// ranked together. The error of the first call is returned as it is (the
+// ranked together. A song title in Latin letters that only a cover answers
+// ("gruppa krovi") is not left there: the title in Cyrillic is asked for
+// too, for the one who is covered may be found by it alone. The error of the first call is returned as it is (the
 // engine cannot be reached); a later failure ends the search with what was
 // found and is reported in Answer.Incomplete; a cancelled ctx returns its
 // error. A query without letters or digits returns an empty answer and
@@ -78,11 +89,18 @@ func Search(ctx context.Context, e Engine, query string) (Answer, error) {
 		}
 		merged.merge(res)
 		ans := Rank(query, variants[:i+1], merged)
-		if ans.Confident || i == len(variants)-1 {
+		if i == len(variants)-1 || ans.Confident && !onlyCovered(ans, v, variants[i+1]) {
 			return ans, nil
 		}
 	}
 	return Rank(query, variants, merged), nil
+}
+
+// onlyCovered reports whether ans to the variant v, a title in Latin
+// letters, may be covers of a song that the next variant finds by its title
+// in Cyrillic.
+func onlyCovered(ans Answer, v, next Variant) bool {
+	return ans.lone && next.Kind == VariantTranslit && ScriptOf(v.Text) == ScriptLatin
 }
 
 // Rank orders the rows of r for query, whose variants tried are tried, and
@@ -97,22 +115,14 @@ func Rank(query string, tried []Variant, r Results) Answer {
 		}
 	}
 	m := rank(forms, r)
+	ans.lone = m.lone
 
 	songOrder := order(m.songs)
 	albumOrder := order(m.albums)
 	artistOrder := order(m.artists)
-	ans.Songs = make([]Song, len(songOrder))
-	for i, j := range songOrder {
-		ans.Songs[i] = r.Songs[j]
-	}
-	ans.Albums = make([]Album, len(albumOrder))
-	for i, j := range albumOrder {
-		ans.Albums[i] = r.Albums[j]
-	}
-	ans.Artists = make([]Artist, len(artistOrder))
-	for i, j := range artistOrder {
-		ans.Artists[i] = r.Artists[j]
-	}
+	ans.Songs, ans.Named.Songs = arrange(r.Songs, m.songs, songOrder)
+	ans.Albums, ans.Named.Albums = arrange(r.Albums, m.albums, albumOrder)
+	ans.Artists, ans.Named.Artists = arrange(r.Artists, m.artists, artistOrder)
 
 	var song, album, artist *match
 	if len(songOrder) > 0 {
@@ -131,6 +141,11 @@ func Rank(query string, tried []Variant, r Results) Answer {
 	case ans.Intent == IntentAlbum && album != nil && album.coverage >= 0.5:
 		ans.Top = KindAlbum
 		ans.Confident = exactAlbum
+	case album != nil && album.another:
+		// "The Dark Side of the Moon" is a band too, but the album of Pink
+		// Floyd to whoever asks for it.
+		ans.Top = KindAlbum
+		ans.Confident = true
 	case exactArtist && (song == nil || song.artist || !exactSong):
 		// An artist's name; but "Yesterday" is the song when the artist
 		// called "Yesterday" has no song in the answer.
@@ -159,6 +174,15 @@ func full(m *match) bool {
 // names only part of it ("Звезда по имени", "Smells like teen").
 func partialTitle(m *match) bool {
 	return m.coverage == 1 && m.complete >= 0.5 && m.penalty == 0
+}
+
+// arrange returns rows in order and which of them are named.
+func arrange[T any](rows []T, ms []match, order []int) ([]T, []bool) {
+	out, named := make([]T, len(order)), make([]bool, len(order))
+	for i, j := range order {
+		out[i], named[i] = rows[j], ms[j].named
+	}
+	return out, named
 }
 
 // order returns the indexes of ms by score, best first; equal scores keep

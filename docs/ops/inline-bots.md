@@ -47,7 +47,7 @@ docker compose -f docker-compose.yaml … exec bff ./pluma-admin -f ../etc2/bff.
 - `-replace` ставит встроенное фото поверх текущего, например после смены картинки. Прежнее фото остаётся в альбоме бота.
 - Если аккаунта бота нет (имя было занято) или он не бот, команда пишет ошибку про этого бота, ставит фото остальным и выходит с кодом 1. Что делать — раздел «Если имя бота занято».
 
-Если имена поменял SQL-файл, а фото уже стояли (команда ничего не сделала), кэш пользователей biz держит старые имена, пока не истечёт. Сбросить его: `docker exec redis redis-cli del 'user_data.6#1000101' 'user_data.6#1000102'`. Клиенты, у которых бот уже загружен, увидят новое имя, когда перечитают пользователя.
+Если имена поменял SQL-файл, а фото уже стояли (команда ничего не сделала), кэш пользователей biz держит старые имена, пока не истечёт. Сбросить его: `docker exec redis redis-cli del 'user_data.7#1000101' 'user_data.7#1000102'`. Клиенты, у которых бот уже загружен, увидят новое имя, когда перечитают пользователя.
 
 ## Переменные
 
@@ -96,7 +96,7 @@ docker compose -f docker-compose.yaml … exec bff ./pluma-admin -f ../etc2/bff.
   ```bash
   docker exec mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot teamgram -e "UPDATE bots SET bot_inline_geo = 0, bot_inline_placeholder = CONVERT(0xF09F948D USING utf8mb4) WHERE bot_id IN (1000101, 1000102)"'
   ```
-  Затем сбросить кэш пользователей biz, иначе клиенты получат старые значения: `docker exec redis redis-cli del 'user_data.6#1000101' 'user_data.6#1000102'`.
+  Затем сбросить кэш пользователей biz, иначе клиенты получат старые значения: `docker exec redis redis-cli del 'user_data.7#1000101' 'user_data.7#1000102'`.
 
 ## Как отвечают боты
 

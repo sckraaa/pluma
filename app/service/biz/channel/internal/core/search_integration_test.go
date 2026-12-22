@@ -23,6 +23,7 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/biz/channel/channel"
+	"github.com/teamgram/teamgram-server/pkg/msgsearch"
 )
 
 // TestSearch: a search of a channel finds by text (wildcards taken as
@@ -70,6 +71,32 @@ func TestSearch(t *testing.T) {
 	}
 	if r := search("", 0, mtproto.MEDIA_PHOTOVIDEO, 0, 10); ids(r) != fmt.Sprint([]int32{b}) {
 		t.Errorf("photos and videos: %s", ids(r))
+	}
+	// A track of the Music section (task 139): of the music of the channel
+	// and found by its performer, and no file.
+	f.exec("UPDATE channel_messages SET message = '', message_filter_type = ?, message_data = JSON_SET(message_data, '$.media',"+
+		" CAST('{\"predicate_name\":\"messageMediaPlumaTrack\",\"track\":{\"title\":\"Song\",\"performer\":\"Кино\"}}' AS JSON)) WHERE channel_id = ? AND id = ?",
+		mtproto.MEDIA_MUSIC, id, first)
+	if r := search("", 0, mtproto.MEDIA_MUSIC, 0, 10); ids(r) != fmt.Sprint([]int32{first}) {
+		t.Errorf("music: %s", ids(r))
+	}
+	if r := search("", 0, msgsearch.KindMusicFiles, 0, 10); len(r.GetMessages()) != 0 {
+		t.Errorf("music without the section: %s", ids(r))
+	}
+	if r := search("кино", 0, mtproto.MEDIA_EMPTY, 0, 10); ids(r) != fmt.Sprint([]int32{first}) {
+		t.Errorf("text by the performer of a track: %s", ids(r))
+	}
+	across := func(kind int32) int {
+		t.Helper()
+		r, err := f.c.ChannelSearchAcross(&channel.TLChannelSearchAcross{SelfId: bob, PublicOnly: mtproto.BoolFalse, BroadcastsOnly: mtproto.BoolFalse,
+			GroupsOnly: mtproto.BoolFalse, CommunityId: id, MediaType: kind, Limit: 10})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return len(r.GetMessages())
+	}
+	if all, files := across(mtproto.MEDIA_MUSIC), across(msgsearch.KindMusicFiles); all != 1 || files != 0 {
+		t.Errorf("music across the channels: %d, %d without the section; want 1, 0", all, files)
 	}
 	r := search("", bob, mtproto.MEDIA_EMPTY, 0, 1)
 	if len(r.GetMessages()) != 1 || r.GetCount() != 2 || r.GetPredicateName() != mtproto.Predicate_messages_channelMessages {

@@ -23,6 +23,7 @@
 package musicquery
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -115,13 +116,51 @@ func Tokens(s string) []string {
 // Latin words are read as Russian transliteration (toCyrillic) and every
 // word is then written in one Latin scheme without soft and hard signs
 // (keyLatin), so the key forgives the spellings people actually use. It is
-// the search_key of the registry and of the track identity (ADR 0077 §4).
+// the search_key of the registry (ADR 0077 §4). The identity of a track is
+// another, stricter key (app/service/music/internal/identity): here "Eva" and
+// "Ewa" meet, which helps a search and would make two artists one.
 func SearchKey(s string) string {
 	words := Tokens(s)
 	for i, w := range words {
 		words[i] = keyWord(w)
 	}
 	return strings.Join(words, " ")
+}
+
+// maxKeyWords bounds KeyWords: a query of more words is a pasted text, and
+// what has its first ones is close enough to be ranked.
+const maxKeyWords = 12
+
+// KeyWords returns the words of text by which records are looked for in
+// their search keys (Named): the words of SearchKey, each once, without
+// those that only say that an album is meant, unless there are no others.
+func KeyWords(text string) []string {
+	var words, asking []string
+	for _, w := range Tokens(text) {
+		k := keyWord(w)
+		switch {
+		case k == "" || slices.Contains(words, k) || slices.Contains(asking, k):
+		case albumWords[w]:
+			asking = append(asking, k)
+		default:
+			words = append(words, k)
+		}
+	}
+	if len(words) == 0 {
+		words = asking
+	}
+	return words[:min(len(words), maxKeyWords)]
+}
+
+// Named reports whether each of words (KeyWords) starts a word of key, the
+// SearchKey of a record.
+func Named(key string, words []string) bool {
+	for _, w := range words {
+		if !strings.HasPrefix(key, w) && !strings.Contains(key, " "+w) {
+			return false
+		}
+	}
+	return len(words) > 0
 }
 
 // keyTokens is SearchKey split into words, without empty ones.

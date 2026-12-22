@@ -21,12 +21,20 @@ import (
 
 	"github.com/teamgram/marmota/pkg/net/rpcx"
 	dfs_client "github.com/teamgram/teamgram-server/app/service/dfs/client"
+	idgen_client "github.com/teamgram/teamgram-server/app/service/idgen/client"
 	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/config"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/home"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/search"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/watch"
+	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 	"github.com/teamgram/teamgram-server/pkg/webfetch"
 
+	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
 	"google.golang.org/protobuf/proto"
 )
@@ -36,6 +44,20 @@ type ServiceContext struct {
 	Config   config.Config
 	Engine   *engine.Client
 	Registry *registry.Registry
+	// Search answers the searches of the catalog (task 136).
+	Search *search.Searcher
+	// Files is the cache of the audio files (task 135).
+	Files *renditions.Files
+	// Clips is the cache of their music videos (task 155), nil without the
+	// service that takes them.
+	Clips *renditions.Clips
+	// Watch tells the operator whether the engine, the videos and the
+	// source work (task 133).
+	Watch *watch.Watch
+	// Library is what each user saved, their playlists and history.
+	Library *musiclibrary.Store
+	// Home makes the charts, the home screen and the radio (task 138).
+	Home *home.Home
 }
 
 // NewServiceContext connects the service. A configuration that cannot work
@@ -58,10 +80,39 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		Dfs:   dfs_client.NewDfsClient(rpcx.GetCachedRpcClient(c.Dfs)),
 		Media: media_client.NewMediaClient(rpcx.GetCachedRpcClient(c.Media)),
 	}}
+	reg := registry.New(db, e, photos)
+	ids := idgen_client.NewIDGenClient2(rpcx.GetCachedRpcClient(c.IdGen))
+	files, err := renditions.New(c.Renditions, db, e, reg, &ids)
+	if err != nil {
+		return nil, err
+	}
+	backends := map[string]watch.Backend{"engine": e}
+	var videos *renditions.Clips
+	if c.Clips.On() {
+		source, err := clips.NewClient(c.Clips.URL)
+		if err != nil {
+			return nil, err
+		}
+		backends["clips"] = source
+		if videos, err = renditions.NewClips(c.Clips, c.Renditions, db, e, source, photos, &ids); err != nil {
+			return nil, err
+		}
+	}
+	library := musiclibrary.New(db)
+	lists, err := home.New(c.Charts, reg, library, e)
+	if err != nil {
+		return nil, err
+	}
 	return &ServiceContext{
 		Config:   c,
 		Engine:   e,
-		Registry: registry.New(db, e, photos),
+		Registry: reg,
+		Search:   search.New(e, reg, kv.NewStore(c.KV), c.SearchWait),
+		Files:    files,
+		Clips:    videos,
+		Watch:    watch.New(c.Canary, e, backends),
+		Library:  library,
+		Home:     lists,
 	}, nil
 }
 

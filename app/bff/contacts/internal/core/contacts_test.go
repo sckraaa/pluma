@@ -22,6 +22,7 @@ import (
 	"slices"
 	"strconv"
 	"testing"
+	"time"
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/proto/mtproto/rpc/metadata"
@@ -206,6 +207,16 @@ func itoa(id int64) string {
 	return strconv.FormatInt(id, 10)
 }
 
+// fakeListening keeps the users whose viewers are to be checked again.
+type fakeListening struct {
+	changed []int64
+}
+
+func (f *fakeListening) RuleChanged(_ context.Context, userId int64, _ time.Time) error {
+	f.changed = append(f.changed, userId)
+	return nil
+}
+
 func newCore(users *fakeUsers, push *fakeSync, chats *fakeChats, md *metadata.RpcMetadata) *ContactsCore {
 	return newCoreWithChannels(users, push, chats, nil, md)
 }
@@ -222,7 +233,7 @@ func newCoreWithChannels(users *fakeUsers, push *fakeSync, chats *fakeChats, cha
 			SyncClient: push,
 			ChatClient: chats,
 			Channel:    channels,
-		}},
+		}, Listening: &fakeListening{}},
 		Logger: logx.WithContext(ctx),
 		MD:     md,
 	}
@@ -377,6 +388,9 @@ func TestSetBlockedReplacesTheList(t *testing.T) {
 	}
 	if len(push.pushed) != 0 {
 		t.Errorf("pushes %v", push.pushed)
+	}
+	if got, want := c.svcCtx.Listening.(*fakeListening).changed, []int64{me, 5}; !reflect.DeepEqual(got, want) {
+		t.Errorf("checked who sees %v listen, want %v", got, want)
 	}
 
 	// The same list again: nothing to do.

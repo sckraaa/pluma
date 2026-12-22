@@ -143,6 +143,13 @@ docker run --rm --network <сеть 172.20.0.0/16> alpine wget -qO- -T5 http://1
   - край и выдача 202 узла amf — через второй туннель (раздел выше) и `docker-compose.ru.yaml`: Caddy публикует 80, 443 и 8443 на `10.78.0.2`. Сертификаты `ru.sckra.dev` и зеркал выпускает Caddy дома (HTTP-01 через порт 80 amf, CAA зоны не меняются); сертификат `r1.sckra.dev` — certbot на amf под своим аккаунтом и своими CAA на этом имени (`ru-node.md`, шаг 4);
   - `.env` дома (только имена): `PLUMA_EDGE_ORIGIN_DOMAIN`, `PLUMA_EDGE_ORIGIN_AUTH`, `PLUMA_RU_EDGE_DOMAIN`, `PLUMA_RU_TUNNEL_IPV4=10.78.0.2`, `EDGE_WS_URLS`, `EDGE_ROUTES`, `EDGE_STICKY_S`, `CDN_RU_BASE_URL`, `CDN_RU_TOKEN_KEY`, `CDN_RU_ORIGIN_AUTH`, `CDN_RU_HEALTH_ADDR=10.78.0.1:443`, `CDN_RU_MONTHLY_GB`, `CDN_ROUTES` со страной, `CALLS_TURN_SECRETS`, `CALLS_ICE_SERVERS` с записью `@ru`; `CDN_RU_TOKEN_KEY`, `CDN_RU_ORIGIN_AUTH` и запись `ru=` из `CALLS_TURN_SECRETS` — те же в `/etc/pluma-ru/env` узла (перенос без печати — `ru-node.md`, «Переменные»);
   - с `PLUMA_RU_TUNNEL_IPV4` любая команда compose, пересоздающая `web`, включает `-f docker-compose.ru.yaml` после `docker-compose.web.yaml`, иначе Caddy потеряет порты туннеля; то же — в `pluma-deploy.sh`.
+- **Музыка** (задачи 133 и 155, ADR 0077 §2, `docs/ops/music.md` — выкладка, откат, тревоги):
+  - контейнеры `music`, `music-engine`, `music-ytdlp`, `music-clips` — только дома, портов наружу нет; на краю ничего нового;
+  - `music.slice` рядом с `pluma.slice` (`MemoryMax=2560M`, половинный вес процессора и диска): ставит `teamgramd/deploy/music/host.sh install`, в `.env` — `MUSIC_CGROUP_PARENT=music.slice`;
+  - том жёсткого размера 40 ГиБ — файл `/var/lib/pluma-music/volume.img`, подключённый в `/srv/pluma-music`; Docker стартует после него (`docker.service.d/20-pluma-music.conf`, `Wants=`), но без него мессенджер работает;
+  - **выход на YouTube — прямо с домашнего адреса, мимо туннеля**: сеть `music_net` 172.30.50.0/24 не входит в правило `from 172.20.0.0/16` (решение владельца 2026-12-21, исключение из ADR 0061). Частные сети этим контейнерам закрывает служба `pluma-music-rules` в `DOCKER-USER`;
+  - `.env` дома (только имена): `MUSIC_ENGINE_PASSWORD`, `MUSIC_FILE_KEY`, `MUSIC_ENABLED`, `PLUMA_MUSIC_CLIPS_IMAGE`, `MUSIC_CGROUP_PARENT`, `MUSIC_FILES`, `MUSIC_ENGINE_DATA`, `MUSIC_YTDLP_DATA`, `MUSIC_CLIPS_WORK`;
+  - после включения любая команда compose, пересоздающая `dfs` или `bff`, включает `-f docker-compose.music.yaml`, иначе dfs потеряет каталог музыки; то же делает `pluma-deploy.sh`, как только в `.env` есть секреты и том создан.
 - Сайты владельца: `/srv/pluma-caddy-sites/*.caddy`. В `sckra.dev.caddy` upstream — `10.77.0.1:3000`, это `site-relay` края.
 
 ## VPS: край

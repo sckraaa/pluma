@@ -328,7 +328,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "ops"
+          "unit": "reqps"
         },
         "overrides": []
       }
@@ -356,7 +356,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "ops"
+          "unit": "reqps"
         },
         "overrides": []
       }
@@ -578,7 +578,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "ops"
+          "unit": "reqps"
         },
         "overrides": []
       }
@@ -675,7 +675,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "ops"
+          "unit": "reqps"
         },
         "overrides": []
       }
@@ -709,13 +709,219 @@
       }
     },
     {
+      "id": 29,
+      "type": "row",
+      "title": "Music",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 76,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 30,
+      "title": "Music tracks asked for",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 77,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (result) (rate(music_track_files_total[5m]))",
+          "legendFormat": "{{result}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 31,
+      "title": "Music fetches from YouTube, p95",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 8,
+        "y": 77,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(music_fetch_seconds_bucket[10m])))",
+          "legendFormat": "tracks"
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(music_clip_fetch_seconds_bucket[30m])))",
+          "legendFormat": "videos"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 32,
+      "title": "Music canary and backends",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 16,
+        "y": 77,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "music_canary_ok",
+          "legendFormat": "canary"
+        },
+        {
+          "refId": "B",
+          "expr": "music_backend_up",
+          "legendFormat": "{{backend}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 33,
+      "title": "Music volume",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 85,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "pluma_music_volume_used_bytes",
+          "legendFormat": "{{dir}}"
+        },
+        {
+          "refId": "B",
+          "expr": "pluma_music_volume_size_bytes",
+          "legendFormat": "size"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 34,
+      "title": "Music videos asked for",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 8,
+        "y": 85,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (result) (rate(music_clip_files_total[15m]))",
+          "legendFormat": "{{result}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 35,
+      "title": "Tunnel to the edge",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 16,
+        "y": 85,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(pluma_tunnel_transmit_bytes_total[5m]) * 8",
+          "legendFormat": "sent {{interface}}"
+        },
+        {
+          "refId": "B",
+          "expr": "rate(pluma_tunnel_receive_bytes_total[5m]) * 8",
+          "legendFormat": "received {{interface}}"
+        },
+        {
+          "refId": "C",
+          "expr": "pluma_tunnel_capacity_bytes * 8",
+          "legendFormat": "the line"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps"
+        },
+        "overrides": []
+      }
+    },
+    {
       "id": 20,
       "type": "row",
       "title": "Logs",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 76,
+        "y": 93,
         "w": 24,
         "h": 1
       },
@@ -727,7 +933,7 @@
       "type": "logs",
       "gridPos": {
         "x": 0,
-        "y": 77,
+        "y": 94,
         "w": 24,
         "h": 12
       },

@@ -50,6 +50,7 @@ var (
 	userPrivacyKeyStarGiftsAutoSavePrefix = "user_privacy_star_gifts_auto_save"
 	userPrivacyKeyNoPaidMessagesPrefix    = "user_privacy_no_paid_messages"
 	userPrivacyKeySavedMusicPrefix        = "user_privacy_saved_music"
+	userPrivacyKeyPlumaListeningPrefix    = "user_privacy_pluma_listening"
 )
 
 // GenUserPrivacyKey is the cache key of the user's rules of keyType.
@@ -85,6 +86,8 @@ func genUserPrivacyKeyPrefix(id int64, keyType int32) string {
 		return genUserPrivacyKeyNoPaidMessagesPrefix(id)
 	case mtproto.SAVED_MUSIC:
 		return genUserPrivacyKeySavedMusicPrefix(id)
+	case mtproto.PLUMA_LISTENING:
+		return genUserPrivacyKeyPlumaListeningPrefix(id)
 	default:
 		return ""
 	}
@@ -149,6 +152,11 @@ func genUserPrivacyKeySavedMusicPrefix(id int64) string {
 	return fmt.Sprintf("%s_%d", userPrivacyKeySavedMusicPrefix, id)
 }
 
+// userPrivacyKeyPlumaListeningPrefix
+func genUserPrivacyKeyPlumaListeningPrefix(id int64) string {
+	return fmt.Sprintf("%s_%d", userPrivacyKeyPlumaListeningPrefix, id)
+}
+
 func (d *Dao) GetUserPrivacyRulesListByKeys(ctx context.Context, id int64, keys ...int32) []*mtproto.PrivacyKeyRules {
 	var (
 		cacheRules []*mtproto.PrivacyKeyRules
@@ -185,12 +193,13 @@ func (d *Dao) GetUserPrivacyRulesListByKeys(ctx context.Context, id int64, keys 
 	return cacheRules
 }
 
-// privacyKeys are the privacy keys of layer 228 (inputPrivacyKey*).
+// privacyKeys are the privacy keys of layer 228 (inputPrivacyKey*) and
+// Pluma's own (task 140).
 var privacyKeys = []int32{
 	mtproto.STATUS_TIMESTAMP, mtproto.CHAT_INVITE, mtproto.PHONE_CALL, mtproto.PHONE_P2P,
 	mtproto.FORWARDS, mtproto.PROFILE_PHOTO, mtproto.PHONE_NUMBER, mtproto.ADDED_BY_PHONE,
 	mtproto.VOICE_MESSAGES, mtproto.ABOUT, mtproto.BIRTHDAY, mtproto.STAR_GIFTS_AUTO_SAVE,
-	mtproto.NO_PAID_MESSAGES, mtproto.SAVED_MUSIC,
+	mtproto.NO_PAID_MESSAGES, mtproto.SAVED_MUSIC, mtproto.PLUMA_LISTENING,
 }
 
 // getAllPrivacyRules reads the rules of every privacy key of the user, the

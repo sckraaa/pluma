@@ -50,6 +50,10 @@
 //	pluma-admin [-f bff.yaml] import-chat accounts|map|plan|run|status|abort ...
 //	pluma-admin [-f bff.yaml] calls show <call id>
 //	pluma-admin [-f bff.yaml] cdn canary-url [-expired] <dc>
+//	pluma-admin [-f bff.yaml] music library-stats
+//	pluma-admin [-f bff.yaml] music find <words>
+//	pluma-admin [-f bff.yaml] music remove-track <track id>...
+//	pluma-admin [-f bff.yaml] music restore-track <track id>...
 //	pluma-admin catalog check <dir>
 //	pluma-admin catalog receive -dir <dir> [-listen :9099]
 //
@@ -157,6 +161,17 @@
 // deliveries of bff.yaml with bff's checks, so it runs in the bff
 // container. -expired prints one whose time has passed instead, which must
 // be refused. See docs/ops/cdn.md.
+//
+// music library-stats measures the libraries of the Music section (task
+// 137, ADR 0077 §4), to decide whether to store them: for each user and for
+// all together, a track counted once, how many tracks they have, their
+// length and estimated size in three qualities, how many tracks were played
+// in 30 days and the share of the plays that were of saved tracks. It
+// prints no titles. music find lists the tracks of the catalog by words of
+// their title, performer and album; music remove-track takes tracks out for
+// good at the request of a rights holder: their sound and video leave the
+// server and are never fetched again, the tracks stay in the lists greyed
+// out; music restore-track undoes it. See docs/ops/music.md.
 //
 // From the repo root (services run with teamgramd/etc, secrets in .env):
 //
@@ -298,6 +313,9 @@ const usage = `Usage:
   pluma-admin [-f bff.yaml] import-chat abort <import id>   (drops an import that is not finished)
   pluma-admin [-f bff.yaml] calls show <call id>   (the encryption of a group call: chain, polls, epochs, reports, alarms)
   pluma-admin [-f bff.yaml] cdn canary-url [-expired] <dc>   (a signed URL of the CDN canary for an hour, and the curl that checks it)
+  pluma-admin [-f bff.yaml] music library-stats   (how much music the users saved and what they play of it)
+  pluma-admin [-f bff.yaml] music find <words>   (tracks of the catalog and their ids)
+  pluma-admin [-f bff.yaml] music remove-track|restore-track <track id>...   (their sound and video are never fetched again, or are)
   pluma-admin catalog check <dir>   (decodes a collection, stores nothing)
   pluma-admin catalog receive -dir <dir> [-listen :9099]   (takes a collection; $CATALOG_UPLOAD_TOKEN)
   pluma-admin -f dfs.yaml storage init [-admin <url>] [-wait <duration>]   (GARAGE_ADMIN_TOKEN)
@@ -384,6 +402,8 @@ func dispatch(args []string, configFile string, stdout io.Writer, connect backen
 		return callsCommand(args, configFile, stdout)
 	case "cdn":
 		return cdnCommand(args, configFile, stdout, time.Now())
+	case "music":
+		return musicCommand(args, configFile, stdout)
 	}
 	var cmd func(ctx context.Context, list allowlist, codes codeIssuer) error
 	switch {

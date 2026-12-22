@@ -65,6 +65,7 @@ func runStoreSuite(t *testing.T, s Store) {
 	t.Run("failures", func(t *testing.T) { suiteFailures(t, s) })
 	t.Run("priority first", func(t *testing.T) { suitePriorityFirst(t, s) })
 	t.Run("deliveries", func(t *testing.T) { suiteDeliveries(t, s) })
+	t.Run("music", func(t *testing.T) { suiteMusic(t, s) })
 	t.Run("concurrent", func(t *testing.T) { suiteConcurrent(t, s) })
 }
 
@@ -561,5 +562,65 @@ func suiteConcurrent(t *testing.T, s Store) {
 	wg.Wait()
 	if held[0] == nil || held[1] == nil || held[0].File.RowId == held[1].File.RowId {
 		t.Fatalf("two preparers on two preparations: %+v", held)
+	}
+}
+
+// suiteMusic: the traffic of music is kept apart from the whole; its
+// preparations come after every other whenever they were queued, and one
+// whose file is gone can be dropped by its holder.
+func suiteMusic(t *testing.T, s Store) {
+	ctx := context.Background()
+	dc := suiteDelivery()
+	const month = "2026-12"
+	if err := s.AddUsage(ctx, dc, month, 10, 20); err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if err := s.AddMusicUsage(ctx, dc, month, 3, 4); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if u, err := s.MusicUsage(ctx, dc, month); err != nil || u.OriginBytes != 6 || u.EdgeBytesEst != 8 {
+		t.Fatalf("music: %+v, %v", u, err)
+	}
+	if u, err := s.Usage(ctx, dc, month); err != nil || u.OriginBytes != 10 || u.EdgeBytesEst != 20 {
+		t.Fatalf("all: %+v, %v", u, err)
+	}
+	if err := s.AddMusicUsage(ctx, dc, "2026-13", 1, 1); err == nil {
+		t.Error("a month that is none taken")
+	}
+
+	target := suiteTarget()
+	const now = 50_000_000
+	id := suiteId()
+	music := ensure(t, s, FileKey{Kind: KindMusic, Id: id}, 3<<20)
+	document := ensure(t, s, FileKey{Kind: KindDocument, Id: id}, 2<<20)
+	if music.RowId == document.RowId {
+		t.Fatal("a document and a music file share a row")
+	}
+	if err := s.Enqueue(ctx, music.RowId, target, PriorityMusic, now); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Enqueue(ctx, document.RowId, target, 0, now+1); err != nil {
+		t.Fatal(err)
+	}
+	var held *Claim
+	for i, want := range []*File{document, music} {
+		c, err := s.Claim(ctx, target, time.Minute, now+2)
+		if err != nil || c == nil || c.File.RowId != want.RowId {
+			t.Fatalf("claim %d: %+v, %v; want the row %d", i, c, err, want.RowId)
+		}
+		held = c
+	}
+	stale := *held
+	stale.Attempts++
+	if ok, err := s.Drop(ctx, &stale); ok || err != nil {
+		t.Fatalf("dropped by another holder: %v, %v", ok, err)
+	}
+	if ok, err := s.Drop(ctx, held); !ok || err != nil {
+		t.Fatalf("Drop: %v, %v", ok, err)
+	}
+	if r, err := s.Replica(ctx, music.RowId, target); r != nil || err != nil {
+		t.Fatalf("after Drop: %+v, %v", r, err)
 	}
 }

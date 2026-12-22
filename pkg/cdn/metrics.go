@@ -31,6 +31,13 @@ var (
 		Help:      "Decisions of upload.getFile with cdn_supported on a file that may go through the CDN, by delivery: redirect, no_caps (the client sent no pluma_cdn), small (below CDN_MIN_FILE_SIZE), avoided (the key fell back from the delivery), unhealthy (the delivery is out), budget (the delivery spent its month), not_ready (not prepared yet), error (the file served from home after a failure).",
 		Labels:    []string{"dc", "result"},
 	})
+	metricMusicRedirects = metric.NewCounterVec(&metric.CounterVecOpts{
+		Namespace: "pluma",
+		Subsystem: "cdn",
+		Name:      "music_redirects_total",
+		Help:      "Decisions of upload.getFile with cdn_supported on an audio file of the Music section, by delivery: as redirects_total, which does not count them, and cold (too few listeners lately), budget also when music took its share of the month (CDN_MUSIC_SHARE).",
+		Labels:    []string{"dc", "result"},
+	})
 	metricFallbacks = metric.NewCounterVec(&metric.CounterVecOpts{
 		Namespace: "pluma",
 		Subsystem: "cdn",
@@ -106,6 +113,20 @@ var (
 		Help:      "The monthly budget of a delivery (CDN_GCORE_MONTHLY_GB) in bytes: it leaves the routes once its usage reaches it.",
 		Labels:    []string{"dc"},
 	})
+	metricMusicUsage = metric.NewGaugeVec(&metric.GaugeVecOpts{
+		Namespace: "pluma",
+		Subsystem: "cdn",
+		Name:      "music_usage_bytes",
+		Help:      "The part of usage_bytes that was music.",
+		Labels:    []string{"dc", "kind"},
+	})
+	metricMusicUsageLimit = metric.NewGaugeVec(&metric.GaugeVecOpts{
+		Namespace: "pluma",
+		Subsystem: "cdn",
+		Name:      "music_usage_limit_bytes",
+		Help:      "The share of the monthly budget of a delivery that music may take (CDN_MUSIC_SHARE) in bytes: past it music is served from home.",
+		Labels:    []string{"dc"},
+	})
 	metricDeliveryHealthy = metric.NewGaugeVec(&metric.GaugeVecOpts{
 		Namespace: "pluma",
 		Subsystem: "cdn",
@@ -143,6 +164,7 @@ const (
 	ResultNoCaps    = "no_caps"
 	ResultAvoided   = "avoided"
 	ResultBudget    = "budget"
+	ResultCold      = "cold"
 )
 
 // Results of upload.reuploadCdnFile (metricReuploads).

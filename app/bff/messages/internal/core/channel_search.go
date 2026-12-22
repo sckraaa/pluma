@@ -31,7 +31,7 @@ import (
 // needs q or from_id (SEARCH_QUERY_EMPTY). A limit of 0 answers with the
 // count alone (core.telegram.org/method/messages.search).
 func (c *MessagesCore) searchChannel(in *mtproto.TLMessagesSearch, channelId int64, limit int32) (*mtproto.Messages_Messages, error) {
-	mediaType, ok := msgsearch.KindOf(in.Filter)
+	mediaType, ok := c.searchKind(in.Filter)
 	if !ok {
 		return nil, mtproto.ErrInputFilterInvalid
 	}
@@ -61,12 +61,14 @@ func (c *MessagesCore) searchChannel(in *mtproto.TLMessagesSearch, channelId int
 		err error
 	)
 	pageLimit := max(limit, 1)
-	if top := in.GetTopMsgId(); top != nil {
-		// A search in a topic, or in a thread (task 060).
+	if top := in.GetTopMsgId().GetValue(); top != 0 {
+		// A search in a topic, or in a thread (task 060). 0 is no topic: Web
+		// sends it in a search of the whole chat (appMessagesManager.ts:15028,
+		// 15113; tl_utils.ts:392 sets the flag for any value but undefined).
 		r, err = c.svcCtx.Dao.Channel.ChannelSearchTopic(c.ctx, &channelpb.TLChannelSearchTopic{
 			SelfId:         c.MD.UserId,
 			ChannelId:      channelId,
-			TopMsgId:       top.GetValue(),
+			TopMsgId:       top,
 			Q:              in.Q,
 			FromId:         fromId,
 			MediaType:      mediaType,

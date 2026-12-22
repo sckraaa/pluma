@@ -20,6 +20,7 @@ package config
 
 import (
 	sync_client "github.com/teamgram/teamgram-server/app/messenger/sync/client"
+	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
 
@@ -30,4 +31,5 @@ type Config struct {
 	ChatClient        zrpc.RpcClientConf
 	DialogClient      zrpc.RpcClientConf
 	SyncClient        sync_client.OutboxConf
+	KV                kv.KvConf // what the users listen to (pkg/listening)
 }

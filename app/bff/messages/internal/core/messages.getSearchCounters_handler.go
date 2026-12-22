@@ -33,7 +33,7 @@ func (c *MessagesCore) MessagesGetSearchCounters(in *mtproto.TLMessagesGetSearch
 	}
 	for _, filter := range in.GetFilters() {
 		var n int32
-		if kind, ok := msgsearch.KindOf(filter); ok {
+		if kind, ok := c.searchKind(filter); ok {
 			var err error
 			if n, err = c.searchCount(in, peer, kind); err != nil {
 				c.Logger.Errorf("messages.getSearchCounters - error: %v", err)
@@ -62,7 +62,7 @@ func (c *MessagesCore) searchCount(in *mtproto.TLMessagesGetSearchCounters, peer
 		}
 		return n.GetV(), nil
 	}
-	if in.GetTopMsgId() != nil {
+	if in.GetTopMsgId().GetValue() != 0 {
 		// A box has no threads.
 		return 0, nil
 	}

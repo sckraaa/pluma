@@ -30,7 +30,6 @@ import (
 	"context"
 	"crypto/md5" //nolint:gosec // the Subsonic token is md5(password + salt) by the protocol; the call never leaves music_net
 	"crypto/rand"
-	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -77,11 +76,9 @@ const (
 	// bootstrapEvery bounds the attempts to create the service's account
 	// while the engine refuses its credentials.
 	bootstrapEvery = time.Minute
-	// placeholderID names no cover: the engine answers it with the picture
-	// it draws for any missing cover (its media.rs serve_placeholder),
-	// which a cover of the catalog is compared against.
-	placeholderID  = "0000000000000000000000"
-	placeholderTTL = time.Hour
+
+	// DefaultStreams is Config.Streams when it is not set.
+	DefaultStreams = 5
 
 	// coverQueue is how many covers may wait for a slot of the covers.
 	coverQueue = 32
@@ -115,6 +112,16 @@ type Config struct {
 	Queue int `json:",default=64"` //nolint:staticcheck // as above
 	// Timeout bounds one call, its wait in the queue included.
 	Timeout time.Duration `json:",default=15s"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Streams is how many recordings the whole service takes from the
+	// source at once (stream.go), StreamQueue how many more may wait. They
+	// are apart from Slots: a stream lasts seconds and must not keep a user
+	// from the catalog. The YouTube helper runs 5 yt-dlp at once.
+	Streams     int `json:",default=5"`  //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	StreamQueue int `json:",default=64"` //nolint:staticcheck // as above
+	// LyricsBudget is how long the engine looks for the words of a song
+	// before it answers "none" and goes on looking (its 4 s, a little less
+	// here: Client.Lyrics).
+	LyricsBudget time.Duration `json:",default=3500ms"` //nolint:staticcheck // as above
 }
 
 // Client calls the engine.
@@ -129,15 +136,19 @@ type Client struct {
 	// gate (coverSlots), so that the covers of a long list never take the
 	// engine from the calls a user waits for.
 	covers *gate
-	now    func() time.Time
+	// streams bounds the recordings taken from the source (StreamSlot).
+	streams *gate
+	now     func() time.Time
+	// lyricsBudget is Config.LyricsBudget.
+	lyricsBudget time.Duration
 
 	bootMu   sync.Mutex
 	bootTry  time.Time // the last attempt to create the account
 	bootDone time.Time // when it was last created
 
-	coverMu       sync.Mutex
-	placeholder   [sha256.Size]byte
-	placeholderAt time.Time
+	coverMu        sync.Mutex
+	placeholders   []placeholder
+	placeholdersAt time.Time
 }
 
 // New returns a client of the engine of c.
@@ -152,6 +163,15 @@ func New(c Config) (*Client, error) {
 	if c.Slots <= 0 || c.Queue < 0 || c.Timeout <= 0 {
 		return nil, fmt.Errorf("engine: slots %d, queue %d, timeout %v", c.Slots, c.Queue, c.Timeout)
 	}
+	if c.Streams == 0 {
+		c.Streams = DefaultStreams
+	}
+	if c.Streams < 0 || c.StreamQueue < 0 {
+		return nil, fmt.Errorf("engine: streams %d, queue of streams %d", c.Streams, c.StreamQueue)
+	}
+	if c.LyricsBudget <= 0 {
+		c.LyricsBudget = DefaultLyricsBudget
+	}
 	return &Client{
 		base:     strings.TrimRight(c.URL, "/"),
 		user:     c.User,
@@ -164,9 +184,12 @@ func New(c Config) (*Client, error) {
 			MaxIdleConnsPerHost: c.Slots,
 			IdleConnTimeout:     90 * time.Second,
 		}},
-		gate:   newGate(c.Slots, c.Queue, true),
-		covers: newGate(coverSlots(c.Slots), coverQueue, false),
-		now:    time.Now,
+		gate:    newGate(c.Slots, c.Queue, callGauges),
+		covers:  newGate(coverSlots(c.Slots), coverQueue, nil),
+		streams: newGate(c.Streams, c.StreamQueue, streamGauges),
+		now:     time.Now,
+
+		lyricsBudget: c.LyricsBudget,
 	}, nil
 }
 
@@ -220,6 +243,26 @@ func (c *Client) TopSongs(ctx context.Context, name string, count int) ([]Song, 
 	return out.TopSongs.Songs, nil
 }
 
+// Counts are how many rows of each kind a search asks for.
+type Counts struct{ Songs, Albums, Artists int }
+
+// Search returns what the catalog has for query, each kind in the engine's
+// order; nothing found is an empty result.
+func (c *Client) Search(ctx context.Context, query string, n Counts) (*SearchResult, error) {
+	var out struct {
+		Result SearchResult `json:"searchResult3"`
+	}
+	if err := c.call(ctx, "search3", url.Values{
+		"query":       {query},
+		"songCount":   {strconv.Itoa(n.Songs)},
+		"albumCount":  {strconv.Itoa(n.Albums)},
+		"artistCount": {strconv.Itoa(n.Artists)},
+	}, &out); err != nil {
+		return nil, err
+	}
+	return &out.Result, nil
+}
+
 // coverSlots is how many of the slots covers may take at once: at most
 // half, at least one.
 func coverSlots(slots int) int {
@@ -248,7 +291,7 @@ func (c *Client) acquireCover(ctx context.Context) (func(), error) {
 
 // CoverArt returns the cover of the engine's cover id at about size
 // pixels, ErrNoCover when the engine has none: it answers a missing cover
-// with its own placeholder picture, which is recognized by its bytes. A
+// with a picture it draws itself, which is recognized (placeholder.go). A
 // cover yields to the other calls (acquireCover): with the engine busy it
 // fails with ErrNoSlot.
 func (c *Client) CoverArt(ctx context.Context, id string, size int) ([]byte, error) {
@@ -260,11 +303,11 @@ func (c *Client) CoverArt(ctx context.Context, id string, size int) ([]byte, err
 			if err != nil {
 				return err
 			}
-			sum, err := c.placeholderSum(ctx)
+			drawn, err := c.drawnPlaceholders(ctx)
 			if err != nil {
 				return err
 			}
-			if sha256.Sum256(img) == sum {
+			if isPlaceholder(img, drawn) {
 				return ErrNoCover
 			}
 			return nil
@@ -274,28 +317,6 @@ func (c *Client) CoverArt(ctx context.Context, id string, size int) ([]byte, err
 		return nil, err
 	}
 	return img, nil
-}
-
-// placeholderSum is the hash of the engine's picture of a missing cover,
-// asked again every placeholderTTL (a new engine may draw another).
-func (c *Client) placeholderSum(ctx context.Context) ([sha256.Size]byte, error) {
-	c.coverMu.Lock()
-	defer c.coverMu.Unlock()
-	if !c.placeholderAt.IsZero() && c.now().Sub(c.placeholderAt) < placeholderTTL {
-		return c.placeholder, nil
-	}
-	img, err := c.cover(ctx, placeholderID, 0)
-	if err != nil {
-		if errors.Is(err, ErrNoCover) {
-			// An engine that answers a missing cover with an error rather
-			// than a picture: no picture is the placeholder.
-			c.placeholder, c.placeholderAt = [sha256.Size]byte{}, c.now()
-			return c.placeholder, nil
-		}
-		return [sha256.Size]byte{}, err
-	}
-	c.placeholder, c.placeholderAt = sha256.Sum256(img), c.now()
-	return c.placeholder, nil
 }
 
 // cover fetches a cover in the slot of its caller.
@@ -405,10 +426,24 @@ func (c *Client) callOnce(ctx context.Context, method string, params url.Values,
 	return c.decode(resp, out)
 }
 
-// get sends a Subsonic GET with the service's credentials: a new salt and
+// get sends a Subsonic GET (send) and refuses every answer but HTTP 200.
+func (c *Client) get(ctx context.Context, method string, params url.Values) (*http.Response, error) {
+	resp, err := c.send(ctx, method, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxDrain))
+		resp.Body.Close()
+		return nil, fmt.Errorf("%w: %s answered HTTP %d", ErrUnavailable, method, resp.StatusCode)
+	}
+	return resp, nil
+}
+
+// send sends a Subsonic GET with the service's credentials: a new salt and
 // its token for every call (u, t, s). The address carries them, so no
 // error of this client ever includes it.
-func (c *Client) get(ctx context.Context, method string, params url.Values) (*http.Response, error) {
+func (c *Client) send(ctx context.Context, method string, params url.Values) (*http.Response, error) {
 	q := url.Values{}
 	for k, v := range params {
 		q[k] = v
@@ -432,11 +467,6 @@ func (c *Client) get(ctx context.Context, method string, params url.Values) (*ht
 	resp, err := c.http.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %s: %v", ErrUnavailable, method, scrub(err))
-	}
-	if resp.StatusCode != http.StatusOK {
-		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxDrain))
-		resp.Body.Close()
-		return nil, fmt.Errorf("%w: %s answered HTTP %d", ErrUnavailable, method, resp.StatusCode)
 	}
 	return resp, nil
 }

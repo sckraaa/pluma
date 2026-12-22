@@ -16,10 +16,21 @@
 package core
 
 import (
+	"context"
+	"errors"
 	"slices"
 	"testing"
 
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/proto/mtproto/rpc/metadata"
+	"github.com/teamgram/teamgram-server/app/bff/userchannelprofiles/internal/dao"
+	"github.com/teamgram/teamgram-server/app/bff/userchannelprofiles/internal/svc"
+	user_client "github.com/teamgram/teamgram-server/app/service/biz/user/client"
+	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
+	media_client "github.com/teamgram/teamgram-server/app/service/media/client"
+	"github.com/teamgram/teamgram-server/app/service/media/media"
+
+	"github.com/zeromicro/go-zero/core/logx"
 )
 
 func musicDocs(ids ...int64) []*mtproto.Document {
@@ -142,5 +153,52 @@ func TestSavedMusicAnswer(t *testing.T) {
 	empty := savedMusicAnswer(nil, 0, 50, 0)
 	if empty.GetPredicateName() != mtproto.Predicate_users_savedMusic || empty.GetCount() != 0 || empty.GetDocuments() == nil {
 		t.Fatalf("empty list: %s, count %d, %v", empty.GetPredicateName(), empty.GetCount(), empty.GetDocuments())
+	}
+}
+
+// profileFiles has every document as an audio file but 32, the file of a
+// track, which media does not have; profileUsers keeps what is saved.
+type profileFiles struct{ media_client.MediaClient }
+
+func (profileFiles) MediaGetDocument(_ context.Context, in *media.TLMediaGetDocument) (*mtproto.Document, error) {
+	if in.GetId() == 32 {
+		return mtproto.MakeTLDocumentEmpty(&mtproto.Document{Id: in.GetId()}).To_Document(), nil
+	}
+	return mtproto.MakeTLDocument(&mtproto.Document{Id: in.GetId(), AccessHash: 1, Attributes: []*mtproto.DocumentAttribute{
+		mtproto.MakeTLDocumentAttributeAudio(&mtproto.DocumentAttribute{}).To_DocumentAttribute(),
+	}}).To_Document(), nil
+}
+
+type profileUsers struct {
+	user_client.UserClient
+	saved []int64
+}
+
+func (u *profileUsers) UserSaveMusic(_ context.Context, in *userpb.TLUserSaveMusic) (*mtproto.Bool, error) {
+	u.saved = append(u.saved, in.GetId())
+	return mtproto.BoolTrue, nil
+}
+
+// The file of a track of the Music section does not go to the profile, which
+// would keep a cache that goes; it can leave the list all the same.
+func TestSaveMusicRefusesCopies(t *testing.T) {
+	for name, c := range map[string]struct {
+		id     int64
+		unsave bool
+		want   error
+	}{
+		"an audio file":    {31, false, nil},
+		"a copy":           {32, false, mtproto.ErrDocumentInvalid},
+		"a copy taken off": {32, true, nil},
+	} {
+		users := &profileUsers{}
+		ctx := context.Background()
+		core := &UserChannelProfilesCore{ctx: ctx, Logger: logx.WithContext(ctx), MD: &metadata.RpcMetadata{UserId: 7},
+			svcCtx: &svc.ServiceContext{Dao: &dao.Dao{MediaClient: profileFiles{}, UserClient: users}}}
+		_, err := core.AccountSaveMusic(&mtproto.TLAccountSaveMusic{Unsave: c.unsave,
+			Id: mtproto.MakeTLInputDocument(&mtproto.InputDocument{Id: c.id, AccessHash: 1}).To_InputDocument()})
+		if !errors.Is(err, c.want) || (err == nil) != (len(users.saved) == 1) {
+			t.Errorf("%s: %v, want %v; saved %v", name, err, c.want, users.saved)
+		}
 	}
 }

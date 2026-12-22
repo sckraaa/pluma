@@ -37,7 +37,7 @@ func draftReplyTo(in *mtproto.TLMessagesSaveDraft) *mtproto.InputReplyTo {
 	if r := in.GetReplyTo(); r != nil {
 		return r
 	}
-	if in.GetReplyToMsgId() == nil && in.GetTopMsgId() == nil {
+	if in.GetReplyToMsgId() == nil && in.GetTopMsgId().GetValue() == 0 {
 		return nil
 	}
 	return mtproto.MakeTLInputReplyToMessage(&mtproto.InputReplyTo{

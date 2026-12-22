@@ -77,11 +77,11 @@ func (c *MessagesCore) MessagesGetUnreadMentions(in *mtproto.TLMessagesGetUnread
 		// A channel's unread mentions (task 043, biz channel.getUnreadMentions),
 		// or those of a topic (task 060).
 		var r *mtproto.Messages_Messages
-		if top := in.GetTopMsgId(); top != nil {
+		if top := in.GetTopMsgId().GetValue(); top != 0 {
 			r, err = c.svcCtx.Dao.Channel.ChannelSearchTopic(c.ctx, &channelpb.TLChannelSearchTopic{
 				SelfId:         c.MD.UserId,
 				ChannelId:      peer.PeerId,
-				TopMsgId:       top.GetValue(),
+				TopMsgId:       top,
 				MediaType:      mtproto.MEDIA_EMPTY,
 				UnreadMentions: mtproto.BoolTrue,
 				OffsetId:       in.OffsetId,

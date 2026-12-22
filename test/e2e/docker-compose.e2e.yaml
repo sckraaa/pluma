@@ -380,6 +380,8 @@ services:
   music:
     environment:
       POD_IP: ""
+      # The tests ask the source themselves.
+      MUSIC_CANARY: "off"
     networks: !override
       - teamgram_net
 
@@ -389,6 +391,11 @@ services:
     restart: "no"
 
   music-ytdlp:
+    networks: !override
+      - teamgram_net
+    restart: "no"
+
+  music-clips:
     networks: !override
       - teamgram_net
     restart: "no"
@@ -407,6 +414,7 @@ services:
       - garage_e2e:/data/files:ro
       - ${SERVER_RSA_KEY_FILE}:/data/secrets/server_pkcs1.key:ro
       - node_textfile:/textfile
+      - music_engine_data:/data/music-engine:ro
       # The restic repository is a local volume in the tests.
       - restic_e2e:/repo
     restart: "no"

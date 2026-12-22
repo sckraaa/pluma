@@ -2762,6 +2762,15 @@ var (
 	// ErrMusicArtistInvalid
 	// | 400 | MUSIC_ARTIST_INVALID | No artist has this id. |
 	ErrMusicArtistInvalid = status.Error(ErrBadRequest, "MUSIC_ARTIST_INVALID")
+	// ErrMusicTrackPreparing
+	// | 400 | MUSIC_TRACK_PREPARING | The file of the track is being fetched, ask again. |
+	ErrMusicTrackPreparing = status.Error(ErrBadRequest, "MUSIC_TRACK_PREPARING")
+	// ErrMusicTrackUnavailable
+	// | 400 | MUSIC_TRACK_UNAVAILABLE | The source has no recording of the track. |
+	ErrMusicTrackUnavailable = status.Error(ErrBadRequest, "MUSIC_TRACK_UNAVAILABLE")
+	// ErrMusicPlaylistInvalid
+	// | 400 | MUSIC_PLAYLIST_INVALID | No playlist has this id and access hash, or it is not the caller's to change. |
+	ErrMusicPlaylistInvalid = status.Error(ErrBadRequest, "MUSIC_PLAYLIST_INVALID")
 )
 
 // NewErrRedirectToX

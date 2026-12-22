@@ -257,6 +257,23 @@ MusicClient:
       - 127.0.0.1:2379
     Key: service.music
 
+# The key of the file references of the tracks (task 135, docs/ops/music.md):
+# plumaMusic.getTrackFile gives them out, upload.getFile checks them. Empty:
+# no track plays (MUSIC_UNAVAILABLE).
+MusicFileKey: "${MUSIC_FILE_KEY}"
+
+# Whether the Music section is on for everyone (ADR 0077 §11): on has the
+# clients show it (pluma_music of the app config) and lets its tracks, albums
+# and playlists be sent to chats; off or empty is off (docs/ops/music.md).
+MusicEnabled: "${MUSIC_ENABLED}"
+
+# Whose data the radio of the Music section stands on and its licence, which
+# asks for this line (CC BY-NC 4.0, docs/ops/music.md): the clients show it in
+# their About (pluma_music_radio_credit of the app config). The licence wants
+# the creator, the data and the licence named, both with their addresses
+# (section 3(a)(1)). Empty: no line.
+MusicRadioCredit: "Octo Music Graph by the Octo project (github.com/winters27/octo), CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0)"
+
 # Pushes are rows of mq_outbox in the database of Mysql (ADR 0012).
 SyncClient:
   Topic: "Sync-T"
@@ -306,7 +323,9 @@ GroupCalls:
 # CDN_ROUTES *:201, CDN_RU_HEALTH_ADDR the host of CDN_RU_BASE_URL,
 # CDN_ORIGIN_LISTEN 0.0.0.0:20480 (the Docker network
 # only, published by Caddy), CDN_URL_TTL 6h, CDN_PREPARE_RATE_MBIT 800,
-# CDN_KINDS document,photo, CDN_HEALTH_EVERY 1m, CDN_AVOID_TTL 1h.
+# CDN_KINDS document,photo,music, CDN_HEALTH_EVERY 1m, CDN_AVOID_TTL 1h,
+# CDN_MUSIC_SHARE 40 (percent of the monthly budget of each delivery that
+# the Music section may take).
 # CDN_DEV_ALLOW_HTTP=1 (an http:// BaseURL) is for the e2e stand only.
 Cdn:
   Deliveries:
@@ -344,6 +363,7 @@ Cdn:
   DevAllowHTTP: "${CDN_DEV_ALLOW_HTTP}"
   HealthEvery: "${CDN_HEALTH_EVERY}"
   AvoidTTL: "${CDN_AVOID_TTL}"
+  MusicShare: "${CDN_MUSIC_SHARE}"
 
 # Voice transcription (task 090, ADR 0056, docs/ops/transcription.md): the
 # speech engine is a service with POST /v1/audio/transcriptions of the OpenAI

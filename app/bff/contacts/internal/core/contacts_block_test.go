@@ -62,6 +62,11 @@ func TestBlockPassesThePeer(t *testing.T) {
 	if len(push.pushed) != 0 {
 		t.Errorf("pushes %v", push.pushed)
 	}
+	// The block hides from each what the other listens to (task 140); the
+	// unblock shows nothing by itself.
+	if got, want := c.svcCtx.Listening.(*fakeListening).changed, []int64{me, 3}; !reflect.DeepEqual(got, want) {
+		t.Errorf("checked who sees %v listen, want %v", got, want)
+	}
 
 	// Oneself and unknown users are not blocked.
 	users.blockCalls = nil
@@ -79,6 +84,9 @@ func TestBlockPassesThePeer(t *testing.T) {
 	c.svcCtx.Dao.UserClient = failingBlocks{users}
 	if _, err := c.ContactsBlock(&mtproto.TLContactsBlock{Id: inputPeerUser(3)}); !errors.Is(err, errBlocks) {
 		t.Errorf("block with biz down: %v", err)
+	}
+	if got := c.svcCtx.Listening.(*fakeListening).changed; len(got) != 2 {
+		t.Errorf("a failed block had the viewers checked: %v", got)
 	}
 	if _, err := c.ContactsUnblock(&mtproto.TLContactsUnblock{Id: inputPeerUser(3)}); !errors.Is(err, errBlocks) {
 		t.Errorf("unblock with biz down: %v", err)

@@ -67,7 +67,7 @@ func TestConferenceInvitePush(t *testing.T) {
 		t.Fatalf("invitation: %+v", n)
 	}
 
-	raw, err := Android(n, true)
+	raw, err := Android(n, "ru", true)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -5,7 +5,7 @@ Etcd:
     - etcd:2379
   Key: service.music
 # An answer may wait for one call of the engine (Engine.Timeout) and a
-# little for covers (CoverWait).
+# little for covers (CoverWait), or for a track to come (Renditions.Wait).
 Timeout: 20000
 Log:
   ServiceName: service.music
@@ -39,7 +39,68 @@ Engine:
   Slots: 4
   Queue: 64
   Timeout: 15s
+  # Recordings taken from the source at once, and how many more may wait
+  # (the YouTube helper runs 5 yt-dlp at once).
+  Streams: 5
+  StreamQueue: 64
 CoverWait: 2s
+# How long a search waits for the engine before it answers with what the
+# registry knows.
+SearchWait: 6s
+
+# The answers of searches, kept for 10 minutes under the hashes of the
+# queries.
+KV:
+  - Host: redis:6379
+    Pass: "${REDIS_PASSWORD}"
+
+# The cache of the audio files (task 135, migrate-20261222-music-135.sql,
+# docs/ops/music.md): Dir is the directory dfs reads too (Music.Dir of
+# dfs.yaml). MaxBytes is the limit of the files, 20 GiB; MinFreeBytes stays
+# free on their disk. Wait is how long plumaMusic.getTrackFile waits for a
+# track to come before it answers MUSIC_TRACK_PREPARING.
+Renditions:
+  Dir: /srv/pluma-music
+  MaxBytes: 21474836480
+  MinFreeBytes: 1073741824
+  Wait: 8s
+
+# The music videos (task 155, migrate-20261222-music-155.sql), in clips/ of
+# the same directory: URL is the service music-clips that takes them, empty
+# or "off" for none (plumaMusic.getTrackClip answers MUSIC_UNAVAILABLE). MaxBytes is
+# their own limit, 10 GiB. Parallel is how many are taken at once, each
+# counted in Engine.Streams too.
+Clips:
+  URL: "${MUSIC_CLIPS_URL}"
+  MaxBytes: 10737418240
+  Wait: 8s
+  Parallel: 2
+
+# Once in Every the song Query finds first is taken whole from the source, to
+# know that it still gives recordings before a listener does (the alert
+# MusicCanaryFailing). Longer than the hour the YouTube helper remembers the
+# address of a recording. Empty or "off": never.
+Canary:
+  Query: "${MUSIC_CANARY}"
+  Every: 65m
+
+# The charts of the section (task 138, migrate-20261222-music-138.sql,
+# docs/ops/music.md), made once a day. CIS and World are the charts of
+# countries they are merged from, by the country's code, each with the weight
+# of its votes after a colon; "pluma" adds the chart of Pluma. Empty: kz, and
+# the large markets. MinListeners is how many users must have listened to a
+# track before the chart of Pluma has it.
+Charts:
+  CIS: "${MUSIC_CHART_CIS}"
+  World: "${MUSIC_CHART_WORLD}"
+  MinListeners: 5
+
+IdGen:
+  Timeout: 2000
+  Etcd:
+    Hosts:
+      - etcd:2379
+    Key: service.idgen
 
 # The covers are stored as photos of Pluma.
 Dfs:

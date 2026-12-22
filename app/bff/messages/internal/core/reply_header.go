@@ -112,10 +112,10 @@ func forwardTopicHeader(to *mtproto.PeerUtil, topMsgId *wrapperspb.Int32Value, r
 	if to.PeerType != mtproto.PEER_CHANNEL {
 		return nil
 	}
-	if topMsgId == nil {
+	if topMsgId.GetValue() == 0 {
 		topMsgId = replyTo.GetTopMsgId()
 	}
-	if topMsgId == nil {
+	if topMsgId.GetValue() == 0 {
 		return nil
 	}
 	return mtproto.MakeTLMessageReplyHeader(&mtproto.MessageReplyHeader{ReplyToTopId: topMsgId}).To_MessageReplyHeader()

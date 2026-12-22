@@ -196,7 +196,8 @@ func TestRpcRunLoopAnswersFailedBotRead(t *testing.T) {
 	go w.rpcRunLoop()
 	defer w.rpcQueue.Close()
 
-	w.sendToRpcQueue(context.Background(), []*rpcApiMessage{testRequest(sess, "")})
+	w.tmpRpcApiMessageList = []*rpcApiMessage{testRequest(sess, "")}
+	w.flushRpcRequests()
 	select {
 	case v := <-w.rpcDataChan:
 		r := v.(*rpcApiMessage).rpcResult

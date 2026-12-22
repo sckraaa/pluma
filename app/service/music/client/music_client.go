@@ -28,10 +28,26 @@ import (
 // MusicClient is what bff asks the music service: the methods of
 // mtproto.RPCPlumaMusic it serves, with the caller's metadata.
 type MusicClient interface {
+	PlumaMusicSearch(ctx context.Context, in *mtproto.TLPlumaMusicSearch) (*mtproto.PlumaMusic_Items, error)
 	PlumaMusicGetSuggestions(ctx context.Context, in *mtproto.TLPlumaMusicGetSuggestions) (*mtproto.Vector_String, error)
 	PlumaMusicGetTracks(ctx context.Context, in *mtproto.TLPlumaMusicGetTracks) (*mtproto.Vector_PlumaMusicTrack, error)
 	PlumaMusicGetAlbum(ctx context.Context, in *mtproto.TLPlumaMusicGetAlbum) (*mtproto.PlumaMusic_AlbumFull, error)
 	PlumaMusicGetArtist(ctx context.Context, in *mtproto.TLPlumaMusicGetArtist) (*mtproto.PlumaMusic_ArtistFull, error)
+	PlumaMusicGetTrackFile(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error)
+	PlumaMusicGetTrackClip(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackClip) (*mtproto.Document, error)
+	PlumaMusicGetLibrary(ctx context.Context, in *mtproto.TLPlumaMusicGetLibrary) (*mtproto.PlumaMusic_Items, error)
+	PlumaMusicGetLibraryIds(ctx context.Context, in *mtproto.TLPlumaMusicGetLibraryIds) (*mtproto.PlumaMusic_LibraryIds, error)
+	PlumaMusicSaveToLibrary(ctx context.Context, in *mtproto.TLPlumaMusicSaveToLibrary) (*mtproto.Bool, error)
+	PlumaMusicCreatePlaylist(ctx context.Context, in *mtproto.TLPlumaMusicCreatePlaylist) (*mtproto.PlumaMusicPlaylist, error)
+	PlumaMusicEditPlaylist(ctx context.Context, in *mtproto.TLPlumaMusicEditPlaylist) (*mtproto.PlumaMusicPlaylist, error)
+	PlumaMusicDeletePlaylist(ctx context.Context, in *mtproto.TLPlumaMusicDeletePlaylist) (*mtproto.Bool, error)
+	PlumaMusicGetPlaylist(ctx context.Context, in *mtproto.TLPlumaMusicGetPlaylist) (*mtproto.PlumaMusic_PlaylistFull, error)
+	PlumaMusicGetHistory(ctx context.Context, in *mtproto.TLPlumaMusicGetHistory) (*mtproto.PlumaMusic_Items, error)
+	PlumaMusicClearHistory(ctx context.Context, in *mtproto.TLPlumaMusicClearHistory) (*mtproto.Bool, error)
+	PlumaMusicGetHome(ctx context.Context, in *mtproto.TLPlumaMusicGetHome) (*mtproto.PlumaMusic_Home, error)
+	PlumaMusicGetChart(ctx context.Context, in *mtproto.TLPlumaMusicGetChart) (*mtproto.PlumaMusic_Items, error)
+	PlumaMusicGetRadio(ctx context.Context, in *mtproto.TLPlumaMusicGetRadio) (*mtproto.PlumaMusic_Items, error)
+	PlumaMusicGetLyrics(ctx context.Context, in *mtproto.TLPlumaMusicGetLyrics) (*mtproto.PlumaMusic_Lyrics, error)
 }
 
 type defaultMusicClient struct {
@@ -46,9 +62,18 @@ func NewMusicClient(cli zrpc.Client) MusicClient {
 // outgoing passes the metadata of the caller's request on.
 func outgoing(ctx context.Context) context.Context {
 	if md := metadata.RpcMetadataFromIncoming(ctx); md != nil {
-		ctx, _ = metadata.RpcMetadataToOutgoing(ctx, md)
+		if out, err := metadata.RpcMetadataToOutgoing(ctx, md); err == nil {
+			return out
+		}
+		// Without the caller the service refuses what is somebody's.
 	}
 	return ctx
+}
+
+// PlumaMusicSearch
+// plumaMusic.search q:string filter:PlumaMusicFilter offset:string limit:int = plumaMusic.Items;
+func (m *defaultMusicClient) PlumaMusicSearch(ctx context.Context, in *mtproto.TLPlumaMusicSearch) (*mtproto.PlumaMusic_Items, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicSearch(outgoing(ctx), in)
 }
 
 // PlumaMusicGetSuggestions
@@ -73,4 +98,86 @@ func (m *defaultMusicClient) PlumaMusicGetAlbum(ctx context.Context, in *mtproto
 // plumaMusic.getArtist id:long = plumaMusic.ArtistFull;
 func (m *defaultMusicClient) PlumaMusicGetArtist(ctx context.Context, in *mtproto.TLPlumaMusicGetArtist) (*mtproto.PlumaMusic_ArtistFull, error) {
 	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetArtist(outgoing(ctx), in)
+}
+
+// PlumaMusicGetTrackFile
+// plumaMusic.getTrackFile id:long quality:PlumaMusicQuality = plumaMusic.TrackFile;
+//
+// The document comes without a file_reference: bff makes it for the user
+// who asked (pkg/musicfiles).
+func (m *defaultMusicClient) PlumaMusicGetTrackFile(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackFile) (*mtproto.PlumaMusic_TrackFile, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetTrackFile(outgoing(ctx), in)
+}
+
+// PlumaMusicGetTrackClip is plumaMusic.getTrackClip id:long = Document;
+//
+// The document comes without a file_reference, as that of
+// PlumaMusicGetTrackFile.
+func (m *defaultMusicClient) PlumaMusicGetTrackClip(ctx context.Context, in *mtproto.TLPlumaMusicGetTrackClip) (*mtproto.Document, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetTrackClip(outgoing(ctx), in)
+}
+
+// PlumaMusicGetLibrary is plumaMusic.getLibrary filter:PlumaMusicFilter offset:string limit:int hash:long = plumaMusic.Items;
+func (m *defaultMusicClient) PlumaMusicGetLibrary(ctx context.Context, in *mtproto.TLPlumaMusicGetLibrary) (*mtproto.PlumaMusic_Items, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetLibrary(outgoing(ctx), in)
+}
+
+// PlumaMusicGetLibraryIds is plumaMusic.getLibraryIds hash:long = plumaMusic.LibraryIds;
+func (m *defaultMusicClient) PlumaMusicGetLibraryIds(ctx context.Context, in *mtproto.TLPlumaMusicGetLibraryIds) (*mtproto.PlumaMusic_LibraryIds, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetLibraryIds(outgoing(ctx), in)
+}
+
+// PlumaMusicSaveToLibrary is plumaMusic.saveToLibrary flags:# unsave:flags.0?true item:InputPlumaMusicItem = Bool;
+func (m *defaultMusicClient) PlumaMusicSaveToLibrary(ctx context.Context, in *mtproto.TLPlumaMusicSaveToLibrary) (*mtproto.Bool, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicSaveToLibrary(outgoing(ctx), in)
+}
+
+// PlumaMusicCreatePlaylist is plumaMusic.createPlaylist flags:# title:string about:flags.0?string tracks:Vector<long> = PlumaMusicPlaylist;
+func (m *defaultMusicClient) PlumaMusicCreatePlaylist(ctx context.Context, in *mtproto.TLPlumaMusicCreatePlaylist) (*mtproto.PlumaMusicPlaylist, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicCreatePlaylist(outgoing(ctx), in)
+}
+
+// PlumaMusicEditPlaylist is plumaMusic.editPlaylist flags:# playlist:InputPlumaMusicPlaylist title:flags.0?string about:flags.1?string add:flags.2?Vector<long> remove:flags.3?Vector<long> order:flags.4?Vector<long> = PlumaMusicPlaylist;
+func (m *defaultMusicClient) PlumaMusicEditPlaylist(ctx context.Context, in *mtproto.TLPlumaMusicEditPlaylist) (*mtproto.PlumaMusicPlaylist, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicEditPlaylist(outgoing(ctx), in)
+}
+
+// PlumaMusicDeletePlaylist is plumaMusic.deletePlaylist playlist:InputPlumaMusicPlaylist = Bool;
+func (m *defaultMusicClient) PlumaMusicDeletePlaylist(ctx context.Context, in *mtproto.TLPlumaMusicDeletePlaylist) (*mtproto.Bool, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicDeletePlaylist(outgoing(ctx), in)
+}
+
+// PlumaMusicGetPlaylist is plumaMusic.getPlaylist playlist:InputPlumaMusicPlaylist offset:int limit:int hash:long = plumaMusic.PlaylistFull;
+func (m *defaultMusicClient) PlumaMusicGetPlaylist(ctx context.Context, in *mtproto.TLPlumaMusicGetPlaylist) (*mtproto.PlumaMusic_PlaylistFull, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetPlaylist(outgoing(ctx), in)
+}
+
+// PlumaMusicGetHistory is plumaMusic.getHistory offset:string limit:int = plumaMusic.Items;
+func (m *defaultMusicClient) PlumaMusicGetHistory(ctx context.Context, in *mtproto.TLPlumaMusicGetHistory) (*mtproto.PlumaMusic_Items, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetHistory(outgoing(ctx), in)
+}
+
+// PlumaMusicClearHistory is plumaMusic.clearHistory = Bool;
+func (m *defaultMusicClient) PlumaMusicClearHistory(ctx context.Context, in *mtproto.TLPlumaMusicClearHistory) (*mtproto.Bool, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicClearHistory(outgoing(ctx), in)
+}
+
+// PlumaMusicGetHome is plumaMusic.getHome hash:long = plumaMusic.Home;
+func (m *defaultMusicClient) PlumaMusicGetHome(ctx context.Context, in *mtproto.TLPlumaMusicGetHome) (*mtproto.PlumaMusic_Home, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetHome(outgoing(ctx), in)
+}
+
+// PlumaMusicGetChart is plumaMusic.getChart chart:PlumaMusicChart offset:string limit:int hash:long = plumaMusic.Items;
+func (m *defaultMusicClient) PlumaMusicGetChart(ctx context.Context, in *mtproto.TLPlumaMusicGetChart) (*mtproto.PlumaMusic_Items, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetChart(outgoing(ctx), in)
+}
+
+// PlumaMusicGetRadio is plumaMusic.getRadio track_id:long limit:int = plumaMusic.Items;
+func (m *defaultMusicClient) PlumaMusicGetRadio(ctx context.Context, in *mtproto.TLPlumaMusicGetRadio) (*mtproto.PlumaMusic_Items, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetRadio(outgoing(ctx), in)
+}
+
+// PlumaMusicGetLyrics is plumaMusic.getLyrics track_id:long = plumaMusic.Lyrics;
+func (m *defaultMusicClient) PlumaMusicGetLyrics(ctx context.Context, in *mtproto.TLPlumaMusicGetLyrics) (*mtproto.PlumaMusic_Lyrics, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetLyrics(outgoing(ctx), in)
 }

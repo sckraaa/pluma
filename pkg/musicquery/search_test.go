@@ -18,6 +18,7 @@ package musicquery
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 )
@@ -67,6 +68,74 @@ func TestSearchFallsBackToTranslit(t *testing.T) {
 	}
 	if firstSong(a) != "Земфира — Искала" || !a.Confident || len(a.Songs) != 2 {
 		t.Errorf("answer %+v", a)
+	}
+}
+
+// A title in Latin letters that only covers answer is asked for in Cyrillic
+// too, and the performer the releases and the covers speak for goes before
+// them, their album as well; a band with a name like the title does not turn
+// the query into its name.
+func TestSearchPutsTheOriginalOverCovers(t *testing.T) {
+	covers := songs(
+		[3]string{"Preto Habitual", "Gruppa Krovi", "Gruppa Krovi"},
+		[3]string{"Bayanos", "Gruppa Krovi", "Gruppa Krovi"},
+		[3]string{"Epimetio", "Gruppa Krovi", "Gruppa Krovi"},
+		[3]string{"Epimetio", "Gruppa Krovi (3D track)", "Gruppa Krovi"},
+		[3]string{"Epimetio", "Gruppa Krovi (sped up)", "Gruppa Krovi"},
+		[3]string{"Epimetio", "Gruppa Krovi (slowed)", "Gruppa Krovi"},
+		[3]string{"Dima Sirota", "Gruppa Krovi", "Listen"},
+		[3]string{"Grupa Krovi", "The Edge", "Zona"},
+	)
+	e := &fakeEngine{answers: map[string]Results{
+		"gruppa krovi": {
+			Songs:   covers,
+			Albums:  []Album{{ID: "1", Artist: "Epimetio", Name: "Gruppa Krovi"}},
+			Artists: []Artist{{ID: "1", Name: "Grupa Krovi"}},
+		},
+		"группа крови": {
+			Songs: songs(
+				[3]string{"Кино Фильм", "Группа крови", "Группа крови"},
+				[3]string{"Кино", "Группа крови", "Последний герой"},
+				[3]string{"Кино", "Группа крови", "Группа крови"},
+				[3]string{"Паша Кореец", "Группа крови (Remix)", "Tribute Группе Кино"},
+			),
+			Albums: []Album{{ID: "2", Artist: "Кино", Name: "Группа крови"}},
+		},
+	}}
+	a, err := Search(context.Background(), e, "gruppa krovi")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(e.calls) != 2 {
+		t.Errorf("calls %q, want the title in Cyrillic too", e.calls)
+	}
+	if firstSong(a) != "Кино — Группа крови" || a.Top != KindSong || a.Albums[0].ID != "2" {
+		t.Errorf("the first is %s, top %s, albums %+v", firstSong(a), a.Top, a.Albums)
+	}
+
+	// Releases of the performer or covers that name them speak for a song:
+	// no second call.
+	e = &fakeEngine{answers: map[string]Results{"yesterday": {Songs: songs(
+		[3]string{"The Beatles", "Yesterday", "Help!"},
+		[3]string{"The Beatles", "Yesterday", "Love"},
+		[3]string{"Boyz II Men", "Yesterday", "II"},
+	)}}}
+	if a, err = Search(context.Background(), e, "yesterday"); err != nil || len(e.calls) != 1 || firstSong(a) != "The Beatles — Yesterday" {
+		t.Errorf("calls %q, first %s, %v", e.calls, firstSong(a), err)
+	}
+}
+
+// The name of an artist in Latin letters finds the artist and their songs in
+// front of a song called so, wherever their rows are in the answer.
+func TestSearchFindsTheArtistByTranslit(t *testing.T) {
+	rows := []Song{{ID: "0", Artist: "kimsolhan", Title: "Viktor Tsoi", Album: "4 luvdrive"}}
+	for i := range 20 {
+		rows = append(rows, Song{ID: fmt.Sprint(i + 1), Artist: "Viktor Sodoma", Title: fmt.Sprintf("Parní Stroj %d", i), Album: "Classic"})
+	}
+	rows = append(rows, Song{ID: "30", Artist: "Виктор Цой", Title: "Группа крови", Album: "Последний герой"})
+	a := rankQuery("viktor tsoi", Results{Songs: rows, Artists: []Artist{{ID: "1", Name: "Viktor Sodoma"}, {ID: "2", Name: "Виктор Цой"}}})
+	if firstSong(a) != "Виктор Цой — Группа крови" || a.Artists[0].ID != "2" || a.Top != KindArtist {
+		t.Errorf("first %s, artists %+v, top %s", firstSong(a), a.Artists, a.Top)
 	}
 }
 

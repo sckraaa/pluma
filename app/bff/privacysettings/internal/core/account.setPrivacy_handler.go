@@ -19,6 +19,8 @@
 package core
 
 import (
+	"time"
+
 	"github.com/teamgram/proto/mtproto"
 	chatpb "github.com/teamgram/teamgram-server/app/service/biz/chat/chat"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
@@ -81,6 +83,15 @@ func (c *PrivacySettingsCore) AccountSetPrivacy(in *mtproto.TLAccountSetPrivacy)
 	}); err != nil {
 		c.Logger.Errorf("account.setPrivacy - error: %v", err)
 		return nil, err
+	}
+
+	// Whoever sees what the user listens to and may not any more is told
+	// at once that it listens to nothing (task 140). The rule is stored by
+	// now: without this they see the track until its expires, 90 s at most.
+	if key == mtproto.PLUMA_LISTENING {
+		if err := c.svcCtx.Listening.RuleChanged(c.ctx, c.MD.UserId, time.Now()); err != nil {
+			c.Logger.Errorf("account.setPrivacy - error: %v", err)
+		}
 	}
 
 	return rValue, nil

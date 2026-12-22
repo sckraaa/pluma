@@ -51,7 +51,7 @@ func TestVariants(t *testing.T) {
 }
 
 // TestVariantsEvalSet: the queries of the set get the variant that finds
-// them, and none but s21 a layout variant.
+// them, and none but those of retyped a layout variant.
 func TestVariantsEvalSet(t *testing.T) {
 	set := loadEvalSet(t)
 	want := map[string]struct {
@@ -77,7 +77,7 @@ func TestVariantsEvalSet(t *testing.T) {
 			}
 		}
 		for _, v := range vs[1:] {
-			if v.Kind == VariantLayout && q.ID != "s21" {
+			if v.Kind == VariantLayout && retyped[q.ID] != v.Text {
 				t.Errorf("%s %q: a layout variant %q", q.ID, q.Query, v.Text)
 			}
 		}

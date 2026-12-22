@@ -57,7 +57,7 @@ func TestCallPush(t *testing.T) {
 		t.Fatalf("updates: %q %v", n.CallUpdates, err)
 	}
 
-	androidBytes, err := Android(n, false)
+	androidBytes, err := Android(n, "ru", false)
 	if err != nil {
 		t.Fatal(err)
 	}

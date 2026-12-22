@@ -72,6 +72,9 @@ func (c *FilesCore) UploadGetFile(in *mtproto.TLUploadGetFile) (*mtproto.Upload_
 		//	file_reference:bytes
 		//	thumb_size:string = InputFileLocation;
 		//
+		if r, music, err := c.getMusicFile(in, offset); music {
+			return r, err
+		}
 	case mtproto.Predicate_inputSecureFileLocation:
 		// inputSecureFileLocation#cbc7ee28
 		//	id:long
@@ -132,6 +135,10 @@ func (c *FilesCore) UploadGetFile(in *mtproto.TLUploadGetFile) (*mtproto.Upload_
 		c.Logger.Errorf("upload.getFile - error: invalid location")
 		return nil, mtproto.ErrLocationInvalid
 	}
+
+	// Whoever knows the id of a document or a photo gets it, by any
+	// access_hash: counted here, to be refused later (task 162).
+	c.svcCtx.Access.Look(c.ctx, c.MD.GetLangpack(), location, offset)
 
 	// A large file prepared for the origin is redirected to an HTTPS
 	// delivery when the client sent pluma_cdn (task 107, ADR 0071); any

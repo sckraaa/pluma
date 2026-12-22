@@ -27,9 +27,12 @@ import (
 // AccountSaveMusic puts a track on the caller's profile, moves it or takes
 // it off (core.telegram.org/method/account.saveMusic, users only). A track
 // that is added must be a music file the server has, with its access_hash:
-// DOCUMENT_INVALID otherwise. One that is taken off is not looked up, so
-// that a track whose file is gone can still leave the list. after_id only
-// names a track of the list: when it is not one, the answer is boolFalse.
+// DOCUMENT_INVALID otherwise. The file of a track of the Music section is
+// refused too: the profile keeps its tracks and that file is a cache that
+// goes (task 139, ADR 0077 §7), which is why it is not among the documents of
+// media. One that is taken off is not looked up, so that a track whose file is
+// gone can still leave the list. after_id only names a track of the list:
+// when it is not one, the answer is boolFalse.
 func (c *UserChannelProfilesCore) AccountSaveMusic(in *mtproto.TLAccountSaveMusic) (*mtproto.Bool, error) {
 	if c.MD.GetIsBot() {
 		err := mtproto.ErrBotMethodInvalid

@@ -40,7 +40,7 @@ const (
 // data_search_controller.cpp f_folder_id "No archive"); no folder_id means
 // all of them.
 func (c *MessagesCore) searchGlobal(in *mtproto.TLMessagesSearchGlobal) (*mtproto.Messages_Messages, error) {
-	kind, ok := msgsearch.KindOf(in.Filter)
+	kind, ok := c.searchKind(in.Filter)
 	if !ok {
 		return nil, mtproto.ErrInputFilterInvalid
 	}
@@ -199,7 +199,7 @@ var searchSentMediaKinds = []int32{
 // recent documents with it). Filters that are no kind of media are
 // FILTER_NOT_SUPPORTED (core.telegram.org/method/messages.searchSentMedia).
 func (c *MessagesCore) searchSentMedia(in *mtproto.TLMessagesSearchSentMedia) (*mtproto.Messages_Messages, error) {
-	kind, ok := msgsearch.KindOf(in.Filter)
+	kind, ok := c.searchKind(in.Filter)
 	if !ok {
 		return nil, mtproto.ErrFilterNotSupported
 	}
@@ -212,6 +212,9 @@ func (c *MessagesCore) searchSentMedia(in *mtproto.TLMessagesSearchSentMedia) (*
 			args = append(args, k)
 		}
 		q.Extra.And("message_filter_type IN ("+marks+")", args...)
+		if !c.readsMusic() {
+			msgsearch.Columns{}.WithoutSectionTracks(&q.Extra)
+		}
 	} else if isSentMediaKind(kind) {
 		q.Kind = kind
 	} else {
@@ -230,7 +233,7 @@ func (c *MessagesCore) searchSentMedia(in *mtproto.TLMessagesSearchSentMedia) (*
 
 func isSentMediaKind(kind int32) bool {
 	return slices.Contains(searchSentMediaKinds, kind) || kind == mtproto.MEDIA_PHOTOVIDEO ||
-		kind == mtproto.MEDIA_VOICE_FILE || kind == mtproto.MEDIA_ROUND_FILE
+		kind == msgsearch.KindMusicFiles || kind == mtproto.MEDIA_VOICE_FILE || kind == mtproto.MEDIA_ROUND_FILE
 }
 
 // searchPosts answers channels.searchPosts over all public channels: a

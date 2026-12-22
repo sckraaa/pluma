@@ -101,6 +101,9 @@ type Server struct {
 	translation *translation_helper.Background
 	// files runs the pusher and the prober of the CDN (task 102).
 	files *files_helper.Module
+	// music is the Music section with the worker that tells what a user
+	// listens to (task 140).
+	music *music_helper.Module
 }
 
 func New() *Server {
@@ -117,6 +120,10 @@ func (s *Server) Initialize() error {
 	// dialog methods of biz run box transactions (pkg/userbox): the client
 	// deadline must outlive them.
 	if err := userbox.CheckRPCTimeout("BizServiceClient.Timeout", c.BizServiceClient.Timeout, dialog.MaxBoxOpTime); err != nil {
+		return err
+	}
+	musicOn, err := c.MusicOn()
+	if err != nil {
 		return err
 	}
 	// ctx := svc.NewServiceContext(c)
@@ -267,6 +274,8 @@ func (s *Server) Initialize() error {
 			Maps:                c.Maps,
 			Edge:                c.Edge,
 			Probe:               c.Probe,
+			MusicRadioCredit:    c.MusicRadioCredit,
+			Music:               musicOn,
 		})
 		mtproto.RegisterRPCConfigurationServer(grpcServer, configuration)
 		mtproto.RegisterRPCPromoDataServer(grpcServer, configuration)
@@ -385,6 +394,7 @@ func (s *Server) Initialize() error {
 			KV:                c.KV,
 			Maps:              c.Maps,
 			Cdn:               c.Cdn,
+			MusicFileKey:      c.MusicFileKey,
 		}, catalog_helper.SetThumbFiles(c.Mysql, c.MediaClient), nil) // the thumbnails of the sets users make (task 084)
 		mtproto.RegisterRPCFilesServer(grpcServer, s.files)
 
@@ -420,6 +430,7 @@ func (s *Server) Initialize() error {
 				SyncClient:    syncClient,
 				ChannelClient: c.BizServiceClient,
 				Mysql:         c.Mysql,
+				KV:            c.KV,
 			},
 			nil,
 			// The blocklist of stories (task 084).
@@ -594,6 +605,10 @@ func (s *Server) Initialize() error {
 			// Only the HMAC key of the login codes (task 098).
 			LoginCode: logincode.Config{HmacKey: c.LoginCode.HmacKey},
 			KV:        c.KV,
+			// What messages carry of the Music section (task 139).
+			MusicClient:       c.MusicClient,
+			Music:             musicOn,
+			AuthsessionClient: c.AuthSessionClient,
 		}, nil, userStories)
 		mtproto.RegisterRPCMessagesServer(grpcServer, messagesService)
 		// pluma: task 062
@@ -702,6 +717,7 @@ func (s *Server) Initialize() error {
 				ChatClient:        c.BizServiceClient,
 				DialogClient:      c.BizServiceClient,
 				SyncClient:        syncClient,
+				KV:                c.KV,
 			}))
 
 		// savedmessagedialogshelper
@@ -807,10 +823,16 @@ func (s *Server) Initialize() error {
 		// music_helper: the Music section (task 134, ADR 0077 §6); the
 		// catalog is the music service's, the methods not served yet
 		// answer ERR_ENTERPRISE_IS_BLOCKED.
-		mtproto.RegisterRPCPlumaMusicServer(grpcServer, music_helper.New(music_helper.Config{
+		s.music = music_helper.New(music_helper.Config{
 			RpcServerConf: c.RpcServerConf,
 			MusicClient:   c.MusicClient,
-		}))
+			FileKey:       c.MusicFileKey,
+			KV:            c.KV,
+			Mysql:         c.Mysql,
+			UserClient:    c.BizServiceClient,
+			SyncClient:    syncClient,
+		})
+		mtproto.RegisterRPCPlumaMusicServer(grpcServer, s.music)
 
 		// clientmodels_helper: the models the clients run themselves
 		// (task 121).
@@ -865,6 +887,9 @@ func (s *Server) Destroy() {
 	}
 	if s.files != nil {
 		s.files.Stop()
+	}
+	if s.music != nil {
+		s.music.Stop()
 	}
 	s.grpcSrv.Stop()
 }

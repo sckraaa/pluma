@@ -84,12 +84,15 @@ func (c *MusicCore) photo(cover *registry.Cover) *mtproto.Photo {
 
 func (c *MusicCore) track(t *registry.Track) *mtproto.PlumaMusicTrack {
 	m := &mtproto.PlumaMusicTrack{
-		Explicit:  t.Explicit,
-		Id:        t.ID,
-		Title:     t.Title,
-		Performer: t.Performer,
-		Duration:  t.Duration,
-		Cover:     c.photo(t.Cover),
+		Explicit:    t.Explicit,
+		Unavailable: t.Unavailable,
+		HasLyrics:   t.HasLyrics,
+		HasClip:     t.HasClip && c.svcCtx.Clips != nil,
+		Id:          t.ID,
+		Title:       t.Title,
+		Performer:   t.Performer,
+		Duration:    t.Duration,
+		Cover:       c.photo(t.Cover),
 	}
 	if t.AlbumID != 0 {
 		m.AlbumId = wrapperspb.Int64(t.AlbumID)

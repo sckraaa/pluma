@@ -196,9 +196,24 @@ func (c *MessagesCore) makeMediaByInputMedia(media *mtproto.InputMedia) (message
 		//	query:flags.1?string = InputMedia;
 
 		id := media.To_InputMediaDocument().GetId_INPUTDOCUMENT()
-		document3, _ := c.svcCtx.Dao.MediaClient.MediaGetDocument(c.ctx, &mediapb.TLMediaGetDocument{
+		document3, err2 := c.svcCtx.Dao.MediaClient.MediaGetDocument(c.ctx, &mediapb.TLMediaGetDocument{
 			Id: id.GetId(),
 		})
+
+		if err2 != nil {
+			c.Logger.Errorf("the document of a message: %v", err2)
+			err = mediaerr.Document(nil, err2, mtproto.ErrMediaEmpty)
+			return
+		}
+
+		// pluma: a file the server keeps of a track goes as the track (task
+		// 139).
+		if messageMedia, err = c.trackOfCopy(id.GetId(), document3, media.GetVideoTimestamp()); err != nil || messageMedia != nil {
+			return
+		}
+		if err = mediaerr.Document(document3, nil, mtproto.ErrMediaEmpty); err != nil {
+			return
+		}
 
 		// messageMediaDocument#7c4414d3 flags:# document:flags.0?Document caption:flags.1?string ttl_seconds:flags.2?int = MessageMedia;
 		messageMedia = mtproto.MakeTLMessageMediaDocument(&mtproto.MessageMedia{
@@ -339,6 +354,11 @@ func (c *MessagesCore) makeMediaByInputMedia(media *mtproto.InputMedia) (message
 		if err = polls.CheckTodo(media.GetTodo()); err == nil {
 			messageMedia = polls.TodoMedia(media.GetTodo(), nil)
 		}
+	case mtproto.Predicate_inputMediaPlumaTrack,
+		mtproto.Predicate_inputMediaPlumaAlbum,
+		mtproto.Predicate_inputMediaPlumaPlaylist:
+		// pluma: the Music section (task 139).
+		messageMedia, err = c.makeMusicMedia(media)
 	default:
 		err = mtproto.ErrMediaInvalid
 	}

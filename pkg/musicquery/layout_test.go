@@ -76,7 +76,7 @@ func TestWrongLayout(t *testing.T) {
 }
 
 // TestWrongLayoutOnEvalSet measures the detection on the evaluation set:
-// no query of the set but s21 (typed with the wrong layout on purpose) is
+// no query of the set but those of retyped is
 // retyped, and of the set's artist names and queries typed with the wrong
 // layout at least 95 % are recognized and restored exactly.
 func TestWrongLayoutOnEvalSet(t *testing.T) {
@@ -90,13 +90,11 @@ func TestWrongLayoutOnEvalSet(t *testing.T) {
 	}
 	for _, q := range set.Search {
 		fixed, ok := WrongLayout(q.Query)
-		switch {
-		case q.ID == "s21" && (!ok || fixed != "кино группа крови"):
-			t.Errorf("s21 %q: WrongLayout = %q, %v", q.Query, fixed, ok)
-		case q.ID != "s21" && ok:
-			t.Errorf("%s %q: retyped as %q", q.ID, q.Query, fixed)
+		want, wrong := retyped[q.ID]
+		if ok != wrong || ok && fixed != want {
+			t.Errorf("%s %q: retyped as %q, %v, want %q, %v", q.ID, q.Query, fixed, ok, want, wrong)
 		}
-		if q.ID != "s21" {
+		if !wrong {
 			names[q.Query] = true
 		}
 	}

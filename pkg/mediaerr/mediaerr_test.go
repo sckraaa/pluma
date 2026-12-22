@@ -34,3 +34,23 @@ func TestForClient(t *testing.T) {
 		}
 	}
 }
+
+func TestDocument(t *testing.T) {
+	there := mtproto.MakeTLDocument(&mtproto.Document{Id: 1}).To_Document()
+	empty := mtproto.MakeTLDocumentEmpty(&mtproto.Document{Id: 1}).To_Document()
+	for _, c := range []struct {
+		name string
+		doc  *mtproto.Document
+		err  error
+		want error
+	}{
+		{"there", there, nil, nil},
+		{"an unknown id", empty, nil, mtproto.ErrMediaEmpty},
+		{"no answer", nil, nil, mtproto.ErrMediaEmpty},
+		{"media is down", nil, errors.New("timeout"), mtproto.ErrInternalServerError},
+	} {
+		if got := Document(c.doc, c.err, mtproto.ErrMediaEmpty); got != c.want {
+			t.Errorf("%s: %v, want %v", c.name, got, c.want)
+		}
+	}
+}

@@ -98,6 +98,7 @@ const (
 	prepareBadSize     = "bad_size"
 	prepareTimeout     = "timeout"
 	prepareLeaseLost   = "lease_lost"
+	prepareGone        = "gone"
 	prepareStoreError  = "store_error"
 	prepareInterrupted = "interrupted"
 )
@@ -127,7 +128,8 @@ type Preparer struct {
 }
 
 // NewPreparer returns the preparer of target with the limits of set;
-// onReady (may be nil) is called with the key of each file made ready.
+// onReady (may be nil) is called with the key of each file made ready or
+// found gone.
 func NewPreparer(store Store, target Target, reader FileReader, set *Settings, onReady func(FileKey)) *Preparer {
 	return &Preparer{
 		store:   store,
@@ -199,6 +201,17 @@ func (p *Preparer) prepare(ctx context.Context, c *Claim) (string, error) {
 		// Stopping: the lease runs out and the preparation is claimed
 		// again.
 		return prepareInterrupted, err
+	}
+	if result == prepareGone {
+		// A music file that left the cache of the music service: no
+		// failure for the operator, and its document never comes back.
+		if _, derr := p.store.Drop(ctx, c); derr != nil {
+			return result, fmt.Errorf("drop the preparation: %w", derr)
+		}
+		if p.onReady != nil {
+			p.onReady(c.File.Key)
+		}
+		return result, nil
 	}
 	next := int64(0)
 	if retry {
@@ -279,6 +292,8 @@ func (p *Preparer) run(ctx context.Context, c *Claim) (string, bool, error) {
 		switch {
 		case err != nil && timedOut:
 			return fail(prepareTimeout, true, err)
+		case errors.Is(err, ErrNoFile):
+			return fail(prepareGone, false, err)
 		case err != nil:
 			return fail(prepareReadError, true, err)
 		}

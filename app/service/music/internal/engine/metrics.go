@@ -23,7 +23,7 @@ var (
 	metricCalls = metric.NewCounterVec(&metric.CounterVecOpts{
 		Namespace: "music",
 		Name:      "engine_calls_total",
-		Help:      "Calls to the engine, by method and result: ok, not_found, busy, unavailable.",
+		Help:      "Calls to the engine, by method and result: ok, not_found, busy, limited (the source refuses this address for now; streams only), unavailable.",
 		Labels:    []string{"method", "result"},
 	})
 	metricSeconds = metric.NewHistogramVec(&metric.HistogramVecOpts{
@@ -45,4 +45,24 @@ var (
 		Help:      "Calls waiting for a slot of the engine.",
 		Labels:    []string{},
 	})
+	metricStreamInflight = metric.NewGaugeVec(&metric.GaugeVecOpts{
+		Namespace: "music",
+		Name:      "source_inflight",
+		Help:      "Recordings being taken from the source now.",
+		Labels:    []string{},
+	})
+	metricStreamQueued = metric.NewGaugeVec(&metric.GaugeVecOpts{
+		Namespace: "music",
+		Name:      "source_queued",
+		Help:      "Recordings waiting for their turn at the source.",
+		Labels:    []string{},
+	})
+)
+
+// gateGauges are the gauges of a gate.
+type gateGauges struct{ inflight, queued metric.GaugeVec }
+
+var (
+	callGauges   = &gateGauges{inflight: metricInflight, queued: metricQueued}
+	streamGauges = &gateGauges{inflight: metricStreamInflight, queued: metricStreamQueued}
 )

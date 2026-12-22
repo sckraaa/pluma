@@ -90,6 +90,11 @@ type Home struct {
 	wake func()
 	// observer learns of the redirects; nil: none is told.
 	observer RedirectObserver
+
+	// hot tells the music files worth the CDN (music.go); musicOver, that
+	// music took its share of the budget of a delivery (nil: no share).
+	hot       *hotFiles
+	musicOver func(dc int32) bool
 }
 
 // NewHome returns the Home of set over store. set is a parsed Config: its
@@ -117,6 +122,7 @@ func NewHome(store Store, set *Settings, sizer Sizer, caps Caps, countries Locat
 		now:       time.Now,
 		files:     newStateCache(stateCacheBytes, stateCacheTTL),
 		reuploads: newUserLimiter(reuploadsPerMinute, time.Minute),
+		hot:       newHotFiles(maxHotFiles, hotListeners, hotWindow),
 	}, nil
 }
 
@@ -195,6 +201,9 @@ func (h *Home) redirect(ctx context.Context, authKeyID int64, clientAddr string,
 	if d == nil {
 		return nil, dc, result, err
 	}
+	if key.Kind == KindMusic && h.musicOver != nil && h.musicOver(d.ID) {
+		return nil, d.ID, ResultBudget, nil
+	}
 	if !slices.Contains(st.ready, d.Target()) {
 		return nil, d.ID, ResultNotReady, nil
 	}
@@ -231,7 +240,11 @@ func (h *Home) redirect(ctx context.Context, authKeyID int64, clientAddr string,
 // request was such a fallback.
 func (h *Home) ServedHome(authKeyID int64, loc *mtproto.InputFileLocation) bool {
 	key, ok := Key(loc)
-	if !ok || authKeyID == 0 {
+	return ok && h.servedHome(authKeyID, key)
+}
+
+func (h *Home) servedHome(authKeyID int64, key FileKey) bool {
+	if authKeyID == 0 {
 		return false
 	}
 	dc, ok := h.router.FellBack(authKeyID, key, h.now())
@@ -283,7 +296,7 @@ func (h *Home) state(ctx context.Context, key FileKey, loc *mtproto.InputFileLoc
 			// Idempotent: a queued or claimed preparation stays as it is,
 			// an absent one is queued anew, a failed one is left to the
 			// operator.
-			if err = h.store.Enqueue(ctx, f.RowId, target, 0, now.UnixMilli()); err != nil {
+			if err = h.store.Enqueue(ctx, f.RowId, target, priorityOf(key.Kind), now.UnixMilli()); err != nil {
 				return nil, err
 			}
 			if h.wake != nil {
