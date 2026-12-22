@@ -53,7 +53,7 @@ func TestRenderLibraryStats(t *testing.T) {
 }
 
 func TestMusicUsage(t *testing.T) {
-	for _, args := range [][]string{{"music"}, {"music", "stats"}, {"music", "library-stats", "x"}} {
+	for _, args := range [][]string{{"music"}, {"music", "stats"}, {"music", "library-stats", "x"}, {"music", "find"}, {"music", "remove-track"}, {"music", "remove-track", "7", "x"}, {"music", "restore-track", "-7"}} {
 		var out, errOut bytes.Buffer
 		if code := run(args, &out, &errOut, nil); code != 2 {
 			t.Errorf("%v: exit code %d", args, code)

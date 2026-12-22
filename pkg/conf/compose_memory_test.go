@@ -26,7 +26,8 @@ import (
 // TestComposeMemory keeps every container of Pluma bounded (docs/ops/memory.md;
 // the incident of 2026-11-02, when dfs alone took 6.9 GB of a shared 8 GB
 // server): each service of each compose file has a memory limit, no swap
-// beyond it, and the slice of PLUMA_CGROUP_PARENT. A service an overlay only
+// beyond it, and the slice of PLUMA_CGROUP_PARENT or, for the music,
+// MUSIC_CGROUP_PARENT. A service an overlay only
 // amends (gnetway in docker-compose.web.yaml) keeps the base file's.
 func TestComposeMemory(t *testing.T) {
 	files, err := filepath.Glob(filepath.Join(repoRoot, "docker-compose*.yaml"))
@@ -63,8 +64,14 @@ func TestComposeMemory(t *testing.T) {
 			if s.MemswapLimit != s.MemLimit {
 				t.Errorf("%s: memswap_limit %q, want %q (no swap)", where, s.MemswapLimit, s.MemLimit)
 			}
-			if s.CgroupParent != "${PLUMA_CGROUP_PARENT:-}" {
-				t.Errorf("%s: cgroup_parent %q, want ${PLUMA_CGROUP_PARENT:-}", where, s.CgroupParent)
+			slice := "${PLUMA_CGROUP_PARENT:-}"
+			if filepath.Base(f) == "docker-compose.music.yaml" {
+				// The music is in a slice of its own, so that it never
+				// takes the memory of the messenger (ADR 0077 §2).
+				slice = "${MUSIC_CGROUP_PARENT:-}"
+			}
+			if s.CgroupParent != slice {
+				t.Errorf("%s: cgroup_parent %q, want %s", where, s.CgroupParent, slice)
 			}
 		}
 	}

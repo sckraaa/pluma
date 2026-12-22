@@ -28,7 +28,7 @@ import (
 // short at any byte, or is something else, is not.
 func TestInspect(t *testing.T) {
 	whole := enginetest.M4A(236, 4000, 1)
-	s, err := inspect(bytes.NewReader(whole), int64(len(whole)))
+	s, err := inspectAudio(bytes.NewReader(whole), int64(len(whole)))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -39,7 +39,7 @@ func TestInspect(t *testing.T) {
 	// boxes is only a shorter file, which its length tells (Files.write).
 	boundaries := 0
 	for n := range whole {
-		if _, err := inspect(bytes.NewReader(whole[:n]), int64(n)); err == nil {
+		if _, err := inspectAudio(bytes.NewReader(whole[:n]), int64(n)); err == nil {
 			boundaries++
 		} else if !errors.Is(err, errNotWhole) {
 			t.Fatalf("cut at %d: %v", n, err)
@@ -56,7 +56,7 @@ func TestInspect(t *testing.T) {
 		"no header": bytes.Replace(whole, []byte("moov"), []byte("free"), 1),
 		"not MP4":   whole[24:],
 	} {
-		if _, err := inspect(bytes.NewReader(b), int64(len(b))); !errors.Is(err, errNotWhole) {
+		if _, err := inspectAudio(bytes.NewReader(b), int64(len(b))); !errors.Is(err, errNotWhole) {
 			t.Errorf("%s: %v, want errNotWhole", name, err)
 		}
 	}

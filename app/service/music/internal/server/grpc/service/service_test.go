@@ -38,6 +38,7 @@ func TestNotServed(t *testing.T) {
 		"PlumaMusicGetAlbum":       true,
 		"PlumaMusicGetArtist":      true,
 		"PlumaMusicGetTrackFile":   true,
+		"PlumaMusicGetTrackClip":   true,
 		"PlumaMusicGetLibrary":     true,
 		"PlumaMusicGetLibraryIds":  true,
 		"PlumaMusicSaveToLibrary":  true,
@@ -65,7 +66,7 @@ func TestNotServed(t *testing.T) {
 			t.Errorf("%s: %v, want ERR_ENTERPRISE_IS_BLOCKED", m.Name, err)
 		}
 	}
-	if n != 3 {
-		t.Errorf("%d methods not served, want 3", n)
+	if n != 2 {
+		t.Errorf("%d methods not served, want 2", n)
 	}
 }

@@ -43,6 +43,9 @@ func (c *MusicCore) PlumaMusicGetTrackFile(in *mtproto.TLPlumaMusicGetTrackFile)
 		return nil, mtproto.ErrMusicTrackInvalid
 	}
 	track := list[0]
+	if c.svcCtx.Clips != nil && !track.HasClip {
+		c.svcCtx.Clips.Playing(track.ID)
+	}
 
 	// The cover is fetched beside the sound: it is the thumbnail of the
 	// document, without which Android looks for one at Apple
@@ -67,6 +70,13 @@ func (c *MusicCore) PlumaMusicGetTrackFile(in *mtproto.TLPlumaMusicGetTrackFile)
 	}
 	// It has a recording: the mark, if the track had one, is gone.
 	track.Unavailable = false
+	if c.svcCtx.Clips != nil && !track.HasClip {
+		// Found while the sound was fetched, for a track played for the
+		// first time.
+		if track.HasClip, err = c.svcCtx.Clips.Known(c.ctx, track.ID); err != nil {
+			return nil, c.fail("plumaMusic.getTrackFile", err)
+		}
+	}
 
 	cover := c.photo(track.Cover)
 	if cover.GetId() != 0 && file.CoverPhotoID != cover.GetId() {
@@ -113,7 +123,7 @@ func document(t *registry.Track, r *renditions.Rendition, cover *mtproto.Photo) 
 				Performer:      mtproto.MakeFlagsString(t.Performer),
 			}).To_DocumentAttribute(),
 			mtproto.MakeTLDocumentAttributeFilename(&mtproto.DocumentAttribute{
-				FileName: fileName(t),
+				FileName: fileName(t, musicfiles.Ext),
 			}).To_DocumentAttribute(),
 		},
 	}
@@ -127,7 +137,7 @@ func document(t *registry.Track, r *renditions.Rendition, cover *mtproto.Photo) 
 
 // fileName is the name a client saves the file under: "Performer - Title",
 // without the characters file systems refuse.
-func fileName(t *registry.Track) string {
+func fileName(t *registry.Track, ext string) string {
 	name := t.Title
 	if t.Performer != "" {
 		name = t.Performer + " - " + t.Title
@@ -142,5 +152,5 @@ func fileName(t *registry.Track) string {
 	if len(name) > maxName {
 		name = strings.ToValidUTF8(name[:maxName], "")
 	}
-	return name + musicfiles.Ext
+	return name + ext
 }

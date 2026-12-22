@@ -365,6 +365,9 @@ services:
       # The whole .env: after losing the server, Garage's restored metadata
       # needs the same S3 key and the services the same secrets.
       - ./.env:/data/secrets/env:ro
+      # The data of the music engine (docker-compose.music.yaml); an empty
+      # volume on a server without music.
+      - ${MUSIC_ENGINE_DATA:-music_engine_data}:/data/music-engine:ro
       - node_textfile:/textfile
     depends_on:
       - mysql
@@ -438,6 +441,8 @@ volumes:
   loki_data:
   alloy_data:
   node_textfile:
+  # Of docker-compose.music.yaml; the backups read it.
+  music_engine_data:
 
 secrets:
   # The ping URL of the dead man's switch (healthchecks.io), used by

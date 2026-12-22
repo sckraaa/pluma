@@ -1,0 +1,182 @@
+# promtool test rules of teamgramd/deploy/prometheus/server/rules/music.yml
+# (TestAlertRulesFire, host_integration_test.go). Time starts at 0.
+rule_files:
+  - music.yml
+evaluation_interval: 1m
+tests:
+  # Everything works: nothing fires.
+  - interval: 1m
+    input_series:
+      - {series: 'up{job="service.music", instance="172.20.255.11:20681"}', values: '1x180'}
+      - {series: 'music_backend_up{backend="engine"}', values: '1x180'}
+      - {series: 'music_canary_ok', values: '1x180'}
+      - {series: 'music_fetches_total{result="ok"}', values: '0+1x180'}
+      - {series: 'music_fetches_total{result="unavailable"}', values: '0 0 1x178'}
+      - {series: 'music_fetches_total{result="gone"}', values: '0+3x180'}
+      - {series: 'music_clip_fetches_total{result="ok"}', values: '0+1x180'}
+      - {series: 'pluma_music_volume_mounted', values: '1x180'}
+      - {series: 'pluma_music_volume_size_bytes', values: '40x180'}
+      - {series: 'pluma_music_volume_avail_bytes', values: '10x180'}
+      - {series: 'pluma_music_rules_up', values: '1x180'}
+      - {series: 'pluma_tunnel_capacity_bytes{interface="pluma"}', values: '7125000x180'}
+      - {series: 'pluma_tunnel_transmit_bytes_total{interface="pluma"}', values: '0+300000000x180'}
+      - {series: 'pluma_music_stats_timestamp_seconds', values: '0+60x180'}
+      - {series: 'music_chart_updated_timestamp_seconds{chart="cis"}', values: '0x180'}
+    promql_expr_test:
+      - expr: 'count(ALERTS)'
+        eval_time: 175m
+        exp_samples: []
+
+  # The service goes after 20 minutes; the engine and the source before it.
+  - interval: 1m
+    input_series:
+      - {series: 'up{job="service.music", instance="172.20.255.11:20681"}', values: '1x20 _x40'}
+      - {series: 'music_backend_up{backend="engine"}', values: '1 0x40'}
+      - {series: 'music_canary_ok', values: '1 1 0x40'}
+    alert_rule_test:
+      - {eval_time: 28m, alertname: MusicServiceGone, exp_alerts: []}
+      - eval_time: 37m
+        alertname: MusicServiceGone
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "The music service is gone: the section answers \"unavailable\""
+              description: "docker compose ps -a music; docker compose logs --tail=100 music. A services command without docker-compose.music.yaml removes nothing but leaves dfs without the audio files. docs/ops/music.md, «Тревоги»"
+      - {eval_time: 10m, alertname: MusicBackendDown, exp_alerts: []}
+      - eval_time: 12m
+        alertname: MusicBackendDown
+        exp_alerts:
+          - exp_labels: {severity: warning, backend: engine}
+            exp_annotations:
+              summary: "engine behind the music service does not answer"
+              description: "engine: no search, no new tracks, what is in the cache plays; clips: no new videos. docker compose ps music-engine music-ytdlp music-clips and their logs. docs/ops/music.md, «Тревоги»"
+      # Two attempts more after the first failure.
+      - {eval_time: 26m, alertname: MusicCanaryFailing, exp_alerts: []}
+      - eval_time: 28m
+        alertname: MusicCanaryFailing
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "No track comes from YouTube: new tracks do not play"
+              description: "Why: increase(music_canary_total[1h]) by result. limited: YouTube refuses the address, it passes by itself; no_source or cut: usually yt-dlp is behind YouTube, its version and the pinned images: docs/ops/music.md, «Обновление закреплённых версий»"
+
+  # A server without music, or one where it was turned off two days ago.
+  - interval: 30m
+    input_series:
+      - {series: 'up{job="service.music", instance="172.20.255.11:20681"}', values: '1x4 _x100'}
+      - {series: 'up{job="service.dfs"}', values: '1x100'}
+    alert_rule_test:
+      - {eval_time: 48h, alertname: MusicServiceGone, exp_alerts: []}
+
+  # The first refusal of the address makes the series: it counts.
+  - interval: 1m
+    input_series:
+      - {series: 'music_clip_lookups_total{result="limited"}', values: '_x20 1x60'}
+    alert_rule_test:
+      - {eval_time: 19m, alertname: MusicSourceLimited, exp_alerts: []}
+      - eval_time: 22m
+        alertname: MusicSourceLimited
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: &limited
+              summary: "YouTube limits the address of the server: tracks out of the cache wait or do not play"
+              description: "The helper and the service of the videos leave YouTube alone for 1 to 15 minutes by themselves. If it comes back for hours: fewer recordings at once (Engine.Streams of music.yaml), no videos (MUSIC_CLIPS_URL=off). docs/ops/music.md, «Адрес ограничен»"
+      - {eval_time: 40m, alertname: MusicSourceLimited, exp_alerts: []}
+  - interval: 1m
+    input_series:
+      - {series: 'music_engine_calls_total{method="stream", result="limited"}', values: '3x30 4x40'}
+      - {series: 'music_engine_calls_total{method="search3", result="unavailable"}', values: '0+5x70'}
+    alert_rule_test:
+      - {eval_time: 29m, alertname: MusicSourceLimited, exp_alerts: []}
+      - eval_time: 33m
+        alertname: MusicSourceLimited
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: *limited
+
+  # Most fetches fail; most videos fail.
+  - interval: 1m
+    input_series:
+      - {series: 'music_fetches_total{result="ok"}', values: '0+1x60'}
+      - {series: 'music_fetches_total{result="unavailable"}', values: '0+2x60'}
+      - {series: 'music_clip_fetches_total{result="error"}', values: '0+0.1x200'}
+      - {series: 'music_clip_fetches_total{result="ok"}', values: '1x200'}
+    alert_rule_test:
+      - eval_time: 40m
+        alertname: MusicFetchesFailing
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "More than half of the tracks do not come from the source"
+              description: "sum by (result) (increase(music_fetches_total[30m])); the log of music, lines renditions:. no_space: the volume. docs/ops/music.md, «Тревоги»"
+      - {eval_time: 20m, alertname: MusicClipsFailing, exp_alerts: []}
+      - eval_time: 120m
+        alertname: MusicClipsFailing
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "More than half of the music videos do not come from the source"
+              description: "docker compose logs --tail=50 music-clips says why, in the words of yt-dlp; usually its pinned version is behind YouTube. docs/ops/music.md, «Обновление закреплённых версий»"
+
+  - interval: 1m
+    input_series:
+      - {series: 'music_chart_updated_timestamp_seconds{chart="cis"}', values: '0x3010'}
+    alert_rule_test:
+      - {eval_time: 48h, alertname: MusicChartsStale, exp_alerts: []}
+      - eval_time: 50h
+        alertname: MusicChartsStale
+        exp_alerts:
+          - exp_labels: {severity: warning, chart: cis}
+            exp_annotations:
+              summary: "The music chart cis is 2d 2h 0m 0s old"
+              description: "The log of music, lines about charts; the engine. docs/ops/music.md, «Чарты, главная, радио, тексты»"
+
+  # The host: the volume fills, then is not mounted; the rules go; the line is
+  # full; and the timer stops at minute 200.
+  - interval: 1m
+    input_series:
+      - {series: 'pluma_music_volume_size_bytes', values: '40x200'}
+      - {series: 'pluma_music_volume_avail_bytes', values: '10x30 4x170'}
+      - {series: 'pluma_music_volume_mounted', values: '0x20'}
+      - {series: 'pluma_music_rules_up', values: '0x20'}
+      - {series: 'pluma_tunnel_capacity_bytes{interface="pluma"}', values: '7125000x60'}
+      - {series: 'pluma_tunnel_transmit_bytes_total{interface="pluma"}', values: '0+384750000x60'}
+      - {series: 'pluma_music_stats_timestamp_seconds', values: '0+60x200 12000x30'}
+    alert_rule_test:
+      - {eval_time: 140m, alertname: MusicVolumeFilling, exp_alerts: []}
+      - eval_time: 155m
+        alertname: MusicVolumeFilling
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "The music volume is 90% full"
+              description: "Which directory: pluma_music_volume_used_bytes. At 100 % the older tracks leave the cache for the new ones, and the engine may stop: its data are there too. docs/ops/music.md, «Том»"
+      - eval_time: 6m
+        alertname: MusicVolumeNotMounted
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "The music volume is not mounted: no track plays"
+              description: "pluma-music-host check; systemctl status 'srv-pluma\\x2dmusic.mount'. After mounting recreate the music containers and dfs. docs/ops/music.md, «Том»"
+      - eval_time: 11m
+        alertname: MusicRulesMissing
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "The music containers can reach the private networks of the house"
+              description: "systemctl restart pluma-music-rules; pluma-music-host check. docs/ops/music.md, «Сеть»"
+      - eval_time: 20m
+        alertname: TunnelSaturated
+        exp_alerts:
+          - exp_labels: {severity: warning, interface: pluma}
+            exp_annotations:
+              summary: "The tunnel pluma sends 90% of what the line can"
+              description: "What is downloaded: rate(pluma_cdn_redirects_total[10m]) by result (files served from home), the clips and tracks of music. docs/ops/music.md, «Канал»"
+      - {eval_time: 212m, alertname: MusicHostStatsStale, exp_alerts: []}
+      - eval_time: 217m
+        alertname: MusicHostStatsStale
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "The metrics of the music volume and the tunnel are 17m 0s old"
+              description: "systemctl status pluma-music-stat.timer pluma-music-stat.service. docs/ops/music.md, «Тревоги»"

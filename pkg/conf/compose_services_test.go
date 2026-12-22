@@ -463,6 +463,10 @@ var defaultVars = map[string]string{
 	// The monthly budget of delivery 202 (task 109), GB: a bound against a
 	// runaway, not the provider's (docs/ops/cdn.md).
 	"CDN_RU_MONTHLY_GB": "2000",
+	// The service of the music videos (task 155) and the song of the hourly
+	// canary of the source (task 133); "off" turns each off.
+	"MUSIC_CLIPS_URL": "http://music-clips:9381",
+	"MUSIC_CANARY":    "Queen Bohemian Rhapsody",
 }
 
 // passed tells whether val, the compose value of the variable name, gives it

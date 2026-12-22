@@ -22,6 +22,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/home"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/watch"
 	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/zrpc"
 )
@@ -44,6 +45,11 @@ type Config struct {
 	// Renditions is the cache of the audio files (task 135,
 	// migrate-20261222-music-135.sql).
 	Renditions renditions.Config
+	// Clips is the cache of the music videos beside them (task 155,
+	// migrate-20261222-music-155.sql).
+	Clips renditions.ClipsConfig
+	// Canary proves that the source still gives recordings (task 133).
+	Canary watch.Canary
 	// Charts is what the charts are made of (task 138,
 	// migrate-20261222-music-138.sql).
 	Charts home.Charts

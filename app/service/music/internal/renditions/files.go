@@ -14,8 +14,9 @@
 // limitations under the License.
 
 // Package renditions keeps the audio files of the tracks (task 135, ADR
-// 0077 §4): a bounded cache on disk of whole recordings, each an immutable
-// document of Pluma.
+// 0077 §4) and their music videos (task 155, §10): bounded caches on disk of
+// whole recordings, each an immutable document of Pluma. The two are one
+// mechanism (cache) over two sources, each with a limit of its own.
 //
 // A track without a file is fetched from the source through the engine,
 // once for however many requests ask for it, by a lease in MySQL also across
@@ -33,11 +34,13 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sync"
 	"time"
 
+	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/pkg/musicfiles"
@@ -51,6 +54,10 @@ const (
 	KindYT = "yt"
 	// CodecAAC is its codec.
 	CodecAAC = "aac"
+	// KindClip is the kind of the music videos: H.264 and AAC in one MP4.
+	KindClip = "clip"
+	// CodecH264 is the codec of their picture.
+	CodecH264 = "h264"
 
 	// Protected is how long a file handed out is kept while the disk
 	// limit allows, so that a track does not break off while it plays.
@@ -103,17 +110,59 @@ type Rendition struct {
 	Duration     int32
 	CoverPhotoID int64
 	CreatedAt    time.Time
+	// Width, Height and Preview, the protobuf of the mtproto.Photo whose
+	// sizes are the thumbnails, are of a music video; Preview is empty
+	// when it has none.
+	Width, Height int32
+	Preview       []byte
 
 	path     string
 	handedAt int64
 }
 
-// Files is the cache. It is safe for concurrent use.
-type Files struct {
+// kind tells the files of one cache from those of another.
+type kind struct {
+	name  string // music_renditions.kind, music_fetches.kind
+	codec string
+	dir   string // in the music directory
+	path  func(documentID int64) string
+	// documentOf reads the document of a file by its name.
+	documentOf func(name string) (int64, bool)
+	// storage is the type of the file in its access hash.
+	storage int32
+	metrics *cacheMetrics
+}
+
+// source is where the files of a cache come from.
+type source interface {
+	// gone reports whether the track is known to have no recording.
+	gone(ctx context.Context, trackID int64) (bool, error)
+	// open asks for the recording of the track; ErrGone when there is none,
+	// which it remembers. alive puts off the end of a source that stopped.
+	open(ctx context.Context, trackID int64, alive func()) (*incoming, error)
+	// inspect checks that a file is whole and what the clients play;
+	// errNotWhole for another.
+	inspect(r io.ReaderAt, size int64) (*media, error)
+	// mark remembers that the recording open gave cannot be used.
+	mark(ctx context.Context, trackID int64) error
+	// slot takes a turn at the source.
+	slot(ctx context.Context) (func(), error)
+}
+
+// incoming is a recording coming from a source.
+type incoming struct {
+	*engine.Stream
+	// prepare, when not nil, completes m with what the document of the
+	// recording needs beside the file, before it is registered.
+	prepare func(ctx context.Context, m *media)
+}
+
+// cache is a cache of files of one kind. It is safe for concurrent use.
+type cache struct {
 	cfg    Config
+	kind   kind
+	source source
 	db     *sql.DB
-	engine *engine.Client
-	reg    *registry.Registry
 	ids    IDs
 	now    func() time.Time
 	timing timing
@@ -126,11 +175,19 @@ type Files struct {
 	mu      sync.Mutex
 	stopped bool
 	flights map[int64]*flight
-	// lastOK is when the source was asked for the last recording it gave.
-	lastOK time.Time
 
 	space    sync.Mutex // held while room is made for a file
 	reserved int64      // the bytes of the files being written; guarded by space
+}
+
+// Files is the cache of the audio files, whose source is the engine.
+type Files struct {
+	*cache
+	engine *engine.Client
+	reg    *registry.Registry
+	// lastOK is when the source was asked for the last recording it gave;
+	// guarded by mu.
+	lastOK time.Time
 }
 
 // timing are the times of a fetch, shorter in the tests.
@@ -163,18 +220,34 @@ type flight struct {
 	err  error // once done is closed
 }
 
+// audio is the kind of Files.
+var audio = kind{
+	name: KindYT, codec: CodecAAC, dir: musicfiles.RenditionsDir,
+	path: musicfiles.Path, documentOf: musicfiles.DocumentOf,
+	storage: int32(mtproto.CRC32_storage_filePartial), metrics: audioMetrics,
+}
+
 // New returns the cache in c.Dir over db, filled through e with the tracks
 // of r.
 func New(c Config, db *sql.DB, e *engine.Client, r *registry.Registry, ids IDs) (*Files, error) {
+	f := &Files{engine: e, reg: r}
+	var err error
+	if f.cache, err = newCache(c, audio, f, db, ids); err != nil {
+		return nil, err
+	}
+	return f, nil
+}
+
+func newCache(c Config, k kind, src source, db *sql.DB, ids IDs) (*cache, error) {
 	if c.Dir == "" || c.MaxBytes <= 0 || c.MaxFileBytes <= 0 || c.MinFreeBytes < 0 || c.Wait <= 0 {
-		return nil, fmt.Errorf("renditions: dir %q, limits %d, %d, %d, wait %v", c.Dir, c.MaxBytes, c.MaxFileBytes, c.MinFreeBytes, c.Wait)
+		return nil, fmt.Errorf("renditions: %s: dir %q, limits %d, %d, %d, wait %v", k.name, c.Dir, c.MaxBytes, c.MaxFileBytes, c.MinFreeBytes, c.Wait)
 	}
 	ctx, cancel := context.WithCancel(context.Background())
-	f := &Files{
+	f := &cache{
 		cfg:     c,
+		kind:    k,
+		source:  src,
 		db:      db,
-		engine:  e,
-		reg:     r,
 		ids:     ids,
 		now:     time.Now,
 		timing:  defaultTiming,
@@ -190,18 +263,18 @@ func New(c Config, db *sql.DB, e *engine.Client, r *registry.Registry, ids IDs) 
 			return nil, fmt.Errorf("renditions: %w", err)
 		}
 	}
-	metricCacheLimit.Set(float64(c.MaxBytes))
+	k.metrics.limit.Set(float64(c.MaxBytes))
 	return f, nil
 }
 
-func (f *Files) root() string { return filepath.Join(f.cfg.Dir, musicfiles.RenditionsDir) }
+func (f *cache) root() string { return filepath.Join(f.cfg.Dir, f.kind.dir) }
 
-func (f *Files) tmp() string { return filepath.Join(f.cfg.Dir, "tmp") }
+func (f *cache) tmp() string { return filepath.Join(f.cfg.Dir, "tmp") }
 
-func (f *Files) millis() int64 { return f.now().UnixMilli() }
+func (f *cache) millis() int64 { return f.now().UnixMilli() }
 
 // Stop ends the fetches, letting go of their tracks, and waits for them.
-func (f *Files) Stop() {
+func (f *cache) Stop() {
 	f.mu.Lock()
 	f.stopped = true
 	f.mu.Unlock()
@@ -212,13 +285,13 @@ func (f *Files) Stop() {
 // Get returns the file of the track of trackID, which the registry has, and
 // counts it as handed out. Without one it is fetched: Get waits for it at
 // most Config.Wait and then returns ErrPreparing, and the fetch goes on.
-func (f *Files) Get(ctx context.Context, trackID int64) (*Rendition, error) {
+func (f *cache) Get(ctx context.Context, trackID int64) (*Rendition, error) {
 	r, result, err := f.get(ctx, trackID)
-	metricRequests.Inc(result)
+	f.kind.metrics.requests.Inc(result)
 	return r, err
 }
 
-func (f *Files) get(ctx context.Context, trackID int64) (*Rendition, string, error) {
+func (f *cache) get(ctx context.Context, trackID int64) (*Rendition, string, error) {
 	r, err := f.hand(ctx, trackID)
 	if err != nil {
 		return nil, "error", err
@@ -226,7 +299,7 @@ func (f *Files) get(ctx context.Context, trackID int64) (*Rendition, string, err
 	if r != nil {
 		return r, "cached", nil
 	}
-	gone, err := f.gone(ctx, trackID)
+	gone, err := f.source.gone(ctx, trackID)
 	if err != nil {
 		return nil, "error", err
 	}
@@ -271,7 +344,7 @@ func (f *Files) get(ctx context.Context, trackID int64) (*Rendition, string, err
 // out now, which an eviction respects. A file that is missing or damaged on
 // the disk leaves the cache here, so that the track is fetched anew instead
 // of the same broken document being handed out for ever.
-func (f *Files) hand(ctx context.Context, trackID int64) (*Rendition, error) {
+func (f *cache) hand(ctx context.Context, trackID int64) (*Rendition, error) {
 	r, err := f.ready(ctx, trackID)
 	if err != nil || r == nil {
 		return nil, err
@@ -301,12 +374,12 @@ func (f *Files) hand(ctx context.Context, trackID int64) (*Rendition, error) {
 	return r, nil
 }
 
-const renditionColumns = "document_id, access_hash, size, duration, cover_photo_id, created_at, path, handed_at FROM music_renditions"
+const renditionColumns = "document_id, access_hash, size, duration, cover_photo_id, created_at, path, handed_at, width, height, preview FROM music_renditions"
 
 func scanRendition(scan func(...any) error) (*Rendition, error) {
 	r := &Rendition{}
 	var created int64
-	if err := scan(&r.DocumentID, &r.AccessHash, &r.Size, &r.Duration, &r.CoverPhotoID, &created, &r.path, &r.handedAt); err != nil {
+	if err := scan(&r.DocumentID, &r.AccessHash, &r.Size, &r.Duration, &r.CoverPhotoID, &created, &r.path, &r.handedAt, &r.Width, &r.Height, &r.Preview); err != nil {
 		return nil, err
 	}
 	r.CreatedAt = time.UnixMilli(created)
@@ -314,8 +387,8 @@ func scanRendition(scan func(...any) error) (*Rendition, error) {
 }
 
 // ready returns the file of the track in the cache, nil without one.
-func (f *Files) ready(ctx context.Context, trackID int64) (*Rendition, error) {
-	r, err := scanRendition(f.db.QueryRowContext(ctx, "SELECT "+renditionColumns+" WHERE ready_track_id = ? AND kind = ?", trackID, KindYT).Scan)
+func (f *cache) ready(ctx context.Context, trackID int64) (*Rendition, error) {
+	r, err := scanRendition(f.db.QueryRowContext(ctx, "SELECT "+renditionColumns+" WHERE ready_track_id = ? AND kind = ?", trackID, f.kind.name).Scan)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -326,17 +399,18 @@ func (f *Files) ready(ctx context.Context, trackID int64) (*Rendition, error) {
 }
 
 // gone reports whether the track is marked as one the source has no
-// recording of and was looked for within Recheck.
+// recording of and was looked for within Recheck, or was removed for good
+// (pluma-admin music remove-track).
 func (f *Files) gone(ctx context.Context, trackID int64) (bool, error) {
-	var checked int64
-	err := f.db.QueryRowContext(ctx, "SELECT checked_at FROM music_unavailable_tracks WHERE track_id = ?", trackID).Scan(&checked)
+	var checked, removed int64
+	err := f.db.QueryRowContext(ctx, "SELECT checked_at, removed_at FROM music_unavailable_tracks WHERE track_id = ?", trackID).Scan(&checked, &removed)
 	if errors.Is(err, sql.ErrNoRows) {
 		return false, nil
 	}
 	if err != nil {
 		return false, fmt.Errorf("renditions: track %d: %w", trackID, err)
 	}
-	return f.now().Sub(time.UnixMilli(checked)) < Recheck, nil
+	return removed != 0 || f.now().Sub(time.UnixMilli(checked)) < Recheck, nil
 }
 
 // SetCover makes photoID the cover of a document that was stored before its
@@ -348,7 +422,7 @@ func (f *Files) SetCover(ctx context.Context, documentID, photoID int64) error {
 
 // fetching returns the fetch of the track of this process, starting one if
 // there is none; nil once the service stops.
-func (f *Files) fetching(trackID int64) *flight {
+func (f *cache) fetching(trackID int64) *flight {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if fl, ok := f.flights[trackID]; ok {
@@ -372,7 +446,7 @@ func (f *Files) fetching(trackID int64) *flight {
 }
 
 // exec runs a statement and reports whether it changed a row.
-func (f *Files) exec(ctx context.Context, query string, args ...any) (bool, error) {
+func (f *cache) exec(ctx context.Context, query string, args ...any) (bool, error) {
 	res, err := f.db.ExecContext(ctx, query, args...)
 	if err != nil {
 		return false, fmt.Errorf("renditions: %w", err)

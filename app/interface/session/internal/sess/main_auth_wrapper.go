@@ -888,7 +888,7 @@ func runsAside(req mtproto.TLObject) bool {
 	switch req.(type) {
 	case *mtproto.TLMessagesGetBotCallbackAnswer, *mtproto.TLMessagesGetInlineBotResults, *mtproto.TLUploadGetWebFile,
 		*mtproto.TLMessagesGetBotWidgetQueryAnswer,
-		*mtproto.TLPlumaMusicGetAlbum, *mtproto.TLPlumaMusicGetArtist, *mtproto.TLPlumaMusicGetTrackFile, *mtproto.TLPlumaMusicSearch,
+		*mtproto.TLPlumaMusicGetAlbum, *mtproto.TLPlumaMusicGetArtist, *mtproto.TLPlumaMusicGetTrackFile, *mtproto.TLPlumaMusicGetTrackClip, *mtproto.TLPlumaMusicSearch,
 		*mtproto.TLPlumaMusicGetRadio, *mtproto.TLPlumaMusicGetLyrics:
 		return true
 	}

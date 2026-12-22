@@ -217,6 +217,7 @@ func invokeTimeout(object mtproto.TLObject) time.Duration {
 	case *mtproto.TLPlumaMusicGetAlbum,
 		*mtproto.TLPlumaMusicGetArtist,
 		*mtproto.TLPlumaMusicGetTrackFile,
+		*mtproto.TLPlumaMusicGetTrackClip,
 		*mtproto.TLPlumaMusicSearch,
 		*mtproto.TLPlumaMusicGetRadio,
 		*mtproto.TLPlumaMusicGetLyrics:

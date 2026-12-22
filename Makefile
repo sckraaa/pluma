@@ -117,7 +117,7 @@ ACTIONLINT    := go run github.com/rhysd/actionlint/cmd/actionlint@$(ACTIONLINT_
 SHELLCHECK_PLATFORM := $(shell uname -s | tr A-Z a-z).$(shell uname -m | sed 's/^arm64$$/aarch64/')
 SHELLCHECK          := $(CURDIR)/.tools/shellcheck-$(SHELLCHECK_VERSION)/shellcheck
 # Our shell scripts (the upstream ones in teamgramd/bin are not checked).
-SHELL_SCRIPTS := teamgramd/deploy/turn/setup.sh .github/actions/ffmpeg/install.sh test/e2e/run.sh teamgramd/deploy/kafka/topics.sh teamgramd/deploy/backup/backup.sh teamgramd/deploy/iosinstall/put-secrets.sh teamgramd/deploy/releases/put-token.sh teamgramd/deploy/maps/make-region.sh teamgramd/deploy/maps/extract.sh teamgramd/deploy/maps/check.sh teamgramd/deploy/edge/tunnel.sh teamgramd/deploy/edge/tunnel_test.sh teamgramd/deploy/ru/deploy.sh teamgramd/deploy/ru/owner-nginx.sh teamgramd/deploy/ru/wgstat.sh
+SHELL_SCRIPTS := teamgramd/deploy/turn/setup.sh .github/actions/ffmpeg/install.sh test/e2e/run.sh teamgramd/deploy/kafka/topics.sh teamgramd/deploy/backup/backup.sh teamgramd/deploy/iosinstall/put-secrets.sh teamgramd/deploy/releases/put-token.sh teamgramd/deploy/maps/make-region.sh teamgramd/deploy/maps/extract.sh teamgramd/deploy/maps/check.sh teamgramd/deploy/edge/tunnel.sh teamgramd/deploy/edge/tunnel_test.sh teamgramd/deploy/ru/deploy.sh teamgramd/deploy/ru/owner-nginx.sh teamgramd/deploy/ru/wgstat.sh teamgramd/deploy/music/host.sh
 
 # The vendored proto module is a Go module of its own: `./...` at the root
 # does not reach it, so every check runs there as well.

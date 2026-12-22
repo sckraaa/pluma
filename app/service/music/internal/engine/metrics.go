@@ -23,7 +23,7 @@ var (
 	metricCalls = metric.NewCounterVec(&metric.CounterVecOpts{
 		Namespace: "music",
 		Name:      "engine_calls_total",
-		Help:      "Calls to the engine, by method and result: ok, not_found, busy, unavailable.",
+		Help:      "Calls to the engine, by method and result: ok, not_found, busy, limited (the source refuses this address for now; streams only), unavailable.",
 		Labels:    []string{"method", "result"},
 	})
 	metricSeconds = metric.NewHistogramVec(&metric.HistogramVecOpts{

@@ -1,0 +1,21 @@
+# The slice of the containers of the music section on the home server
+# (docs/ops/memory.md, docs/ops/music.md): MUSIC_CGROUP_PARENT=music.slice in
+# .env puts them in it. It is beside pluma.slice, not in it: whatever the
+# music does, it takes neither the memory nor the processor and the disk from
+# the messenger.
+#
+# MemoryMax = the limits of the four containers (docker-compose.music.yaml:
+# 256 + 768 + 384 + 1024 = 2432 MiB) and a little for what Docker adds. The
+# weights are half of the default 100: with the processor or the disk short,
+# the messenger goes first.
+#
+# Installed by teamgramd/deploy/music/host.sh install.
+[Unit]
+Description=Containers of the music section of Pluma
+
+[Slice]
+MemoryAccounting=yes
+MemoryMax=2560M
+MemorySwapMax=0
+CPUWeight=50
+IOWeight=50
