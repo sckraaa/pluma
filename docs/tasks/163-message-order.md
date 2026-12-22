@@ -18,7 +18,7 @@
 | Клиент | Что делает | Где |
 |---|---|---|
 | Android | 500 и 400 `MSG_WAIT_FAILED`, 400 `MSG_WAIT_TIMEOUT`: повтор уже без обёртки | `ConnectionsManager.cpp:1243-1249`, `1305-1313`, `3103` |
-| iOS | только 500 `MSG_WAIT_FAILED` и 400 `MSG_WAIT_TIMEOUT`: ждёт предыдущий и повторяет; 400 `MSG_WAIT_FAILED` теряет сообщение | `MTRequestMessageService.m:931-961` |
+| iOS | 400 `MSG_WAIT_TIMEOUT`: ждёт предыдущий и повторяет; 500 — общая ветка всех 500, повтор через 2 с; 400 `MSG_WAIT_FAILED` теряет сообщение | `MTRequestMessageService.m:931-961` |
 | Desktop | оба по тексту, с любым кодом | `mtp_instance.cpp:1630-1668` |
 | Web K | оба по тексту, с любым кодом | `apiManager.ts:1014-1023` |
 

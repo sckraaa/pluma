@@ -92,7 +92,7 @@ func TestForward(t *testing.T) {
 	} {
 		m := source()
 		Forward(m, c.ts)
-		if m.GetStartTs().GetValue() != c.want {
+		if m.GetStartTs().GetValue() != c.want || (m.GetStartTs() == nil) != (c.want == 0) {
 			t.Errorf("%s: start_ts %v, want %d", name, m.GetStartTs(), c.want)
 		}
 	}

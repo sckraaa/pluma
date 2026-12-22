@@ -82,13 +82,17 @@ func Playlist(playlist *mtproto.PlumaMusicPlaylist) *mtproto.MessageMedia {
 // Forward sets on media, the media of a message that is forwarded, the
 // second messages.forwardMessages came with (video_timestamp, as for a
 // video: pkg/videotimestamp). A forward without one, or with one the track
-// does not have, keeps the second of the source.
+// does not have, keeps the second of the source; zero, the beginning, is a
+// track without one.
 func Forward(media *mtproto.MessageMedia, ts *wrapperspb.Int32Value) {
 	if media.GetPredicateName() != mtproto.Predicate_messageMediaPlumaTrack {
 		return
 	}
 	if v := startOf(ts, media.GetTrack().GetDuration()); v != nil {
 		media.StartTs = v
+		if v.GetValue() == 0 {
+			media.StartTs = nil
+		}
 	}
 }
 
