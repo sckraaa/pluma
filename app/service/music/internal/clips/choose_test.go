@@ -15,7 +15,11 @@
 
 package clips
 
-import "testing"
+import (
+	"strings"
+	"testing"
+	"unicode/utf8"
+)
 
 // TestChoose: the rows are the answers of YouTube Music of 2026-12-22.
 func TestChoose(t *testing.T) {
@@ -71,5 +75,10 @@ func TestChoose(t *testing.T) {
 	}
 	if q := Query(Song{"I Got Love (feat. X)", "Miyagi", 1}); q != "Miyagi I Got Love" {
 		t.Errorf("the query %q", q)
+	}
+	// A credit of dozens of names: the service takes 1000 bytes.
+	q := Query(Song{strings.Repeat("Ж", 512), strings.Repeat("Имя Артиста, ", 40), 1})
+	if len(q) > 1000 || !utf8.ValidString(q) || !strings.HasPrefix(q, "Имя Артиста, Имя") || strings.Contains(q, ", Ж") {
+		t.Errorf("the query of a long credit is %d bytes: %q", len(q), q)
 	}
 }

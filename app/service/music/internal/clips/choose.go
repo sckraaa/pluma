@@ -18,6 +18,7 @@ package clips
 import (
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/identity"
 	"github.com/teamgram/teamgram-server/pkg/musicquery"
@@ -29,10 +30,30 @@ type Song struct {
 	Seconds          int32
 }
 
+// maxPart bounds the performer and the title in a query, in bytes: the
+// service of the videos takes 1000 for both, and a credit may name dozens of
+// artists.
+const maxPart = 400
+
 // Query is what YouTube Music is asked for the videos of s.
 func Query(s Song) string {
 	core, _ := identity.SplitTitle(s.Title)
-	return s.Performer + " " + core
+	return bounded(s.Performer) + " " + bounded(core)
+}
+
+// bounded cuts s to maxPart bytes, at the end of a word when it has one.
+func bounded(s string) string {
+	if len(s) <= maxPart {
+		return s
+	}
+	n := maxPart
+	for !utf8.RuneStart(s[n]) {
+		n--
+	}
+	if i := strings.LastIndexByte(s[:n], ' '); i > 0 {
+		n = i
+	}
+	return strings.TrimRight(s[:n], " ,;&")
 }
 
 // Choose returns the first of videos that is the official video of s, nil
