@@ -61,10 +61,13 @@ after=$(df -B1 --output=avail /var/lib | tail -n 1)
 # The metrics of a full volume.
 bash $host rules up
 bash $host stat /metrics/m.prom
-for want in 'pluma_music_volume_mounted 1' 'pluma_music_volume_avail_bytes 0' 'pluma_music_rules_up 1' \
+for want in 'pluma_music_volume_mounted 1' 'pluma_music_rules_up 1' \
 	'pluma_tunnel_transmit_bytes_total{interface="pluma"} 1000' 'pluma_tunnel_capacity_bytes{interface="pluma"} 7125000'; do
 	grep -qxF "$want" /metrics/m.prom || fail "no $want in $(cat /metrics/m.prom)"
 done
+# Some kernels leave a few blocks that a writer can no longer have.
+avail=$(sed -n 's/^pluma_music_volume_avail_bytes //p' /metrics/m.prom)
+[ -n "$avail" ] && [ "$avail" -lt $((1 << 20)) ] || fail "a full volume has '$avail' bytes free"
 grep -q '^pluma_music_volume_used_bytes{dir="files"} [1-9]' /metrics/m.prom || fail "the directories are not counted"
 [ "$(ls /metrics)" = m.prom ] || fail "left in the directory of the metrics: $(ls /metrics)"
 
