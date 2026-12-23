@@ -166,7 +166,7 @@ func (s *Searcher) start(ctx context.Context, key, query string) <-chan singlefl
 func (s *Searcher) ask(ctx context.Context, query string, engineErr error) (*Answer, error) {
 	src := newSource(s, 0, known)
 	src.engineErr = engineErr
-	line, remixes := none(), none()
+	line, remixes := none[sung](), none[Row]()
 	if engineErr == nil {
 		line, remixes = s.lookOutside(ctx, query)
 		// The second spelling is asked for beside the first: most queries
@@ -191,8 +191,16 @@ func (s *Searcher) ask(ctx context.Context, query string, engineErr error) (*Ans
 		case <-time.After(remixWait(query)):
 			at = 0 // the next one asks again and finds them
 		}
-		if !ranked.Confident {
-			found.line = <-line
+		switch {
+		case !ranked.Confident:
+			found.line = tracks(<-line, false)
+		case titled(query, ranked):
+			select {
+			case songs := <-line:
+				found.line = tracks(songs, true)
+			case <-time.After(titledWait):
+				at = 0
+			}
 		}
 		out.join(query, found)
 		out.At = at

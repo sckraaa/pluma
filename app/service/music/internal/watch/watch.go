@@ -69,6 +69,12 @@ var (
 		Help:      "Whether the last run of the canary got a whole recording.",
 		Labels:    []string{},
 	})
+	metricKbps = metric.NewGaugeVec(&metric.GaugeVecOpts{
+		Namespace: "music",
+		Name:      "canary_kbps",
+		Help:      "The bit rate of the recording the canary got last: about 256 with an account of the source, about 128 without one.",
+		Labels:    []string{},
+	})
 )
 
 // Canary is Canary of music.yaml.
@@ -192,6 +198,9 @@ func (w *Watch) take(ctx context.Context) error {
 	n, err := io.Copy(io.Discard, s.Body)
 	if err != nil || n == 0 || (s.Size > 0 && n != s.Size) {
 		return fmt.Errorf("%w: %d bytes of %d: %v", errCut, n, s.Size, err)
+	}
+	if seconds := found.Songs[0].Duration; seconds > 0 {
+		metricKbps.Set(float64(n) * 8 / 1000 / float64(seconds))
 	}
 	return nil
 }

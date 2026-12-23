@@ -50,13 +50,15 @@ setpriv --reuid 65532 --regid 65532 --clear-groups sh -c 'echo clip >/srv/pluma-
 echo secret >/srv/pluma-music/engine/accounts.db
 if setpriv --reuid 65532 --regid 65532 --clear-groups cat /srv/pluma-music/engine/accounts.db 2>/dev/null; then fail "the engine's data are open"; fi
 
-# It stops at its size, and the disk of the host does not grow.
-before=$(df -B1 --output=avail /var/lib | tail -n 1)
+# It stops at its size, and the disk of the host does not grow. What the host holds of the volume is asked, not
+# how much of the disk is free: others write to the disk of a build machine at the same time.
+held() { du -xsB1 /var/lib/pluma-music /srv | awk '{ sum += $1 } END { print sum }'; }
+before=$(held)
 if dd if=/dev/zero of=/srv/pluma-music/files/big bs=1M count=2048 2>/tmp/dd; then fail "2 GiB on a volume of one"; fi
 grep -q 'No space left' /tmp/dd || fail "dd: $(cat /tmp/dd)"
 sync
-after=$(df -B1 --output=avail /var/lib | tail -n 1)
-[ $((before - after)) -lt $((64 << 20)) ] || fail "the disk of the host lost $((before - after)) bytes"
+after=$(held)
+[ $((after - before)) -lt $((64 << 20)) ] || fail "the disk of the host lost $((after - before)) bytes"
 
 # The metrics of a full volume.
 bash $host rules up

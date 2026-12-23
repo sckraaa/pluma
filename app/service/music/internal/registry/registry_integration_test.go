@@ -459,6 +459,34 @@ func TestCoverWait(t *testing.T) {
 	}
 }
 
+// TestCoverAfterFault: an engine that fails once does not leave an album
+// without its cover until the list is shown again.
+func TestCoverAfterFault(t *testing.T) {
+	f := setup(t, nil)
+	ctx := context.Background()
+	f.engine.Covers["al1"] = jpegOf(t, 64)
+	ids, err := f.r.RegisterSongs(ctx, []engine.Song{song("s1", "Кино", "Группа крови", 236, "Последний герой", "al1")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.engine.Lock()
+	f.engine.Faults["getCoverArt"] = enginetest.FaultHTTP
+	f.engine.Unlock()
+	go func() {
+		for f.engine.CallsOf("getCoverArt") == 0 {
+			time.Sleep(5 * time.Millisecond)
+		}
+		f.engine.Lock()
+		f.engine.Faults["getCoverArt"] = enginetest.FaultNone
+		f.engine.Unlock()
+	}()
+	list, _ := f.r.Tracks(ctx, ids)
+	f.r.EnsureCovers(ctx, []*Cover{list[0].Cover}, 10*time.Second)
+	if string(list[0].Cover.Photo) != "photo 1" {
+		t.Errorf("the cover after a fault: %q", list[0].Cover.Photo)
+	}
+}
+
 // TestCoversOfLongList: every cover of an answer is fetched, however many;
 // one the busy engine was not asked for keeps its state and waits.
 func TestCoversOfLongList(t *testing.T) {

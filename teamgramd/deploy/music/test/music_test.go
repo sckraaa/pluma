@@ -212,6 +212,9 @@ func TestSameNames(t *testing.T) {
 	source := regexp.MustCompile(`^\$\{(MUSIC_[A-Z_]+):-[a-z_]+\}:/`)
 	for name, s := range c.Services {
 		for _, v := range s.Volumes {
+			if strings.HasSuffix(v, ":/etc/yt-dlp:ro") {
+				continue // TestAccount
+			}
 			m := source.FindStringSubmatch(v)
 			if m == nil {
 				t.Errorf("%s: the volume %q cannot be put on the volume of the music", name, v)
@@ -398,6 +401,9 @@ func TestCompose(t *testing.T) {
 		if strings.HasPrefix(name, "music") {
 			slice = "music.slice"
 			for _, v := range s.Volumes {
+				if v.ReadOnly {
+					continue
+				}
 				if v.Type != "bind" || !strings.HasPrefix(v.Source, "/srv/pluma-music/") {
 					t.Errorf("%s writes %s off the volume, to %s", name, v.Target, v.Source)
 				}

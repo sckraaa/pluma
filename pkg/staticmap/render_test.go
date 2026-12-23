@@ -120,7 +120,8 @@ func TestHTTPRendererFailures(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			srv := httptest.NewServer(tt.handler)
 			defer srv.Close()
-			_, err := NewHTTPRenderer(srv.URL, time.Second).Render(context.Background(), "ru", moscow)
+			// The timeout has a test of its own: a busy machine must not end this one with it.
+			_, err := NewHTTPRenderer(srv.URL, time.Minute).Render(context.Background(), "ru", moscow)
 			if !errors.Is(err, tt.want) {
 				t.Fatalf("error = %v, want %v", err, tt.want)
 			}

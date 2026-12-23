@@ -26,6 +26,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"golang.org/x/time/rate"
 )
 
 // What the engine of the section does not tell (task 158): the words of a
@@ -42,7 +44,17 @@ const (
 	maxRows = 20
 	// maxWords bounds the versions of the words of a song.
 	maxWords = 10
+	// The catalog of tracks takes 50 calls in 5 seconds from an address and
+	// answers those over them with an error (quotaCode): songsBurst and
+	// songsRate keep under that, quotaTries is how many times a refused
+	// call is made in all, quotaPause how long it waits before.
+	songsBurst = 10
+	songsRate  = 8
+	quotaCode  = 4
+	quotaTries = 3
 )
+
+const quotaPause = 2 * time.Second
 
 // Line is a line of the words of a song; MS is when it is sung, -1 when that
 // is not known.
@@ -83,6 +95,10 @@ type catalogs struct {
 	songs string // the catalog of tracks and artists
 	words string // the words people wrote down
 	web   string // the search of YouTube
+	// pace is that of the calls to songs, pause that before one is made
+	// again.
+	pace  *rate.Limiter
+	pause time.Duration
 }
 
 func newCatalogs() *catalogs {
@@ -91,6 +107,8 @@ func newCatalogs() *catalogs {
 		songs: "https://api.deezer.com",
 		words: "https://lrclib.net",
 		web:   "https://www.youtube.com",
+		pace:  rate.NewLimiter(songsRate, songsBurst),
+		pause: quotaPause,
 	}
 }
 
@@ -214,23 +232,56 @@ func (c *catalogs) get(ctx context.Context, address string, v any) error {
 	return c.read(ctx, req, v)
 }
 
+// song asks the catalog of tracks into v, in its turn, and again when the
+// catalog says that it was asked too often.
+func (c *catalogs) song(ctx context.Context, path string, v interface{ failure() *failure }) error {
+	for try := 1; ; try++ {
+		if err := c.pace.Wait(ctx); err != nil {
+			return err
+		}
+		if err := c.get(ctx, c.songs+path, v); err != nil {
+			return err
+		}
+		f := v.failure()
+		if f == nil {
+			return nil
+		}
+		if f.Code != quotaCode || try == quotaTries {
+			return f.err()
+		}
+		*f = failure{}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(c.pause):
+		}
+	}
+}
+
 // catalogError is how the catalog of tracks tells of a failure, under HTTP
 // 200.
 type catalogError struct {
-	Error *struct {
-		Code int    `json:"code"`
-		Type string `json:"type"`
-	} `json:"error"`
+	Error failure `json:"error"`
 }
 
-func (e catalogError) err() error {
-	switch {
-	case e.Error == nil:
+type failure struct {
+	Code int    `json:"code"`
+	Type string `json:"type"`
+}
+
+// failure is what went wrong, nil when nothing did.
+func (e *catalogError) failure() *failure {
+	if e.Error.Code == 0 && e.Error.Type == "" {
 		return nil
-	case e.Error.Code == 800: // DataException, "no data"
+	}
+	return &e.Error
+}
+
+func (f *failure) err() error {
+	if f.Code == 800 { // DataException, "no data"
 		return errGone
 	}
-	return fmt.Errorf("the catalog: error %d %s", e.Error.Code, e.Error.Type)
+	return fmt.Errorf("the catalog: error %d %s", f.Code, f.Type)
 }
 
 type catalogArtist struct {
@@ -254,14 +305,14 @@ func (c *catalogs) artists(ctx context.Context, q string) ([]Artist, error) {
 		catalogError
 		Data []catalogArtist `json:"data"`
 	}
-	if err := c.get(ctx, c.songs+"/search/artist?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
+	if err := c.song(ctx, "/search/artist?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
 		return nil, err
 	}
 	list := []Artist{}
 	for _, a := range out.Data {
 		list = append(list, Artist{ID: a.ID, Name: a.Name, Fans: a.Fans, Picture: a.own() != ""})
 	}
-	return list, out.err()
+	return list, nil
 }
 
 func (c *catalogs) tracks(ctx context.Context, q string) ([]Track, error) {
@@ -274,14 +325,14 @@ func (c *catalogs) tracks(ctx context.Context, q string) ([]Track, error) {
 			Artist   catalogArtist `json:"artist"`
 		} `json:"data"`
 	}
-	if err := c.get(ctx, c.songs+"/search?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
+	if err := c.song(ctx, "/search?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
 		return nil, err
 	}
 	list := []Track{}
 	for _, t := range out.Data {
 		list = append(list, Track{ID: t.ID, Title: t.Title, Artist: t.Artist.Name, ArtistID: t.Artist.ID, Seconds: t.Duration})
 	}
-	return list, out.err()
+	return list, nil
 }
 
 // performers returns everybody a track is by, the main artist first.
@@ -292,14 +343,14 @@ func (c *catalogs) performers(ctx context.Context, id int64) ([]string, error) {
 			Name string `json:"name"`
 		} `json:"contributors"`
 	}
-	if err := c.get(ctx, c.songs+"/track/"+strconv.FormatInt(id, 10), &out); err != nil {
+	if err := c.song(ctx, "/track/"+strconv.FormatInt(id, 10), &out); err != nil {
 		return nil, err
 	}
 	names := []string{}
 	for _, a := range out.Contributors {
 		names = append(names, a.Name)
 	}
-	return names, out.err()
+	return names, nil
 }
 
 // picture returns the artist's own picture, errGone without one.
@@ -308,10 +359,7 @@ func (c *catalogs) picture(ctx context.Context, id int64) ([]byte, error) {
 		catalogError
 		catalogArtist
 	}
-	if err := c.get(ctx, c.songs+"/artist/"+strconv.FormatInt(id, 10), &a); err != nil {
-		return nil, err
-	}
-	if err := a.err(); err != nil {
+	if err := c.song(ctx, "/artist/"+strconv.FormatInt(id, 10), &a); err != nil {
 		return nil, err
 	}
 	return c.fetch(ctx, a.own())
@@ -325,10 +373,7 @@ func (c *catalogs) cover(ctx context.Context, id int64) ([]byte, error) {
 			Cover string `json:"cover_xl"`
 		} `json:"album"`
 	}
-	if err := c.get(ctx, c.songs+"/track/"+strconv.FormatInt(id, 10), &t); err != nil {
-		return nil, err
-	}
-	if err := t.err(); err != nil {
+	if err := c.song(ctx, "/track/"+strconv.FormatInt(id, 10), &t); err != nil {
 		return nil, err
 	}
 	if strings.Contains(t.Album.Cover, "/cover//") { // the grey one, as of artists
