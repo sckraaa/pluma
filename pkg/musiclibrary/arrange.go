@@ -36,8 +36,9 @@ type movedTrack struct {
 //
 // A list moved again finds most of its tracks there, in its own order; what
 // was missing then goes between the same neighbours as in the list, and what
-// the list got since goes to the end. A list moved for the first time stays
-// together where it was added, however many of its tracks were there.
+// the list got since goes to the end. A list moved for the first time among
+// other tracks stays together where it was added, however many of its tracks
+// were there.
 func arrange(now []int64, list []movedTrack) []int64 {
 	place := make(map[int64]int, len(now))
 	for i, id := range now {
@@ -64,7 +65,15 @@ func arrange(now []int64, list []movedTrack) []int64 {
 		}
 	}
 	inOrder := rising(old)
-	if 2*len(inOrder) < len(ours) {
+	others := 0 // the tracks that were there before
+	for _, id := range now {
+		if !added[id] {
+			others++
+		}
+	}
+	// Its own order is there when most of the list is, or when most of what
+	// is there is of the list: a playlist that got less than half of it.
+	if 2*len(inOrder) < len(ours) && 2*len(inOrder) <= others {
 		return refill(now, ours, added)
 	}
 	anchors := make(map[int64]bool, len(inOrder))
