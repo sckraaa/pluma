@@ -3704,4 +3704,9 @@ const (
 	CRC32_plumaMusic_getTransfers                                     TLConstructor = 2135576402  // 0x7f4a4f52
 	CRC32_plumaMusic_getTransferMissing                               TLConstructor = 1786071087  // 0x6a75482f
 	CRC32_plumaMusic_deleteTransfer                                   TLConstructor = 1102387391  // 0x41b518bf
+	CRC32_plumaMusicSignIn                                            TLConstructor = -790402516  // 0xd0e36a2c
+	CRC32_plumaMusic_getSignInServices                                TLConstructor = 569107592   // 0x21ebe488
+	CRC32_plumaMusic_startSignIn                                      TLConstructor = -1967832891 // 0x8ab540c5
+	CRC32_plumaMusic_finishSignIn                                     TLConstructor = -538918536  // 0xdfe0c178
+	CRC32_plumaMusic_getSignIn                                        TLConstructor = 1263061027  // 0x4b48c823
 )

@@ -35,7 +35,7 @@ func TestMusicTransfer(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
 	cfg := config(t, "e2e Music")
-	cfg.Params = musicParamsOf(3)
+	cfg.Params = musicParamsOf(4)
 	alice := loginWith(ctx, t, testPhones(t, 1)[0], "Alice", cfg)
 	transfers := func(raw []byte, err error) []*mtproto.PlumaMusicTransfer {
 		t.Helper()
@@ -60,6 +60,19 @@ func TestMusicTransfer(t *testing.T) {
 	}
 	if _, err := start("\x00\x01\x02", "noise.bin"); !mtclient.IsRPCError(err, "MUSIC_FILE_INVALID") {
 		t.Errorf("a file without a list: %v", err)
+	}
+	// The stand has no application in another service: none is offered, and
+	// a client that asks all the same gets an error it reads.
+	if raw, err := alice.c.InvokeRaw(ctx, &mtproto.TLPlumaMusicGetSignInServices{Constructor: alice.c.Constructor(mtproto.Predicate_plumaMusic_getSignInServices)}); err != nil {
+		t.Errorf("the services to sign in to: %v", err)
+	} else if list := stringVector(t, raw); len(list) != 0 {
+		t.Errorf("the services to sign in to: %v", list)
+	}
+	if _, err := alice.c.Invoke(ctx, &mtproto.TLPlumaMusicStartSignIn{Constructor: alice.c.Constructor(mtproto.Predicate_plumaMusic_startSignIn), Service: "youtube"}); !mtclient.IsRPCError(err, "MUSIC_SIGN_IN_INVALID") {
+		t.Errorf("a sign-in to no service: %v", err)
+	}
+	if _, err := alice.c.Invoke(ctx, &mtproto.TLPlumaMusicFinishSignIn{Constructor: alice.c.Constructor(mtproto.Predicate_plumaMusic_finishSignIn), Id: "x", Ticket: "x"}); !mtclient.IsRPCError(err, "MUSIC_SIGN_IN_INVALID") {
+		t.Errorf("the end of no sign-in: %v", err)
 	}
 	list := transfers(start("Track name,Artist name,Album,Playlist name,Type,ISRC\nOne,Band,,Road,Playlist,\nTwo,Band,,Road,Playlist,\nThree,Band,,,Favorite,\n", "My music.csv"))
 	if len(list) != 2 {

@@ -51,6 +51,10 @@ var served = map[string]bool{
 	"PlumaMusicGetTransfers":       true,
 	"PlumaMusicGetTransferMissing": true,
 	"PlumaMusicDeleteTransfer":     true,
+	"PlumaMusicGetSignIn":          true,
+	"PlumaMusicFinishSignIn":       true,
+	"PlumaMusicStartSignIn":        true,
+	"PlumaMusicGetSignInServices":  true,
 	"PlumaMusicGetSuggestions":     true,
 	"PlumaMusicGetHome":            true,
 	"PlumaMusicGetChart":           true,
@@ -93,8 +97,8 @@ func TestNotServed(t *testing.T) {
 			t.Errorf("%s: %v, want ERR_ENTERPRISE_IS_BLOCKED", m.Name, err)
 		}
 	}
-	if n := iface.NumMethod(); n != 30 {
-		t.Errorf("%d methods in RPCPlumaMusic, want 30", n)
+	if n := iface.NumMethod(); n != 34 {
+		t.Errorf("%d methods in RPCPlumaMusic, want 34", n)
 	}
 }
 

@@ -167394,6 +167394,143 @@ func (x *TLPlumaMusicTransfer) GetData2() *PlumaMusicTransfer {
 	return nil
 }
 
+type PlumaMusicSignIn struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	PredicateName string                  `protobuf:"bytes,1,opt,name=predicate_name,json=predicateName,proto3" json:"predicate_name,omitempty"`
+	Constructor   TLConstructor           `protobuf:"varint,2,opt,name=constructor,proto3,enum=mtproto.TLConstructor" json:"constructor,omitempty"`
+	Reading       bool                    `protobuf:"varint,3,opt,name=reading,proto3" json:"reading,omitempty"`
+	Done          bool                    `protobuf:"varint,4,opt,name=done,proto3" json:"done,omitempty"`
+	Error         *wrapperspb.StringValue `protobuf:"bytes,5,opt,name=error,proto3" json:"error,omitempty"`
+	Id            string                  `protobuf:"bytes,6,opt,name=id,proto3" json:"id,omitempty"`
+	Service       string                  `protobuf:"bytes,7,opt,name=service,proto3" json:"service,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlumaMusicSignIn) Reset() {
+	*x = PlumaMusicSignIn{}
+	mi := &file_schema_tl_sync_proto_msgTypes[2665]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlumaMusicSignIn) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlumaMusicSignIn) ProtoMessage() {}
+
+func (x *PlumaMusicSignIn) ProtoReflect() protoreflect.Message {
+	mi := &file_schema_tl_sync_proto_msgTypes[2665]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlumaMusicSignIn.ProtoReflect.Descriptor instead.
+func (*PlumaMusicSignIn) Descriptor() ([]byte, []int) {
+	return file_schema_tl_sync_proto_rawDescGZIP(), []int{2665}
+}
+
+func (x *PlumaMusicSignIn) GetPredicateName() string {
+	if x != nil {
+		return x.PredicateName
+	}
+	return ""
+}
+
+func (x *PlumaMusicSignIn) GetConstructor() TLConstructor {
+	if x != nil {
+		return x.Constructor
+	}
+	return TLConstructor_CRC32_UNKNOWN
+}
+
+func (x *PlumaMusicSignIn) GetReading() bool {
+	if x != nil {
+		return x.Reading
+	}
+	return false
+}
+
+func (x *PlumaMusicSignIn) GetDone() bool {
+	if x != nil {
+		return x.Done
+	}
+	return false
+}
+
+func (x *PlumaMusicSignIn) GetError() *wrapperspb.StringValue {
+	if x != nil {
+		return x.Error
+	}
+	return nil
+}
+
+func (x *PlumaMusicSignIn) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PlumaMusicSignIn) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+// plumaMusicSignIn
+type TLPlumaMusicSignIn struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data2         *PlumaMusicSignIn      `protobuf:"bytes,1,opt,name=data2,proto3" json:"data2,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TLPlumaMusicSignIn) Reset() {
+	*x = TLPlumaMusicSignIn{}
+	mi := &file_schema_tl_sync_proto_msgTypes[2666]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TLPlumaMusicSignIn) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TLPlumaMusicSignIn) ProtoMessage() {}
+
+func (x *TLPlumaMusicSignIn) ProtoReflect() protoreflect.Message {
+	mi := &file_schema_tl_sync_proto_msgTypes[2666]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TLPlumaMusicSignIn.ProtoReflect.Descriptor instead.
+func (*TLPlumaMusicSignIn) Descriptor() ([]byte, []int) {
+	return file_schema_tl_sync_proto_rawDescGZIP(), []int{2666}
+}
+
+func (x *TLPlumaMusicSignIn) GetData2() *PlumaMusicSignIn {
+	if x != nil {
+		return x.Data2
+	}
+	return nil
+}
+
 var File_schema_tl_sync_proto protoreflect.FileDescriptor
 
 var file_schema_tl_sync_proto_rawDesc = string([]byte{
@@ -195177,10 +195314,30 @@ var file_schema_tl_sync_proto_rawDesc = string([]byte{
 	0x6e, 0x73, 0x66, 0x65, 0x72, 0x12, 0x31, 0x0a, 0x05, 0x64, 0x61, 0x74, 0x61, 0x32, 0x18, 0x01,
 	0x20, 0x01, 0x28, 0x0b, 0x32, 0x1b, 0x2e, 0x6d, 0x74, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2e, 0x50,
 	0x6c, 0x75, 0x6d, 0x61, 0x4d, 0x75, 0x73, 0x69, 0x63, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x66, 0x65,
-	0x72, 0x52, 0x05, 0x64, 0x61, 0x74, 0x61, 0x32, 0x42, 0x23, 0x5a, 0x21, 0x67, 0x69, 0x74, 0x68,
-	0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x65, 0x61, 0x6d, 0x67, 0x72, 0x61, 0x6d, 0x2f,
-	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x6d, 0x74, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x06, 0x70,
-	0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x72, 0x52, 0x05, 0x64, 0x61, 0x74, 0x61, 0x32, 0x22, 0xff, 0x01, 0x0a, 0x10, 0x50, 0x6c, 0x75,
+	0x6d, 0x61, 0x4d, 0x75, 0x73, 0x69, 0x63, 0x53, 0x69, 0x67, 0x6e, 0x49, 0x6e, 0x12, 0x25, 0x0a,
+	0x0e, 0x70, 0x72, 0x65, 0x64, 0x69, 0x63, 0x61, 0x74, 0x65, 0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0d, 0x70, 0x72, 0x65, 0x64, 0x69, 0x63, 0x61, 0x74, 0x65,
+	0x4e, 0x61, 0x6d, 0x65, 0x12, 0x38, 0x0a, 0x0b, 0x63, 0x6f, 0x6e, 0x73, 0x74, 0x72, 0x75, 0x63,
+	0x74, 0x6f, 0x72, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x16, 0x2e, 0x6d, 0x74, 0x70, 0x72,
+	0x6f, 0x74, 0x6f, 0x2e, 0x54, 0x4c, 0x43, 0x6f, 0x6e, 0x73, 0x74, 0x72, 0x75, 0x63, 0x74, 0x6f,
+	0x72, 0x52, 0x0b, 0x63, 0x6f, 0x6e, 0x73, 0x74, 0x72, 0x75, 0x63, 0x74, 0x6f, 0x72, 0x12, 0x18,
+	0x0a, 0x07, 0x72, 0x65, 0x61, 0x64, 0x69, 0x6e, 0x67, 0x18, 0x03, 0x20, 0x01, 0x28, 0x08, 0x52,
+	0x07, 0x72, 0x65, 0x61, 0x64, 0x69, 0x6e, 0x67, 0x12, 0x12, 0x0a, 0x04, 0x64, 0x6f, 0x6e, 0x65,
+	0x18, 0x04, 0x20, 0x01, 0x28, 0x08, 0x52, 0x04, 0x64, 0x6f, 0x6e, 0x65, 0x12, 0x32, 0x0a, 0x05,
+	0x65, 0x72, 0x72, 0x6f, 0x72, 0x18, 0x05, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1c, 0x2e, 0x67, 0x6f,
+	0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x53, 0x74,
+	0x72, 0x69, 0x6e, 0x67, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x52, 0x05, 0x65, 0x72, 0x72, 0x6f, 0x72,
+	0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x06, 0x20, 0x01, 0x28, 0x09, 0x52, 0x02, 0x69, 0x64,
+	0x12, 0x18, 0x0a, 0x07, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x18, 0x07, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x07, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x22, 0x46, 0x0a, 0x13, 0x54, 0x4c,
+	0x5f, 0x70, 0x6c, 0x75, 0x6d, 0x61, 0x4d, 0x75, 0x73, 0x69, 0x63, 0x53, 0x69, 0x67, 0x6e, 0x49,
+	0x6e, 0x12, 0x2f, 0x0a, 0x05, 0x64, 0x61, 0x74, 0x61, 0x32, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x19, 0x2e, 0x6d, 0x74, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2e, 0x50, 0x6c, 0x75, 0x6d, 0x61,
+	0x4d, 0x75, 0x73, 0x69, 0x63, 0x53, 0x69, 0x67, 0x6e, 0x49, 0x6e, 0x52, 0x05, 0x64, 0x61, 0x74,
+	0x61, 0x32, 0x42, 0x23, 0x5a, 0x21, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d,
+	0x2f, 0x74, 0x65, 0x61, 0x6d, 0x67, 0x72, 0x61, 0x6d, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f,
+	0x6d, 0x74, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 })
 
 var (
@@ -195195,7 +195352,7 @@ func file_schema_tl_sync_proto_rawDescGZIP() []byte {
 	return file_schema_tl_sync_proto_rawDescData
 }
 
-var file_schema_tl_sync_proto_msgTypes = make([]protoimpl.MessageInfo, 2665)
+var file_schema_tl_sync_proto_msgTypes = make([]protoimpl.MessageInfo, 2667)
 var file_schema_tl_sync_proto_goTypes = []any{
 	(*AccountDaysTTL)(nil),                                       // 0: mtproto.AccountDaysTTL
 	(*TLAccountDaysTTL)(nil),                                     // 1: mtproto.TL_accountDaysTTL
@@ -197862,75 +198019,77 @@ var file_schema_tl_sync_proto_goTypes = []any{
 	(*TLPlumaMusicPlayer)(nil),                                   // 2662: mtproto.TL_plumaMusic_player
 	(*PlumaMusicTransfer)(nil),                                   // 2663: mtproto.PlumaMusicTransfer
 	(*TLPlumaMusicTransfer)(nil),                                 // 2664: mtproto.TL_plumaMusicTransfer
-	(TLConstructor)(0),                                           // 2665: mtproto.TLConstructor
-	(*wrapperspb.Int64Value)(nil),                                // 2666: google.protobuf.Int64Value
-	(*wrapperspb.StringValue)(nil),                               // 2667: google.protobuf.StringValue
-	(*wrapperspb.Int32Value)(nil),                                // 2668: google.protobuf.Int32Value
-	(*Bool)(nil),                                                 // 2669: mtproto.Bool
-	(*wrapperspb.DoubleValue)(nil),                               // 2670: google.protobuf.DoubleValue
+	(*PlumaMusicSignIn)(nil),                                     // 2665: mtproto.PlumaMusicSignIn
+	(*TLPlumaMusicSignIn)(nil),                                   // 2666: mtproto.TL_plumaMusicSignIn
+	(TLConstructor)(0),                                           // 2667: mtproto.TLConstructor
+	(*wrapperspb.Int64Value)(nil),                                // 2668: google.protobuf.Int64Value
+	(*wrapperspb.StringValue)(nil),                               // 2669: google.protobuf.StringValue
+	(*wrapperspb.Int32Value)(nil),                                // 2670: google.protobuf.Int32Value
+	(*Bool)(nil),                                                 // 2671: mtproto.Bool
+	(*wrapperspb.DoubleValue)(nil),                               // 2672: google.protobuf.DoubleValue
 }
 var file_schema_tl_sync_proto_depIdxs = []int32{
-	2665, // 0: mtproto.AccountDaysTTL.constructor:type_name -> mtproto.TLConstructor
+	2667, // 0: mtproto.AccountDaysTTL.constructor:type_name -> mtproto.TLConstructor
 	0,    // 1: mtproto.TL_accountDaysTTL.data2:type_name -> mtproto.AccountDaysTTL
-	2665, // 2: mtproto.AiComposeTone.constructor:type_name -> mtproto.TLConstructor
-	2666, // 3: mtproto.AiComposeTone.emoji_id_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2667, // 4: mtproto.AiComposeTone.prompt:type_name -> google.protobuf.StringValue
-	2668, // 5: mtproto.AiComposeTone.installs_count:type_name -> google.protobuf.Int32Value
-	2666, // 6: mtproto.AiComposeTone.author_id:type_name -> google.protobuf.Int64Value
+	2667, // 2: mtproto.AiComposeTone.constructor:type_name -> mtproto.TLConstructor
+	2668, // 3: mtproto.AiComposeTone.emoji_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2669, // 4: mtproto.AiComposeTone.prompt:type_name -> google.protobuf.StringValue
+	2670, // 5: mtproto.AiComposeTone.installs_count:type_name -> google.protobuf.Int32Value
+	2668, // 6: mtproto.AiComposeTone.author_id:type_name -> google.protobuf.Int64Value
 	5,    // 7: mtproto.AiComposeTone.example_english:type_name -> mtproto.AiComposeToneExample
 	2,    // 8: mtproto.TL_aiComposeTone.data2:type_name -> mtproto.AiComposeTone
 	2,    // 9: mtproto.TL_aiComposeToneDefault.data2:type_name -> mtproto.AiComposeTone
-	2665, // 10: mtproto.AiComposeToneExample.constructor:type_name -> mtproto.TLConstructor
+	2667, // 10: mtproto.AiComposeToneExample.constructor:type_name -> mtproto.TLConstructor
 	1553, // 11: mtproto.AiComposeToneExample.from:type_name -> mtproto.TextWithEntities
 	1553, // 12: mtproto.AiComposeToneExample.to:type_name -> mtproto.TextWithEntities
 	5,    // 13: mtproto.TL_aiComposeToneExample.data2:type_name -> mtproto.AiComposeToneExample
-	2665, // 14: mtproto.AppWebViewResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 14: mtproto.AppWebViewResult.constructor:type_name -> mtproto.TLConstructor
 	7,    // 15: mtproto.TL_appWebViewResultUrl.data2:type_name -> mtproto.AppWebViewResult
-	2665, // 16: mtproto.AttachMenuBot.constructor:type_name -> mtproto.TLConstructor
+	2667, // 16: mtproto.AttachMenuBot.constructor:type_name -> mtproto.TLConstructor
 	20,   // 17: mtproto.AttachMenuBot.peer_types:type_name -> mtproto.AttachMenuPeerType
 	11,   // 18: mtproto.AttachMenuBot.icons:type_name -> mtproto.AttachMenuBotIcon
 	9,    // 19: mtproto.TL_attachMenuBot.data2:type_name -> mtproto.AttachMenuBot
-	2665, // 20: mtproto.AttachMenuBotIcon.constructor:type_name -> mtproto.TLConstructor
+	2667, // 20: mtproto.AttachMenuBotIcon.constructor:type_name -> mtproto.TLConstructor
 	311,  // 21: mtproto.AttachMenuBotIcon.icon:type_name -> mtproto.Document
 	13,   // 22: mtproto.AttachMenuBotIcon.colors:type_name -> mtproto.AttachMenuBotIconColor
 	11,   // 23: mtproto.TL_attachMenuBotIcon.data2:type_name -> mtproto.AttachMenuBotIcon
-	2665, // 24: mtproto.AttachMenuBotIconColor.constructor:type_name -> mtproto.TLConstructor
+	2667, // 24: mtproto.AttachMenuBotIconColor.constructor:type_name -> mtproto.TLConstructor
 	13,   // 25: mtproto.TL_attachMenuBotIconColor.data2:type_name -> mtproto.AttachMenuBotIconColor
-	2665, // 26: mtproto.AttachMenuBots.constructor:type_name -> mtproto.TLConstructor
+	2667, // 26: mtproto.AttachMenuBots.constructor:type_name -> mtproto.TLConstructor
 	9,    // 27: mtproto.AttachMenuBots.bots:type_name -> mtproto.AttachMenuBot
 	1783, // 28: mtproto.AttachMenuBots.users:type_name -> mtproto.User
 	15,   // 29: mtproto.TL_attachMenuBotsNotModified.data2:type_name -> mtproto.AttachMenuBots
 	15,   // 30: mtproto.TL_attachMenuBots.data2:type_name -> mtproto.AttachMenuBots
-	2665, // 31: mtproto.AttachMenuBotsBot.constructor:type_name -> mtproto.TLConstructor
+	2667, // 31: mtproto.AttachMenuBotsBot.constructor:type_name -> mtproto.TLConstructor
 	9,    // 32: mtproto.AttachMenuBotsBot.bot:type_name -> mtproto.AttachMenuBot
 	1783, // 33: mtproto.AttachMenuBotsBot.users:type_name -> mtproto.User
 	18,   // 34: mtproto.TL_attachMenuBotsBot.data2:type_name -> mtproto.AttachMenuBotsBot
-	2665, // 35: mtproto.AttachMenuPeerType.constructor:type_name -> mtproto.TLConstructor
+	2667, // 35: mtproto.AttachMenuPeerType.constructor:type_name -> mtproto.TLConstructor
 	20,   // 36: mtproto.TL_attachMenuPeerTypeSameBotPM.data2:type_name -> mtproto.AttachMenuPeerType
 	20,   // 37: mtproto.TL_attachMenuPeerTypeBotPM.data2:type_name -> mtproto.AttachMenuPeerType
 	20,   // 38: mtproto.TL_attachMenuPeerTypePM.data2:type_name -> mtproto.AttachMenuPeerType
 	20,   // 39: mtproto.TL_attachMenuPeerTypeChat.data2:type_name -> mtproto.AttachMenuPeerType
 	20,   // 40: mtproto.TL_attachMenuPeerTypeBroadcast.data2:type_name -> mtproto.AttachMenuPeerType
-	2665, // 41: mtproto.AuctionBidLevel.constructor:type_name -> mtproto.TLConstructor
+	2667, // 41: mtproto.AuctionBidLevel.constructor:type_name -> mtproto.TLConstructor
 	26,   // 42: mtproto.TL_auctionBidLevel.data2:type_name -> mtproto.AuctionBidLevel
-	2665, // 43: mtproto.AuthKeyInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 43: mtproto.AuthKeyInfo.constructor:type_name -> mtproto.TLConstructor
 	28,   // 44: mtproto.TL_authKeyInfo.data2:type_name -> mtproto.AuthKeyInfo
-	2665, // 45: mtproto.Authorization.constructor:type_name -> mtproto.TLConstructor
+	2667, // 45: mtproto.Authorization.constructor:type_name -> mtproto.TLConstructor
 	30,   // 46: mtproto.TL_authorization.data2:type_name -> mtproto.Authorization
-	2665, // 47: mtproto.AutoDownloadSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 47: mtproto.AutoDownloadSettings.constructor:type_name -> mtproto.TLConstructor
 	32,   // 48: mtproto.TL_autoDownloadSettings.data2:type_name -> mtproto.AutoDownloadSettings
-	2665, // 49: mtproto.AutoSaveException.constructor:type_name -> mtproto.TLConstructor
+	2667, // 49: mtproto.AutoSaveException.constructor:type_name -> mtproto.TLConstructor
 	1111, // 50: mtproto.AutoSaveException.peer:type_name -> mtproto.Peer
 	36,   // 51: mtproto.AutoSaveException.settings:type_name -> mtproto.AutoSaveSettings
 	34,   // 52: mtproto.TL_autoSaveException.data2:type_name -> mtproto.AutoSaveException
-	2665, // 53: mtproto.AutoSaveSettings.constructor:type_name -> mtproto.TLConstructor
-	2666, // 54: mtproto.AutoSaveSettings.video_max_size:type_name -> google.protobuf.Int64Value
+	2667, // 53: mtproto.AutoSaveSettings.constructor:type_name -> mtproto.TLConstructor
+	2668, // 54: mtproto.AutoSaveSettings.video_max_size:type_name -> google.protobuf.Int64Value
 	36,   // 55: mtproto.TL_autoSaveSettings.data2:type_name -> mtproto.AutoSaveSettings
-	2665, // 56: mtproto.AvailableEffect.constructor:type_name -> mtproto.TLConstructor
-	2666, // 57: mtproto.AvailableEffect.static_icon_id:type_name -> google.protobuf.Int64Value
-	2666, // 58: mtproto.AvailableEffect.effect_animation_id:type_name -> google.protobuf.Int64Value
+	2667, // 56: mtproto.AvailableEffect.constructor:type_name -> mtproto.TLConstructor
+	2668, // 57: mtproto.AvailableEffect.static_icon_id:type_name -> google.protobuf.Int64Value
+	2668, // 58: mtproto.AvailableEffect.effect_animation_id:type_name -> google.protobuf.Int64Value
 	38,   // 59: mtproto.TL_availableEffect.data2:type_name -> mtproto.AvailableEffect
-	2665, // 60: mtproto.AvailableReaction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 60: mtproto.AvailableReaction.constructor:type_name -> mtproto.TLConstructor
 	311,  // 61: mtproto.AvailableReaction.static_icon:type_name -> mtproto.Document
 	311,  // 62: mtproto.AvailableReaction.appear_animation:type_name -> mtproto.Document
 	311,  // 63: mtproto.AvailableReaction.select_animation:type_name -> mtproto.Document
@@ -197939,45 +198098,45 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	311,  // 66: mtproto.AvailableReaction.around_animation:type_name -> mtproto.Document
 	311,  // 67: mtproto.AvailableReaction.center_icon:type_name -> mtproto.Document
 	40,   // 68: mtproto.TL_availableReaction.data2:type_name -> mtproto.AvailableReaction
-	2665, // 69: mtproto.BankCardOpenUrl.constructor:type_name -> mtproto.TLConstructor
+	2667, // 69: mtproto.BankCardOpenUrl.constructor:type_name -> mtproto.TLConstructor
 	42,   // 70: mtproto.TL_bankCardOpenUrl.data2:type_name -> mtproto.BankCardOpenUrl
-	2665, // 71: mtproto.BaseTheme.constructor:type_name -> mtproto.TLConstructor
+	2667, // 71: mtproto.BaseTheme.constructor:type_name -> mtproto.TLConstructor
 	44,   // 72: mtproto.TL_baseThemeClassic.data2:type_name -> mtproto.BaseTheme
 	44,   // 73: mtproto.TL_baseThemeDay.data2:type_name -> mtproto.BaseTheme
 	44,   // 74: mtproto.TL_baseThemeNight.data2:type_name -> mtproto.BaseTheme
 	44,   // 75: mtproto.TL_baseThemeTinted.data2:type_name -> mtproto.BaseTheme
 	44,   // 76: mtproto.TL_baseThemeArctic.data2:type_name -> mtproto.BaseTheme
-	2665, // 77: mtproto.Birthday.constructor:type_name -> mtproto.TLConstructor
-	2668, // 78: mtproto.Birthday.year:type_name -> google.protobuf.Int32Value
+	2667, // 77: mtproto.Birthday.constructor:type_name -> mtproto.TLConstructor
+	2670, // 78: mtproto.Birthday.year:type_name -> google.protobuf.Int32Value
 	50,   // 79: mtproto.TL_birthday.data2:type_name -> mtproto.Birthday
-	2665, // 80: mtproto.BizDataRaw.constructor:type_name -> mtproto.TLConstructor
+	2667, // 80: mtproto.BizDataRaw.constructor:type_name -> mtproto.TLConstructor
 	52,   // 81: mtproto.TL_bizDataRaw.data2:type_name -> mtproto.BizDataRaw
-	2665, // 82: mtproto.Boost.constructor:type_name -> mtproto.TLConstructor
-	2666, // 83: mtproto.Boost.user_id:type_name -> google.protobuf.Int64Value
-	2668, // 84: mtproto.Boost.giveaway_msg_id:type_name -> google.protobuf.Int32Value
-	2667, // 85: mtproto.Boost.used_gift_slug:type_name -> google.protobuf.StringValue
-	2668, // 86: mtproto.Boost.multiplier:type_name -> google.protobuf.Int32Value
-	2666, // 87: mtproto.Boost.stars:type_name -> google.protobuf.Int64Value
+	2667, // 82: mtproto.Boost.constructor:type_name -> mtproto.TLConstructor
+	2668, // 83: mtproto.Boost.user_id:type_name -> google.protobuf.Int64Value
+	2670, // 84: mtproto.Boost.giveaway_msg_id:type_name -> google.protobuf.Int32Value
+	2669, // 85: mtproto.Boost.used_gift_slug:type_name -> google.protobuf.StringValue
+	2670, // 86: mtproto.Boost.multiplier:type_name -> google.protobuf.Int32Value
+	2668, // 87: mtproto.Boost.stars:type_name -> google.protobuf.Int64Value
 	54,   // 88: mtproto.TL_boost.data2:type_name -> mtproto.Boost
-	2665, // 89: mtproto.Booster.constructor:type_name -> mtproto.TLConstructor
+	2667, // 89: mtproto.Booster.constructor:type_name -> mtproto.TLConstructor
 	56,   // 90: mtproto.TL_booster.data2:type_name -> mtproto.Booster
-	2665, // 91: mtproto.BotApp.constructor:type_name -> mtproto.TLConstructor
+	2667, // 91: mtproto.BotApp.constructor:type_name -> mtproto.TLConstructor
 	1153, // 92: mtproto.BotApp.photo:type_name -> mtproto.Photo
 	311,  // 93: mtproto.BotApp.document:type_name -> mtproto.Document
 	58,   // 94: mtproto.TL_botAppNotModified.data2:type_name -> mtproto.BotApp
 	58,   // 95: mtproto.TL_botApp.data2:type_name -> mtproto.BotApp
-	2665, // 96: mtproto.BotAppSettings.constructor:type_name -> mtproto.TLConstructor
-	2668, // 97: mtproto.BotAppSettings.background_color:type_name -> google.protobuf.Int32Value
-	2668, // 98: mtproto.BotAppSettings.background_dark_color:type_name -> google.protobuf.Int32Value
-	2668, // 99: mtproto.BotAppSettings.header_color:type_name -> google.protobuf.Int32Value
-	2668, // 100: mtproto.BotAppSettings.header_dark_color:type_name -> google.protobuf.Int32Value
+	2667, // 96: mtproto.BotAppSettings.constructor:type_name -> mtproto.TLConstructor
+	2670, // 97: mtproto.BotAppSettings.background_color:type_name -> google.protobuf.Int32Value
+	2670, // 98: mtproto.BotAppSettings.background_dark_color:type_name -> google.protobuf.Int32Value
+	2670, // 99: mtproto.BotAppSettings.header_color:type_name -> google.protobuf.Int32Value
+	2670, // 100: mtproto.BotAppSettings.header_dark_color:type_name -> google.protobuf.Int32Value
 	61,   // 101: mtproto.TL_botAppSettings.data2:type_name -> mtproto.BotAppSettings
-	2665, // 102: mtproto.BotBusinessConnection.constructor:type_name -> mtproto.TLConstructor
+	2667, // 102: mtproto.BotBusinessConnection.constructor:type_name -> mtproto.TLConstructor
 	115,  // 103: mtproto.BotBusinessConnection.rights:type_name -> mtproto.BusinessBotRights
 	63,   // 104: mtproto.TL_botBusinessConnection.data2:type_name -> mtproto.BotBusinessConnection
-	2665, // 105: mtproto.BotCommand.constructor:type_name -> mtproto.TLConstructor
+	2667, // 105: mtproto.BotCommand.constructor:type_name -> mtproto.TLConstructor
 	65,   // 106: mtproto.TL_botCommand.data2:type_name -> mtproto.BotCommand
-	2665, // 107: mtproto.BotCommandScope.constructor:type_name -> mtproto.TLConstructor
+	2667, // 107: mtproto.BotCommandScope.constructor:type_name -> mtproto.TLConstructor
 	620,  // 108: mtproto.BotCommandScope.peer:type_name -> mtproto.InputPeer
 	730,  // 109: mtproto.BotCommandScope.user_id:type_name -> mtproto.InputUser
 	67,   // 110: mtproto.TL_botCommandScopeDefault.data2:type_name -> mtproto.BotCommandScope
@@ -197987,34 +198146,34 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	67,   // 114: mtproto.TL_botCommandScopePeer.data2:type_name -> mtproto.BotCommandScope
 	67,   // 115: mtproto.TL_botCommandScopePeerAdmins.data2:type_name -> mtproto.BotCommandScope
 	67,   // 116: mtproto.TL_botCommandScopePeerUser.data2:type_name -> mtproto.BotCommandScope
-	2665, // 117: mtproto.BotData.constructor:type_name -> mtproto.TLConstructor
-	2667, // 118: mtproto.BotData.bot_inline_placeholder:type_name -> google.protobuf.StringValue
-	2668, // 119: mtproto.BotData.bot_active_users:type_name -> google.protobuf.Int32Value
+	2667, // 117: mtproto.BotData.constructor:type_name -> mtproto.TLConstructor
+	2669, // 118: mtproto.BotData.bot_inline_placeholder:type_name -> google.protobuf.StringValue
+	2670, // 119: mtproto.BotData.bot_active_users:type_name -> google.protobuf.Int32Value
 	75,   // 120: mtproto.TL_botData.data2:type_name -> mtproto.BotData
-	2665, // 121: mtproto.BotInfo.constructor:type_name -> mtproto.TLConstructor
-	2666, // 122: mtproto.BotInfo.user_id_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2667, // 123: mtproto.BotInfo.description_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2667, // 121: mtproto.BotInfo.constructor:type_name -> mtproto.TLConstructor
+	2668, // 122: mtproto.BotInfo.user_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2669, // 123: mtproto.BotInfo.description_FLAGSTRING:type_name -> google.protobuf.StringValue
 	1153, // 124: mtproto.BotInfo.description_photo:type_name -> mtproto.Photo
 	311,  // 125: mtproto.BotInfo.description_document:type_name -> mtproto.Document
 	65,   // 126: mtproto.BotInfo.commands:type_name -> mtproto.BotCommand
 	91,   // 127: mtproto.BotInfo.menu_button:type_name -> mtproto.BotMenuButton
-	2667, // 128: mtproto.BotInfo.privacy_policy_url:type_name -> google.protobuf.StringValue
+	2669, // 128: mtproto.BotInfo.privacy_policy_url:type_name -> google.protobuf.StringValue
 	61,   // 129: mtproto.BotInfo.app_settings:type_name -> mtproto.BotAppSettings
 	99,   // 130: mtproto.BotInfo.verifier_settings:type_name -> mtproto.BotVerifierSettings
 	77,   // 131: mtproto.TL_botInfo.data2:type_name -> mtproto.BotInfo
-	2665, // 132: mtproto.BotInlineMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 132: mtproto.BotInlineMessage.constructor:type_name -> mtproto.TLConstructor
 	899,  // 133: mtproto.BotInlineMessage.entities:type_name -> mtproto.MessageEntity
 	1258, // 134: mtproto.BotInlineMessage.reply_markup:type_name -> mtproto.ReplyMarkup
 	396,  // 135: mtproto.BotInlineMessage.geo:type_name -> mtproto.GeoPoint
-	2668, // 136: mtproto.BotInlineMessage.heading:type_name -> google.protobuf.Int32Value
-	2668, // 137: mtproto.BotInlineMessage.period:type_name -> google.protobuf.Int32Value
-	2668, // 138: mtproto.BotInlineMessage.proximity_notification_radius:type_name -> google.protobuf.Int32Value
+	2670, // 136: mtproto.BotInlineMessage.heading:type_name -> google.protobuf.Int32Value
+	2670, // 137: mtproto.BotInlineMessage.period:type_name -> google.protobuf.Int32Value
+	2670, // 138: mtproto.BotInlineMessage.proximity_notification_radius:type_name -> google.protobuf.Int32Value
 	1833, // 139: mtproto.BotInlineMessage.photo:type_name -> mtproto.WebDocument
 	1295, // 140: mtproto.BotInlineMessage.rich_message:type_name -> mtproto.RichMessage
-	2667, // 141: mtproto.BotInlineMessage.public_data:type_name -> google.protobuf.StringValue
-	2666, // 142: mtproto.BotInlineMessage.public_data_hash:type_name -> google.protobuf.Int64Value
-	2667, // 143: mtproto.BotInlineMessage.chat_data:type_name -> google.protobuf.StringValue
-	2666, // 144: mtproto.BotInlineMessage.widget_id:type_name -> google.protobuf.Int64Value
+	2669, // 141: mtproto.BotInlineMessage.public_data:type_name -> google.protobuf.StringValue
+	2668, // 142: mtproto.BotInlineMessage.public_data_hash:type_name -> google.protobuf.Int64Value
+	2669, // 143: mtproto.BotInlineMessage.chat_data:type_name -> google.protobuf.StringValue
+	2668, // 144: mtproto.BotInlineMessage.widget_id:type_name -> google.protobuf.Int64Value
 	79,   // 145: mtproto.TL_botInlineMessageMediaAuto.data2:type_name -> mtproto.BotInlineMessage
 	79,   // 146: mtproto.TL_botInlineMessageText.data2:type_name -> mtproto.BotInlineMessage
 	79,   // 147: mtproto.TL_botInlineMessageMediaGeo.data2:type_name -> mtproto.BotInlineMessage
@@ -198023,10 +198182,10 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	79,   // 150: mtproto.TL_botInlineMessageMediaInvoice.data2:type_name -> mtproto.BotInlineMessage
 	79,   // 151: mtproto.TL_botInlineMessageMediaWebPage.data2:type_name -> mtproto.BotInlineMessage
 	79,   // 152: mtproto.TL_botInlineMessageRichMessage.data2:type_name -> mtproto.BotInlineMessage
-	2665, // 153: mtproto.BotInlineResult.constructor:type_name -> mtproto.TLConstructor
-	2667, // 154: mtproto.BotInlineResult.title:type_name -> google.protobuf.StringValue
-	2667, // 155: mtproto.BotInlineResult.description:type_name -> google.protobuf.StringValue
-	2667, // 156: mtproto.BotInlineResult.url:type_name -> google.protobuf.StringValue
+	2667, // 153: mtproto.BotInlineResult.constructor:type_name -> mtproto.TLConstructor
+	2669, // 154: mtproto.BotInlineResult.title:type_name -> google.protobuf.StringValue
+	2669, // 155: mtproto.BotInlineResult.description:type_name -> google.protobuf.StringValue
+	2669, // 156: mtproto.BotInlineResult.url:type_name -> google.protobuf.StringValue
 	1833, // 157: mtproto.BotInlineResult.thumb:type_name -> mtproto.WebDocument
 	1833, // 158: mtproto.BotInlineResult.content:type_name -> mtproto.WebDocument
 	79,   // 159: mtproto.BotInlineResult.send_message:type_name -> mtproto.BotInlineMessage
@@ -198034,62 +198193,62 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	311,  // 161: mtproto.BotInlineResult.document:type_name -> mtproto.Document
 	88,   // 162: mtproto.TL_botInlineResult.data2:type_name -> mtproto.BotInlineResult
 	88,   // 163: mtproto.TL_botInlineMediaResult.data2:type_name -> mtproto.BotInlineResult
-	2665, // 164: mtproto.BotMenuButton.constructor:type_name -> mtproto.TLConstructor
+	2667, // 164: mtproto.BotMenuButton.constructor:type_name -> mtproto.TLConstructor
 	91,   // 165: mtproto.TL_botMenuButtonDefault.data2:type_name -> mtproto.BotMenuButton
 	91,   // 166: mtproto.TL_botMenuButtonCommands.data2:type_name -> mtproto.BotMenuButton
 	91,   // 167: mtproto.TL_botMenuButton.data2:type_name -> mtproto.BotMenuButton
-	2665, // 168: mtproto.BotPreviewMedia.constructor:type_name -> mtproto.TLConstructor
+	2667, // 168: mtproto.BotPreviewMedia.constructor:type_name -> mtproto.TLConstructor
 	933,  // 169: mtproto.BotPreviewMedia.media:type_name -> mtproto.MessageMedia
 	95,   // 170: mtproto.TL_botPreviewMedia.data2:type_name -> mtproto.BotPreviewMedia
-	2665, // 171: mtproto.BotVerification.constructor:type_name -> mtproto.TLConstructor
+	2667, // 171: mtproto.BotVerification.constructor:type_name -> mtproto.TLConstructor
 	1553, // 172: mtproto.BotVerification.description_TEXTWITHENTITIES:type_name -> mtproto.TextWithEntities
 	97,   // 173: mtproto.TL_botVerification.data2:type_name -> mtproto.BotVerification
-	2665, // 174: mtproto.BotVerifierSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 174: mtproto.BotVerifierSettings.constructor:type_name -> mtproto.TLConstructor
 	1553, // 175: mtproto.BotVerifierSettings.custom_description_FLAGTEXTWITHENTITIES:type_name -> mtproto.TextWithEntities
-	2667, // 176: mtproto.BotVerifierSettings.custom_description_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2669, // 176: mtproto.BotVerifierSettings.custom_description_FLAGSTRING:type_name -> google.protobuf.StringValue
 	99,   // 177: mtproto.TL_botVerifierSettings.data2:type_name -> mtproto.BotVerifierSettings
-	2665, // 178: mtproto.BroadcastRevenueBalances.constructor:type_name -> mtproto.TLConstructor
+	2667, // 178: mtproto.BroadcastRevenueBalances.constructor:type_name -> mtproto.TLConstructor
 	101,  // 179: mtproto.TL_broadcastRevenueBalances.data2:type_name -> mtproto.BroadcastRevenueBalances
-	2665, // 180: mtproto.BroadcastRevenueTransaction.constructor:type_name -> mtproto.TLConstructor
-	2668, // 181: mtproto.BroadcastRevenueTransaction.transaction_date:type_name -> google.protobuf.Int32Value
-	2667, // 182: mtproto.BroadcastRevenueTransaction.transaction_url:type_name -> google.protobuf.StringValue
+	2667, // 180: mtproto.BroadcastRevenueTransaction.constructor:type_name -> mtproto.TLConstructor
+	2670, // 181: mtproto.BroadcastRevenueTransaction.transaction_date:type_name -> google.protobuf.Int32Value
+	2669, // 182: mtproto.BroadcastRevenueTransaction.transaction_url:type_name -> google.protobuf.StringValue
 	103,  // 183: mtproto.TL_broadcastRevenueTransactionProceeds.data2:type_name -> mtproto.BroadcastRevenueTransaction
 	103,  // 184: mtproto.TL_broadcastRevenueTransactionWithdrawal.data2:type_name -> mtproto.BroadcastRevenueTransaction
 	103,  // 185: mtproto.TL_broadcastRevenueTransactionRefund.data2:type_name -> mtproto.BroadcastRevenueTransaction
-	2665, // 186: mtproto.BusinessAwayMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 186: mtproto.BusinessAwayMessage.constructor:type_name -> mtproto.TLConstructor
 	109,  // 187: mtproto.BusinessAwayMessage.schedule:type_name -> mtproto.BusinessAwayMessageSchedule
 	125,  // 188: mtproto.BusinessAwayMessage.recipients:type_name -> mtproto.BusinessRecipients
 	107,  // 189: mtproto.TL_businessAwayMessage.data2:type_name -> mtproto.BusinessAwayMessage
-	2665, // 190: mtproto.BusinessAwayMessageSchedule.constructor:type_name -> mtproto.TLConstructor
+	2667, // 190: mtproto.BusinessAwayMessageSchedule.constructor:type_name -> mtproto.TLConstructor
 	109,  // 191: mtproto.TL_businessAwayMessageScheduleAlways.data2:type_name -> mtproto.BusinessAwayMessageSchedule
 	109,  // 192: mtproto.TL_businessAwayMessageScheduleOutsideWorkHours.data2:type_name -> mtproto.BusinessAwayMessageSchedule
 	109,  // 193: mtproto.TL_businessAwayMessageScheduleCustom.data2:type_name -> mtproto.BusinessAwayMessageSchedule
-	2665, // 194: mtproto.BusinessBotRecipients.constructor:type_name -> mtproto.TLConstructor
+	2667, // 194: mtproto.BusinessBotRecipients.constructor:type_name -> mtproto.TLConstructor
 	113,  // 195: mtproto.TL_businessBotRecipients.data2:type_name -> mtproto.BusinessBotRecipients
-	2665, // 196: mtproto.BusinessBotRights.constructor:type_name -> mtproto.TLConstructor
+	2667, // 196: mtproto.BusinessBotRights.constructor:type_name -> mtproto.TLConstructor
 	115,  // 197: mtproto.TL_businessBotRights.data2:type_name -> mtproto.BusinessBotRights
-	2665, // 198: mtproto.BusinessChatLink.constructor:type_name -> mtproto.TLConstructor
+	2667, // 198: mtproto.BusinessChatLink.constructor:type_name -> mtproto.TLConstructor
 	899,  // 199: mtproto.BusinessChatLink.entities:type_name -> mtproto.MessageEntity
-	2667, // 200: mtproto.BusinessChatLink.title:type_name -> google.protobuf.StringValue
+	2669, // 200: mtproto.BusinessChatLink.title:type_name -> google.protobuf.StringValue
 	117,  // 201: mtproto.TL_businessChatLink.data2:type_name -> mtproto.BusinessChatLink
-	2665, // 202: mtproto.BusinessGreetingMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 202: mtproto.BusinessGreetingMessage.constructor:type_name -> mtproto.TLConstructor
 	125,  // 203: mtproto.BusinessGreetingMessage.recipients:type_name -> mtproto.BusinessRecipients
 	119,  // 204: mtproto.TL_businessGreetingMessage.data2:type_name -> mtproto.BusinessGreetingMessage
-	2665, // 205: mtproto.BusinessIntro.constructor:type_name -> mtproto.TLConstructor
+	2667, // 205: mtproto.BusinessIntro.constructor:type_name -> mtproto.TLConstructor
 	311,  // 206: mtproto.BusinessIntro.sticker:type_name -> mtproto.Document
 	121,  // 207: mtproto.TL_businessIntro.data2:type_name -> mtproto.BusinessIntro
-	2665, // 208: mtproto.BusinessLocation.constructor:type_name -> mtproto.TLConstructor
+	2667, // 208: mtproto.BusinessLocation.constructor:type_name -> mtproto.TLConstructor
 	396,  // 209: mtproto.BusinessLocation.geo_point:type_name -> mtproto.GeoPoint
 	123,  // 210: mtproto.TL_businessLocation.data2:type_name -> mtproto.BusinessLocation
-	2665, // 211: mtproto.BusinessRecipients.constructor:type_name -> mtproto.TLConstructor
+	2667, // 211: mtproto.BusinessRecipients.constructor:type_name -> mtproto.TLConstructor
 	125,  // 212: mtproto.TL_businessRecipients.data2:type_name -> mtproto.BusinessRecipients
-	2665, // 213: mtproto.BusinessWeeklyOpen.constructor:type_name -> mtproto.TLConstructor
+	2667, // 213: mtproto.BusinessWeeklyOpen.constructor:type_name -> mtproto.TLConstructor
 	127,  // 214: mtproto.TL_businessWeeklyOpen.data2:type_name -> mtproto.BusinessWeeklyOpen
-	2665, // 215: mtproto.BusinessWorkHours.constructor:type_name -> mtproto.TLConstructor
+	2667, // 215: mtproto.BusinessWorkHours.constructor:type_name -> mtproto.TLConstructor
 	127,  // 216: mtproto.BusinessWorkHours.weekly_open:type_name -> mtproto.BusinessWeeklyOpen
 	129,  // 217: mtproto.TL_businessWorkHours.data2:type_name -> mtproto.BusinessWorkHours
-	2665, // 218: mtproto.ButtonType.constructor:type_name -> mtproto.TLConstructor
-	2669, // 219: mtproto.ButtonType.quiz:type_name -> mtproto.Bool
+	2667, // 218: mtproto.ButtonType.constructor:type_name -> mtproto.TLConstructor
+	2671, // 219: mtproto.ButtonType.quiz:type_name -> mtproto.Bool
 	1278, // 220: mtproto.ButtonType.peer_type:type_name -> mtproto.RequestPeerType
 	131,  // 221: mtproto.TL_buttonTypeDefault.data2:type_name -> mtproto.ButtonType
 	131,  // 222: mtproto.TL_buttonTypeRequestPhone.data2:type_name -> mtproto.ButtonType
@@ -198098,18 +198257,18 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	131,  // 225: mtproto.TL_buttonTypeRequestPeer.data2:type_name -> mtproto.ButtonType
 	131,  // 226: mtproto.TL_inputButtonTypeRequestPeer.data2:type_name -> mtproto.ButtonType
 	131,  // 227: mtproto.TL_buttonTypeSimpleWebView.data2:type_name -> mtproto.ButtonType
-	2665, // 228: mtproto.CdnConfig.constructor:type_name -> mtproto.TLConstructor
+	2667, // 228: mtproto.CdnConfig.constructor:type_name -> mtproto.TLConstructor
 	141,  // 229: mtproto.CdnConfig.public_keys:type_name -> mtproto.CdnPublicKey
 	139,  // 230: mtproto.TL_cdnConfig.data2:type_name -> mtproto.CdnConfig
-	2665, // 231: mtproto.CdnPublicKey.constructor:type_name -> mtproto.TLConstructor
+	2667, // 231: mtproto.CdnPublicKey.constructor:type_name -> mtproto.TLConstructor
 	141,  // 232: mtproto.TL_cdnPublicKey.data2:type_name -> mtproto.CdnPublicKey
-	2665, // 233: mtproto.ChannelAdminLogEvent.constructor:type_name -> mtproto.TLConstructor
+	2667, // 233: mtproto.ChannelAdminLogEvent.constructor:type_name -> mtproto.TLConstructor
 	145,  // 234: mtproto.ChannelAdminLogEvent.action:type_name -> mtproto.ChannelAdminLogEventAction
 	143,  // 235: mtproto.TL_channelAdminLogEvent.data2:type_name -> mtproto.ChannelAdminLogEvent
-	2665, // 236: mtproto.ChannelAdminLogEventAction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 236: mtproto.ChannelAdminLogEventAction.constructor:type_name -> mtproto.TLConstructor
 	1153, // 237: mtproto.ChannelAdminLogEventAction.prev_photo:type_name -> mtproto.Photo
 	1153, // 238: mtproto.ChannelAdminLogEventAction.new_photo:type_name -> mtproto.Photo
-	2669, // 239: mtproto.ChannelAdminLogEventAction.new_value_BOOL:type_name -> mtproto.Bool
+	2671, // 239: mtproto.ChannelAdminLogEventAction.new_value_BOOL:type_name -> mtproto.Bool
 	815,  // 240: mtproto.ChannelAdminLogEventAction.message:type_name -> mtproto.Message
 	815,  // 241: mtproto.ChannelAdminLogEventAction.prev_message:type_name -> mtproto.Message
 	815,  // 242: mtproto.ChannelAdminLogEventAction.new_message:type_name -> mtproto.Message
@@ -198124,7 +198283,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	202,  // 251: mtproto.ChannelAdminLogEventAction.new_value_CHANNELLOCATION:type_name -> mtproto.ChannelLocation
 	553,  // 252: mtproto.ChannelAdminLogEventAction.call:type_name -> mtproto.InputGroupCall
 	410,  // 253: mtproto.ChannelAdminLogEventAction.participant_GROUPCALLPARTICIPANT:type_name -> mtproto.GroupCallParticipant
-	2669, // 254: mtproto.ChannelAdminLogEventAction.join_muted:type_name -> mtproto.Bool
+	2671, // 254: mtproto.ChannelAdminLogEventAction.join_muted:type_name -> mtproto.Bool
 	370,  // 255: mtproto.ChannelAdminLogEventAction.invite:type_name -> mtproto.ExportedChatInvite
 	370,  // 256: mtproto.ChannelAdminLogEventAction.prev_invite:type_name -> mtproto.ExportedChatInvite
 	370,  // 257: mtproto.ChannelAdminLogEventAction.new_invite:type_name -> mtproto.ExportedChatInvite
@@ -198193,21 +198352,21 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	145,  // 320: mtproto.TL_channelAdminLogEventActionParticipantEditRank.data2:type_name -> mtproto.ChannelAdminLogEventAction
 	145,  // 321: mtproto.TL_channelAdminLogEventActionChangeColor.data2:type_name -> mtproto.ChannelAdminLogEventAction
 	145,  // 322: mtproto.TL_channelAdminLogEventActionChangeBackgroundEmoji.data2:type_name -> mtproto.ChannelAdminLogEventAction
-	2665, // 323: mtproto.ChannelAdminLogEventsFilter.constructor:type_name -> mtproto.TLConstructor
+	2667, // 323: mtproto.ChannelAdminLogEventsFilter.constructor:type_name -> mtproto.TLConstructor
 	200,  // 324: mtproto.TL_channelAdminLogEventsFilter.data2:type_name -> mtproto.ChannelAdminLogEventsFilter
-	2665, // 325: mtproto.ChannelLocation.constructor:type_name -> mtproto.TLConstructor
+	2667, // 325: mtproto.ChannelLocation.constructor:type_name -> mtproto.TLConstructor
 	396,  // 326: mtproto.ChannelLocation.geo_point:type_name -> mtproto.GeoPoint
 	202,  // 327: mtproto.TL_channelLocationEmpty.data2:type_name -> mtproto.ChannelLocation
 	202,  // 328: mtproto.TL_channelLocation.data2:type_name -> mtproto.ChannelLocation
-	2665, // 329: mtproto.ChannelMessagesFilter.constructor:type_name -> mtproto.TLConstructor
+	2667, // 329: mtproto.ChannelMessagesFilter.constructor:type_name -> mtproto.TLConstructor
 	960,  // 330: mtproto.ChannelMessagesFilter.ranges:type_name -> mtproto.MessageRange
 	205,  // 331: mtproto.TL_channelMessagesFilterEmpty.data2:type_name -> mtproto.ChannelMessagesFilter
 	205,  // 332: mtproto.TL_channelMessagesFilter.data2:type_name -> mtproto.ChannelMessagesFilter
-	2665, // 333: mtproto.ChannelParticipant.constructor:type_name -> mtproto.TLConstructor
-	2668, // 334: mtproto.ChannelParticipant.subscription_until_date:type_name -> google.protobuf.Int32Value
-	2667, // 335: mtproto.ChannelParticipant.rank:type_name -> google.protobuf.StringValue
+	2667, // 333: mtproto.ChannelParticipant.constructor:type_name -> mtproto.TLConstructor
+	2670, // 334: mtproto.ChannelParticipant.subscription_until_date:type_name -> google.protobuf.Int32Value
+	2669, // 335: mtproto.ChannelParticipant.rank:type_name -> google.protobuf.StringValue
 	232,  // 336: mtproto.ChannelParticipant.admin_rights:type_name -> mtproto.ChatAdminRights
-	2666, // 337: mtproto.ChannelParticipant.inviter_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2668, // 337: mtproto.ChannelParticipant.inviter_id_FLAGINT64:type_name -> google.protobuf.Int64Value
 	1111, // 338: mtproto.ChannelParticipant.peer:type_name -> mtproto.Peer
 	236,  // 339: mtproto.ChannelParticipant.banned_rights:type_name -> mtproto.ChatBannedRights
 	208,  // 340: mtproto.TL_channelParticipant.data2:type_name -> mtproto.ChannelParticipant
@@ -198216,9 +198375,9 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	208,  // 343: mtproto.TL_channelParticipantAdmin.data2:type_name -> mtproto.ChannelParticipant
 	208,  // 344: mtproto.TL_channelParticipantBanned.data2:type_name -> mtproto.ChannelParticipant
 	208,  // 345: mtproto.TL_channelParticipantLeft.data2:type_name -> mtproto.ChannelParticipant
-	2665, // 346: mtproto.ChannelParticipantsFilter.constructor:type_name -> mtproto.TLConstructor
-	2667, // 347: mtproto.ChannelParticipantsFilter.q_FLAGSTRING:type_name -> google.protobuf.StringValue
-	2668, // 348: mtproto.ChannelParticipantsFilter.top_msg_id:type_name -> google.protobuf.Int32Value
+	2667, // 346: mtproto.ChannelParticipantsFilter.constructor:type_name -> mtproto.TLConstructor
+	2669, // 347: mtproto.ChannelParticipantsFilter.q_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2670, // 348: mtproto.ChannelParticipantsFilter.top_msg_id:type_name -> google.protobuf.Int32Value
 	215,  // 349: mtproto.TL_channelParticipantsRecent.data2:type_name -> mtproto.ChannelParticipantsFilter
 	215,  // 350: mtproto.TL_channelParticipantsAdmins.data2:type_name -> mtproto.ChannelParticipantsFilter
 	215,  // 351: mtproto.TL_channelParticipantsKicked.data2:type_name -> mtproto.ChannelParticipantsFilter
@@ -198227,33 +198386,33 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	215,  // 354: mtproto.TL_channelParticipantsSearch.data2:type_name -> mtproto.ChannelParticipantsFilter
 	215,  // 355: mtproto.TL_channelParticipantsContacts.data2:type_name -> mtproto.ChannelParticipantsFilter
 	215,  // 356: mtproto.TL_channelParticipantsMentions.data2:type_name -> mtproto.ChannelParticipantsFilter
-	2665, // 357: mtproto.Chat.constructor:type_name -> mtproto.TLConstructor
+	2667, // 357: mtproto.Chat.constructor:type_name -> mtproto.TLConstructor
 	257,  // 358: mtproto.Chat.photo:type_name -> mtproto.ChatPhoto
 	492,  // 359: mtproto.Chat.migrated_to:type_name -> mtproto.InputChannel
 	232,  // 360: mtproto.Chat.admin_rights:type_name -> mtproto.ChatAdminRights
 	236,  // 361: mtproto.Chat.default_banned_rights:type_name -> mtproto.ChatBannedRights
-	2666, // 362: mtproto.Chat.access_hash_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2667, // 363: mtproto.Chat.username:type_name -> google.protobuf.StringValue
+	2668, // 362: mtproto.Chat.access_hash_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2669, // 363: mtproto.Chat.username:type_name -> google.protobuf.StringValue
 	1291, // 364: mtproto.Chat.restriction_reason:type_name -> mtproto.RestrictionReason
 	236,  // 365: mtproto.Chat.banned_rights:type_name -> mtproto.ChatBannedRights
-	2668, // 366: mtproto.Chat.participants_count_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2670, // 366: mtproto.Chat.participants_count_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1804, // 367: mtproto.Chat.usernames:type_name -> mtproto.Username
 	1256, // 368: mtproto.Chat.stories_max_id_FLAGRECENTSTORY:type_name -> mtproto.RecentStory
 	1117, // 369: mtproto.Chat.color_FLAGPEERCOLOR:type_name -> mtproto.PeerColor
 	1117, // 370: mtproto.Chat.profile_color:type_name -> mtproto.PeerColor
 	348,  // 371: mtproto.Chat.emoji_status:type_name -> mtproto.EmojiStatus
-	2668, // 372: mtproto.Chat.level:type_name -> google.protobuf.Int32Value
-	2668, // 373: mtproto.Chat.subscription_until_date:type_name -> google.protobuf.Int32Value
-	2666, // 374: mtproto.Chat.bot_verification_icon:type_name -> google.protobuf.Int64Value
-	2666, // 375: mtproto.Chat.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
-	2666, // 376: mtproto.Chat.linked_monoforum_id:type_name -> google.protobuf.Int64Value
-	2666, // 377: mtproto.Chat.linked_community_id:type_name -> google.protobuf.Int64Value
-	2668, // 378: mtproto.Chat.until_date:type_name -> google.protobuf.Int32Value
-	2668, // 379: mtproto.Chat.stories_max_id_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2668, // 380: mtproto.Chat.color_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2666, // 381: mtproto.Chat.background_emoji_id:type_name -> google.protobuf.Int64Value
-	2668, // 382: mtproto.Chat.color:type_name -> google.protobuf.Int32Value
-	2668, // 383: mtproto.Chat.pinned_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 372: mtproto.Chat.level:type_name -> google.protobuf.Int32Value
+	2670, // 373: mtproto.Chat.subscription_until_date:type_name -> google.protobuf.Int32Value
+	2668, // 374: mtproto.Chat.bot_verification_icon:type_name -> google.protobuf.Int64Value
+	2668, // 375: mtproto.Chat.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
+	2668, // 376: mtproto.Chat.linked_monoforum_id:type_name -> google.protobuf.Int64Value
+	2668, // 377: mtproto.Chat.linked_community_id:type_name -> google.protobuf.Int64Value
+	2670, // 378: mtproto.Chat.until_date:type_name -> google.protobuf.Int32Value
+	2670, // 379: mtproto.Chat.stories_max_id_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2670, // 380: mtproto.Chat.color_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2668, // 381: mtproto.Chat.background_emoji_id:type_name -> google.protobuf.Int64Value
+	2670, // 382: mtproto.Chat.color:type_name -> google.protobuf.Int32Value
+	2670, // 383: mtproto.Chat.pinned_msg_id:type_name -> google.protobuf.Int32Value
 	224,  // 384: mtproto.TL_chatEmpty.data2:type_name -> mtproto.Chat
 	224,  // 385: mtproto.TL_chat.data2:type_name -> mtproto.Chat
 	224,  // 386: mtproto.TL_chatForbidden.data2:type_name -> mtproto.Chat
@@ -198261,202 +198420,202 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	224,  // 388: mtproto.TL_channelForbidden.data2:type_name -> mtproto.Chat
 	224,  // 389: mtproto.TL_communityForbidden.data2:type_name -> mtproto.Chat
 	224,  // 390: mtproto.TL_community.data2:type_name -> mtproto.Chat
-	2665, // 391: mtproto.ChatAdminRights.constructor:type_name -> mtproto.TLConstructor
+	2667, // 391: mtproto.ChatAdminRights.constructor:type_name -> mtproto.TLConstructor
 	232,  // 392: mtproto.TL_chatAdminRights.data2:type_name -> mtproto.ChatAdminRights
-	2665, // 393: mtproto.ChatAdminWithInvites.constructor:type_name -> mtproto.TLConstructor
+	2667, // 393: mtproto.ChatAdminWithInvites.constructor:type_name -> mtproto.TLConstructor
 	234,  // 394: mtproto.TL_chatAdminWithInvites.data2:type_name -> mtproto.ChatAdminWithInvites
-	2665, // 395: mtproto.ChatBannedRights.constructor:type_name -> mtproto.TLConstructor
+	2667, // 395: mtproto.ChatBannedRights.constructor:type_name -> mtproto.TLConstructor
 	236,  // 396: mtproto.TL_chatBannedRights.data2:type_name -> mtproto.ChatBannedRights
-	2665, // 397: mtproto.ChatFull.constructor:type_name -> mtproto.TLConstructor
+	2667, // 397: mtproto.ChatFull.constructor:type_name -> mtproto.TLConstructor
 	254,  // 398: mtproto.ChatFull.participants:type_name -> mtproto.ChatParticipants
 	1153, // 399: mtproto.ChatFull.chat_photo:type_name -> mtproto.Photo
 	1124, // 400: mtproto.ChatFull.notify_settings:type_name -> mtproto.PeerNotifySettings
 	370,  // 401: mtproto.ChatFull.exported_invite:type_name -> mtproto.ExportedChatInvite
 	77,   // 402: mtproto.ChatFull.bot_info:type_name -> mtproto.BotInfo
-	2668, // 403: mtproto.ChatFull.pinned_msg_id:type_name -> google.protobuf.Int32Value
-	2668, // 404: mtproto.ChatFull.folder_id:type_name -> google.protobuf.Int32Value
+	2670, // 403: mtproto.ChatFull.pinned_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 404: mtproto.ChatFull.folder_id:type_name -> google.protobuf.Int32Value
 	553,  // 405: mtproto.ChatFull.call:type_name -> mtproto.InputGroupCall
-	2668, // 406: mtproto.ChatFull.ttl_period:type_name -> google.protobuf.Int32Value
+	2670, // 406: mtproto.ChatFull.ttl_period:type_name -> google.protobuf.Int32Value
 	1111, // 407: mtproto.ChatFull.groupcall_default_join_as:type_name -> mtproto.Peer
-	2667, // 408: mtproto.ChatFull.theme_emoticon:type_name -> google.protobuf.StringValue
-	2668, // 409: mtproto.ChatFull.requests_pending:type_name -> google.protobuf.Int32Value
+	2669, // 408: mtproto.ChatFull.theme_emoticon:type_name -> google.protobuf.StringValue
+	2670, // 409: mtproto.ChatFull.requests_pending:type_name -> google.protobuf.Int32Value
 	260,  // 410: mtproto.ChatFull.available_reactions_FLAGCHATREACTIONS:type_name -> mtproto.ChatReactions
-	2668, // 411: mtproto.ChatFull.reactions_limit:type_name -> google.protobuf.Int32Value
-	2668, // 412: mtproto.ChatFull.participants_count:type_name -> google.protobuf.Int32Value
-	2668, // 413: mtproto.ChatFull.admins_count:type_name -> google.protobuf.Int32Value
-	2668, // 414: mtproto.ChatFull.kicked_count:type_name -> google.protobuf.Int32Value
-	2668, // 415: mtproto.ChatFull.banned_count:type_name -> google.protobuf.Int32Value
-	2668, // 416: mtproto.ChatFull.online_count:type_name -> google.protobuf.Int32Value
-	2666, // 417: mtproto.ChatFull.migrated_from_chat_id:type_name -> google.protobuf.Int64Value
-	2668, // 418: mtproto.ChatFull.migrated_from_max_id:type_name -> google.protobuf.Int32Value
+	2670, // 411: mtproto.ChatFull.reactions_limit:type_name -> google.protobuf.Int32Value
+	2670, // 412: mtproto.ChatFull.participants_count:type_name -> google.protobuf.Int32Value
+	2670, // 413: mtproto.ChatFull.admins_count:type_name -> google.protobuf.Int32Value
+	2670, // 414: mtproto.ChatFull.kicked_count:type_name -> google.protobuf.Int32Value
+	2670, // 415: mtproto.ChatFull.banned_count:type_name -> google.protobuf.Int32Value
+	2670, // 416: mtproto.ChatFull.online_count:type_name -> google.protobuf.Int32Value
+	2668, // 417: mtproto.ChatFull.migrated_from_chat_id:type_name -> google.protobuf.Int64Value
+	2670, // 418: mtproto.ChatFull.migrated_from_max_id:type_name -> google.protobuf.Int32Value
 	1524, // 419: mtproto.ChatFull.stickerset:type_name -> mtproto.StickerSet
-	2668, // 420: mtproto.ChatFull.available_min_id:type_name -> google.protobuf.Int32Value
-	2666, // 421: mtproto.ChatFull.linked_chat_id:type_name -> google.protobuf.Int64Value
+	2670, // 420: mtproto.ChatFull.available_min_id:type_name -> google.protobuf.Int32Value
+	2668, // 421: mtproto.ChatFull.linked_chat_id:type_name -> google.protobuf.Int64Value
 	202,  // 422: mtproto.ChatFull.location:type_name -> mtproto.ChannelLocation
-	2668, // 423: mtproto.ChatFull.slowmode_seconds:type_name -> google.protobuf.Int32Value
-	2668, // 424: mtproto.ChatFull.slowmode_next_send_date:type_name -> google.protobuf.Int32Value
-	2668, // 425: mtproto.ChatFull.stats_dc:type_name -> google.protobuf.Int32Value
+	2670, // 423: mtproto.ChatFull.slowmode_seconds:type_name -> google.protobuf.Int32Value
+	2670, // 424: mtproto.ChatFull.slowmode_next_send_date:type_name -> google.protobuf.Int32Value
+	2670, // 425: mtproto.ChatFull.stats_dc:type_name -> google.protobuf.Int32Value
 	1111, // 426: mtproto.ChatFull.default_send_as:type_name -> mtproto.Peer
 	1128, // 427: mtproto.ChatFull.stories:type_name -> mtproto.PeerStories
 	1812, // 428: mtproto.ChatFull.wallpaper:type_name -> mtproto.WallPaper
-	2668, // 429: mtproto.ChatFull.boosts_applied:type_name -> google.protobuf.Int32Value
-	2668, // 430: mtproto.ChatFull.boosts_unrestrict:type_name -> google.protobuf.Int32Value
+	2670, // 429: mtproto.ChatFull.boosts_applied:type_name -> google.protobuf.Int32Value
+	2670, // 430: mtproto.ChatFull.boosts_unrestrict:type_name -> google.protobuf.Int32Value
 	1524, // 431: mtproto.ChatFull.emojiset:type_name -> mtproto.StickerSet
 	97,   // 432: mtproto.ChatFull.bot_verification:type_name -> mtproto.BotVerification
-	2668, // 433: mtproto.ChatFull.stargifts_count:type_name -> google.protobuf.Int32Value
-	2666, // 434: mtproto.ChatFull.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
+	2670, // 433: mtproto.ChatFull.stargifts_count:type_name -> google.protobuf.Int32Value
+	2668, // 434: mtproto.ChatFull.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
 	1220, // 435: mtproto.ChatFull.main_tab:type_name -> mtproto.ProfileTab
-	2666, // 436: mtproto.ChatFull.guard_bot_id:type_name -> google.protobuf.Int64Value
+	2668, // 436: mtproto.ChatFull.guard_bot_id:type_name -> google.protobuf.Int64Value
 	269,  // 437: mtproto.ChatFull.linked_peers:type_name -> mtproto.CommunityPeer
-	2668, // 438: mtproto.ChatFull.peer_link_requests_pending:type_name -> google.protobuf.Int32Value
+	2670, // 438: mtproto.ChatFull.peer_link_requests_pending:type_name -> google.protobuf.Int32Value
 	2463, // 439: mtproto.ChatFull.share_theme:type_name -> mtproto.ShareTheme
 	238,  // 440: mtproto.TL_chatFull.data2:type_name -> mtproto.ChatFull
 	238,  // 441: mtproto.TL_channelFull.data2:type_name -> mtproto.ChatFull
 	238,  // 442: mtproto.TL_communityFull.data2:type_name -> mtproto.ChatFull
-	2665, // 443: mtproto.ChatInvite.constructor:type_name -> mtproto.TLConstructor
+	2667, // 443: mtproto.ChatInvite.constructor:type_name -> mtproto.TLConstructor
 	224,  // 444: mtproto.ChatInvite.chat:type_name -> mtproto.Chat
-	2667, // 445: mtproto.ChatInvite.about:type_name -> google.protobuf.StringValue
+	2669, // 445: mtproto.ChatInvite.about:type_name -> google.protobuf.StringValue
 	1153, // 446: mtproto.ChatInvite.photo:type_name -> mtproto.Photo
 	1783, // 447: mtproto.ChatInvite.participants:type_name -> mtproto.User
 	1487, // 448: mtproto.ChatInvite.subscription_pricing:type_name -> mtproto.StarsSubscriptionPricing
-	2666, // 449: mtproto.ChatInvite.subscription_form_id:type_name -> google.protobuf.Int64Value
+	2668, // 449: mtproto.ChatInvite.subscription_form_id:type_name -> google.protobuf.Int64Value
 	97,   // 450: mtproto.ChatInvite.bot_verification:type_name -> mtproto.BotVerification
 	242,  // 451: mtproto.TL_chatInviteAlready.data2:type_name -> mtproto.ChatInvite
 	242,  // 452: mtproto.TL_chatInvite.data2:type_name -> mtproto.ChatInvite
 	242,  // 453: mtproto.TL_chatInvitePeek.data2:type_name -> mtproto.ChatInvite
-	2665, // 454: mtproto.ChatInviteImporter.constructor:type_name -> mtproto.TLConstructor
-	2667, // 455: mtproto.ChatInviteImporter.about:type_name -> google.protobuf.StringValue
-	2666, // 456: mtproto.ChatInviteImporter.approved_by:type_name -> google.protobuf.Int64Value
+	2667, // 454: mtproto.ChatInviteImporter.constructor:type_name -> mtproto.TLConstructor
+	2669, // 455: mtproto.ChatInviteImporter.about:type_name -> google.protobuf.StringValue
+	2668, // 456: mtproto.ChatInviteImporter.approved_by:type_name -> google.protobuf.Int64Value
 	246,  // 457: mtproto.TL_chatInviteImporter.data2:type_name -> mtproto.ChatInviteImporter
-	2665, // 458: mtproto.ChatOnlines.constructor:type_name -> mtproto.TLConstructor
+	2667, // 458: mtproto.ChatOnlines.constructor:type_name -> mtproto.TLConstructor
 	248,  // 459: mtproto.TL_chatOnlines.data2:type_name -> mtproto.ChatOnlines
-	2665, // 460: mtproto.ChatParticipant.constructor:type_name -> mtproto.TLConstructor
-	2667, // 461: mtproto.ChatParticipant.rank:type_name -> google.protobuf.StringValue
+	2667, // 460: mtproto.ChatParticipant.constructor:type_name -> mtproto.TLConstructor
+	2669, // 461: mtproto.ChatParticipant.rank:type_name -> google.protobuf.StringValue
 	250,  // 462: mtproto.TL_chatParticipant.data2:type_name -> mtproto.ChatParticipant
 	250,  // 463: mtproto.TL_chatParticipantCreator.data2:type_name -> mtproto.ChatParticipant
 	250,  // 464: mtproto.TL_chatParticipantAdmin.data2:type_name -> mtproto.ChatParticipant
-	2665, // 465: mtproto.ChatParticipants.constructor:type_name -> mtproto.TLConstructor
+	2667, // 465: mtproto.ChatParticipants.constructor:type_name -> mtproto.TLConstructor
 	250,  // 466: mtproto.ChatParticipants.self_participant:type_name -> mtproto.ChatParticipant
 	250,  // 467: mtproto.ChatParticipants.participants:type_name -> mtproto.ChatParticipant
 	254,  // 468: mtproto.TL_chatParticipantsForbidden.data2:type_name -> mtproto.ChatParticipants
 	254,  // 469: mtproto.TL_chatParticipants.data2:type_name -> mtproto.ChatParticipants
-	2665, // 470: mtproto.ChatPhoto.constructor:type_name -> mtproto.TLConstructor
+	2667, // 470: mtproto.ChatPhoto.constructor:type_name -> mtproto.TLConstructor
 	257,  // 471: mtproto.TL_chatPhotoEmpty.data2:type_name -> mtproto.ChatPhoto
 	257,  // 472: mtproto.TL_chatPhoto.data2:type_name -> mtproto.ChatPhoto
-	2665, // 473: mtproto.ChatReactions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 473: mtproto.ChatReactions.constructor:type_name -> mtproto.TLConstructor
 	1234, // 474: mtproto.ChatReactions.reactions:type_name -> mtproto.Reaction
 	260,  // 475: mtproto.TL_chatReactionsNone.data2:type_name -> mtproto.ChatReactions
 	260,  // 476: mtproto.TL_chatReactionsAll.data2:type_name -> mtproto.ChatReactions
 	260,  // 477: mtproto.TL_chatReactionsSome.data2:type_name -> mtproto.ChatReactions
-	2665, // 478: mtproto.ChatTheme.constructor:type_name -> mtproto.TLConstructor
+	2667, // 478: mtproto.ChatTheme.constructor:type_name -> mtproto.TLConstructor
 	1431, // 479: mtproto.ChatTheme.gift:type_name -> mtproto.StarGift
 	1557, // 480: mtproto.ChatTheme.theme_settings:type_name -> mtproto.ThemeSettings
 	264,  // 481: mtproto.TL_chatTheme.data2:type_name -> mtproto.ChatTheme
 	264,  // 482: mtproto.TL_chatThemeUniqueGift.data2:type_name -> mtproto.ChatTheme
-	2665, // 483: mtproto.CodeSettings.constructor:type_name -> mtproto.TLConstructor
-	2667, // 484: mtproto.CodeSettings.token:type_name -> google.protobuf.StringValue
-	2669, // 485: mtproto.CodeSettings.app_sandbox:type_name -> mtproto.Bool
+	2667, // 483: mtproto.CodeSettings.constructor:type_name -> mtproto.TLConstructor
+	2669, // 484: mtproto.CodeSettings.token:type_name -> google.protobuf.StringValue
+	2671, // 485: mtproto.CodeSettings.app_sandbox:type_name -> mtproto.Bool
 	267,  // 486: mtproto.TL_codeSettings.data2:type_name -> mtproto.CodeSettings
-	2665, // 487: mtproto.CommunityPeer.constructor:type_name -> mtproto.TLConstructor
-	2669, // 488: mtproto.CommunityPeer.visible:type_name -> mtproto.Bool
+	2667, // 487: mtproto.CommunityPeer.constructor:type_name -> mtproto.TLConstructor
+	2671, // 488: mtproto.CommunityPeer.visible:type_name -> mtproto.Bool
 	1111, // 489: mtproto.CommunityPeer.peer:type_name -> mtproto.Peer
 	269,  // 490: mtproto.TL_communityPeer.data2:type_name -> mtproto.CommunityPeer
-	2665, // 491: mtproto.CommunityPeerRequest.constructor:type_name -> mtproto.TLConstructor
+	2667, // 491: mtproto.CommunityPeerRequest.constructor:type_name -> mtproto.TLConstructor
 	1111, // 492: mtproto.CommunityPeerRequest.peer:type_name -> mtproto.Peer
 	271,  // 493: mtproto.TL_communityPeerRequest.data2:type_name -> mtproto.CommunityPeerRequest
-	2665, // 494: mtproto.Config.constructor:type_name -> mtproto.TLConstructor
-	2669, // 495: mtproto.Config.test_mode:type_name -> mtproto.Bool
+	2667, // 494: mtproto.Config.constructor:type_name -> mtproto.TLConstructor
+	2671, // 495: mtproto.Config.test_mode:type_name -> mtproto.Bool
 	291,  // 496: mtproto.Config.dc_options:type_name -> mtproto.DcOption
-	2668, // 497: mtproto.Config.tmp_sessions:type_name -> google.protobuf.Int32Value
-	2667, // 498: mtproto.Config.autoupdate_url_prefix:type_name -> google.protobuf.StringValue
-	2667, // 499: mtproto.Config.gif_search_username:type_name -> google.protobuf.StringValue
-	2667, // 500: mtproto.Config.venue_search_username:type_name -> google.protobuf.StringValue
-	2667, // 501: mtproto.Config.img_search_username:type_name -> google.protobuf.StringValue
-	2667, // 502: mtproto.Config.static_maps_provider:type_name -> google.protobuf.StringValue
-	2667, // 503: mtproto.Config.suggested_lang_code:type_name -> google.protobuf.StringValue
-	2668, // 504: mtproto.Config.lang_pack_version:type_name -> google.protobuf.Int32Value
-	2668, // 505: mtproto.Config.base_lang_pack_version:type_name -> google.protobuf.Int32Value
+	2670, // 497: mtproto.Config.tmp_sessions:type_name -> google.protobuf.Int32Value
+	2669, // 498: mtproto.Config.autoupdate_url_prefix:type_name -> google.protobuf.StringValue
+	2669, // 499: mtproto.Config.gif_search_username:type_name -> google.protobuf.StringValue
+	2669, // 500: mtproto.Config.venue_search_username:type_name -> google.protobuf.StringValue
+	2669, // 501: mtproto.Config.img_search_username:type_name -> google.protobuf.StringValue
+	2669, // 502: mtproto.Config.static_maps_provider:type_name -> google.protobuf.StringValue
+	2669, // 503: mtproto.Config.suggested_lang_code:type_name -> google.protobuf.StringValue
+	2670, // 504: mtproto.Config.lang_pack_version:type_name -> google.protobuf.Int32Value
+	2670, // 505: mtproto.Config.base_lang_pack_version:type_name -> google.protobuf.Int32Value
 	1234, // 506: mtproto.Config.reactions_default:type_name -> mtproto.Reaction
-	2667, // 507: mtproto.Config.autologin_token:type_name -> google.protobuf.StringValue
+	2669, // 507: mtproto.Config.autologin_token:type_name -> google.protobuf.StringValue
 	273,  // 508: mtproto.TL_config.data2:type_name -> mtproto.Config
-	2665, // 509: mtproto.ConnectedBot.constructor:type_name -> mtproto.TLConstructor
+	2667, // 509: mtproto.ConnectedBot.constructor:type_name -> mtproto.TLConstructor
 	113,  // 510: mtproto.ConnectedBot.recipients_BUSINESSBOTRECIPIENTS:type_name -> mtproto.BusinessBotRecipients
 	115,  // 511: mtproto.ConnectedBot.rights:type_name -> mtproto.BusinessBotRights
-	2667, // 512: mtproto.ConnectedBot.device:type_name -> google.protobuf.StringValue
-	2668, // 513: mtproto.ConnectedBot.date:type_name -> google.protobuf.Int32Value
-	2667, // 514: mtproto.ConnectedBot.location:type_name -> google.protobuf.StringValue
+	2669, // 512: mtproto.ConnectedBot.device:type_name -> google.protobuf.StringValue
+	2670, // 513: mtproto.ConnectedBot.date:type_name -> google.protobuf.Int32Value
+	2669, // 514: mtproto.ConnectedBot.location:type_name -> google.protobuf.StringValue
 	125,  // 515: mtproto.ConnectedBot.recipients_BUSINESSRECIPIENTS:type_name -> mtproto.BusinessRecipients
 	275,  // 516: mtproto.TL_connectedBot.data2:type_name -> mtproto.ConnectedBot
-	2665, // 517: mtproto.ConnectedBotStarRef.constructor:type_name -> mtproto.TLConstructor
-	2668, // 518: mtproto.ConnectedBotStarRef.duration_months:type_name -> google.protobuf.Int32Value
+	2667, // 517: mtproto.ConnectedBotStarRef.constructor:type_name -> mtproto.TLConstructor
+	2670, // 518: mtproto.ConnectedBotStarRef.duration_months:type_name -> google.protobuf.Int32Value
 	277,  // 519: mtproto.TL_connectedBotStarRef.data2:type_name -> mtproto.ConnectedBotStarRef
-	2665, // 520: mtproto.Contact.constructor:type_name -> mtproto.TLConstructor
-	2669, // 521: mtproto.Contact.mutual:type_name -> mtproto.Bool
+	2667, // 520: mtproto.Contact.constructor:type_name -> mtproto.TLConstructor
+	2671, // 521: mtproto.Contact.mutual:type_name -> mtproto.Bool
 	279,  // 522: mtproto.TL_contact.data2:type_name -> mtproto.Contact
-	2665, // 523: mtproto.ContactBirthday.constructor:type_name -> mtproto.TLConstructor
+	2667, // 523: mtproto.ContactBirthday.constructor:type_name -> mtproto.TLConstructor
 	50,   // 524: mtproto.ContactBirthday.birthday:type_name -> mtproto.Birthday
 	281,  // 525: mtproto.TL_contactBirthday.data2:type_name -> mtproto.ContactBirthday
-	2665, // 526: mtproto.ContactData.constructor:type_name -> mtproto.TLConstructor
-	2667, // 527: mtproto.ContactData.first_name:type_name -> google.protobuf.StringValue
-	2667, // 528: mtproto.ContactData.last_name:type_name -> google.protobuf.StringValue
-	2667, // 529: mtproto.ContactData.phone:type_name -> google.protobuf.StringValue
+	2667, // 526: mtproto.ContactData.constructor:type_name -> mtproto.TLConstructor
+	2669, // 527: mtproto.ContactData.first_name:type_name -> google.protobuf.StringValue
+	2669, // 528: mtproto.ContactData.last_name:type_name -> google.protobuf.StringValue
+	2669, // 529: mtproto.ContactData.phone:type_name -> google.protobuf.StringValue
 	283,  // 530: mtproto.TL_contactData.data2:type_name -> mtproto.ContactData
-	2665, // 531: mtproto.ContactStatus.constructor:type_name -> mtproto.TLConstructor
+	2667, // 531: mtproto.ContactStatus.constructor:type_name -> mtproto.TLConstructor
 	1795, // 532: mtproto.ContactStatus.status:type_name -> mtproto.UserStatus
 	285,  // 533: mtproto.TL_contactStatus.data2:type_name -> mtproto.ContactStatus
-	2665, // 534: mtproto.CurrencyRate.constructor:type_name -> mtproto.TLConstructor
+	2667, // 534: mtproto.CurrencyRate.constructor:type_name -> mtproto.TLConstructor
 	287,  // 535: mtproto.TL_currencyRate.data2:type_name -> mtproto.CurrencyRate
-	2665, // 536: mtproto.DataJSON.constructor:type_name -> mtproto.TLConstructor
+	2667, // 536: mtproto.DataJSON.constructor:type_name -> mtproto.TLConstructor
 	289,  // 537: mtproto.TL_dataJSON.data2:type_name -> mtproto.DataJSON
-	2665, // 538: mtproto.DcOption.constructor:type_name -> mtproto.TLConstructor
+	2667, // 538: mtproto.DcOption.constructor:type_name -> mtproto.TLConstructor
 	291,  // 539: mtproto.TL_dcOption.data2:type_name -> mtproto.DcOption
-	2665, // 540: mtproto.DefaultHistoryTTL.constructor:type_name -> mtproto.TLConstructor
+	2667, // 540: mtproto.DefaultHistoryTTL.constructor:type_name -> mtproto.TLConstructor
 	293,  // 541: mtproto.TL_defaultHistoryTTL.data2:type_name -> mtproto.DefaultHistoryTTL
-	2665, // 542: mtproto.Dialog.constructor:type_name -> mtproto.TLConstructor
+	2667, // 542: mtproto.Dialog.constructor:type_name -> mtproto.TLConstructor
 	1111, // 543: mtproto.Dialog.peer:type_name -> mtproto.Peer
 	1124, // 544: mtproto.Dialog.notify_settings:type_name -> mtproto.PeerNotifySettings
-	2668, // 545: mtproto.Dialog.pts:type_name -> google.protobuf.Int32Value
+	2670, // 545: mtproto.Dialog.pts:type_name -> google.protobuf.Int32Value
 	323,  // 546: mtproto.Dialog.draft:type_name -> mtproto.DraftMessage
-	2668, // 547: mtproto.Dialog.folder_id:type_name -> google.protobuf.Int32Value
-	2668, // 548: mtproto.Dialog.ttl_period:type_name -> google.protobuf.Int32Value
+	2670, // 547: mtproto.Dialog.folder_id:type_name -> google.protobuf.Int32Value
+	2670, // 548: mtproto.Dialog.ttl_period:type_name -> google.protobuf.Int32Value
 	385,  // 549: mtproto.Dialog.folder:type_name -> mtproto.Folder
 	295,  // 550: mtproto.TL_dialog.data2:type_name -> mtproto.Dialog
 	295,  // 551: mtproto.TL_dialogFolder.data2:type_name -> mtproto.Dialog
 	295,  // 552: mtproto.TL_dialogCommunity.data2:type_name -> mtproto.Dialog
-	2665, // 553: mtproto.DialogFilter.constructor:type_name -> mtproto.TLConstructor
+	2667, // 553: mtproto.DialogFilter.constructor:type_name -> mtproto.TLConstructor
 	1553, // 554: mtproto.DialogFilter.title_TEXTWITHENTITIES:type_name -> mtproto.TextWithEntities
-	2667, // 555: mtproto.DialogFilter.emoticon:type_name -> google.protobuf.StringValue
-	2668, // 556: mtproto.DialogFilter.color:type_name -> google.protobuf.Int32Value
+	2669, // 555: mtproto.DialogFilter.emoticon:type_name -> google.protobuf.StringValue
+	2670, // 556: mtproto.DialogFilter.color:type_name -> google.protobuf.Int32Value
 	620,  // 557: mtproto.DialogFilter.pinned_peers:type_name -> mtproto.InputPeer
 	620,  // 558: mtproto.DialogFilter.include_peers:type_name -> mtproto.InputPeer
 	620,  // 559: mtproto.DialogFilter.exclude_peers:type_name -> mtproto.InputPeer
 	299,  // 560: mtproto.TL_dialogFilter.data2:type_name -> mtproto.DialogFilter
 	299,  // 561: mtproto.TL_dialogFilterDefault.data2:type_name -> mtproto.DialogFilter
 	299,  // 562: mtproto.TL_dialogFilterChatlist.data2:type_name -> mtproto.DialogFilter
-	2665, // 563: mtproto.DialogFilterSuggested.constructor:type_name -> mtproto.TLConstructor
+	2667, // 563: mtproto.DialogFilterSuggested.constructor:type_name -> mtproto.TLConstructor
 	299,  // 564: mtproto.DialogFilterSuggested.filter:type_name -> mtproto.DialogFilter
 	303,  // 565: mtproto.TL_dialogFilterSuggested.data2:type_name -> mtproto.DialogFilterSuggested
-	2665, // 566: mtproto.DialogPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 566: mtproto.DialogPeer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 567: mtproto.DialogPeer.peer:type_name -> mtproto.Peer
 	305,  // 568: mtproto.TL_dialogPeer.data2:type_name -> mtproto.DialogPeer
 	305,  // 569: mtproto.TL_dialogPeerFolder.data2:type_name -> mtproto.DialogPeer
 	305,  // 570: mtproto.TL_dialogPeerCommunity.data2:type_name -> mtproto.DialogPeer
-	2665, // 571: mtproto.DisallowedGiftsSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 571: mtproto.DisallowedGiftsSettings.constructor:type_name -> mtproto.TLConstructor
 	309,  // 572: mtproto.TL_disallowedGiftsSettings.data2:type_name -> mtproto.DisallowedGiftsSettings
-	2665, // 573: mtproto.Document.constructor:type_name -> mtproto.TLConstructor
+	2667, // 573: mtproto.Document.constructor:type_name -> mtproto.TLConstructor
 	1156, // 574: mtproto.Document.thumbs:type_name -> mtproto.PhotoSize
 	1806, // 575: mtproto.Document.video_thumbs:type_name -> mtproto.VideoSize
 	314,  // 576: mtproto.Document.attributes:type_name -> mtproto.DocumentAttribute
 	311,  // 577: mtproto.TL_documentEmpty.data2:type_name -> mtproto.Document
 	311,  // 578: mtproto.TL_document.data2:type_name -> mtproto.Document
-	2665, // 579: mtproto.DocumentAttribute.constructor:type_name -> mtproto.TLConstructor
+	2667, // 579: mtproto.DocumentAttribute.constructor:type_name -> mtproto.TLConstructor
 	695,  // 580: mtproto.DocumentAttribute.stickerset:type_name -> mtproto.InputStickerSet
 	801,  // 581: mtproto.DocumentAttribute.mask_coords:type_name -> mtproto.MaskCoords
-	2668, // 582: mtproto.DocumentAttribute.preload_prefix_size:type_name -> google.protobuf.Int32Value
-	2670, // 583: mtproto.DocumentAttribute.video_start_ts:type_name -> google.protobuf.DoubleValue
-	2667, // 584: mtproto.DocumentAttribute.video_codec:type_name -> google.protobuf.StringValue
-	2667, // 585: mtproto.DocumentAttribute.title:type_name -> google.protobuf.StringValue
-	2667, // 586: mtproto.DocumentAttribute.performer:type_name -> google.protobuf.StringValue
+	2670, // 582: mtproto.DocumentAttribute.preload_prefix_size:type_name -> google.protobuf.Int32Value
+	2672, // 583: mtproto.DocumentAttribute.video_start_ts:type_name -> google.protobuf.DoubleValue
+	2669, // 584: mtproto.DocumentAttribute.video_codec:type_name -> google.protobuf.StringValue
+	2669, // 585: mtproto.DocumentAttribute.title:type_name -> google.protobuf.StringValue
+	2669, // 586: mtproto.DocumentAttribute.performer:type_name -> google.protobuf.StringValue
 	314,  // 587: mtproto.TL_documentAttributeImageSize.data2:type_name -> mtproto.DocumentAttribute
 	314,  // 588: mtproto.TL_documentAttributeAnimated.data2:type_name -> mtproto.DocumentAttribute
 	314,  // 589: mtproto.TL_documentAttributeSticker.data2:type_name -> mtproto.DocumentAttribute
@@ -198465,179 +198624,179 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	314,  // 592: mtproto.TL_documentAttributeFilename.data2:type_name -> mtproto.DocumentAttribute
 	314,  // 593: mtproto.TL_documentAttributeHasStickers.data2:type_name -> mtproto.DocumentAttribute
 	314,  // 594: mtproto.TL_documentAttributeCustomEmoji.data2:type_name -> mtproto.DocumentAttribute
-	2665, // 595: mtproto.DraftMessage.constructor:type_name -> mtproto.TLConstructor
-	2668, // 596: mtproto.DraftMessage.date_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2667, // 595: mtproto.DraftMessage.constructor:type_name -> mtproto.TLConstructor
+	2670, // 596: mtproto.DraftMessage.date_FLAGINT32:type_name -> google.protobuf.Int32Value
 	667,  // 597: mtproto.DraftMessage.reply_to:type_name -> mtproto.InputReplyTo
 	899,  // 598: mtproto.DraftMessage.entities:type_name -> mtproto.MessageEntity
 	573,  // 599: mtproto.DraftMessage.media:type_name -> mtproto.InputMedia
-	2666, // 600: mtproto.DraftMessage.effect:type_name -> google.protobuf.Int64Value
+	2668, // 600: mtproto.DraftMessage.effect:type_name -> google.protobuf.Int64Value
 	1551, // 601: mtproto.DraftMessage.suggested_post:type_name -> mtproto.SuggestedPost
 	1295, // 602: mtproto.DraftMessage.rich_message:type_name -> mtproto.RichMessage
-	2668, // 603: mtproto.DraftMessage.reply_to_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 603: mtproto.DraftMessage.reply_to_msg_id:type_name -> google.protobuf.Int32Value
 	2513, // 604: mtproto.DraftMessage.ai_style:type_name -> mtproto.InputAiComposeStyle
 	323,  // 605: mtproto.TL_draftMessageEmpty.data2:type_name -> mtproto.DraftMessage
 	323,  // 606: mtproto.TL_draftMessage.data2:type_name -> mtproto.DraftMessage
-	2665, // 607: mtproto.EmailVerification.constructor:type_name -> mtproto.TLConstructor
+	2667, // 607: mtproto.EmailVerification.constructor:type_name -> mtproto.TLConstructor
 	326,  // 608: mtproto.TL_emailVerificationCode.data2:type_name -> mtproto.EmailVerification
 	326,  // 609: mtproto.TL_emailVerificationGoogle.data2:type_name -> mtproto.EmailVerification
 	326,  // 610: mtproto.TL_emailVerificationApple.data2:type_name -> mtproto.EmailVerification
-	2665, // 611: mtproto.EmailVerifyPurpose.constructor:type_name -> mtproto.TLConstructor
+	2667, // 611: mtproto.EmailVerifyPurpose.constructor:type_name -> mtproto.TLConstructor
 	330,  // 612: mtproto.TL_emailVerifyPurposeLoginSetup.data2:type_name -> mtproto.EmailVerifyPurpose
 	330,  // 613: mtproto.TL_emailVerifyPurposeLoginChange.data2:type_name -> mtproto.EmailVerifyPurpose
 	330,  // 614: mtproto.TL_emailVerifyPurposePassport.data2:type_name -> mtproto.EmailVerifyPurpose
-	2665, // 615: mtproto.EmojiGroup.constructor:type_name -> mtproto.TLConstructor
+	2667, // 615: mtproto.EmojiGroup.constructor:type_name -> mtproto.TLConstructor
 	334,  // 616: mtproto.TL_emojiGroup.data2:type_name -> mtproto.EmojiGroup
 	334,  // 617: mtproto.TL_emojiGroupGreeting.data2:type_name -> mtproto.EmojiGroup
 	334,  // 618: mtproto.TL_emojiGroupPremium.data2:type_name -> mtproto.EmojiGroup
-	2665, // 619: mtproto.EmojiKeyword.constructor:type_name -> mtproto.TLConstructor
+	2667, // 619: mtproto.EmojiKeyword.constructor:type_name -> mtproto.TLConstructor
 	338,  // 620: mtproto.TL_emojiKeyword.data2:type_name -> mtproto.EmojiKeyword
 	338,  // 621: mtproto.TL_emojiKeywordDeleted.data2:type_name -> mtproto.EmojiKeyword
-	2665, // 622: mtproto.EmojiKeywordsDifference.constructor:type_name -> mtproto.TLConstructor
+	2667, // 622: mtproto.EmojiKeywordsDifference.constructor:type_name -> mtproto.TLConstructor
 	338,  // 623: mtproto.EmojiKeywordsDifference.keywords:type_name -> mtproto.EmojiKeyword
 	341,  // 624: mtproto.TL_emojiKeywordsDifference.data2:type_name -> mtproto.EmojiKeywordsDifference
-	2665, // 625: mtproto.EmojiLanguage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 625: mtproto.EmojiLanguage.constructor:type_name -> mtproto.TLConstructor
 	343,  // 626: mtproto.TL_emojiLanguage.data2:type_name -> mtproto.EmojiLanguage
-	2665, // 627: mtproto.EmojiList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 627: mtproto.EmojiList.constructor:type_name -> mtproto.TLConstructor
 	345,  // 628: mtproto.TL_emojiListNotModified.data2:type_name -> mtproto.EmojiList
 	345,  // 629: mtproto.TL_emojiList.data2:type_name -> mtproto.EmojiList
-	2665, // 630: mtproto.EmojiStatus.constructor:type_name -> mtproto.TLConstructor
-	2668, // 631: mtproto.EmojiStatus.until_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2667, // 630: mtproto.EmojiStatus.constructor:type_name -> mtproto.TLConstructor
+	2670, // 631: mtproto.EmojiStatus.until_FLAGINT32:type_name -> google.protobuf.Int32Value
 	348,  // 632: mtproto.TL_emojiStatusEmpty.data2:type_name -> mtproto.EmojiStatus
 	348,  // 633: mtproto.TL_emojiStatus.data2:type_name -> mtproto.EmojiStatus
 	348,  // 634: mtproto.TL_emojiStatusCollectible.data2:type_name -> mtproto.EmojiStatus
 	348,  // 635: mtproto.TL_inputEmojiStatusCollectible.data2:type_name -> mtproto.EmojiStatus
 	348,  // 636: mtproto.TL_emojiStatusUntil.data2:type_name -> mtproto.EmojiStatus
-	2665, // 637: mtproto.EmojiURL.constructor:type_name -> mtproto.TLConstructor
+	2667, // 637: mtproto.EmojiURL.constructor:type_name -> mtproto.TLConstructor
 	354,  // 638: mtproto.TL_emojiURL.data2:type_name -> mtproto.EmojiURL
-	2665, // 639: mtproto.EncryptedChat.constructor:type_name -> mtproto.TLConstructor
-	2668, // 640: mtproto.EncryptedChat.folder_id:type_name -> google.protobuf.Int32Value
+	2667, // 639: mtproto.EncryptedChat.constructor:type_name -> mtproto.TLConstructor
+	2670, // 640: mtproto.EncryptedChat.folder_id:type_name -> google.protobuf.Int32Value
 	356,  // 641: mtproto.TL_encryptedChatEmpty.data2:type_name -> mtproto.EncryptedChat
 	356,  // 642: mtproto.TL_encryptedChatWaiting.data2:type_name -> mtproto.EncryptedChat
 	356,  // 643: mtproto.TL_encryptedChatRequested.data2:type_name -> mtproto.EncryptedChat
 	356,  // 644: mtproto.TL_encryptedChat.data2:type_name -> mtproto.EncryptedChat
 	356,  // 645: mtproto.TL_encryptedChatDiscarded.data2:type_name -> mtproto.EncryptedChat
-	2665, // 646: mtproto.EncryptedFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 646: mtproto.EncryptedFile.constructor:type_name -> mtproto.TLConstructor
 	362,  // 647: mtproto.TL_encryptedFileEmpty.data2:type_name -> mtproto.EncryptedFile
 	362,  // 648: mtproto.TL_encryptedFile.data2:type_name -> mtproto.EncryptedFile
-	2665, // 649: mtproto.EncryptedMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 649: mtproto.EncryptedMessage.constructor:type_name -> mtproto.TLConstructor
 	362,  // 650: mtproto.EncryptedMessage.file:type_name -> mtproto.EncryptedFile
 	365,  // 651: mtproto.TL_encryptedMessage.data2:type_name -> mtproto.EncryptedMessage
 	365,  // 652: mtproto.TL_encryptedMessageService.data2:type_name -> mtproto.EncryptedMessage
-	2665, // 653: mtproto.EphemeralMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 653: mtproto.EphemeralMessage.constructor:type_name -> mtproto.TLConstructor
 	1111, // 654: mtproto.EphemeralMessage.from_id:type_name -> mtproto.Peer
 	1111, // 655: mtproto.EphemeralMessage.peer_id:type_name -> mtproto.Peer
-	2668, // 656: mtproto.EphemeralMessage.top_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 656: mtproto.EphemeralMessage.top_msg_id:type_name -> google.protobuf.Int32Value
 	899,  // 657: mtproto.EphemeralMessage.entities:type_name -> mtproto.MessageEntity
 	933,  // 658: mtproto.EphemeralMessage.media:type_name -> mtproto.MessageMedia
 	1258, // 659: mtproto.EphemeralMessage.reply_markup:type_name -> mtproto.ReplyMarkup
 	968,  // 660: mtproto.EphemeralMessage.reply_to:type_name -> mtproto.MessageReplyHeader
 	1295, // 661: mtproto.EphemeralMessage.rich_message:type_name -> mtproto.RichMessage
-	2666, // 662: mtproto.EphemeralMessage.chat_instance:type_name -> google.protobuf.Int64Value
-	2668, // 663: mtproto.EphemeralMessage.anchor_msg_id:type_name -> google.protobuf.Int32Value
+	2668, // 662: mtproto.EphemeralMessage.chat_instance:type_name -> google.protobuf.Int64Value
+	2670, // 663: mtproto.EphemeralMessage.anchor_msg_id:type_name -> google.protobuf.Int32Value
 	368,  // 664: mtproto.TL_ephemeralMessage.data2:type_name -> mtproto.EphemeralMessage
-	2665, // 665: mtproto.ExportedChatInvite.constructor:type_name -> mtproto.TLConstructor
-	2668, // 666: mtproto.ExportedChatInvite.start_date:type_name -> google.protobuf.Int32Value
-	2668, // 667: mtproto.ExportedChatInvite.expire_date:type_name -> google.protobuf.Int32Value
-	2668, // 668: mtproto.ExportedChatInvite.usage_limit:type_name -> google.protobuf.Int32Value
-	2668, // 669: mtproto.ExportedChatInvite.usage:type_name -> google.protobuf.Int32Value
-	2668, // 670: mtproto.ExportedChatInvite.requested:type_name -> google.protobuf.Int32Value
-	2668, // 671: mtproto.ExportedChatInvite.subscription_expired:type_name -> google.protobuf.Int32Value
-	2667, // 672: mtproto.ExportedChatInvite.title:type_name -> google.protobuf.StringValue
+	2667, // 665: mtproto.ExportedChatInvite.constructor:type_name -> mtproto.TLConstructor
+	2670, // 666: mtproto.ExportedChatInvite.start_date:type_name -> google.protobuf.Int32Value
+	2670, // 667: mtproto.ExportedChatInvite.expire_date:type_name -> google.protobuf.Int32Value
+	2670, // 668: mtproto.ExportedChatInvite.usage_limit:type_name -> google.protobuf.Int32Value
+	2670, // 669: mtproto.ExportedChatInvite.usage:type_name -> google.protobuf.Int32Value
+	2670, // 670: mtproto.ExportedChatInvite.requested:type_name -> google.protobuf.Int32Value
+	2670, // 671: mtproto.ExportedChatInvite.subscription_expired:type_name -> google.protobuf.Int32Value
+	2669, // 672: mtproto.ExportedChatInvite.title:type_name -> google.protobuf.StringValue
 	1487, // 673: mtproto.ExportedChatInvite.subscription_pricing:type_name -> mtproto.StarsSubscriptionPricing
 	370,  // 674: mtproto.TL_chatInviteExported.data2:type_name -> mtproto.ExportedChatInvite
 	370,  // 675: mtproto.TL_chatInvitePublicJoinRequests.data2:type_name -> mtproto.ExportedChatInvite
-	2665, // 676: mtproto.ExportedChatlistInvite.constructor:type_name -> mtproto.TLConstructor
+	2667, // 676: mtproto.ExportedChatlistInvite.constructor:type_name -> mtproto.TLConstructor
 	1111, // 677: mtproto.ExportedChatlistInvite.peers:type_name -> mtproto.Peer
 	373,  // 678: mtproto.TL_exportedChatlistInvite.data2:type_name -> mtproto.ExportedChatlistInvite
-	2665, // 679: mtproto.ExportedContactToken.constructor:type_name -> mtproto.TLConstructor
+	2667, // 679: mtproto.ExportedContactToken.constructor:type_name -> mtproto.TLConstructor
 	375,  // 680: mtproto.TL_exportedContactToken.data2:type_name -> mtproto.ExportedContactToken
-	2665, // 681: mtproto.ExportedMessageLink.constructor:type_name -> mtproto.TLConstructor
+	2667, // 681: mtproto.ExportedMessageLink.constructor:type_name -> mtproto.TLConstructor
 	377,  // 682: mtproto.TL_exportedMessageLink.data2:type_name -> mtproto.ExportedMessageLink
-	2665, // 683: mtproto.ExportedStoryLink.constructor:type_name -> mtproto.TLConstructor
+	2667, // 683: mtproto.ExportedStoryLink.constructor:type_name -> mtproto.TLConstructor
 	379,  // 684: mtproto.TL_exportedStoryLink.data2:type_name -> mtproto.ExportedStoryLink
-	2665, // 685: mtproto.FactCheck.constructor:type_name -> mtproto.TLConstructor
-	2667, // 686: mtproto.FactCheck.country:type_name -> google.protobuf.StringValue
+	2667, // 685: mtproto.FactCheck.constructor:type_name -> mtproto.TLConstructor
+	2669, // 686: mtproto.FactCheck.country:type_name -> google.protobuf.StringValue
 	1553, // 687: mtproto.FactCheck.text:type_name -> mtproto.TextWithEntities
 	381,  // 688: mtproto.TL_factCheck.data2:type_name -> mtproto.FactCheck
-	2665, // 689: mtproto.FileHash.constructor:type_name -> mtproto.TLConstructor
+	2667, // 689: mtproto.FileHash.constructor:type_name -> mtproto.TLConstructor
 	383,  // 690: mtproto.TL_fileHash.data2:type_name -> mtproto.FileHash
-	2665, // 691: mtproto.Folder.constructor:type_name -> mtproto.TLConstructor
+	2667, // 691: mtproto.Folder.constructor:type_name -> mtproto.TLConstructor
 	257,  // 692: mtproto.Folder.photo:type_name -> mtproto.ChatPhoto
 	385,  // 693: mtproto.TL_folder.data2:type_name -> mtproto.Folder
-	2665, // 694: mtproto.FolderPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 694: mtproto.FolderPeer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 695: mtproto.FolderPeer.peer:type_name -> mtproto.Peer
 	387,  // 696: mtproto.TL_folderPeer.data2:type_name -> mtproto.FolderPeer
-	2665, // 697: mtproto.ForumTopic.constructor:type_name -> mtproto.TLConstructor
+	2667, // 697: mtproto.ForumTopic.constructor:type_name -> mtproto.TLConstructor
 	1111, // 698: mtproto.ForumTopic.peer:type_name -> mtproto.Peer
-	2666, // 699: mtproto.ForumTopic.icon_emoji_id:type_name -> google.protobuf.Int64Value
+	2668, // 699: mtproto.ForumTopic.icon_emoji_id:type_name -> google.protobuf.Int64Value
 	1111, // 700: mtproto.ForumTopic.from_id:type_name -> mtproto.Peer
 	1124, // 701: mtproto.ForumTopic.notify_settings:type_name -> mtproto.PeerNotifySettings
 	323,  // 702: mtproto.ForumTopic.draft:type_name -> mtproto.DraftMessage
 	389,  // 703: mtproto.TL_forumTopicDeleted.data2:type_name -> mtproto.ForumTopic
 	389,  // 704: mtproto.TL_forumTopic.data2:type_name -> mtproto.ForumTopic
-	2665, // 705: mtproto.FoundStory.constructor:type_name -> mtproto.TLConstructor
+	2667, // 705: mtproto.FoundStory.constructor:type_name -> mtproto.TLConstructor
 	1111, // 706: mtproto.FoundStory.peer:type_name -> mtproto.Peer
 	1537, // 707: mtproto.FoundStory.story:type_name -> mtproto.StoryItem
 	392,  // 708: mtproto.TL_foundStory.data2:type_name -> mtproto.FoundStory
-	2665, // 709: mtproto.Game.constructor:type_name -> mtproto.TLConstructor
+	2667, // 709: mtproto.Game.constructor:type_name -> mtproto.TLConstructor
 	1153, // 710: mtproto.Game.photo:type_name -> mtproto.Photo
 	311,  // 711: mtproto.Game.document:type_name -> mtproto.Document
 	394,  // 712: mtproto.TL_game.data2:type_name -> mtproto.Game
-	2665, // 713: mtproto.GeoPoint.constructor:type_name -> mtproto.TLConstructor
-	2668, // 714: mtproto.GeoPoint.accuracy_radius:type_name -> google.protobuf.Int32Value
+	2667, // 713: mtproto.GeoPoint.constructor:type_name -> mtproto.TLConstructor
+	2670, // 714: mtproto.GeoPoint.accuracy_radius:type_name -> google.protobuf.Int32Value
 	396,  // 715: mtproto.TL_geoPointEmpty.data2:type_name -> mtproto.GeoPoint
 	396,  // 716: mtproto.TL_geoPoint.data2:type_name -> mtproto.GeoPoint
-	2665, // 717: mtproto.GeoPointAddress.constructor:type_name -> mtproto.TLConstructor
-	2667, // 718: mtproto.GeoPointAddress.state:type_name -> google.protobuf.StringValue
-	2667, // 719: mtproto.GeoPointAddress.city:type_name -> google.protobuf.StringValue
-	2667, // 720: mtproto.GeoPointAddress.street:type_name -> google.protobuf.StringValue
+	2667, // 717: mtproto.GeoPointAddress.constructor:type_name -> mtproto.TLConstructor
+	2669, // 718: mtproto.GeoPointAddress.state:type_name -> google.protobuf.StringValue
+	2669, // 719: mtproto.GeoPointAddress.city:type_name -> google.protobuf.StringValue
+	2669, // 720: mtproto.GeoPointAddress.street:type_name -> google.protobuf.StringValue
 	399,  // 721: mtproto.TL_geoPointAddress.data2:type_name -> mtproto.GeoPointAddress
-	2665, // 722: mtproto.GlobalPrivacySettings.constructor:type_name -> mtproto.TLConstructor
-	2666, // 723: mtproto.GlobalPrivacySettings.noncontact_peers_paid_stars:type_name -> google.protobuf.Int64Value
+	2667, // 722: mtproto.GlobalPrivacySettings.constructor:type_name -> mtproto.TLConstructor
+	2668, // 723: mtproto.GlobalPrivacySettings.noncontact_peers_paid_stars:type_name -> google.protobuf.Int64Value
 	309,  // 724: mtproto.GlobalPrivacySettings.disallowed_gifts:type_name -> mtproto.DisallowedGiftsSettings
-	2669, // 725: mtproto.GlobalPrivacySettings.archive_and_mute_new_noncontact_peers_FLAGBOOL:type_name -> mtproto.Bool
+	2671, // 725: mtproto.GlobalPrivacySettings.archive_and_mute_new_noncontact_peers_FLAGBOOL:type_name -> mtproto.Bool
 	401,  // 726: mtproto.TL_globalPrivacySettings.data2:type_name -> mtproto.GlobalPrivacySettings
-	2665, // 727: mtproto.GroupCall.constructor:type_name -> mtproto.TLConstructor
-	2667, // 728: mtproto.GroupCall.title:type_name -> google.protobuf.StringValue
-	2668, // 729: mtproto.GroupCall.stream_dc_id:type_name -> google.protobuf.Int32Value
-	2668, // 730: mtproto.GroupCall.record_start_date:type_name -> google.protobuf.Int32Value
-	2668, // 731: mtproto.GroupCall.schedule_date:type_name -> google.protobuf.Int32Value
-	2668, // 732: mtproto.GroupCall.unmuted_video_count:type_name -> google.protobuf.Int32Value
-	2667, // 733: mtproto.GroupCall.invite_link:type_name -> google.protobuf.StringValue
-	2666, // 734: mtproto.GroupCall.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
+	2667, // 727: mtproto.GroupCall.constructor:type_name -> mtproto.TLConstructor
+	2669, // 728: mtproto.GroupCall.title:type_name -> google.protobuf.StringValue
+	2670, // 729: mtproto.GroupCall.stream_dc_id:type_name -> google.protobuf.Int32Value
+	2670, // 730: mtproto.GroupCall.record_start_date:type_name -> google.protobuf.Int32Value
+	2670, // 731: mtproto.GroupCall.schedule_date:type_name -> google.protobuf.Int32Value
+	2670, // 732: mtproto.GroupCall.unmuted_video_count:type_name -> google.protobuf.Int32Value
+	2669, // 733: mtproto.GroupCall.invite_link:type_name -> google.protobuf.StringValue
+	2668, // 734: mtproto.GroupCall.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
 	1111, // 735: mtproto.GroupCall.default_send_as:type_name -> mtproto.Peer
-	2666, // 736: mtproto.GroupCall.conference_from_call:type_name -> google.protobuf.Int64Value
+	2668, // 736: mtproto.GroupCall.conference_from_call:type_name -> google.protobuf.Int64Value
 	403,  // 737: mtproto.TL_groupCallDiscarded.data2:type_name -> mtproto.GroupCall
 	403,  // 738: mtproto.TL_groupCall.data2:type_name -> mtproto.GroupCall
-	2665, // 739: mtproto.GroupCallDonor.constructor:type_name -> mtproto.TLConstructor
+	2667, // 739: mtproto.GroupCallDonor.constructor:type_name -> mtproto.TLConstructor
 	1111, // 740: mtproto.GroupCallDonor.peer_id:type_name -> mtproto.Peer
 	406,  // 741: mtproto.TL_groupCallDonor.data2:type_name -> mtproto.GroupCallDonor
-	2665, // 742: mtproto.GroupCallMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 742: mtproto.GroupCallMessage.constructor:type_name -> mtproto.TLConstructor
 	1111, // 743: mtproto.GroupCallMessage.from_id:type_name -> mtproto.Peer
 	1553, // 744: mtproto.GroupCallMessage.message:type_name -> mtproto.TextWithEntities
-	2666, // 745: mtproto.GroupCallMessage.paid_message_stars:type_name -> google.protobuf.Int64Value
+	2668, // 745: mtproto.GroupCallMessage.paid_message_stars:type_name -> google.protobuf.Int64Value
 	408,  // 746: mtproto.TL_groupCallMessage.data2:type_name -> mtproto.GroupCallMessage
-	2665, // 747: mtproto.GroupCallParticipant.constructor:type_name -> mtproto.TLConstructor
+	2667, // 747: mtproto.GroupCallParticipant.constructor:type_name -> mtproto.TLConstructor
 	1111, // 748: mtproto.GroupCallParticipant.peer:type_name -> mtproto.Peer
-	2668, // 749: mtproto.GroupCallParticipant.active_date:type_name -> google.protobuf.Int32Value
-	2668, // 750: mtproto.GroupCallParticipant.volume:type_name -> google.protobuf.Int32Value
-	2667, // 751: mtproto.GroupCallParticipant.about:type_name -> google.protobuf.StringValue
-	2666, // 752: mtproto.GroupCallParticipant.raise_hand_rating:type_name -> google.protobuf.Int64Value
+	2670, // 749: mtproto.GroupCallParticipant.active_date:type_name -> google.protobuf.Int32Value
+	2670, // 750: mtproto.GroupCallParticipant.volume:type_name -> google.protobuf.Int32Value
+	2669, // 751: mtproto.GroupCallParticipant.about:type_name -> google.protobuf.StringValue
+	2668, // 752: mtproto.GroupCallParticipant.raise_hand_rating:type_name -> google.protobuf.Int64Value
 	412,  // 753: mtproto.GroupCallParticipant.video:type_name -> mtproto.GroupCallParticipantVideo
 	412,  // 754: mtproto.GroupCallParticipant.presentation:type_name -> mtproto.GroupCallParticipantVideo
-	2666, // 755: mtproto.GroupCallParticipant.paid_stars_total:type_name -> google.protobuf.Int64Value
+	2668, // 755: mtproto.GroupCallParticipant.paid_stars_total:type_name -> google.protobuf.Int64Value
 	410,  // 756: mtproto.TL_groupCallParticipant.data2:type_name -> mtproto.GroupCallParticipant
-	2665, // 757: mtproto.GroupCallParticipantVideo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 757: mtproto.GroupCallParticipantVideo.constructor:type_name -> mtproto.TLConstructor
 	414,  // 758: mtproto.GroupCallParticipantVideo.source_groups:type_name -> mtproto.GroupCallParticipantVideoSourceGroup
-	2668, // 759: mtproto.GroupCallParticipantVideo.audio_source:type_name -> google.protobuf.Int32Value
+	2670, // 759: mtproto.GroupCallParticipantVideo.audio_source:type_name -> google.protobuf.Int32Value
 	412,  // 760: mtproto.TL_groupCallParticipantVideo.data2:type_name -> mtproto.GroupCallParticipantVideo
-	2665, // 761: mtproto.GroupCallParticipantVideoSourceGroup.constructor:type_name -> mtproto.TLConstructor
+	2667, // 761: mtproto.GroupCallParticipantVideoSourceGroup.constructor:type_name -> mtproto.TLConstructor
 	414,  // 762: mtproto.TL_groupCallParticipantVideoSourceGroup.data2:type_name -> mtproto.GroupCallParticipantVideoSourceGroup
-	2665, // 763: mtproto.GroupCallStreamChannel.constructor:type_name -> mtproto.TLConstructor
+	2667, // 763: mtproto.GroupCallStreamChannel.constructor:type_name -> mtproto.TLConstructor
 	416,  // 764: mtproto.TL_groupCallStreamChannel.data2:type_name -> mtproto.GroupCallStreamChannel
-	2665, // 765: mtproto.HighScore.constructor:type_name -> mtproto.TLConstructor
+	2667, // 765: mtproto.HighScore.constructor:type_name -> mtproto.TLConstructor
 	418,  // 766: mtproto.TL_highScore.data2:type_name -> mtproto.HighScore
-	2665, // 767: mtproto.ImmutableChat.constructor:type_name -> mtproto.TLConstructor
+	2667, // 767: mtproto.ImmutableChat.constructor:type_name -> mtproto.TLConstructor
 	1153, // 768: mtproto.ImmutableChat.photo:type_name -> mtproto.Photo
 	492,  // 769: mtproto.ImmutableChat.migrated_to:type_name -> mtproto.InputChannel
 	236,  // 770: mtproto.ImmutableChat.default_banned_rights:type_name -> mtproto.ChatBannedRights
@@ -198645,23 +198804,23 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	77,   // 772: mtproto.ImmutableChat.bot_info:type_name -> mtproto.BotInfo
 	553,  // 773: mtproto.ImmutableChat.call:type_name -> mtproto.InputGroupCall
 	420,  // 774: mtproto.TL_immutableChat.data2:type_name -> mtproto.ImmutableChat
-	2665, // 775: mtproto.ImmutableChatParticipant.constructor:type_name -> mtproto.TLConstructor
+	2667, // 775: mtproto.ImmutableChatParticipant.constructor:type_name -> mtproto.TLConstructor
 	232,  // 776: mtproto.ImmutableChatParticipant.admin_rights:type_name -> mtproto.ChatAdminRights
 	422,  // 777: mtproto.TL_immutableChatParticipant.data2:type_name -> mtproto.ImmutableChatParticipant
-	2665, // 778: mtproto.ImmutableUser.constructor:type_name -> mtproto.TLConstructor
+	2667, // 778: mtproto.ImmutableUser.constructor:type_name -> mtproto.TLConstructor
 	1786, // 779: mtproto.ImmutableUser.user:type_name -> mtproto.UserData
 	283,  // 780: mtproto.ImmutableUser.contacts:type_name -> mtproto.ContactData
 	283,  // 781: mtproto.ImmutableUser.reverse_contacts:type_name -> mtproto.ContactData
 	1205, // 782: mtproto.ImmutableUser.keys_privacy_rules:type_name -> mtproto.PrivacyKeyRules
 	424,  // 783: mtproto.TL_immutableUser.data2:type_name -> mtproto.ImmutableUser
-	2665, // 784: mtproto.ImportedContact.constructor:type_name -> mtproto.TLConstructor
+	2667, // 784: mtproto.ImportedContact.constructor:type_name -> mtproto.TLConstructor
 	426,  // 785: mtproto.TL_importedContact.data2:type_name -> mtproto.ImportedContact
-	2665, // 786: mtproto.InlineBotSwitchPM.constructor:type_name -> mtproto.TLConstructor
+	2667, // 786: mtproto.InlineBotSwitchPM.constructor:type_name -> mtproto.TLConstructor
 	428,  // 787: mtproto.TL_inlineBotSwitchPM.data2:type_name -> mtproto.InlineBotSwitchPM
-	2665, // 788: mtproto.InlineBotWebView.constructor:type_name -> mtproto.TLConstructor
+	2667, // 788: mtproto.InlineBotWebView.constructor:type_name -> mtproto.TLConstructor
 	430,  // 789: mtproto.TL_inlineBotWebView.data2:type_name -> mtproto.InlineBotWebView
-	2665, // 790: mtproto.InlineButtonType.constructor:type_name -> mtproto.TLConstructor
-	2667, // 791: mtproto.InlineButtonType.fwd_text:type_name -> google.protobuf.StringValue
+	2667, // 790: mtproto.InlineButtonType.constructor:type_name -> mtproto.TLConstructor
+	2669, // 791: mtproto.InlineButtonType.fwd_text:type_name -> google.protobuf.StringValue
 	730,  // 792: mtproto.InlineButtonType.bot:type_name -> mtproto.InputUser
 	445,  // 793: mtproto.InlineButtonType.peer_types:type_name -> mtproto.InlineQueryPeerType
 	730,  // 794: mtproto.InlineButtonType.user_id_INPUTUSER:type_name -> mtproto.InputUser
@@ -198677,38 +198836,38 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	432,  // 804: mtproto.TL_inputInlineButtonTypeUserProfile.data2:type_name -> mtproto.InlineButtonType
 	432,  // 805: mtproto.TL_inlineButtonTypeCopy.data2:type_name -> mtproto.InlineButtonType
 	432,  // 806: mtproto.TL_inlineButtonTypeDisabled.data2:type_name -> mtproto.InlineButtonType
-	2665, // 807: mtproto.InlineQueryPeerType.constructor:type_name -> mtproto.TLConstructor
+	2667, // 807: mtproto.InlineQueryPeerType.constructor:type_name -> mtproto.TLConstructor
 	445,  // 808: mtproto.TL_inlineQueryPeerTypeSameBotPM.data2:type_name -> mtproto.InlineQueryPeerType
 	445,  // 809: mtproto.TL_inlineQueryPeerTypePM.data2:type_name -> mtproto.InlineQueryPeerType
 	445,  // 810: mtproto.TL_inlineQueryPeerTypeChat.data2:type_name -> mtproto.InlineQueryPeerType
 	445,  // 811: mtproto.TL_inlineQueryPeerTypeMegagroup.data2:type_name -> mtproto.InlineQueryPeerType
 	445,  // 812: mtproto.TL_inlineQueryPeerTypeBroadcast.data2:type_name -> mtproto.InlineQueryPeerType
 	445,  // 813: mtproto.TL_inlineQueryPeerTypeBotPM.data2:type_name -> mtproto.InlineQueryPeerType
-	2665, // 814: mtproto.InputAiComposeTone.constructor:type_name -> mtproto.TLConstructor
+	2667, // 814: mtproto.InputAiComposeTone.constructor:type_name -> mtproto.TLConstructor
 	452,  // 815: mtproto.TL_inputAiComposeToneDefault.data2:type_name -> mtproto.InputAiComposeTone
 	452,  // 816: mtproto.TL_inputAiComposeToneID.data2:type_name -> mtproto.InputAiComposeTone
 	452,  // 817: mtproto.TL_inputAiComposeToneSlug.data2:type_name -> mtproto.InputAiComposeTone
 	452,  // 818: mtproto.TL_inputAiComposeToneSingleUse.data2:type_name -> mtproto.InputAiComposeTone
-	2665, // 819: mtproto.InputAppEvent.constructor:type_name -> mtproto.TLConstructor
+	2667, // 819: mtproto.InputAppEvent.constructor:type_name -> mtproto.TLConstructor
 	752,  // 820: mtproto.InputAppEvent.data:type_name -> mtproto.JSONValue
 	457,  // 821: mtproto.TL_inputAppEvent.data2:type_name -> mtproto.InputAppEvent
-	2665, // 822: mtproto.InputBotApp.constructor:type_name -> mtproto.TLConstructor
+	2667, // 822: mtproto.InputBotApp.constructor:type_name -> mtproto.TLConstructor
 	730,  // 823: mtproto.InputBotApp.bot_id:type_name -> mtproto.InputUser
 	459,  // 824: mtproto.TL_inputBotAppID.data2:type_name -> mtproto.InputBotApp
 	459,  // 825: mtproto.TL_inputBotAppShortName.data2:type_name -> mtproto.InputBotApp
-	2665, // 826: mtproto.InputBotInlineMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 826: mtproto.InputBotInlineMessage.constructor:type_name -> mtproto.TLConstructor
 	899,  // 827: mtproto.InputBotInlineMessage.entities:type_name -> mtproto.MessageEntity
 	1258, // 828: mtproto.InputBotInlineMessage.reply_markup:type_name -> mtproto.ReplyMarkup
 	550,  // 829: mtproto.InputBotInlineMessage.geo_point:type_name -> mtproto.InputGeoPoint
-	2668, // 830: mtproto.InputBotInlineMessage.heading:type_name -> google.protobuf.Int32Value
-	2668, // 831: mtproto.InputBotInlineMessage.period:type_name -> google.protobuf.Int32Value
-	2668, // 832: mtproto.InputBotInlineMessage.proximity_notification_radius:type_name -> google.protobuf.Int32Value
+	2670, // 830: mtproto.InputBotInlineMessage.heading:type_name -> google.protobuf.Int32Value
+	2670, // 831: mtproto.InputBotInlineMessage.period:type_name -> google.protobuf.Int32Value
+	2670, // 832: mtproto.InputBotInlineMessage.proximity_notification_radius:type_name -> google.protobuf.Int32Value
 	742,  // 833: mtproto.InputBotInlineMessage.photo:type_name -> mtproto.InputWebDocument
 	748,  // 834: mtproto.InputBotInlineMessage.invoice:type_name -> mtproto.Invoice
 	289,  // 835: mtproto.InputBotInlineMessage.provider_data:type_name -> mtproto.DataJSON
 	675,  // 836: mtproto.InputBotInlineMessage.rich_message:type_name -> mtproto.InputRichMessage
-	2667, // 837: mtproto.InputBotInlineMessage.public_data:type_name -> google.protobuf.StringValue
-	2667, // 838: mtproto.InputBotInlineMessage.chat_data:type_name -> google.protobuf.StringValue
+	2669, // 837: mtproto.InputBotInlineMessage.public_data:type_name -> google.protobuf.StringValue
+	2669, // 838: mtproto.InputBotInlineMessage.chat_data:type_name -> google.protobuf.StringValue
 	462,  // 839: mtproto.TL_inputBotInlineMessageMediaAuto.data2:type_name -> mtproto.InputBotInlineMessage
 	462,  // 840: mtproto.TL_inputBotInlineMessageText.data2:type_name -> mtproto.InputBotInlineMessage
 	462,  // 841: mtproto.TL_inputBotInlineMessageMediaGeo.data2:type_name -> mtproto.InputBotInlineMessage
@@ -198718,13 +198877,13 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	462,  // 845: mtproto.TL_inputBotInlineMessageMediaInvoice.data2:type_name -> mtproto.InputBotInlineMessage
 	462,  // 846: mtproto.TL_inputBotInlineMessageMediaWebPage.data2:type_name -> mtproto.InputBotInlineMessage
 	462,  // 847: mtproto.TL_inputBotInlineMessageRichMessage.data2:type_name -> mtproto.InputBotInlineMessage
-	2665, // 848: mtproto.InputBotInlineMessageID.constructor:type_name -> mtproto.TLConstructor
+	2667, // 848: mtproto.InputBotInlineMessageID.constructor:type_name -> mtproto.TLConstructor
 	472,  // 849: mtproto.TL_inputBotInlineMessageID.data2:type_name -> mtproto.InputBotInlineMessageID
 	472,  // 850: mtproto.TL_inputBotInlineMessageID64.data2:type_name -> mtproto.InputBotInlineMessageID
-	2665, // 851: mtproto.InputBotInlineResult.constructor:type_name -> mtproto.TLConstructor
-	2667, // 852: mtproto.InputBotInlineResult.title:type_name -> google.protobuf.StringValue
-	2667, // 853: mtproto.InputBotInlineResult.description:type_name -> google.protobuf.StringValue
-	2667, // 854: mtproto.InputBotInlineResult.url:type_name -> google.protobuf.StringValue
+	2667, // 851: mtproto.InputBotInlineResult.constructor:type_name -> mtproto.TLConstructor
+	2669, // 852: mtproto.InputBotInlineResult.title:type_name -> google.protobuf.StringValue
+	2669, // 853: mtproto.InputBotInlineResult.description:type_name -> google.protobuf.StringValue
+	2669, // 854: mtproto.InputBotInlineResult.url:type_name -> google.protobuf.StringValue
 	742,  // 855: mtproto.InputBotInlineResult.thumb:type_name -> mtproto.InputWebDocument
 	742,  // 856: mtproto.InputBotInlineResult.content:type_name -> mtproto.InputWebDocument
 	462,  // 857: mtproto.InputBotInlineResult.send_message:type_name -> mtproto.InputBotInlineMessage
@@ -198734,85 +198893,85 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	475,  // 861: mtproto.TL_inputBotInlineResultPhoto.data2:type_name -> mtproto.InputBotInlineResult
 	475,  // 862: mtproto.TL_inputBotInlineResultDocument.data2:type_name -> mtproto.InputBotInlineResult
 	475,  // 863: mtproto.TL_inputBotInlineResultGame.data2:type_name -> mtproto.InputBotInlineResult
-	2665, // 864: mtproto.InputBusinessAwayMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 864: mtproto.InputBusinessAwayMessage.constructor:type_name -> mtproto.TLConstructor
 	109,  // 865: mtproto.InputBusinessAwayMessage.schedule:type_name -> mtproto.BusinessAwayMessageSchedule
 	490,  // 866: mtproto.InputBusinessAwayMessage.recipients:type_name -> mtproto.InputBusinessRecipients
 	480,  // 867: mtproto.TL_inputBusinessAwayMessage.data2:type_name -> mtproto.InputBusinessAwayMessage
-	2665, // 868: mtproto.InputBusinessBotRecipients.constructor:type_name -> mtproto.TLConstructor
+	2667, // 868: mtproto.InputBusinessBotRecipients.constructor:type_name -> mtproto.TLConstructor
 	730,  // 869: mtproto.InputBusinessBotRecipients.users:type_name -> mtproto.InputUser
 	730,  // 870: mtproto.InputBusinessBotRecipients.exclude_users:type_name -> mtproto.InputUser
 	482,  // 871: mtproto.TL_inputBusinessBotRecipients.data2:type_name -> mtproto.InputBusinessBotRecipients
-	2665, // 872: mtproto.InputBusinessChatLink.constructor:type_name -> mtproto.TLConstructor
+	2667, // 872: mtproto.InputBusinessChatLink.constructor:type_name -> mtproto.TLConstructor
 	899,  // 873: mtproto.InputBusinessChatLink.entities:type_name -> mtproto.MessageEntity
-	2667, // 874: mtproto.InputBusinessChatLink.title:type_name -> google.protobuf.StringValue
+	2669, // 874: mtproto.InputBusinessChatLink.title:type_name -> google.protobuf.StringValue
 	484,  // 875: mtproto.TL_inputBusinessChatLink.data2:type_name -> mtproto.InputBusinessChatLink
-	2665, // 876: mtproto.InputBusinessGreetingMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 876: mtproto.InputBusinessGreetingMessage.constructor:type_name -> mtproto.TLConstructor
 	490,  // 877: mtproto.InputBusinessGreetingMessage.recipients:type_name -> mtproto.InputBusinessRecipients
 	486,  // 878: mtproto.TL_inputBusinessGreetingMessage.data2:type_name -> mtproto.InputBusinessGreetingMessage
-	2665, // 879: mtproto.InputBusinessIntro.constructor:type_name -> mtproto.TLConstructor
+	2667, // 879: mtproto.InputBusinessIntro.constructor:type_name -> mtproto.TLConstructor
 	520,  // 880: mtproto.InputBusinessIntro.sticker:type_name -> mtproto.InputDocument
 	488,  // 881: mtproto.TL_inputBusinessIntro.data2:type_name -> mtproto.InputBusinessIntro
-	2665, // 882: mtproto.InputBusinessRecipients.constructor:type_name -> mtproto.TLConstructor
+	2667, // 882: mtproto.InputBusinessRecipients.constructor:type_name -> mtproto.TLConstructor
 	730,  // 883: mtproto.InputBusinessRecipients.users:type_name -> mtproto.InputUser
 	490,  // 884: mtproto.TL_inputBusinessRecipients.data2:type_name -> mtproto.InputBusinessRecipients
-	2665, // 885: mtproto.InputChannel.constructor:type_name -> mtproto.TLConstructor
+	2667, // 885: mtproto.InputChannel.constructor:type_name -> mtproto.TLConstructor
 	620,  // 886: mtproto.InputChannel.peer:type_name -> mtproto.InputPeer
 	492,  // 887: mtproto.TL_inputChannelEmpty.data2:type_name -> mtproto.InputChannel
 	492,  // 888: mtproto.TL_inputChannel.data2:type_name -> mtproto.InputChannel
 	492,  // 889: mtproto.TL_inputChannelFromMessage.data2:type_name -> mtproto.InputChannel
-	2665, // 890: mtproto.InputChatPhoto.constructor:type_name -> mtproto.TLConstructor
+	2667, // 890: mtproto.InputChatPhoto.constructor:type_name -> mtproto.TLConstructor
 	530,  // 891: mtproto.InputChatPhoto.file:type_name -> mtproto.InputFile
 	530,  // 892: mtproto.InputChatPhoto.video:type_name -> mtproto.InputFile
-	2670, // 893: mtproto.InputChatPhoto.video_start_ts:type_name -> google.protobuf.DoubleValue
+	2672, // 893: mtproto.InputChatPhoto.video_start_ts:type_name -> google.protobuf.DoubleValue
 	1806, // 894: mtproto.InputChatPhoto.video_emoji_markup:type_name -> mtproto.VideoSize
 	633,  // 895: mtproto.InputChatPhoto.id:type_name -> mtproto.InputPhoto
 	496,  // 896: mtproto.TL_inputChatPhotoEmpty.data2:type_name -> mtproto.InputChatPhoto
 	496,  // 897: mtproto.TL_inputChatUploadedPhoto.data2:type_name -> mtproto.InputChatPhoto
 	496,  // 898: mtproto.TL_inputChatPhoto.data2:type_name -> mtproto.InputChatPhoto
-	2665, // 899: mtproto.InputChatTheme.constructor:type_name -> mtproto.TLConstructor
+	2667, // 899: mtproto.InputChatTheme.constructor:type_name -> mtproto.TLConstructor
 	500,  // 900: mtproto.TL_inputChatThemeEmpty.data2:type_name -> mtproto.InputChatTheme
 	500,  // 901: mtproto.TL_inputChatTheme.data2:type_name -> mtproto.InputChatTheme
 	500,  // 902: mtproto.TL_inputChatThemeUniqueGift.data2:type_name -> mtproto.InputChatTheme
-	2665, // 903: mtproto.InputChatlist.constructor:type_name -> mtproto.TLConstructor
+	2667, // 903: mtproto.InputChatlist.constructor:type_name -> mtproto.TLConstructor
 	504,  // 904: mtproto.TL_inputChatlistDialogFilter.data2:type_name -> mtproto.InputChatlist
-	2665, // 905: mtproto.InputCheckPasswordSRP.constructor:type_name -> mtproto.TLConstructor
+	2667, // 905: mtproto.InputCheckPasswordSRP.constructor:type_name -> mtproto.TLConstructor
 	506,  // 906: mtproto.TL_inputCheckPasswordEmpty.data2:type_name -> mtproto.InputCheckPasswordSRP
 	506,  // 907: mtproto.TL_inputCheckPasswordSRP.data2:type_name -> mtproto.InputCheckPasswordSRP
-	2665, // 908: mtproto.InputClientProxy.constructor:type_name -> mtproto.TLConstructor
+	2667, // 908: mtproto.InputClientProxy.constructor:type_name -> mtproto.TLConstructor
 	509,  // 909: mtproto.TL_inputClientProxy.data2:type_name -> mtproto.InputClientProxy
-	2665, // 910: mtproto.InputCollectible.constructor:type_name -> mtproto.TLConstructor
+	2667, // 910: mtproto.InputCollectible.constructor:type_name -> mtproto.TLConstructor
 	511,  // 911: mtproto.TL_inputCollectibleUsername.data2:type_name -> mtproto.InputCollectible
 	511,  // 912: mtproto.TL_inputCollectiblePhone.data2:type_name -> mtproto.InputCollectible
-	2665, // 913: mtproto.InputContact.constructor:type_name -> mtproto.TLConstructor
+	2667, // 913: mtproto.InputContact.constructor:type_name -> mtproto.TLConstructor
 	1553, // 914: mtproto.InputContact.note:type_name -> mtproto.TextWithEntities
 	514,  // 915: mtproto.TL_inputPhoneContact.data2:type_name -> mtproto.InputContact
-	2665, // 916: mtproto.InputDialogPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 916: mtproto.InputDialogPeer.constructor:type_name -> mtproto.TLConstructor
 	620,  // 917: mtproto.InputDialogPeer.peer:type_name -> mtproto.InputPeer
 	492,  // 918: mtproto.InputDialogPeer.community:type_name -> mtproto.InputChannel
 	516,  // 919: mtproto.TL_inputDialogPeer.data2:type_name -> mtproto.InputDialogPeer
 	516,  // 920: mtproto.TL_inputDialogPeerFolder.data2:type_name -> mtproto.InputDialogPeer
 	516,  // 921: mtproto.TL_inputDialogPeerCommunity.data2:type_name -> mtproto.InputDialogPeer
-	2665, // 922: mtproto.InputDocument.constructor:type_name -> mtproto.TLConstructor
+	2667, // 922: mtproto.InputDocument.constructor:type_name -> mtproto.TLConstructor
 	520,  // 923: mtproto.TL_inputDocumentEmpty.data2:type_name -> mtproto.InputDocument
 	520,  // 924: mtproto.TL_inputDocument.data2:type_name -> mtproto.InputDocument
-	2665, // 925: mtproto.InputEncryptedChat.constructor:type_name -> mtproto.TLConstructor
+	2667, // 925: mtproto.InputEncryptedChat.constructor:type_name -> mtproto.TLConstructor
 	523,  // 926: mtproto.TL_inputEncryptedChat.data2:type_name -> mtproto.InputEncryptedChat
-	2665, // 927: mtproto.InputEncryptedFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 927: mtproto.InputEncryptedFile.constructor:type_name -> mtproto.TLConstructor
 	525,  // 928: mtproto.TL_inputEncryptedFileEmpty.data2:type_name -> mtproto.InputEncryptedFile
 	525,  // 929: mtproto.TL_inputEncryptedFileUploaded.data2:type_name -> mtproto.InputEncryptedFile
 	525,  // 930: mtproto.TL_inputEncryptedFile.data2:type_name -> mtproto.InputEncryptedFile
 	525,  // 931: mtproto.TL_inputEncryptedFileBigUploaded.data2:type_name -> mtproto.InputEncryptedFile
-	2665, // 932: mtproto.InputFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 932: mtproto.InputFile.constructor:type_name -> mtproto.TLConstructor
 	520,  // 933: mtproto.InputFile.id_INPUTDOCUMENT:type_name -> mtproto.InputDocument
 	530,  // 934: mtproto.TL_inputFile.data2:type_name -> mtproto.InputFile
 	530,  // 935: mtproto.TL_inputFileBig.data2:type_name -> mtproto.InputFile
 	530,  // 936: mtproto.TL_inputFileStoryDocument.data2:type_name -> mtproto.InputFile
-	2665, // 937: mtproto.InputFileLocation.constructor:type_name -> mtproto.TLConstructor
+	2667, // 937: mtproto.InputFileLocation.constructor:type_name -> mtproto.TLConstructor
 	620,  // 938: mtproto.InputFileLocation.peer:type_name -> mtproto.InputPeer
 	695,  // 939: mtproto.InputFileLocation.stickerset:type_name -> mtproto.InputStickerSet
 	553,  // 940: mtproto.InputFileLocation.call:type_name -> mtproto.InputGroupCall
-	2668, // 941: mtproto.InputFileLocation.video_channel:type_name -> google.protobuf.Int32Value
-	2668, // 942: mtproto.InputFileLocation.video_quality:type_name -> google.protobuf.Int32Value
+	2670, // 941: mtproto.InputFileLocation.video_channel:type_name -> google.protobuf.Int32Value
+	2670, // 942: mtproto.InputFileLocation.video_quality:type_name -> google.protobuf.Int32Value
 	534,  // 943: mtproto.TL_inputFileLocation.data2:type_name -> mtproto.InputFileLocation
 	534,  // 944: mtproto.TL_inputEncryptedFileLocation.data2:type_name -> mtproto.InputFileLocation
 	534,  // 945: mtproto.TL_inputDocumentFileLocation.data2:type_name -> mtproto.InputFileLocation
@@ -198823,22 +198982,22 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	534,  // 950: mtproto.TL_inputPeerPhotoFileLocation.data2:type_name -> mtproto.InputFileLocation
 	534,  // 951: mtproto.TL_inputStickerSetThumb.data2:type_name -> mtproto.InputFileLocation
 	534,  // 952: mtproto.TL_inputGroupCallStream.data2:type_name -> mtproto.InputFileLocation
-	2665, // 953: mtproto.InputFolderPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 953: mtproto.InputFolderPeer.constructor:type_name -> mtproto.TLConstructor
 	620,  // 954: mtproto.InputFolderPeer.peer:type_name -> mtproto.InputPeer
 	545,  // 955: mtproto.TL_inputFolderPeer.data2:type_name -> mtproto.InputFolderPeer
-	2665, // 956: mtproto.InputGame.constructor:type_name -> mtproto.TLConstructor
+	2667, // 956: mtproto.InputGame.constructor:type_name -> mtproto.TLConstructor
 	730,  // 957: mtproto.InputGame.bot_id:type_name -> mtproto.InputUser
 	547,  // 958: mtproto.TL_inputGameID.data2:type_name -> mtproto.InputGame
 	547,  // 959: mtproto.TL_inputGameShortName.data2:type_name -> mtproto.InputGame
-	2665, // 960: mtproto.InputGeoPoint.constructor:type_name -> mtproto.TLConstructor
-	2668, // 961: mtproto.InputGeoPoint.accuracy_radius:type_name -> google.protobuf.Int32Value
+	2667, // 960: mtproto.InputGeoPoint.constructor:type_name -> mtproto.TLConstructor
+	2670, // 961: mtproto.InputGeoPoint.accuracy_radius:type_name -> google.protobuf.Int32Value
 	550,  // 962: mtproto.TL_inputGeoPointEmpty.data2:type_name -> mtproto.InputGeoPoint
 	550,  // 963: mtproto.TL_inputGeoPoint.data2:type_name -> mtproto.InputGeoPoint
-	2665, // 964: mtproto.InputGroupCall.constructor:type_name -> mtproto.TLConstructor
+	2667, // 964: mtproto.InputGroupCall.constructor:type_name -> mtproto.TLConstructor
 	553,  // 965: mtproto.TL_inputGroupCall.data2:type_name -> mtproto.InputGroupCall
 	553,  // 966: mtproto.TL_inputGroupCallSlug.data2:type_name -> mtproto.InputGroupCall
 	553,  // 967: mtproto.TL_inputGroupCallInviteMessage.data2:type_name -> mtproto.InputGroupCall
-	2665, // 968: mtproto.InputInvoice.constructor:type_name -> mtproto.TLConstructor
+	2667, // 968: mtproto.InputInvoice.constructor:type_name -> mtproto.TLConstructor
 	620,  // 969: mtproto.InputInvoice.peer:type_name -> mtproto.InputPeer
 	713,  // 970: mtproto.InputInvoice.purpose:type_name -> mtproto.InputStorePaymentPurpose
 	1181, // 971: mtproto.InputInvoice.option_PREMIUMGIFTCODEOPTION:type_name -> mtproto.PremiumGiftCodeOption
@@ -198864,43 +199023,43 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	557,  // 991: mtproto.TL_inputInvoicePremiumAuthCode.data2:type_name -> mtproto.InputInvoice
 	557,  // 992: mtproto.TL_inputInvoiceStarGiftDropOriginalDetails.data2:type_name -> mtproto.InputInvoice
 	557,  // 993: mtproto.TL_inputInvoiceStarGiftAuctionBid.data2:type_name -> mtproto.InputInvoice
-	2665, // 994: mtproto.InputMedia.constructor:type_name -> mtproto.TLConstructor
+	2667, // 994: mtproto.InputMedia.constructor:type_name -> mtproto.TLConstructor
 	530,  // 995: mtproto.InputMedia.file:type_name -> mtproto.InputFile
 	520,  // 996: mtproto.InputMedia.stickers:type_name -> mtproto.InputDocument
-	2668, // 997: mtproto.InputMedia.ttl_seconds:type_name -> google.protobuf.Int32Value
+	2670, // 997: mtproto.InputMedia.ttl_seconds:type_name -> google.protobuf.Int32Value
 	520,  // 998: mtproto.InputMedia.video:type_name -> mtproto.InputDocument
 	633,  // 999: mtproto.InputMedia.id_INPUTPHOTO:type_name -> mtproto.InputPhoto
 	550,  // 1000: mtproto.InputMedia.geo_point:type_name -> mtproto.InputGeoPoint
 	530,  // 1001: mtproto.InputMedia.thumb:type_name -> mtproto.InputFile
 	314,  // 1002: mtproto.InputMedia.attributes:type_name -> mtproto.DocumentAttribute
 	633,  // 1003: mtproto.InputMedia.video_cover:type_name -> mtproto.InputPhoto
-	2668, // 1004: mtproto.InputMedia.video_timestamp:type_name -> google.protobuf.Int32Value
+	2670, // 1004: mtproto.InputMedia.video_timestamp:type_name -> google.protobuf.Int32Value
 	520,  // 1005: mtproto.InputMedia.id_INPUTDOCUMENT:type_name -> mtproto.InputDocument
-	2667, // 1006: mtproto.InputMedia.query:type_name -> google.protobuf.StringValue
+	2669, // 1006: mtproto.InputMedia.query:type_name -> google.protobuf.StringValue
 	547,  // 1007: mtproto.InputMedia.id_INPUTGAME:type_name -> mtproto.InputGame
 	742,  // 1008: mtproto.InputMedia.photo:type_name -> mtproto.InputWebDocument
 	748,  // 1009: mtproto.InputMedia.invoice:type_name -> mtproto.Invoice
-	2667, // 1010: mtproto.InputMedia.provider_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2669, // 1010: mtproto.InputMedia.provider_FLAGSTRING:type_name -> google.protobuf.StringValue
 	289,  // 1011: mtproto.InputMedia.provider_data:type_name -> mtproto.DataJSON
-	2667, // 1012: mtproto.InputMedia.start_param:type_name -> google.protobuf.StringValue
+	2669, // 1012: mtproto.InputMedia.start_param:type_name -> google.protobuf.StringValue
 	573,  // 1013: mtproto.InputMedia.extended_media_FLAGINPUTMEDIA:type_name -> mtproto.InputMedia
-	2668, // 1014: mtproto.InputMedia.heading:type_name -> google.protobuf.Int32Value
-	2668, // 1015: mtproto.InputMedia.period:type_name -> google.protobuf.Int32Value
-	2668, // 1016: mtproto.InputMedia.proximity_notification_radius:type_name -> google.protobuf.Int32Value
+	2670, // 1014: mtproto.InputMedia.heading:type_name -> google.protobuf.Int32Value
+	2670, // 1015: mtproto.InputMedia.period:type_name -> google.protobuf.Int32Value
+	2670, // 1016: mtproto.InputMedia.proximity_notification_radius:type_name -> google.protobuf.Int32Value
 	1163, // 1017: mtproto.InputMedia.poll:type_name -> mtproto.Poll
 	573,  // 1018: mtproto.InputMedia.attached_media:type_name -> mtproto.InputMedia
-	2667, // 1019: mtproto.InputMedia.solution:type_name -> google.protobuf.StringValue
+	2669, // 1019: mtproto.InputMedia.solution:type_name -> google.protobuf.StringValue
 	899,  // 1020: mtproto.InputMedia.solution_entities:type_name -> mtproto.MessageEntity
 	573,  // 1021: mtproto.InputMedia.solution_media:type_name -> mtproto.InputMedia
 	620,  // 1022: mtproto.InputMedia.peer:type_name -> mtproto.InputPeer
 	573,  // 1023: mtproto.InputMedia.extended_media_VECTORINPUTMEDIA:type_name -> mtproto.InputMedia
-	2667, // 1024: mtproto.InputMedia.payload_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2669, // 1024: mtproto.InputMedia.payload_FLAGSTRING:type_name -> google.protobuf.StringValue
 	1565, // 1025: mtproto.InputMedia.todo:type_name -> mtproto.TodoList
 	730,  // 1026: mtproto.InputMedia.user_id:type_name -> mtproto.InputUser
 	52,   // 1027: mtproto.InputMedia.biz_data:type_name -> mtproto.BizDataRaw
-	2667, // 1028: mtproto.InputMedia.public_data:type_name -> google.protobuf.StringValue
-	2667, // 1029: mtproto.InputMedia.chat_data:type_name -> google.protobuf.StringValue
-	2668, // 1030: mtproto.InputMedia.start_ts:type_name -> google.protobuf.Int32Value
+	2669, // 1028: mtproto.InputMedia.public_data:type_name -> google.protobuf.StringValue
+	2669, // 1029: mtproto.InputMedia.chat_data:type_name -> google.protobuf.StringValue
+	2670, // 1030: mtproto.InputMedia.start_ts:type_name -> google.protobuf.Int32Value
 	2595, // 1031: mtproto.InputMedia.playlist:type_name -> mtproto.InputPlumaMusicPlaylist
 	573,  // 1032: mtproto.TL_inputMediaEmpty.data2:type_name -> mtproto.InputMedia
 	573,  // 1033: mtproto.TL_inputMediaUploadedPhoto.data2:type_name -> mtproto.InputMedia
@@ -198923,19 +199082,19 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	573,  // 1050: mtproto.TL_inputMediaTodo.data2:type_name -> mtproto.InputMedia
 	573,  // 1051: mtproto.TL_inputMediaStakeDice.data2:type_name -> mtproto.InputMedia
 	573,  // 1052: mtproto.TL_inputMediaBizDataRaw.data2:type_name -> mtproto.InputMedia
-	2665, // 1053: mtproto.InputMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1053: mtproto.InputMessage.constructor:type_name -> mtproto.TLConstructor
 	595,  // 1054: mtproto.TL_inputMessageID.data2:type_name -> mtproto.InputMessage
 	595,  // 1055: mtproto.TL_inputMessageReplyTo.data2:type_name -> mtproto.InputMessage
 	595,  // 1056: mtproto.TL_inputMessagePinned.data2:type_name -> mtproto.InputMessage
 	595,  // 1057: mtproto.TL_inputMessageCallbackQuery.data2:type_name -> mtproto.InputMessage
-	2665, // 1058: mtproto.InputMessageReadMetric.constructor:type_name -> mtproto.TLConstructor
-	2666, // 1059: mtproto.InputMessageReadMetric.recommendation_id:type_name -> google.protobuf.Int64Value
-	2668, // 1060: mtproto.InputMessageReadMetric.recommendation_rank:type_name -> google.protobuf.Int32Value
-	2667, // 1061: mtproto.InputMessageReadMetric.recommendation_role:type_name -> google.protobuf.StringValue
-	2667, // 1062: mtproto.InputMessageReadMetric.surface:type_name -> google.protobuf.StringValue
-	2668, // 1063: mtproto.InputMessageReadMetric.event_time:type_name -> google.protobuf.Int32Value
+	2667, // 1058: mtproto.InputMessageReadMetric.constructor:type_name -> mtproto.TLConstructor
+	2668, // 1059: mtproto.InputMessageReadMetric.recommendation_id:type_name -> google.protobuf.Int64Value
+	2670, // 1060: mtproto.InputMessageReadMetric.recommendation_rank:type_name -> google.protobuf.Int32Value
+	2669, // 1061: mtproto.InputMessageReadMetric.recommendation_role:type_name -> google.protobuf.StringValue
+	2669, // 1062: mtproto.InputMessageReadMetric.surface:type_name -> google.protobuf.StringValue
+	2670, // 1063: mtproto.InputMessageReadMetric.event_time:type_name -> google.protobuf.Int32Value
 	600,  // 1064: mtproto.TL_inputMessageReadMetric.data2:type_name -> mtproto.InputMessageReadMetric
-	2665, // 1065: mtproto.InputNotifyPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1065: mtproto.InputNotifyPeer.constructor:type_name -> mtproto.TLConstructor
 	620,  // 1066: mtproto.InputNotifyPeer.peer:type_name -> mtproto.InputPeer
 	492,  // 1067: mtproto.InputNotifyPeer.community:type_name -> mtproto.InputChannel
 	602,  // 1068: mtproto.TL_inputNotifyPeer.data2:type_name -> mtproto.InputNotifyPeer
@@ -198944,15 +199103,15 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	602,  // 1071: mtproto.TL_inputNotifyBroadcasts.data2:type_name -> mtproto.InputNotifyPeer
 	602,  // 1072: mtproto.TL_inputNotifyForumTopic.data2:type_name -> mtproto.InputNotifyPeer
 	602,  // 1073: mtproto.TL_inputNotifyCommunity.data2:type_name -> mtproto.InputNotifyPeer
-	2665, // 1074: mtproto.InputPasskeyCredential.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1074: mtproto.InputPasskeyCredential.constructor:type_name -> mtproto.TLConstructor
 	612,  // 1075: mtproto.InputPasskeyCredential.response:type_name -> mtproto.InputPasskeyResponse
 	609,  // 1076: mtproto.TL_inputPasskeyCredentialPublicKey.data2:type_name -> mtproto.InputPasskeyCredential
 	609,  // 1077: mtproto.TL_inputPasskeyCredentialFirebasePNV.data2:type_name -> mtproto.InputPasskeyCredential
-	2665, // 1078: mtproto.InputPasskeyResponse.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1078: mtproto.InputPasskeyResponse.constructor:type_name -> mtproto.TLConstructor
 	289,  // 1079: mtproto.InputPasskeyResponse.client_data:type_name -> mtproto.DataJSON
 	612,  // 1080: mtproto.TL_inputPasskeyResponseRegister.data2:type_name -> mtproto.InputPasskeyResponse
 	612,  // 1081: mtproto.TL_inputPasskeyResponseLogin.data2:type_name -> mtproto.InputPasskeyResponse
-	2665, // 1082: mtproto.InputPaymentCredentials.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1082: mtproto.InputPaymentCredentials.constructor:type_name -> mtproto.TLConstructor
 	289,  // 1083: mtproto.InputPaymentCredentials.data:type_name -> mtproto.DataJSON
 	289,  // 1084: mtproto.InputPaymentCredentials.payment_data:type_name -> mtproto.DataJSON
 	289,  // 1085: mtproto.InputPaymentCredentials.payment_token:type_name -> mtproto.DataJSON
@@ -198960,7 +199119,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	615,  // 1087: mtproto.TL_inputPaymentCredentials.data2:type_name -> mtproto.InputPaymentCredentials
 	615,  // 1088: mtproto.TL_inputPaymentCredentialsApplePay.data2:type_name -> mtproto.InputPaymentCredentials
 	615,  // 1089: mtproto.TL_inputPaymentCredentialsGooglePay.data2:type_name -> mtproto.InputPaymentCredentials
-	2665, // 1090: mtproto.InputPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1090: mtproto.InputPeer.constructor:type_name -> mtproto.TLConstructor
 	620,  // 1091: mtproto.InputPeer.peer:type_name -> mtproto.InputPeer
 	620,  // 1092: mtproto.TL_inputPeerEmpty.data2:type_name -> mtproto.InputPeer
 	620,  // 1093: mtproto.TL_inputPeerSelf.data2:type_name -> mtproto.InputPeer
@@ -198970,22 +199129,22 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	620,  // 1097: mtproto.TL_inputPeerUserFromMessage.data2:type_name -> mtproto.InputPeer
 	620,  // 1098: mtproto.TL_inputPeerChannelFromMessage.data2:type_name -> mtproto.InputPeer
 	620,  // 1099: mtproto.TL_inputPeerUsername.data2:type_name -> mtproto.InputPeer
-	2665, // 1100: mtproto.InputPeerNotifySettings.constructor:type_name -> mtproto.TLConstructor
-	2669, // 1101: mtproto.InputPeerNotifySettings.show_previews:type_name -> mtproto.Bool
-	2669, // 1102: mtproto.InputPeerNotifySettings.silent:type_name -> mtproto.Bool
-	2668, // 1103: mtproto.InputPeerNotifySettings.mute_until:type_name -> google.protobuf.Int32Value
+	2667, // 1100: mtproto.InputPeerNotifySettings.constructor:type_name -> mtproto.TLConstructor
+	2671, // 1101: mtproto.InputPeerNotifySettings.show_previews:type_name -> mtproto.Bool
+	2671, // 1102: mtproto.InputPeerNotifySettings.silent:type_name -> mtproto.Bool
+	2670, // 1103: mtproto.InputPeerNotifySettings.mute_until:type_name -> google.protobuf.Int32Value
 	1008, // 1104: mtproto.InputPeerNotifySettings.sound_FLAGNOTIFICATIONSOUND:type_name -> mtproto.NotificationSound
-	2669, // 1105: mtproto.InputPeerNotifySettings.stories_muted:type_name -> mtproto.Bool
-	2669, // 1106: mtproto.InputPeerNotifySettings.stories_hide_sender:type_name -> mtproto.Bool
+	2671, // 1105: mtproto.InputPeerNotifySettings.stories_muted:type_name -> mtproto.Bool
+	2671, // 1106: mtproto.InputPeerNotifySettings.stories_hide_sender:type_name -> mtproto.Bool
 	1008, // 1107: mtproto.InputPeerNotifySettings.stories_sound:type_name -> mtproto.NotificationSound
-	2667, // 1108: mtproto.InputPeerNotifySettings.sound_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2669, // 1108: mtproto.InputPeerNotifySettings.sound_FLAGSTRING:type_name -> google.protobuf.StringValue
 	629,  // 1109: mtproto.TL_inputPeerNotifySettings.data2:type_name -> mtproto.InputPeerNotifySettings
-	2665, // 1110: mtproto.InputPhoneCall.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1110: mtproto.InputPhoneCall.constructor:type_name -> mtproto.TLConstructor
 	631,  // 1111: mtproto.TL_inputPhoneCall.data2:type_name -> mtproto.InputPhoneCall
-	2665, // 1112: mtproto.InputPhoto.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1112: mtproto.InputPhoto.constructor:type_name -> mtproto.TLConstructor
 	633,  // 1113: mtproto.TL_inputPhotoEmpty.data2:type_name -> mtproto.InputPhoto
 	633,  // 1114: mtproto.TL_inputPhoto.data2:type_name -> mtproto.InputPhoto
-	2665, // 1115: mtproto.InputPrivacyKey.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1115: mtproto.InputPrivacyKey.constructor:type_name -> mtproto.TLConstructor
 	636,  // 1116: mtproto.TL_inputPrivacyKeyStatusTimestamp.data2:type_name -> mtproto.InputPrivacyKey
 	636,  // 1117: mtproto.TL_inputPrivacyKeyChatInvite.data2:type_name -> mtproto.InputPrivacyKey
 	636,  // 1118: mtproto.TL_inputPrivacyKeyPhoneCall.data2:type_name -> mtproto.InputPrivacyKey
@@ -199000,7 +199159,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	636,  // 1127: mtproto.TL_inputPrivacyKeyStarGiftsAutoSave.data2:type_name -> mtproto.InputPrivacyKey
 	636,  // 1128: mtproto.TL_inputPrivacyKeyNoPaidMessages.data2:type_name -> mtproto.InputPrivacyKey
 	636,  // 1129: mtproto.TL_inputPrivacyKeySavedMusic.data2:type_name -> mtproto.InputPrivacyKey
-	2665, // 1130: mtproto.InputPrivacyRule.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1130: mtproto.InputPrivacyRule.constructor:type_name -> mtproto.TLConstructor
 	730,  // 1131: mtproto.InputPrivacyRule.users:type_name -> mtproto.InputUser
 	651,  // 1132: mtproto.TL_inputPrivacyValueAllowContacts.data2:type_name -> mtproto.InputPrivacyRule
 	651,  // 1133: mtproto.TL_inputPrivacyValueAllowAll.data2:type_name -> mtproto.InputPrivacyRule
@@ -199014,17 +199173,17 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	651,  // 1141: mtproto.TL_inputPrivacyValueAllowPremium.data2:type_name -> mtproto.InputPrivacyRule
 	651,  // 1142: mtproto.TL_inputPrivacyValueAllowBots.data2:type_name -> mtproto.InputPrivacyRule
 	651,  // 1143: mtproto.TL_inputPrivacyValueDisallowBots.data2:type_name -> mtproto.InputPrivacyRule
-	2665, // 1144: mtproto.InputQuickReplyShortcut.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1144: mtproto.InputQuickReplyShortcut.constructor:type_name -> mtproto.TLConstructor
 	664,  // 1145: mtproto.TL_inputQuickReplyShortcut.data2:type_name -> mtproto.InputQuickReplyShortcut
 	664,  // 1146: mtproto.TL_inputQuickReplyShortcutId.data2:type_name -> mtproto.InputQuickReplyShortcut
-	2665, // 1147: mtproto.InputReplyTo.constructor:type_name -> mtproto.TLConstructor
-	2668, // 1148: mtproto.InputReplyTo.top_msg_id:type_name -> google.protobuf.Int32Value
+	2667, // 1147: mtproto.InputReplyTo.constructor:type_name -> mtproto.TLConstructor
+	2670, // 1148: mtproto.InputReplyTo.top_msg_id:type_name -> google.protobuf.Int32Value
 	620,  // 1149: mtproto.InputReplyTo.reply_to_peer_id:type_name -> mtproto.InputPeer
-	2667, // 1150: mtproto.InputReplyTo.quote_text:type_name -> google.protobuf.StringValue
+	2669, // 1150: mtproto.InputReplyTo.quote_text:type_name -> google.protobuf.StringValue
 	899,  // 1151: mtproto.InputReplyTo.quote_entities:type_name -> mtproto.MessageEntity
-	2668, // 1152: mtproto.InputReplyTo.quote_offset:type_name -> google.protobuf.Int32Value
+	2670, // 1152: mtproto.InputReplyTo.quote_offset:type_name -> google.protobuf.Int32Value
 	620,  // 1153: mtproto.InputReplyTo.monoforum_peer_id:type_name -> mtproto.InputPeer
-	2668, // 1154: mtproto.InputReplyTo.todo_item_id:type_name -> google.protobuf.Int32Value
+	2670, // 1154: mtproto.InputReplyTo.todo_item_id:type_name -> google.protobuf.Int32Value
 	620,  // 1155: mtproto.InputReplyTo.peer:type_name -> mtproto.InputPeer
 	730,  // 1156: mtproto.InputReplyTo.user_id:type_name -> mtproto.InputUser
 	1297, // 1157: mtproto.InputReplyTo.quote_rich:type_name -> mtproto.RichText
@@ -199032,12 +199191,12 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	667,  // 1159: mtproto.TL_inputReplyToStory.data2:type_name -> mtproto.InputReplyTo
 	667,  // 1160: mtproto.TL_inputReplyToMonoForum.data2:type_name -> mtproto.InputReplyTo
 	667,  // 1161: mtproto.TL_inputReplyToEphemeralMessage.data2:type_name -> mtproto.InputReplyTo
-	2665, // 1162: mtproto.InputRichFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1162: mtproto.InputRichFile.constructor:type_name -> mtproto.TLConstructor
 	633,  // 1163: mtproto.InputRichFile.photo:type_name -> mtproto.InputPhoto
 	520,  // 1164: mtproto.InputRichFile.document:type_name -> mtproto.InputDocument
 	672,  // 1165: mtproto.TL_inputRichFilePhoto.data2:type_name -> mtproto.InputRichFile
 	672,  // 1166: mtproto.TL_inputRichFileDocument.data2:type_name -> mtproto.InputRichFile
-	2665, // 1167: mtproto.InputRichMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1167: mtproto.InputRichMessage.constructor:type_name -> mtproto.TLConstructor
 	1036, // 1168: mtproto.InputRichMessage.blocks:type_name -> mtproto.PageBlock
 	633,  // 1169: mtproto.InputRichMessage.photos:type_name -> mtproto.InputPhoto
 	520,  // 1170: mtproto.InputRichMessage.documents:type_name -> mtproto.InputDocument
@@ -199046,15 +199205,15 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	675,  // 1173: mtproto.TL_inputRichMessage.data2:type_name -> mtproto.InputRichMessage
 	675,  // 1174: mtproto.TL_inputRichMessageHTML.data2:type_name -> mtproto.InputRichMessage
 	675,  // 1175: mtproto.TL_inputRichMessageMarkdown.data2:type_name -> mtproto.InputRichMessage
-	2665, // 1176: mtproto.InputSavedStarGift.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1176: mtproto.InputSavedStarGift.constructor:type_name -> mtproto.TLConstructor
 	620,  // 1177: mtproto.InputSavedStarGift.peer:type_name -> mtproto.InputPeer
 	679,  // 1178: mtproto.TL_inputSavedStarGiftUser.data2:type_name -> mtproto.InputSavedStarGift
 	679,  // 1179: mtproto.TL_inputSavedStarGiftChat.data2:type_name -> mtproto.InputSavedStarGift
 	679,  // 1180: mtproto.TL_inputSavedStarGiftSlug.data2:type_name -> mtproto.InputSavedStarGift
-	2665, // 1181: mtproto.InputSecureFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1181: mtproto.InputSecureFile.constructor:type_name -> mtproto.TLConstructor
 	683,  // 1182: mtproto.TL_inputSecureFileUploaded.data2:type_name -> mtproto.InputSecureFile
 	683,  // 1183: mtproto.TL_inputSecureFile.data2:type_name -> mtproto.InputSecureFile
-	2665, // 1184: mtproto.InputSecureValue.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1184: mtproto.InputSecureValue.constructor:type_name -> mtproto.TLConstructor
 	1378, // 1185: mtproto.InputSecureValue.type:type_name -> mtproto.SecureValueType
 	1347, // 1186: mtproto.InputSecureValue.data:type_name -> mtproto.SecureData
 	683,  // 1187: mtproto.InputSecureValue.front_side:type_name -> mtproto.InputSecureFile
@@ -199064,16 +199223,16 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	683,  // 1191: mtproto.InputSecureValue.files:type_name -> mtproto.InputSecureFile
 	1356, // 1192: mtproto.InputSecureValue.plain_data:type_name -> mtproto.SecurePlainData
 	686,  // 1193: mtproto.TL_inputSecureValue.data2:type_name -> mtproto.InputSecureValue
-	2665, // 1194: mtproto.InputSingleMedia.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1194: mtproto.InputSingleMedia.constructor:type_name -> mtproto.TLConstructor
 	573,  // 1195: mtproto.InputSingleMedia.media:type_name -> mtproto.InputMedia
 	899,  // 1196: mtproto.InputSingleMedia.entities:type_name -> mtproto.MessageEntity
 	688,  // 1197: mtproto.TL_inputSingleMedia.data2:type_name -> mtproto.InputSingleMedia
-	2665, // 1198: mtproto.InputStarGiftAuction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1198: mtproto.InputStarGiftAuction.constructor:type_name -> mtproto.TLConstructor
 	690,  // 1199: mtproto.TL_inputStarGiftAuction.data2:type_name -> mtproto.InputStarGiftAuction
 	690,  // 1200: mtproto.TL_inputStarGiftAuctionSlug.data2:type_name -> mtproto.InputStarGiftAuction
-	2665, // 1201: mtproto.InputStarsTransaction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1201: mtproto.InputStarsTransaction.constructor:type_name -> mtproto.TLConstructor
 	693,  // 1202: mtproto.TL_inputStarsTransaction.data2:type_name -> mtproto.InputStarsTransaction
-	2665, // 1203: mtproto.InputStickerSet.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1203: mtproto.InputStickerSet.constructor:type_name -> mtproto.TLConstructor
 	695,  // 1204: mtproto.TL_inputStickerSetEmpty.data2:type_name -> mtproto.InputStickerSet
 	695,  // 1205: mtproto.TL_inputStickerSetID.data2:type_name -> mtproto.InputStickerSet
 	695,  // 1206: mtproto.TL_inputStickerSetShortName.data2:type_name -> mtproto.InputStickerSet
@@ -199086,23 +199245,23 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	695,  // 1213: mtproto.TL_inputStickerSetEmojiDefaultTopicIcons.data2:type_name -> mtproto.InputStickerSet
 	695,  // 1214: mtproto.TL_inputStickerSetEmojiChannelDefaultStatuses.data2:type_name -> mtproto.InputStickerSet
 	695,  // 1215: mtproto.TL_inputStickerSetTonGifts.data2:type_name -> mtproto.InputStickerSet
-	2665, // 1216: mtproto.InputStickerSetItem.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1216: mtproto.InputStickerSetItem.constructor:type_name -> mtproto.TLConstructor
 	520,  // 1217: mtproto.InputStickerSetItem.document:type_name -> mtproto.InputDocument
 	801,  // 1218: mtproto.InputStickerSetItem.mask_coords:type_name -> mtproto.MaskCoords
-	2667, // 1219: mtproto.InputStickerSetItem.keywords:type_name -> google.protobuf.StringValue
+	2669, // 1219: mtproto.InputStickerSetItem.keywords:type_name -> google.protobuf.StringValue
 	708,  // 1220: mtproto.TL_inputStickerSetItem.data2:type_name -> mtproto.InputStickerSetItem
-	2665, // 1221: mtproto.InputStickeredMedia.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1221: mtproto.InputStickeredMedia.constructor:type_name -> mtproto.TLConstructor
 	633,  // 1222: mtproto.InputStickeredMedia.id_INPUTPHOTO:type_name -> mtproto.InputPhoto
 	520,  // 1223: mtproto.InputStickeredMedia.id_INPUTDOCUMENT:type_name -> mtproto.InputDocument
 	710,  // 1224: mtproto.TL_inputStickeredMediaPhoto.data2:type_name -> mtproto.InputStickeredMedia
 	710,  // 1225: mtproto.TL_inputStickeredMediaDocument.data2:type_name -> mtproto.InputStickeredMedia
-	2665, // 1226: mtproto.InputStorePaymentPurpose.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1226: mtproto.InputStorePaymentPurpose.constructor:type_name -> mtproto.TLConstructor
 	730,  // 1227: mtproto.InputStorePaymentPurpose.user_id:type_name -> mtproto.InputUser
 	730,  // 1228: mtproto.InputStorePaymentPurpose.users_VECTORINPUTUSER:type_name -> mtproto.InputUser
 	620,  // 1229: mtproto.InputStorePaymentPurpose.boost_peer:type_name -> mtproto.InputPeer
 	1553, // 1230: mtproto.InputStorePaymentPurpose.message:type_name -> mtproto.TextWithEntities
 	620,  // 1231: mtproto.InputStorePaymentPurpose.additional_peers:type_name -> mtproto.InputPeer
-	2667, // 1232: mtproto.InputStorePaymentPurpose.prize_description:type_name -> google.protobuf.StringValue
+	2669, // 1232: mtproto.InputStorePaymentPurpose.prize_description:type_name -> google.protobuf.StringValue
 	620,  // 1233: mtproto.InputStorePaymentPurpose.spend_purpose_peer:type_name -> mtproto.InputPeer
 	713,  // 1234: mtproto.TL_inputStorePaymentPremiumSubscription.data2:type_name -> mtproto.InputStorePaymentPurpose
 	713,  // 1235: mtproto.TL_inputStorePaymentGiftPremium.data2:type_name -> mtproto.InputStorePaymentPurpose
@@ -199113,55 +199272,55 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	713,  // 1240: mtproto.TL_inputStorePaymentStarsGiveaway.data2:type_name -> mtproto.InputStorePaymentPurpose
 	713,  // 1241: mtproto.TL_inputStorePaymentAuthCode.data2:type_name -> mtproto.InputStorePaymentPurpose
 	713,  // 1242: mtproto.TL_inputStorePaymentStars.data2:type_name -> mtproto.InputStorePaymentPurpose
-	2665, // 1243: mtproto.InputTheme.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1243: mtproto.InputTheme.constructor:type_name -> mtproto.TLConstructor
 	723,  // 1244: mtproto.TL_inputTheme.data2:type_name -> mtproto.InputTheme
 	723,  // 1245: mtproto.TL_inputThemeSlug.data2:type_name -> mtproto.InputTheme
-	2665, // 1246: mtproto.InputThemeSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1246: mtproto.InputThemeSettings.constructor:type_name -> mtproto.TLConstructor
 	44,   // 1247: mtproto.InputThemeSettings.base_theme:type_name -> mtproto.BaseTheme
-	2668, // 1248: mtproto.InputThemeSettings.outbox_accent_color:type_name -> google.protobuf.Int32Value
+	2670, // 1248: mtproto.InputThemeSettings.outbox_accent_color:type_name -> google.protobuf.Int32Value
 	735,  // 1249: mtproto.InputThemeSettings.wallpaper:type_name -> mtproto.InputWallPaper
 	1815, // 1250: mtproto.InputThemeSettings.wallpaper_settings:type_name -> mtproto.WallPaperSettings
 	726,  // 1251: mtproto.TL_inputThemeSettings.data2:type_name -> mtproto.InputThemeSettings
-	2665, // 1252: mtproto.InputTonConnectOauthSession.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1252: mtproto.InputTonConnectOauthSession.constructor:type_name -> mtproto.TLConstructor
 	1817, // 1253: mtproto.InputTonConnectOauthSession.proof:type_name -> mtproto.WalletOwnershipProof
 	728,  // 1254: mtproto.TL_inputTonConnectOauthSession.data2:type_name -> mtproto.InputTonConnectOauthSession
-	2665, // 1255: mtproto.InputUser.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1255: mtproto.InputUser.constructor:type_name -> mtproto.TLConstructor
 	620,  // 1256: mtproto.InputUser.peer:type_name -> mtproto.InputPeer
 	730,  // 1257: mtproto.TL_inputUserEmpty.data2:type_name -> mtproto.InputUser
 	730,  // 1258: mtproto.TL_inputUserSelf.data2:type_name -> mtproto.InputUser
 	730,  // 1259: mtproto.TL_inputUser.data2:type_name -> mtproto.InputUser
 	730,  // 1260: mtproto.TL_inputUserFromMessage.data2:type_name -> mtproto.InputUser
-	2665, // 1261: mtproto.InputWallPaper.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1261: mtproto.InputWallPaper.constructor:type_name -> mtproto.TLConstructor
 	735,  // 1262: mtproto.TL_inputWallPaper.data2:type_name -> mtproto.InputWallPaper
 	735,  // 1263: mtproto.TL_inputWallPaperSlug.data2:type_name -> mtproto.InputWallPaper
 	735,  // 1264: mtproto.TL_inputWallPaperNoFile.data2:type_name -> mtproto.InputWallPaper
-	2665, // 1265: mtproto.InputWalletReplacement.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1265: mtproto.InputWalletReplacement.constructor:type_name -> mtproto.TLConstructor
 	1817, // 1266: mtproto.InputWalletReplacement.proof:type_name -> mtproto.WalletOwnershipProof
 	739,  // 1267: mtproto.TL_inputWalletNew.data2:type_name -> mtproto.InputWalletReplacement
 	739,  // 1268: mtproto.TL_inputWalletImported.data2:type_name -> mtproto.InputWalletReplacement
-	2665, // 1269: mtproto.InputWebDocument.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1269: mtproto.InputWebDocument.constructor:type_name -> mtproto.TLConstructor
 	314,  // 1270: mtproto.InputWebDocument.attributes:type_name -> mtproto.DocumentAttribute
 	742,  // 1271: mtproto.TL_inputWebDocument.data2:type_name -> mtproto.InputWebDocument
-	2665, // 1272: mtproto.InputWebFileLocation.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1272: mtproto.InputWebFileLocation.constructor:type_name -> mtproto.TLConstructor
 	550,  // 1273: mtproto.InputWebFileLocation.geo_point:type_name -> mtproto.InputGeoPoint
 	520,  // 1274: mtproto.InputWebFileLocation.document:type_name -> mtproto.InputDocument
-	2667, // 1275: mtproto.InputWebFileLocation.title:type_name -> google.protobuf.StringValue
-	2667, // 1276: mtproto.InputWebFileLocation.performer:type_name -> google.protobuf.StringValue
+	2669, // 1275: mtproto.InputWebFileLocation.title:type_name -> google.protobuf.StringValue
+	2669, // 1276: mtproto.InputWebFileLocation.performer:type_name -> google.protobuf.StringValue
 	744,  // 1277: mtproto.TL_inputWebFileLocation.data2:type_name -> mtproto.InputWebFileLocation
 	744,  // 1278: mtproto.TL_inputWebFileGeoPointLocation.data2:type_name -> mtproto.InputWebFileLocation
 	744,  // 1279: mtproto.TL_inputWebFileAudioAlbumThumbLocation.data2:type_name -> mtproto.InputWebFileLocation
-	2665, // 1280: mtproto.Invoice.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1280: mtproto.Invoice.constructor:type_name -> mtproto.TLConstructor
 	791,  // 1281: mtproto.Invoice.prices:type_name -> mtproto.LabeledPrice
-	2666, // 1282: mtproto.Invoice.max_tip_amount:type_name -> google.protobuf.Int64Value
-	2667, // 1283: mtproto.Invoice.terms_url:type_name -> google.protobuf.StringValue
-	2668, // 1284: mtproto.Invoice.subscription_period:type_name -> google.protobuf.Int32Value
-	2667, // 1285: mtproto.Invoice.recurring_terms_url:type_name -> google.protobuf.StringValue
+	2668, // 1282: mtproto.Invoice.max_tip_amount:type_name -> google.protobuf.Int64Value
+	2669, // 1283: mtproto.Invoice.terms_url:type_name -> google.protobuf.StringValue
+	2670, // 1284: mtproto.Invoice.subscription_period:type_name -> google.protobuf.Int32Value
+	2669, // 1285: mtproto.Invoice.recurring_terms_url:type_name -> google.protobuf.StringValue
 	748,  // 1286: mtproto.TL_invoice.data2:type_name -> mtproto.Invoice
-	2665, // 1287: mtproto.JSONObjectValue.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1287: mtproto.JSONObjectValue.constructor:type_name -> mtproto.TLConstructor
 	752,  // 1288: mtproto.JSONObjectValue.value:type_name -> mtproto.JSONValue
 	750,  // 1289: mtproto.TL_jsonObjectValue.data2:type_name -> mtproto.JSONObjectValue
-	2665, // 1290: mtproto.JSONValue.constructor:type_name -> mtproto.TLConstructor
-	2669, // 1291: mtproto.JSONValue.value_BOOL:type_name -> mtproto.Bool
+	2667, // 1290: mtproto.JSONValue.constructor:type_name -> mtproto.TLConstructor
+	2671, // 1291: mtproto.JSONValue.value_BOOL:type_name -> mtproto.Bool
 	752,  // 1292: mtproto.JSONValue.value_VECTORJSONVALUE:type_name -> mtproto.JSONValue
 	750,  // 1293: mtproto.JSONValue.value_VECTORJSONOBJECTVALUE:type_name -> mtproto.JSONObjectValue
 	752,  // 1294: mtproto.TL_jsonNull.data2:type_name -> mtproto.JSONValue
@@ -199170,18 +199329,18 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	752,  // 1297: mtproto.TL_jsonString.data2:type_name -> mtproto.JSONValue
 	752,  // 1298: mtproto.TL_jsonArray.data2:type_name -> mtproto.JSONValue
 	752,  // 1299: mtproto.TL_jsonObject.data2:type_name -> mtproto.JSONValue
-	2665, // 1300: mtproto.JoinChatBotResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1300: mtproto.JoinChatBotResult.constructor:type_name -> mtproto.TLConstructor
 	759,  // 1301: mtproto.TL_joinChatBotResultApproved.data2:type_name -> mtproto.JoinChatBotResult
 	759,  // 1302: mtproto.TL_joinChatBotResultDeclined.data2:type_name -> mtproto.JoinChatBotResult
 	759,  // 1303: mtproto.TL_joinChatBotResultQueued.data2:type_name -> mtproto.JoinChatBotResult
 	759,  // 1304: mtproto.TL_joinChatBotResultWebView.data2:type_name -> mtproto.JoinChatBotResult
-	2665, // 1305: mtproto.KeyboardButton.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1305: mtproto.KeyboardButton.constructor:type_name -> mtproto.TLConstructor
 	785,  // 1306: mtproto.KeyboardButton.style:type_name -> mtproto.KeyboardButtonStyle
 	131,  // 1307: mtproto.KeyboardButton.type:type_name -> mtproto.ButtonType
 	445,  // 1308: mtproto.KeyboardButton.peer_types:type_name -> mtproto.InlineQueryPeerType
-	2667, // 1309: mtproto.KeyboardButton.fwd_text:type_name -> google.protobuf.StringValue
+	2669, // 1309: mtproto.KeyboardButton.fwd_text:type_name -> google.protobuf.StringValue
 	730,  // 1310: mtproto.KeyboardButton.bot:type_name -> mtproto.InputUser
-	2669, // 1311: mtproto.KeyboardButton.quiz:type_name -> mtproto.Bool
+	2671, // 1311: mtproto.KeyboardButton.quiz:type_name -> mtproto.Bool
 	730,  // 1312: mtproto.KeyboardButton.user_id_INPUTUSER:type_name -> mtproto.InputUser
 	1278, // 1313: mtproto.KeyboardButton.peer_type:type_name -> mtproto.RequestPeerType
 	764,  // 1314: mtproto.TL_keyboardButton.data2:type_name -> mtproto.KeyboardButton
@@ -199202,39 +199361,39 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	764,  // 1329: mtproto.TL_keyboardButtonRequestPeer.data2:type_name -> mtproto.KeyboardButton
 	764,  // 1330: mtproto.TL_inputKeyboardButtonRequestPeer.data2:type_name -> mtproto.KeyboardButton
 	764,  // 1331: mtproto.TL_keyboardButtonCopy.data2:type_name -> mtproto.KeyboardButton
-	2665, // 1332: mtproto.KeyboardButtonRow.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1332: mtproto.KeyboardButtonRow.constructor:type_name -> mtproto.TLConstructor
 	764,  // 1333: mtproto.KeyboardButtonRow.buttons:type_name -> mtproto.KeyboardButton
 	783,  // 1334: mtproto.TL_keyboardButtonRow.data2:type_name -> mtproto.KeyboardButtonRow
-	2665, // 1335: mtproto.KeyboardButtonStyle.constructor:type_name -> mtproto.TLConstructor
-	2666, // 1336: mtproto.KeyboardButtonStyle.icon:type_name -> google.protobuf.Int64Value
+	2667, // 1335: mtproto.KeyboardButtonStyle.constructor:type_name -> mtproto.TLConstructor
+	2668, // 1336: mtproto.KeyboardButtonStyle.icon:type_name -> google.protobuf.Int64Value
 	785,  // 1337: mtproto.TL_keyboardButtonStyle.data2:type_name -> mtproto.KeyboardButtonStyle
-	2665, // 1338: mtproto.KeyboardInlineButton.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1338: mtproto.KeyboardInlineButton.constructor:type_name -> mtproto.TLConstructor
 	785,  // 1339: mtproto.KeyboardInlineButton.style:type_name -> mtproto.KeyboardButtonStyle
 	432,  // 1340: mtproto.KeyboardInlineButton.type:type_name -> mtproto.InlineButtonType
 	787,  // 1341: mtproto.TL_keyboardInlineButton.data2:type_name -> mtproto.KeyboardInlineButton
-	2665, // 1342: mtproto.KeyboardInlineButtonRow.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1342: mtproto.KeyboardInlineButtonRow.constructor:type_name -> mtproto.TLConstructor
 	787,  // 1343: mtproto.KeyboardInlineButtonRow.buttons:type_name -> mtproto.KeyboardInlineButton
 	789,  // 1344: mtproto.TL_keyboardInlineButtonRow.data2:type_name -> mtproto.KeyboardInlineButtonRow
-	2665, // 1345: mtproto.LabeledPrice.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1345: mtproto.LabeledPrice.constructor:type_name -> mtproto.TLConstructor
 	791,  // 1346: mtproto.TL_labeledPrice.data2:type_name -> mtproto.LabeledPrice
-	2665, // 1347: mtproto.LangPackDifference.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1347: mtproto.LangPackDifference.constructor:type_name -> mtproto.TLConstructor
 	797,  // 1348: mtproto.LangPackDifference.strings:type_name -> mtproto.LangPackString
 	793,  // 1349: mtproto.TL_langPackDifference.data2:type_name -> mtproto.LangPackDifference
-	2665, // 1350: mtproto.LangPackLanguage.constructor:type_name -> mtproto.TLConstructor
-	2667, // 1351: mtproto.LangPackLanguage.base_lang_code:type_name -> google.protobuf.StringValue
+	2667, // 1350: mtproto.LangPackLanguage.constructor:type_name -> mtproto.TLConstructor
+	2669, // 1351: mtproto.LangPackLanguage.base_lang_code:type_name -> google.protobuf.StringValue
 	795,  // 1352: mtproto.TL_langPackLanguage.data2:type_name -> mtproto.LangPackLanguage
-	2665, // 1353: mtproto.LangPackString.constructor:type_name -> mtproto.TLConstructor
-	2667, // 1354: mtproto.LangPackString.zero_value:type_name -> google.protobuf.StringValue
-	2667, // 1355: mtproto.LangPackString.one_value:type_name -> google.protobuf.StringValue
-	2667, // 1356: mtproto.LangPackString.two_value:type_name -> google.protobuf.StringValue
-	2667, // 1357: mtproto.LangPackString.few_value:type_name -> google.protobuf.StringValue
-	2667, // 1358: mtproto.LangPackString.many_value:type_name -> google.protobuf.StringValue
+	2667, // 1353: mtproto.LangPackString.constructor:type_name -> mtproto.TLConstructor
+	2669, // 1354: mtproto.LangPackString.zero_value:type_name -> google.protobuf.StringValue
+	2669, // 1355: mtproto.LangPackString.one_value:type_name -> google.protobuf.StringValue
+	2669, // 1356: mtproto.LangPackString.two_value:type_name -> google.protobuf.StringValue
+	2669, // 1357: mtproto.LangPackString.few_value:type_name -> google.protobuf.StringValue
+	2669, // 1358: mtproto.LangPackString.many_value:type_name -> google.protobuf.StringValue
 	797,  // 1359: mtproto.TL_langPackString.data2:type_name -> mtproto.LangPackString
 	797,  // 1360: mtproto.TL_langPackStringPluralized.data2:type_name -> mtproto.LangPackString
 	797,  // 1361: mtproto.TL_langPackStringDeleted.data2:type_name -> mtproto.LangPackString
-	2665, // 1362: mtproto.MaskCoords.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1362: mtproto.MaskCoords.constructor:type_name -> mtproto.TLConstructor
 	801,  // 1363: mtproto.TL_maskCoords.data2:type_name -> mtproto.MaskCoords
-	2665, // 1364: mtproto.MediaArea.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1364: mtproto.MediaArea.constructor:type_name -> mtproto.TLConstructor
 	813,  // 1365: mtproto.MediaArea.coordinates:type_name -> mtproto.MediaAreaCoordinates
 	396,  // 1366: mtproto.MediaArea.geo:type_name -> mtproto.GeoPoint
 	399,  // 1367: mtproto.MediaArea.address_FLAGGEOPOINTADDRESS:type_name -> mtproto.GeoPointAddress
@@ -199249,55 +199408,55 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	803,  // 1376: mtproto.TL_mediaAreaUrl.data2:type_name -> mtproto.MediaArea
 	803,  // 1377: mtproto.TL_mediaAreaWeather.data2:type_name -> mtproto.MediaArea
 	803,  // 1378: mtproto.TL_mediaAreaStarGift.data2:type_name -> mtproto.MediaArea
-	2665, // 1379: mtproto.MediaAreaCoordinates.constructor:type_name -> mtproto.TLConstructor
-	2670, // 1380: mtproto.MediaAreaCoordinates.radius:type_name -> google.protobuf.DoubleValue
+	2667, // 1379: mtproto.MediaAreaCoordinates.constructor:type_name -> mtproto.TLConstructor
+	2672, // 1380: mtproto.MediaAreaCoordinates.radius:type_name -> google.protobuf.DoubleValue
 	813,  // 1381: mtproto.TL_mediaAreaCoordinates.data2:type_name -> mtproto.MediaAreaCoordinates
-	2665, // 1382: mtproto.Message.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1382: mtproto.Message.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1383: mtproto.Message.peer_id:type_name -> mtproto.Peer
 	1111, // 1384: mtproto.Message.from_id:type_name -> mtproto.Peer
-	2668, // 1385: mtproto.Message.from_boosts_applied:type_name -> google.protobuf.Int32Value
-	2667, // 1386: mtproto.Message.from_rank:type_name -> google.protobuf.StringValue
+	2670, // 1385: mtproto.Message.from_boosts_applied:type_name -> google.protobuf.Int32Value
+	2669, // 1386: mtproto.Message.from_rank:type_name -> google.protobuf.StringValue
 	1111, // 1387: mtproto.Message.saved_peer_id:type_name -> mtproto.Peer
 	929,  // 1388: mtproto.Message.fwd_from:type_name -> mtproto.MessageFwdHeader
-	2666, // 1389: mtproto.Message.via_bot_id:type_name -> google.protobuf.Int64Value
-	2666, // 1390: mtproto.Message.via_business_bot_id:type_name -> google.protobuf.Int64Value
+	2668, // 1389: mtproto.Message.via_bot_id:type_name -> google.protobuf.Int64Value
+	2668, // 1390: mtproto.Message.via_business_bot_id:type_name -> google.protobuf.Int64Value
 	1111, // 1391: mtproto.Message.guestchat_via_from:type_name -> mtproto.Peer
 	968,  // 1392: mtproto.Message.reply_to:type_name -> mtproto.MessageReplyHeader
 	933,  // 1393: mtproto.Message.media:type_name -> mtproto.MessageMedia
 	1258, // 1394: mtproto.Message.reply_markup:type_name -> mtproto.ReplyMarkup
 	899,  // 1395: mtproto.Message.entities:type_name -> mtproto.MessageEntity
-	2668, // 1396: mtproto.Message.views:type_name -> google.protobuf.Int32Value
-	2668, // 1397: mtproto.Message.forwards:type_name -> google.protobuf.Int32Value
+	2670, // 1396: mtproto.Message.views:type_name -> google.protobuf.Int32Value
+	2670, // 1397: mtproto.Message.forwards:type_name -> google.protobuf.Int32Value
 	966,  // 1398: mtproto.Message.replies:type_name -> mtproto.MessageReplies
-	2668, // 1399: mtproto.Message.edit_date:type_name -> google.protobuf.Int32Value
-	2667, // 1400: mtproto.Message.post_author:type_name -> google.protobuf.StringValue
-	2666, // 1401: mtproto.Message.grouped_id:type_name -> google.protobuf.Int64Value
+	2670, // 1399: mtproto.Message.edit_date:type_name -> google.protobuf.Int32Value
+	2669, // 1400: mtproto.Message.post_author:type_name -> google.protobuf.StringValue
+	2668, // 1401: mtproto.Message.grouped_id:type_name -> google.protobuf.Int64Value
 	962,  // 1402: mtproto.Message.reactions:type_name -> mtproto.MessageReactions
 	1291, // 1403: mtproto.Message.restriction_reason:type_name -> mtproto.RestrictionReason
-	2668, // 1404: mtproto.Message.ttl_period:type_name -> google.protobuf.Int32Value
-	2668, // 1405: mtproto.Message.quick_reply_shortcut_id:type_name -> google.protobuf.Int32Value
-	2666, // 1406: mtproto.Message.effect:type_name -> google.protobuf.Int64Value
+	2670, // 1404: mtproto.Message.ttl_period:type_name -> google.protobuf.Int32Value
+	2670, // 1405: mtproto.Message.quick_reply_shortcut_id:type_name -> google.protobuf.Int32Value
+	2668, // 1406: mtproto.Message.effect:type_name -> google.protobuf.Int64Value
 	381,  // 1407: mtproto.Message.factcheck:type_name -> mtproto.FactCheck
-	2668, // 1408: mtproto.Message.report_delivery_until_date:type_name -> google.protobuf.Int32Value
-	2666, // 1409: mtproto.Message.paid_message_stars:type_name -> google.protobuf.Int64Value
+	2670, // 1408: mtproto.Message.report_delivery_until_date:type_name -> google.protobuf.Int32Value
+	2668, // 1409: mtproto.Message.paid_message_stars:type_name -> google.protobuf.Int64Value
 	1551, // 1410: mtproto.Message.suggested_post:type_name -> mtproto.SuggestedPost
-	2668, // 1411: mtproto.Message.schedule_repeat_period:type_name -> google.protobuf.Int32Value
-	2667, // 1412: mtproto.Message.summary_from_language:type_name -> google.protobuf.StringValue
+	2670, // 1411: mtproto.Message.schedule_repeat_period:type_name -> google.protobuf.Int32Value
+	2669, // 1412: mtproto.Message.summary_from_language:type_name -> google.protobuf.StringValue
 	1295, // 1413: mtproto.Message.rich_message:type_name -> mtproto.RichMessage
 	819,  // 1414: mtproto.Message.action:type_name -> mtproto.MessageAction
 	815,  // 1415: mtproto.TL_messageEmpty.data2:type_name -> mtproto.Message
 	815,  // 1416: mtproto.TL_message.data2:type_name -> mtproto.Message
 	815,  // 1417: mtproto.TL_messageService.data2:type_name -> mtproto.Message
-	2665, // 1418: mtproto.MessageAction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1418: mtproto.MessageAction.constructor:type_name -> mtproto.TLConstructor
 	1153, // 1419: mtproto.MessageAction.photo:type_name -> mtproto.Photo
 	1107, // 1420: mtproto.MessageAction.info:type_name -> mtproto.PaymentRequestedInfo
-	2667, // 1421: mtproto.MessageAction.shipping_option_id:type_name -> google.protobuf.StringValue
+	2669, // 1421: mtproto.MessageAction.shipping_option_id:type_name -> google.protobuf.StringValue
 	1103, // 1422: mtproto.MessageAction.charge:type_name -> mtproto.PaymentCharge
-	2668, // 1423: mtproto.MessageAction.subscription_until_date:type_name -> google.protobuf.Int32Value
-	2667, // 1424: mtproto.MessageAction.invoice_slug:type_name -> google.protobuf.StringValue
+	2670, // 1423: mtproto.MessageAction.subscription_until_date:type_name -> google.protobuf.Int32Value
+	2669, // 1424: mtproto.MessageAction.invoice_slug:type_name -> google.protobuf.StringValue
 	1141, // 1425: mtproto.MessageAction.reason:type_name -> mtproto.PhoneCallDiscardReason
-	2668, // 1426: mtproto.MessageAction.duration:type_name -> google.protobuf.Int32Value
-	2667, // 1427: mtproto.MessageAction.domain_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2670, // 1426: mtproto.MessageAction.duration:type_name -> google.protobuf.Int32Value
+	2669, // 1427: mtproto.MessageAction.domain_FLAGSTRING:type_name -> google.protobuf.StringValue
 	58,   // 1428: mtproto.MessageAction.app:type_name -> mtproto.BotApp
 	1364, // 1429: mtproto.MessageAction.values:type_name -> mtproto.SecureValue
 	1345, // 1430: mtproto.MessageAction.credentials:type_name -> mtproto.SecureCredentialsEncrypted
@@ -199305,58 +199464,58 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1111, // 1432: mtproto.MessageAction.from_id:type_name -> mtproto.Peer
 	1111, // 1433: mtproto.MessageAction.to_id:type_name -> mtproto.Peer
 	553,  // 1434: mtproto.MessageAction.call:type_name -> mtproto.InputGroupCall
-	2666, // 1435: mtproto.MessageAction.auto_setting_from:type_name -> google.protobuf.Int64Value
+	2668, // 1435: mtproto.MessageAction.auto_setting_from:type_name -> google.protobuf.Int64Value
 	264,  // 1436: mtproto.MessageAction.theme:type_name -> mtproto.ChatTheme
-	2667, // 1437: mtproto.MessageAction.crypto_currency_FLAGSTRING:type_name -> google.protobuf.StringValue
-	2666, // 1438: mtproto.MessageAction.crypto_amount_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2669, // 1437: mtproto.MessageAction.crypto_currency_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2668, // 1438: mtproto.MessageAction.crypto_amount_FLAGINT64:type_name -> google.protobuf.Int64Value
 	1553, // 1439: mtproto.MessageAction.message_FLAGTEXTWITHENTITIES:type_name -> mtproto.TextWithEntities
-	2666, // 1440: mtproto.MessageAction.icon_emoji_id:type_name -> google.protobuf.Int64Value
-	2667, // 1441: mtproto.MessageAction.title_FLAGSTRING:type_name -> google.protobuf.StringValue
-	2669, // 1442: mtproto.MessageAction.closed:type_name -> mtproto.Bool
-	2669, // 1443: mtproto.MessageAction.hidden:type_name -> mtproto.Bool
+	2668, // 1440: mtproto.MessageAction.icon_emoji_id:type_name -> google.protobuf.Int64Value
+	2669, // 1441: mtproto.MessageAction.title_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2671, // 1442: mtproto.MessageAction.closed:type_name -> mtproto.Bool
+	2671, // 1443: mtproto.MessageAction.hidden:type_name -> mtproto.Bool
 	1111, // 1444: mtproto.MessageAction.peers_VECTORPEER:type_name -> mtproto.Peer
 	1812, // 1445: mtproto.MessageAction.wallpaper:type_name -> mtproto.WallPaper
 	1111, // 1446: mtproto.MessageAction.boost_peer:type_name -> mtproto.Peer
-	2667, // 1447: mtproto.MessageAction.currency_FLAGSTRING:type_name -> google.protobuf.StringValue
-	2666, // 1448: mtproto.MessageAction.amount_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2666, // 1449: mtproto.MessageAction.stars_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2669, // 1447: mtproto.MessageAction.currency_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2668, // 1448: mtproto.MessageAction.amount_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2668, // 1449: mtproto.MessageAction.stars_FLAGINT64:type_name -> google.protobuf.Int64Value
 	1283, // 1450: mtproto.MessageAction.peers_VECTORREQUESTEDPEER:type_name -> mtproto.RequestedPeer
 	1111, // 1451: mtproto.MessageAction.peer:type_name -> mtproto.Peer
-	2667, // 1452: mtproto.MessageAction.transaction_id_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2669, // 1452: mtproto.MessageAction.transaction_id_FLAGSTRING:type_name -> google.protobuf.StringValue
 	1431, // 1453: mtproto.MessageAction.gift:type_name -> mtproto.StarGift
-	2666, // 1454: mtproto.MessageAction.convert_stars_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2668, // 1455: mtproto.MessageAction.upgrade_msg_id:type_name -> google.protobuf.Int32Value
-	2666, // 1456: mtproto.MessageAction.upgrade_stars:type_name -> google.protobuf.Int64Value
-	2666, // 1457: mtproto.MessageAction.saved_id:type_name -> google.protobuf.Int64Value
-	2667, // 1458: mtproto.MessageAction.prepaid_upgrade_hash:type_name -> google.protobuf.StringValue
-	2668, // 1459: mtproto.MessageAction.gift_msg_id:type_name -> google.protobuf.Int32Value
-	2668, // 1460: mtproto.MessageAction.gift_num:type_name -> google.protobuf.Int32Value
-	2668, // 1461: mtproto.MessageAction.can_export_at:type_name -> google.protobuf.Int32Value
-	2666, // 1462: mtproto.MessageAction.transfer_stars:type_name -> google.protobuf.Int64Value
+	2668, // 1454: mtproto.MessageAction.convert_stars_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2670, // 1455: mtproto.MessageAction.upgrade_msg_id:type_name -> google.protobuf.Int32Value
+	2668, // 1456: mtproto.MessageAction.upgrade_stars:type_name -> google.protobuf.Int64Value
+	2668, // 1457: mtproto.MessageAction.saved_id:type_name -> google.protobuf.Int64Value
+	2669, // 1458: mtproto.MessageAction.prepaid_upgrade_hash:type_name -> google.protobuf.StringValue
+	2670, // 1459: mtproto.MessageAction.gift_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 1460: mtproto.MessageAction.gift_num:type_name -> google.protobuf.Int32Value
+	2670, // 1461: mtproto.MessageAction.can_export_at:type_name -> google.protobuf.Int32Value
+	2668, // 1462: mtproto.MessageAction.transfer_stars:type_name -> google.protobuf.Int64Value
 	1472, // 1463: mtproto.MessageAction.resale_amount:type_name -> mtproto.StarsAmount
-	2668, // 1464: mtproto.MessageAction.can_transfer_at:type_name -> google.protobuf.Int32Value
-	2668, // 1465: mtproto.MessageAction.can_resell_at:type_name -> google.protobuf.Int32Value
-	2666, // 1466: mtproto.MessageAction.drop_original_details_stars:type_name -> google.protobuf.Int64Value
-	2668, // 1467: mtproto.MessageAction.can_craft_at:type_name -> google.protobuf.Int32Value
+	2670, // 1464: mtproto.MessageAction.can_transfer_at:type_name -> google.protobuf.Int32Value
+	2670, // 1465: mtproto.MessageAction.can_resell_at:type_name -> google.protobuf.Int32Value
+	2668, // 1466: mtproto.MessageAction.drop_original_details_stars:type_name -> google.protobuf.Int64Value
+	2670, // 1467: mtproto.MessageAction.can_craft_at:type_name -> google.protobuf.Int32Value
 	1111, // 1468: mtproto.MessageAction.other_participants:type_name -> mtproto.Peer
 	1563, // 1469: mtproto.MessageAction.list:type_name -> mtproto.TodoItem
-	2667, // 1470: mtproto.MessageAction.reject_comment:type_name -> google.protobuf.StringValue
-	2668, // 1471: mtproto.MessageAction.schedule_date_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2669, // 1470: mtproto.MessageAction.reject_comment:type_name -> google.protobuf.StringValue
+	2670, // 1471: mtproto.MessageAction.schedule_date_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1472, // 1472: mtproto.MessageAction.price:type_name -> mtproto.StarsAmount
 	50,   // 1473: mtproto.MessageAction.birthday:type_name -> mtproto.Birthday
-	2669, // 1474: mtproto.MessageAction.prev_value:type_name -> mtproto.Bool
-	2669, // 1475: mtproto.MessageAction.new_value:type_name -> mtproto.Bool
+	2671, // 1474: mtproto.MessageAction.prev_value:type_name -> mtproto.Bool
+	2671, // 1475: mtproto.MessageAction.new_value:type_name -> mtproto.Bool
 	1165, // 1476: mtproto.MessageAction.answer:type_name -> mtproto.PollAnswer
-	2666, // 1477: mtproto.MessageAction.community_id_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2667, // 1478: mtproto.MessageAction.comment:type_name -> google.protobuf.StringValue
-	2667, // 1479: mtproto.MessageAction.topic:type_name -> google.protobuf.StringValue
-	2667, // 1480: mtproto.MessageAction.trace_id:type_name -> google.protobuf.StringValue
-	2667, // 1481: mtproto.MessageAction.dapp_name:type_name -> google.protobuf.StringValue
-	2666, // 1482: mtproto.MessageAction.resale_stars:type_name -> google.protobuf.Int64Value
+	2668, // 1477: mtproto.MessageAction.community_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2669, // 1478: mtproto.MessageAction.comment:type_name -> google.protobuf.StringValue
+	2669, // 1479: mtproto.MessageAction.topic:type_name -> google.protobuf.StringValue
+	2669, // 1480: mtproto.MessageAction.trace_id:type_name -> google.protobuf.StringValue
+	2669, // 1481: mtproto.MessageAction.dapp_name:type_name -> google.protobuf.StringValue
+	2668, // 1482: mtproto.MessageAction.resale_stars:type_name -> google.protobuf.Int64Value
 	52,   // 1483: mtproto.MessageAction.biz_data:type_name -> mtproto.BizDataRaw
-	2667, // 1484: mtproto.MessageAction.onramp_provider_name:type_name -> google.protobuf.StringValue
-	2666, // 1485: mtproto.MessageAction.buyer_refund:type_name -> google.protobuf.Int64Value
-	2666, // 1486: mtproto.MessageAction.fine:type_name -> google.protobuf.Int64Value
+	2669, // 1484: mtproto.MessageAction.onramp_provider_name:type_name -> google.protobuf.StringValue
+	2668, // 1485: mtproto.MessageAction.buyer_refund:type_name -> google.protobuf.Int64Value
+	2668, // 1486: mtproto.MessageAction.fine:type_name -> google.protobuf.Int64Value
 	819,  // 1487: mtproto.TL_messageActionEmpty.data2:type_name -> mtproto.MessageAction
 	819,  // 1488: mtproto.TL_messageActionChatCreate.data2:type_name -> mtproto.MessageAction
 	819,  // 1489: mtproto.TL_messageActionChatEditTitle.data2:type_name -> mtproto.MessageAction
@@ -199431,14 +199590,14 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	819,  // 1558: mtproto.TL_messageActionSetSameChatWallPaper.data2:type_name -> mtproto.MessageAction
 	819,  // 1559: mtproto.TL_messageActionAttachMenuBotAllowed.data2:type_name -> mtproto.MessageAction
 	819,  // 1560: mtproto.TL_messageActionBizDataRaw.data2:type_name -> mtproto.MessageAction
-	2665, // 1561: mtproto.MessageBox.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1561: mtproto.MessageBox.constructor:type_name -> mtproto.TLConstructor
 	815,  // 1562: mtproto.MessageBox.message:type_name -> mtproto.Message
 	894,  // 1563: mtproto.TL_messageBox.data2:type_name -> mtproto.MessageBox
-	2665, // 1564: mtproto.MessageBoxList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1564: mtproto.MessageBoxList.constructor:type_name -> mtproto.TLConstructor
 	894,  // 1565: mtproto.MessageBoxList.box_list:type_name -> mtproto.MessageBox
 	896,  // 1566: mtproto.TL_messageBoxList.data2:type_name -> mtproto.MessageBoxList
 	896,  // 1567: mtproto.TL_messageBoxListSlice.data2:type_name -> mtproto.MessageBoxList
-	2665, // 1568: mtproto.MessageEntity.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1568: mtproto.MessageEntity.constructor:type_name -> mtproto.TLConstructor
 	730,  // 1569: mtproto.MessageEntity.user_id_INPUTUSER:type_name -> mtproto.InputUser
 	899,  // 1570: mtproto.TL_messageEntityUnknown.data2:type_name -> mtproto.MessageEntity
 	899,  // 1571: mtproto.TL_messageEntityMention.data2:type_name -> mtproto.MessageEntity
@@ -199466,66 +199625,66 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	899,  // 1593: mtproto.TL_messageEntityDiffReplace.data2:type_name -> mtproto.MessageEntity
 	899,  // 1594: mtproto.TL_messageEntityDiffDelete.data2:type_name -> mtproto.MessageEntity
 	899,  // 1595: mtproto.TL_messageEntityTonAddress.data2:type_name -> mtproto.MessageEntity
-	2665, // 1596: mtproto.MessageExtendedMedia.constructor:type_name -> mtproto.TLConstructor
-	2668, // 1597: mtproto.MessageExtendedMedia.w:type_name -> google.protobuf.Int32Value
-	2668, // 1598: mtproto.MessageExtendedMedia.h:type_name -> google.protobuf.Int32Value
+	2667, // 1596: mtproto.MessageExtendedMedia.constructor:type_name -> mtproto.TLConstructor
+	2670, // 1597: mtproto.MessageExtendedMedia.w:type_name -> google.protobuf.Int32Value
+	2670, // 1598: mtproto.MessageExtendedMedia.h:type_name -> google.protobuf.Int32Value
 	1156, // 1599: mtproto.MessageExtendedMedia.thumb:type_name -> mtproto.PhotoSize
-	2668, // 1600: mtproto.MessageExtendedMedia.video_duration:type_name -> google.protobuf.Int32Value
+	2670, // 1600: mtproto.MessageExtendedMedia.video_duration:type_name -> google.protobuf.Int32Value
 	933,  // 1601: mtproto.MessageExtendedMedia.media:type_name -> mtproto.MessageMedia
 	926,  // 1602: mtproto.TL_messageExtendedMediaPreview.data2:type_name -> mtproto.MessageExtendedMedia
 	926,  // 1603: mtproto.TL_messageExtendedMedia.data2:type_name -> mtproto.MessageExtendedMedia
-	2665, // 1604: mtproto.MessageFwdHeader.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1604: mtproto.MessageFwdHeader.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1605: mtproto.MessageFwdHeader.from_id:type_name -> mtproto.Peer
-	2667, // 1606: mtproto.MessageFwdHeader.from_name:type_name -> google.protobuf.StringValue
-	2668, // 1607: mtproto.MessageFwdHeader.channel_post:type_name -> google.protobuf.Int32Value
-	2667, // 1608: mtproto.MessageFwdHeader.post_author:type_name -> google.protobuf.StringValue
+	2669, // 1606: mtproto.MessageFwdHeader.from_name:type_name -> google.protobuf.StringValue
+	2670, // 1607: mtproto.MessageFwdHeader.channel_post:type_name -> google.protobuf.Int32Value
+	2669, // 1608: mtproto.MessageFwdHeader.post_author:type_name -> google.protobuf.StringValue
 	1111, // 1609: mtproto.MessageFwdHeader.saved_from_peer:type_name -> mtproto.Peer
-	2668, // 1610: mtproto.MessageFwdHeader.saved_from_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 1610: mtproto.MessageFwdHeader.saved_from_msg_id:type_name -> google.protobuf.Int32Value
 	1111, // 1611: mtproto.MessageFwdHeader.saved_from_id:type_name -> mtproto.Peer
-	2667, // 1612: mtproto.MessageFwdHeader.saved_from_name:type_name -> google.protobuf.StringValue
-	2668, // 1613: mtproto.MessageFwdHeader.saved_date:type_name -> google.protobuf.Int32Value
-	2667, // 1614: mtproto.MessageFwdHeader.psa_type:type_name -> google.protobuf.StringValue
+	2669, // 1612: mtproto.MessageFwdHeader.saved_from_name:type_name -> google.protobuf.StringValue
+	2670, // 1613: mtproto.MessageFwdHeader.saved_date:type_name -> google.protobuf.Int32Value
+	2669, // 1614: mtproto.MessageFwdHeader.psa_type:type_name -> google.protobuf.StringValue
 	929,  // 1615: mtproto.TL_messageFwdHeader.data2:type_name -> mtproto.MessageFwdHeader
-	2665, // 1616: mtproto.MessageInteractionCounters.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1616: mtproto.MessageInteractionCounters.constructor:type_name -> mtproto.TLConstructor
 	931,  // 1617: mtproto.TL_messageInteractionCounters.data2:type_name -> mtproto.MessageInteractionCounters
-	2665, // 1618: mtproto.MessageMedia.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1618: mtproto.MessageMedia.constructor:type_name -> mtproto.TLConstructor
 	1153, // 1619: mtproto.MessageMedia.photo_FLAGPHOTO:type_name -> mtproto.Photo
-	2668, // 1620: mtproto.MessageMedia.ttl_seconds:type_name -> google.protobuf.Int32Value
+	2670, // 1620: mtproto.MessageMedia.ttl_seconds:type_name -> google.protobuf.Int32Value
 	311,  // 1621: mtproto.MessageMedia.video_FLAGDOCUMENT:type_name -> mtproto.Document
 	396,  // 1622: mtproto.MessageMedia.geo:type_name -> mtproto.GeoPoint
 	311,  // 1623: mtproto.MessageMedia.document:type_name -> mtproto.Document
 	311,  // 1624: mtproto.MessageMedia.alt_documents:type_name -> mtproto.Document
 	1153, // 1625: mtproto.MessageMedia.video_cover:type_name -> mtproto.Photo
-	2668, // 1626: mtproto.MessageMedia.video_timestamp:type_name -> google.protobuf.Int32Value
+	2670, // 1626: mtproto.MessageMedia.video_timestamp:type_name -> google.protobuf.Int32Value
 	1838, // 1627: mtproto.MessageMedia.webpage:type_name -> mtproto.WebPage
 	394,  // 1628: mtproto.MessageMedia.game:type_name -> mtproto.Game
 	1833, // 1629: mtproto.MessageMedia.photo_FLAGWEBDOCUMENT:type_name -> mtproto.WebDocument
-	2668, // 1630: mtproto.MessageMedia.receipt_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 1630: mtproto.MessageMedia.receipt_msg_id:type_name -> google.protobuf.Int32Value
 	926,  // 1631: mtproto.MessageMedia.extended_media_FLAGMESSAGEEXTENDEDMEDIA:type_name -> mtproto.MessageExtendedMedia
-	2668, // 1632: mtproto.MessageMedia.heading:type_name -> google.protobuf.Int32Value
-	2668, // 1633: mtproto.MessageMedia.proximity_notification_radius:type_name -> google.protobuf.Int32Value
+	2670, // 1632: mtproto.MessageMedia.heading:type_name -> google.protobuf.Int32Value
+	2670, // 1633: mtproto.MessageMedia.proximity_notification_radius:type_name -> google.protobuf.Int32Value
 	1163, // 1634: mtproto.MessageMedia.poll:type_name -> mtproto.Poll
 	1170, // 1635: mtproto.MessageMedia.results:type_name -> mtproto.PollResults
 	933,  // 1636: mtproto.MessageMedia.attached_media:type_name -> mtproto.MessageMedia
 	2138, // 1637: mtproto.MessageMedia.game_outcome:type_name -> mtproto.messages_EmojiGameOutcome
 	1111, // 1638: mtproto.MessageMedia.peer:type_name -> mtproto.Peer
 	1537, // 1639: mtproto.MessageMedia.story:type_name -> mtproto.StoryItem
-	2667, // 1640: mtproto.MessageMedia.prize_description:type_name -> google.protobuf.StringValue
-	2668, // 1641: mtproto.MessageMedia.months_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2666, // 1642: mtproto.MessageMedia.stars:type_name -> google.protobuf.Int64Value
-	2668, // 1643: mtproto.MessageMedia.additional_peers_count:type_name -> google.protobuf.Int32Value
+	2669, // 1640: mtproto.MessageMedia.prize_description:type_name -> google.protobuf.StringValue
+	2670, // 1641: mtproto.MessageMedia.months_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2668, // 1642: mtproto.MessageMedia.stars:type_name -> google.protobuf.Int64Value
+	2670, // 1643: mtproto.MessageMedia.additional_peers_count:type_name -> google.protobuf.Int32Value
 	926,  // 1644: mtproto.MessageMedia.extended_media_VECTORMESSAGEEXTENDEDMEDIA:type_name -> mtproto.MessageExtendedMedia
 	1565, // 1645: mtproto.MessageMedia.todo:type_name -> mtproto.TodoList
 	1561, // 1646: mtproto.MessageMedia.completions:type_name -> mtproto.TodoCompletion
 	553,  // 1647: mtproto.MessageMedia.call:type_name -> mtproto.InputGroupCall
 	311,  // 1648: mtproto.MessageMedia.alt_document:type_name -> mtproto.Document
 	52,   // 1649: mtproto.MessageMedia.biz_data:type_name -> mtproto.BizDataRaw
-	2667, // 1650: mtproto.MessageMedia.public_data:type_name -> google.protobuf.StringValue
-	2666, // 1651: mtproto.MessageMedia.public_data_hash:type_name -> google.protobuf.Int64Value
-	2667, // 1652: mtproto.MessageMedia.chat_data:type_name -> google.protobuf.StringValue
-	2666, // 1653: mtproto.MessageMedia.widget_id:type_name -> google.protobuf.Int64Value
+	2669, // 1650: mtproto.MessageMedia.public_data:type_name -> google.protobuf.StringValue
+	2668, // 1651: mtproto.MessageMedia.public_data_hash:type_name -> google.protobuf.Int64Value
+	2669, // 1652: mtproto.MessageMedia.chat_data:type_name -> google.protobuf.StringValue
+	2668, // 1653: mtproto.MessageMedia.widget_id:type_name -> google.protobuf.Int64Value
 	2591, // 1654: mtproto.MessageMedia.track:type_name -> mtproto.PlumaMusicTrack
-	2668, // 1655: mtproto.MessageMedia.start_ts:type_name -> google.protobuf.Int32Value
+	2670, // 1655: mtproto.MessageMedia.start_ts:type_name -> google.protobuf.Int32Value
 	2592, // 1656: mtproto.MessageMedia.album:type_name -> mtproto.PlumaMusicAlbum
 	2594, // 1657: mtproto.MessageMedia.playlist:type_name -> mtproto.PlumaMusicPlaylist
 	933,  // 1658: mtproto.TL_messageMediaEmpty.data2:type_name -> mtproto.MessageMedia
@@ -199548,57 +199707,57 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	933,  // 1675: mtproto.TL_messageMediaToDo.data2:type_name -> mtproto.MessageMedia
 	933,  // 1676: mtproto.TL_messageMediaVideoStream.data2:type_name -> mtproto.MessageMedia
 	933,  // 1677: mtproto.TL_messageMediaBizDataRaw.data2:type_name -> mtproto.MessageMedia
-	2665, // 1678: mtproto.MessagePeerReaction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1678: mtproto.MessagePeerReaction.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1679: mtproto.MessagePeerReaction.peer_id:type_name -> mtproto.Peer
 	1234, // 1680: mtproto.MessagePeerReaction.reaction_REACTION:type_name -> mtproto.Reaction
 	954,  // 1681: mtproto.TL_messagePeerReaction.data2:type_name -> mtproto.MessagePeerReaction
-	2665, // 1682: mtproto.MessagePeerVote.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1682: mtproto.MessagePeerVote.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1683: mtproto.MessagePeerVote.peer:type_name -> mtproto.Peer
 	956,  // 1684: mtproto.TL_messagePeerVote.data2:type_name -> mtproto.MessagePeerVote
 	956,  // 1685: mtproto.TL_messagePeerVoteInputOption.data2:type_name -> mtproto.MessagePeerVote
 	956,  // 1686: mtproto.TL_messagePeerVoteMultiple.data2:type_name -> mtproto.MessagePeerVote
-	2665, // 1687: mtproto.MessageRange.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1687: mtproto.MessageRange.constructor:type_name -> mtproto.TLConstructor
 	960,  // 1688: mtproto.TL_messageRange.data2:type_name -> mtproto.MessageRange
-	2665, // 1689: mtproto.MessageReactions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1689: mtproto.MessageReactions.constructor:type_name -> mtproto.TLConstructor
 	1239, // 1690: mtproto.MessageReactions.results:type_name -> mtproto.ReactionCount
 	954,  // 1691: mtproto.MessageReactions.recent_reactions:type_name -> mtproto.MessagePeerReaction
 	964,  // 1692: mtproto.MessageReactions.top_reactors:type_name -> mtproto.MessageReactor
 	962,  // 1693: mtproto.TL_messageReactions.data2:type_name -> mtproto.MessageReactions
-	2665, // 1694: mtproto.MessageReactor.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1694: mtproto.MessageReactor.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1695: mtproto.MessageReactor.peer_id:type_name -> mtproto.Peer
 	964,  // 1696: mtproto.TL_messageReactor.data2:type_name -> mtproto.MessageReactor
-	2665, // 1697: mtproto.MessageReplies.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1697: mtproto.MessageReplies.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1698: mtproto.MessageReplies.recent_repliers:type_name -> mtproto.Peer
-	2666, // 1699: mtproto.MessageReplies.channel_id:type_name -> google.protobuf.Int64Value
-	2668, // 1700: mtproto.MessageReplies.max_id:type_name -> google.protobuf.Int32Value
-	2668, // 1701: mtproto.MessageReplies.read_max_id:type_name -> google.protobuf.Int32Value
+	2668, // 1699: mtproto.MessageReplies.channel_id:type_name -> google.protobuf.Int64Value
+	2670, // 1700: mtproto.MessageReplies.max_id:type_name -> google.protobuf.Int32Value
+	2670, // 1701: mtproto.MessageReplies.read_max_id:type_name -> google.protobuf.Int32Value
 	966,  // 1702: mtproto.TL_messageReplies.data2:type_name -> mtproto.MessageReplies
-	2665, // 1703: mtproto.MessageReplyHeader.constructor:type_name -> mtproto.TLConstructor
-	2668, // 1704: mtproto.MessageReplyHeader.reply_to_msg_id_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2667, // 1703: mtproto.MessageReplyHeader.constructor:type_name -> mtproto.TLConstructor
+	2670, // 1704: mtproto.MessageReplyHeader.reply_to_msg_id_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1111, // 1705: mtproto.MessageReplyHeader.reply_to_peer_id:type_name -> mtproto.Peer
 	929,  // 1706: mtproto.MessageReplyHeader.reply_from:type_name -> mtproto.MessageFwdHeader
 	933,  // 1707: mtproto.MessageReplyHeader.reply_media:type_name -> mtproto.MessageMedia
-	2668, // 1708: mtproto.MessageReplyHeader.reply_to_top_id:type_name -> google.protobuf.Int32Value
-	2667, // 1709: mtproto.MessageReplyHeader.quote_text:type_name -> google.protobuf.StringValue
+	2670, // 1708: mtproto.MessageReplyHeader.reply_to_top_id:type_name -> google.protobuf.Int32Value
+	2669, // 1709: mtproto.MessageReplyHeader.quote_text:type_name -> google.protobuf.StringValue
 	899,  // 1710: mtproto.MessageReplyHeader.quote_entities:type_name -> mtproto.MessageEntity
-	2668, // 1711: mtproto.MessageReplyHeader.quote_offset:type_name -> google.protobuf.Int32Value
-	2668, // 1712: mtproto.MessageReplyHeader.todo_item_id:type_name -> google.protobuf.Int32Value
+	2670, // 1711: mtproto.MessageReplyHeader.quote_offset:type_name -> google.protobuf.Int32Value
+	2670, // 1712: mtproto.MessageReplyHeader.todo_item_id:type_name -> google.protobuf.Int32Value
 	1111, // 1713: mtproto.MessageReplyHeader.peer:type_name -> mtproto.Peer
 	1297, // 1714: mtproto.MessageReplyHeader.quote_rich:type_name -> mtproto.RichText
 	968,  // 1715: mtproto.TL_messageReplyHeader.data2:type_name -> mtproto.MessageReplyHeader
 	968,  // 1716: mtproto.TL_messageReplyStoryHeader.data2:type_name -> mtproto.MessageReplyHeader
-	2665, // 1717: mtproto.MessageReportOption.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1717: mtproto.MessageReportOption.constructor:type_name -> mtproto.TLConstructor
 	971,  // 1718: mtproto.TL_messageReportOption.data2:type_name -> mtproto.MessageReportOption
-	2665, // 1719: mtproto.MessageUserVote.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1719: mtproto.MessageUserVote.constructor:type_name -> mtproto.TLConstructor
 	973,  // 1720: mtproto.TL_messageUserVote.data2:type_name -> mtproto.MessageUserVote
 	973,  // 1721: mtproto.TL_messageUserVoteInputOption.data2:type_name -> mtproto.MessageUserVote
 	973,  // 1722: mtproto.TL_messageUserVoteMultiple.data2:type_name -> mtproto.MessageUserVote
-	2665, // 1723: mtproto.MessageViews.constructor:type_name -> mtproto.TLConstructor
-	2668, // 1724: mtproto.MessageViews.views:type_name -> google.protobuf.Int32Value
-	2668, // 1725: mtproto.MessageViews.forwards:type_name -> google.protobuf.Int32Value
+	2667, // 1723: mtproto.MessageViews.constructor:type_name -> mtproto.TLConstructor
+	2670, // 1724: mtproto.MessageViews.views:type_name -> google.protobuf.Int32Value
+	2670, // 1725: mtproto.MessageViews.forwards:type_name -> google.protobuf.Int32Value
 	966,  // 1726: mtproto.MessageViews.replies:type_name -> mtproto.MessageReplies
 	977,  // 1727: mtproto.TL_messageViews.data2:type_name -> mtproto.MessageViews
-	2665, // 1728: mtproto.MessagesFilter.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1728: mtproto.MessagesFilter.constructor:type_name -> mtproto.TLConstructor
 	979,  // 1729: mtproto.TL_inputMessagesFilterEmpty.data2:type_name -> mtproto.MessagesFilter
 	979,  // 1730: mtproto.TL_inputMessagesFilterPhotos.data2:type_name -> mtproto.MessagesFilter
 	979,  // 1731: mtproto.TL_inputMessagesFilterVideo.data2:type_name -> mtproto.MessagesFilter
@@ -199617,27 +199776,27 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	979,  // 1744: mtproto.TL_inputMessagesFilterContacts.data2:type_name -> mtproto.MessagesFilter
 	979,  // 1745: mtproto.TL_inputMessagesFilterPinned.data2:type_name -> mtproto.MessagesFilter
 	979,  // 1746: mtproto.TL_inputMessagesFilterPoll.data2:type_name -> mtproto.MessagesFilter
-	2665, // 1747: mtproto.MissingInvitee.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1747: mtproto.MissingInvitee.constructor:type_name -> mtproto.TLConstructor
 	998,  // 1748: mtproto.TL_missingInvitee.data2:type_name -> mtproto.MissingInvitee
-	2665, // 1749: mtproto.MutableChat.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1749: mtproto.MutableChat.constructor:type_name -> mtproto.TLConstructor
 	420,  // 1750: mtproto.MutableChat.chat:type_name -> mtproto.ImmutableChat
 	422,  // 1751: mtproto.MutableChat.chat_participants:type_name -> mtproto.ImmutableChatParticipant
 	1000, // 1752: mtproto.TL_mutableChat.data2:type_name -> mtproto.MutableChat
-	2665, // 1753: mtproto.MutableUsers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1753: mtproto.MutableUsers.constructor:type_name -> mtproto.TLConstructor
 	424,  // 1754: mtproto.MutableUsers.users:type_name -> mtproto.ImmutableUser
 	1002, // 1755: mtproto.TL_mutableUsers.data2:type_name -> mtproto.MutableUsers
-	2665, // 1756: mtproto.MyBoost.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1756: mtproto.MyBoost.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1757: mtproto.MyBoost.peer:type_name -> mtproto.Peer
-	2668, // 1758: mtproto.MyBoost.cooldown_until_date:type_name -> google.protobuf.Int32Value
+	2670, // 1758: mtproto.MyBoost.cooldown_until_date:type_name -> google.protobuf.Int32Value
 	1004, // 1759: mtproto.TL_myBoost.data2:type_name -> mtproto.MyBoost
-	2665, // 1760: mtproto.NearestDc.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1760: mtproto.NearestDc.constructor:type_name -> mtproto.TLConstructor
 	1006, // 1761: mtproto.TL_nearestDc.data2:type_name -> mtproto.NearestDc
-	2665, // 1762: mtproto.NotificationSound.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1762: mtproto.NotificationSound.constructor:type_name -> mtproto.TLConstructor
 	1008, // 1763: mtproto.TL_notificationSoundDefault.data2:type_name -> mtproto.NotificationSound
 	1008, // 1764: mtproto.TL_notificationSoundNone.data2:type_name -> mtproto.NotificationSound
 	1008, // 1765: mtproto.TL_notificationSoundLocal.data2:type_name -> mtproto.NotificationSound
 	1008, // 1766: mtproto.TL_notificationSoundRingtone.data2:type_name -> mtproto.NotificationSound
-	2665, // 1767: mtproto.NotifyPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1767: mtproto.NotifyPeer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1768: mtproto.NotifyPeer.peer:type_name -> mtproto.Peer
 	1013, // 1769: mtproto.TL_notifyPeer.data2:type_name -> mtproto.NotifyPeer
 	1013, // 1770: mtproto.TL_notifyUsers.data2:type_name -> mtproto.NotifyPeer
@@ -199645,49 +199804,49 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1013, // 1772: mtproto.TL_notifyBroadcasts.data2:type_name -> mtproto.NotifyPeer
 	1013, // 1773: mtproto.TL_notifyForumTopic.data2:type_name -> mtproto.NotifyPeer
 	1013, // 1774: mtproto.TL_notifyCommunity.data2:type_name -> mtproto.NotifyPeer
-	2665, // 1775: mtproto.OnrampAvailability.constructor:type_name -> mtproto.TLConstructor
-	2667, // 1776: mtproto.OnrampAvailability.state:type_name -> google.protobuf.StringValue
+	2667, // 1775: mtproto.OnrampAvailability.constructor:type_name -> mtproto.TLConstructor
+	2669, // 1776: mtproto.OnrampAvailability.state:type_name -> google.protobuf.StringValue
 	1024, // 1777: mtproto.OnrampAvailability.methods:type_name -> mtproto.OnrampMethodAvailability
 	1020, // 1778: mtproto.TL_onrampAvailability.data2:type_name -> mtproto.OnrampAvailability
-	2665, // 1779: mtproto.OnrampLimits.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1779: mtproto.OnrampLimits.constructor:type_name -> mtproto.TLConstructor
 	1022, // 1780: mtproto.TL_onrampLimits.data2:type_name -> mtproto.OnrampLimits
-	2665, // 1781: mtproto.OnrampMethodAvailability.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1781: mtproto.OnrampMethodAvailability.constructor:type_name -> mtproto.TLConstructor
 	1024, // 1782: mtproto.TL_onrampMethodAvailability.data2:type_name -> mtproto.OnrampMethodAvailability
-	2665, // 1783: mtproto.OnrampProviderInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1783: mtproto.OnrampProviderInfo.constructor:type_name -> mtproto.TLConstructor
 	1026, // 1784: mtproto.TL_onrampProviderInfo.data2:type_name -> mtproto.OnrampProviderInfo
-	2665, // 1785: mtproto.OnrampQuote.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1785: mtproto.OnrampQuote.constructor:type_name -> mtproto.TLConstructor
 	1028, // 1786: mtproto.TL_onrampQuote.data2:type_name -> mtproto.OnrampQuote
-	2665, // 1787: mtproto.OnrampSession.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1787: mtproto.OnrampSession.constructor:type_name -> mtproto.TLConstructor
 	1030, // 1788: mtproto.TL_onrampSession.data2:type_name -> mtproto.OnrampSession
-	2665, // 1789: mtproto.OutboxReadDate.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1789: mtproto.OutboxReadDate.constructor:type_name -> mtproto.TLConstructor
 	1032, // 1790: mtproto.TL_outboxReadDate.data2:type_name -> mtproto.OutboxReadDate
-	2665, // 1791: mtproto.Page.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1791: mtproto.Page.constructor:type_name -> mtproto.TLConstructor
 	1036, // 1792: mtproto.Page.blocks:type_name -> mtproto.PageBlock
 	1153, // 1793: mtproto.Page.photos:type_name -> mtproto.Photo
 	311,  // 1794: mtproto.Page.documents:type_name -> mtproto.Document
-	2668, // 1795: mtproto.Page.views:type_name -> google.protobuf.Int32Value
+	2670, // 1795: mtproto.Page.views:type_name -> google.protobuf.Int32Value
 	1034, // 1796: mtproto.TL_page.data2:type_name -> mtproto.Page
-	2665, // 1797: mtproto.PageBlock.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1797: mtproto.PageBlock.constructor:type_name -> mtproto.TLConstructor
 	1297, // 1798: mtproto.PageBlock.text:type_name -> mtproto.RichText
 	1297, // 1799: mtproto.PageBlock.author_RICHTEXT:type_name -> mtproto.RichText
 	1082, // 1800: mtproto.PageBlock.items_VECTORPAGELISTITEM:type_name -> mtproto.PageListItem
 	1297, // 1801: mtproto.PageBlock.caption_RICHTEXT:type_name -> mtproto.RichText
 	1080, // 1802: mtproto.PageBlock.caption_PAGECAPTION:type_name -> mtproto.PageCaption
-	2667, // 1803: mtproto.PageBlock.url_FLAGSTRING:type_name -> google.protobuf.StringValue
-	2666, // 1804: mtproto.PageBlock.webpage_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2669, // 1803: mtproto.PageBlock.url_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2668, // 1804: mtproto.PageBlock.webpage_id_FLAGINT64:type_name -> google.protobuf.Int64Value
 	1036, // 1805: mtproto.PageBlock.cover:type_name -> mtproto.PageBlock
-	2667, // 1806: mtproto.PageBlock.html:type_name -> google.protobuf.StringValue
-	2666, // 1807: mtproto.PageBlock.poster_photo_id:type_name -> google.protobuf.Int64Value
-	2668, // 1808: mtproto.PageBlock.w_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2668, // 1809: mtproto.PageBlock.h_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2669, // 1806: mtproto.PageBlock.html:type_name -> google.protobuf.StringValue
+	2668, // 1807: mtproto.PageBlock.poster_photo_id:type_name -> google.protobuf.Int64Value
+	2670, // 1808: mtproto.PageBlock.w_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2670, // 1809: mtproto.PageBlock.h_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1036, // 1810: mtproto.PageBlock.blocks:type_name -> mtproto.PageBlock
 	1036, // 1811: mtproto.PageBlock.items_VECTORPAGEBLOCK:type_name -> mtproto.PageBlock
 	224,  // 1812: mtproto.PageBlock.channel:type_name -> mtproto.Chat
 	1297, // 1813: mtproto.PageBlock.title:type_name -> mtproto.RichText
 	1092, // 1814: mtproto.PageBlock.rows:type_name -> mtproto.PageTableRow
 	1085, // 1815: mtproto.PageBlock.items_VECTORPAGELISTORDEREDITEM:type_name -> mtproto.PageListOrderedItem
-	2668, // 1816: mtproto.PageBlock.start:type_name -> google.protobuf.Int32Value
-	2667, // 1817: mtproto.PageBlock.type:type_name -> google.protobuf.StringValue
+	2670, // 1816: mtproto.PageBlock.start:type_name -> google.protobuf.Int32Value
+	2669, // 1817: mtproto.PageBlock.type:type_name -> google.protobuf.StringValue
 	1088, // 1818: mtproto.PageBlock.articles:type_name -> mtproto.PageRelatedArticle
 	396,  // 1819: mtproto.PageBlock.geo_GEOPOINT:type_name -> mtproto.GeoPoint
 	550,  // 1820: mtproto.PageBlock.geo_INPUTGEOPOINT:type_name -> mtproto.InputGeoPoint
@@ -199733,131 +199892,131 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1036, // 1860: mtproto.TL_pageBlockBlockquoteBlocks.data2:type_name -> mtproto.PageBlock
 	1036, // 1861: mtproto.TL_pageBlockButtonRow.data2:type_name -> mtproto.PageBlock
 	1036, // 1862: mtproto.TL_pageBlockDocument.data2:type_name -> mtproto.PageBlock
-	2665, // 1863: mtproto.PageButton.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1863: mtproto.PageButton.constructor:type_name -> mtproto.TLConstructor
 	1297, // 1864: mtproto.PageButton.text:type_name -> mtproto.RichText
 	432,  // 1865: mtproto.PageButton.type:type_name -> mtproto.InlineButtonType
 	1293, // 1866: mtproto.PageButton.style:type_name -> mtproto.RichButtonStyle
 	1078, // 1867: mtproto.TL_pageButton.data2:type_name -> mtproto.PageButton
-	2665, // 1868: mtproto.PageCaption.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1868: mtproto.PageCaption.constructor:type_name -> mtproto.TLConstructor
 	1297, // 1869: mtproto.PageCaption.text:type_name -> mtproto.RichText
 	1297, // 1870: mtproto.PageCaption.credit:type_name -> mtproto.RichText
 	1080, // 1871: mtproto.TL_pageCaption.data2:type_name -> mtproto.PageCaption
-	2665, // 1872: mtproto.PageListItem.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1872: mtproto.PageListItem.constructor:type_name -> mtproto.TLConstructor
 	1297, // 1873: mtproto.PageListItem.text:type_name -> mtproto.RichText
 	1036, // 1874: mtproto.PageListItem.blocks:type_name -> mtproto.PageBlock
 	1082, // 1875: mtproto.TL_pageListItemText.data2:type_name -> mtproto.PageListItem
 	1082, // 1876: mtproto.TL_pageListItemBlocks.data2:type_name -> mtproto.PageListItem
-	2665, // 1877: mtproto.PageListOrderedItem.constructor:type_name -> mtproto.TLConstructor
-	2667, // 1878: mtproto.PageListOrderedItem.num_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2667, // 1877: mtproto.PageListOrderedItem.constructor:type_name -> mtproto.TLConstructor
+	2669, // 1878: mtproto.PageListOrderedItem.num_FLAGSTRING:type_name -> google.protobuf.StringValue
 	1297, // 1879: mtproto.PageListOrderedItem.text:type_name -> mtproto.RichText
-	2668, // 1880: mtproto.PageListOrderedItem.value:type_name -> google.protobuf.Int32Value
-	2667, // 1881: mtproto.PageListOrderedItem.type:type_name -> google.protobuf.StringValue
+	2670, // 1880: mtproto.PageListOrderedItem.value:type_name -> google.protobuf.Int32Value
+	2669, // 1881: mtproto.PageListOrderedItem.type:type_name -> google.protobuf.StringValue
 	1036, // 1882: mtproto.PageListOrderedItem.blocks:type_name -> mtproto.PageBlock
 	1085, // 1883: mtproto.TL_pageListOrderedItemText.data2:type_name -> mtproto.PageListOrderedItem
 	1085, // 1884: mtproto.TL_pageListOrderedItemBlocks.data2:type_name -> mtproto.PageListOrderedItem
-	2665, // 1885: mtproto.PageRelatedArticle.constructor:type_name -> mtproto.TLConstructor
-	2667, // 1886: mtproto.PageRelatedArticle.title:type_name -> google.protobuf.StringValue
-	2667, // 1887: mtproto.PageRelatedArticle.description:type_name -> google.protobuf.StringValue
-	2666, // 1888: mtproto.PageRelatedArticle.photo_id:type_name -> google.protobuf.Int64Value
-	2667, // 1889: mtproto.PageRelatedArticle.author:type_name -> google.protobuf.StringValue
-	2668, // 1890: mtproto.PageRelatedArticle.published_date:type_name -> google.protobuf.Int32Value
+	2667, // 1885: mtproto.PageRelatedArticle.constructor:type_name -> mtproto.TLConstructor
+	2669, // 1886: mtproto.PageRelatedArticle.title:type_name -> google.protobuf.StringValue
+	2669, // 1887: mtproto.PageRelatedArticle.description:type_name -> google.protobuf.StringValue
+	2668, // 1888: mtproto.PageRelatedArticle.photo_id:type_name -> google.protobuf.Int64Value
+	2669, // 1889: mtproto.PageRelatedArticle.author:type_name -> google.protobuf.StringValue
+	2670, // 1890: mtproto.PageRelatedArticle.published_date:type_name -> google.protobuf.Int32Value
 	1088, // 1891: mtproto.TL_pageRelatedArticle.data2:type_name -> mtproto.PageRelatedArticle
-	2665, // 1892: mtproto.PageTableCell.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1892: mtproto.PageTableCell.constructor:type_name -> mtproto.TLConstructor
 	1297, // 1893: mtproto.PageTableCell.text:type_name -> mtproto.RichText
-	2668, // 1894: mtproto.PageTableCell.colspan:type_name -> google.protobuf.Int32Value
-	2668, // 1895: mtproto.PageTableCell.rowspan:type_name -> google.protobuf.Int32Value
+	2670, // 1894: mtproto.PageTableCell.colspan:type_name -> google.protobuf.Int32Value
+	2670, // 1895: mtproto.PageTableCell.rowspan:type_name -> google.protobuf.Int32Value
 	1090, // 1896: mtproto.TL_pageTableCell.data2:type_name -> mtproto.PageTableCell
-	2665, // 1897: mtproto.PageTableRow.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1897: mtproto.PageTableRow.constructor:type_name -> mtproto.TLConstructor
 	1090, // 1898: mtproto.PageTableRow.cells:type_name -> mtproto.PageTableCell
 	1092, // 1899: mtproto.TL_pageTableRow.data2:type_name -> mtproto.PageTableRow
-	2665, // 1900: mtproto.PaidReactionPrivacy.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1900: mtproto.PaidReactionPrivacy.constructor:type_name -> mtproto.TLConstructor
 	620,  // 1901: mtproto.PaidReactionPrivacy.peer:type_name -> mtproto.InputPeer
 	1094, // 1902: mtproto.TL_paidReactionPrivacyDefault.data2:type_name -> mtproto.PaidReactionPrivacy
 	1094, // 1903: mtproto.TL_paidReactionPrivacyAnonymous.data2:type_name -> mtproto.PaidReactionPrivacy
 	1094, // 1904: mtproto.TL_paidReactionPrivacyPeer.data2:type_name -> mtproto.PaidReactionPrivacy
-	2665, // 1905: mtproto.Passkey.constructor:type_name -> mtproto.TLConstructor
-	2666, // 1906: mtproto.Passkey.software_emoji_id:type_name -> google.protobuf.Int64Value
-	2668, // 1907: mtproto.Passkey.last_usage_date:type_name -> google.protobuf.Int32Value
+	2667, // 1905: mtproto.Passkey.constructor:type_name -> mtproto.TLConstructor
+	2668, // 1906: mtproto.Passkey.software_emoji_id:type_name -> google.protobuf.Int64Value
+	2670, // 1907: mtproto.Passkey.last_usage_date:type_name -> google.protobuf.Int32Value
 	1098, // 1908: mtproto.TL_passkey.data2:type_name -> mtproto.Passkey
-	2665, // 1909: mtproto.PasswordKdfAlgo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1909: mtproto.PasswordKdfAlgo.constructor:type_name -> mtproto.TLConstructor
 	1100, // 1910: mtproto.TL_passwordKdfAlgoUnknown.data2:type_name -> mtproto.PasswordKdfAlgo
 	1100, // 1911: mtproto.TL_passwordKdfAlgoModPow.data2:type_name -> mtproto.PasswordKdfAlgo
-	2665, // 1912: mtproto.PaymentCharge.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1912: mtproto.PaymentCharge.constructor:type_name -> mtproto.TLConstructor
 	1103, // 1913: mtproto.TL_paymentCharge.data2:type_name -> mtproto.PaymentCharge
-	2665, // 1914: mtproto.PaymentFormMethod.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1914: mtproto.PaymentFormMethod.constructor:type_name -> mtproto.TLConstructor
 	1105, // 1915: mtproto.TL_paymentFormMethod.data2:type_name -> mtproto.PaymentFormMethod
-	2665, // 1916: mtproto.PaymentRequestedInfo.constructor:type_name -> mtproto.TLConstructor
-	2667, // 1917: mtproto.PaymentRequestedInfo.name:type_name -> google.protobuf.StringValue
-	2667, // 1918: mtproto.PaymentRequestedInfo.phone:type_name -> google.protobuf.StringValue
-	2667, // 1919: mtproto.PaymentRequestedInfo.email:type_name -> google.protobuf.StringValue
+	2667, // 1916: mtproto.PaymentRequestedInfo.constructor:type_name -> mtproto.TLConstructor
+	2669, // 1917: mtproto.PaymentRequestedInfo.name:type_name -> google.protobuf.StringValue
+	2669, // 1918: mtproto.PaymentRequestedInfo.phone:type_name -> google.protobuf.StringValue
+	2669, // 1919: mtproto.PaymentRequestedInfo.email:type_name -> google.protobuf.StringValue
 	1174, // 1920: mtproto.PaymentRequestedInfo.shipping_address:type_name -> mtproto.PostAddress
 	1107, // 1921: mtproto.TL_paymentRequestedInfo.data2:type_name -> mtproto.PaymentRequestedInfo
-	2665, // 1922: mtproto.PaymentSavedCredentials.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1922: mtproto.PaymentSavedCredentials.constructor:type_name -> mtproto.TLConstructor
 	1109, // 1923: mtproto.TL_paymentSavedCredentialsCard.data2:type_name -> mtproto.PaymentSavedCredentials
-	2665, // 1924: mtproto.Peer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1924: mtproto.Peer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1925: mtproto.TL_peerUser.data2:type_name -> mtproto.Peer
 	1111, // 1926: mtproto.TL_peerChat.data2:type_name -> mtproto.Peer
 	1111, // 1927: mtproto.TL_peerChannel.data2:type_name -> mtproto.Peer
-	2665, // 1928: mtproto.PeerBlocked.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1928: mtproto.PeerBlocked.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1929: mtproto.PeerBlocked.peer_id:type_name -> mtproto.Peer
 	1115, // 1930: mtproto.TL_peerBlocked.data2:type_name -> mtproto.PeerBlocked
-	2665, // 1931: mtproto.PeerColor.constructor:type_name -> mtproto.TLConstructor
-	2668, // 1932: mtproto.PeerColor.color:type_name -> google.protobuf.Int32Value
-	2666, // 1933: mtproto.PeerColor.background_emoji_id_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2668, // 1934: mtproto.PeerColor.dark_accent_color:type_name -> google.protobuf.Int32Value
+	2667, // 1931: mtproto.PeerColor.constructor:type_name -> mtproto.TLConstructor
+	2670, // 1932: mtproto.PeerColor.color:type_name -> google.protobuf.Int32Value
+	2668, // 1933: mtproto.PeerColor.background_emoji_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2670, // 1934: mtproto.PeerColor.dark_accent_color:type_name -> google.protobuf.Int32Value
 	1117, // 1935: mtproto.TL_peerColor.data2:type_name -> mtproto.PeerColor
 	1117, // 1936: mtproto.TL_peerColorCollectible.data2:type_name -> mtproto.PeerColor
 	1117, // 1937: mtproto.TL_inputPeerColorCollectible.data2:type_name -> mtproto.PeerColor
-	2665, // 1938: mtproto.PeerLocated.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1938: mtproto.PeerLocated.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1939: mtproto.PeerLocated.peer:type_name -> mtproto.Peer
 	1121, // 1940: mtproto.TL_peerLocated.data2:type_name -> mtproto.PeerLocated
 	1121, // 1941: mtproto.TL_peerSelfLocated.data2:type_name -> mtproto.PeerLocated
-	2665, // 1942: mtproto.PeerNotifySettings.constructor:type_name -> mtproto.TLConstructor
-	2669, // 1943: mtproto.PeerNotifySettings.show_previews:type_name -> mtproto.Bool
-	2669, // 1944: mtproto.PeerNotifySettings.silent:type_name -> mtproto.Bool
-	2668, // 1945: mtproto.PeerNotifySettings.mute_until:type_name -> google.protobuf.Int32Value
+	2667, // 1942: mtproto.PeerNotifySettings.constructor:type_name -> mtproto.TLConstructor
+	2671, // 1943: mtproto.PeerNotifySettings.show_previews:type_name -> mtproto.Bool
+	2671, // 1944: mtproto.PeerNotifySettings.silent:type_name -> mtproto.Bool
+	2670, // 1945: mtproto.PeerNotifySettings.mute_until:type_name -> google.protobuf.Int32Value
 	1008, // 1946: mtproto.PeerNotifySettings.ios_sound:type_name -> mtproto.NotificationSound
 	1008, // 1947: mtproto.PeerNotifySettings.android_sound:type_name -> mtproto.NotificationSound
 	1008, // 1948: mtproto.PeerNotifySettings.other_sound:type_name -> mtproto.NotificationSound
-	2669, // 1949: mtproto.PeerNotifySettings.stories_muted:type_name -> mtproto.Bool
-	2669, // 1950: mtproto.PeerNotifySettings.stories_hide_sender:type_name -> mtproto.Bool
+	2671, // 1949: mtproto.PeerNotifySettings.stories_muted:type_name -> mtproto.Bool
+	2671, // 1950: mtproto.PeerNotifySettings.stories_hide_sender:type_name -> mtproto.Bool
 	1008, // 1951: mtproto.PeerNotifySettings.stories_ios_sound:type_name -> mtproto.NotificationSound
 	1008, // 1952: mtproto.PeerNotifySettings.stories_android_sound:type_name -> mtproto.NotificationSound
 	1008, // 1953: mtproto.PeerNotifySettings.stories_other_sound:type_name -> mtproto.NotificationSound
-	2667, // 1954: mtproto.PeerNotifySettings.sound:type_name -> google.protobuf.StringValue
+	2669, // 1954: mtproto.PeerNotifySettings.sound:type_name -> google.protobuf.StringValue
 	1124, // 1955: mtproto.TL_peerNotifySettings.data2:type_name -> mtproto.PeerNotifySettings
-	2665, // 1956: mtproto.PeerSettings.constructor:type_name -> mtproto.TLConstructor
-	2668, // 1957: mtproto.PeerSettings.geo_distance:type_name -> google.protobuf.Int32Value
-	2667, // 1958: mtproto.PeerSettings.request_chat_title:type_name -> google.protobuf.StringValue
-	2668, // 1959: mtproto.PeerSettings.request_chat_date:type_name -> google.protobuf.Int32Value
-	2666, // 1960: mtproto.PeerSettings.business_bot_id:type_name -> google.protobuf.Int64Value
-	2667, // 1961: mtproto.PeerSettings.business_bot_manage_url:type_name -> google.protobuf.StringValue
-	2666, // 1962: mtproto.PeerSettings.charge_paid_message_stars:type_name -> google.protobuf.Int64Value
-	2667, // 1963: mtproto.PeerSettings.registration_month:type_name -> google.protobuf.StringValue
-	2667, // 1964: mtproto.PeerSettings.phone_country:type_name -> google.protobuf.StringValue
-	2668, // 1965: mtproto.PeerSettings.name_change_date:type_name -> google.protobuf.Int32Value
-	2668, // 1966: mtproto.PeerSettings.photo_change_date:type_name -> google.protobuf.Int32Value
-	2666, // 1967: mtproto.PeerSettings.bot_inviter_id:type_name -> google.protobuf.Int64Value
-	2666, // 1968: mtproto.PeerSettings.bot_owner_id:type_name -> google.protobuf.Int64Value
+	2667, // 1956: mtproto.PeerSettings.constructor:type_name -> mtproto.TLConstructor
+	2670, // 1957: mtproto.PeerSettings.geo_distance:type_name -> google.protobuf.Int32Value
+	2669, // 1958: mtproto.PeerSettings.request_chat_title:type_name -> google.protobuf.StringValue
+	2670, // 1959: mtproto.PeerSettings.request_chat_date:type_name -> google.protobuf.Int32Value
+	2668, // 1960: mtproto.PeerSettings.business_bot_id:type_name -> google.protobuf.Int64Value
+	2669, // 1961: mtproto.PeerSettings.business_bot_manage_url:type_name -> google.protobuf.StringValue
+	2668, // 1962: mtproto.PeerSettings.charge_paid_message_stars:type_name -> google.protobuf.Int64Value
+	2669, // 1963: mtproto.PeerSettings.registration_month:type_name -> google.protobuf.StringValue
+	2669, // 1964: mtproto.PeerSettings.phone_country:type_name -> google.protobuf.StringValue
+	2670, // 1965: mtproto.PeerSettings.name_change_date:type_name -> google.protobuf.Int32Value
+	2670, // 1966: mtproto.PeerSettings.photo_change_date:type_name -> google.protobuf.Int32Value
+	2668, // 1967: mtproto.PeerSettings.bot_inviter_id:type_name -> google.protobuf.Int64Value
+	2668, // 1968: mtproto.PeerSettings.bot_owner_id:type_name -> google.protobuf.Int64Value
 	1126, // 1969: mtproto.TL_peerSettings.data2:type_name -> mtproto.PeerSettings
-	2665, // 1970: mtproto.PeerStories.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1970: mtproto.PeerStories.constructor:type_name -> mtproto.TLConstructor
 	1111, // 1971: mtproto.PeerStories.peer:type_name -> mtproto.Peer
-	2668, // 1972: mtproto.PeerStories.max_read_id:type_name -> google.protobuf.Int32Value
+	2670, // 1972: mtproto.PeerStories.max_read_id:type_name -> google.protobuf.Int32Value
 	1537, // 1973: mtproto.PeerStories.stories:type_name -> mtproto.StoryItem
 	1128, // 1974: mtproto.TL_peerStories.data2:type_name -> mtproto.PeerStories
-	2665, // 1975: mtproto.PeerUtil.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1975: mtproto.PeerUtil.constructor:type_name -> mtproto.TLConstructor
 	1130, // 1976: mtproto.TL_peerUtil.data2:type_name -> mtproto.PeerUtil
-	2665, // 1977: mtproto.PendingSuggestion.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1977: mtproto.PendingSuggestion.constructor:type_name -> mtproto.TLConstructor
 	1553, // 1978: mtproto.PendingSuggestion.title:type_name -> mtproto.TextWithEntities
 	1553, // 1979: mtproto.PendingSuggestion.description:type_name -> mtproto.TextWithEntities
 	1132, // 1980: mtproto.TL_pendingSuggestion.data2:type_name -> mtproto.PendingSuggestion
-	2665, // 1981: mtproto.PhoneCall.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1981: mtproto.PhoneCall.constructor:type_name -> mtproto.TLConstructor
 	1148, // 1982: mtproto.PhoneCall.protocol:type_name -> mtproto.PhoneCallProtocol
-	2668, // 1983: mtproto.PhoneCall.receive_date:type_name -> google.protobuf.Int32Value
+	2670, // 1983: mtproto.PhoneCall.receive_date:type_name -> google.protobuf.Int32Value
 	1150, // 1984: mtproto.PhoneCall.connections:type_name -> mtproto.PhoneConnection
 	289,  // 1985: mtproto.PhoneCall.custom_parameters:type_name -> mtproto.DataJSON
 	1141, // 1986: mtproto.PhoneCall.reason:type_name -> mtproto.PhoneCallDiscardReason
-	2668, // 1987: mtproto.PhoneCall.duration:type_name -> google.protobuf.Int32Value
+	2670, // 1987: mtproto.PhoneCall.duration:type_name -> google.protobuf.Int32Value
 	553,  // 1988: mtproto.PhoneCall.conference_call:type_name -> mtproto.InputGroupCall
 	1134, // 1989: mtproto.TL_phoneCallEmpty.data2:type_name -> mtproto.PhoneCall
 	1134, // 1990: mtproto.TL_phoneCallWaiting.data2:type_name -> mtproto.PhoneCall
@@ -199865,85 +200024,85 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1134, // 1992: mtproto.TL_phoneCallAccepted.data2:type_name -> mtproto.PhoneCall
 	1134, // 1993: mtproto.TL_phoneCall.data2:type_name -> mtproto.PhoneCall
 	1134, // 1994: mtproto.TL_phoneCallDiscarded.data2:type_name -> mtproto.PhoneCall
-	2665, // 1995: mtproto.PhoneCallDiscardReason.constructor:type_name -> mtproto.TLConstructor
+	2667, // 1995: mtproto.PhoneCallDiscardReason.constructor:type_name -> mtproto.TLConstructor
 	1141, // 1996: mtproto.TL_phoneCallDiscardReasonMissed.data2:type_name -> mtproto.PhoneCallDiscardReason
 	1141, // 1997: mtproto.TL_phoneCallDiscardReasonDisconnect.data2:type_name -> mtproto.PhoneCallDiscardReason
 	1141, // 1998: mtproto.TL_phoneCallDiscardReasonHangup.data2:type_name -> mtproto.PhoneCallDiscardReason
 	1141, // 1999: mtproto.TL_phoneCallDiscardReasonBusy.data2:type_name -> mtproto.PhoneCallDiscardReason
 	1141, // 2000: mtproto.TL_phoneCallDiscardReasonMigrateConferenceCall.data2:type_name -> mtproto.PhoneCallDiscardReason
 	1141, // 2001: mtproto.TL_phoneCallDiscardReasonAllowGroupCall.data2:type_name -> mtproto.PhoneCallDiscardReason
-	2665, // 2002: mtproto.PhoneCallProtocol.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2002: mtproto.PhoneCallProtocol.constructor:type_name -> mtproto.TLConstructor
 	1148, // 2003: mtproto.TL_phoneCallProtocol.data2:type_name -> mtproto.PhoneCallProtocol
-	2665, // 2004: mtproto.PhoneConnection.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2004: mtproto.PhoneConnection.constructor:type_name -> mtproto.TLConstructor
 	1150, // 2005: mtproto.TL_phoneConnection.data2:type_name -> mtproto.PhoneConnection
 	1150, // 2006: mtproto.TL_phoneConnectionWebrtc.data2:type_name -> mtproto.PhoneConnection
-	2665, // 2007: mtproto.Photo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2007: mtproto.Photo.constructor:type_name -> mtproto.TLConstructor
 	1156, // 2008: mtproto.Photo.sizes:type_name -> mtproto.PhotoSize
 	1806, // 2009: mtproto.Photo.video_sizes:type_name -> mtproto.VideoSize
 	1153, // 2010: mtproto.TL_photoEmpty.data2:type_name -> mtproto.Photo
 	1153, // 2011: mtproto.TL_photo.data2:type_name -> mtproto.Photo
-	2665, // 2012: mtproto.PhotoSize.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2012: mtproto.PhotoSize.constructor:type_name -> mtproto.TLConstructor
 	1156, // 2013: mtproto.TL_photoSizeEmpty.data2:type_name -> mtproto.PhotoSize
 	1156, // 2014: mtproto.TL_photoSize.data2:type_name -> mtproto.PhotoSize
 	1156, // 2015: mtproto.TL_photoCachedSize.data2:type_name -> mtproto.PhotoSize
 	1156, // 2016: mtproto.TL_photoStrippedSize.data2:type_name -> mtproto.PhotoSize
 	1156, // 2017: mtproto.TL_photoSizeProgressive.data2:type_name -> mtproto.PhotoSize
 	1156, // 2018: mtproto.TL_photoPathSize.data2:type_name -> mtproto.PhotoSize
-	2665, // 2019: mtproto.Poll.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2019: mtproto.Poll.constructor:type_name -> mtproto.TLConstructor
 	1553, // 2020: mtproto.Poll.question_TEXTWITHENTITIES:type_name -> mtproto.TextWithEntities
 	1165, // 2021: mtproto.Poll.answers:type_name -> mtproto.PollAnswer
-	2668, // 2022: mtproto.Poll.close_period:type_name -> google.protobuf.Int32Value
-	2668, // 2023: mtproto.Poll.close_date:type_name -> google.protobuf.Int32Value
+	2670, // 2022: mtproto.Poll.close_period:type_name -> google.protobuf.Int32Value
+	2670, // 2023: mtproto.Poll.close_date:type_name -> google.protobuf.Int32Value
 	1163, // 2024: mtproto.TL_poll.data2:type_name -> mtproto.Poll
-	2665, // 2025: mtproto.PollAnswer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2025: mtproto.PollAnswer.constructor:type_name -> mtproto.TLConstructor
 	1553, // 2026: mtproto.PollAnswer.text_TEXTWITHENTITIES:type_name -> mtproto.TextWithEntities
 	933,  // 2027: mtproto.PollAnswer.media_FLAGMESSAGEMEDIA:type_name -> mtproto.MessageMedia
 	1111, // 2028: mtproto.PollAnswer.added_by:type_name -> mtproto.Peer
-	2668, // 2029: mtproto.PollAnswer.date:type_name -> google.protobuf.Int32Value
+	2670, // 2029: mtproto.PollAnswer.date:type_name -> google.protobuf.Int32Value
 	573,  // 2030: mtproto.PollAnswer.media_FLAGINPUTMEDIA:type_name -> mtproto.InputMedia
 	1165, // 2031: mtproto.TL_pollAnswer.data2:type_name -> mtproto.PollAnswer
 	1165, // 2032: mtproto.TL_inputPollAnswer.data2:type_name -> mtproto.PollAnswer
-	2665, // 2033: mtproto.PollAnswerVoters.constructor:type_name -> mtproto.TLConstructor
-	2668, // 2034: mtproto.PollAnswerVoters.voters_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2667, // 2033: mtproto.PollAnswerVoters.constructor:type_name -> mtproto.TLConstructor
+	2670, // 2034: mtproto.PollAnswerVoters.voters_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1111, // 2035: mtproto.PollAnswerVoters.recent_voters:type_name -> mtproto.Peer
 	1168, // 2036: mtproto.TL_pollAnswerVoters.data2:type_name -> mtproto.PollAnswerVoters
-	2665, // 2037: mtproto.PollResults.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2037: mtproto.PollResults.constructor:type_name -> mtproto.TLConstructor
 	1168, // 2038: mtproto.PollResults.results:type_name -> mtproto.PollAnswerVoters
-	2668, // 2039: mtproto.PollResults.total_voters:type_name -> google.protobuf.Int32Value
+	2670, // 2039: mtproto.PollResults.total_voters:type_name -> google.protobuf.Int32Value
 	1111, // 2040: mtproto.PollResults.recent_voters_FLAGVECTORPEER:type_name -> mtproto.Peer
-	2667, // 2041: mtproto.PollResults.solution:type_name -> google.protobuf.StringValue
+	2669, // 2041: mtproto.PollResults.solution:type_name -> google.protobuf.StringValue
 	899,  // 2042: mtproto.PollResults.solution_entities:type_name -> mtproto.MessageEntity
 	933,  // 2043: mtproto.PollResults.solution_media:type_name -> mtproto.MessageMedia
 	1170, // 2044: mtproto.TL_pollResults.data2:type_name -> mtproto.PollResults
-	2665, // 2045: mtproto.PopularContact.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2045: mtproto.PopularContact.constructor:type_name -> mtproto.TLConstructor
 	1172, // 2046: mtproto.TL_popularContact.data2:type_name -> mtproto.PopularContact
-	2665, // 2047: mtproto.PostAddress.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2047: mtproto.PostAddress.constructor:type_name -> mtproto.TLConstructor
 	1174, // 2048: mtproto.TL_postAddress.data2:type_name -> mtproto.PostAddress
-	2665, // 2049: mtproto.PostInteractionCounters.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2049: mtproto.PostInteractionCounters.constructor:type_name -> mtproto.TLConstructor
 	1176, // 2050: mtproto.TL_postInteractionCountersMessage.data2:type_name -> mtproto.PostInteractionCounters
 	1176, // 2051: mtproto.TL_postInteractionCountersStory.data2:type_name -> mtproto.PostInteractionCounters
-	2665, // 2052: mtproto.PredefinedUser.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2053: mtproto.PredefinedUser.first_name:type_name -> google.protobuf.StringValue
-	2667, // 2054: mtproto.PredefinedUser.last_name:type_name -> google.protobuf.StringValue
-	2667, // 2055: mtproto.PredefinedUser.username:type_name -> google.protobuf.StringValue
-	2666, // 2056: mtproto.PredefinedUser.registered_user_id:type_name -> google.protobuf.Int64Value
-	2668, // 2057: mtproto.PredefinedUser.last_seen_at:type_name -> google.protobuf.Int32Value
+	2667, // 2052: mtproto.PredefinedUser.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2053: mtproto.PredefinedUser.first_name:type_name -> google.protobuf.StringValue
+	2669, // 2054: mtproto.PredefinedUser.last_name:type_name -> google.protobuf.StringValue
+	2669, // 2055: mtproto.PredefinedUser.username:type_name -> google.protobuf.StringValue
+	2668, // 2056: mtproto.PredefinedUser.registered_user_id:type_name -> google.protobuf.Int64Value
+	2670, // 2057: mtproto.PredefinedUser.last_seen_at:type_name -> google.protobuf.Int32Value
 	1179, // 2058: mtproto.TL_predefinedUser.data2:type_name -> mtproto.PredefinedUser
-	2665, // 2059: mtproto.PremiumGiftCodeOption.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2060: mtproto.PremiumGiftCodeOption.store_product:type_name -> google.protobuf.StringValue
-	2668, // 2061: mtproto.PremiumGiftCodeOption.store_quantity:type_name -> google.protobuf.Int32Value
+	2667, // 2059: mtproto.PremiumGiftCodeOption.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2060: mtproto.PremiumGiftCodeOption.store_product:type_name -> google.protobuf.StringValue
+	2670, // 2061: mtproto.PremiumGiftCodeOption.store_quantity:type_name -> google.protobuf.Int32Value
 	1181, // 2062: mtproto.TL_premiumGiftCodeOption.data2:type_name -> mtproto.PremiumGiftCodeOption
-	2665, // 2063: mtproto.PremiumGiftOption.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2064: mtproto.PremiumGiftOption.store_product:type_name -> google.protobuf.StringValue
+	2667, // 2063: mtproto.PremiumGiftOption.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2064: mtproto.PremiumGiftOption.store_product:type_name -> google.protobuf.StringValue
 	1183, // 2065: mtproto.TL_premiumGiftOption.data2:type_name -> mtproto.PremiumGiftOption
-	2665, // 2066: mtproto.PremiumSubscriptionOption.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2067: mtproto.PremiumSubscriptionOption.transaction:type_name -> google.protobuf.StringValue
-	2667, // 2068: mtproto.PremiumSubscriptionOption.store_product:type_name -> google.protobuf.StringValue
+	2667, // 2066: mtproto.PremiumSubscriptionOption.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2067: mtproto.PremiumSubscriptionOption.transaction:type_name -> google.protobuf.StringValue
+	2669, // 2068: mtproto.PremiumSubscriptionOption.store_product:type_name -> google.protobuf.StringValue
 	1185, // 2069: mtproto.TL_premiumSubscriptionOption.data2:type_name -> mtproto.PremiumSubscriptionOption
-	2665, // 2070: mtproto.PrepaidGiveaway.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2070: mtproto.PrepaidGiveaway.constructor:type_name -> mtproto.TLConstructor
 	1187, // 2071: mtproto.TL_prepaidGiveaway.data2:type_name -> mtproto.PrepaidGiveaway
 	1187, // 2072: mtproto.TL_prepaidStarsGiveaway.data2:type_name -> mtproto.PrepaidGiveaway
-	2665, // 2073: mtproto.PrivacyKey.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2073: mtproto.PrivacyKey.constructor:type_name -> mtproto.TLConstructor
 	1190, // 2074: mtproto.TL_privacyKeyStatusTimestamp.data2:type_name -> mtproto.PrivacyKey
 	1190, // 2075: mtproto.TL_privacyKeyChatInvite.data2:type_name -> mtproto.PrivacyKey
 	1190, // 2076: mtproto.TL_privacyKeyPhoneCall.data2:type_name -> mtproto.PrivacyKey
@@ -199958,10 +200117,10 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1190, // 2085: mtproto.TL_privacyKeyStarGiftsAutoSave.data2:type_name -> mtproto.PrivacyKey
 	1190, // 2086: mtproto.TL_privacyKeyNoPaidMessages.data2:type_name -> mtproto.PrivacyKey
 	1190, // 2087: mtproto.TL_privacyKeySavedMusic.data2:type_name -> mtproto.PrivacyKey
-	2665, // 2088: mtproto.PrivacyKeyRules.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2088: mtproto.PrivacyKeyRules.constructor:type_name -> mtproto.TLConstructor
 	1207, // 2089: mtproto.PrivacyKeyRules.rules:type_name -> mtproto.PrivacyRule
 	1205, // 2090: mtproto.TL_privacyKeyRules.data2:type_name -> mtproto.PrivacyKeyRules
-	2665, // 2091: mtproto.PrivacyRule.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2091: mtproto.PrivacyRule.constructor:type_name -> mtproto.TLConstructor
 	1207, // 2092: mtproto.TL_privacyValueAllowContacts.data2:type_name -> mtproto.PrivacyRule
 	1207, // 2093: mtproto.TL_privacyValueAllowAll.data2:type_name -> mtproto.PrivacyRule
 	1207, // 2094: mtproto.TL_privacyValueAllowUsers.data2:type_name -> mtproto.PrivacyRule
@@ -199974,7 +200133,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1207, // 2101: mtproto.TL_privacyValueAllowPremium.data2:type_name -> mtproto.PrivacyRule
 	1207, // 2102: mtproto.TL_privacyValueAllowBots.data2:type_name -> mtproto.PrivacyRule
 	1207, // 2103: mtproto.TL_privacyValueDisallowBots.data2:type_name -> mtproto.PrivacyRule
-	2665, // 2104: mtproto.ProfileTab.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2104: mtproto.ProfileTab.constructor:type_name -> mtproto.TLConstructor
 	1220, // 2105: mtproto.TL_profileTabPosts.data2:type_name -> mtproto.ProfileTab
 	1220, // 2106: mtproto.TL_profileTabGifts.data2:type_name -> mtproto.ProfileTab
 	1220, // 2107: mtproto.TL_profileTabMedia.data2:type_name -> mtproto.ProfileTab
@@ -199983,38 +200142,38 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1220, // 2110: mtproto.TL_profileTabVoice.data2:type_name -> mtproto.ProfileTab
 	1220, // 2111: mtproto.TL_profileTabLinks.data2:type_name -> mtproto.ProfileTab
 	1220, // 2112: mtproto.TL_profileTabGifs.data2:type_name -> mtproto.ProfileTab
-	2665, // 2113: mtproto.PublicForward.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2113: mtproto.PublicForward.constructor:type_name -> mtproto.TLConstructor
 	815,  // 2114: mtproto.PublicForward.message:type_name -> mtproto.Message
 	1111, // 2115: mtproto.PublicForward.peer:type_name -> mtproto.Peer
 	1537, // 2116: mtproto.PublicForward.story:type_name -> mtproto.StoryItem
 	1229, // 2117: mtproto.TL_publicForwardMessage.data2:type_name -> mtproto.PublicForward
 	1229, // 2118: mtproto.TL_publicForwardStory.data2:type_name -> mtproto.PublicForward
-	2665, // 2119: mtproto.QuickReply.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2119: mtproto.QuickReply.constructor:type_name -> mtproto.TLConstructor
 	1232, // 2120: mtproto.TL_quickReply.data2:type_name -> mtproto.QuickReply
-	2665, // 2121: mtproto.Reaction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2121: mtproto.Reaction.constructor:type_name -> mtproto.TLConstructor
 	1234, // 2122: mtproto.TL_reactionEmpty.data2:type_name -> mtproto.Reaction
 	1234, // 2123: mtproto.TL_reactionEmoji.data2:type_name -> mtproto.Reaction
 	1234, // 2124: mtproto.TL_reactionCustomEmoji.data2:type_name -> mtproto.Reaction
 	1234, // 2125: mtproto.TL_reactionPaid.data2:type_name -> mtproto.Reaction
-	2665, // 2126: mtproto.ReactionCount.constructor:type_name -> mtproto.TLConstructor
-	2668, // 2127: mtproto.ReactionCount.chosen_order:type_name -> google.protobuf.Int32Value
+	2667, // 2126: mtproto.ReactionCount.constructor:type_name -> mtproto.TLConstructor
+	2670, // 2127: mtproto.ReactionCount.chosen_order:type_name -> google.protobuf.Int32Value
 	1234, // 2128: mtproto.ReactionCount.reaction_REACTION:type_name -> mtproto.Reaction
 	1239, // 2129: mtproto.TL_reactionCount.data2:type_name -> mtproto.ReactionCount
-	2665, // 2130: mtproto.ReactionNotificationsFrom.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2130: mtproto.ReactionNotificationsFrom.constructor:type_name -> mtproto.TLConstructor
 	1241, // 2131: mtproto.TL_reactionNotificationsFromContacts.data2:type_name -> mtproto.ReactionNotificationsFrom
 	1241, // 2132: mtproto.TL_reactionNotificationsFromAll.data2:type_name -> mtproto.ReactionNotificationsFrom
-	2665, // 2133: mtproto.ReactionsNotifySettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2133: mtproto.ReactionsNotifySettings.constructor:type_name -> mtproto.TLConstructor
 	1241, // 2134: mtproto.ReactionsNotifySettings.messages_notify_from:type_name -> mtproto.ReactionNotificationsFrom
 	1241, // 2135: mtproto.ReactionsNotifySettings.stories_notify_from:type_name -> mtproto.ReactionNotificationsFrom
 	1241, // 2136: mtproto.ReactionsNotifySettings.poll_votes_notify_from:type_name -> mtproto.ReactionNotificationsFrom
 	1008, // 2137: mtproto.ReactionsNotifySettings.sound:type_name -> mtproto.NotificationSound
-	2669, // 2138: mtproto.ReactionsNotifySettings.show_previews:type_name -> mtproto.Bool
+	2671, // 2138: mtproto.ReactionsNotifySettings.show_previews:type_name -> mtproto.Bool
 	1244, // 2139: mtproto.TL_reactionsNotifySettings.data2:type_name -> mtproto.ReactionsNotifySettings
-	2665, // 2140: mtproto.ReadParticipantDate.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2140: mtproto.ReadParticipantDate.constructor:type_name -> mtproto.TLConstructor
 	1246, // 2141: mtproto.TL_readParticipantDate.data2:type_name -> mtproto.ReadParticipantDate
-	2665, // 2142: mtproto.ReceivedNotifyMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2142: mtproto.ReceivedNotifyMessage.constructor:type_name -> mtproto.TLConstructor
 	1248, // 2143: mtproto.TL_receivedNotifyMessage.data2:type_name -> mtproto.ReceivedNotifyMessage
-	2665, // 2144: mtproto.RecentMeUrl.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2144: mtproto.RecentMeUrl.constructor:type_name -> mtproto.TLConstructor
 	242,  // 2145: mtproto.RecentMeUrl.chat_invite:type_name -> mtproto.ChatInvite
 	1526, // 2146: mtproto.RecentMeUrl.set:type_name -> mtproto.StickerSetCovered
 	1250, // 2147: mtproto.TL_recentMeUrlUnknown.data2:type_name -> mtproto.RecentMeUrl
@@ -200022,18 +200181,18 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1250, // 2149: mtproto.TL_recentMeUrlChat.data2:type_name -> mtproto.RecentMeUrl
 	1250, // 2150: mtproto.TL_recentMeUrlChatInvite.data2:type_name -> mtproto.RecentMeUrl
 	1250, // 2151: mtproto.TL_recentMeUrlStickerSet.data2:type_name -> mtproto.RecentMeUrl
-	2665, // 2152: mtproto.RecentStory.constructor:type_name -> mtproto.TLConstructor
-	2668, // 2153: mtproto.RecentStory.max_id:type_name -> google.protobuf.Int32Value
+	2667, // 2152: mtproto.RecentStory.constructor:type_name -> mtproto.TLConstructor
+	2670, // 2153: mtproto.RecentStory.max_id:type_name -> google.protobuf.Int32Value
 	1256, // 2154: mtproto.TL_recentStory.data2:type_name -> mtproto.RecentStory
-	2665, // 2155: mtproto.ReplyMarkup.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2156: mtproto.ReplyMarkup.placeholder:type_name -> google.protobuf.StringValue
+	2667, // 2155: mtproto.ReplyMarkup.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2156: mtproto.ReplyMarkup.placeholder:type_name -> google.protobuf.StringValue
 	783,  // 2157: mtproto.ReplyMarkup.rows:type_name -> mtproto.KeyboardButtonRow
 	789,  // 2158: mtproto.ReplyMarkup.rows_VECTORKEYBOARDINLINEBUTTONROW:type_name -> mtproto.KeyboardInlineButtonRow
 	1258, // 2159: mtproto.TL_replyKeyboardHide.data2:type_name -> mtproto.ReplyMarkup
 	1258, // 2160: mtproto.TL_replyKeyboardForceReply.data2:type_name -> mtproto.ReplyMarkup
 	1258, // 2161: mtproto.TL_replyKeyboardMarkup.data2:type_name -> mtproto.ReplyMarkup
 	1258, // 2162: mtproto.TL_replyInlineMarkup.data2:type_name -> mtproto.ReplyMarkup
-	2665, // 2163: mtproto.ReportReason.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2163: mtproto.ReportReason.constructor:type_name -> mtproto.TLConstructor
 	1263, // 2164: mtproto.TL_inputReportReasonSpam.data2:type_name -> mtproto.ReportReason
 	1263, // 2165: mtproto.TL_inputReportReasonViolence.data2:type_name -> mtproto.ReportReason
 	1263, // 2166: mtproto.TL_inputReportReasonPornography.data2:type_name -> mtproto.ReportReason
@@ -200044,47 +200203,47 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1263, // 2171: mtproto.TL_inputReportReasonFake.data2:type_name -> mtproto.ReportReason
 	1263, // 2172: mtproto.TL_inputReportReasonIllegalDrugs.data2:type_name -> mtproto.ReportReason
 	1263, // 2173: mtproto.TL_inputReportReasonPersonalDetails.data2:type_name -> mtproto.ReportReason
-	2665, // 2174: mtproto.ReportResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2174: mtproto.ReportResult.constructor:type_name -> mtproto.TLConstructor
 	971,  // 2175: mtproto.ReportResult.options:type_name -> mtproto.MessageReportOption
 	1274, // 2176: mtproto.TL_reportResultChooseOption.data2:type_name -> mtproto.ReportResult
 	1274, // 2177: mtproto.TL_reportResultAddComment.data2:type_name -> mtproto.ReportResult
 	1274, // 2178: mtproto.TL_reportResultReported.data2:type_name -> mtproto.ReportResult
-	2665, // 2179: mtproto.RequestPeerType.constructor:type_name -> mtproto.TLConstructor
-	2669, // 2180: mtproto.RequestPeerType.bot:type_name -> mtproto.Bool
-	2669, // 2181: mtproto.RequestPeerType.premium:type_name -> mtproto.Bool
-	2669, // 2182: mtproto.RequestPeerType.has_username:type_name -> mtproto.Bool
-	2669, // 2183: mtproto.RequestPeerType.forum:type_name -> mtproto.Bool
+	2667, // 2179: mtproto.RequestPeerType.constructor:type_name -> mtproto.TLConstructor
+	2671, // 2180: mtproto.RequestPeerType.bot:type_name -> mtproto.Bool
+	2671, // 2181: mtproto.RequestPeerType.premium:type_name -> mtproto.Bool
+	2671, // 2182: mtproto.RequestPeerType.has_username:type_name -> mtproto.Bool
+	2671, // 2183: mtproto.RequestPeerType.forum:type_name -> mtproto.Bool
 	232,  // 2184: mtproto.RequestPeerType.user_admin_rights:type_name -> mtproto.ChatAdminRights
 	232,  // 2185: mtproto.RequestPeerType.bot_admin_rights:type_name -> mtproto.ChatAdminRights
-	2667, // 2186: mtproto.RequestPeerType.suggested_name:type_name -> google.protobuf.StringValue
-	2667, // 2187: mtproto.RequestPeerType.suggested_username:type_name -> google.protobuf.StringValue
+	2669, // 2186: mtproto.RequestPeerType.suggested_name:type_name -> google.protobuf.StringValue
+	2669, // 2187: mtproto.RequestPeerType.suggested_username:type_name -> google.protobuf.StringValue
 	1278, // 2188: mtproto.TL_requestPeerTypeUser.data2:type_name -> mtproto.RequestPeerType
 	1278, // 2189: mtproto.TL_requestPeerTypeChat.data2:type_name -> mtproto.RequestPeerType
 	1278, // 2190: mtproto.TL_requestPeerTypeBroadcast.data2:type_name -> mtproto.RequestPeerType
 	1278, // 2191: mtproto.TL_requestPeerTypeCreateBot.data2:type_name -> mtproto.RequestPeerType
-	2665, // 2192: mtproto.RequestedPeer.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2193: mtproto.RequestedPeer.first_name:type_name -> google.protobuf.StringValue
-	2667, // 2194: mtproto.RequestedPeer.last_name:type_name -> google.protobuf.StringValue
-	2667, // 2195: mtproto.RequestedPeer.username:type_name -> google.protobuf.StringValue
+	2667, // 2192: mtproto.RequestedPeer.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2193: mtproto.RequestedPeer.first_name:type_name -> google.protobuf.StringValue
+	2669, // 2194: mtproto.RequestedPeer.last_name:type_name -> google.protobuf.StringValue
+	2669, // 2195: mtproto.RequestedPeer.username:type_name -> google.protobuf.StringValue
 	1153, // 2196: mtproto.RequestedPeer.photo:type_name -> mtproto.Photo
-	2667, // 2197: mtproto.RequestedPeer.title:type_name -> google.protobuf.StringValue
+	2669, // 2197: mtproto.RequestedPeer.title:type_name -> google.protobuf.StringValue
 	1283, // 2198: mtproto.TL_requestedPeerUser.data2:type_name -> mtproto.RequestedPeer
 	1283, // 2199: mtproto.TL_requestedPeerChat.data2:type_name -> mtproto.RequestedPeer
 	1283, // 2200: mtproto.TL_requestedPeerChannel.data2:type_name -> mtproto.RequestedPeer
-	2665, // 2201: mtproto.RequirementToContact.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2201: mtproto.RequirementToContact.constructor:type_name -> mtproto.TLConstructor
 	1287, // 2202: mtproto.TL_requirementToContactEmpty.data2:type_name -> mtproto.RequirementToContact
 	1287, // 2203: mtproto.TL_requirementToContactPremium.data2:type_name -> mtproto.RequirementToContact
 	1287, // 2204: mtproto.TL_requirementToContactPaidMessages.data2:type_name -> mtproto.RequirementToContact
-	2665, // 2205: mtproto.RestrictionReason.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2205: mtproto.RestrictionReason.constructor:type_name -> mtproto.TLConstructor
 	1291, // 2206: mtproto.TL_restrictionReason.data2:type_name -> mtproto.RestrictionReason
-	2665, // 2207: mtproto.RichButtonStyle.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2207: mtproto.RichButtonStyle.constructor:type_name -> mtproto.TLConstructor
 	1293, // 2208: mtproto.TL_richButtonStyle.data2:type_name -> mtproto.RichButtonStyle
-	2665, // 2209: mtproto.RichMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2209: mtproto.RichMessage.constructor:type_name -> mtproto.TLConstructor
 	1036, // 2210: mtproto.RichMessage.blocks:type_name -> mtproto.PageBlock
 	1153, // 2211: mtproto.RichMessage.photos:type_name -> mtproto.Photo
 	311,  // 2212: mtproto.RichMessage.documents:type_name -> mtproto.Document
 	1295, // 2213: mtproto.TL_richMessage.data2:type_name -> mtproto.RichMessage
-	2665, // 2214: mtproto.RichText.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2214: mtproto.RichText.constructor:type_name -> mtproto.TLConstructor
 	1297, // 2215: mtproto.RichText.text_RICHTEXT:type_name -> mtproto.RichText
 	1297, // 2216: mtproto.RichText.texts:type_name -> mtproto.RichText
 	1297, // 2217: mtproto.RichText.old_text:type_name -> mtproto.RichText
@@ -200122,64 +200281,64 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1297, // 2249: mtproto.TL_textDiff.data2:type_name -> mtproto.RichText
 	1297, // 2250: mtproto.TL_textButton.data2:type_name -> mtproto.RichText
 	1297, // 2251: mtproto.TL_textTonAddress.data2:type_name -> mtproto.RichText
-	2665, // 2252: mtproto.SavedContact.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2252: mtproto.SavedContact.constructor:type_name -> mtproto.TLConstructor
 	1330, // 2253: mtproto.TL_savedPhoneContact.data2:type_name -> mtproto.SavedContact
-	2665, // 2254: mtproto.SavedDialog.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2254: mtproto.SavedDialog.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2255: mtproto.SavedDialog.peer:type_name -> mtproto.Peer
 	323,  // 2256: mtproto.SavedDialog.draft:type_name -> mtproto.DraftMessage
 	1332, // 2257: mtproto.TL_savedDialog.data2:type_name -> mtproto.SavedDialog
 	1332, // 2258: mtproto.TL_monoForumDialog.data2:type_name -> mtproto.SavedDialog
-	2665, // 2259: mtproto.SavedReactionTag.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2259: mtproto.SavedReactionTag.constructor:type_name -> mtproto.TLConstructor
 	1234, // 2260: mtproto.SavedReactionTag.reaction:type_name -> mtproto.Reaction
-	2667, // 2261: mtproto.SavedReactionTag.title:type_name -> google.protobuf.StringValue
+	2669, // 2261: mtproto.SavedReactionTag.title:type_name -> google.protobuf.StringValue
 	1335, // 2262: mtproto.TL_savedReactionTag.data2:type_name -> mtproto.SavedReactionTag
-	2665, // 2263: mtproto.SavedStarGift.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2263: mtproto.SavedStarGift.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2264: mtproto.SavedStarGift.from_id:type_name -> mtproto.Peer
 	1431, // 2265: mtproto.SavedStarGift.gift:type_name -> mtproto.StarGift
 	1553, // 2266: mtproto.SavedStarGift.message:type_name -> mtproto.TextWithEntities
-	2668, // 2267: mtproto.SavedStarGift.msg_id:type_name -> google.protobuf.Int32Value
-	2666, // 2268: mtproto.SavedStarGift.saved_id:type_name -> google.protobuf.Int64Value
-	2666, // 2269: mtproto.SavedStarGift.convert_stars:type_name -> google.protobuf.Int64Value
-	2666, // 2270: mtproto.SavedStarGift.upgrade_stars:type_name -> google.protobuf.Int64Value
-	2668, // 2271: mtproto.SavedStarGift.can_export_at:type_name -> google.protobuf.Int32Value
-	2666, // 2272: mtproto.SavedStarGift.transfer_stars:type_name -> google.protobuf.Int64Value
-	2668, // 2273: mtproto.SavedStarGift.can_transfer_at:type_name -> google.protobuf.Int32Value
-	2668, // 2274: mtproto.SavedStarGift.can_resell_at:type_name -> google.protobuf.Int32Value
-	2667, // 2275: mtproto.SavedStarGift.prepaid_upgrade_hash:type_name -> google.protobuf.StringValue
-	2666, // 2276: mtproto.SavedStarGift.drop_original_details_stars:type_name -> google.protobuf.Int64Value
-	2668, // 2277: mtproto.SavedStarGift.gift_num:type_name -> google.protobuf.Int32Value
-	2668, // 2278: mtproto.SavedStarGift.can_craft_at:type_name -> google.protobuf.Int32Value
+	2670, // 2267: mtproto.SavedStarGift.msg_id:type_name -> google.protobuf.Int32Value
+	2668, // 2268: mtproto.SavedStarGift.saved_id:type_name -> google.protobuf.Int64Value
+	2668, // 2269: mtproto.SavedStarGift.convert_stars:type_name -> google.protobuf.Int64Value
+	2668, // 2270: mtproto.SavedStarGift.upgrade_stars:type_name -> google.protobuf.Int64Value
+	2670, // 2271: mtproto.SavedStarGift.can_export_at:type_name -> google.protobuf.Int32Value
+	2668, // 2272: mtproto.SavedStarGift.transfer_stars:type_name -> google.protobuf.Int64Value
+	2670, // 2273: mtproto.SavedStarGift.can_transfer_at:type_name -> google.protobuf.Int32Value
+	2670, // 2274: mtproto.SavedStarGift.can_resell_at:type_name -> google.protobuf.Int32Value
+	2669, // 2275: mtproto.SavedStarGift.prepaid_upgrade_hash:type_name -> google.protobuf.StringValue
+	2668, // 2276: mtproto.SavedStarGift.drop_original_details_stars:type_name -> google.protobuf.Int64Value
+	2670, // 2277: mtproto.SavedStarGift.gift_num:type_name -> google.protobuf.Int32Value
+	2670, // 2278: mtproto.SavedStarGift.can_craft_at:type_name -> google.protobuf.Int32Value
 	1337, // 2279: mtproto.TL_savedStarGift.data2:type_name -> mtproto.SavedStarGift
-	2665, // 2280: mtproto.SearchPostsFlood.constructor:type_name -> mtproto.TLConstructor
-	2668, // 2281: mtproto.SearchPostsFlood.wait_till:type_name -> google.protobuf.Int32Value
+	2667, // 2280: mtproto.SearchPostsFlood.constructor:type_name -> mtproto.TLConstructor
+	2670, // 2281: mtproto.SearchPostsFlood.wait_till:type_name -> google.protobuf.Int32Value
 	1339, // 2282: mtproto.TL_searchPostsFlood.data2:type_name -> mtproto.SearchPostsFlood
-	2665, // 2283: mtproto.SearchResultsCalendarPeriod.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2283: mtproto.SearchResultsCalendarPeriod.constructor:type_name -> mtproto.TLConstructor
 	1341, // 2284: mtproto.TL_searchResultsCalendarPeriod.data2:type_name -> mtproto.SearchResultsCalendarPeriod
-	2665, // 2285: mtproto.SearchResultsPosition.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2285: mtproto.SearchResultsPosition.constructor:type_name -> mtproto.TLConstructor
 	1343, // 2286: mtproto.TL_searchResultPosition.data2:type_name -> mtproto.SearchResultsPosition
-	2665, // 2287: mtproto.SecureCredentialsEncrypted.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2287: mtproto.SecureCredentialsEncrypted.constructor:type_name -> mtproto.TLConstructor
 	1345, // 2288: mtproto.TL_secureCredentialsEncrypted.data2:type_name -> mtproto.SecureCredentialsEncrypted
-	2665, // 2289: mtproto.SecureData.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2289: mtproto.SecureData.constructor:type_name -> mtproto.TLConstructor
 	1347, // 2290: mtproto.TL_secureData.data2:type_name -> mtproto.SecureData
-	2665, // 2291: mtproto.SecureFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2291: mtproto.SecureFile.constructor:type_name -> mtproto.TLConstructor
 	1349, // 2292: mtproto.TL_secureFileEmpty.data2:type_name -> mtproto.SecureFile
 	1349, // 2293: mtproto.TL_secureFile.data2:type_name -> mtproto.SecureFile
-	2665, // 2294: mtproto.SecurePasswordKdfAlgo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2294: mtproto.SecurePasswordKdfAlgo.constructor:type_name -> mtproto.TLConstructor
 	1352, // 2295: mtproto.TL_securePasswordKdfAlgoUnknown.data2:type_name -> mtproto.SecurePasswordKdfAlgo
 	1352, // 2296: mtproto.TL_securePasswordKdfAlgoPBKDF2.data2:type_name -> mtproto.SecurePasswordKdfAlgo
 	1352, // 2297: mtproto.TL_securePasswordKdfAlgoSHA512.data2:type_name -> mtproto.SecurePasswordKdfAlgo
-	2665, // 2298: mtproto.SecurePlainData.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2298: mtproto.SecurePlainData.constructor:type_name -> mtproto.TLConstructor
 	1356, // 2299: mtproto.TL_securePlainPhone.data2:type_name -> mtproto.SecurePlainData
 	1356, // 2300: mtproto.TL_securePlainEmail.data2:type_name -> mtproto.SecurePlainData
-	2665, // 2301: mtproto.SecureRequiredType.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2301: mtproto.SecureRequiredType.constructor:type_name -> mtproto.TLConstructor
 	1378, // 2302: mtproto.SecureRequiredType.type:type_name -> mtproto.SecureValueType
 	1359, // 2303: mtproto.SecureRequiredType.types:type_name -> mtproto.SecureRequiredType
 	1359, // 2304: mtproto.TL_secureRequiredType.data2:type_name -> mtproto.SecureRequiredType
 	1359, // 2305: mtproto.TL_secureRequiredTypeOneOf.data2:type_name -> mtproto.SecureRequiredType
-	2665, // 2306: mtproto.SecureSecretSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2306: mtproto.SecureSecretSettings.constructor:type_name -> mtproto.TLConstructor
 	1352, // 2307: mtproto.SecureSecretSettings.secure_algo:type_name -> mtproto.SecurePasswordKdfAlgo
 	1362, // 2308: mtproto.TL_secureSecretSettings.data2:type_name -> mtproto.SecureSecretSettings
-	2665, // 2309: mtproto.SecureValue.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2309: mtproto.SecureValue.constructor:type_name -> mtproto.TLConstructor
 	1378, // 2310: mtproto.SecureValue.type:type_name -> mtproto.SecureValueType
 	1347, // 2311: mtproto.SecureValue.data:type_name -> mtproto.SecureData
 	1349, // 2312: mtproto.SecureValue.front_side:type_name -> mtproto.SecureFile
@@ -200189,7 +200348,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1349, // 2316: mtproto.SecureValue.files:type_name -> mtproto.SecureFile
 	1356, // 2317: mtproto.SecureValue.plain_data:type_name -> mtproto.SecurePlainData
 	1364, // 2318: mtproto.TL_secureValue.data2:type_name -> mtproto.SecureValue
-	2665, // 2319: mtproto.SecureValueError.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2319: mtproto.SecureValueError.constructor:type_name -> mtproto.TLConstructor
 	1378, // 2320: mtproto.SecureValueError.type:type_name -> mtproto.SecureValueType
 	1366, // 2321: mtproto.TL_secureValueErrorData.data2:type_name -> mtproto.SecureValueError
 	1366, // 2322: mtproto.TL_secureValueErrorFrontSide.data2:type_name -> mtproto.SecureValueError
@@ -200200,10 +200359,10 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1366, // 2327: mtproto.TL_secureValueError.data2:type_name -> mtproto.SecureValueError
 	1366, // 2328: mtproto.TL_secureValueErrorTranslationFile.data2:type_name -> mtproto.SecureValueError
 	1366, // 2329: mtproto.TL_secureValueErrorTranslationFiles.data2:type_name -> mtproto.SecureValueError
-	2665, // 2330: mtproto.SecureValueHash.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2330: mtproto.SecureValueHash.constructor:type_name -> mtproto.TLConstructor
 	1378, // 2331: mtproto.SecureValueHash.type:type_name -> mtproto.SecureValueType
 	1376, // 2332: mtproto.TL_secureValueHash.data2:type_name -> mtproto.SecureValueHash
-	2665, // 2333: mtproto.SecureValueType.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2333: mtproto.SecureValueType.constructor:type_name -> mtproto.TLConstructor
 	1378, // 2334: mtproto.TL_secureValueTypePersonalDetails.data2:type_name -> mtproto.SecureValueType
 	1378, // 2335: mtproto.TL_secureValueTypePassport.data2:type_name -> mtproto.SecureValueType
 	1378, // 2336: mtproto.TL_secureValueTypeDriverLicense.data2:type_name -> mtproto.SecureValueType
@@ -200217,10 +200376,10 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1378, // 2344: mtproto.TL_secureValueTypeTemporaryRegistration.data2:type_name -> mtproto.SecureValueType
 	1378, // 2345: mtproto.TL_secureValueTypePhone.data2:type_name -> mtproto.SecureValueType
 	1378, // 2346: mtproto.TL_secureValueTypeEmail.data2:type_name -> mtproto.SecureValueType
-	2665, // 2347: mtproto.SendAsPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2347: mtproto.SendAsPeer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2348: mtproto.SendAsPeer.peer:type_name -> mtproto.Peer
 	1392, // 2349: mtproto.TL_sendAsPeer.data2:type_name -> mtproto.SendAsPeer
-	2665, // 2350: mtproto.SendMessageAction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2350: mtproto.SendMessageAction.constructor:type_name -> mtproto.TLConstructor
 	289,  // 2351: mtproto.SendMessageAction.interaction:type_name -> mtproto.DataJSON
 	1553, // 2352: mtproto.SendMessageAction.text:type_name -> mtproto.TextWithEntities
 	675,  // 2353: mtproto.SendMessageAction.rich_message_INPUTRICHMESSAGE:type_name -> mtproto.InputRichMessage
@@ -200247,202 +200406,202 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1394, // 2374: mtproto.TL_inputSendMessageRichMessageDraftAction.data2:type_name -> mtproto.SendMessageAction
 	1394, // 2375: mtproto.TL_sendMessageRichMessageDraftAction.data2:type_name -> mtproto.SendMessageAction
 	1394, // 2376: mtproto.TL_sendMessageStopDraftAction.data2:type_name -> mtproto.SendMessageAction
-	2665, // 2377: mtproto.ShippingOption.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2377: mtproto.ShippingOption.constructor:type_name -> mtproto.TLConstructor
 	791,  // 2378: mtproto.ShippingOption.prices:type_name -> mtproto.LabeledPrice
 	1417, // 2379: mtproto.TL_shippingOption.data2:type_name -> mtproto.ShippingOption
-	2665, // 2380: mtproto.SimpleWebViewResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2380: mtproto.SimpleWebViewResult.constructor:type_name -> mtproto.TLConstructor
 	1419, // 2381: mtproto.TL_simpleWebViewResultUrl.data2:type_name -> mtproto.SimpleWebViewResult
-	2665, // 2382: mtproto.SmsJob.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2382: mtproto.SmsJob.constructor:type_name -> mtproto.TLConstructor
 	1421, // 2383: mtproto.TL_smsJob.data2:type_name -> mtproto.SmsJob
-	2665, // 2384: mtproto.SponsoredMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2384: mtproto.SponsoredMessage.constructor:type_name -> mtproto.TLConstructor
 	899,  // 2385: mtproto.SponsoredMessage.entities:type_name -> mtproto.MessageEntity
 	1153, // 2386: mtproto.SponsoredMessage.photo:type_name -> mtproto.Photo
 	933,  // 2387: mtproto.SponsoredMessage.media:type_name -> mtproto.MessageMedia
 	1117, // 2388: mtproto.SponsoredMessage.color:type_name -> mtproto.PeerColor
-	2667, // 2389: mtproto.SponsoredMessage.sponsor_info:type_name -> google.protobuf.StringValue
-	2667, // 2390: mtproto.SponsoredMessage.additional_info:type_name -> google.protobuf.StringValue
-	2668, // 2391: mtproto.SponsoredMessage.min_display_duration:type_name -> google.protobuf.Int32Value
-	2668, // 2392: mtproto.SponsoredMessage.max_display_duration:type_name -> google.protobuf.Int32Value
+	2669, // 2389: mtproto.SponsoredMessage.sponsor_info:type_name -> google.protobuf.StringValue
+	2669, // 2390: mtproto.SponsoredMessage.additional_info:type_name -> google.protobuf.StringValue
+	2670, // 2391: mtproto.SponsoredMessage.min_display_duration:type_name -> google.protobuf.Int32Value
+	2670, // 2392: mtproto.SponsoredMessage.max_display_duration:type_name -> google.protobuf.Int32Value
 	1111, // 2393: mtproto.SponsoredMessage.from_id:type_name -> mtproto.Peer
 	242,  // 2394: mtproto.SponsoredMessage.chat_invite:type_name -> mtproto.ChatInvite
-	2667, // 2395: mtproto.SponsoredMessage.chat_invite_hash:type_name -> google.protobuf.StringValue
-	2668, // 2396: mtproto.SponsoredMessage.channel_post:type_name -> google.protobuf.Int32Value
-	2667, // 2397: mtproto.SponsoredMessage.start_param:type_name -> google.protobuf.StringValue
+	2669, // 2395: mtproto.SponsoredMessage.chat_invite_hash:type_name -> google.protobuf.StringValue
+	2670, // 2396: mtproto.SponsoredMessage.channel_post:type_name -> google.protobuf.Int32Value
+	2669, // 2397: mtproto.SponsoredMessage.start_param:type_name -> google.protobuf.StringValue
 	1429, // 2398: mtproto.SponsoredMessage.webpage:type_name -> mtproto.SponsoredWebPage
 	58,   // 2399: mtproto.SponsoredMessage.app:type_name -> mtproto.BotApp
-	2667, // 2400: mtproto.SponsoredMessage.button_text_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2669, // 2400: mtproto.SponsoredMessage.button_text_FLAGSTRING:type_name -> google.protobuf.StringValue
 	1423, // 2401: mtproto.TL_sponsoredMessage.data2:type_name -> mtproto.SponsoredMessage
-	2665, // 2402: mtproto.SponsoredMessageReportOption.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2402: mtproto.SponsoredMessageReportOption.constructor:type_name -> mtproto.TLConstructor
 	1425, // 2403: mtproto.TL_sponsoredMessageReportOption.data2:type_name -> mtproto.SponsoredMessageReportOption
-	2665, // 2404: mtproto.SponsoredPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2404: mtproto.SponsoredPeer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2405: mtproto.SponsoredPeer.peer:type_name -> mtproto.Peer
-	2667, // 2406: mtproto.SponsoredPeer.sponsor_info:type_name -> google.protobuf.StringValue
-	2667, // 2407: mtproto.SponsoredPeer.additional_info:type_name -> google.protobuf.StringValue
+	2669, // 2406: mtproto.SponsoredPeer.sponsor_info:type_name -> google.protobuf.StringValue
+	2669, // 2407: mtproto.SponsoredPeer.additional_info:type_name -> google.protobuf.StringValue
 	1427, // 2408: mtproto.TL_sponsoredPeer.data2:type_name -> mtproto.SponsoredPeer
-	2665, // 2409: mtproto.SponsoredWebPage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2409: mtproto.SponsoredWebPage.constructor:type_name -> mtproto.TLConstructor
 	1153, // 2410: mtproto.SponsoredWebPage.photo:type_name -> mtproto.Photo
 	1429, // 2411: mtproto.TL_sponsoredWebPage.data2:type_name -> mtproto.SponsoredWebPage
-	2665, // 2412: mtproto.StarGift.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2412: mtproto.StarGift.constructor:type_name -> mtproto.TLConstructor
 	311,  // 2413: mtproto.StarGift.sticker:type_name -> mtproto.Document
-	2668, // 2414: mtproto.StarGift.availability_remains:type_name -> google.protobuf.Int32Value
-	2668, // 2415: mtproto.StarGift.availability_total_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2666, // 2416: mtproto.StarGift.availability_resale:type_name -> google.protobuf.Int64Value
-	2668, // 2417: mtproto.StarGift.first_sale_date:type_name -> google.protobuf.Int32Value
-	2668, // 2418: mtproto.StarGift.last_sale_date:type_name -> google.protobuf.Int32Value
-	2666, // 2419: mtproto.StarGift.upgrade_stars:type_name -> google.protobuf.Int64Value
-	2666, // 2420: mtproto.StarGift.resell_min_stars:type_name -> google.protobuf.Int64Value
-	2667, // 2421: mtproto.StarGift.title_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2670, // 2414: mtproto.StarGift.availability_remains:type_name -> google.protobuf.Int32Value
+	2670, // 2415: mtproto.StarGift.availability_total_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2668, // 2416: mtproto.StarGift.availability_resale:type_name -> google.protobuf.Int64Value
+	2670, // 2417: mtproto.StarGift.first_sale_date:type_name -> google.protobuf.Int32Value
+	2670, // 2418: mtproto.StarGift.last_sale_date:type_name -> google.protobuf.Int32Value
+	2668, // 2419: mtproto.StarGift.upgrade_stars:type_name -> google.protobuf.Int64Value
+	2668, // 2420: mtproto.StarGift.resell_min_stars:type_name -> google.protobuf.Int64Value
+	2669, // 2421: mtproto.StarGift.title_FLAGSTRING:type_name -> google.protobuf.StringValue
 	1111, // 2422: mtproto.StarGift.released_by:type_name -> mtproto.Peer
-	2668, // 2423: mtproto.StarGift.per_user_total:type_name -> google.protobuf.Int32Value
-	2668, // 2424: mtproto.StarGift.per_user_remains:type_name -> google.protobuf.Int32Value
-	2668, // 2425: mtproto.StarGift.locked_until_date:type_name -> google.protobuf.Int32Value
-	2667, // 2426: mtproto.StarGift.auction_slug:type_name -> google.protobuf.StringValue
-	2668, // 2427: mtproto.StarGift.gifts_per_round:type_name -> google.protobuf.Int32Value
-	2668, // 2428: mtproto.StarGift.auction_start_date:type_name -> google.protobuf.Int32Value
-	2668, // 2429: mtproto.StarGift.upgrade_variants:type_name -> google.protobuf.Int32Value
+	2670, // 2423: mtproto.StarGift.per_user_total:type_name -> google.protobuf.Int32Value
+	2670, // 2424: mtproto.StarGift.per_user_remains:type_name -> google.protobuf.Int32Value
+	2670, // 2425: mtproto.StarGift.locked_until_date:type_name -> google.protobuf.Int32Value
+	2669, // 2426: mtproto.StarGift.auction_slug:type_name -> google.protobuf.StringValue
+	2670, // 2427: mtproto.StarGift.gifts_per_round:type_name -> google.protobuf.Int32Value
+	2670, // 2428: mtproto.StarGift.auction_start_date:type_name -> google.protobuf.Int32Value
+	2670, // 2429: mtproto.StarGift.upgrade_variants:type_name -> google.protobuf.Int32Value
 	1464, // 2430: mtproto.StarGift.background:type_name -> mtproto.StarGiftBackground
 	1111, // 2431: mtproto.StarGift.owner_id_FLAGPEER:type_name -> mtproto.Peer
-	2667, // 2432: mtproto.StarGift.owner_name:type_name -> google.protobuf.StringValue
-	2667, // 2433: mtproto.StarGift.owner_address:type_name -> google.protobuf.StringValue
+	2669, // 2432: mtproto.StarGift.owner_name:type_name -> google.protobuf.StringValue
+	2669, // 2433: mtproto.StarGift.owner_address:type_name -> google.protobuf.StringValue
 	1436, // 2434: mtproto.StarGift.attributes:type_name -> mtproto.StarGiftAttribute
-	2667, // 2435: mtproto.StarGift.gift_address:type_name -> google.protobuf.StringValue
+	2669, // 2435: mtproto.StarGift.gift_address:type_name -> google.protobuf.StringValue
 	1472, // 2436: mtproto.StarGift.resell_amount:type_name -> mtproto.StarsAmount
-	2666, // 2437: mtproto.StarGift.value_amount:type_name -> google.protobuf.Int64Value
-	2667, // 2438: mtproto.StarGift.value_currency:type_name -> google.protobuf.StringValue
-	2666, // 2439: mtproto.StarGift.value_usd_amount:type_name -> google.protobuf.Int64Value
+	2668, // 2437: mtproto.StarGift.value_amount:type_name -> google.protobuf.Int64Value
+	2669, // 2438: mtproto.StarGift.value_currency:type_name -> google.protobuf.StringValue
+	2668, // 2439: mtproto.StarGift.value_usd_amount:type_name -> google.protobuf.Int64Value
 	1111, // 2440: mtproto.StarGift.theme_peer:type_name -> mtproto.Peer
 	1117, // 2441: mtproto.StarGift.peer_color:type_name -> mtproto.PeerColor
 	1111, // 2442: mtproto.StarGift.host_id:type_name -> mtproto.Peer
-	2668, // 2443: mtproto.StarGift.offer_min_stars:type_name -> google.protobuf.Int32Value
-	2668, // 2444: mtproto.StarGift.craft_chance_permille:type_name -> google.protobuf.Int32Value
-	2666, // 2445: mtproto.StarGift.resell_stars:type_name -> google.protobuf.Int64Value
-	2666, // 2446: mtproto.StarGift.owner_id_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2666, // 2447: mtproto.StarGift.offer_min_amount:type_name -> google.protobuf.Int64Value
-	2668, // 2448: mtproto.StarGift.fee_bps:type_name -> google.protobuf.Int32Value
+	2670, // 2443: mtproto.StarGift.offer_min_stars:type_name -> google.protobuf.Int32Value
+	2670, // 2444: mtproto.StarGift.craft_chance_permille:type_name -> google.protobuf.Int32Value
+	2668, // 2445: mtproto.StarGift.resell_stars:type_name -> google.protobuf.Int64Value
+	2668, // 2446: mtproto.StarGift.owner_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2668, // 2447: mtproto.StarGift.offer_min_amount:type_name -> google.protobuf.Int64Value
+	2670, // 2448: mtproto.StarGift.fee_bps:type_name -> google.protobuf.Int32Value
 	1431, // 2449: mtproto.TL_starGift.data2:type_name -> mtproto.StarGift
 	1431, // 2450: mtproto.TL_starGiftUnique.data2:type_name -> mtproto.StarGift
-	2665, // 2451: mtproto.StarGiftActiveAuctionState.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2451: mtproto.StarGiftActiveAuctionState.constructor:type_name -> mtproto.TLConstructor
 	1431, // 2452: mtproto.StarGiftActiveAuctionState.gift:type_name -> mtproto.StarGift
 	1458, // 2453: mtproto.StarGiftActiveAuctionState.state:type_name -> mtproto.StarGiftAuctionState
 	1462, // 2454: mtproto.StarGiftActiveAuctionState.user_state:type_name -> mtproto.StarGiftAuctionUserState
 	1434, // 2455: mtproto.TL_starGiftActiveAuctionState.data2:type_name -> mtproto.StarGiftActiveAuctionState
-	2665, // 2456: mtproto.StarGiftAttribute.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2456: mtproto.StarGiftAttribute.constructor:type_name -> mtproto.TLConstructor
 	311,  // 2457: mtproto.StarGiftAttribute.document:type_name -> mtproto.Document
 	1447, // 2458: mtproto.StarGiftAttribute.rarity:type_name -> mtproto.StarGiftAttributeRarity
 	1111, // 2459: mtproto.StarGiftAttribute.sender_id_FLAGPEER:type_name -> mtproto.Peer
 	1111, // 2460: mtproto.StarGiftAttribute.recipient_id_PEER:type_name -> mtproto.Peer
 	1553, // 2461: mtproto.StarGiftAttribute.message:type_name -> mtproto.TextWithEntities
-	2666, // 2462: mtproto.StarGiftAttribute.sender_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2668, // 2462: mtproto.StarGiftAttribute.sender_id_FLAGINT64:type_name -> google.protobuf.Int64Value
 	1436, // 2463: mtproto.TL_starGiftAttributeModel.data2:type_name -> mtproto.StarGiftAttribute
 	1436, // 2464: mtproto.TL_starGiftAttributePattern.data2:type_name -> mtproto.StarGiftAttribute
 	1436, // 2465: mtproto.TL_starGiftAttributeBackdrop.data2:type_name -> mtproto.StarGiftAttribute
 	1436, // 2466: mtproto.TL_starGiftAttributeOriginalDetails.data2:type_name -> mtproto.StarGiftAttribute
-	2665, // 2467: mtproto.StarGiftAttributeCounter.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2467: mtproto.StarGiftAttributeCounter.constructor:type_name -> mtproto.TLConstructor
 	1443, // 2468: mtproto.StarGiftAttributeCounter.attribute:type_name -> mtproto.StarGiftAttributeId
 	1441, // 2469: mtproto.TL_starGiftAttributeCounter.data2:type_name -> mtproto.StarGiftAttributeCounter
-	2665, // 2470: mtproto.StarGiftAttributeId.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2470: mtproto.StarGiftAttributeId.constructor:type_name -> mtproto.TLConstructor
 	1443, // 2471: mtproto.TL_starGiftAttributeIdModel.data2:type_name -> mtproto.StarGiftAttributeId
 	1443, // 2472: mtproto.TL_starGiftAttributeIdPattern.data2:type_name -> mtproto.StarGiftAttributeId
 	1443, // 2473: mtproto.TL_starGiftAttributeIdBackdrop.data2:type_name -> mtproto.StarGiftAttributeId
-	2665, // 2474: mtproto.StarGiftAttributeRarity.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2474: mtproto.StarGiftAttributeRarity.constructor:type_name -> mtproto.TLConstructor
 	1447, // 2475: mtproto.TL_starGiftAttributeRarity.data2:type_name -> mtproto.StarGiftAttributeRarity
 	1447, // 2476: mtproto.TL_starGiftAttributeRarityUncommon.data2:type_name -> mtproto.StarGiftAttributeRarity
 	1447, // 2477: mtproto.TL_starGiftAttributeRarityRare.data2:type_name -> mtproto.StarGiftAttributeRarity
 	1447, // 2478: mtproto.TL_starGiftAttributeRarityEpic.data2:type_name -> mtproto.StarGiftAttributeRarity
 	1447, // 2479: mtproto.TL_starGiftAttributeRarityLegendary.data2:type_name -> mtproto.StarGiftAttributeRarity
-	2665, // 2480: mtproto.StarGiftAuctionAcquiredGift.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2480: mtproto.StarGiftAuctionAcquiredGift.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2481: mtproto.StarGiftAuctionAcquiredGift.peer:type_name -> mtproto.Peer
 	1553, // 2482: mtproto.StarGiftAuctionAcquiredGift.message:type_name -> mtproto.TextWithEntities
-	2668, // 2483: mtproto.StarGiftAuctionAcquiredGift.gift_num:type_name -> google.protobuf.Int32Value
+	2670, // 2483: mtproto.StarGiftAuctionAcquiredGift.gift_num:type_name -> google.protobuf.Int32Value
 	1453, // 2484: mtproto.TL_starGiftAuctionAcquiredGift.data2:type_name -> mtproto.StarGiftAuctionAcquiredGift
-	2665, // 2485: mtproto.StarGiftAuctionRound.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2485: mtproto.StarGiftAuctionRound.constructor:type_name -> mtproto.TLConstructor
 	1455, // 2486: mtproto.TL_starGiftAuctionRound.data2:type_name -> mtproto.StarGiftAuctionRound
 	1455, // 2487: mtproto.TL_starGiftAuctionRoundExtendable.data2:type_name -> mtproto.StarGiftAuctionRound
-	2665, // 2488: mtproto.StarGiftAuctionState.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2488: mtproto.StarGiftAuctionState.constructor:type_name -> mtproto.TLConstructor
 	26,   // 2489: mtproto.StarGiftAuctionState.bid_levels:type_name -> mtproto.AuctionBidLevel
 	1455, // 2490: mtproto.StarGiftAuctionState.rounds:type_name -> mtproto.StarGiftAuctionRound
-	2668, // 2491: mtproto.StarGiftAuctionState.listed_count:type_name -> google.protobuf.Int32Value
-	2668, // 2492: mtproto.StarGiftAuctionState.fragment_listed_count:type_name -> google.protobuf.Int32Value
-	2667, // 2493: mtproto.StarGiftAuctionState.fragment_listed_url:type_name -> google.protobuf.StringValue
+	2670, // 2491: mtproto.StarGiftAuctionState.listed_count:type_name -> google.protobuf.Int32Value
+	2670, // 2492: mtproto.StarGiftAuctionState.fragment_listed_count:type_name -> google.protobuf.Int32Value
+	2669, // 2493: mtproto.StarGiftAuctionState.fragment_listed_url:type_name -> google.protobuf.StringValue
 	1458, // 2494: mtproto.TL_starGiftAuctionStateNotModified.data2:type_name -> mtproto.StarGiftAuctionState
 	1458, // 2495: mtproto.TL_starGiftAuctionState.data2:type_name -> mtproto.StarGiftAuctionState
 	1458, // 2496: mtproto.TL_starGiftAuctionStateFinished.data2:type_name -> mtproto.StarGiftAuctionState
-	2665, // 2497: mtproto.StarGiftAuctionUserState.constructor:type_name -> mtproto.TLConstructor
-	2666, // 2498: mtproto.StarGiftAuctionUserState.bid_amount:type_name -> google.protobuf.Int64Value
-	2668, // 2499: mtproto.StarGiftAuctionUserState.bid_date:type_name -> google.protobuf.Int32Value
-	2666, // 2500: mtproto.StarGiftAuctionUserState.min_bid_amount:type_name -> google.protobuf.Int64Value
+	2667, // 2497: mtproto.StarGiftAuctionUserState.constructor:type_name -> mtproto.TLConstructor
+	2668, // 2498: mtproto.StarGiftAuctionUserState.bid_amount:type_name -> google.protobuf.Int64Value
+	2670, // 2499: mtproto.StarGiftAuctionUserState.bid_date:type_name -> google.protobuf.Int32Value
+	2668, // 2500: mtproto.StarGiftAuctionUserState.min_bid_amount:type_name -> google.protobuf.Int64Value
 	1111, // 2501: mtproto.StarGiftAuctionUserState.bid_peer:type_name -> mtproto.Peer
 	1462, // 2502: mtproto.TL_starGiftAuctionUserState.data2:type_name -> mtproto.StarGiftAuctionUserState
-	2665, // 2503: mtproto.StarGiftBackground.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2503: mtproto.StarGiftBackground.constructor:type_name -> mtproto.TLConstructor
 	1464, // 2504: mtproto.TL_starGiftBackground.data2:type_name -> mtproto.StarGiftBackground
-	2665, // 2505: mtproto.StarGiftCollection.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2505: mtproto.StarGiftCollection.constructor:type_name -> mtproto.TLConstructor
 	311,  // 2506: mtproto.StarGiftCollection.icon:type_name -> mtproto.Document
 	1466, // 2507: mtproto.TL_starGiftCollection.data2:type_name -> mtproto.StarGiftCollection
-	2665, // 2508: mtproto.StarGiftUpgradePrice.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2508: mtproto.StarGiftUpgradePrice.constructor:type_name -> mtproto.TLConstructor
 	1468, // 2509: mtproto.TL_starGiftUpgradePrice.data2:type_name -> mtproto.StarGiftUpgradePrice
-	2665, // 2510: mtproto.StarRefProgram.constructor:type_name -> mtproto.TLConstructor
-	2668, // 2511: mtproto.StarRefProgram.duration_months:type_name -> google.protobuf.Int32Value
-	2668, // 2512: mtproto.StarRefProgram.end_date:type_name -> google.protobuf.Int32Value
+	2667, // 2510: mtproto.StarRefProgram.constructor:type_name -> mtproto.TLConstructor
+	2670, // 2511: mtproto.StarRefProgram.duration_months:type_name -> google.protobuf.Int32Value
+	2670, // 2512: mtproto.StarRefProgram.end_date:type_name -> google.protobuf.Int32Value
 	1472, // 2513: mtproto.StarRefProgram.daily_revenue_per_user:type_name -> mtproto.StarsAmount
 	1470, // 2514: mtproto.TL_starRefProgram.data2:type_name -> mtproto.StarRefProgram
-	2665, // 2515: mtproto.StarsAmount.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2515: mtproto.StarsAmount.constructor:type_name -> mtproto.TLConstructor
 	1472, // 2516: mtproto.TL_starsAmount.data2:type_name -> mtproto.StarsAmount
 	1472, // 2517: mtproto.TL_starsTonAmount.data2:type_name -> mtproto.StarsAmount
-	2665, // 2518: mtproto.StarsGiftOption.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2519: mtproto.StarsGiftOption.store_product:type_name -> google.protobuf.StringValue
+	2667, // 2518: mtproto.StarsGiftOption.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2519: mtproto.StarsGiftOption.store_product:type_name -> google.protobuf.StringValue
 	1475, // 2520: mtproto.TL_starsGiftOption.data2:type_name -> mtproto.StarsGiftOption
-	2665, // 2521: mtproto.StarsGiveawayOption.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2522: mtproto.StarsGiveawayOption.store_product:type_name -> google.protobuf.StringValue
+	2667, // 2521: mtproto.StarsGiveawayOption.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2522: mtproto.StarsGiveawayOption.store_product:type_name -> google.protobuf.StringValue
 	1479, // 2523: mtproto.StarsGiveawayOption.winners:type_name -> mtproto.StarsGiveawayWinnersOption
 	1477, // 2524: mtproto.TL_starsGiveawayOption.data2:type_name -> mtproto.StarsGiveawayOption
-	2665, // 2525: mtproto.StarsGiveawayWinnersOption.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2525: mtproto.StarsGiveawayWinnersOption.constructor:type_name -> mtproto.TLConstructor
 	1479, // 2526: mtproto.TL_starsGiveawayWinnersOption.data2:type_name -> mtproto.StarsGiveawayWinnersOption
-	2665, // 2527: mtproto.StarsRating.constructor:type_name -> mtproto.TLConstructor
-	2666, // 2528: mtproto.StarsRating.next_level_stars:type_name -> google.protobuf.Int64Value
+	2667, // 2527: mtproto.StarsRating.constructor:type_name -> mtproto.TLConstructor
+	2668, // 2528: mtproto.StarsRating.next_level_stars:type_name -> google.protobuf.Int64Value
 	1481, // 2529: mtproto.TL_starsRating.data2:type_name -> mtproto.StarsRating
-	2665, // 2530: mtproto.StarsRevenueStatus.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2530: mtproto.StarsRevenueStatus.constructor:type_name -> mtproto.TLConstructor
 	1472, // 2531: mtproto.StarsRevenueStatus.current_balance_STARSAMOUNT:type_name -> mtproto.StarsAmount
 	1472, // 2532: mtproto.StarsRevenueStatus.available_balance_STARSAMOUNT:type_name -> mtproto.StarsAmount
 	1472, // 2533: mtproto.StarsRevenueStatus.overall_revenue_STARSAMOUNT:type_name -> mtproto.StarsAmount
-	2668, // 2534: mtproto.StarsRevenueStatus.next_withdrawal_at:type_name -> google.protobuf.Int32Value
+	2670, // 2534: mtproto.StarsRevenueStatus.next_withdrawal_at:type_name -> google.protobuf.Int32Value
 	1483, // 2535: mtproto.TL_starsRevenueStatus.data2:type_name -> mtproto.StarsRevenueStatus
-	2665, // 2536: mtproto.StarsSubscription.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2536: mtproto.StarsSubscription.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2537: mtproto.StarsSubscription.peer:type_name -> mtproto.Peer
 	1487, // 2538: mtproto.StarsSubscription.pricing:type_name -> mtproto.StarsSubscriptionPricing
-	2667, // 2539: mtproto.StarsSubscription.chat_invite_hash:type_name -> google.protobuf.StringValue
-	2667, // 2540: mtproto.StarsSubscription.title:type_name -> google.protobuf.StringValue
+	2669, // 2539: mtproto.StarsSubscription.chat_invite_hash:type_name -> google.protobuf.StringValue
+	2669, // 2540: mtproto.StarsSubscription.title:type_name -> google.protobuf.StringValue
 	1833, // 2541: mtproto.StarsSubscription.photo:type_name -> mtproto.WebDocument
-	2667, // 2542: mtproto.StarsSubscription.invoice_slug:type_name -> google.protobuf.StringValue
+	2669, // 2542: mtproto.StarsSubscription.invoice_slug:type_name -> google.protobuf.StringValue
 	1485, // 2543: mtproto.TL_starsSubscription.data2:type_name -> mtproto.StarsSubscription
-	2665, // 2544: mtproto.StarsSubscriptionPricing.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2544: mtproto.StarsSubscriptionPricing.constructor:type_name -> mtproto.TLConstructor
 	1487, // 2545: mtproto.TL_starsSubscriptionPricing.data2:type_name -> mtproto.StarsSubscriptionPricing
-	2665, // 2546: mtproto.StarsTopupOption.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2547: mtproto.StarsTopupOption.store_product:type_name -> google.protobuf.StringValue
+	2667, // 2546: mtproto.StarsTopupOption.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2547: mtproto.StarsTopupOption.store_product:type_name -> google.protobuf.StringValue
 	1489, // 2548: mtproto.TL_starsTopupOption.data2:type_name -> mtproto.StarsTopupOption
-	2665, // 2549: mtproto.StarsTransaction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2549: mtproto.StarsTransaction.constructor:type_name -> mtproto.TLConstructor
 	1472, // 2550: mtproto.StarsTransaction.amount:type_name -> mtproto.StarsAmount
 	1493, // 2551: mtproto.StarsTransaction.peer:type_name -> mtproto.StarsTransactionPeer
-	2667, // 2552: mtproto.StarsTransaction.title:type_name -> google.protobuf.StringValue
-	2667, // 2553: mtproto.StarsTransaction.description:type_name -> google.protobuf.StringValue
+	2669, // 2552: mtproto.StarsTransaction.title:type_name -> google.protobuf.StringValue
+	2669, // 2553: mtproto.StarsTransaction.description:type_name -> google.protobuf.StringValue
 	1833, // 2554: mtproto.StarsTransaction.photo:type_name -> mtproto.WebDocument
-	2668, // 2555: mtproto.StarsTransaction.transaction_date:type_name -> google.protobuf.Int32Value
-	2667, // 2556: mtproto.StarsTransaction.transaction_url:type_name -> google.protobuf.StringValue
-	2668, // 2557: mtproto.StarsTransaction.msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 2555: mtproto.StarsTransaction.transaction_date:type_name -> google.protobuf.Int32Value
+	2669, // 2556: mtproto.StarsTransaction.transaction_url:type_name -> google.protobuf.StringValue
+	2670, // 2557: mtproto.StarsTransaction.msg_id:type_name -> google.protobuf.Int32Value
 	933,  // 2558: mtproto.StarsTransaction.extended_media:type_name -> mtproto.MessageMedia
-	2668, // 2559: mtproto.StarsTransaction.subscription_period:type_name -> google.protobuf.Int32Value
-	2668, // 2560: mtproto.StarsTransaction.giveaway_post_id:type_name -> google.protobuf.Int32Value
+	2670, // 2559: mtproto.StarsTransaction.subscription_period:type_name -> google.protobuf.Int32Value
+	2670, // 2560: mtproto.StarsTransaction.giveaway_post_id:type_name -> google.protobuf.Int32Value
 	1431, // 2561: mtproto.StarsTransaction.stargift:type_name -> mtproto.StarGift
-	2668, // 2562: mtproto.StarsTransaction.floodskip_number:type_name -> google.protobuf.Int32Value
-	2668, // 2563: mtproto.StarsTransaction.starref_commission_permille:type_name -> google.protobuf.Int32Value
+	2670, // 2562: mtproto.StarsTransaction.floodskip_number:type_name -> google.protobuf.Int32Value
+	2670, // 2563: mtproto.StarsTransaction.starref_commission_permille:type_name -> google.protobuf.Int32Value
 	1111, // 2564: mtproto.StarsTransaction.starref_peer:type_name -> mtproto.Peer
 	1472, // 2565: mtproto.StarsTransaction.starref_amount:type_name -> mtproto.StarsAmount
-	2668, // 2566: mtproto.StarsTransaction.paid_messages:type_name -> google.protobuf.Int32Value
-	2668, // 2567: mtproto.StarsTransaction.premium_gift_months:type_name -> google.protobuf.Int32Value
-	2668, // 2568: mtproto.StarsTransaction.ads_proceeds_from_date:type_name -> google.protobuf.Int32Value
-	2668, // 2569: mtproto.StarsTransaction.ads_proceeds_to_date:type_name -> google.protobuf.Int32Value
+	2670, // 2566: mtproto.StarsTransaction.paid_messages:type_name -> google.protobuf.Int32Value
+	2670, // 2567: mtproto.StarsTransaction.premium_gift_months:type_name -> google.protobuf.Int32Value
+	2670, // 2568: mtproto.StarsTransaction.ads_proceeds_from_date:type_name -> google.protobuf.Int32Value
+	2670, // 2569: mtproto.StarsTransaction.ads_proceeds_to_date:type_name -> google.protobuf.Int32Value
 	1472, // 2570: mtproto.StarsTransaction.stars_STARSAMOUNT:type_name -> mtproto.StarsAmount
 	1491, // 2571: mtproto.TL_starsTransaction.data2:type_name -> mtproto.StarsTransaction
-	2665, // 2572: mtproto.StarsTransactionPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2572: mtproto.StarsTransactionPeer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2573: mtproto.StarsTransactionPeer.peer:type_name -> mtproto.Peer
 	1493, // 2574: mtproto.TL_starsTransactionPeerUnsupported.data2:type_name -> mtproto.StarsTransactionPeer
 	1493, // 2575: mtproto.TL_starsTransactionPeerAppStore.data2:type_name -> mtproto.StarsTransactionPeer
@@ -200452,38 +200611,38 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1493, // 2579: mtproto.TL_starsTransactionPeer.data2:type_name -> mtproto.StarsTransactionPeer
 	1493, // 2580: mtproto.TL_starsTransactionPeerAds.data2:type_name -> mtproto.StarsTransactionPeer
 	1493, // 2581: mtproto.TL_starsTransactionPeerAPI.data2:type_name -> mtproto.StarsTransactionPeer
-	2665, // 2582: mtproto.StatsAbsValueAndPrev.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2582: mtproto.StatsAbsValueAndPrev.constructor:type_name -> mtproto.TLConstructor
 	1502, // 2583: mtproto.TL_statsAbsValueAndPrev.data2:type_name -> mtproto.StatsAbsValueAndPrev
-	2665, // 2584: mtproto.StatsDateRangeDays.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2584: mtproto.StatsDateRangeDays.constructor:type_name -> mtproto.TLConstructor
 	1504, // 2585: mtproto.TL_statsDateRangeDays.data2:type_name -> mtproto.StatsDateRangeDays
-	2665, // 2586: mtproto.StatsGraph.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2586: mtproto.StatsGraph.constructor:type_name -> mtproto.TLConstructor
 	289,  // 2587: mtproto.StatsGraph.json:type_name -> mtproto.DataJSON
-	2667, // 2588: mtproto.StatsGraph.zoom_token:type_name -> google.protobuf.StringValue
+	2669, // 2588: mtproto.StatsGraph.zoom_token:type_name -> google.protobuf.StringValue
 	1506, // 2589: mtproto.TL_statsGraphAsync.data2:type_name -> mtproto.StatsGraph
 	1506, // 2590: mtproto.TL_statsGraphError.data2:type_name -> mtproto.StatsGraph
 	1506, // 2591: mtproto.TL_statsGraph.data2:type_name -> mtproto.StatsGraph
-	2665, // 2592: mtproto.StatsGroupTopAdmin.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2592: mtproto.StatsGroupTopAdmin.constructor:type_name -> mtproto.TLConstructor
 	1510, // 2593: mtproto.TL_statsGroupTopAdmin.data2:type_name -> mtproto.StatsGroupTopAdmin
-	2665, // 2594: mtproto.StatsGroupTopInviter.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2594: mtproto.StatsGroupTopInviter.constructor:type_name -> mtproto.TLConstructor
 	1512, // 2595: mtproto.TL_statsGroupTopInviter.data2:type_name -> mtproto.StatsGroupTopInviter
-	2665, // 2596: mtproto.StatsGroupTopPoster.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2596: mtproto.StatsGroupTopPoster.constructor:type_name -> mtproto.TLConstructor
 	1514, // 2597: mtproto.TL_statsGroupTopPoster.data2:type_name -> mtproto.StatsGroupTopPoster
-	2665, // 2598: mtproto.StatsPercentValue.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2598: mtproto.StatsPercentValue.constructor:type_name -> mtproto.TLConstructor
 	1516, // 2599: mtproto.TL_statsPercentValue.data2:type_name -> mtproto.StatsPercentValue
-	2665, // 2600: mtproto.StatsURL.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2600: mtproto.StatsURL.constructor:type_name -> mtproto.TLConstructor
 	1518, // 2601: mtproto.TL_statsURL.data2:type_name -> mtproto.StatsURL
-	2665, // 2602: mtproto.StickerKeyword.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2602: mtproto.StickerKeyword.constructor:type_name -> mtproto.TLConstructor
 	1520, // 2603: mtproto.TL_stickerKeyword.data2:type_name -> mtproto.StickerKeyword
-	2665, // 2604: mtproto.StickerPack.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2604: mtproto.StickerPack.constructor:type_name -> mtproto.TLConstructor
 	1522, // 2605: mtproto.TL_stickerPack.data2:type_name -> mtproto.StickerPack
-	2665, // 2606: mtproto.StickerSet.constructor:type_name -> mtproto.TLConstructor
-	2668, // 2607: mtproto.StickerSet.installed_date:type_name -> google.protobuf.Int32Value
+	2667, // 2606: mtproto.StickerSet.constructor:type_name -> mtproto.TLConstructor
+	2670, // 2607: mtproto.StickerSet.installed_date:type_name -> google.protobuf.Int32Value
 	1156, // 2608: mtproto.StickerSet.thumbs:type_name -> mtproto.PhotoSize
-	2668, // 2609: mtproto.StickerSet.thumb_dc_id:type_name -> google.protobuf.Int32Value
-	2668, // 2610: mtproto.StickerSet.thumb_version:type_name -> google.protobuf.Int32Value
-	2666, // 2611: mtproto.StickerSet.thumb_document_id:type_name -> google.protobuf.Int64Value
+	2670, // 2609: mtproto.StickerSet.thumb_dc_id:type_name -> google.protobuf.Int32Value
+	2670, // 2610: mtproto.StickerSet.thumb_version:type_name -> google.protobuf.Int32Value
+	2668, // 2611: mtproto.StickerSet.thumb_document_id:type_name -> google.protobuf.Int64Value
 	1524, // 2612: mtproto.TL_stickerSet.data2:type_name -> mtproto.StickerSet
-	2665, // 2613: mtproto.StickerSetCovered.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2613: mtproto.StickerSetCovered.constructor:type_name -> mtproto.TLConstructor
 	1524, // 2614: mtproto.StickerSetCovered.set:type_name -> mtproto.StickerSet
 	311,  // 2615: mtproto.StickerSetCovered.cover:type_name -> mtproto.Document
 	311,  // 2616: mtproto.StickerSetCovered.covers:type_name -> mtproto.Document
@@ -200494,23 +200653,23 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1526, // 2621: mtproto.TL_stickerSetMultiCovered.data2:type_name -> mtproto.StickerSetCovered
 	1526, // 2622: mtproto.TL_stickerSetFullCovered.data2:type_name -> mtproto.StickerSetCovered
 	1526, // 2623: mtproto.TL_stickerSetNoCovered.data2:type_name -> mtproto.StickerSetCovered
-	2665, // 2624: mtproto.StoriesStealthMode.constructor:type_name -> mtproto.TLConstructor
-	2668, // 2625: mtproto.StoriesStealthMode.active_until_date:type_name -> google.protobuf.Int32Value
-	2668, // 2626: mtproto.StoriesStealthMode.cooldown_until_date:type_name -> google.protobuf.Int32Value
+	2667, // 2624: mtproto.StoriesStealthMode.constructor:type_name -> mtproto.TLConstructor
+	2670, // 2625: mtproto.StoriesStealthMode.active_until_date:type_name -> google.protobuf.Int32Value
+	2670, // 2626: mtproto.StoriesStealthMode.cooldown_until_date:type_name -> google.protobuf.Int32Value
 	1531, // 2627: mtproto.TL_storiesStealthMode.data2:type_name -> mtproto.StoriesStealthMode
-	2665, // 2628: mtproto.StoryAlbum.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2628: mtproto.StoryAlbum.constructor:type_name -> mtproto.TLConstructor
 	1153, // 2629: mtproto.StoryAlbum.icon_photo:type_name -> mtproto.Photo
 	311,  // 2630: mtproto.StoryAlbum.icon_video:type_name -> mtproto.Document
 	1533, // 2631: mtproto.TL_storyAlbum.data2:type_name -> mtproto.StoryAlbum
-	2665, // 2632: mtproto.StoryFwdHeader.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2632: mtproto.StoryFwdHeader.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2633: mtproto.StoryFwdHeader.from:type_name -> mtproto.Peer
-	2667, // 2634: mtproto.StoryFwdHeader.from_name:type_name -> google.protobuf.StringValue
-	2668, // 2635: mtproto.StoryFwdHeader.story_id:type_name -> google.protobuf.Int32Value
+	2669, // 2634: mtproto.StoryFwdHeader.from_name:type_name -> google.protobuf.StringValue
+	2670, // 2635: mtproto.StoryFwdHeader.story_id:type_name -> google.protobuf.Int32Value
 	1535, // 2636: mtproto.TL_storyFwdHeader.data2:type_name -> mtproto.StoryFwdHeader
-	2665, // 2637: mtproto.StoryItem.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2637: mtproto.StoryItem.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2638: mtproto.StoryItem.from_id:type_name -> mtproto.Peer
 	1535, // 2639: mtproto.StoryItem.fwd_from:type_name -> mtproto.StoryFwdHeader
-	2667, // 2640: mtproto.StoryItem.caption:type_name -> google.protobuf.StringValue
+	2669, // 2640: mtproto.StoryItem.caption:type_name -> google.protobuf.StringValue
 	899,  // 2641: mtproto.StoryItem.entities:type_name -> mtproto.MessageEntity
 	933,  // 2642: mtproto.StoryItem.media:type_name -> mtproto.MessageMedia
 	803,  // 2643: mtproto.StoryItem.media_areas:type_name -> mtproto.MediaArea
@@ -200521,7 +200680,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1537, // 2648: mtproto.TL_storyItemDeleted.data2:type_name -> mtproto.StoryItem
 	1537, // 2649: mtproto.TL_storyItemSkipped.data2:type_name -> mtproto.StoryItem
 	1537, // 2650: mtproto.TL_storyItem.data2:type_name -> mtproto.StoryItem
-	2665, // 2651: mtproto.StoryReaction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2651: mtproto.StoryReaction.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2652: mtproto.StoryReaction.peer_id:type_name -> mtproto.Peer
 	1234, // 2653: mtproto.StoryReaction.reaction:type_name -> mtproto.Reaction
 	815,  // 2654: mtproto.StoryReaction.message:type_name -> mtproto.Message
@@ -200529,7 +200688,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1541, // 2656: mtproto.TL_storyReaction.data2:type_name -> mtproto.StoryReaction
 	1541, // 2657: mtproto.TL_storyReactionPublicForward.data2:type_name -> mtproto.StoryReaction
 	1541, // 2658: mtproto.TL_storyReactionPublicRepost.data2:type_name -> mtproto.StoryReaction
-	2665, // 2659: mtproto.StoryView.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2659: mtproto.StoryView.constructor:type_name -> mtproto.TLConstructor
 	1234, // 2660: mtproto.StoryView.reaction:type_name -> mtproto.Reaction
 	815,  // 2661: mtproto.StoryView.message:type_name -> mtproto.Message
 	1111, // 2662: mtproto.StoryView.peer_id:type_name -> mtproto.Peer
@@ -200537,59 +200696,59 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1545, // 2664: mtproto.TL_storyView.data2:type_name -> mtproto.StoryView
 	1545, // 2665: mtproto.TL_storyViewPublicForward.data2:type_name -> mtproto.StoryView
 	1545, // 2666: mtproto.TL_storyViewPublicRepost.data2:type_name -> mtproto.StoryView
-	2665, // 2667: mtproto.StoryViews.constructor:type_name -> mtproto.TLConstructor
-	2668, // 2668: mtproto.StoryViews.forwards_count:type_name -> google.protobuf.Int32Value
+	2667, // 2667: mtproto.StoryViews.constructor:type_name -> mtproto.TLConstructor
+	2670, // 2668: mtproto.StoryViews.forwards_count:type_name -> google.protobuf.Int32Value
 	1239, // 2669: mtproto.StoryViews.reactions:type_name -> mtproto.ReactionCount
-	2668, // 2670: mtproto.StoryViews.reactions_count_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2670, // 2670: mtproto.StoryViews.reactions_count_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1549, // 2671: mtproto.TL_storyViews.data2:type_name -> mtproto.StoryViews
-	2665, // 2672: mtproto.SuggestedPost.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2672: mtproto.SuggestedPost.constructor:type_name -> mtproto.TLConstructor
 	1472, // 2673: mtproto.SuggestedPost.price:type_name -> mtproto.StarsAmount
-	2668, // 2674: mtproto.SuggestedPost.schedule_date:type_name -> google.protobuf.Int32Value
+	2670, // 2674: mtproto.SuggestedPost.schedule_date:type_name -> google.protobuf.Int32Value
 	1551, // 2675: mtproto.TL_suggestedPost.data2:type_name -> mtproto.SuggestedPost
-	2665, // 2676: mtproto.TextWithEntities.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2676: mtproto.TextWithEntities.constructor:type_name -> mtproto.TLConstructor
 	899,  // 2677: mtproto.TextWithEntities.entities:type_name -> mtproto.MessageEntity
 	1553, // 2678: mtproto.TL_textWithEntities.data2:type_name -> mtproto.TextWithEntities
-	2665, // 2679: mtproto.Theme.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2679: mtproto.Theme.constructor:type_name -> mtproto.TLConstructor
 	311,  // 2680: mtproto.Theme.document:type_name -> mtproto.Document
 	1557, // 2681: mtproto.Theme.settings:type_name -> mtproto.ThemeSettings
-	2667, // 2682: mtproto.Theme.emoticon:type_name -> google.protobuf.StringValue
-	2668, // 2683: mtproto.Theme.installs_count:type_name -> google.protobuf.Int32Value
+	2669, // 2682: mtproto.Theme.emoticon:type_name -> google.protobuf.StringValue
+	2670, // 2683: mtproto.Theme.installs_count:type_name -> google.protobuf.Int32Value
 	1555, // 2684: mtproto.TL_theme.data2:type_name -> mtproto.Theme
-	2665, // 2685: mtproto.ThemeSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2685: mtproto.ThemeSettings.constructor:type_name -> mtproto.TLConstructor
 	44,   // 2686: mtproto.ThemeSettings.base_theme:type_name -> mtproto.BaseTheme
-	2668, // 2687: mtproto.ThemeSettings.outbox_accent_color:type_name -> google.protobuf.Int32Value
+	2670, // 2687: mtproto.ThemeSettings.outbox_accent_color:type_name -> google.protobuf.Int32Value
 	1812, // 2688: mtproto.ThemeSettings.wallpaper:type_name -> mtproto.WallPaper
 	1557, // 2689: mtproto.TL_themeSettings.data2:type_name -> mtproto.ThemeSettings
-	2665, // 2690: mtproto.Timezone.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2690: mtproto.Timezone.constructor:type_name -> mtproto.TLConstructor
 	1559, // 2691: mtproto.TL_timezone.data2:type_name -> mtproto.Timezone
-	2665, // 2692: mtproto.TodoCompletion.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2692: mtproto.TodoCompletion.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2693: mtproto.TodoCompletion.completed_by_PEER:type_name -> mtproto.Peer
 	1561, // 2694: mtproto.TL_todoCompletion.data2:type_name -> mtproto.TodoCompletion
-	2665, // 2695: mtproto.TodoItem.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2695: mtproto.TodoItem.constructor:type_name -> mtproto.TLConstructor
 	1553, // 2696: mtproto.TodoItem.title:type_name -> mtproto.TextWithEntities
 	1563, // 2697: mtproto.TL_todoItem.data2:type_name -> mtproto.TodoItem
-	2665, // 2698: mtproto.TodoList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2698: mtproto.TodoList.constructor:type_name -> mtproto.TLConstructor
 	1553, // 2699: mtproto.TodoList.title:type_name -> mtproto.TextWithEntities
 	1563, // 2700: mtproto.TodoList.list:type_name -> mtproto.TodoItem
 	1565, // 2701: mtproto.TL_todoList.data2:type_name -> mtproto.TodoList
-	2665, // 2702: mtproto.TonConnectManifest.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2702: mtproto.TonConnectManifest.constructor:type_name -> mtproto.TLConstructor
 	1833, // 2703: mtproto.TonConnectManifest.icon:type_name -> mtproto.WebDocument
 	1567, // 2704: mtproto.TL_tonConnectManifest.data2:type_name -> mtproto.TonConnectManifest
-	2665, // 2705: mtproto.TonConnectNextEventId.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2705: mtproto.TonConnectNextEventId.constructor:type_name -> mtproto.TLConstructor
 	1569, // 2706: mtproto.TL_tonConnectNextEventId.data2:type_name -> mtproto.TonConnectNextEventId
-	2665, // 2707: mtproto.TonConnectRequest.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2708: mtproto.TonConnectRequest.topic:type_name -> google.protobuf.StringValue
-	2667, // 2709: mtproto.TonConnectRequest.trace_id:type_name -> google.protobuf.StringValue
+	2667, // 2707: mtproto.TonConnectRequest.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2708: mtproto.TonConnectRequest.topic:type_name -> google.protobuf.StringValue
+	2669, // 2709: mtproto.TonConnectRequest.trace_id:type_name -> google.protobuf.StringValue
 	1571, // 2710: mtproto.TL_tonConnectRequest.data2:type_name -> mtproto.TonConnectRequest
-	2665, // 2711: mtproto.TonConnectSession.constructor:type_name -> mtproto.TLConstructor
-	2667, // 2712: mtproto.TonConnectSession.client_id:type_name -> google.protobuf.StringValue
+	2667, // 2711: mtproto.TonConnectSession.constructor:type_name -> mtproto.TLConstructor
+	2669, // 2712: mtproto.TonConnectSession.client_id:type_name -> google.protobuf.StringValue
 	1567, // 2713: mtproto.TonConnectSession.manifest:type_name -> mtproto.TonConnectManifest
-	2668, // 2714: mtproto.TonConnectSession.manifest_error:type_name -> google.protobuf.Int32Value
+	2670, // 2714: mtproto.TonConnectSession.manifest_error:type_name -> google.protobuf.Int32Value
 	1573, // 2715: mtproto.TL_tonConnectSession.data2:type_name -> mtproto.TonConnectSession
-	2665, // 2716: mtproto.TopPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2716: mtproto.TopPeer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 2717: mtproto.TopPeer.peer:type_name -> mtproto.Peer
 	1575, // 2718: mtproto.TL_topPeer.data2:type_name -> mtproto.TopPeer
-	2665, // 2719: mtproto.TopPeerCategory.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2719: mtproto.TopPeerCategory.constructor:type_name -> mtproto.TLConstructor
 	1577, // 2720: mtproto.TL_topPeerCategoryBotsPM.data2:type_name -> mtproto.TopPeerCategory
 	1577, // 2721: mtproto.TL_topPeerCategoryBotsInline.data2:type_name -> mtproto.TopPeerCategory
 	1577, // 2722: mtproto.TL_topPeerCategoryCorrespondents.data2:type_name -> mtproto.TopPeerCategory
@@ -200600,41 +200759,41 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1577, // 2727: mtproto.TL_topPeerCategoryForwardChats.data2:type_name -> mtproto.TopPeerCategory
 	1577, // 2728: mtproto.TL_topPeerCategoryBotsApp.data2:type_name -> mtproto.TopPeerCategory
 	1577, // 2729: mtproto.TL_topPeerCategoryBotsGuestChat.data2:type_name -> mtproto.TopPeerCategory
-	2665, // 2730: mtproto.TopPeerCategoryPeers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2730: mtproto.TopPeerCategoryPeers.constructor:type_name -> mtproto.TLConstructor
 	1577, // 2731: mtproto.TopPeerCategoryPeers.category:type_name -> mtproto.TopPeerCategory
 	1575, // 2732: mtproto.TopPeerCategoryPeers.peers:type_name -> mtproto.TopPeer
 	1588, // 2733: mtproto.TL_topPeerCategoryPeers.data2:type_name -> mtproto.TopPeerCategoryPeers
-	2665, // 2734: mtproto.Update.constructor:type_name -> mtproto.TLConstructor
+	2667, // 2734: mtproto.Update.constructor:type_name -> mtproto.TLConstructor
 	815,  // 2735: mtproto.Update.message_MESSAGE:type_name -> mtproto.Message
-	2668, // 2736: mtproto.Update.top_msg_id_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2670, // 2736: mtproto.Update.top_msg_id_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1394, // 2737: mtproto.Update.action:type_name -> mtproto.SendMessageAction
 	1111, // 2738: mtproto.Update.from_id:type_name -> mtproto.Peer
 	254,  // 2739: mtproto.Update.participants_CHATPARTICIPANTS:type_name -> mtproto.ChatParticipants
 	1795, // 2740: mtproto.Update.status_USERSTATUS:type_name -> mtproto.UserStatus
 	1804, // 2741: mtproto.Update.usernames:type_name -> mtproto.Username
-	2668, // 2742: mtproto.Update.date_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2667, // 2743: mtproto.Update.device:type_name -> google.protobuf.StringValue
-	2667, // 2744: mtproto.Update.location:type_name -> google.protobuf.StringValue
+	2670, // 2742: mtproto.Update.date_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2669, // 2743: mtproto.Update.device:type_name -> google.protobuf.StringValue
+	2669, // 2744: mtproto.Update.location:type_name -> google.protobuf.StringValue
 	365,  // 2745: mtproto.Update.message_ENCRYPTEDMESSAGE:type_name -> mtproto.EncryptedMessage
 	356,  // 2746: mtproto.Update.chat:type_name -> mtproto.EncryptedChat
 	291,  // 2747: mtproto.Update.dc_options:type_name -> mtproto.DcOption
 	1013, // 2748: mtproto.Update.peer_NOTIFYPEER:type_name -> mtproto.NotifyPeer
 	1124, // 2749: mtproto.Update.notify_settings:type_name -> mtproto.PeerNotifySettings
-	2668, // 2750: mtproto.Update.inbox_date:type_name -> google.protobuf.Int32Value
+	2670, // 2750: mtproto.Update.inbox_date:type_name -> google.protobuf.Int32Value
 	933,  // 2751: mtproto.Update.media:type_name -> mtproto.MessageMedia
 	899,  // 2752: mtproto.Update.entities:type_name -> mtproto.MessageEntity
 	1190, // 2753: mtproto.Update.key:type_name -> mtproto.PrivacyKey
 	1207, // 2754: mtproto.Update.rules:type_name -> mtproto.PrivacyRule
-	2668, // 2755: mtproto.Update.folder_id:type_name -> google.protobuf.Int32Value
+	2670, // 2755: mtproto.Update.folder_id:type_name -> google.protobuf.Int32Value
 	1111, // 2756: mtproto.Update.peer_PEER:type_name -> mtproto.Peer
 	1838, // 2757: mtproto.Update.webpage:type_name -> mtproto.WebPage
-	2668, // 2758: mtproto.Update.pts_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2669, // 2759: mtproto.Update.is_admin:type_name -> mtproto.Bool
+	2670, // 2758: mtproto.Update.pts_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2671, // 2759: mtproto.Update.is_admin:type_name -> mtproto.Bool
 	2222, // 2760: mtproto.Update.stickerset_MESSAGES_STICKERSET:type_name -> mtproto.messages_StickerSet
 	396,  // 2761: mtproto.Update.geo:type_name -> mtproto.GeoPoint
 	445,  // 2762: mtproto.Update.peer_type:type_name -> mtproto.InlineQueryPeerType
 	472,  // 2763: mtproto.Update.msg_id_FLAGINPUTBOTINLINEMESSAGEID:type_name -> mtproto.InputBotInlineMessageID
-	2667, // 2764: mtproto.Update.game_short_name:type_name -> google.protobuf.StringValue
+	2669, // 2764: mtproto.Update.game_short_name:type_name -> google.protobuf.StringValue
 	1111, // 2765: mtproto.Update.saved_peer_id:type_name -> mtproto.Peer
 	323,  // 2766: mtproto.Update.draft:type_name -> mtproto.DraftMessage
 	305,  // 2767: mtproto.Update.peer_DIALOGPEER:type_name -> mtproto.DialogPeer
@@ -200642,10 +200801,10 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	289,  // 2769: mtproto.Update.data_DATAJSON:type_name -> mtproto.DataJSON
 	1174, // 2770: mtproto.Update.shipping_address:type_name -> mtproto.PostAddress
 	1107, // 2771: mtproto.Update.info_FLAGPAYMENTREQUESTEDINFO:type_name -> mtproto.PaymentRequestedInfo
-	2667, // 2772: mtproto.Update.shipping_option_id:type_name -> google.protobuf.StringValue
+	2669, // 2772: mtproto.Update.shipping_option_id:type_name -> google.protobuf.StringValue
 	1134, // 2773: mtproto.Update.phone_call:type_name -> mtproto.PhoneCall
 	793,  // 2774: mtproto.Update.difference:type_name -> mtproto.LangPackDifference
-	2668, // 2775: mtproto.Update.msg_id_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2670, // 2775: mtproto.Update.msg_id_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1163, // 2776: mtproto.Update.poll:type_name -> mtproto.Poll
 	1170, // 2777: mtproto.Update.results:type_name -> mtproto.PollResults
 	236,  // 2778: mtproto.Update.default_banned_rights:type_name -> mtproto.ChatBannedRights
@@ -200654,22 +200813,22 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1121, // 2781: mtproto.Update.peers:type_name -> mtproto.PeerLocated
 	1555, // 2782: mtproto.Update.theme:type_name -> mtproto.Theme
 	299,  // 2783: mtproto.Update.filter:type_name -> mtproto.DialogFilter
-	2666, // 2784: mtproto.Update.broadcast_id:type_name -> google.protobuf.Int64Value
-	2668, // 2785: mtproto.Update.broadcast_post:type_name -> google.protobuf.Int32Value
+	2668, // 2784: mtproto.Update.broadcast_id:type_name -> google.protobuf.Int64Value
+	2670, // 2785: mtproto.Update.broadcast_post:type_name -> google.protobuf.Int32Value
 	1111, // 2786: mtproto.Update.peer_id:type_name -> mtproto.Peer
 	553,  // 2787: mtproto.Update.call_INPUTGROUPCALL:type_name -> mtproto.InputGroupCall
 	410,  // 2788: mtproto.Update.participants_VECTORGROUPCALLPARTICIPANT:type_name -> mtproto.GroupCallParticipant
 	403,  // 2789: mtproto.Update.call_GROUPCALL:type_name -> mtproto.GroupCall
-	2668, // 2790: mtproto.Update.ttl_period:type_name -> google.protobuf.Int32Value
+	2670, // 2790: mtproto.Update.ttl_period:type_name -> google.protobuf.Int32Value
 	250,  // 2791: mtproto.Update.prev_participant_FLAGCHATPARTICIPANT:type_name -> mtproto.ChatParticipant
 	250,  // 2792: mtproto.Update.new_participant_FLAGCHATPARTICIPANT:type_name -> mtproto.ChatParticipant
 	370,  // 2793: mtproto.Update.invite:type_name -> mtproto.ExportedChatInvite
 	208,  // 2794: mtproto.Update.prev_participant_FLAGCHANNELPARTICIPANT:type_name -> mtproto.ChannelParticipant
 	208,  // 2795: mtproto.Update.new_participant_FLAGCHANNELPARTICIPANT:type_name -> mtproto.ChannelParticipant
-	2669, // 2796: mtproto.Update.stopped:type_name -> mtproto.Bool
+	2671, // 2796: mtproto.Update.stopped:type_name -> mtproto.Bool
 	289,  // 2797: mtproto.Update.params:type_name -> mtproto.DataJSON
 	65,   // 2798: mtproto.Update.commands:type_name -> mtproto.BotCommand
-	2666, // 2799: mtproto.Update.query_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2668, // 2799: mtproto.Update.query_id_FLAGINT64:type_name -> google.protobuf.Int64Value
 	962,  // 2800: mtproto.Update.reactions_MESSAGEREACTIONS:type_name -> mtproto.MessageReactions
 	91,   // 2801: mtproto.Update.button:type_name -> mtproto.BotMenuButton
 	348,  // 2802: mtproto.Update.emoji_status:type_name -> mtproto.EmojiStatus
@@ -200678,7 +200837,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1531, // 2805: mtproto.Update.stealth_mode:type_name -> mtproto.StoriesStealthMode
 	1234, // 2806: mtproto.Update.reaction:type_name -> mtproto.Reaction
 	54,   // 2807: mtproto.Update.boost:type_name -> mtproto.Boost
-	2669, // 2808: mtproto.Update.enabled:type_name -> mtproto.Bool
+	2671, // 2808: mtproto.Update.enabled:type_name -> mtproto.Bool
 	1812, // 2809: mtproto.Update.wallpaper:type_name -> mtproto.WallPaper
 	1111, // 2810: mtproto.Update.actor:type_name -> mtproto.Peer
 	1234, // 2811: mtproto.Update.old_reactions:type_name -> mtproto.Reaction
@@ -200698,40 +200857,40 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2135, // 2825: mtproto.Update.info_MESSAGES_EMOJIGAMEINFO:type_name -> mtproto.messages_EmojiGameInfo
 	815,  // 2826: mtproto.Update.reference_messages:type_name -> mtproto.Message
 	759,  // 2827: mtproto.Update.result:type_name -> mtproto.JoinChatBotResult
-	2669, // 2828: mtproto.Update.open_external_browser_FLAGBOOL:type_name -> mtproto.Bool
+	2671, // 2828: mtproto.Update.open_external_browser_FLAGBOOL:type_name -> mtproto.Bool
 	1836, // 2829: mtproto.Update.exception_WEBDOMAINEXCEPTION:type_name -> mtproto.WebDomainException
 	368,  // 2830: mtproto.Update.message_EPHEMERALMESSAGE:type_name -> mtproto.EphemeralMessage
-	2666, // 2831: mtproto.Update.chat_instance_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2668, // 2831: mtproto.Update.chat_instance_FLAGINT64:type_name -> google.protobuf.Int64Value
 	1819, // 2832: mtproto.Update.state_WALLETSTATE:type_name -> mtproto.WalletState
 	1822, // 2833: mtproto.Update.transaction:type_name -> mtproto.WalletTransaction
 	1573, // 2834: mtproto.Update.session:type_name -> mtproto.TonConnectSession
-	2666, // 2835: mtproto.Update.chat_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2668, // 2835: mtproto.Update.chat_id_FLAGINT64:type_name -> google.protobuf.Int64Value
 	1553, // 2836: mtproto.Update.message_TEXTWITHENTITIES:type_name -> mtproto.TextWithEntities
 	101,  // 2837: mtproto.Update.balances:type_name -> mtproto.BroadcastRevenueBalances
-	2669, // 2838: mtproto.Update.private_BOOL:type_name -> mtproto.Bool
+	2671, // 2838: mtproto.Update.private_BOOL:type_name -> mtproto.Bool
 	926,  // 2839: mtproto.Update.extended_media_MESSAGEEXTENDEDMEDIA:type_name -> mtproto.MessageExtendedMedia
-	2669, // 2840: mtproto.Update.blocked_BOOL:type_name -> mtproto.Bool
+	2671, // 2840: mtproto.Update.blocked_BOOL:type_name -> mtproto.Bool
 	1790, // 2841: mtproto.Update.photo:type_name -> mtproto.UserProfilePhoto
-	2669, // 2842: mtproto.Update.previous:type_name -> mtproto.Bool
-	2668, // 2843: mtproto.Update.topic_id_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2671, // 2842: mtproto.Update.previous:type_name -> mtproto.Bool
+	2670, // 2843: mtproto.Update.topic_id_FLAGINT32:type_name -> google.protobuf.Int32Value
 	52,   // 2844: mtproto.Update.biz_data:type_name -> mtproto.BizDataRaw
-	2667, // 2845: mtproto.Update.title:type_name -> google.protobuf.StringValue
-	2666, // 2846: mtproto.Update.icon_emoji_id:type_name -> google.protobuf.Int64Value
-	2669, // 2847: mtproto.Update.closed:type_name -> mtproto.Bool
-	2669, // 2848: mtproto.Update.hidden:type_name -> mtproto.Bool
+	2669, // 2845: mtproto.Update.title:type_name -> google.protobuf.StringValue
+	2668, // 2846: mtproto.Update.icon_emoji_id:type_name -> google.protobuf.Int64Value
+	2671, // 2847: mtproto.Update.closed:type_name -> mtproto.Bool
+	2671, // 2848: mtproto.Update.hidden:type_name -> mtproto.Bool
 	2471, // 2849: mtproto.Update.query_type:type_name -> mtproto.WidgetQueryType
-	2666, // 2850: mtproto.Update.widget_id:type_name -> google.protobuf.Int64Value
+	2668, // 2850: mtproto.Update.widget_id:type_name -> google.protobuf.Int64Value
 	2468, // 2851: mtproto.Update.wallet_card:type_name -> mtproto.wallet_Card
 	472,  // 2852: mtproto.Update.inline_message_id:type_name -> mtproto.InputBotInlineMessageID
-	2667, // 2853: mtproto.Update.public_data:type_name -> google.protobuf.StringValue
-	2666, // 2854: mtproto.Update.public_data_hash:type_name -> google.protobuf.Int64Value
-	2667, // 2855: mtproto.Update.chat_data:type_name -> google.protobuf.StringValue
-	2668, // 2856: mtproto.Update.last_msg_id:type_name -> google.protobuf.Int32Value
-	2668, // 2857: mtproto.Update.last_msg_date:type_name -> google.protobuf.Int32Value
+	2669, // 2853: mtproto.Update.public_data:type_name -> google.protobuf.StringValue
+	2668, // 2854: mtproto.Update.public_data_hash:type_name -> google.protobuf.Int64Value
+	2669, // 2855: mtproto.Update.chat_data:type_name -> google.protobuf.StringValue
+	2670, // 2856: mtproto.Update.last_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 2857: mtproto.Update.last_msg_date:type_name -> google.protobuf.Int32Value
 	2515, // 2858: mtproto.Update.widget:type_name -> mtproto.BotProfileWidget
 	2516, // 2859: mtproto.Update.max_position:type_name -> mtproto.FeedPosition
-	2668, // 2860: mtproto.Update.unread_count:type_name -> google.protobuf.Int32Value
-	2668, // 2861: mtproto.Update.unread_muted_count:type_name -> google.protobuf.Int32Value
+	2670, // 2860: mtproto.Update.unread_count:type_name -> google.protobuf.Int32Value
+	2670, // 2861: mtproto.Update.unread_muted_count:type_name -> google.protobuf.Int32Value
 	2571, // 2862: mtproto.Update.state:type_name -> mtproto.account_SimBindState
 	2574, // 2863: mtproto.Update.settings_FEEDSETTINGS:type_name -> mtproto.FeedSettings
 	2603, // 2864: mtproto.Update.listening:type_name -> mtproto.PlumaUserListening
@@ -200912,15 +201071,15 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1590, // 3039: mtproto.TL_updateGroupInvitePrivacyForbidden.data2:type_name -> mtproto.Update
 	1590, // 3040: mtproto.TL_updateUserPhoto.data2:type_name -> mtproto.Update
 	1590, // 3041: mtproto.TL_updateBizDataRaw.data2:type_name -> mtproto.Update
-	2665, // 3042: mtproto.UpdateList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3042: mtproto.UpdateList.constructor:type_name -> mtproto.TLConstructor
 	1590, // 3043: mtproto.UpdateList.updates:type_name -> mtproto.Update
 	1768, // 3044: mtproto.TL_updateList.data2:type_name -> mtproto.UpdateList
-	2665, // 3045: mtproto.Updates.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3045: mtproto.Updates.constructor:type_name -> mtproto.TLConstructor
 	929,  // 3046: mtproto.Updates.fwd_from:type_name -> mtproto.MessageFwdHeader
-	2666, // 3047: mtproto.Updates.via_bot_id:type_name -> google.protobuf.Int64Value
+	2668, // 3047: mtproto.Updates.via_bot_id:type_name -> google.protobuf.Int64Value
 	968,  // 3048: mtproto.Updates.reply_to:type_name -> mtproto.MessageReplyHeader
 	899,  // 3049: mtproto.Updates.entities:type_name -> mtproto.MessageEntity
-	2668, // 3050: mtproto.Updates.ttl_period:type_name -> google.protobuf.Int32Value
+	2670, // 3050: mtproto.Updates.ttl_period:type_name -> google.protobuf.Int32Value
 	1590, // 3051: mtproto.Updates.update:type_name -> mtproto.Update
 	1590, // 3052: mtproto.Updates.updates:type_name -> mtproto.Update
 	1783, // 3053: mtproto.Updates.users:type_name -> mtproto.User
@@ -200934,74 +201093,74 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1770, // 3061: mtproto.TL_updates.data2:type_name -> mtproto.Updates
 	1770, // 3062: mtproto.TL_updateShortSentMessage.data2:type_name -> mtproto.Updates
 	1770, // 3063: mtproto.TL_updateAccountResetAuthorization.data2:type_name -> mtproto.Updates
-	2665, // 3064: mtproto.UrlAuthResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3064: mtproto.UrlAuthResult.constructor:type_name -> mtproto.TLConstructor
 	1783, // 3065: mtproto.UrlAuthResult.bot:type_name -> mtproto.User
-	2667, // 3066: mtproto.UrlAuthResult.browser:type_name -> google.protobuf.StringValue
-	2667, // 3067: mtproto.UrlAuthResult.platform:type_name -> google.protobuf.StringValue
-	2667, // 3068: mtproto.UrlAuthResult.ip:type_name -> google.protobuf.StringValue
-	2667, // 3069: mtproto.UrlAuthResult.region:type_name -> google.protobuf.StringValue
-	2666, // 3070: mtproto.UrlAuthResult.user_id_hint:type_name -> google.protobuf.Int64Value
-	2667, // 3071: mtproto.UrlAuthResult.verified_app_name:type_name -> google.protobuf.StringValue
-	2666, // 3072: mtproto.UrlAuthResult.tc_session_id:type_name -> google.protobuf.Int64Value
-	2667, // 3073: mtproto.UrlAuthResult.tc_client_id:type_name -> google.protobuf.StringValue
-	2667, // 3074: mtproto.UrlAuthResult.url_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2669, // 3066: mtproto.UrlAuthResult.browser:type_name -> google.protobuf.StringValue
+	2669, // 3067: mtproto.UrlAuthResult.platform:type_name -> google.protobuf.StringValue
+	2669, // 3068: mtproto.UrlAuthResult.ip:type_name -> google.protobuf.StringValue
+	2669, // 3069: mtproto.UrlAuthResult.region:type_name -> google.protobuf.StringValue
+	2668, // 3070: mtproto.UrlAuthResult.user_id_hint:type_name -> google.protobuf.Int64Value
+	2669, // 3071: mtproto.UrlAuthResult.verified_app_name:type_name -> google.protobuf.StringValue
+	2668, // 3072: mtproto.UrlAuthResult.tc_session_id:type_name -> google.protobuf.Int64Value
+	2669, // 3073: mtproto.UrlAuthResult.tc_client_id:type_name -> google.protobuf.StringValue
+	2669, // 3074: mtproto.UrlAuthResult.url_FLAGSTRING:type_name -> google.protobuf.StringValue
 	1779, // 3075: mtproto.TL_urlAuthResultRequest.data2:type_name -> mtproto.UrlAuthResult
 	1779, // 3076: mtproto.TL_urlAuthResultAccepted.data2:type_name -> mtproto.UrlAuthResult
 	1779, // 3077: mtproto.TL_urlAuthResultDefault.data2:type_name -> mtproto.UrlAuthResult
-	2665, // 3078: mtproto.User.constructor:type_name -> mtproto.TLConstructor
-	2666, // 3079: mtproto.User.access_hash:type_name -> google.protobuf.Int64Value
-	2667, // 3080: mtproto.User.first_name:type_name -> google.protobuf.StringValue
-	2667, // 3081: mtproto.User.last_name:type_name -> google.protobuf.StringValue
-	2667, // 3082: mtproto.User.username:type_name -> google.protobuf.StringValue
-	2667, // 3083: mtproto.User.phone:type_name -> google.protobuf.StringValue
+	2667, // 3078: mtproto.User.constructor:type_name -> mtproto.TLConstructor
+	2668, // 3079: mtproto.User.access_hash:type_name -> google.protobuf.Int64Value
+	2669, // 3080: mtproto.User.first_name:type_name -> google.protobuf.StringValue
+	2669, // 3081: mtproto.User.last_name:type_name -> google.protobuf.StringValue
+	2669, // 3082: mtproto.User.username:type_name -> google.protobuf.StringValue
+	2669, // 3083: mtproto.User.phone:type_name -> google.protobuf.StringValue
 	1790, // 3084: mtproto.User.photo:type_name -> mtproto.UserProfilePhoto
 	1795, // 3085: mtproto.User.status:type_name -> mtproto.UserStatus
-	2668, // 3086: mtproto.User.bot_info_version:type_name -> google.protobuf.Int32Value
+	2670, // 3086: mtproto.User.bot_info_version:type_name -> google.protobuf.Int32Value
 	1291, // 3087: mtproto.User.restriction_reason:type_name -> mtproto.RestrictionReason
-	2667, // 3088: mtproto.User.bot_inline_placeholder:type_name -> google.protobuf.StringValue
-	2667, // 3089: mtproto.User.lang_code:type_name -> google.protobuf.StringValue
+	2669, // 3088: mtproto.User.bot_inline_placeholder:type_name -> google.protobuf.StringValue
+	2669, // 3089: mtproto.User.lang_code:type_name -> google.protobuf.StringValue
 	348,  // 3090: mtproto.User.emoji_status:type_name -> mtproto.EmojiStatus
 	1804, // 3091: mtproto.User.usernames:type_name -> mtproto.Username
 	1256, // 3092: mtproto.User.stories_max_id_FLAGRECENTSTORY:type_name -> mtproto.RecentStory
 	1117, // 3093: mtproto.User.color_FLAGPEERCOLOR:type_name -> mtproto.PeerColor
 	1117, // 3094: mtproto.User.profile_color:type_name -> mtproto.PeerColor
-	2668, // 3095: mtproto.User.bot_active_users:type_name -> google.protobuf.Int32Value
-	2666, // 3096: mtproto.User.bot_verification_icon:type_name -> google.protobuf.Int64Value
-	2666, // 3097: mtproto.User.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
-	2666, // 3098: mtproto.User.linked_community_id:type_name -> google.protobuf.Int64Value
-	2668, // 3099: mtproto.User.stories_max_id_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2668, // 3100: mtproto.User.color_FLAGINT32:type_name -> google.protobuf.Int32Value
-	2666, // 3101: mtproto.User.background_emoji_id:type_name -> google.protobuf.Int64Value
-	2668, // 3102: mtproto.User.color:type_name -> google.protobuf.Int32Value
+	2670, // 3095: mtproto.User.bot_active_users:type_name -> google.protobuf.Int32Value
+	2668, // 3096: mtproto.User.bot_verification_icon:type_name -> google.protobuf.Int64Value
+	2668, // 3097: mtproto.User.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
+	2668, // 3098: mtproto.User.linked_community_id:type_name -> google.protobuf.Int64Value
+	2670, // 3099: mtproto.User.stories_max_id_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2670, // 3100: mtproto.User.color_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2668, // 3101: mtproto.User.background_emoji_id:type_name -> google.protobuf.Int64Value
+	2670, // 3102: mtproto.User.color:type_name -> google.protobuf.Int32Value
 	1783, // 3103: mtproto.TL_userEmpty.data2:type_name -> mtproto.User
 	1783, // 3104: mtproto.TL_user.data2:type_name -> mtproto.User
-	2665, // 3105: mtproto.UserData.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3105: mtproto.UserData.constructor:type_name -> mtproto.TLConstructor
 	1153, // 3106: mtproto.UserData.profile_photo:type_name -> mtproto.Photo
 	75,   // 3107: mtproto.UserData.bot:type_name -> mtproto.BotData
-	2667, // 3108: mtproto.UserData.about:type_name -> google.protobuf.StringValue
+	2669, // 3108: mtproto.UserData.about:type_name -> google.protobuf.StringValue
 	1291, // 3109: mtproto.UserData.restriction_reason:type_name -> mtproto.RestrictionReason
 	348,  // 3110: mtproto.UserData.emoji_status:type_name -> mtproto.EmojiStatus
 	1117, // 3111: mtproto.UserData.color:type_name -> mtproto.PeerColor
 	1117, // 3112: mtproto.UserData.profile_color:type_name -> mtproto.PeerColor
-	2666, // 3113: mtproto.UserData.premium_expire_date:type_name -> google.protobuf.Int64Value
+	2668, // 3113: mtproto.UserData.premium_expire_date:type_name -> google.protobuf.Int64Value
 	311,  // 3114: mtproto.UserData.saved_music:type_name -> mtproto.Document
 	1220, // 3115: mtproto.UserData.main_tab:type_name -> mtproto.ProfileTab
 	1804, // 3116: mtproto.UserData.usernames:type_name -> mtproto.Username
 	1153, // 3117: mtproto.UserData.fallback_photo:type_name -> mtproto.Photo
 	1786, // 3118: mtproto.TL_userData.data2:type_name -> mtproto.UserData
-	2665, // 3119: mtproto.UserFull.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3120: mtproto.UserFull.about:type_name -> google.protobuf.StringValue
+	2667, // 3119: mtproto.UserFull.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3120: mtproto.UserFull.about:type_name -> google.protobuf.StringValue
 	1126, // 3121: mtproto.UserFull.settings:type_name -> mtproto.PeerSettings
 	1153, // 3122: mtproto.UserFull.personal_photo:type_name -> mtproto.Photo
 	1153, // 3123: mtproto.UserFull.profile_photo:type_name -> mtproto.Photo
 	1153, // 3124: mtproto.UserFull.fallback_photo:type_name -> mtproto.Photo
 	1124, // 3125: mtproto.UserFull.notify_settings:type_name -> mtproto.PeerNotifySettings
 	77,   // 3126: mtproto.UserFull.bot_info:type_name -> mtproto.BotInfo
-	2668, // 3127: mtproto.UserFull.pinned_msg_id:type_name -> google.protobuf.Int32Value
-	2668, // 3128: mtproto.UserFull.folder_id:type_name -> google.protobuf.Int32Value
-	2668, // 3129: mtproto.UserFull.ttl_period:type_name -> google.protobuf.Int32Value
+	2670, // 3127: mtproto.UserFull.pinned_msg_id:type_name -> google.protobuf.Int32Value
+	2670, // 3128: mtproto.UserFull.folder_id:type_name -> google.protobuf.Int32Value
+	2670, // 3129: mtproto.UserFull.ttl_period:type_name -> google.protobuf.Int32Value
 	264,  // 3130: mtproto.UserFull.theme:type_name -> mtproto.ChatTheme
-	2667, // 3131: mtproto.UserFull.private_forward_name:type_name -> google.protobuf.StringValue
+	2669, // 3131: mtproto.UserFull.private_forward_name:type_name -> google.protobuf.StringValue
 	232,  // 3132: mtproto.UserFull.bot_group_admin_rights:type_name -> mtproto.ChatAdminRights
 	232,  // 3133: mtproto.UserFull.bot_broadcast_admin_rights:type_name -> mtproto.ChatAdminRights
 	1812, // 3134: mtproto.UserFull.wallpaper:type_name -> mtproto.WallPaper
@@ -201012,128 +201171,128 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	107,  // 3139: mtproto.UserFull.business_away_message:type_name -> mtproto.BusinessAwayMessage
 	121,  // 3140: mtproto.UserFull.business_intro:type_name -> mtproto.BusinessIntro
 	50,   // 3141: mtproto.UserFull.birthday:type_name -> mtproto.Birthday
-	2666, // 3142: mtproto.UserFull.personal_channel_id:type_name -> google.protobuf.Int64Value
-	2668, // 3143: mtproto.UserFull.personal_channel_message:type_name -> google.protobuf.Int32Value
-	2668, // 3144: mtproto.UserFull.stargifts_count:type_name -> google.protobuf.Int32Value
+	2668, // 3142: mtproto.UserFull.personal_channel_id:type_name -> google.protobuf.Int64Value
+	2670, // 3143: mtproto.UserFull.personal_channel_message:type_name -> google.protobuf.Int32Value
+	2670, // 3144: mtproto.UserFull.stargifts_count:type_name -> google.protobuf.Int32Value
 	1470, // 3145: mtproto.UserFull.starref_program:type_name -> mtproto.StarRefProgram
 	97,   // 3146: mtproto.UserFull.bot_verification:type_name -> mtproto.BotVerification
-	2666, // 3147: mtproto.UserFull.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
+	2668, // 3147: mtproto.UserFull.send_paid_messages_stars:type_name -> google.protobuf.Int64Value
 	309,  // 3148: mtproto.UserFull.disallowed_gifts:type_name -> mtproto.DisallowedGiftsSettings
 	1481, // 3149: mtproto.UserFull.stars_rating:type_name -> mtproto.StarsRating
 	1481, // 3150: mtproto.UserFull.stars_my_pending_rating:type_name -> mtproto.StarsRating
-	2668, // 3151: mtproto.UserFull.stars_my_pending_rating_date:type_name -> google.protobuf.Int32Value
+	2670, // 3151: mtproto.UserFull.stars_my_pending_rating_date:type_name -> google.protobuf.Int32Value
 	1220, // 3152: mtproto.UserFull.main_tab:type_name -> mtproto.ProfileTab
 	311,  // 3153: mtproto.UserFull.saved_music:type_name -> mtproto.Document
 	1553, // 3154: mtproto.UserFull.note:type_name -> mtproto.TextWithEntities
-	2666, // 3155: mtproto.UserFull.bot_manager_id:type_name -> google.protobuf.Int64Value
-	2667, // 3156: mtproto.UserFull.theme_emoticon:type_name -> google.protobuf.StringValue
+	2668, // 3155: mtproto.UserFull.bot_manager_id:type_name -> google.protobuf.Int64Value
+	2669, // 3156: mtproto.UserFull.theme_emoticon:type_name -> google.protobuf.StringValue
 	1183, // 3157: mtproto.UserFull.premium_gifts:type_name -> mtproto.PremiumGiftOption
 	1802, // 3158: mtproto.UserFull.stories_FLAGUSERSTORIES:type_name -> mtproto.UserStories
 	2468, // 3159: mtproto.UserFull.wallet_card:type_name -> mtproto.wallet_Card
 	2463, // 3160: mtproto.UserFull.share_theme:type_name -> mtproto.ShareTheme
 	2515, // 3161: mtproto.UserFull.bot_profile_widget:type_name -> mtproto.BotProfileWidget
 	1788, // 3162: mtproto.TL_userFull.data2:type_name -> mtproto.UserFull
-	2665, // 3163: mtproto.UserProfilePhoto.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3163: mtproto.UserProfilePhoto.constructor:type_name -> mtproto.TLConstructor
 	1790, // 3164: mtproto.TL_userProfilePhotoEmpty.data2:type_name -> mtproto.UserProfilePhoto
 	1790, // 3165: mtproto.TL_userProfilePhoto.data2:type_name -> mtproto.UserProfilePhoto
-	2665, // 3166: mtproto.UserStarGift.constructor:type_name -> mtproto.TLConstructor
-	2666, // 3167: mtproto.UserStarGift.from_id:type_name -> google.protobuf.Int64Value
+	2667, // 3166: mtproto.UserStarGift.constructor:type_name -> mtproto.TLConstructor
+	2668, // 3167: mtproto.UserStarGift.from_id:type_name -> google.protobuf.Int64Value
 	1431, // 3168: mtproto.UserStarGift.gift:type_name -> mtproto.StarGift
 	1553, // 3169: mtproto.UserStarGift.message:type_name -> mtproto.TextWithEntities
-	2668, // 3170: mtproto.UserStarGift.msg_id:type_name -> google.protobuf.Int32Value
-	2666, // 3171: mtproto.UserStarGift.convert_stars:type_name -> google.protobuf.Int64Value
-	2666, // 3172: mtproto.UserStarGift.upgrade_stars:type_name -> google.protobuf.Int64Value
-	2668, // 3173: mtproto.UserStarGift.can_export_at:type_name -> google.protobuf.Int32Value
-	2666, // 3174: mtproto.UserStarGift.transfer_stars:type_name -> google.protobuf.Int64Value
+	2670, // 3170: mtproto.UserStarGift.msg_id:type_name -> google.protobuf.Int32Value
+	2668, // 3171: mtproto.UserStarGift.convert_stars:type_name -> google.protobuf.Int64Value
+	2668, // 3172: mtproto.UserStarGift.upgrade_stars:type_name -> google.protobuf.Int64Value
+	2670, // 3173: mtproto.UserStarGift.can_export_at:type_name -> google.protobuf.Int32Value
+	2668, // 3174: mtproto.UserStarGift.transfer_stars:type_name -> google.protobuf.Int64Value
 	1793, // 3175: mtproto.TL_userStarGift.data2:type_name -> mtproto.UserStarGift
-	2665, // 3176: mtproto.UserStatus.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3176: mtproto.UserStatus.constructor:type_name -> mtproto.TLConstructor
 	1795, // 3177: mtproto.TL_userStatusEmpty.data2:type_name -> mtproto.UserStatus
 	1795, // 3178: mtproto.TL_userStatusOnline.data2:type_name -> mtproto.UserStatus
 	1795, // 3179: mtproto.TL_userStatusOffline.data2:type_name -> mtproto.UserStatus
 	1795, // 3180: mtproto.TL_userStatusRecently.data2:type_name -> mtproto.UserStatus
 	1795, // 3181: mtproto.TL_userStatusLastWeek.data2:type_name -> mtproto.UserStatus
 	1795, // 3182: mtproto.TL_userStatusLastMonth.data2:type_name -> mtproto.UserStatus
-	2665, // 3183: mtproto.UserStories.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3184: mtproto.UserStories.max_read_id:type_name -> google.protobuf.Int32Value
+	2667, // 3183: mtproto.UserStories.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3184: mtproto.UserStories.max_read_id:type_name -> google.protobuf.Int32Value
 	1537, // 3185: mtproto.UserStories.stories:type_name -> mtproto.StoryItem
 	1802, // 3186: mtproto.TL_userStories.data2:type_name -> mtproto.UserStories
-	2665, // 3187: mtproto.Username.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3187: mtproto.Username.constructor:type_name -> mtproto.TLConstructor
 	1804, // 3188: mtproto.TL_username.data2:type_name -> mtproto.Username
-	2665, // 3189: mtproto.VideoSize.constructor:type_name -> mtproto.TLConstructor
-	2670, // 3190: mtproto.VideoSize.video_start_ts:type_name -> google.protobuf.DoubleValue
+	2667, // 3189: mtproto.VideoSize.constructor:type_name -> mtproto.TLConstructor
+	2672, // 3190: mtproto.VideoSize.video_start_ts:type_name -> google.protobuf.DoubleValue
 	695,  // 3191: mtproto.VideoSize.stickerset:type_name -> mtproto.InputStickerSet
 	1806, // 3192: mtproto.TL_videoSize.data2:type_name -> mtproto.VideoSize
 	1806, // 3193: mtproto.TL_videoSizeEmojiMarkup.data2:type_name -> mtproto.VideoSize
 	1806, // 3194: mtproto.TL_videoSizeStickerMarkup.data2:type_name -> mtproto.VideoSize
-	2665, // 3195: mtproto.Void.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3195: mtproto.Void.constructor:type_name -> mtproto.TLConstructor
 	1810, // 3196: mtproto.TL_void.data2:type_name -> mtproto.Void
-	2665, // 3197: mtproto.WallPaper.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3197: mtproto.WallPaper.constructor:type_name -> mtproto.TLConstructor
 	311,  // 3198: mtproto.WallPaper.document:type_name -> mtproto.Document
 	1815, // 3199: mtproto.WallPaper.settings:type_name -> mtproto.WallPaperSettings
 	1812, // 3200: mtproto.TL_wallPaper.data2:type_name -> mtproto.WallPaper
 	1812, // 3201: mtproto.TL_wallPaperNoFile.data2:type_name -> mtproto.WallPaper
-	2665, // 3202: mtproto.WallPaperSettings.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3203: mtproto.WallPaperSettings.background_color:type_name -> google.protobuf.Int32Value
-	2668, // 3204: mtproto.WallPaperSettings.second_background_color:type_name -> google.protobuf.Int32Value
-	2668, // 3205: mtproto.WallPaperSettings.third_background_color:type_name -> google.protobuf.Int32Value
-	2668, // 3206: mtproto.WallPaperSettings.fourth_background_color:type_name -> google.protobuf.Int32Value
-	2668, // 3207: mtproto.WallPaperSettings.intensity:type_name -> google.protobuf.Int32Value
-	2668, // 3208: mtproto.WallPaperSettings.rotation:type_name -> google.protobuf.Int32Value
-	2667, // 3209: mtproto.WallPaperSettings.emoticon:type_name -> google.protobuf.StringValue
+	2667, // 3202: mtproto.WallPaperSettings.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3203: mtproto.WallPaperSettings.background_color:type_name -> google.protobuf.Int32Value
+	2670, // 3204: mtproto.WallPaperSettings.second_background_color:type_name -> google.protobuf.Int32Value
+	2670, // 3205: mtproto.WallPaperSettings.third_background_color:type_name -> google.protobuf.Int32Value
+	2670, // 3206: mtproto.WallPaperSettings.fourth_background_color:type_name -> google.protobuf.Int32Value
+	2670, // 3207: mtproto.WallPaperSettings.intensity:type_name -> google.protobuf.Int32Value
+	2670, // 3208: mtproto.WallPaperSettings.rotation:type_name -> google.protobuf.Int32Value
+	2669, // 3209: mtproto.WallPaperSettings.emoticon:type_name -> google.protobuf.StringValue
 	1815, // 3210: mtproto.TL_wallPaperSettings.data2:type_name -> mtproto.WallPaperSettings
-	2665, // 3211: mtproto.WalletOwnershipProof.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3211: mtproto.WalletOwnershipProof.constructor:type_name -> mtproto.TLConstructor
 	1817, // 3212: mtproto.TL_walletOwnershipProof.data2:type_name -> mtproto.WalletOwnershipProof
-	2665, // 3213: mtproto.WalletState.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3213: mtproto.WalletState.constructor:type_name -> mtproto.TLConstructor
 	1819, // 3214: mtproto.TL_walletStateEmpty.data2:type_name -> mtproto.WalletState
 	1819, // 3215: mtproto.TL_walletState.data2:type_name -> mtproto.WalletState
-	2665, // 3216: mtproto.WalletTransaction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3216: mtproto.WalletTransaction.constructor:type_name -> mtproto.TLConstructor
 	1824, // 3217: mtproto.WalletTransaction.peer:type_name -> mtproto.WalletTransactionPeer
-	2667, // 3218: mtproto.WalletTransaction.comment:type_name -> google.protobuf.StringValue
-	2667, // 3219: mtproto.WalletTransaction.tx_hash:type_name -> google.protobuf.StringValue
+	2669, // 3218: mtproto.WalletTransaction.comment:type_name -> google.protobuf.StringValue
+	2669, // 3219: mtproto.WalletTransaction.tx_hash:type_name -> google.protobuf.StringValue
 	2444, // 3220: mtproto.WalletTransaction.nft:type_name -> mtproto.wallet_NftItem
 	1822, // 3221: mtproto.TL_walletTransaction.data2:type_name -> mtproto.WalletTransaction
-	2665, // 3222: mtproto.WalletTransactionPeer.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3223: mtproto.WalletTransactionPeer.domain:type_name -> google.protobuf.StringValue
+	2667, // 3222: mtproto.WalletTransactionPeer.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3223: mtproto.WalletTransactionPeer.domain:type_name -> google.protobuf.StringValue
 	2508, // 3224: mtproto.WalletTransactionPeer.action:type_name -> mtproto.WalletOnchainGiftAction
 	2526, // 3225: mtproto.WalletTransactionPeer.action_WALLETSTAKINGACTION:type_name -> mtproto.WalletStakingAction
 	1824, // 3226: mtproto.TL_walletTransactionPeerUser.data2:type_name -> mtproto.WalletTransactionPeer
 	1824, // 3227: mtproto.TL_walletTransactionPeerAddress.data2:type_name -> mtproto.WalletTransactionPeer
 	1824, // 3228: mtproto.TL_walletTransactionPeerOnramp.data2:type_name -> mtproto.WalletTransactionPeer
 	1824, // 3229: mtproto.TL_walletTransactionPeerUnsupported.data2:type_name -> mtproto.WalletTransactionPeer
-	2665, // 3230: mtproto.WalletUserAddress.constructor:type_name -> mtproto.TLConstructor
-	2666, // 3231: mtproto.WalletUserAddress.user_id:type_name -> google.protobuf.Int64Value
+	2667, // 3230: mtproto.WalletUserAddress.constructor:type_name -> mtproto.TLConstructor
+	2668, // 3231: mtproto.WalletUserAddress.user_id:type_name -> google.protobuf.Int64Value
 	1829, // 3232: mtproto.TL_walletUserAddress.data2:type_name -> mtproto.WalletUserAddress
-	2665, // 3233: mtproto.WebAuthorization.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3233: mtproto.WebAuthorization.constructor:type_name -> mtproto.TLConstructor
 	1831, // 3234: mtproto.TL_webAuthorization.data2:type_name -> mtproto.WebAuthorization
-	2665, // 3235: mtproto.WebDocument.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3235: mtproto.WebDocument.constructor:type_name -> mtproto.TLConstructor
 	314,  // 3236: mtproto.WebDocument.attributes:type_name -> mtproto.DocumentAttribute
 	1833, // 3237: mtproto.TL_webDocument.data2:type_name -> mtproto.WebDocument
 	1833, // 3238: mtproto.TL_webDocumentNoProxy.data2:type_name -> mtproto.WebDocument
-	2665, // 3239: mtproto.WebDomainException.constructor:type_name -> mtproto.TLConstructor
-	2666, // 3240: mtproto.WebDomainException.favicon:type_name -> google.protobuf.Int64Value
+	2667, // 3239: mtproto.WebDomainException.constructor:type_name -> mtproto.TLConstructor
+	2668, // 3240: mtproto.WebDomainException.favicon:type_name -> google.protobuf.Int64Value
 	1836, // 3241: mtproto.TL_webDomainException.data2:type_name -> mtproto.WebDomainException
-	2665, // 3242: mtproto.WebPage.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3243: mtproto.WebPage.url_FLAGSTRING:type_name -> google.protobuf.StringValue
-	2667, // 3244: mtproto.WebPage.type:type_name -> google.protobuf.StringValue
-	2667, // 3245: mtproto.WebPage.site_name:type_name -> google.protobuf.StringValue
-	2667, // 3246: mtproto.WebPage.title:type_name -> google.protobuf.StringValue
-	2667, // 3247: mtproto.WebPage.description:type_name -> google.protobuf.StringValue
+	2667, // 3242: mtproto.WebPage.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3243: mtproto.WebPage.url_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2669, // 3244: mtproto.WebPage.type:type_name -> google.protobuf.StringValue
+	2669, // 3245: mtproto.WebPage.site_name:type_name -> google.protobuf.StringValue
+	2669, // 3246: mtproto.WebPage.title:type_name -> google.protobuf.StringValue
+	2669, // 3247: mtproto.WebPage.description:type_name -> google.protobuf.StringValue
 	1153, // 3248: mtproto.WebPage.photo:type_name -> mtproto.Photo
-	2667, // 3249: mtproto.WebPage.embed_url:type_name -> google.protobuf.StringValue
-	2667, // 3250: mtproto.WebPage.embed_type:type_name -> google.protobuf.StringValue
-	2668, // 3251: mtproto.WebPage.embed_width:type_name -> google.protobuf.Int32Value
-	2668, // 3252: mtproto.WebPage.embed_height:type_name -> google.protobuf.Int32Value
-	2668, // 3253: mtproto.WebPage.duration:type_name -> google.protobuf.Int32Value
-	2667, // 3254: mtproto.WebPage.author:type_name -> google.protobuf.StringValue
+	2669, // 3249: mtproto.WebPage.embed_url:type_name -> google.protobuf.StringValue
+	2669, // 3250: mtproto.WebPage.embed_type:type_name -> google.protobuf.StringValue
+	2670, // 3251: mtproto.WebPage.embed_width:type_name -> google.protobuf.Int32Value
+	2670, // 3252: mtproto.WebPage.embed_height:type_name -> google.protobuf.Int32Value
+	2670, // 3253: mtproto.WebPage.duration:type_name -> google.protobuf.Int32Value
+	2669, // 3254: mtproto.WebPage.author:type_name -> google.protobuf.StringValue
 	311,  // 3255: mtproto.WebPage.document:type_name -> mtproto.Document
 	1034, // 3256: mtproto.WebPage.cached_page:type_name -> mtproto.Page
 	1843, // 3257: mtproto.WebPage.attributes:type_name -> mtproto.WebPageAttribute
-	2668, // 3258: mtproto.WebPage.cached_page_views:type_name -> google.protobuf.Int32Value
+	2670, // 3258: mtproto.WebPage.cached_page_views:type_name -> google.protobuf.Int32Value
 	1838, // 3259: mtproto.TL_webPageEmpty.data2:type_name -> mtproto.WebPage
 	1838, // 3260: mtproto.TL_webPagePending.data2:type_name -> mtproto.WebPage
 	1838, // 3261: mtproto.TL_webPage.data2:type_name -> mtproto.WebPage
 	1838, // 3262: mtproto.TL_webPageNotModified.data2:type_name -> mtproto.WebPage
-	2665, // 3263: mtproto.WebPageAttribute.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3263: mtproto.WebPageAttribute.constructor:type_name -> mtproto.TLConstructor
 	311,  // 3264: mtproto.WebPageAttribute.documents:type_name -> mtproto.Document
 	1557, // 3265: mtproto.WebPageAttribute.settings:type_name -> mtproto.ThemeSettings
 	1111, // 3266: mtproto.WebPageAttribute.peer:type_name -> mtproto.Peer
@@ -201148,28 +201307,28 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1843, // 3275: mtproto.TL_webPageAttributeStarGiftCollection.data2:type_name -> mtproto.WebPageAttribute
 	1843, // 3276: mtproto.TL_webPageAttributeStarGiftAuction.data2:type_name -> mtproto.WebPageAttribute
 	1843, // 3277: mtproto.TL_webPageAttributeAiComposeTone.data2:type_name -> mtproto.WebPageAttribute
-	2665, // 3278: mtproto.WebViewMessageSent.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3278: mtproto.WebViewMessageSent.constructor:type_name -> mtproto.TLConstructor
 	472,  // 3279: mtproto.WebViewMessageSent.msg_id:type_name -> mtproto.InputBotInlineMessageID
 	1851, // 3280: mtproto.TL_webViewMessageSent.data2:type_name -> mtproto.WebViewMessageSent
-	2665, // 3281: mtproto.WebViewResult.constructor:type_name -> mtproto.TLConstructor
-	2666, // 3282: mtproto.WebViewResult.query_id_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2667, // 3281: mtproto.WebViewResult.constructor:type_name -> mtproto.TLConstructor
+	2668, // 3282: mtproto.WebViewResult.query_id_FLAGINT64:type_name -> google.protobuf.Int64Value
 	1853, // 3283: mtproto.TL_webViewResultUrl.data2:type_name -> mtproto.WebViewResult
-	2665, // 3284: mtproto.account_AuthorizationForm.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3284: mtproto.account_AuthorizationForm.constructor:type_name -> mtproto.TLConstructor
 	1359, // 3285: mtproto.account_AuthorizationForm.required_types:type_name -> mtproto.SecureRequiredType
 	1364, // 3286: mtproto.account_AuthorizationForm.values:type_name -> mtproto.SecureValue
 	1366, // 3287: mtproto.account_AuthorizationForm.errors:type_name -> mtproto.SecureValueError
 	1783, // 3288: mtproto.account_AuthorizationForm.users:type_name -> mtproto.User
-	2667, // 3289: mtproto.account_AuthorizationForm.privacy_policy_url:type_name -> google.protobuf.StringValue
+	2669, // 3289: mtproto.account_AuthorizationForm.privacy_policy_url:type_name -> google.protobuf.StringValue
 	1855, // 3290: mtproto.TL_account_authorizationForm.data2:type_name -> mtproto.account_AuthorizationForm
-	2665, // 3291: mtproto.account_Authorizations.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3291: mtproto.account_Authorizations.constructor:type_name -> mtproto.TLConstructor
 	30,   // 3292: mtproto.account_Authorizations.authorizations:type_name -> mtproto.Authorization
 	1857, // 3293: mtproto.TL_account_authorizations.data2:type_name -> mtproto.account_Authorizations
-	2665, // 3294: mtproto.account_AutoDownloadSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3294: mtproto.account_AutoDownloadSettings.constructor:type_name -> mtproto.TLConstructor
 	32,   // 3295: mtproto.account_AutoDownloadSettings.low:type_name -> mtproto.AutoDownloadSettings
 	32,   // 3296: mtproto.account_AutoDownloadSettings.medium:type_name -> mtproto.AutoDownloadSettings
 	32,   // 3297: mtproto.account_AutoDownloadSettings.high:type_name -> mtproto.AutoDownloadSettings
 	1859, // 3298: mtproto.TL_account_autoDownloadSettings.data2:type_name -> mtproto.account_AutoDownloadSettings
-	2665, // 3299: mtproto.account_AutoSaveSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3299: mtproto.account_AutoSaveSettings.constructor:type_name -> mtproto.TLConstructor
 	36,   // 3300: mtproto.account_AutoSaveSettings.users_settings:type_name -> mtproto.AutoSaveSettings
 	36,   // 3301: mtproto.account_AutoSaveSettings.chats_settings:type_name -> mtproto.AutoSaveSettings
 	36,   // 3302: mtproto.account_AutoSaveSettings.broadcasts_settings:type_name -> mtproto.AutoSaveSettings
@@ -201177,160 +201336,160 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	224,  // 3304: mtproto.account_AutoSaveSettings.chats:type_name -> mtproto.Chat
 	1783, // 3305: mtproto.account_AutoSaveSettings.users:type_name -> mtproto.User
 	1861, // 3306: mtproto.TL_account_autoSaveSettings.data2:type_name -> mtproto.account_AutoSaveSettings
-	2665, // 3307: mtproto.account_BusinessChatLinks.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3307: mtproto.account_BusinessChatLinks.constructor:type_name -> mtproto.TLConstructor
 	117,  // 3308: mtproto.account_BusinessChatLinks.links:type_name -> mtproto.BusinessChatLink
 	224,  // 3309: mtproto.account_BusinessChatLinks.chats:type_name -> mtproto.Chat
 	1783, // 3310: mtproto.account_BusinessChatLinks.users:type_name -> mtproto.User
 	1863, // 3311: mtproto.TL_account_businessChatLinks.data2:type_name -> mtproto.account_BusinessChatLinks
-	2665, // 3312: mtproto.account_ChatThemes.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3312: mtproto.account_ChatThemes.constructor:type_name -> mtproto.TLConstructor
 	264,  // 3313: mtproto.account_ChatThemes.themes:type_name -> mtproto.ChatTheme
 	224,  // 3314: mtproto.account_ChatThemes.chats:type_name -> mtproto.Chat
 	1783, // 3315: mtproto.account_ChatThemes.users:type_name -> mtproto.User
-	2667, // 3316: mtproto.account_ChatThemes.next_offset_FLAGSTRING:type_name -> google.protobuf.StringValue
-	2668, // 3317: mtproto.account_ChatThemes.next_offset_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2669, // 3316: mtproto.account_ChatThemes.next_offset_FLAGSTRING:type_name -> google.protobuf.StringValue
+	2670, // 3317: mtproto.account_ChatThemes.next_offset_FLAGINT32:type_name -> google.protobuf.Int32Value
 	1865, // 3318: mtproto.TL_account_chatThemesNotModified.data2:type_name -> mtproto.account_ChatThemes
 	1865, // 3319: mtproto.TL_account_chatThemes.data2:type_name -> mtproto.account_ChatThemes
-	2665, // 3320: mtproto.account_ConnectedBots.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3320: mtproto.account_ConnectedBots.constructor:type_name -> mtproto.TLConstructor
 	275,  // 3321: mtproto.account_ConnectedBots.connected_bots:type_name -> mtproto.ConnectedBot
 	1783, // 3322: mtproto.account_ConnectedBots.users:type_name -> mtproto.User
 	1868, // 3323: mtproto.TL_account_connectedBots.data2:type_name -> mtproto.account_ConnectedBots
-	2665, // 3324: mtproto.account_ContentSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3324: mtproto.account_ContentSettings.constructor:type_name -> mtproto.TLConstructor
 	1870, // 3325: mtproto.TL_account_contentSettings.data2:type_name -> mtproto.account_ContentSettings
-	2665, // 3326: mtproto.account_EmailVerified.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3326: mtproto.account_EmailVerified.constructor:type_name -> mtproto.TLConstructor
 	1950, // 3327: mtproto.account_EmailVerified.sent_code:type_name -> mtproto.auth_SentCode
 	1872, // 3328: mtproto.TL_account_emailVerified.data2:type_name -> mtproto.account_EmailVerified
 	1872, // 3329: mtproto.TL_account_emailVerifiedLogin.data2:type_name -> mtproto.account_EmailVerified
-	2665, // 3330: mtproto.account_EmojiStatuses.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3330: mtproto.account_EmojiStatuses.constructor:type_name -> mtproto.TLConstructor
 	348,  // 3331: mtproto.account_EmojiStatuses.statuses:type_name -> mtproto.EmojiStatus
 	1875, // 3332: mtproto.TL_account_emojiStatusesNotModified.data2:type_name -> mtproto.account_EmojiStatuses
 	1875, // 3333: mtproto.TL_account_emojiStatuses.data2:type_name -> mtproto.account_EmojiStatuses
-	2665, // 3334: mtproto.account_PaidMessagesRevenue.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3334: mtproto.account_PaidMessagesRevenue.constructor:type_name -> mtproto.TLConstructor
 	1878, // 3335: mtproto.TL_account_paidMessagesRevenue.data2:type_name -> mtproto.account_PaidMessagesRevenue
-	2665, // 3336: mtproto.account_PasskeyRegistrationOptions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3336: mtproto.account_PasskeyRegistrationOptions.constructor:type_name -> mtproto.TLConstructor
 	289,  // 3337: mtproto.account_PasskeyRegistrationOptions.options:type_name -> mtproto.DataJSON
 	1880, // 3338: mtproto.TL_account_passkeyRegistrationOptions.data2:type_name -> mtproto.account_PasskeyRegistrationOptions
-	2665, // 3339: mtproto.account_Passkeys.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3339: mtproto.account_Passkeys.constructor:type_name -> mtproto.TLConstructor
 	1098, // 3340: mtproto.account_Passkeys.passkeys:type_name -> mtproto.Passkey
 	1882, // 3341: mtproto.TL_account_passkeys.data2:type_name -> mtproto.account_Passkeys
-	2665, // 3342: mtproto.account_Password.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3342: mtproto.account_Password.constructor:type_name -> mtproto.TLConstructor
 	1100, // 3343: mtproto.account_Password.current_algo:type_name -> mtproto.PasswordKdfAlgo
-	2666, // 3344: mtproto.account_Password.srp_id:type_name -> google.protobuf.Int64Value
-	2667, // 3345: mtproto.account_Password.hint:type_name -> google.protobuf.StringValue
-	2667, // 3346: mtproto.account_Password.email_unconfirmed_pattern:type_name -> google.protobuf.StringValue
+	2668, // 3344: mtproto.account_Password.srp_id:type_name -> google.protobuf.Int64Value
+	2669, // 3345: mtproto.account_Password.hint:type_name -> google.protobuf.StringValue
+	2669, // 3346: mtproto.account_Password.email_unconfirmed_pattern:type_name -> google.protobuf.StringValue
 	1100, // 3347: mtproto.account_Password.new_algo:type_name -> mtproto.PasswordKdfAlgo
 	1352, // 3348: mtproto.account_Password.new_secure_algo:type_name -> mtproto.SecurePasswordKdfAlgo
-	2668, // 3349: mtproto.account_Password.pending_reset_date:type_name -> google.protobuf.Int32Value
-	2667, // 3350: mtproto.account_Password.login_email_pattern:type_name -> google.protobuf.StringValue
+	2670, // 3349: mtproto.account_Password.pending_reset_date:type_name -> google.protobuf.Int32Value
+	2669, // 3350: mtproto.account_Password.login_email_pattern:type_name -> google.protobuf.StringValue
 	1884, // 3351: mtproto.TL_account_password.data2:type_name -> mtproto.account_Password
-	2665, // 3352: mtproto.account_PasswordInputSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3352: mtproto.account_PasswordInputSettings.constructor:type_name -> mtproto.TLConstructor
 	1100, // 3353: mtproto.account_PasswordInputSettings.new_algo:type_name -> mtproto.PasswordKdfAlgo
-	2667, // 3354: mtproto.account_PasswordInputSettings.hint:type_name -> google.protobuf.StringValue
-	2667, // 3355: mtproto.account_PasswordInputSettings.email:type_name -> google.protobuf.StringValue
+	2669, // 3354: mtproto.account_PasswordInputSettings.hint:type_name -> google.protobuf.StringValue
+	2669, // 3355: mtproto.account_PasswordInputSettings.email:type_name -> google.protobuf.StringValue
 	1362, // 3356: mtproto.account_PasswordInputSettings.new_secure_settings:type_name -> mtproto.SecureSecretSettings
 	1886, // 3357: mtproto.TL_account_passwordInputSettings.data2:type_name -> mtproto.account_PasswordInputSettings
-	2665, // 3358: mtproto.account_PasswordSettings.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3359: mtproto.account_PasswordSettings.email:type_name -> google.protobuf.StringValue
+	2667, // 3358: mtproto.account_PasswordSettings.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3359: mtproto.account_PasswordSettings.email:type_name -> google.protobuf.StringValue
 	1362, // 3360: mtproto.account_PasswordSettings.secure_settings:type_name -> mtproto.SecureSecretSettings
 	1888, // 3361: mtproto.TL_account_passwordSettings.data2:type_name -> mtproto.account_PasswordSettings
-	2665, // 3362: mtproto.account_PrivacyRules.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3362: mtproto.account_PrivacyRules.constructor:type_name -> mtproto.TLConstructor
 	1207, // 3363: mtproto.account_PrivacyRules.rules:type_name -> mtproto.PrivacyRule
 	224,  // 3364: mtproto.account_PrivacyRules.chats:type_name -> mtproto.Chat
 	1783, // 3365: mtproto.account_PrivacyRules.users:type_name -> mtproto.User
 	1890, // 3366: mtproto.TL_account_privacyRules.data2:type_name -> mtproto.account_PrivacyRules
-	2665, // 3367: mtproto.account_ResetPasswordResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3367: mtproto.account_ResetPasswordResult.constructor:type_name -> mtproto.TLConstructor
 	1892, // 3368: mtproto.TL_account_resetPasswordFailedWait.data2:type_name -> mtproto.account_ResetPasswordResult
 	1892, // 3369: mtproto.TL_account_resetPasswordRequestedWait.data2:type_name -> mtproto.account_ResetPasswordResult
 	1892, // 3370: mtproto.TL_account_resetPasswordOk.data2:type_name -> mtproto.account_ResetPasswordResult
-	2665, // 3371: mtproto.account_ResolvedBusinessChatLinks.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3371: mtproto.account_ResolvedBusinessChatLinks.constructor:type_name -> mtproto.TLConstructor
 	1111, // 3372: mtproto.account_ResolvedBusinessChatLinks.peer:type_name -> mtproto.Peer
 	899,  // 3373: mtproto.account_ResolvedBusinessChatLinks.entities:type_name -> mtproto.MessageEntity
 	224,  // 3374: mtproto.account_ResolvedBusinessChatLinks.chats:type_name -> mtproto.Chat
 	1783, // 3375: mtproto.account_ResolvedBusinessChatLinks.users:type_name -> mtproto.User
 	1896, // 3376: mtproto.TL_account_resolvedBusinessChatLinks.data2:type_name -> mtproto.account_ResolvedBusinessChatLinks
-	2665, // 3377: mtproto.account_SavedMusicIds.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3377: mtproto.account_SavedMusicIds.constructor:type_name -> mtproto.TLConstructor
 	1898, // 3378: mtproto.TL_account_savedMusicIdsNotModified.data2:type_name -> mtproto.account_SavedMusicIds
 	1898, // 3379: mtproto.TL_account_savedMusicIds.data2:type_name -> mtproto.account_SavedMusicIds
-	2665, // 3380: mtproto.account_SavedRingtone.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3380: mtproto.account_SavedRingtone.constructor:type_name -> mtproto.TLConstructor
 	311,  // 3381: mtproto.account_SavedRingtone.document:type_name -> mtproto.Document
 	1901, // 3382: mtproto.TL_account_savedRingtone.data2:type_name -> mtproto.account_SavedRingtone
 	1901, // 3383: mtproto.TL_account_savedRingtoneConverted.data2:type_name -> mtproto.account_SavedRingtone
-	2665, // 3384: mtproto.account_SavedRingtones.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3384: mtproto.account_SavedRingtones.constructor:type_name -> mtproto.TLConstructor
 	311,  // 3385: mtproto.account_SavedRingtones.ringtones:type_name -> mtproto.Document
 	1904, // 3386: mtproto.TL_account_savedRingtonesNotModified.data2:type_name -> mtproto.account_SavedRingtones
 	1904, // 3387: mtproto.TL_account_savedRingtones.data2:type_name -> mtproto.account_SavedRingtones
-	2665, // 3388: mtproto.account_SentEmailCode.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3388: mtproto.account_SentEmailCode.constructor:type_name -> mtproto.TLConstructor
 	1907, // 3389: mtproto.TL_account_sentEmailCode.data2:type_name -> mtproto.account_SentEmailCode
-	2665, // 3390: mtproto.account_Takeout.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3390: mtproto.account_Takeout.constructor:type_name -> mtproto.TLConstructor
 	1909, // 3391: mtproto.TL_account_takeout.data2:type_name -> mtproto.account_Takeout
-	2665, // 3392: mtproto.account_Themes.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3392: mtproto.account_Themes.constructor:type_name -> mtproto.TLConstructor
 	1555, // 3393: mtproto.account_Themes.themes:type_name -> mtproto.Theme
 	1911, // 3394: mtproto.TL_account_themesNotModified.data2:type_name -> mtproto.account_Themes
 	1911, // 3395: mtproto.TL_account_themes.data2:type_name -> mtproto.account_Themes
-	2665, // 3396: mtproto.account_TmpPassword.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3396: mtproto.account_TmpPassword.constructor:type_name -> mtproto.TLConstructor
 	1914, // 3397: mtproto.TL_account_tmpPassword.data2:type_name -> mtproto.account_TmpPassword
-	2665, // 3398: mtproto.account_WallPapers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3398: mtproto.account_WallPapers.constructor:type_name -> mtproto.TLConstructor
 	1812, // 3399: mtproto.account_WallPapers.wallpapers:type_name -> mtproto.WallPaper
 	1916, // 3400: mtproto.TL_account_wallPapersNotModified.data2:type_name -> mtproto.account_WallPapers
 	1916, // 3401: mtproto.TL_account_wallPapers.data2:type_name -> mtproto.account_WallPapers
-	2665, // 3402: mtproto.account_WebAuthorizations.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3402: mtproto.account_WebAuthorizations.constructor:type_name -> mtproto.TLConstructor
 	1831, // 3403: mtproto.account_WebAuthorizations.authorizations:type_name -> mtproto.WebAuthorization
 	1783, // 3404: mtproto.account_WebAuthorizations.users:type_name -> mtproto.User
 	1919, // 3405: mtproto.TL_account_webAuthorizations.data2:type_name -> mtproto.account_WebAuthorizations
-	2665, // 3406: mtproto.account_WebBrowserSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3406: mtproto.account_WebBrowserSettings.constructor:type_name -> mtproto.TLConstructor
 	1836, // 3407: mtproto.account_WebBrowserSettings.external_exceptions:type_name -> mtproto.WebDomainException
 	1836, // 3408: mtproto.account_WebBrowserSettings.inapp_exceptions:type_name -> mtproto.WebDomainException
 	1921, // 3409: mtproto.TL_account_webBrowserSettingsNotModified.data2:type_name -> mtproto.account_WebBrowserSettings
 	1921, // 3410: mtproto.TL_account_webBrowserSettings.data2:type_name -> mtproto.account_WebBrowserSettings
-	2665, // 3411: mtproto.aicompose_Tones.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3411: mtproto.aicompose_Tones.constructor:type_name -> mtproto.TLConstructor
 	2,    // 3412: mtproto.aicompose_Tones.tones:type_name -> mtproto.AiComposeTone
 	1783, // 3413: mtproto.aicompose_Tones.users:type_name -> mtproto.User
 	1924, // 3414: mtproto.TL_aicompose_tonesNotModified.data2:type_name -> mtproto.aicompose_Tones
 	1924, // 3415: mtproto.TL_aicompose_tones.data2:type_name -> mtproto.aicompose_Tones
-	2665, // 3416: mtproto.auth_Authorization.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3417: mtproto.auth_Authorization.otherwise_relogin_days:type_name -> google.protobuf.Int32Value
-	2668, // 3418: mtproto.auth_Authorization.tmp_sessions:type_name -> google.protobuf.Int32Value
+	2667, // 3416: mtproto.auth_Authorization.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3417: mtproto.auth_Authorization.otherwise_relogin_days:type_name -> google.protobuf.Int32Value
+	2670, // 3418: mtproto.auth_Authorization.tmp_sessions:type_name -> google.protobuf.Int32Value
 	1783, // 3419: mtproto.auth_Authorization.user:type_name -> mtproto.User
 	2070, // 3420: mtproto.auth_Authorization.terms_of_service:type_name -> mtproto.help_TermsOfService
 	1927, // 3421: mtproto.TL_auth_authorization.data2:type_name -> mtproto.auth_Authorization
 	1927, // 3422: mtproto.TL_auth_authorizationSignUpRequired.data2:type_name -> mtproto.auth_Authorization
-	2665, // 3423: mtproto.auth_CodeType.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3423: mtproto.auth_CodeType.constructor:type_name -> mtproto.TLConstructor
 	1930, // 3424: mtproto.TL_auth_codeTypeSms.data2:type_name -> mtproto.auth_CodeType
 	1930, // 3425: mtproto.TL_auth_codeTypeCall.data2:type_name -> mtproto.auth_CodeType
 	1930, // 3426: mtproto.TL_auth_codeTypeFlashCall.data2:type_name -> mtproto.auth_CodeType
 	1930, // 3427: mtproto.TL_auth_codeTypeMissedCall.data2:type_name -> mtproto.auth_CodeType
 	1930, // 3428: mtproto.TL_auth_codeTypeFragmentSms.data2:type_name -> mtproto.auth_CodeType
-	2665, // 3429: mtproto.auth_ExportedAuthorization.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3429: mtproto.auth_ExportedAuthorization.constructor:type_name -> mtproto.TLConstructor
 	1936, // 3430: mtproto.TL_auth_exportedAuthorization.data2:type_name -> mtproto.auth_ExportedAuthorization
-	2665, // 3431: mtproto.auth_FirebasePnvIntent.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3431: mtproto.auth_FirebasePnvIntent.constructor:type_name -> mtproto.TLConstructor
 	1938, // 3432: mtproto.TL_auth_firebasePnvIntent.data2:type_name -> mtproto.auth_FirebasePnvIntent
-	2665, // 3433: mtproto.auth_LoggedOut.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3433: mtproto.auth_LoggedOut.constructor:type_name -> mtproto.TLConstructor
 	1940, // 3434: mtproto.TL_auth_loggedOut.data2:type_name -> mtproto.auth_LoggedOut
-	2665, // 3435: mtproto.auth_LoginToken.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3435: mtproto.auth_LoginToken.constructor:type_name -> mtproto.TLConstructor
 	1927, // 3436: mtproto.auth_LoginToken.authorization:type_name -> mtproto.auth_Authorization
 	1942, // 3437: mtproto.TL_auth_loginToken.data2:type_name -> mtproto.auth_LoginToken
 	1942, // 3438: mtproto.TL_auth_loginTokenMigrateTo.data2:type_name -> mtproto.auth_LoginToken
 	1942, // 3439: mtproto.TL_auth_loginTokenSuccess.data2:type_name -> mtproto.auth_LoginToken
-	2665, // 3440: mtproto.auth_PasskeyLoginOptions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3440: mtproto.auth_PasskeyLoginOptions.constructor:type_name -> mtproto.TLConstructor
 	289,  // 3441: mtproto.auth_PasskeyLoginOptions.options:type_name -> mtproto.DataJSON
 	1946, // 3442: mtproto.TL_auth_passkeyLoginOptions.data2:type_name -> mtproto.auth_PasskeyLoginOptions
-	2665, // 3443: mtproto.auth_PasswordRecovery.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3443: mtproto.auth_PasswordRecovery.constructor:type_name -> mtproto.TLConstructor
 	1948, // 3444: mtproto.TL_auth_passwordRecovery.data2:type_name -> mtproto.auth_PasswordRecovery
-	2665, // 3445: mtproto.auth_SentCode.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3445: mtproto.auth_SentCode.constructor:type_name -> mtproto.TLConstructor
 	1954, // 3446: mtproto.auth_SentCode.type:type_name -> mtproto.auth_SentCodeType
 	1930, // 3447: mtproto.auth_SentCode.next_type:type_name -> mtproto.auth_CodeType
-	2668, // 3448: mtproto.auth_SentCode.timeout:type_name -> google.protobuf.Int32Value
+	2670, // 3448: mtproto.auth_SentCode.timeout:type_name -> google.protobuf.Int32Value
 	1927, // 3449: mtproto.auth_SentCode.authorization:type_name -> mtproto.auth_Authorization
 	1950, // 3450: mtproto.TL_auth_sentCode.data2:type_name -> mtproto.auth_SentCode
 	1950, // 3451: mtproto.TL_auth_sentCodeSuccess.data2:type_name -> mtproto.auth_SentCode
 	1950, // 3452: mtproto.TL_auth_sentCodePaymentRequired.data2:type_name -> mtproto.auth_SentCode
-	2665, // 3453: mtproto.auth_SentCodeType.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3454: mtproto.auth_SentCodeType.reset_available_period:type_name -> google.protobuf.Int32Value
-	2668, // 3455: mtproto.auth_SentCodeType.reset_pending_date:type_name -> google.protobuf.Int32Value
-	2666, // 3456: mtproto.auth_SentCodeType.play_integrity_project_id:type_name -> google.protobuf.Int64Value
-	2667, // 3457: mtproto.auth_SentCodeType.receipt:type_name -> google.protobuf.StringValue
-	2668, // 3458: mtproto.auth_SentCodeType.push_timeout:type_name -> google.protobuf.Int32Value
-	2667, // 3459: mtproto.auth_SentCodeType.beginning:type_name -> google.protobuf.StringValue
-	2668, // 3460: mtproto.auth_SentCodeType.next_phone_login_date:type_name -> google.protobuf.Int32Value
+	2667, // 3453: mtproto.auth_SentCodeType.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3454: mtproto.auth_SentCodeType.reset_available_period:type_name -> google.protobuf.Int32Value
+	2670, // 3455: mtproto.auth_SentCodeType.reset_pending_date:type_name -> google.protobuf.Int32Value
+	2668, // 3456: mtproto.auth_SentCodeType.play_integrity_project_id:type_name -> google.protobuf.Int64Value
+	2669, // 3457: mtproto.auth_SentCodeType.receipt:type_name -> google.protobuf.StringValue
+	2670, // 3458: mtproto.auth_SentCodeType.push_timeout:type_name -> google.protobuf.Int32Value
+	2669, // 3459: mtproto.auth_SentCodeType.beginning:type_name -> google.protobuf.StringValue
+	2670, // 3460: mtproto.auth_SentCodeType.next_phone_login_date:type_name -> google.protobuf.Int32Value
 	1954, // 3461: mtproto.TL_auth_sentCodeTypeApp.data2:type_name -> mtproto.auth_SentCodeType
 	1954, // 3462: mtproto.TL_auth_sentCodeTypeSms.data2:type_name -> mtproto.auth_SentCodeType
 	1954, // 3463: mtproto.TL_auth_sentCodeTypeCall.data2:type_name -> mtproto.auth_SentCodeType
@@ -201342,296 +201501,296 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1954, // 3469: mtproto.TL_auth_sentCodeTypeFirebaseSms.data2:type_name -> mtproto.auth_SentCodeType
 	1954, // 3470: mtproto.TL_auth_sentCodeTypeSmsWord.data2:type_name -> mtproto.auth_SentCodeType
 	1954, // 3471: mtproto.TL_auth_sentCodeTypeSmsPhrase.data2:type_name -> mtproto.auth_SentCodeType
-	2665, // 3472: mtproto.bots_AccessSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3472: mtproto.bots_AccessSettings.constructor:type_name -> mtproto.TLConstructor
 	1783, // 3473: mtproto.bots_AccessSettings.add_users:type_name -> mtproto.User
 	1966, // 3474: mtproto.TL_bots_accessSettings.data2:type_name -> mtproto.bots_AccessSettings
-	2665, // 3475: mtproto.bots_BotInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3475: mtproto.bots_BotInfo.constructor:type_name -> mtproto.TLConstructor
 	1968, // 3476: mtproto.TL_bots_botInfo.data2:type_name -> mtproto.bots_BotInfo
-	2665, // 3477: mtproto.bots_ExportedBotToken.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3477: mtproto.bots_ExportedBotToken.constructor:type_name -> mtproto.TLConstructor
 	1970, // 3478: mtproto.TL_bots_exportedBotToken.data2:type_name -> mtproto.bots_ExportedBotToken
-	2665, // 3479: mtproto.bots_PopularAppBots.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3480: mtproto.bots_PopularAppBots.next_offset:type_name -> google.protobuf.StringValue
+	2667, // 3479: mtproto.bots_PopularAppBots.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3480: mtproto.bots_PopularAppBots.next_offset:type_name -> google.protobuf.StringValue
 	1783, // 3481: mtproto.bots_PopularAppBots.users:type_name -> mtproto.User
 	1972, // 3482: mtproto.TL_bots_popularAppBots.data2:type_name -> mtproto.bots_PopularAppBots
-	2665, // 3483: mtproto.bots_PreviewInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3483: mtproto.bots_PreviewInfo.constructor:type_name -> mtproto.TLConstructor
 	95,   // 3484: mtproto.bots_PreviewInfo.media:type_name -> mtproto.BotPreviewMedia
 	1974, // 3485: mtproto.TL_bots_previewInfo.data2:type_name -> mtproto.bots_PreviewInfo
-	2665, // 3486: mtproto.bots_RequestedButton.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3486: mtproto.bots_RequestedButton.constructor:type_name -> mtproto.TLConstructor
 	1976, // 3487: mtproto.TL_bots_requestedButton.data2:type_name -> mtproto.bots_RequestedButton
-	2665, // 3488: mtproto.channels_AdminLogResults.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3488: mtproto.channels_AdminLogResults.constructor:type_name -> mtproto.TLConstructor
 	143,  // 3489: mtproto.channels_AdminLogResults.events:type_name -> mtproto.ChannelAdminLogEvent
 	224,  // 3490: mtproto.channels_AdminLogResults.chats:type_name -> mtproto.Chat
 	1783, // 3491: mtproto.channels_AdminLogResults.users:type_name -> mtproto.User
 	1978, // 3492: mtproto.TL_channels_adminLogResults.data2:type_name -> mtproto.channels_AdminLogResults
-	2665, // 3493: mtproto.channels_ChannelParticipant.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3493: mtproto.channels_ChannelParticipant.constructor:type_name -> mtproto.TLConstructor
 	208,  // 3494: mtproto.channels_ChannelParticipant.participant:type_name -> mtproto.ChannelParticipant
 	224,  // 3495: mtproto.channels_ChannelParticipant.chats:type_name -> mtproto.Chat
 	1783, // 3496: mtproto.channels_ChannelParticipant.users:type_name -> mtproto.User
 	1980, // 3497: mtproto.TL_channels_channelParticipant.data2:type_name -> mtproto.channels_ChannelParticipant
-	2665, // 3498: mtproto.channels_ChannelParticipants.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3498: mtproto.channels_ChannelParticipants.constructor:type_name -> mtproto.TLConstructor
 	208,  // 3499: mtproto.channels_ChannelParticipants.participants:type_name -> mtproto.ChannelParticipant
 	224,  // 3500: mtproto.channels_ChannelParticipants.chats:type_name -> mtproto.Chat
 	1783, // 3501: mtproto.channels_ChannelParticipants.users:type_name -> mtproto.User
 	1982, // 3502: mtproto.TL_channels_channelParticipants.data2:type_name -> mtproto.channels_ChannelParticipants
 	1982, // 3503: mtproto.TL_channels_channelParticipantsNotModified.data2:type_name -> mtproto.channels_ChannelParticipants
-	2665, // 3504: mtproto.channels_SendAsPeers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3504: mtproto.channels_SendAsPeers.constructor:type_name -> mtproto.TLConstructor
 	1392, // 3505: mtproto.channels_SendAsPeers.peers_VECTORSENDASPEER:type_name -> mtproto.SendAsPeer
 	224,  // 3506: mtproto.channels_SendAsPeers.chats:type_name -> mtproto.Chat
 	1783, // 3507: mtproto.channels_SendAsPeers.users:type_name -> mtproto.User
 	1111, // 3508: mtproto.channels_SendAsPeers.peers_VECTORPEER:type_name -> mtproto.Peer
 	1985, // 3509: mtproto.TL_channels_sendAsPeers.data2:type_name -> mtproto.channels_SendAsPeers
-	2665, // 3510: mtproto.channels_SponsoredMessageReportResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3510: mtproto.channels_SponsoredMessageReportResult.constructor:type_name -> mtproto.TLConstructor
 	1425, // 3511: mtproto.channels_SponsoredMessageReportResult.options:type_name -> mtproto.SponsoredMessageReportOption
 	1987, // 3512: mtproto.TL_channels_sponsoredMessageReportResultChooseOption.data2:type_name -> mtproto.channels_SponsoredMessageReportResult
 	1987, // 3513: mtproto.TL_channels_sponsoredMessageReportResultAdsHidden.data2:type_name -> mtproto.channels_SponsoredMessageReportResult
 	1987, // 3514: mtproto.TL_channels_sponsoredMessageReportResultReported.data2:type_name -> mtproto.channels_SponsoredMessageReportResult
-	2665, // 3515: mtproto.chatlists_ChatlistInvite.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3515: mtproto.chatlists_ChatlistInvite.constructor:type_name -> mtproto.TLConstructor
 	1111, // 3516: mtproto.chatlists_ChatlistInvite.missing_peers:type_name -> mtproto.Peer
 	1111, // 3517: mtproto.chatlists_ChatlistInvite.already_peers:type_name -> mtproto.Peer
 	224,  // 3518: mtproto.chatlists_ChatlistInvite.chats:type_name -> mtproto.Chat
 	1783, // 3519: mtproto.chatlists_ChatlistInvite.users:type_name -> mtproto.User
 	1553, // 3520: mtproto.chatlists_ChatlistInvite.title_TEXTWITHENTITIES:type_name -> mtproto.TextWithEntities
-	2667, // 3521: mtproto.chatlists_ChatlistInvite.emoticon:type_name -> google.protobuf.StringValue
+	2669, // 3521: mtproto.chatlists_ChatlistInvite.emoticon:type_name -> google.protobuf.StringValue
 	1111, // 3522: mtproto.chatlists_ChatlistInvite.peers:type_name -> mtproto.Peer
 	1991, // 3523: mtproto.TL_chatlists_chatlistInviteAlready.data2:type_name -> mtproto.chatlists_ChatlistInvite
 	1991, // 3524: mtproto.TL_chatlists_chatlistInvite.data2:type_name -> mtproto.chatlists_ChatlistInvite
-	2665, // 3525: mtproto.chatlists_ChatlistUpdates.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3525: mtproto.chatlists_ChatlistUpdates.constructor:type_name -> mtproto.TLConstructor
 	1111, // 3526: mtproto.chatlists_ChatlistUpdates.missing_peers:type_name -> mtproto.Peer
 	224,  // 3527: mtproto.chatlists_ChatlistUpdates.chats:type_name -> mtproto.Chat
 	1783, // 3528: mtproto.chatlists_ChatlistUpdates.users:type_name -> mtproto.User
 	1994, // 3529: mtproto.TL_chatlists_chatlistUpdates.data2:type_name -> mtproto.chatlists_ChatlistUpdates
-	2665, // 3530: mtproto.chatlists_ExportedChatlistInvite.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3530: mtproto.chatlists_ExportedChatlistInvite.constructor:type_name -> mtproto.TLConstructor
 	299,  // 3531: mtproto.chatlists_ExportedChatlistInvite.filter:type_name -> mtproto.DialogFilter
 	373,  // 3532: mtproto.chatlists_ExportedChatlistInvite.invite:type_name -> mtproto.ExportedChatlistInvite
 	1996, // 3533: mtproto.TL_chatlists_exportedChatlistInvite.data2:type_name -> mtproto.chatlists_ExportedChatlistInvite
-	2665, // 3534: mtproto.chatlists_ExportedInvites.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3534: mtproto.chatlists_ExportedInvites.constructor:type_name -> mtproto.TLConstructor
 	373,  // 3535: mtproto.chatlists_ExportedInvites.invites:type_name -> mtproto.ExportedChatlistInvite
 	224,  // 3536: mtproto.chatlists_ExportedInvites.chats:type_name -> mtproto.Chat
 	1783, // 3537: mtproto.chatlists_ExportedInvites.users:type_name -> mtproto.User
 	1998, // 3538: mtproto.TL_chatlists_exportedInvites.data2:type_name -> mtproto.chatlists_ExportedInvites
-	2665, // 3539: mtproto.communities_ParticipantJoinedChats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3539: mtproto.communities_ParticipantJoinedChats.constructor:type_name -> mtproto.TLConstructor
 	224,  // 3540: mtproto.communities_ParticipantJoinedChats.chats:type_name -> mtproto.Chat
 	1783, // 3541: mtproto.communities_ParticipantJoinedChats.users:type_name -> mtproto.User
 	2000, // 3542: mtproto.TL_communities_participantJoinedChats.data2:type_name -> mtproto.communities_ParticipantJoinedChats
-	2665, // 3543: mtproto.communities_PeerLinkRequests.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3543: mtproto.communities_PeerLinkRequests.constructor:type_name -> mtproto.TLConstructor
 	271,  // 3544: mtproto.communities_PeerLinkRequests.requests:type_name -> mtproto.CommunityPeerRequest
-	2667, // 3545: mtproto.communities_PeerLinkRequests.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 3545: mtproto.communities_PeerLinkRequests.next_offset:type_name -> google.protobuf.StringValue
 	224,  // 3546: mtproto.communities_PeerLinkRequests.chats:type_name -> mtproto.Chat
 	1783, // 3547: mtproto.communities_PeerLinkRequests.users:type_name -> mtproto.User
 	2002, // 3548: mtproto.TL_communities_peerLinkRequests.data2:type_name -> mtproto.communities_PeerLinkRequests
-	2665, // 3549: mtproto.contacts_Blocked.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3549: mtproto.contacts_Blocked.constructor:type_name -> mtproto.TLConstructor
 	1115, // 3550: mtproto.contacts_Blocked.blocked:type_name -> mtproto.PeerBlocked
 	224,  // 3551: mtproto.contacts_Blocked.chats:type_name -> mtproto.Chat
 	1783, // 3552: mtproto.contacts_Blocked.users:type_name -> mtproto.User
 	2004, // 3553: mtproto.TL_contacts_blocked.data2:type_name -> mtproto.contacts_Blocked
 	2004, // 3554: mtproto.TL_contacts_blockedSlice.data2:type_name -> mtproto.contacts_Blocked
-	2665, // 3555: mtproto.contacts_ContactBirthdays.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3555: mtproto.contacts_ContactBirthdays.constructor:type_name -> mtproto.TLConstructor
 	281,  // 3556: mtproto.contacts_ContactBirthdays.contacts:type_name -> mtproto.ContactBirthday
 	1783, // 3557: mtproto.contacts_ContactBirthdays.users:type_name -> mtproto.User
 	2007, // 3558: mtproto.TL_contacts_contactBirthdays.data2:type_name -> mtproto.contacts_ContactBirthdays
-	2665, // 3559: mtproto.contacts_Contacts.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3559: mtproto.contacts_Contacts.constructor:type_name -> mtproto.TLConstructor
 	279,  // 3560: mtproto.contacts_Contacts.contacts:type_name -> mtproto.Contact
 	1783, // 3561: mtproto.contacts_Contacts.users:type_name -> mtproto.User
 	2009, // 3562: mtproto.TL_contacts_contactsNotModified.data2:type_name -> mtproto.contacts_Contacts
 	2009, // 3563: mtproto.TL_contacts_contacts.data2:type_name -> mtproto.contacts_Contacts
-	2665, // 3564: mtproto.contacts_Found.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3564: mtproto.contacts_Found.constructor:type_name -> mtproto.TLConstructor
 	1111, // 3565: mtproto.contacts_Found.my_results:type_name -> mtproto.Peer
 	1111, // 3566: mtproto.contacts_Found.results:type_name -> mtproto.Peer
 	224,  // 3567: mtproto.contacts_Found.chats:type_name -> mtproto.Chat
 	1783, // 3568: mtproto.contacts_Found.users:type_name -> mtproto.User
 	2012, // 3569: mtproto.TL_contacts_found.data2:type_name -> mtproto.contacts_Found
-	2665, // 3570: mtproto.contacts_ImportedContacts.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3570: mtproto.contacts_ImportedContacts.constructor:type_name -> mtproto.TLConstructor
 	426,  // 3571: mtproto.contacts_ImportedContacts.imported:type_name -> mtproto.ImportedContact
 	1172, // 3572: mtproto.contacts_ImportedContacts.popular_invites:type_name -> mtproto.PopularContact
 	1783, // 3573: mtproto.contacts_ImportedContacts.users:type_name -> mtproto.User
 	2014, // 3574: mtproto.TL_contacts_importedContacts.data2:type_name -> mtproto.contacts_ImportedContacts
-	2665, // 3575: mtproto.contacts_ResolvedPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3575: mtproto.contacts_ResolvedPeer.constructor:type_name -> mtproto.TLConstructor
 	1111, // 3576: mtproto.contacts_ResolvedPeer.peer:type_name -> mtproto.Peer
 	224,  // 3577: mtproto.contacts_ResolvedPeer.chats:type_name -> mtproto.Chat
 	1783, // 3578: mtproto.contacts_ResolvedPeer.users:type_name -> mtproto.User
 	2016, // 3579: mtproto.TL_contacts_resolvedPeer.data2:type_name -> mtproto.contacts_ResolvedPeer
-	2665, // 3580: mtproto.contacts_SponsoredPeers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3580: mtproto.contacts_SponsoredPeers.constructor:type_name -> mtproto.TLConstructor
 	1427, // 3581: mtproto.contacts_SponsoredPeers.peers:type_name -> mtproto.SponsoredPeer
 	224,  // 3582: mtproto.contacts_SponsoredPeers.chats:type_name -> mtproto.Chat
 	1783, // 3583: mtproto.contacts_SponsoredPeers.users:type_name -> mtproto.User
 	2018, // 3584: mtproto.TL_contacts_sponsoredPeersEmpty.data2:type_name -> mtproto.contacts_SponsoredPeers
 	2018, // 3585: mtproto.TL_contacts_sponsoredPeers.data2:type_name -> mtproto.contacts_SponsoredPeers
-	2665, // 3586: mtproto.contacts_TopPeers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3586: mtproto.contacts_TopPeers.constructor:type_name -> mtproto.TLConstructor
 	1588, // 3587: mtproto.contacts_TopPeers.categories:type_name -> mtproto.TopPeerCategoryPeers
 	224,  // 3588: mtproto.contacts_TopPeers.chats:type_name -> mtproto.Chat
 	1783, // 3589: mtproto.contacts_TopPeers.users:type_name -> mtproto.User
 	2021, // 3590: mtproto.TL_contacts_topPeersNotModified.data2:type_name -> mtproto.contacts_TopPeers
 	2021, // 3591: mtproto.TL_contacts_topPeers.data2:type_name -> mtproto.contacts_TopPeers
 	2021, // 3592: mtproto.TL_contacts_topPeersDisabled.data2:type_name -> mtproto.contacts_TopPeers
-	2665, // 3593: mtproto.ephemeral_WelcomeMessages.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3593: mtproto.ephemeral_WelcomeMessages.constructor:type_name -> mtproto.TLConstructor
 	368,  // 3594: mtproto.ephemeral_WelcomeMessages.messages:type_name -> mtproto.EphemeralMessage
 	2025, // 3595: mtproto.TL_ephemeral_welcomeMessagesNotModified.data2:type_name -> mtproto.ephemeral_WelcomeMessages
 	2025, // 3596: mtproto.TL_ephemeral_welcomeMessages.data2:type_name -> mtproto.ephemeral_WelcomeMessages
-	2665, // 3597: mtproto.fragment_CollectibleInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3597: mtproto.fragment_CollectibleInfo.constructor:type_name -> mtproto.TLConstructor
 	2028, // 3598: mtproto.TL_fragment_collectibleInfo.data2:type_name -> mtproto.fragment_CollectibleInfo
-	2665, // 3599: mtproto.help_AppConfig.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3599: mtproto.help_AppConfig.constructor:type_name -> mtproto.TLConstructor
 	752,  // 3600: mtproto.help_AppConfig.config:type_name -> mtproto.JSONValue
 	2030, // 3601: mtproto.TL_help_appConfigNotModified.data2:type_name -> mtproto.help_AppConfig
 	2030, // 3602: mtproto.TL_help_appConfig.data2:type_name -> mtproto.help_AppConfig
-	2665, // 3603: mtproto.help_AppUpdate.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3603: mtproto.help_AppUpdate.constructor:type_name -> mtproto.TLConstructor
 	899,  // 3604: mtproto.help_AppUpdate.entities:type_name -> mtproto.MessageEntity
 	311,  // 3605: mtproto.help_AppUpdate.document:type_name -> mtproto.Document
-	2667, // 3606: mtproto.help_AppUpdate.url:type_name -> google.protobuf.StringValue
+	2669, // 3606: mtproto.help_AppUpdate.url:type_name -> google.protobuf.StringValue
 	311,  // 3607: mtproto.help_AppUpdate.sticker:type_name -> mtproto.Document
 	2033, // 3608: mtproto.TL_help_appUpdate.data2:type_name -> mtproto.help_AppUpdate
 	2033, // 3609: mtproto.TL_help_noAppUpdate.data2:type_name -> mtproto.help_AppUpdate
-	2665, // 3610: mtproto.help_CountriesList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3610: mtproto.help_CountriesList.constructor:type_name -> mtproto.TLConstructor
 	2039, // 3611: mtproto.help_CountriesList.countries:type_name -> mtproto.help_Country
 	2036, // 3612: mtproto.TL_help_countriesListNotModified.data2:type_name -> mtproto.help_CountriesList
 	2036, // 3613: mtproto.TL_help_countriesList.data2:type_name -> mtproto.help_CountriesList
-	2665, // 3614: mtproto.help_Country.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3615: mtproto.help_Country.name:type_name -> google.protobuf.StringValue
+	2667, // 3614: mtproto.help_Country.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3615: mtproto.help_Country.name:type_name -> google.protobuf.StringValue
 	2041, // 3616: mtproto.help_Country.country_codes:type_name -> mtproto.help_CountryCode
 	2039, // 3617: mtproto.TL_help_country.data2:type_name -> mtproto.help_Country
-	2665, // 3618: mtproto.help_CountryCode.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3618: mtproto.help_CountryCode.constructor:type_name -> mtproto.TLConstructor
 	2041, // 3619: mtproto.TL_help_countryCode.data2:type_name -> mtproto.help_CountryCode
-	2665, // 3620: mtproto.help_DeepLinkInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3620: mtproto.help_DeepLinkInfo.constructor:type_name -> mtproto.TLConstructor
 	899,  // 3621: mtproto.help_DeepLinkInfo.entities:type_name -> mtproto.MessageEntity
 	2043, // 3622: mtproto.TL_help_deepLinkInfoEmpty.data2:type_name -> mtproto.help_DeepLinkInfo
 	2043, // 3623: mtproto.TL_help_deepLinkInfo.data2:type_name -> mtproto.help_DeepLinkInfo
-	2665, // 3624: mtproto.help_InviteText.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3624: mtproto.help_InviteText.constructor:type_name -> mtproto.TLConstructor
 	2046, // 3625: mtproto.TL_help_inviteText.data2:type_name -> mtproto.help_InviteText
-	2665, // 3626: mtproto.help_PassportConfig.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3626: mtproto.help_PassportConfig.constructor:type_name -> mtproto.TLConstructor
 	289,  // 3627: mtproto.help_PassportConfig.countries_langs:type_name -> mtproto.DataJSON
 	2048, // 3628: mtproto.TL_help_passportConfigNotModified.data2:type_name -> mtproto.help_PassportConfig
 	2048, // 3629: mtproto.TL_help_passportConfig.data2:type_name -> mtproto.help_PassportConfig
-	2665, // 3630: mtproto.help_PeerColorOption.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3630: mtproto.help_PeerColorOption.constructor:type_name -> mtproto.TLConstructor
 	2053, // 3631: mtproto.help_PeerColorOption.colors:type_name -> mtproto.help_PeerColorSet
 	2053, // 3632: mtproto.help_PeerColorOption.dark_colors:type_name -> mtproto.help_PeerColorSet
-	2668, // 3633: mtproto.help_PeerColorOption.channel_min_level:type_name -> google.protobuf.Int32Value
-	2668, // 3634: mtproto.help_PeerColorOption.group_min_level:type_name -> google.protobuf.Int32Value
+	2670, // 3633: mtproto.help_PeerColorOption.channel_min_level:type_name -> google.protobuf.Int32Value
+	2670, // 3634: mtproto.help_PeerColorOption.group_min_level:type_name -> google.protobuf.Int32Value
 	2051, // 3635: mtproto.TL_help_peerColorOption.data2:type_name -> mtproto.help_PeerColorOption
-	2665, // 3636: mtproto.help_PeerColorSet.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3636: mtproto.help_PeerColorSet.constructor:type_name -> mtproto.TLConstructor
 	2053, // 3637: mtproto.TL_help_peerColorSet.data2:type_name -> mtproto.help_PeerColorSet
 	2053, // 3638: mtproto.TL_help_peerColorProfileSet.data2:type_name -> mtproto.help_PeerColorSet
-	2665, // 3639: mtproto.help_PeerColors.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3639: mtproto.help_PeerColors.constructor:type_name -> mtproto.TLConstructor
 	2051, // 3640: mtproto.help_PeerColors.colors:type_name -> mtproto.help_PeerColorOption
 	2056, // 3641: mtproto.TL_help_peerColorsNotModified.data2:type_name -> mtproto.help_PeerColors
 	2056, // 3642: mtproto.TL_help_peerColors.data2:type_name -> mtproto.help_PeerColors
-	2665, // 3643: mtproto.help_PremiumPromo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3643: mtproto.help_PremiumPromo.constructor:type_name -> mtproto.TLConstructor
 	899,  // 3644: mtproto.help_PremiumPromo.status_entities:type_name -> mtproto.MessageEntity
 	311,  // 3645: mtproto.help_PremiumPromo.videos:type_name -> mtproto.Document
 	1185, // 3646: mtproto.help_PremiumPromo.period_options:type_name -> mtproto.PremiumSubscriptionOption
 	1783, // 3647: mtproto.help_PremiumPromo.users:type_name -> mtproto.User
 	2059, // 3648: mtproto.TL_help_premiumPromo.data2:type_name -> mtproto.help_PremiumPromo
-	2665, // 3649: mtproto.help_PromoData.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3649: mtproto.help_PromoData.constructor:type_name -> mtproto.TLConstructor
 	1111, // 3650: mtproto.help_PromoData.peer:type_name -> mtproto.Peer
-	2667, // 3651: mtproto.help_PromoData.psa_type:type_name -> google.protobuf.StringValue
-	2667, // 3652: mtproto.help_PromoData.psa_message:type_name -> google.protobuf.StringValue
+	2669, // 3651: mtproto.help_PromoData.psa_type:type_name -> google.protobuf.StringValue
+	2669, // 3652: mtproto.help_PromoData.psa_message:type_name -> google.protobuf.StringValue
 	1132, // 3653: mtproto.help_PromoData.custom_pending_suggestion:type_name -> mtproto.PendingSuggestion
 	224,  // 3654: mtproto.help_PromoData.chats:type_name -> mtproto.Chat
 	1783, // 3655: mtproto.help_PromoData.users:type_name -> mtproto.User
 	2061, // 3656: mtproto.TL_help_promoDataEmpty.data2:type_name -> mtproto.help_PromoData
 	2061, // 3657: mtproto.TL_help_promoData.data2:type_name -> mtproto.help_PromoData
-	2665, // 3658: mtproto.help_RecentMeUrls.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3658: mtproto.help_RecentMeUrls.constructor:type_name -> mtproto.TLConstructor
 	1250, // 3659: mtproto.help_RecentMeUrls.urls:type_name -> mtproto.RecentMeUrl
 	224,  // 3660: mtproto.help_RecentMeUrls.chats:type_name -> mtproto.Chat
 	1783, // 3661: mtproto.help_RecentMeUrls.users:type_name -> mtproto.User
 	2064, // 3662: mtproto.TL_help_recentMeUrls.data2:type_name -> mtproto.help_RecentMeUrls
-	2665, // 3663: mtproto.help_Support.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3663: mtproto.help_Support.constructor:type_name -> mtproto.TLConstructor
 	1783, // 3664: mtproto.help_Support.user:type_name -> mtproto.User
 	2066, // 3665: mtproto.TL_help_support.data2:type_name -> mtproto.help_Support
-	2665, // 3666: mtproto.help_SupportName.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3666: mtproto.help_SupportName.constructor:type_name -> mtproto.TLConstructor
 	2068, // 3667: mtproto.TL_help_supportName.data2:type_name -> mtproto.help_SupportName
-	2665, // 3668: mtproto.help_TermsOfService.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3668: mtproto.help_TermsOfService.constructor:type_name -> mtproto.TLConstructor
 	289,  // 3669: mtproto.help_TermsOfService.id:type_name -> mtproto.DataJSON
 	899,  // 3670: mtproto.help_TermsOfService.entities:type_name -> mtproto.MessageEntity
-	2668, // 3671: mtproto.help_TermsOfService.min_age_confirm:type_name -> google.protobuf.Int32Value
+	2670, // 3671: mtproto.help_TermsOfService.min_age_confirm:type_name -> google.protobuf.Int32Value
 	2070, // 3672: mtproto.TL_help_termsOfService.data2:type_name -> mtproto.help_TermsOfService
-	2665, // 3673: mtproto.help_TermsOfServiceUpdate.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3673: mtproto.help_TermsOfServiceUpdate.constructor:type_name -> mtproto.TLConstructor
 	2070, // 3674: mtproto.help_TermsOfServiceUpdate.terms_of_service:type_name -> mtproto.help_TermsOfService
 	2072, // 3675: mtproto.TL_help_termsOfServiceUpdateEmpty.data2:type_name -> mtproto.help_TermsOfServiceUpdate
 	2072, // 3676: mtproto.TL_help_termsOfServiceUpdate.data2:type_name -> mtproto.help_TermsOfServiceUpdate
-	2665, // 3677: mtproto.help_TimezonesList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3677: mtproto.help_TimezonesList.constructor:type_name -> mtproto.TLConstructor
 	1559, // 3678: mtproto.help_TimezonesList.timezones:type_name -> mtproto.Timezone
 	2075, // 3679: mtproto.TL_help_timezonesListNotModified.data2:type_name -> mtproto.help_TimezonesList
 	2075, // 3680: mtproto.TL_help_timezonesList.data2:type_name -> mtproto.help_TimezonesList
-	2665, // 3681: mtproto.help_UserInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3681: mtproto.help_UserInfo.constructor:type_name -> mtproto.TLConstructor
 	899,  // 3682: mtproto.help_UserInfo.entities:type_name -> mtproto.MessageEntity
 	2078, // 3683: mtproto.TL_help_userInfoEmpty.data2:type_name -> mtproto.help_UserInfo
 	2078, // 3684: mtproto.TL_help_userInfo.data2:type_name -> mtproto.help_UserInfo
-	2665, // 3685: mtproto.messages_AffectedFoundMessages.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3685: mtproto.messages_AffectedFoundMessages.constructor:type_name -> mtproto.TLConstructor
 	2081, // 3686: mtproto.TL_messages_affectedFoundMessages.data2:type_name -> mtproto.messages_AffectedFoundMessages
-	2665, // 3687: mtproto.messages_AffectedHistory.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3687: mtproto.messages_AffectedHistory.constructor:type_name -> mtproto.TLConstructor
 	2083, // 3688: mtproto.TL_messages_affectedHistory.data2:type_name -> mtproto.messages_AffectedHistory
-	2665, // 3689: mtproto.messages_AffectedMessages.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3689: mtproto.messages_AffectedMessages.constructor:type_name -> mtproto.TLConstructor
 	2085, // 3690: mtproto.TL_messages_affectedMessages.data2:type_name -> mtproto.messages_AffectedMessages
-	2665, // 3691: mtproto.messages_AllStickers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3691: mtproto.messages_AllStickers.constructor:type_name -> mtproto.TLConstructor
 	1524, // 3692: mtproto.messages_AllStickers.sets:type_name -> mtproto.StickerSet
 	2087, // 3693: mtproto.TL_messages_allStickersNotModified.data2:type_name -> mtproto.messages_AllStickers
 	2087, // 3694: mtproto.TL_messages_allStickers.data2:type_name -> mtproto.messages_AllStickers
-	2665, // 3695: mtproto.messages_ArchivedStickers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3695: mtproto.messages_ArchivedStickers.constructor:type_name -> mtproto.TLConstructor
 	1526, // 3696: mtproto.messages_ArchivedStickers.sets:type_name -> mtproto.StickerSetCovered
 	2090, // 3697: mtproto.TL_messages_archivedStickers.data2:type_name -> mtproto.messages_ArchivedStickers
-	2665, // 3698: mtproto.messages_AvailableEffects.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3698: mtproto.messages_AvailableEffects.constructor:type_name -> mtproto.TLConstructor
 	38,   // 3699: mtproto.messages_AvailableEffects.effects:type_name -> mtproto.AvailableEffect
 	311,  // 3700: mtproto.messages_AvailableEffects.documents:type_name -> mtproto.Document
 	2092, // 3701: mtproto.TL_messages_availableEffectsNotModified.data2:type_name -> mtproto.messages_AvailableEffects
 	2092, // 3702: mtproto.TL_messages_availableEffects.data2:type_name -> mtproto.messages_AvailableEffects
-	2665, // 3703: mtproto.messages_AvailableReactions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3703: mtproto.messages_AvailableReactions.constructor:type_name -> mtproto.TLConstructor
 	40,   // 3704: mtproto.messages_AvailableReactions.reactions:type_name -> mtproto.AvailableReaction
 	2095, // 3705: mtproto.TL_messages_availableReactionsNotModified.data2:type_name -> mtproto.messages_AvailableReactions
 	2095, // 3706: mtproto.TL_messages_availableReactions.data2:type_name -> mtproto.messages_AvailableReactions
-	2665, // 3707: mtproto.messages_BotApp.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3707: mtproto.messages_BotApp.constructor:type_name -> mtproto.TLConstructor
 	58,   // 3708: mtproto.messages_BotApp.app:type_name -> mtproto.BotApp
 	2098, // 3709: mtproto.TL_messages_botApp.data2:type_name -> mtproto.messages_BotApp
-	2665, // 3710: mtproto.messages_BotCallbackAnswer.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3711: mtproto.messages_BotCallbackAnswer.message:type_name -> google.protobuf.StringValue
-	2667, // 3712: mtproto.messages_BotCallbackAnswer.url:type_name -> google.protobuf.StringValue
+	2667, // 3710: mtproto.messages_BotCallbackAnswer.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3711: mtproto.messages_BotCallbackAnswer.message:type_name -> google.protobuf.StringValue
+	2669, // 3712: mtproto.messages_BotCallbackAnswer.url:type_name -> google.protobuf.StringValue
 	2100, // 3713: mtproto.TL_messages_botCallbackAnswer.data2:type_name -> mtproto.messages_BotCallbackAnswer
-	2665, // 3714: mtproto.messages_BotPreparedInlineMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3714: mtproto.messages_BotPreparedInlineMessage.constructor:type_name -> mtproto.TLConstructor
 	2102, // 3715: mtproto.TL_messages_botPreparedInlineMessage.data2:type_name -> mtproto.messages_BotPreparedInlineMessage
-	2665, // 3716: mtproto.messages_BotResults.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3717: mtproto.messages_BotResults.next_offset:type_name -> google.protobuf.StringValue
+	2667, // 3716: mtproto.messages_BotResults.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3717: mtproto.messages_BotResults.next_offset:type_name -> google.protobuf.StringValue
 	428,  // 3718: mtproto.messages_BotResults.switch_pm:type_name -> mtproto.InlineBotSwitchPM
 	430,  // 3719: mtproto.messages_BotResults.switch_webview:type_name -> mtproto.InlineBotWebView
 	88,   // 3720: mtproto.messages_BotResults.results:type_name -> mtproto.BotInlineResult
 	1783, // 3721: mtproto.messages_BotResults.users:type_name -> mtproto.User
 	2104, // 3722: mtproto.TL_messages_botResults.data2:type_name -> mtproto.messages_BotResults
-	2665, // 3723: mtproto.messages_ChatAdminsWithInvites.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3723: mtproto.messages_ChatAdminsWithInvites.constructor:type_name -> mtproto.TLConstructor
 	234,  // 3724: mtproto.messages_ChatAdminsWithInvites.admins:type_name -> mtproto.ChatAdminWithInvites
 	1783, // 3725: mtproto.messages_ChatAdminsWithInvites.users:type_name -> mtproto.User
 	2106, // 3726: mtproto.TL_messages_chatAdminsWithInvites.data2:type_name -> mtproto.messages_ChatAdminsWithInvites
-	2665, // 3727: mtproto.messages_ChatFull.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3727: mtproto.messages_ChatFull.constructor:type_name -> mtproto.TLConstructor
 	238,  // 3728: mtproto.messages_ChatFull.full_chat:type_name -> mtproto.ChatFull
 	224,  // 3729: mtproto.messages_ChatFull.chats:type_name -> mtproto.Chat
 	1783, // 3730: mtproto.messages_ChatFull.users:type_name -> mtproto.User
 	2108, // 3731: mtproto.TL_messages_chatFull.data2:type_name -> mtproto.messages_ChatFull
-	2665, // 3732: mtproto.messages_ChatInviteImporters.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3732: mtproto.messages_ChatInviteImporters.constructor:type_name -> mtproto.TLConstructor
 	246,  // 3733: mtproto.messages_ChatInviteImporters.importers:type_name -> mtproto.ChatInviteImporter
 	1783, // 3734: mtproto.messages_ChatInviteImporters.users:type_name -> mtproto.User
 	2110, // 3735: mtproto.TL_messages_chatInviteImporters.data2:type_name -> mtproto.messages_ChatInviteImporters
-	2665, // 3736: mtproto.messages_ChatInviteJoinResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3736: mtproto.messages_ChatInviteJoinResult.constructor:type_name -> mtproto.TLConstructor
 	1770, // 3737: mtproto.messages_ChatInviteJoinResult.updates:type_name -> mtproto.Updates
 	1783, // 3738: mtproto.messages_ChatInviteJoinResult.users:type_name -> mtproto.User
 	1853, // 3739: mtproto.messages_ChatInviteJoinResult.webview:type_name -> mtproto.WebViewResult
 	2112, // 3740: mtproto.TL_messages_chatInviteJoinResultOk.data2:type_name -> mtproto.messages_ChatInviteJoinResult
 	2112, // 3741: mtproto.TL_messages_chatInviteJoinResultWebView.data2:type_name -> mtproto.messages_ChatInviteJoinResult
-	2665, // 3742: mtproto.messages_Chats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3742: mtproto.messages_Chats.constructor:type_name -> mtproto.TLConstructor
 	224,  // 3743: mtproto.messages_Chats.chats:type_name -> mtproto.Chat
 	2115, // 3744: mtproto.TL_messages_chats.data2:type_name -> mtproto.messages_Chats
 	2115, // 3745: mtproto.TL_messages_chatsSlice.data2:type_name -> mtproto.messages_Chats
-	2665, // 3746: mtproto.messages_CheckedHistoryImportPeer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3746: mtproto.messages_CheckedHistoryImportPeer.constructor:type_name -> mtproto.TLConstructor
 	2118, // 3747: mtproto.TL_messages_checkedHistoryImportPeer.data2:type_name -> mtproto.messages_CheckedHistoryImportPeer
-	2665, // 3748: mtproto.messages_ComposedMessageWithAI.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3748: mtproto.messages_ComposedMessageWithAI.constructor:type_name -> mtproto.TLConstructor
 	1553, // 3749: mtproto.messages_ComposedMessageWithAI.result_text:type_name -> mtproto.TextWithEntities
 	1553, // 3750: mtproto.messages_ComposedMessageWithAI.diff_text:type_name -> mtproto.TextWithEntities
 	2120, // 3751: mtproto.TL_messages_composedMessageWithAI.data2:type_name -> mtproto.messages_ComposedMessageWithAI
-	2665, // 3752: mtproto.messages_ComposedRichMessageWithAI.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3752: mtproto.messages_ComposedRichMessageWithAI.constructor:type_name -> mtproto.TLConstructor
 	1295, // 3753: mtproto.messages_ComposedRichMessageWithAI.result:type_name -> mtproto.RichMessage
 	2122, // 3754: mtproto.TL_messages_composedRichMessageWithAI.data2:type_name -> mtproto.messages_ComposedRichMessageWithAI
-	2665, // 3755: mtproto.messages_DhConfig.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3755: mtproto.messages_DhConfig.constructor:type_name -> mtproto.TLConstructor
 	2124, // 3756: mtproto.TL_messages_dhConfigNotModified.data2:type_name -> mtproto.messages_DhConfig
 	2124, // 3757: mtproto.TL_messages_dhConfig.data2:type_name -> mtproto.messages_DhConfig
-	2665, // 3758: mtproto.messages_DialogFilters.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3758: mtproto.messages_DialogFilters.constructor:type_name -> mtproto.TLConstructor
 	299,  // 3759: mtproto.messages_DialogFilters.filters:type_name -> mtproto.DialogFilter
 	2127, // 3760: mtproto.TL_messages_dialogFilters.data2:type_name -> mtproto.messages_DialogFilters
-	2665, // 3761: mtproto.messages_Dialogs.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3761: mtproto.messages_Dialogs.constructor:type_name -> mtproto.TLConstructor
 	295,  // 3762: mtproto.messages_Dialogs.dialogs:type_name -> mtproto.Dialog
 	815,  // 3763: mtproto.messages_Dialogs.messages:type_name -> mtproto.Message
 	224,  // 3764: mtproto.messages_Dialogs.chats:type_name -> mtproto.Chat
@@ -201640,104 +201799,104 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2129, // 3767: mtproto.TL_messages_dialogs.data2:type_name -> mtproto.messages_Dialogs
 	2129, // 3768: mtproto.TL_messages_dialogsSlice.data2:type_name -> mtproto.messages_Dialogs
 	2129, // 3769: mtproto.TL_messages_dialogsNotModified.data2:type_name -> mtproto.messages_Dialogs
-	2665, // 3770: mtproto.messages_DiscussionMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3770: mtproto.messages_DiscussionMessage.constructor:type_name -> mtproto.TLConstructor
 	815,  // 3771: mtproto.messages_DiscussionMessage.messages:type_name -> mtproto.Message
-	2668, // 3772: mtproto.messages_DiscussionMessage.max_id:type_name -> google.protobuf.Int32Value
-	2668, // 3773: mtproto.messages_DiscussionMessage.read_inbox_max_id:type_name -> google.protobuf.Int32Value
-	2668, // 3774: mtproto.messages_DiscussionMessage.read_outbox_max_id:type_name -> google.protobuf.Int32Value
+	2670, // 3772: mtproto.messages_DiscussionMessage.max_id:type_name -> google.protobuf.Int32Value
+	2670, // 3773: mtproto.messages_DiscussionMessage.read_inbox_max_id:type_name -> google.protobuf.Int32Value
+	2670, // 3774: mtproto.messages_DiscussionMessage.read_outbox_max_id:type_name -> google.protobuf.Int32Value
 	224,  // 3775: mtproto.messages_DiscussionMessage.chats:type_name -> mtproto.Chat
 	1783, // 3776: mtproto.messages_DiscussionMessage.users:type_name -> mtproto.User
 	2133, // 3777: mtproto.TL_messages_discussionMessage.data2:type_name -> mtproto.messages_DiscussionMessage
-	2665, // 3778: mtproto.messages_EmojiGameInfo.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3779: mtproto.messages_EmojiGameInfo.plays_left:type_name -> google.protobuf.Int32Value
+	2667, // 3778: mtproto.messages_EmojiGameInfo.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3779: mtproto.messages_EmojiGameInfo.plays_left:type_name -> google.protobuf.Int32Value
 	2135, // 3780: mtproto.TL_messages_emojiGameUnavailable.data2:type_name -> mtproto.messages_EmojiGameInfo
 	2135, // 3781: mtproto.TL_messages_emojiGameDiceInfo.data2:type_name -> mtproto.messages_EmojiGameInfo
-	2665, // 3782: mtproto.messages_EmojiGameOutcome.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3782: mtproto.messages_EmojiGameOutcome.constructor:type_name -> mtproto.TLConstructor
 	2138, // 3783: mtproto.TL_messages_emojiGameOutcome.data2:type_name -> mtproto.messages_EmojiGameOutcome
-	2665, // 3784: mtproto.messages_EmojiGroups.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3784: mtproto.messages_EmojiGroups.constructor:type_name -> mtproto.TLConstructor
 	334,  // 3785: mtproto.messages_EmojiGroups.groups:type_name -> mtproto.EmojiGroup
 	2140, // 3786: mtproto.TL_messages_emojiGroupsNotModified.data2:type_name -> mtproto.messages_EmojiGroups
 	2140, // 3787: mtproto.TL_messages_emojiGroups.data2:type_name -> mtproto.messages_EmojiGroups
-	2665, // 3788: mtproto.messages_ExportedChatInvite.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3788: mtproto.messages_ExportedChatInvite.constructor:type_name -> mtproto.TLConstructor
 	370,  // 3789: mtproto.messages_ExportedChatInvite.invite:type_name -> mtproto.ExportedChatInvite
 	1783, // 3790: mtproto.messages_ExportedChatInvite.users:type_name -> mtproto.User
 	370,  // 3791: mtproto.messages_ExportedChatInvite.new_invite:type_name -> mtproto.ExportedChatInvite
 	2143, // 3792: mtproto.TL_messages_exportedChatInvite.data2:type_name -> mtproto.messages_ExportedChatInvite
 	2143, // 3793: mtproto.TL_messages_exportedChatInviteReplaced.data2:type_name -> mtproto.messages_ExportedChatInvite
-	2665, // 3794: mtproto.messages_ExportedChatInvites.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3794: mtproto.messages_ExportedChatInvites.constructor:type_name -> mtproto.TLConstructor
 	370,  // 3795: mtproto.messages_ExportedChatInvites.invites:type_name -> mtproto.ExportedChatInvite
 	1783, // 3796: mtproto.messages_ExportedChatInvites.users:type_name -> mtproto.User
 	2146, // 3797: mtproto.TL_messages_exportedChatInvites.data2:type_name -> mtproto.messages_ExportedChatInvites
-	2665, // 3798: mtproto.messages_FavedStickers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3798: mtproto.messages_FavedStickers.constructor:type_name -> mtproto.TLConstructor
 	1522, // 3799: mtproto.messages_FavedStickers.packs:type_name -> mtproto.StickerPack
 	311,  // 3800: mtproto.messages_FavedStickers.stickers:type_name -> mtproto.Document
 	2148, // 3801: mtproto.TL_messages_favedStickersNotModified.data2:type_name -> mtproto.messages_FavedStickers
 	2148, // 3802: mtproto.TL_messages_favedStickers.data2:type_name -> mtproto.messages_FavedStickers
-	2665, // 3803: mtproto.messages_FeaturedStickers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3803: mtproto.messages_FeaturedStickers.constructor:type_name -> mtproto.TLConstructor
 	1526, // 3804: mtproto.messages_FeaturedStickers.sets:type_name -> mtproto.StickerSetCovered
 	2151, // 3805: mtproto.TL_messages_featuredStickersNotModified.data2:type_name -> mtproto.messages_FeaturedStickers
 	2151, // 3806: mtproto.TL_messages_featuredStickers.data2:type_name -> mtproto.messages_FeaturedStickers
-	2665, // 3807: mtproto.messages_ForumTopics.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3807: mtproto.messages_ForumTopics.constructor:type_name -> mtproto.TLConstructor
 	389,  // 3808: mtproto.messages_ForumTopics.topics:type_name -> mtproto.ForumTopic
 	815,  // 3809: mtproto.messages_ForumTopics.messages:type_name -> mtproto.Message
 	224,  // 3810: mtproto.messages_ForumTopics.chats:type_name -> mtproto.Chat
 	1783, // 3811: mtproto.messages_ForumTopics.users:type_name -> mtproto.User
 	2154, // 3812: mtproto.TL_messages_forumTopics.data2:type_name -> mtproto.messages_ForumTopics
-	2665, // 3813: mtproto.messages_FoundStickerSets.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3813: mtproto.messages_FoundStickerSets.constructor:type_name -> mtproto.TLConstructor
 	1526, // 3814: mtproto.messages_FoundStickerSets.sets:type_name -> mtproto.StickerSetCovered
 	2156, // 3815: mtproto.TL_messages_foundStickerSetsNotModified.data2:type_name -> mtproto.messages_FoundStickerSets
 	2156, // 3816: mtproto.TL_messages_foundStickerSets.data2:type_name -> mtproto.messages_FoundStickerSets
-	2665, // 3817: mtproto.messages_FoundStickers.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3818: mtproto.messages_FoundStickers.next_offset:type_name -> google.protobuf.Int32Value
+	2667, // 3817: mtproto.messages_FoundStickers.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3818: mtproto.messages_FoundStickers.next_offset:type_name -> google.protobuf.Int32Value
 	311,  // 3819: mtproto.messages_FoundStickers.stickers:type_name -> mtproto.Document
 	2159, // 3820: mtproto.TL_messages_foundStickersNotModified.data2:type_name -> mtproto.messages_FoundStickers
 	2159, // 3821: mtproto.TL_messages_foundStickers.data2:type_name -> mtproto.messages_FoundStickers
-	2665, // 3822: mtproto.messages_HighScores.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3822: mtproto.messages_HighScores.constructor:type_name -> mtproto.TLConstructor
 	418,  // 3823: mtproto.messages_HighScores.scores:type_name -> mtproto.HighScore
 	1783, // 3824: mtproto.messages_HighScores.users:type_name -> mtproto.User
 	2162, // 3825: mtproto.TL_messages_highScores.data2:type_name -> mtproto.messages_HighScores
-	2665, // 3826: mtproto.messages_HistoryImport.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3826: mtproto.messages_HistoryImport.constructor:type_name -> mtproto.TLConstructor
 	2164, // 3827: mtproto.TL_messages_historyImport.data2:type_name -> mtproto.messages_HistoryImport
-	2665, // 3828: mtproto.messages_HistoryImportParsed.constructor:type_name -> mtproto.TLConstructor
-	2667, // 3829: mtproto.messages_HistoryImportParsed.title:type_name -> google.protobuf.StringValue
+	2667, // 3828: mtproto.messages_HistoryImportParsed.constructor:type_name -> mtproto.TLConstructor
+	2669, // 3829: mtproto.messages_HistoryImportParsed.title:type_name -> google.protobuf.StringValue
 	2166, // 3830: mtproto.TL_messages_historyImportParsed.data2:type_name -> mtproto.messages_HistoryImportParsed
-	2665, // 3831: mtproto.messages_InactiveChats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3831: mtproto.messages_InactiveChats.constructor:type_name -> mtproto.TLConstructor
 	224,  // 3832: mtproto.messages_InactiveChats.chats:type_name -> mtproto.Chat
 	1783, // 3833: mtproto.messages_InactiveChats.users:type_name -> mtproto.User
 	2168, // 3834: mtproto.TL_messages_inactiveChats.data2:type_name -> mtproto.messages_InactiveChats
-	2665, // 3835: mtproto.messages_InvitedUsers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3835: mtproto.messages_InvitedUsers.constructor:type_name -> mtproto.TLConstructor
 	1770, // 3836: mtproto.messages_InvitedUsers.updates:type_name -> mtproto.Updates
 	998,  // 3837: mtproto.messages_InvitedUsers.missing_invitees:type_name -> mtproto.MissingInvitee
 	2170, // 3838: mtproto.TL_messages_invitedUsers.data2:type_name -> mtproto.messages_InvitedUsers
-	2665, // 3839: mtproto.messages_MessageEditData.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3839: mtproto.messages_MessageEditData.constructor:type_name -> mtproto.TLConstructor
 	2172, // 3840: mtproto.TL_messages_messageEditData.data2:type_name -> mtproto.messages_MessageEditData
-	2665, // 3841: mtproto.messages_MessageReactionsList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3841: mtproto.messages_MessageReactionsList.constructor:type_name -> mtproto.TLConstructor
 	954,  // 3842: mtproto.messages_MessageReactionsList.reactions:type_name -> mtproto.MessagePeerReaction
 	224,  // 3843: mtproto.messages_MessageReactionsList.chats:type_name -> mtproto.Chat
 	1783, // 3844: mtproto.messages_MessageReactionsList.users:type_name -> mtproto.User
-	2667, // 3845: mtproto.messages_MessageReactionsList.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 3845: mtproto.messages_MessageReactionsList.next_offset:type_name -> google.protobuf.StringValue
 	2174, // 3846: mtproto.TL_messages_messageReactionsList.data2:type_name -> mtproto.messages_MessageReactionsList
-	2665, // 3847: mtproto.messages_MessageViews.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3847: mtproto.messages_MessageViews.constructor:type_name -> mtproto.TLConstructor
 	977,  // 3848: mtproto.messages_MessageViews.views:type_name -> mtproto.MessageViews
 	224,  // 3849: mtproto.messages_MessageViews.chats:type_name -> mtproto.Chat
 	1783, // 3850: mtproto.messages_MessageViews.users:type_name -> mtproto.User
 	2176, // 3851: mtproto.TL_messages_messageViews.data2:type_name -> mtproto.messages_MessageViews
-	2665, // 3852: mtproto.messages_Messages.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3852: mtproto.messages_Messages.constructor:type_name -> mtproto.TLConstructor
 	815,  // 3853: mtproto.messages_Messages.messages:type_name -> mtproto.Message
 	389,  // 3854: mtproto.messages_Messages.topics:type_name -> mtproto.ForumTopic
 	224,  // 3855: mtproto.messages_Messages.chats:type_name -> mtproto.Chat
 	1783, // 3856: mtproto.messages_Messages.users:type_name -> mtproto.User
-	2668, // 3857: mtproto.messages_Messages.next_rate:type_name -> google.protobuf.Int32Value
-	2668, // 3858: mtproto.messages_Messages.offset_id_offset:type_name -> google.protobuf.Int32Value
+	2670, // 3857: mtproto.messages_Messages.next_rate:type_name -> google.protobuf.Int32Value
+	2670, // 3858: mtproto.messages_Messages.offset_id_offset:type_name -> google.protobuf.Int32Value
 	1339, // 3859: mtproto.messages_Messages.search_flood:type_name -> mtproto.SearchPostsFlood
 	2178, // 3860: mtproto.TL_messages_messages.data2:type_name -> mtproto.messages_Messages
 	2178, // 3861: mtproto.TL_messages_messagesSlice.data2:type_name -> mtproto.messages_Messages
 	2178, // 3862: mtproto.TL_messages_channelMessages.data2:type_name -> mtproto.messages_Messages
 	2178, // 3863: mtproto.TL_messages_messagesNotModified.data2:type_name -> mtproto.messages_Messages
-	2665, // 3864: mtproto.messages_MyStickers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3864: mtproto.messages_MyStickers.constructor:type_name -> mtproto.TLConstructor
 	1526, // 3865: mtproto.messages_MyStickers.sets:type_name -> mtproto.StickerSetCovered
 	2183, // 3866: mtproto.TL_messages_myStickers.data2:type_name -> mtproto.messages_MyStickers
-	2665, // 3867: mtproto.messages_PeerDialogs.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3867: mtproto.messages_PeerDialogs.constructor:type_name -> mtproto.TLConstructor
 	295,  // 3868: mtproto.messages_PeerDialogs.dialogs:type_name -> mtproto.Dialog
 	815,  // 3869: mtproto.messages_PeerDialogs.messages:type_name -> mtproto.Message
 	224,  // 3870: mtproto.messages_PeerDialogs.chats:type_name -> mtproto.Chat
@@ -201745,33 +201904,33 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2418, // 3872: mtproto.messages_PeerDialogs.state:type_name -> mtproto.updates_State
 	389,  // 3873: mtproto.messages_PeerDialogs.topics:type_name -> mtproto.ForumTopic
 	2185, // 3874: mtproto.TL_messages_peerDialogs.data2:type_name -> mtproto.messages_PeerDialogs
-	2665, // 3875: mtproto.messages_PeerSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3875: mtproto.messages_PeerSettings.constructor:type_name -> mtproto.TLConstructor
 	1126, // 3876: mtproto.messages_PeerSettings.settings:type_name -> mtproto.PeerSettings
 	224,  // 3877: mtproto.messages_PeerSettings.chats:type_name -> mtproto.Chat
 	1783, // 3878: mtproto.messages_PeerSettings.users:type_name -> mtproto.User
 	2187, // 3879: mtproto.TL_messages_peerSettings.data2:type_name -> mtproto.messages_PeerSettings
-	2665, // 3880: mtproto.messages_PreparedInlineMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3880: mtproto.messages_PreparedInlineMessage.constructor:type_name -> mtproto.TLConstructor
 	88,   // 3881: mtproto.messages_PreparedInlineMessage.result:type_name -> mtproto.BotInlineResult
 	445,  // 3882: mtproto.messages_PreparedInlineMessage.peer_types:type_name -> mtproto.InlineQueryPeerType
 	1783, // 3883: mtproto.messages_PreparedInlineMessage.users:type_name -> mtproto.User
 	2189, // 3884: mtproto.TL_messages_preparedInlineMessage.data2:type_name -> mtproto.messages_PreparedInlineMessage
-	2665, // 3885: mtproto.messages_QuickReplies.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3885: mtproto.messages_QuickReplies.constructor:type_name -> mtproto.TLConstructor
 	1232, // 3886: mtproto.messages_QuickReplies.quick_replies:type_name -> mtproto.QuickReply
 	815,  // 3887: mtproto.messages_QuickReplies.messages:type_name -> mtproto.Message
 	224,  // 3888: mtproto.messages_QuickReplies.chats:type_name -> mtproto.Chat
 	1783, // 3889: mtproto.messages_QuickReplies.users:type_name -> mtproto.User
 	2191, // 3890: mtproto.TL_messages_quickReplies.data2:type_name -> mtproto.messages_QuickReplies
 	2191, // 3891: mtproto.TL_messages_quickRepliesNotModified.data2:type_name -> mtproto.messages_QuickReplies
-	2665, // 3892: mtproto.messages_Reactions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3892: mtproto.messages_Reactions.constructor:type_name -> mtproto.TLConstructor
 	1234, // 3893: mtproto.messages_Reactions.reactions:type_name -> mtproto.Reaction
 	2194, // 3894: mtproto.TL_messages_reactionsNotModified.data2:type_name -> mtproto.messages_Reactions
 	2194, // 3895: mtproto.TL_messages_reactions.data2:type_name -> mtproto.messages_Reactions
-	2665, // 3896: mtproto.messages_RecentStickers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3896: mtproto.messages_RecentStickers.constructor:type_name -> mtproto.TLConstructor
 	1522, // 3897: mtproto.messages_RecentStickers.packs:type_name -> mtproto.StickerPack
 	311,  // 3898: mtproto.messages_RecentStickers.stickers:type_name -> mtproto.Document
 	2197, // 3899: mtproto.TL_messages_recentStickersNotModified.data2:type_name -> mtproto.messages_RecentStickers
 	2197, // 3900: mtproto.TL_messages_recentStickers.data2:type_name -> mtproto.messages_RecentStickers
-	2665, // 3901: mtproto.messages_SavedDialogs.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3901: mtproto.messages_SavedDialogs.constructor:type_name -> mtproto.TLConstructor
 	1332, // 3902: mtproto.messages_SavedDialogs.dialogs:type_name -> mtproto.SavedDialog
 	815,  // 3903: mtproto.messages_SavedDialogs.messages:type_name -> mtproto.Message
 	224,  // 3904: mtproto.messages_SavedDialogs.chats:type_name -> mtproto.Chat
@@ -201779,122 +201938,122 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2200, // 3906: mtproto.TL_messages_savedDialogs.data2:type_name -> mtproto.messages_SavedDialogs
 	2200, // 3907: mtproto.TL_messages_savedDialogsSlice.data2:type_name -> mtproto.messages_SavedDialogs
 	2200, // 3908: mtproto.TL_messages_savedDialogsNotModified.data2:type_name -> mtproto.messages_SavedDialogs
-	2665, // 3909: mtproto.messages_SavedGifs.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3909: mtproto.messages_SavedGifs.constructor:type_name -> mtproto.TLConstructor
 	311,  // 3910: mtproto.messages_SavedGifs.gifs:type_name -> mtproto.Document
 	2204, // 3911: mtproto.TL_messages_savedGifsNotModified.data2:type_name -> mtproto.messages_SavedGifs
 	2204, // 3912: mtproto.TL_messages_savedGifs.data2:type_name -> mtproto.messages_SavedGifs
-	2665, // 3913: mtproto.messages_SavedReactionTags.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3913: mtproto.messages_SavedReactionTags.constructor:type_name -> mtproto.TLConstructor
 	1335, // 3914: mtproto.messages_SavedReactionTags.tags:type_name -> mtproto.SavedReactionTag
 	2207, // 3915: mtproto.TL_messages_savedReactionTagsNotModified.data2:type_name -> mtproto.messages_SavedReactionTags
 	2207, // 3916: mtproto.TL_messages_savedReactionTags.data2:type_name -> mtproto.messages_SavedReactionTags
-	2665, // 3917: mtproto.messages_SearchCounter.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3917: mtproto.messages_SearchCounter.constructor:type_name -> mtproto.TLConstructor
 	979,  // 3918: mtproto.messages_SearchCounter.filter:type_name -> mtproto.MessagesFilter
 	2210, // 3919: mtproto.TL_messages_searchCounter.data2:type_name -> mtproto.messages_SearchCounter
-	2665, // 3920: mtproto.messages_SearchResultsCalendar.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3921: mtproto.messages_SearchResultsCalendar.offset_id_offset:type_name -> google.protobuf.Int32Value
+	2667, // 3920: mtproto.messages_SearchResultsCalendar.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3921: mtproto.messages_SearchResultsCalendar.offset_id_offset:type_name -> google.protobuf.Int32Value
 	1341, // 3922: mtproto.messages_SearchResultsCalendar.periods:type_name -> mtproto.SearchResultsCalendarPeriod
 	815,  // 3923: mtproto.messages_SearchResultsCalendar.messages:type_name -> mtproto.Message
 	224,  // 3924: mtproto.messages_SearchResultsCalendar.chats:type_name -> mtproto.Chat
 	1783, // 3925: mtproto.messages_SearchResultsCalendar.users:type_name -> mtproto.User
 	2212, // 3926: mtproto.TL_messages_searchResultsCalendar.data2:type_name -> mtproto.messages_SearchResultsCalendar
-	2665, // 3927: mtproto.messages_SearchResultsPositions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3927: mtproto.messages_SearchResultsPositions.constructor:type_name -> mtproto.TLConstructor
 	1343, // 3928: mtproto.messages_SearchResultsPositions.positions:type_name -> mtproto.SearchResultsPosition
 	2214, // 3929: mtproto.TL_messages_searchResultsPositions.data2:type_name -> mtproto.messages_SearchResultsPositions
-	2665, // 3930: mtproto.messages_SentEncryptedMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3930: mtproto.messages_SentEncryptedMessage.constructor:type_name -> mtproto.TLConstructor
 	362,  // 3931: mtproto.messages_SentEncryptedMessage.file:type_name -> mtproto.EncryptedFile
 	2216, // 3932: mtproto.TL_messages_sentEncryptedMessage.data2:type_name -> mtproto.messages_SentEncryptedMessage
 	2216, // 3933: mtproto.TL_messages_sentEncryptedFile.data2:type_name -> mtproto.messages_SentEncryptedMessage
-	2665, // 3934: mtproto.messages_SponsoredMessages.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3935: mtproto.messages_SponsoredMessages.posts_between:type_name -> google.protobuf.Int32Value
-	2668, // 3936: mtproto.messages_SponsoredMessages.start_delay:type_name -> google.protobuf.Int32Value
-	2668, // 3937: mtproto.messages_SponsoredMessages.between_delay:type_name -> google.protobuf.Int32Value
+	2667, // 3934: mtproto.messages_SponsoredMessages.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3935: mtproto.messages_SponsoredMessages.posts_between:type_name -> google.protobuf.Int32Value
+	2670, // 3936: mtproto.messages_SponsoredMessages.start_delay:type_name -> google.protobuf.Int32Value
+	2670, // 3937: mtproto.messages_SponsoredMessages.between_delay:type_name -> google.protobuf.Int32Value
 	1423, // 3938: mtproto.messages_SponsoredMessages.messages:type_name -> mtproto.SponsoredMessage
 	224,  // 3939: mtproto.messages_SponsoredMessages.chats:type_name -> mtproto.Chat
 	1783, // 3940: mtproto.messages_SponsoredMessages.users:type_name -> mtproto.User
-	2668, // 3941: mtproto.messages_SponsoredMessages.first_after_posts:type_name -> google.protobuf.Int32Value
+	2670, // 3941: mtproto.messages_SponsoredMessages.first_after_posts:type_name -> google.protobuf.Int32Value
 	2219, // 3942: mtproto.TL_messages_sponsoredMessages.data2:type_name -> mtproto.messages_SponsoredMessages
 	2219, // 3943: mtproto.TL_messages_sponsoredMessagesEmpty.data2:type_name -> mtproto.messages_SponsoredMessages
-	2665, // 3944: mtproto.messages_StickerSet.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3944: mtproto.messages_StickerSet.constructor:type_name -> mtproto.TLConstructor
 	1524, // 3945: mtproto.messages_StickerSet.set:type_name -> mtproto.StickerSet
 	1522, // 3946: mtproto.messages_StickerSet.packs:type_name -> mtproto.StickerPack
 	1520, // 3947: mtproto.messages_StickerSet.keywords:type_name -> mtproto.StickerKeyword
 	311,  // 3948: mtproto.messages_StickerSet.documents:type_name -> mtproto.Document
 	2222, // 3949: mtproto.TL_messages_stickerSet.data2:type_name -> mtproto.messages_StickerSet
 	2222, // 3950: mtproto.TL_messages_stickerSetNotModified.data2:type_name -> mtproto.messages_StickerSet
-	2665, // 3951: mtproto.messages_StickerSetInstallResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3951: mtproto.messages_StickerSetInstallResult.constructor:type_name -> mtproto.TLConstructor
 	1526, // 3952: mtproto.messages_StickerSetInstallResult.sets:type_name -> mtproto.StickerSetCovered
 	2225, // 3953: mtproto.TL_messages_stickerSetInstallResultSuccess.data2:type_name -> mtproto.messages_StickerSetInstallResult
 	2225, // 3954: mtproto.TL_messages_stickerSetInstallResultArchive.data2:type_name -> mtproto.messages_StickerSetInstallResult
-	2665, // 3955: mtproto.messages_Stickers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3955: mtproto.messages_Stickers.constructor:type_name -> mtproto.TLConstructor
 	311,  // 3956: mtproto.messages_Stickers.stickers:type_name -> mtproto.Document
 	2228, // 3957: mtproto.TL_messages_stickersNotModified.data2:type_name -> mtproto.messages_Stickers
 	2228, // 3958: mtproto.TL_messages_stickers.data2:type_name -> mtproto.messages_Stickers
-	2665, // 3959: mtproto.messages_TranscribedAudio.constructor:type_name -> mtproto.TLConstructor
-	2668, // 3960: mtproto.messages_TranscribedAudio.trial_remains_num:type_name -> google.protobuf.Int32Value
-	2668, // 3961: mtproto.messages_TranscribedAudio.trial_remains_until_date:type_name -> google.protobuf.Int32Value
+	2667, // 3959: mtproto.messages_TranscribedAudio.constructor:type_name -> mtproto.TLConstructor
+	2670, // 3960: mtproto.messages_TranscribedAudio.trial_remains_num:type_name -> google.protobuf.Int32Value
+	2670, // 3961: mtproto.messages_TranscribedAudio.trial_remains_until_date:type_name -> google.protobuf.Int32Value
 	2231, // 3962: mtproto.TL_messages_transcribedAudio.data2:type_name -> mtproto.messages_TranscribedAudio
-	2665, // 3963: mtproto.messages_TranslatedRichMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3963: mtproto.messages_TranslatedRichMessage.constructor:type_name -> mtproto.TLConstructor
 	1295, // 3964: mtproto.messages_TranslatedRichMessage.result:type_name -> mtproto.RichMessage
 	2233, // 3965: mtproto.TL_messages_translatedRichMessage.data2:type_name -> mtproto.messages_TranslatedRichMessage
-	2665, // 3966: mtproto.messages_TranslatedText.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3966: mtproto.messages_TranslatedText.constructor:type_name -> mtproto.TLConstructor
 	1553, // 3967: mtproto.messages_TranslatedText.result:type_name -> mtproto.TextWithEntities
 	2235, // 3968: mtproto.TL_messages_translateResult.data2:type_name -> mtproto.messages_TranslatedText
 	2235, // 3969: mtproto.TL_messages_translateNoResult.data2:type_name -> mtproto.messages_TranslatedText
 	2235, // 3970: mtproto.TL_messages_translateResultText.data2:type_name -> mtproto.messages_TranslatedText
-	2665, // 3971: mtproto.messages_VotesList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3971: mtproto.messages_VotesList.constructor:type_name -> mtproto.TLConstructor
 	956,  // 3972: mtproto.messages_VotesList.votes_VECTORMESSAGEPEERVOTE:type_name -> mtproto.MessagePeerVote
 	224,  // 3973: mtproto.messages_VotesList.chats:type_name -> mtproto.Chat
 	1783, // 3974: mtproto.messages_VotesList.users:type_name -> mtproto.User
-	2667, // 3975: mtproto.messages_VotesList.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 3975: mtproto.messages_VotesList.next_offset:type_name -> google.protobuf.StringValue
 	973,  // 3976: mtproto.messages_VotesList.votes_VECTORMESSAGEUSERVOTE:type_name -> mtproto.MessageUserVote
 	2239, // 3977: mtproto.TL_messages_votesList.data2:type_name -> mtproto.messages_VotesList
-	2665, // 3978: mtproto.messages_WebPage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3978: mtproto.messages_WebPage.constructor:type_name -> mtproto.TLConstructor
 	1838, // 3979: mtproto.messages_WebPage.webpage:type_name -> mtproto.WebPage
 	224,  // 3980: mtproto.messages_WebPage.chats:type_name -> mtproto.Chat
 	1783, // 3981: mtproto.messages_WebPage.users:type_name -> mtproto.User
 	2241, // 3982: mtproto.TL_messages_webPage.data2:type_name -> mtproto.messages_WebPage
-	2665, // 3983: mtproto.messages_WebPagePreview.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3983: mtproto.messages_WebPagePreview.constructor:type_name -> mtproto.TLConstructor
 	933,  // 3984: mtproto.messages_WebPagePreview.media:type_name -> mtproto.MessageMedia
 	224,  // 3985: mtproto.messages_WebPagePreview.chats:type_name -> mtproto.Chat
 	1783, // 3986: mtproto.messages_WebPagePreview.users:type_name -> mtproto.User
 	2243, // 3987: mtproto.TL_messages_webPagePreview.data2:type_name -> mtproto.messages_WebPagePreview
-	2665, // 3988: mtproto.payments_BankCardData.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3988: mtproto.payments_BankCardData.constructor:type_name -> mtproto.TLConstructor
 	42,   // 3989: mtproto.payments_BankCardData.open_urls:type_name -> mtproto.BankCardOpenUrl
 	2245, // 3990: mtproto.TL_payments_bankCardData.data2:type_name -> mtproto.payments_BankCardData
-	2665, // 3991: mtproto.payments_CheckCanSendGiftResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3991: mtproto.payments_CheckCanSendGiftResult.constructor:type_name -> mtproto.TLConstructor
 	1553, // 3992: mtproto.payments_CheckCanSendGiftResult.reason:type_name -> mtproto.TextWithEntities
 	2247, // 3993: mtproto.TL_payments_checkCanSendGiftResultOk.data2:type_name -> mtproto.payments_CheckCanSendGiftResult
 	2247, // 3994: mtproto.TL_payments_checkCanSendGiftResultFail.data2:type_name -> mtproto.payments_CheckCanSendGiftResult
-	2665, // 3995: mtproto.payments_CheckedGiftCode.constructor:type_name -> mtproto.TLConstructor
+	2667, // 3995: mtproto.payments_CheckedGiftCode.constructor:type_name -> mtproto.TLConstructor
 	1111, // 3996: mtproto.payments_CheckedGiftCode.from_id:type_name -> mtproto.Peer
-	2668, // 3997: mtproto.payments_CheckedGiftCode.giveaway_msg_id:type_name -> google.protobuf.Int32Value
-	2666, // 3998: mtproto.payments_CheckedGiftCode.to_id:type_name -> google.protobuf.Int64Value
-	2668, // 3999: mtproto.payments_CheckedGiftCode.used_date:type_name -> google.protobuf.Int32Value
+	2670, // 3997: mtproto.payments_CheckedGiftCode.giveaway_msg_id:type_name -> google.protobuf.Int32Value
+	2668, // 3998: mtproto.payments_CheckedGiftCode.to_id:type_name -> google.protobuf.Int64Value
+	2670, // 3999: mtproto.payments_CheckedGiftCode.used_date:type_name -> google.protobuf.Int32Value
 	224,  // 4000: mtproto.payments_CheckedGiftCode.chats:type_name -> mtproto.Chat
 	1783, // 4001: mtproto.payments_CheckedGiftCode.users:type_name -> mtproto.User
 	2250, // 4002: mtproto.TL_payments_checkedGiftCode.data2:type_name -> mtproto.payments_CheckedGiftCode
-	2665, // 4003: mtproto.payments_ConnectedStarRefBots.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4003: mtproto.payments_ConnectedStarRefBots.constructor:type_name -> mtproto.TLConstructor
 	277,  // 4004: mtproto.payments_ConnectedStarRefBots.connected_bots:type_name -> mtproto.ConnectedBotStarRef
 	1783, // 4005: mtproto.payments_ConnectedStarRefBots.users:type_name -> mtproto.User
 	2252, // 4006: mtproto.TL_payments_connectedStarRefBots.data2:type_name -> mtproto.payments_ConnectedStarRefBots
-	2665, // 4007: mtproto.payments_CurrencyRates.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4007: mtproto.payments_CurrencyRates.constructor:type_name -> mtproto.TLConstructor
 	287,  // 4008: mtproto.payments_CurrencyRates.rates:type_name -> mtproto.CurrencyRate
 	2254, // 4009: mtproto.TL_payments_currencyRates.data2:type_name -> mtproto.payments_CurrencyRates
-	2665, // 4010: mtproto.payments_ExportedInvoice.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4010: mtproto.payments_ExportedInvoice.constructor:type_name -> mtproto.TLConstructor
 	2256, // 4011: mtproto.TL_payments_exportedInvoice.data2:type_name -> mtproto.payments_ExportedInvoice
-	2665, // 4012: mtproto.payments_GiveawayInfo.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4013: mtproto.payments_GiveawayInfo.joined_too_early_date:type_name -> google.protobuf.Int32Value
-	2666, // 4014: mtproto.payments_GiveawayInfo.admin_disallowed_chat_id:type_name -> google.protobuf.Int64Value
-	2667, // 4015: mtproto.payments_GiveawayInfo.disallowed_country:type_name -> google.protobuf.StringValue
-	2667, // 4016: mtproto.payments_GiveawayInfo.gift_code_slug:type_name -> google.protobuf.StringValue
-	2666, // 4017: mtproto.payments_GiveawayInfo.stars_prize:type_name -> google.protobuf.Int64Value
-	2668, // 4018: mtproto.payments_GiveawayInfo.activated_count_FLAGINT32:type_name -> google.protobuf.Int32Value
+	2667, // 4012: mtproto.payments_GiveawayInfo.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4013: mtproto.payments_GiveawayInfo.joined_too_early_date:type_name -> google.protobuf.Int32Value
+	2668, // 4014: mtproto.payments_GiveawayInfo.admin_disallowed_chat_id:type_name -> google.protobuf.Int64Value
+	2669, // 4015: mtproto.payments_GiveawayInfo.disallowed_country:type_name -> google.protobuf.StringValue
+	2669, // 4016: mtproto.payments_GiveawayInfo.gift_code_slug:type_name -> google.protobuf.StringValue
+	2668, // 4017: mtproto.payments_GiveawayInfo.stars_prize:type_name -> google.protobuf.Int64Value
+	2670, // 4018: mtproto.payments_GiveawayInfo.activated_count_FLAGINT32:type_name -> google.protobuf.Int32Value
 	2258, // 4019: mtproto.TL_payments_giveawayInfo.data2:type_name -> mtproto.payments_GiveawayInfo
 	2258, // 4020: mtproto.TL_payments_giveawayInfoResults.data2:type_name -> mtproto.payments_GiveawayInfo
-	2665, // 4021: mtproto.payments_PaymentForm.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4021: mtproto.payments_PaymentForm.constructor:type_name -> mtproto.TLConstructor
 	1833, // 4022: mtproto.payments_PaymentForm.photo:type_name -> mtproto.WebDocument
 	748,  // 4023: mtproto.payments_PaymentForm.invoice:type_name -> mtproto.Invoice
-	2667, // 4024: mtproto.payments_PaymentForm.native_provider:type_name -> google.protobuf.StringValue
+	2669, // 4024: mtproto.payments_PaymentForm.native_provider:type_name -> google.protobuf.StringValue
 	289,  // 4025: mtproto.payments_PaymentForm.native_params:type_name -> mtproto.DataJSON
 	1105, // 4026: mtproto.payments_PaymentForm.additional_methods:type_name -> mtproto.PaymentFormMethod
 	1107, // 4027: mtproto.payments_PaymentForm.saved_info:type_name -> mtproto.PaymentRequestedInfo
@@ -201904,196 +202063,196 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2261, // 4031: mtproto.TL_payments_paymentForm.data2:type_name -> mtproto.payments_PaymentForm
 	2261, // 4032: mtproto.TL_payments_paymentFormStars.data2:type_name -> mtproto.payments_PaymentForm
 	2261, // 4033: mtproto.TL_payments_paymentFormStarGift.data2:type_name -> mtproto.payments_PaymentForm
-	2665, // 4034: mtproto.payments_PaymentReceipt.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4034: mtproto.payments_PaymentReceipt.constructor:type_name -> mtproto.TLConstructor
 	1833, // 4035: mtproto.payments_PaymentReceipt.photo:type_name -> mtproto.WebDocument
 	748,  // 4036: mtproto.payments_PaymentReceipt.invoice:type_name -> mtproto.Invoice
 	1107, // 4037: mtproto.payments_PaymentReceipt.info:type_name -> mtproto.PaymentRequestedInfo
 	1417, // 4038: mtproto.payments_PaymentReceipt.shipping:type_name -> mtproto.ShippingOption
-	2666, // 4039: mtproto.payments_PaymentReceipt.tip_amount:type_name -> google.protobuf.Int64Value
+	2668, // 4039: mtproto.payments_PaymentReceipt.tip_amount:type_name -> google.protobuf.Int64Value
 	1783, // 4040: mtproto.payments_PaymentReceipt.users:type_name -> mtproto.User
 	2265, // 4041: mtproto.TL_payments_paymentReceipt.data2:type_name -> mtproto.payments_PaymentReceipt
 	2265, // 4042: mtproto.TL_payments_paymentReceiptStars.data2:type_name -> mtproto.payments_PaymentReceipt
-	2665, // 4043: mtproto.payments_PaymentResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4043: mtproto.payments_PaymentResult.constructor:type_name -> mtproto.TLConstructor
 	1770, // 4044: mtproto.payments_PaymentResult.updates:type_name -> mtproto.Updates
 	2268, // 4045: mtproto.TL_payments_paymentResult.data2:type_name -> mtproto.payments_PaymentResult
 	2268, // 4046: mtproto.TL_payments_paymentVerificationNeeded.data2:type_name -> mtproto.payments_PaymentResult
-	2665, // 4047: mtproto.payments_ResaleStarGifts.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4047: mtproto.payments_ResaleStarGifts.constructor:type_name -> mtproto.TLConstructor
 	1431, // 4048: mtproto.payments_ResaleStarGifts.gifts:type_name -> mtproto.StarGift
-	2667, // 4049: mtproto.payments_ResaleStarGifts.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4049: mtproto.payments_ResaleStarGifts.next_offset:type_name -> google.protobuf.StringValue
 	1436, // 4050: mtproto.payments_ResaleStarGifts.attributes:type_name -> mtproto.StarGiftAttribute
-	2666, // 4051: mtproto.payments_ResaleStarGifts.attributes_hash:type_name -> google.protobuf.Int64Value
+	2668, // 4051: mtproto.payments_ResaleStarGifts.attributes_hash:type_name -> google.protobuf.Int64Value
 	224,  // 4052: mtproto.payments_ResaleStarGifts.chats:type_name -> mtproto.Chat
 	1441, // 4053: mtproto.payments_ResaleStarGifts.counters:type_name -> mtproto.StarGiftAttributeCounter
 	1783, // 4054: mtproto.payments_ResaleStarGifts.users:type_name -> mtproto.User
 	2271, // 4055: mtproto.TL_payments_resaleStarGifts.data2:type_name -> mtproto.payments_ResaleStarGifts
-	2665, // 4056: mtproto.payments_SavedInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4056: mtproto.payments_SavedInfo.constructor:type_name -> mtproto.TLConstructor
 	1107, // 4057: mtproto.payments_SavedInfo.saved_info:type_name -> mtproto.PaymentRequestedInfo
 	2273, // 4058: mtproto.TL_payments_savedInfo.data2:type_name -> mtproto.payments_SavedInfo
-	2665, // 4059: mtproto.payments_SavedStarGifts.constructor:type_name -> mtproto.TLConstructor
-	2669, // 4060: mtproto.payments_SavedStarGifts.chat_notifications_enabled:type_name -> mtproto.Bool
+	2667, // 4059: mtproto.payments_SavedStarGifts.constructor:type_name -> mtproto.TLConstructor
+	2671, // 4060: mtproto.payments_SavedStarGifts.chat_notifications_enabled:type_name -> mtproto.Bool
 	1337, // 4061: mtproto.payments_SavedStarGifts.gifts:type_name -> mtproto.SavedStarGift
-	2667, // 4062: mtproto.payments_SavedStarGifts.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4062: mtproto.payments_SavedStarGifts.next_offset:type_name -> google.protobuf.StringValue
 	224,  // 4063: mtproto.payments_SavedStarGifts.chats:type_name -> mtproto.Chat
 	1783, // 4064: mtproto.payments_SavedStarGifts.users:type_name -> mtproto.User
 	2275, // 4065: mtproto.TL_payments_savedStarGifts.data2:type_name -> mtproto.payments_SavedStarGifts
-	2665, // 4066: mtproto.payments_StarGiftActiveAuctions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4066: mtproto.payments_StarGiftActiveAuctions.constructor:type_name -> mtproto.TLConstructor
 	1434, // 4067: mtproto.payments_StarGiftActiveAuctions.auctions:type_name -> mtproto.StarGiftActiveAuctionState
 	1783, // 4068: mtproto.payments_StarGiftActiveAuctions.users:type_name -> mtproto.User
 	224,  // 4069: mtproto.payments_StarGiftActiveAuctions.chats:type_name -> mtproto.Chat
 	2277, // 4070: mtproto.TL_payments_starGiftActiveAuctionsNotModified.data2:type_name -> mtproto.payments_StarGiftActiveAuctions
 	2277, // 4071: mtproto.TL_payments_starGiftActiveAuctions.data2:type_name -> mtproto.payments_StarGiftActiveAuctions
-	2665, // 4072: mtproto.payments_StarGiftAuctionAcquiredGifts.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4072: mtproto.payments_StarGiftAuctionAcquiredGifts.constructor:type_name -> mtproto.TLConstructor
 	1453, // 4073: mtproto.payments_StarGiftAuctionAcquiredGifts.gifts:type_name -> mtproto.StarGiftAuctionAcquiredGift
 	1783, // 4074: mtproto.payments_StarGiftAuctionAcquiredGifts.users:type_name -> mtproto.User
 	224,  // 4075: mtproto.payments_StarGiftAuctionAcquiredGifts.chats:type_name -> mtproto.Chat
 	2280, // 4076: mtproto.TL_payments_starGiftAuctionAcquiredGifts.data2:type_name -> mtproto.payments_StarGiftAuctionAcquiredGifts
-	2665, // 4077: mtproto.payments_StarGiftAuctionState.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4077: mtproto.payments_StarGiftAuctionState.constructor:type_name -> mtproto.TLConstructor
 	1431, // 4078: mtproto.payments_StarGiftAuctionState.gift:type_name -> mtproto.StarGift
 	1458, // 4079: mtproto.payments_StarGiftAuctionState.state:type_name -> mtproto.StarGiftAuctionState
 	1462, // 4080: mtproto.payments_StarGiftAuctionState.user_state:type_name -> mtproto.StarGiftAuctionUserState
 	1783, // 4081: mtproto.payments_StarGiftAuctionState.users:type_name -> mtproto.User
 	224,  // 4082: mtproto.payments_StarGiftAuctionState.chats:type_name -> mtproto.Chat
 	2282, // 4083: mtproto.TL_payments_starGiftAuctionState.data2:type_name -> mtproto.payments_StarGiftAuctionState
-	2665, // 4084: mtproto.payments_StarGiftCollections.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4084: mtproto.payments_StarGiftCollections.constructor:type_name -> mtproto.TLConstructor
 	1466, // 4085: mtproto.payments_StarGiftCollections.collections:type_name -> mtproto.StarGiftCollection
 	2284, // 4086: mtproto.TL_payments_starGiftCollectionsNotModified.data2:type_name -> mtproto.payments_StarGiftCollections
 	2284, // 4087: mtproto.TL_payments_starGiftCollections.data2:type_name -> mtproto.payments_StarGiftCollections
-	2665, // 4088: mtproto.payments_StarGiftUpgradeAttributes.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4088: mtproto.payments_StarGiftUpgradeAttributes.constructor:type_name -> mtproto.TLConstructor
 	1436, // 4089: mtproto.payments_StarGiftUpgradeAttributes.attributes:type_name -> mtproto.StarGiftAttribute
 	2287, // 4090: mtproto.TL_payments_starGiftUpgradeAttributes.data2:type_name -> mtproto.payments_StarGiftUpgradeAttributes
-	2665, // 4091: mtproto.payments_StarGiftUpgradePreview.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4091: mtproto.payments_StarGiftUpgradePreview.constructor:type_name -> mtproto.TLConstructor
 	1436, // 4092: mtproto.payments_StarGiftUpgradePreview.sample_attributes:type_name -> mtproto.StarGiftAttribute
 	1468, // 4093: mtproto.payments_StarGiftUpgradePreview.prices:type_name -> mtproto.StarGiftUpgradePrice
 	1468, // 4094: mtproto.payments_StarGiftUpgradePreview.next_prices:type_name -> mtproto.StarGiftUpgradePrice
 	2289, // 4095: mtproto.TL_payments_starGiftUpgradePreview.data2:type_name -> mtproto.payments_StarGiftUpgradePreview
-	2665, // 4096: mtproto.payments_StarGiftWithdrawalUrl.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4096: mtproto.payments_StarGiftWithdrawalUrl.constructor:type_name -> mtproto.TLConstructor
 	2291, // 4097: mtproto.TL_payments_starGiftWithdrawalUrl.data2:type_name -> mtproto.payments_StarGiftWithdrawalUrl
-	2665, // 4098: mtproto.payments_StarGifts.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4098: mtproto.payments_StarGifts.constructor:type_name -> mtproto.TLConstructor
 	1431, // 4099: mtproto.payments_StarGifts.gifts:type_name -> mtproto.StarGift
 	224,  // 4100: mtproto.payments_StarGifts.chats:type_name -> mtproto.Chat
 	1783, // 4101: mtproto.payments_StarGifts.users:type_name -> mtproto.User
 	2293, // 4102: mtproto.TL_payments_starGiftsNotModified.data2:type_name -> mtproto.payments_StarGifts
 	2293, // 4103: mtproto.TL_payments_starGifts.data2:type_name -> mtproto.payments_StarGifts
-	2665, // 4104: mtproto.payments_StarsRevenueAdsAccountUrl.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4104: mtproto.payments_StarsRevenueAdsAccountUrl.constructor:type_name -> mtproto.TLConstructor
 	2296, // 4105: mtproto.TL_payments_starsRevenueAdsAccountUrl.data2:type_name -> mtproto.payments_StarsRevenueAdsAccountUrl
-	2665, // 4106: mtproto.payments_StarsRevenueStats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4106: mtproto.payments_StarsRevenueStats.constructor:type_name -> mtproto.TLConstructor
 	1506, // 4107: mtproto.payments_StarsRevenueStats.top_hours_graph:type_name -> mtproto.StatsGraph
 	1506, // 4108: mtproto.payments_StarsRevenueStats.revenue_graph:type_name -> mtproto.StatsGraph
 	1483, // 4109: mtproto.payments_StarsRevenueStats.status:type_name -> mtproto.StarsRevenueStatus
 	2298, // 4110: mtproto.TL_payments_starsRevenueStats.data2:type_name -> mtproto.payments_StarsRevenueStats
-	2665, // 4111: mtproto.payments_StarsRevenueWithdrawalUrl.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4111: mtproto.payments_StarsRevenueWithdrawalUrl.constructor:type_name -> mtproto.TLConstructor
 	2300, // 4112: mtproto.TL_payments_starsRevenueWithdrawalUrl.data2:type_name -> mtproto.payments_StarsRevenueWithdrawalUrl
-	2665, // 4113: mtproto.payments_StarsStatus.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4113: mtproto.payments_StarsStatus.constructor:type_name -> mtproto.TLConstructor
 	1472, // 4114: mtproto.payments_StarsStatus.balance_STARSAMOUNT:type_name -> mtproto.StarsAmount
 	1485, // 4115: mtproto.payments_StarsStatus.subscriptions:type_name -> mtproto.StarsSubscription
-	2667, // 4116: mtproto.payments_StarsStatus.subscriptions_next_offset:type_name -> google.protobuf.StringValue
-	2666, // 4117: mtproto.payments_StarsStatus.subscriptions_missing_balance:type_name -> google.protobuf.Int64Value
+	2669, // 4116: mtproto.payments_StarsStatus.subscriptions_next_offset:type_name -> google.protobuf.StringValue
+	2668, // 4117: mtproto.payments_StarsStatus.subscriptions_missing_balance:type_name -> google.protobuf.Int64Value
 	1491, // 4118: mtproto.payments_StarsStatus.history:type_name -> mtproto.StarsTransaction
-	2667, // 4119: mtproto.payments_StarsStatus.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4119: mtproto.payments_StarsStatus.next_offset:type_name -> google.protobuf.StringValue
 	224,  // 4120: mtproto.payments_StarsStatus.chats:type_name -> mtproto.Chat
 	1783, // 4121: mtproto.payments_StarsStatus.users:type_name -> mtproto.User
 	2302, // 4122: mtproto.TL_payments_starsStatus.data2:type_name -> mtproto.payments_StarsStatus
-	2665, // 4123: mtproto.payments_SuggestedStarRefBots.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4123: mtproto.payments_SuggestedStarRefBots.constructor:type_name -> mtproto.TLConstructor
 	1470, // 4124: mtproto.payments_SuggestedStarRefBots.suggested_bots:type_name -> mtproto.StarRefProgram
 	1783, // 4125: mtproto.payments_SuggestedStarRefBots.users:type_name -> mtproto.User
-	2667, // 4126: mtproto.payments_SuggestedStarRefBots.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4126: mtproto.payments_SuggestedStarRefBots.next_offset:type_name -> google.protobuf.StringValue
 	2304, // 4127: mtproto.TL_payments_suggestedStarRefBots.data2:type_name -> mtproto.payments_SuggestedStarRefBots
-	2665, // 4128: mtproto.payments_UniqueStarGift.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4128: mtproto.payments_UniqueStarGift.constructor:type_name -> mtproto.TLConstructor
 	1431, // 4129: mtproto.payments_UniqueStarGift.gift:type_name -> mtproto.StarGift
 	224,  // 4130: mtproto.payments_UniqueStarGift.chats:type_name -> mtproto.Chat
 	1783, // 4131: mtproto.payments_UniqueStarGift.users:type_name -> mtproto.User
 	2306, // 4132: mtproto.TL_payments_uniqueStarGift.data2:type_name -> mtproto.payments_UniqueStarGift
-	2665, // 4133: mtproto.payments_UniqueStarGiftValueInfo.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4134: mtproto.payments_UniqueStarGiftValueInfo.last_sale_date:type_name -> google.protobuf.Int32Value
-	2666, // 4135: mtproto.payments_UniqueStarGiftValueInfo.last_sale_price:type_name -> google.protobuf.Int64Value
-	2666, // 4136: mtproto.payments_UniqueStarGiftValueInfo.floor_price:type_name -> google.protobuf.Int64Value
-	2666, // 4137: mtproto.payments_UniqueStarGiftValueInfo.average_price:type_name -> google.protobuf.Int64Value
-	2668, // 4138: mtproto.payments_UniqueStarGiftValueInfo.listed_count:type_name -> google.protobuf.Int32Value
-	2668, // 4139: mtproto.payments_UniqueStarGiftValueInfo.fragment_listed_count:type_name -> google.protobuf.Int32Value
-	2667, // 4140: mtproto.payments_UniqueStarGiftValueInfo.fragment_listed_url:type_name -> google.protobuf.StringValue
+	2667, // 4133: mtproto.payments_UniqueStarGiftValueInfo.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4134: mtproto.payments_UniqueStarGiftValueInfo.last_sale_date:type_name -> google.protobuf.Int32Value
+	2668, // 4135: mtproto.payments_UniqueStarGiftValueInfo.last_sale_price:type_name -> google.protobuf.Int64Value
+	2668, // 4136: mtproto.payments_UniqueStarGiftValueInfo.floor_price:type_name -> google.protobuf.Int64Value
+	2668, // 4137: mtproto.payments_UniqueStarGiftValueInfo.average_price:type_name -> google.protobuf.Int64Value
+	2670, // 4138: mtproto.payments_UniqueStarGiftValueInfo.listed_count:type_name -> google.protobuf.Int32Value
+	2670, // 4139: mtproto.payments_UniqueStarGiftValueInfo.fragment_listed_count:type_name -> google.protobuf.Int32Value
+	2669, // 4140: mtproto.payments_UniqueStarGiftValueInfo.fragment_listed_url:type_name -> google.protobuf.StringValue
 	2308, // 4141: mtproto.TL_payments_uniqueStarGiftValueInfo.data2:type_name -> mtproto.payments_UniqueStarGiftValueInfo
-	2665, // 4142: mtproto.payments_UserStarGifts.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4142: mtproto.payments_UserStarGifts.constructor:type_name -> mtproto.TLConstructor
 	1793, // 4143: mtproto.payments_UserStarGifts.gifts:type_name -> mtproto.UserStarGift
-	2667, // 4144: mtproto.payments_UserStarGifts.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4144: mtproto.payments_UserStarGifts.next_offset:type_name -> google.protobuf.StringValue
 	1783, // 4145: mtproto.payments_UserStarGifts.users:type_name -> mtproto.User
 	2310, // 4146: mtproto.TL_payments_userStarGifts.data2:type_name -> mtproto.payments_UserStarGifts
-	2665, // 4147: mtproto.payments_ValidatedRequestedInfo.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4148: mtproto.payments_ValidatedRequestedInfo.id:type_name -> google.protobuf.StringValue
+	2667, // 4147: mtproto.payments_ValidatedRequestedInfo.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4148: mtproto.payments_ValidatedRequestedInfo.id:type_name -> google.protobuf.StringValue
 	1417, // 4149: mtproto.payments_ValidatedRequestedInfo.shipping_options:type_name -> mtproto.ShippingOption
 	2312, // 4150: mtproto.TL_payments_validatedRequestedInfo.data2:type_name -> mtproto.payments_ValidatedRequestedInfo
-	2665, // 4151: mtproto.phone_ExportedGroupCallInvite.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4151: mtproto.phone_ExportedGroupCallInvite.constructor:type_name -> mtproto.TLConstructor
 	2314, // 4152: mtproto.TL_phone_exportedGroupCallInvite.data2:type_name -> mtproto.phone_ExportedGroupCallInvite
-	2665, // 4153: mtproto.phone_GroupCall.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4153: mtproto.phone_GroupCall.constructor:type_name -> mtproto.TLConstructor
 	403,  // 4154: mtproto.phone_GroupCall.call:type_name -> mtproto.GroupCall
 	410,  // 4155: mtproto.phone_GroupCall.participants:type_name -> mtproto.GroupCallParticipant
 	224,  // 4156: mtproto.phone_GroupCall.chats:type_name -> mtproto.Chat
 	1783, // 4157: mtproto.phone_GroupCall.users:type_name -> mtproto.User
 	2316, // 4158: mtproto.TL_phone_groupCall.data2:type_name -> mtproto.phone_GroupCall
-	2665, // 4159: mtproto.phone_GroupCallStars.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4159: mtproto.phone_GroupCallStars.constructor:type_name -> mtproto.TLConstructor
 	406,  // 4160: mtproto.phone_GroupCallStars.top_donors:type_name -> mtproto.GroupCallDonor
 	224,  // 4161: mtproto.phone_GroupCallStars.chats:type_name -> mtproto.Chat
 	1783, // 4162: mtproto.phone_GroupCallStars.users:type_name -> mtproto.User
 	2318, // 4163: mtproto.TL_phone_groupCallStars.data2:type_name -> mtproto.phone_GroupCallStars
-	2665, // 4164: mtproto.phone_GroupCallStreamChannels.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4164: mtproto.phone_GroupCallStreamChannels.constructor:type_name -> mtproto.TLConstructor
 	416,  // 4165: mtproto.phone_GroupCallStreamChannels.channels:type_name -> mtproto.GroupCallStreamChannel
 	2320, // 4166: mtproto.TL_phone_groupCallStreamChannels.data2:type_name -> mtproto.phone_GroupCallStreamChannels
-	2665, // 4167: mtproto.phone_GroupCallStreamRtmpUrl.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4167: mtproto.phone_GroupCallStreamRtmpUrl.constructor:type_name -> mtproto.TLConstructor
 	2322, // 4168: mtproto.TL_phone_groupCallStreamRtmpUrl.data2:type_name -> mtproto.phone_GroupCallStreamRtmpUrl
-	2665, // 4169: mtproto.phone_GroupParticipants.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4169: mtproto.phone_GroupParticipants.constructor:type_name -> mtproto.TLConstructor
 	410,  // 4170: mtproto.phone_GroupParticipants.participants:type_name -> mtproto.GroupCallParticipant
 	224,  // 4171: mtproto.phone_GroupParticipants.chats:type_name -> mtproto.Chat
 	1783, // 4172: mtproto.phone_GroupParticipants.users:type_name -> mtproto.User
 	2324, // 4173: mtproto.TL_phone_groupParticipants.data2:type_name -> mtproto.phone_GroupParticipants
-	2665, // 4174: mtproto.phone_JoinAsPeers.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4174: mtproto.phone_JoinAsPeers.constructor:type_name -> mtproto.TLConstructor
 	1111, // 4175: mtproto.phone_JoinAsPeers.peers:type_name -> mtproto.Peer
 	224,  // 4176: mtproto.phone_JoinAsPeers.chats:type_name -> mtproto.Chat
 	1783, // 4177: mtproto.phone_JoinAsPeers.users:type_name -> mtproto.User
 	2326, // 4178: mtproto.TL_phone_joinAsPeers.data2:type_name -> mtproto.phone_JoinAsPeers
-	2665, // 4179: mtproto.phone_PhoneCall.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4179: mtproto.phone_PhoneCall.constructor:type_name -> mtproto.TLConstructor
 	1134, // 4180: mtproto.phone_PhoneCall.phone_call:type_name -> mtproto.PhoneCall
 	1783, // 4181: mtproto.phone_PhoneCall.users:type_name -> mtproto.User
 	2328, // 4182: mtproto.TL_phone_phoneCall.data2:type_name -> mtproto.phone_PhoneCall
-	2665, // 4183: mtproto.photos_Photo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4183: mtproto.photos_Photo.constructor:type_name -> mtproto.TLConstructor
 	1153, // 4184: mtproto.photos_Photo.photo:type_name -> mtproto.Photo
 	1783, // 4185: mtproto.photos_Photo.users:type_name -> mtproto.User
 	2330, // 4186: mtproto.TL_photos_photo.data2:type_name -> mtproto.photos_Photo
-	2665, // 4187: mtproto.photos_Photos.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4187: mtproto.photos_Photos.constructor:type_name -> mtproto.TLConstructor
 	1153, // 4188: mtproto.photos_Photos.photos:type_name -> mtproto.Photo
 	1783, // 4189: mtproto.photos_Photos.users:type_name -> mtproto.User
 	2332, // 4190: mtproto.TL_photos_photos.data2:type_name -> mtproto.photos_Photos
 	2332, // 4191: mtproto.TL_photos_photosSlice.data2:type_name -> mtproto.photos_Photos
-	2665, // 4192: mtproto.premium_BoostsList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4192: mtproto.premium_BoostsList.constructor:type_name -> mtproto.TLConstructor
 	54,   // 4193: mtproto.premium_BoostsList.boosts:type_name -> mtproto.Boost
-	2667, // 4194: mtproto.premium_BoostsList.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4194: mtproto.premium_BoostsList.next_offset:type_name -> google.protobuf.StringValue
 	1783, // 4195: mtproto.premium_BoostsList.users:type_name -> mtproto.User
 	2335, // 4196: mtproto.TL_premium_boostsList.data2:type_name -> mtproto.premium_BoostsList
-	2665, // 4197: mtproto.premium_BoostsStatus.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4198: mtproto.premium_BoostsStatus.gift_boosts:type_name -> google.protobuf.Int32Value
-	2668, // 4199: mtproto.premium_BoostsStatus.next_level_boosts:type_name -> google.protobuf.Int32Value
+	2667, // 4197: mtproto.premium_BoostsStatus.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4198: mtproto.premium_BoostsStatus.gift_boosts:type_name -> google.protobuf.Int32Value
+	2670, // 4199: mtproto.premium_BoostsStatus.next_level_boosts:type_name -> google.protobuf.Int32Value
 	1516, // 4200: mtproto.premium_BoostsStatus.premium_audience:type_name -> mtproto.StatsPercentValue
 	1187, // 4201: mtproto.premium_BoostsStatus.prepaid_giveaways:type_name -> mtproto.PrepaidGiveaway
 	2337, // 4202: mtproto.TL_premium_boostsStatus.data2:type_name -> mtproto.premium_BoostsStatus
-	2665, // 4203: mtproto.premium_MyBoosts.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4203: mtproto.premium_MyBoosts.constructor:type_name -> mtproto.TLConstructor
 	1004, // 4204: mtproto.premium_MyBoosts.my_boosts:type_name -> mtproto.MyBoost
 	224,  // 4205: mtproto.premium_MyBoosts.chats:type_name -> mtproto.Chat
 	1783, // 4206: mtproto.premium_MyBoosts.users:type_name -> mtproto.User
 	2339, // 4207: mtproto.TL_premium_myBoosts.data2:type_name -> mtproto.premium_MyBoosts
-	2665, // 4208: mtproto.smsjobs_EligibilityToJoin.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4208: mtproto.smsjobs_EligibilityToJoin.constructor:type_name -> mtproto.TLConstructor
 	2341, // 4209: mtproto.TL_smsjobs_eligibleToJoin.data2:type_name -> mtproto.smsjobs_EligibilityToJoin
-	2665, // 4210: mtproto.smsjobs_Status.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4211: mtproto.smsjobs_Status.last_gift_slug:type_name -> google.protobuf.StringValue
+	2667, // 4210: mtproto.smsjobs_Status.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4211: mtproto.smsjobs_Status.last_gift_slug:type_name -> google.protobuf.StringValue
 	2343, // 4212: mtproto.TL_smsjobs_status.data2:type_name -> mtproto.smsjobs_Status
-	2665, // 4213: mtproto.stats_BroadcastRevenueStats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4213: mtproto.stats_BroadcastRevenueStats.constructor:type_name -> mtproto.TLConstructor
 	1506, // 4214: mtproto.stats_BroadcastRevenueStats.top_hours_graph:type_name -> mtproto.StatsGraph
 	1506, // 4215: mtproto.stats_BroadcastRevenueStats.revenue_graph:type_name -> mtproto.StatsGraph
 	101,  // 4216: mtproto.stats_BroadcastRevenueStats.balances:type_name -> mtproto.BroadcastRevenueBalances
 	2345, // 4217: mtproto.TL_stats_broadcastRevenueStats.data2:type_name -> mtproto.stats_BroadcastRevenueStats
-	2665, // 4218: mtproto.stats_BroadcastRevenueTransactions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4218: mtproto.stats_BroadcastRevenueTransactions.constructor:type_name -> mtproto.TLConstructor
 	103,  // 4219: mtproto.stats_BroadcastRevenueTransactions.transactions:type_name -> mtproto.BroadcastRevenueTransaction
 	2347, // 4220: mtproto.TL_stats_broadcastRevenueTransactions.data2:type_name -> mtproto.stats_BroadcastRevenueTransactions
-	2665, // 4221: mtproto.stats_BroadcastRevenueWithdrawalUrl.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4221: mtproto.stats_BroadcastRevenueWithdrawalUrl.constructor:type_name -> mtproto.TLConstructor
 	2349, // 4222: mtproto.TL_stats_broadcastRevenueWithdrawalUrl.data2:type_name -> mtproto.stats_BroadcastRevenueWithdrawalUrl
-	2665, // 4223: mtproto.stats_BroadcastStats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4223: mtproto.stats_BroadcastStats.constructor:type_name -> mtproto.TLConstructor
 	1504, // 4224: mtproto.stats_BroadcastStats.period:type_name -> mtproto.StatsDateRangeDays
 	1502, // 4225: mtproto.stats_BroadcastStats.followers:type_name -> mtproto.StatsAbsValueAndPrev
 	1502, // 4226: mtproto.stats_BroadcastStats.views_per_post:type_name -> mtproto.StatsAbsValueAndPrev
@@ -202118,7 +202277,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1176, // 4245: mtproto.stats_BroadcastStats.recent_posts_interactions:type_name -> mtproto.PostInteractionCounters
 	931,  // 4246: mtproto.stats_BroadcastStats.recent_message_interactions:type_name -> mtproto.MessageInteractionCounters
 	2351, // 4247: mtproto.TL_stats_broadcastStats.data2:type_name -> mtproto.stats_BroadcastStats
-	2665, // 4248: mtproto.stats_MegagroupStats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4248: mtproto.stats_MegagroupStats.constructor:type_name -> mtproto.TLConstructor
 	1504, // 4249: mtproto.stats_MegagroupStats.period:type_name -> mtproto.StatsDateRangeDays
 	1502, // 4250: mtproto.stats_MegagroupStats.members:type_name -> mtproto.StatsAbsValueAndPrev
 	1502, // 4251: mtproto.stats_MegagroupStats.messages:type_name -> mtproto.StatsAbsValueAndPrev
@@ -202137,26 +202296,26 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1512, // 4264: mtproto.stats_MegagroupStats.top_inviters:type_name -> mtproto.StatsGroupTopInviter
 	1783, // 4265: mtproto.stats_MegagroupStats.users:type_name -> mtproto.User
 	2353, // 4266: mtproto.TL_stats_megagroupStats.data2:type_name -> mtproto.stats_MegagroupStats
-	2665, // 4267: mtproto.stats_MessageStats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4267: mtproto.stats_MessageStats.constructor:type_name -> mtproto.TLConstructor
 	1506, // 4268: mtproto.stats_MessageStats.views_graph:type_name -> mtproto.StatsGraph
 	1506, // 4269: mtproto.stats_MessageStats.reactions_by_emotion_graph:type_name -> mtproto.StatsGraph
 	2355, // 4270: mtproto.TL_stats_messageStats.data2:type_name -> mtproto.stats_MessageStats
-	2665, // 4271: mtproto.stats_PollStats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4271: mtproto.stats_PollStats.constructor:type_name -> mtproto.TLConstructor
 	1506, // 4272: mtproto.stats_PollStats.votes_graph:type_name -> mtproto.StatsGraph
 	2357, // 4273: mtproto.TL_stats_pollStats.data2:type_name -> mtproto.stats_PollStats
-	2665, // 4274: mtproto.stats_PublicForwards.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4274: mtproto.stats_PublicForwards.constructor:type_name -> mtproto.TLConstructor
 	1229, // 4275: mtproto.stats_PublicForwards.forwards:type_name -> mtproto.PublicForward
-	2667, // 4276: mtproto.stats_PublicForwards.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4276: mtproto.stats_PublicForwards.next_offset:type_name -> google.protobuf.StringValue
 	224,  // 4277: mtproto.stats_PublicForwards.chats:type_name -> mtproto.Chat
 	1783, // 4278: mtproto.stats_PublicForwards.users:type_name -> mtproto.User
 	2359, // 4279: mtproto.TL_stats_publicForwards.data2:type_name -> mtproto.stats_PublicForwards
-	2665, // 4280: mtproto.stats_StoryStats.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4280: mtproto.stats_StoryStats.constructor:type_name -> mtproto.TLConstructor
 	1506, // 4281: mtproto.stats_StoryStats.views_graph:type_name -> mtproto.StatsGraph
 	1506, // 4282: mtproto.stats_StoryStats.reactions_by_emotion_graph:type_name -> mtproto.StatsGraph
 	2361, // 4283: mtproto.TL_stats_storyStats.data2:type_name -> mtproto.stats_StoryStats
-	2665, // 4284: mtproto.stickers_SuggestedShortName.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4284: mtproto.stickers_SuggestedShortName.constructor:type_name -> mtproto.TLConstructor
 	2363, // 4285: mtproto.TL_stickers_suggestedShortName.data2:type_name -> mtproto.stickers_SuggestedShortName
-	2665, // 4286: mtproto.storage_FileType.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4286: mtproto.storage_FileType.constructor:type_name -> mtproto.TLConstructor
 	2365, // 4287: mtproto.TL_storage_fileUnknown.data2:type_name -> mtproto.storage_FileType
 	2365, // 4288: mtproto.TL_storage_filePartial.data2:type_name -> mtproto.storage_FileType
 	2365, // 4289: mtproto.TL_storage_fileJpeg.data2:type_name -> mtproto.storage_FileType
@@ -202167,11 +202326,11 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2365, // 4294: mtproto.TL_storage_fileMov.data2:type_name -> mtproto.storage_FileType
 	2365, // 4295: mtproto.TL_storage_fileMp4.data2:type_name -> mtproto.storage_FileType
 	2365, // 4296: mtproto.TL_storage_fileWebp.data2:type_name -> mtproto.storage_FileType
-	2665, // 4297: mtproto.stories_Albums.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4297: mtproto.stories_Albums.constructor:type_name -> mtproto.TLConstructor
 	1533, // 4298: mtproto.stories_Albums.albums:type_name -> mtproto.StoryAlbum
 	2376, // 4299: mtproto.TL_stories_albumsNotModified.data2:type_name -> mtproto.stories_Albums
 	2376, // 4300: mtproto.TL_stories_albums.data2:type_name -> mtproto.stories_Albums
-	2665, // 4301: mtproto.stories_AllStories.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4301: mtproto.stories_AllStories.constructor:type_name -> mtproto.TLConstructor
 	1531, // 4302: mtproto.stories_AllStories.stealth_mode:type_name -> mtproto.StoriesStealthMode
 	1128, // 4303: mtproto.stories_AllStories.peer_stories:type_name -> mtproto.PeerStories
 	224,  // 4304: mtproto.stories_AllStories.chats:type_name -> mtproto.Chat
@@ -202179,65 +202338,65 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1802, // 4306: mtproto.stories_AllStories.user_stories:type_name -> mtproto.UserStories
 	2379, // 4307: mtproto.TL_stories_allStoriesNotModified.data2:type_name -> mtproto.stories_AllStories
 	2379, // 4308: mtproto.TL_stories_allStories.data2:type_name -> mtproto.stories_AllStories
-	2665, // 4309: mtproto.stories_BoostersList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4309: mtproto.stories_BoostersList.constructor:type_name -> mtproto.TLConstructor
 	56,   // 4310: mtproto.stories_BoostersList.boosters:type_name -> mtproto.Booster
-	2667, // 4311: mtproto.stories_BoostersList.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4311: mtproto.stories_BoostersList.next_offset:type_name -> google.protobuf.StringValue
 	1783, // 4312: mtproto.stories_BoostersList.users:type_name -> mtproto.User
 	2382, // 4313: mtproto.TL_stories_boostersList.data2:type_name -> mtproto.stories_BoostersList
-	2665, // 4314: mtproto.stories_BoostsStatus.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4315: mtproto.stories_BoostsStatus.next_level_boosts:type_name -> google.protobuf.Int32Value
+	2667, // 4314: mtproto.stories_BoostsStatus.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4315: mtproto.stories_BoostsStatus.next_level_boosts:type_name -> google.protobuf.Int32Value
 	1516, // 4316: mtproto.stories_BoostsStatus.premium_audience:type_name -> mtproto.StatsPercentValue
 	2384, // 4317: mtproto.TL_stories_boostsStatus.data2:type_name -> mtproto.stories_BoostsStatus
-	2665, // 4318: mtproto.stories_CanApplyBoostResult.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4318: mtproto.stories_CanApplyBoostResult.constructor:type_name -> mtproto.TLConstructor
 	1111, // 4319: mtproto.stories_CanApplyBoostResult.current_boost:type_name -> mtproto.Peer
 	224,  // 4320: mtproto.stories_CanApplyBoostResult.chats:type_name -> mtproto.Chat
 	2386, // 4321: mtproto.TL_stories_canApplyBoostOk.data2:type_name -> mtproto.stories_CanApplyBoostResult
 	2386, // 4322: mtproto.TL_stories_canApplyBoostReplace.data2:type_name -> mtproto.stories_CanApplyBoostResult
-	2665, // 4323: mtproto.stories_CanSendStoryCount.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4323: mtproto.stories_CanSendStoryCount.constructor:type_name -> mtproto.TLConstructor
 	2389, // 4324: mtproto.TL_stories_canSendStoryCount.data2:type_name -> mtproto.stories_CanSendStoryCount
-	2665, // 4325: mtproto.stories_FoundStories.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4325: mtproto.stories_FoundStories.constructor:type_name -> mtproto.TLConstructor
 	392,  // 4326: mtproto.stories_FoundStories.stories:type_name -> mtproto.FoundStory
-	2667, // 4327: mtproto.stories_FoundStories.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4327: mtproto.stories_FoundStories.next_offset:type_name -> google.protobuf.StringValue
 	224,  // 4328: mtproto.stories_FoundStories.chats:type_name -> mtproto.Chat
 	1783, // 4329: mtproto.stories_FoundStories.users:type_name -> mtproto.User
 	2391, // 4330: mtproto.TL_stories_foundStories.data2:type_name -> mtproto.stories_FoundStories
-	2665, // 4331: mtproto.stories_PeerStories.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4331: mtproto.stories_PeerStories.constructor:type_name -> mtproto.TLConstructor
 	1128, // 4332: mtproto.stories_PeerStories.stories:type_name -> mtproto.PeerStories
 	224,  // 4333: mtproto.stories_PeerStories.chats:type_name -> mtproto.Chat
 	1783, // 4334: mtproto.stories_PeerStories.users:type_name -> mtproto.User
 	2393, // 4335: mtproto.TL_stories_peerStories.data2:type_name -> mtproto.stories_PeerStories
-	2665, // 4336: mtproto.stories_Stories.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4336: mtproto.stories_Stories.constructor:type_name -> mtproto.TLConstructor
 	1537, // 4337: mtproto.stories_Stories.stories:type_name -> mtproto.StoryItem
 	224,  // 4338: mtproto.stories_Stories.chats:type_name -> mtproto.Chat
 	1783, // 4339: mtproto.stories_Stories.users:type_name -> mtproto.User
 	2395, // 4340: mtproto.TL_stories_stories.data2:type_name -> mtproto.stories_Stories
-	2665, // 4341: mtproto.stories_StoryReactionsList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4341: mtproto.stories_StoryReactionsList.constructor:type_name -> mtproto.TLConstructor
 	1541, // 4342: mtproto.stories_StoryReactionsList.reactions:type_name -> mtproto.StoryReaction
 	224,  // 4343: mtproto.stories_StoryReactionsList.chats:type_name -> mtproto.Chat
 	1783, // 4344: mtproto.stories_StoryReactionsList.users:type_name -> mtproto.User
-	2667, // 4345: mtproto.stories_StoryReactionsList.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4345: mtproto.stories_StoryReactionsList.next_offset:type_name -> google.protobuf.StringValue
 	2397, // 4346: mtproto.TL_stories_storyReactionsList.data2:type_name -> mtproto.stories_StoryReactionsList
-	2665, // 4347: mtproto.stories_StoryViews.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4347: mtproto.stories_StoryViews.constructor:type_name -> mtproto.TLConstructor
 	1549, // 4348: mtproto.stories_StoryViews.views:type_name -> mtproto.StoryViews
 	1783, // 4349: mtproto.stories_StoryViews.users:type_name -> mtproto.User
 	2399, // 4350: mtproto.TL_stories_storyViews.data2:type_name -> mtproto.stories_StoryViews
-	2665, // 4351: mtproto.stories_StoryViewsList.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4351: mtproto.stories_StoryViewsList.constructor:type_name -> mtproto.TLConstructor
 	1545, // 4352: mtproto.stories_StoryViewsList.views:type_name -> mtproto.StoryView
 	224,  // 4353: mtproto.stories_StoryViewsList.chats:type_name -> mtproto.Chat
 	1783, // 4354: mtproto.stories_StoryViewsList.users:type_name -> mtproto.User
-	2667, // 4355: mtproto.stories_StoryViewsList.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4355: mtproto.stories_StoryViewsList.next_offset:type_name -> google.protobuf.StringValue
 	2401, // 4356: mtproto.TL_stories_storyViewsList.data2:type_name -> mtproto.stories_StoryViewsList
-	2665, // 4357: mtproto.stories_UserStories.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4357: mtproto.stories_UserStories.constructor:type_name -> mtproto.TLConstructor
 	1802, // 4358: mtproto.stories_UserStories.stories:type_name -> mtproto.UserStories
 	1783, // 4359: mtproto.stories_UserStories.users:type_name -> mtproto.User
 	2403, // 4360: mtproto.TL_stories_userStories.data2:type_name -> mtproto.stories_UserStories
-	2665, // 4361: mtproto.toncenter_ApiResponse.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4361: mtproto.toncenter_ApiResponse.constructor:type_name -> mtproto.TLConstructor
 	289,  // 4362: mtproto.toncenter_ApiResponse.response:type_name -> mtproto.DataJSON
 	2405, // 4363: mtproto.TL_toncenter_apiResponse.data2:type_name -> mtproto.toncenter_ApiResponse
-	2665, // 4364: mtproto.toncenter_StreamingUrl.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4364: mtproto.toncenter_StreamingUrl.constructor:type_name -> mtproto.TLConstructor
 	2407, // 4365: mtproto.TL_toncenter_streamingUrl.data2:type_name -> mtproto.toncenter_StreamingUrl
-	2665, // 4366: mtproto.updates_ChannelDifference.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4367: mtproto.updates_ChannelDifference.timeout:type_name -> google.protobuf.Int32Value
+	2667, // 4366: mtproto.updates_ChannelDifference.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4367: mtproto.updates_ChannelDifference.timeout:type_name -> google.protobuf.Int32Value
 	295,  // 4368: mtproto.updates_ChannelDifference.dialog:type_name -> mtproto.Dialog
 	815,  // 4369: mtproto.updates_ChannelDifference.messages:type_name -> mtproto.Message
 	224,  // 4370: mtproto.updates_ChannelDifference.chats:type_name -> mtproto.Chat
@@ -202248,7 +202407,7 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2409, // 4375: mtproto.TL_updates_channelDifferenceEmpty.data2:type_name -> mtproto.updates_ChannelDifference
 	2409, // 4376: mtproto.TL_updates_channelDifferenceTooLong.data2:type_name -> mtproto.updates_ChannelDifference
 	2409, // 4377: mtproto.TL_updates_channelDifference.data2:type_name -> mtproto.updates_ChannelDifference
-	2665, // 4378: mtproto.updates_Difference.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4378: mtproto.updates_Difference.constructor:type_name -> mtproto.TLConstructor
 	815,  // 4379: mtproto.updates_Difference.new_messages:type_name -> mtproto.Message
 	365,  // 4380: mtproto.updates_Difference.new_encrypted_messages:type_name -> mtproto.EncryptedMessage
 	1590, // 4381: mtproto.updates_Difference.other_updates:type_name -> mtproto.Update
@@ -202261,44 +202420,44 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2413, // 4388: mtproto.TL_updates_difference.data2:type_name -> mtproto.updates_Difference
 	2413, // 4389: mtproto.TL_updates_differenceSlice.data2:type_name -> mtproto.updates_Difference
 	2413, // 4390: mtproto.TL_updates_differenceTooLong.data2:type_name -> mtproto.updates_Difference
-	2665, // 4391: mtproto.updates_State.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4391: mtproto.updates_State.constructor:type_name -> mtproto.TLConstructor
 	2418, // 4392: mtproto.TL_updates_state.data2:type_name -> mtproto.updates_State
-	2665, // 4393: mtproto.upload_CdnFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4393: mtproto.upload_CdnFile.constructor:type_name -> mtproto.TLConstructor
 	2420, // 4394: mtproto.TL_upload_cdnFileReuploadNeeded.data2:type_name -> mtproto.upload_CdnFile
 	2420, // 4395: mtproto.TL_upload_cdnFile.data2:type_name -> mtproto.upload_CdnFile
-	2665, // 4396: mtproto.upload_File.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4396: mtproto.upload_File.constructor:type_name -> mtproto.TLConstructor
 	2365, // 4397: mtproto.upload_File.type:type_name -> mtproto.storage_FileType
 	383,  // 4398: mtproto.upload_File.file_hashes:type_name -> mtproto.FileHash
 	2423, // 4399: mtproto.TL_upload_file.data2:type_name -> mtproto.upload_File
 	2423, // 4400: mtproto.TL_upload_fileCdnRedirect.data2:type_name -> mtproto.upload_File
-	2665, // 4401: mtproto.upload_WebFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4401: mtproto.upload_WebFile.constructor:type_name -> mtproto.TLConstructor
 	2365, // 4402: mtproto.upload_WebFile.file_type:type_name -> mtproto.storage_FileType
 	2426, // 4403: mtproto.TL_upload_webFile.data2:type_name -> mtproto.upload_WebFile
-	2665, // 4404: mtproto.users_SavedMusic.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4404: mtproto.users_SavedMusic.constructor:type_name -> mtproto.TLConstructor
 	311,  // 4405: mtproto.users_SavedMusic.documents:type_name -> mtproto.Document
 	2428, // 4406: mtproto.TL_users_savedMusicNotModified.data2:type_name -> mtproto.users_SavedMusic
 	2428, // 4407: mtproto.TL_users_savedMusic.data2:type_name -> mtproto.users_SavedMusic
-	2665, // 4408: mtproto.users_UserFull.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4408: mtproto.users_UserFull.constructor:type_name -> mtproto.TLConstructor
 	1788, // 4409: mtproto.users_UserFull.full_user:type_name -> mtproto.UserFull
 	224,  // 4410: mtproto.users_UserFull.chats:type_name -> mtproto.Chat
 	1783, // 4411: mtproto.users_UserFull.users:type_name -> mtproto.User
 	2431, // 4412: mtproto.TL_users_userFull.data2:type_name -> mtproto.users_UserFull
-	2665, // 4413: mtproto.users_Users.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4413: mtproto.users_Users.constructor:type_name -> mtproto.TLConstructor
 	1783, // 4414: mtproto.users_Users.users:type_name -> mtproto.User
 	2433, // 4415: mtproto.TL_users_users.data2:type_name -> mtproto.users_Users
 	2433, // 4416: mtproto.TL_users_usersSlice.data2:type_name -> mtproto.users_Users
-	2665, // 4417: mtproto.wallet_EncryptedSecretPhrasePart.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4417: mtproto.wallet_EncryptedSecretPhrasePart.constructor:type_name -> mtproto.TLConstructor
 	2436, // 4418: mtproto.TL_wallet_encryptedSecretPhrasePart.data2:type_name -> mtproto.wallet_EncryptedSecretPhrasePart
-	2665, // 4419: mtproto.wallet_ExistingBalance.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4419: mtproto.wallet_ExistingBalance.constructor:type_name -> mtproto.TLConstructor
 	2438, // 4420: mtproto.TL_wallet_existingBalance.data2:type_name -> mtproto.wallet_ExistingBalance
-	2665, // 4421: mtproto.wallet_HolderDc.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4421: mtproto.wallet_HolderDc.constructor:type_name -> mtproto.TLConstructor
 	2440, // 4422: mtproto.TL_wallet_holderDc.data2:type_name -> mtproto.wallet_HolderDc
-	2665, // 4423: mtproto.wallet_NftAttribute.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4423: mtproto.wallet_NftAttribute.constructor:type_name -> mtproto.TLConstructor
 	2442, // 4424: mtproto.TL_wallet_nftAttribute.data2:type_name -> mtproto.wallet_NftAttribute
-	2665, // 4425: mtproto.wallet_NftItem.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4426: mtproto.wallet_NftItem.collection_address:type_name -> google.protobuf.StringValue
-	2667, // 4427: mtproto.wallet_NftItem.name:type_name -> google.protobuf.StringValue
-	2667, // 4428: mtproto.wallet_NftItem.description:type_name -> google.protobuf.StringValue
+	2667, // 4425: mtproto.wallet_NftItem.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4426: mtproto.wallet_NftItem.collection_address:type_name -> google.protobuf.StringValue
+	2669, // 4427: mtproto.wallet_NftItem.name:type_name -> google.protobuf.StringValue
+	2669, // 4428: mtproto.wallet_NftItem.description:type_name -> google.protobuf.StringValue
 	1833, // 4429: mtproto.wallet_NftItem.image:type_name -> mtproto.WebDocument
 	1833, // 4430: mtproto.wallet_NftItem.image_small:type_name -> mtproto.WebDocument
 	1833, // 4431: mtproto.wallet_NftItem.content_url:type_name -> mtproto.WebDocument
@@ -202307,59 +202466,59 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	289,  // 4434: mtproto.wallet_NftItem.extra:type_name -> mtproto.DataJSON
 	1431, // 4435: mtproto.wallet_NftItem.gift:type_name -> mtproto.StarGift
 	2444, // 4436: mtproto.TL_wallet_nftItem.data2:type_name -> mtproto.wallet_NftItem
-	2665, // 4437: mtproto.wallet_NftItems.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4437: mtproto.wallet_NftItems.constructor:type_name -> mtproto.TLConstructor
 	2444, // 4438: mtproto.wallet_NftItems.items:type_name -> mtproto.wallet_NftItem
-	2667, // 4439: mtproto.wallet_NftItems.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4439: mtproto.wallet_NftItems.next_offset:type_name -> google.protobuf.StringValue
 	2446, // 4440: mtproto.TL_wallet_nftItems.data2:type_name -> mtproto.wallet_NftItems
-	2665, // 4441: mtproto.wallet_ProofChallenge.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4441: mtproto.wallet_ProofChallenge.constructor:type_name -> mtproto.TLConstructor
 	2448, // 4442: mtproto.TL_wallet_proofChallenge.data2:type_name -> mtproto.wallet_ProofChallenge
-	2665, // 4443: mtproto.wallet_SecretPhraseParts.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4443: mtproto.wallet_SecretPhraseParts.constructor:type_name -> mtproto.TLConstructor
 	2450, // 4444: mtproto.TL_wallet_secretPhraseParts.data2:type_name -> mtproto.wallet_SecretPhraseParts
-	2665, // 4445: mtproto.wallet_TonConnectChallenge.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4445: mtproto.wallet_TonConnectChallenge.constructor:type_name -> mtproto.TLConstructor
 	2452, // 4446: mtproto.TL_wallet_tonConnectChallenge.data2:type_name -> mtproto.wallet_TonConnectChallenge
-	2665, // 4447: mtproto.wallet_TonConnectPending.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4447: mtproto.wallet_TonConnectPending.constructor:type_name -> mtproto.TLConstructor
 	1573, // 4448: mtproto.wallet_TonConnectPending.session:type_name -> mtproto.TonConnectSession
 	1571, // 4449: mtproto.wallet_TonConnectPending.requests:type_name -> mtproto.TonConnectRequest
 	2454, // 4450: mtproto.TL_wallet_tonConnectPending.data2:type_name -> mtproto.wallet_TonConnectPending
-	2665, // 4451: mtproto.wallet_TonConnectSessions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4451: mtproto.wallet_TonConnectSessions.constructor:type_name -> mtproto.TLConstructor
 	1573, // 4452: mtproto.wallet_TonConnectSessions.sessions:type_name -> mtproto.TonConnectSession
 	2456, // 4453: mtproto.TL_wallet_tonConnectSessions.data2:type_name -> mtproto.wallet_TonConnectSessions
-	2665, // 4454: mtproto.wallet_Transactions.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4454: mtproto.wallet_Transactions.constructor:type_name -> mtproto.TLConstructor
 	1822, // 4455: mtproto.wallet_Transactions.transactions:type_name -> mtproto.WalletTransaction
-	2667, // 4456: mtproto.wallet_Transactions.next_offset:type_name -> google.protobuf.StringValue
+	2669, // 4456: mtproto.wallet_Transactions.next_offset:type_name -> google.protobuf.StringValue
 	224,  // 4457: mtproto.wallet_Transactions.chats:type_name -> mtproto.Chat
 	1783, // 4458: mtproto.wallet_Transactions.users:type_name -> mtproto.User
 	2458, // 4459: mtproto.TL_wallet_transactions.data2:type_name -> mtproto.wallet_Transactions
-	2665, // 4460: mtproto.wallet_UserAddresses.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4460: mtproto.wallet_UserAddresses.constructor:type_name -> mtproto.TLConstructor
 	1829, // 4461: mtproto.wallet_UserAddresses.addresses:type_name -> mtproto.WalletUserAddress
 	1783, // 4462: mtproto.wallet_UserAddresses.users:type_name -> mtproto.User
 	2460, // 4463: mtproto.TL_wallet_userAddresses.data2:type_name -> mtproto.wallet_UserAddresses
-	2665, // 4464: mtproto.ExportedNoPaidMessagesToken.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4465: mtproto.ExportedNoPaidMessagesToken.expires:type_name -> google.protobuf.Int32Value
-	2665, // 4466: mtproto.ShareTheme.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4467: mtproto.ShareTheme.backdrop_id:type_name -> google.protobuf.Int32Value
+	2667, // 4464: mtproto.ExportedNoPaidMessagesToken.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4465: mtproto.ExportedNoPaidMessagesToken.expires:type_name -> google.protobuf.Int32Value
+	2667, // 4466: mtproto.ShareTheme.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4467: mtproto.ShareTheme.backdrop_id:type_name -> google.protobuf.Int32Value
 	1234, // 4468: mtproto.ShareTheme.emojis:type_name -> mtproto.Reaction
 	1431, // 4469: mtproto.ShareTheme.stargift:type_name -> mtproto.StarGift
 	679,  // 4470: mtproto.ShareTheme.stargift_INPUTSAVEDSTARGIFT:type_name -> mtproto.InputSavedStarGift
-	2665, // 4471: mtproto.ShareThemeBackdropOption.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4472: mtproto.ShareThemeBackdrops.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4471: mtproto.ShareThemeBackdropOption.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4472: mtproto.ShareThemeBackdrops.constructor:type_name -> mtproto.TLConstructor
 	2464, // 4473: mtproto.ShareThemeBackdrops.backdrops:type_name -> mtproto.ShareThemeBackdropOption
-	2665, // 4474: mtproto.InputWalletCardSticker.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4474: mtproto.InputWalletCardSticker.constructor:type_name -> mtproto.TLConstructor
 	813,  // 4475: mtproto.InputWalletCardSticker.coordinates:type_name -> mtproto.MediaAreaCoordinates
-	2665, // 4476: mtproto.wallet_CardSticker.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4476: mtproto.wallet_CardSticker.constructor:type_name -> mtproto.TLConstructor
 	813,  // 4477: mtproto.wallet_CardSticker.coordinates:type_name -> mtproto.MediaAreaCoordinates
 	2444, // 4478: mtproto.wallet_CardSticker.nft:type_name -> mtproto.wallet_NftItem
-	2665, // 4479: mtproto.wallet_Card.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4479: mtproto.wallet_Card.constructor:type_name -> mtproto.TLConstructor
 	2467, // 4480: mtproto.wallet_Card.stickers:type_name -> mtproto.wallet_CardSticker
 	2444, // 4481: mtproto.wallet_Card.bg_nft_item:type_name -> mtproto.wallet_NftItem
-	2665, // 4482: mtproto.payments_StarGiftDepositPayload.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4483: mtproto.UserWallet.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4484: mtproto.WidgetQueryType.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4482: mtproto.payments_StarGiftDepositPayload.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4483: mtproto.UserWallet.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4484: mtproto.WidgetQueryType.constructor:type_name -> mtproto.TLConstructor
 	2470, // 4485: mtproto.WidgetQueryType.wallet:type_name -> mtproto.UserWallet
 	289,  // 4486: mtproto.WidgetQueryType.sign_data:type_name -> mtproto.DataJSON
-	2665, // 4487: mtproto.messages_BotWidgetQueryAnswer.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4488: mtproto.messages_BotWidgetQueryAnswer.result:type_name -> google.protobuf.StringValue
-	2665, // 4489: mtproto.messages_WidgetPublicData.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4487: mtproto.messages_BotWidgetQueryAnswer.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4488: mtproto.messages_BotWidgetQueryAnswer.result:type_name -> google.protobuf.StringValue
+	2667, // 4489: mtproto.messages_WidgetPublicData.constructor:type_name -> mtproto.TLConstructor
 	819,  // 4490: mtproto.TL_messageActionNoPaidMessagesTokenUsed.data2:type_name -> mtproto.MessageAction
 	1824, // 4491: mtproto.TL_walletTransactionPeerChannel.data2:type_name -> mtproto.WalletTransactionPeer
 	1824, // 4492: mtproto.TL_walletTransactionPeerTelegramGift.data2:type_name -> mtproto.WalletTransactionPeer
@@ -202394,37 +202553,37 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2472, // 4521: mtproto.TL_messages_botWidgetQueryAnswer.data2:type_name -> mtproto.messages_BotWidgetQueryAnswer
 	2473, // 4522: mtproto.TL_messages_widgetPublicDataNotModified.data2:type_name -> mtproto.messages_WidgetPublicData
 	2473, // 4523: mtproto.TL_messages_widgetPublicData.data2:type_name -> mtproto.messages_WidgetPublicData
-	2665, // 4524: mtproto.WalletOnchainGiftAction.constructor:type_name -> mtproto.TLConstructor
-	2666, // 4525: mtproto.WalletOnchainGiftAction.old_price:type_name -> google.protobuf.Int64Value
-	2667, // 4526: mtproto.WalletOnchainGiftAction.counterparty_address:type_name -> google.protobuf.StringValue
-	2668, // 4527: mtproto.WalletOnchainGiftAction.expires_at:type_name -> google.protobuf.Int32Value
-	2666, // 4528: mtproto.WalletOnchainGiftAction.price_FLAGINT64:type_name -> google.protobuf.Int64Value
-	2666, // 4529: mtproto.WalletOnchainGiftAction.fine:type_name -> google.protobuf.Int64Value
-	2665, // 4530: mtproto.payments_StarGiftOnchainSalePayload.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4524: mtproto.WalletOnchainGiftAction.constructor:type_name -> mtproto.TLConstructor
+	2668, // 4525: mtproto.WalletOnchainGiftAction.old_price:type_name -> google.protobuf.Int64Value
+	2669, // 4526: mtproto.WalletOnchainGiftAction.counterparty_address:type_name -> google.protobuf.StringValue
+	2670, // 4527: mtproto.WalletOnchainGiftAction.expires_at:type_name -> google.protobuf.Int32Value
+	2668, // 4528: mtproto.WalletOnchainGiftAction.price_FLAGINT64:type_name -> google.protobuf.Int64Value
+	2668, // 4529: mtproto.WalletOnchainGiftAction.fine:type_name -> google.protobuf.Int64Value
+	2667, // 4530: mtproto.payments_StarGiftOnchainSalePayload.constructor:type_name -> mtproto.TLConstructor
 	2511, // 4531: mtproto.payments_StarGiftOnchainSalePayload.messages:type_name -> mtproto.payments_StarGiftOnchainOfferTxMessage
 	2511, // 4532: mtproto.payments_StarGiftOnchainSalePayload.gasless_messages:type_name -> mtproto.payments_StarGiftOnchainOfferTxMessage
-	2665, // 4533: mtproto.payments_StarGiftOnchainOfferTxInitState.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4534: mtproto.payments_StarGiftOnchainOfferTxMessage.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4533: mtproto.payments_StarGiftOnchainOfferTxInitState.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4534: mtproto.payments_StarGiftOnchainOfferTxMessage.constructor:type_name -> mtproto.TLConstructor
 	2510, // 4535: mtproto.payments_StarGiftOnchainOfferTxMessage.init_state:type_name -> mtproto.payments_StarGiftOnchainOfferTxInitState
-	2665, // 4536: mtproto.payments_StarGiftOnchainOfferTx.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4536: mtproto.payments_StarGiftOnchainOfferTx.constructor:type_name -> mtproto.TLConstructor
 	2511, // 4537: mtproto.payments_StarGiftOnchainOfferTx.message:type_name -> mtproto.payments_StarGiftOnchainOfferTxMessage
 	2511, // 4538: mtproto.payments_StarGiftOnchainOfferTx.gasless_message:type_name -> mtproto.payments_StarGiftOnchainOfferTxMessage
-	2666, // 4539: mtproto.payments_StarGiftOnchainOfferTx.rent_budget:type_name -> google.protobuf.Int64Value
-	2666, // 4540: mtproto.payments_StarGiftOnchainOfferTx.execution_allowance:type_name -> google.protobuf.Int64Value
-	2666, // 4541: mtproto.payments_StarGiftOnchainOfferTx.forward_amount:type_name -> google.protobuf.Int64Value
-	2666, // 4542: mtproto.payments_StarGiftOnchainOfferTx.fine:type_name -> google.protobuf.Int64Value
-	2665, // 4543: mtproto.InputAiComposeStyle.constructor:type_name -> mtproto.TLConstructor
+	2668, // 4539: mtproto.payments_StarGiftOnchainOfferTx.rent_budget:type_name -> google.protobuf.Int64Value
+	2668, // 4540: mtproto.payments_StarGiftOnchainOfferTx.execution_allowance:type_name -> google.protobuf.Int64Value
+	2668, // 4541: mtproto.payments_StarGiftOnchainOfferTx.forward_amount:type_name -> google.protobuf.Int64Value
+	2668, // 4542: mtproto.payments_StarGiftOnchainOfferTx.fine:type_name -> google.protobuf.Int64Value
+	2667, // 4543: mtproto.InputAiComposeStyle.constructor:type_name -> mtproto.TLConstructor
 	452,  // 4544: mtproto.InputAiComposeStyle.tone:type_name -> mtproto.InputAiComposeTone
-	2667, // 4545: mtproto.InputAiComposeStyle.to_lang:type_name -> google.protobuf.StringValue
-	2665, // 4546: mtproto.TranscriptionModel.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4545: mtproto.InputAiComposeStyle.to_lang:type_name -> google.protobuf.StringValue
+	2667, // 4546: mtproto.TranscriptionModel.constructor:type_name -> mtproto.TLConstructor
 	311,  // 4547: mtproto.TranscriptionModel.document:type_name -> mtproto.Document
-	2665, // 4548: mtproto.BotProfileWidget.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4549: mtproto.BotProfileWidget.public_data:type_name -> google.protobuf.StringValue
-	2666, // 4550: mtproto.BotProfileWidget.public_data_hash:type_name -> google.protobuf.Int64Value
-	2667, // 4551: mtproto.BotProfileWidget.chat_data:type_name -> google.protobuf.StringValue
-	2665, // 4552: mtproto.FeedPosition.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4548: mtproto.BotProfileWidget.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4549: mtproto.BotProfileWidget.public_data:type_name -> google.protobuf.StringValue
+	2668, // 4550: mtproto.BotProfileWidget.public_data_hash:type_name -> google.protobuf.Int64Value
+	2669, // 4551: mtproto.BotProfileWidget.chat_data:type_name -> google.protobuf.StringValue
+	2667, // 4552: mtproto.FeedPosition.constructor:type_name -> mtproto.TLConstructor
 	1111, // 4553: mtproto.FeedPosition.peer:type_name -> mtproto.Peer
-	2665, // 4554: mtproto.feed_FeedMessages.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4554: mtproto.feed_FeedMessages.constructor:type_name -> mtproto.TLConstructor
 	2516, // 4555: mtproto.feed_FeedMessages.max_position:type_name -> mtproto.FeedPosition
 	2516, // 4556: mtproto.feed_FeedMessages.min_position:type_name -> mtproto.FeedPosition
 	2516, // 4557: mtproto.feed_FeedMessages.read_max_position:type_name -> mtproto.FeedPosition
@@ -202432,33 +202591,33 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	224,  // 4559: mtproto.feed_FeedMessages.chats:type_name -> mtproto.Chat
 	1783, // 4560: mtproto.feed_FeedMessages.users:type_name -> mtproto.User
 	2574, // 4561: mtproto.feed_FeedMessages.settings:type_name -> mtproto.FeedSettings
-	2665, // 4562: mtproto.FeedItem.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4562: mtproto.FeedItem.constructor:type_name -> mtproto.TLConstructor
 	815,  // 4563: mtproto.FeedItem.message:type_name -> mtproto.Message
 	815,  // 4564: mtproto.FeedItem.messages:type_name -> mtproto.Message
-	2665, // 4565: mtproto.feed_ForYouFeed.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4565: mtproto.feed_ForYouFeed.constructor:type_name -> mtproto.TLConstructor
 	2518, // 4566: mtproto.feed_ForYouFeed.items:type_name -> mtproto.FeedItem
 	224,  // 4567: mtproto.feed_ForYouFeed.chats:type_name -> mtproto.Chat
 	1783, // 4568: mtproto.feed_ForYouFeed.users:type_name -> mtproto.User
-	2666, // 4569: mtproto.feed_ForYouFeed.recommendation_id:type_name -> google.protobuf.Int64Value
-	2665, // 4570: mtproto.feed_InterestCategory.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4571: mtproto.feed_InterestCategory.emoji:type_name -> google.protobuf.StringValue
-	2666, // 4572: mtproto.feed_InterestCategory.emoji_document_id:type_name -> google.protobuf.Int64Value
-	2665, // 4573: mtproto.feed_InterestCategories.constructor:type_name -> mtproto.TLConstructor
+	2668, // 4569: mtproto.feed_ForYouFeed.recommendation_id:type_name -> google.protobuf.Int64Value
+	2667, // 4570: mtproto.feed_InterestCategory.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4571: mtproto.feed_InterestCategory.emoji:type_name -> google.protobuf.StringValue
+	2668, // 4572: mtproto.feed_InterestCategory.emoji_document_id:type_name -> google.protobuf.Int64Value
+	2667, // 4573: mtproto.feed_InterestCategories.constructor:type_name -> mtproto.TLConstructor
 	2520, // 4574: mtproto.feed_InterestCategories.categories:type_name -> mtproto.feed_InterestCategory
-	2665, // 4575: mtproto.InputFeedEvent.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4575: mtproto.InputFeedEvent.constructor:type_name -> mtproto.TLConstructor
 	620,  // 4576: mtproto.InputFeedEvent.peer:type_name -> mtproto.InputPeer
-	2666, // 4577: mtproto.InputFeedEvent.recommendation_id:type_name -> google.protobuf.Int64Value
-	2668, // 4578: mtproto.InputFeedEvent.recommendation_rank:type_name -> google.protobuf.Int32Value
-	2667, // 4579: mtproto.InputFeedEvent.recommendation_role:type_name -> google.protobuf.StringValue
-	2667, // 4580: mtproto.InputFeedEvent.kind:type_name -> google.protobuf.StringValue
-	2668, // 4581: mtproto.InputFeedEvent.duration_ms:type_name -> google.protobuf.Int32Value
-	2668, // 4582: mtproto.InputFeedEvent.event_time:type_name -> google.protobuf.Int32Value
-	2666, // 4583: mtproto.InputFeedEvent.random_id:type_name -> google.protobuf.Int64Value
-	2665, // 4584: mtproto.VoipModel.constructor:type_name -> mtproto.TLConstructor
+	2668, // 4577: mtproto.InputFeedEvent.recommendation_id:type_name -> google.protobuf.Int64Value
+	2670, // 4578: mtproto.InputFeedEvent.recommendation_rank:type_name -> google.protobuf.Int32Value
+	2669, // 4579: mtproto.InputFeedEvent.recommendation_role:type_name -> google.protobuf.StringValue
+	2669, // 4580: mtproto.InputFeedEvent.kind:type_name -> google.protobuf.StringValue
+	2670, // 4581: mtproto.InputFeedEvent.duration_ms:type_name -> google.protobuf.Int32Value
+	2670, // 4582: mtproto.InputFeedEvent.event_time:type_name -> google.protobuf.Int32Value
+	2668, // 4583: mtproto.InputFeedEvent.random_id:type_name -> google.protobuf.Int64Value
+	2667, // 4584: mtproto.VoipModel.constructor:type_name -> mtproto.TLConstructor
 	311,  // 4585: mtproto.VoipModel.document:type_name -> mtproto.Document
-	2665, // 4586: mtproto.wallet_StakingInfo.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4587: mtproto.wallet_StakingPrepared.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4588: mtproto.WalletStakingAction.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4586: mtproto.wallet_StakingInfo.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4587: mtproto.wallet_StakingPrepared.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4588: mtproto.WalletStakingAction.constructor:type_name -> mtproto.TLConstructor
 	819,  // 4589: mtproto.TL_messageActionStarGiftOnchainOffer.data2:type_name -> mtproto.MessageAction
 	819,  // 4590: mtproto.TL_messageActionBotInvite.data2:type_name -> mtproto.MessageAction
 	1824, // 4591: mtproto.TL_walletTransactionPeerOnchainGift.data2:type_name -> mtproto.WalletTransactionPeer
@@ -202500,41 +202659,41 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2526, // 4627: mtproto.TL_walletStakingActionDeposit.data2:type_name -> mtproto.WalletStakingAction
 	2526, // 4628: mtproto.TL_walletStakingActionWithdraw.data2:type_name -> mtproto.WalletStakingAction
 	2526, // 4629: mtproto.TL_walletStakingActionWithdrawPending.data2:type_name -> mtproto.WalletStakingAction
-	2665, // 4630: mtproto.InputSimInfo.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4631: mtproto.InputSimInfo.subscription_id:type_name -> google.protobuf.Int32Value
-	2667, // 4632: mtproto.InputSimInfo.carrier:type_name -> google.protobuf.StringValue
-	2667, // 4633: mtproto.InputSimInfo.ios_token:type_name -> google.protobuf.StringValue
-	2665, // 4634: mtproto.InputSimBindDiagnosticSubscription.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4635: mtproto.InputSimBindDiagnosticSubscription.slot_index:type_name -> google.protobuf.Int32Value
-	2668, // 4636: mtproto.InputSimBindDiagnosticSubscription.sim_state:type_name -> google.protobuf.Int32Value
-	2667, // 4637: mtproto.InputSimBindDiagnosticSubscription.home_mcc_mnc:type_name -> google.protobuf.StringValue
-	2665, // 4638: mtproto.InputSimBindDiagnosticEvent.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4639: mtproto.InputSimBindDiagnosticEvent.correlation_id:type_name -> google.protobuf.StringValue
+	2667, // 4630: mtproto.InputSimInfo.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4631: mtproto.InputSimInfo.subscription_id:type_name -> google.protobuf.Int32Value
+	2669, // 4632: mtproto.InputSimInfo.carrier:type_name -> google.protobuf.StringValue
+	2669, // 4633: mtproto.InputSimInfo.ios_token:type_name -> google.protobuf.StringValue
+	2667, // 4634: mtproto.InputSimBindDiagnosticSubscription.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4635: mtproto.InputSimBindDiagnosticSubscription.slot_index:type_name -> google.protobuf.Int32Value
+	2670, // 4636: mtproto.InputSimBindDiagnosticSubscription.sim_state:type_name -> google.protobuf.Int32Value
+	2669, // 4637: mtproto.InputSimBindDiagnosticSubscription.home_mcc_mnc:type_name -> google.protobuf.StringValue
+	2667, // 4638: mtproto.InputSimBindDiagnosticEvent.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4639: mtproto.InputSimBindDiagnosticEvent.correlation_id:type_name -> google.protobuf.StringValue
 	2569, // 4640: mtproto.InputSimBindDiagnosticEvent.subscriptions:type_name -> mtproto.InputSimBindDiagnosticSubscription
-	2668, // 4641: mtproto.InputSimBindDiagnosticEvent.active_subscription_count:type_name -> google.protobuf.Int32Value
-	2668, // 4642: mtproto.InputSimBindDiagnosticEvent.background_seconds:type_name -> google.protobuf.Int32Value
-	2668, // 4643: mtproto.InputSimBindDiagnosticEvent.check_duration_ms:type_name -> google.protobuf.Int32Value
-	2667, // 4644: mtproto.InputSimBindDiagnosticEvent.reason:type_name -> google.protobuf.StringValue
-	2667, // 4645: mtproto.InputSimBindDiagnosticEvent.ui_event:type_name -> google.protobuf.StringValue
-	2668, // 4646: mtproto.InputSimBindDiagnosticEvent.local_bound_subscription_id:type_name -> google.protobuf.Int32Value
-	2667, // 4647: mtproto.InputSimBindDiagnosticEvent.code_entry:type_name -> google.protobuf.StringValue
-	2667, // 4648: mtproto.InputSimBindDiagnosticEvent.retriever_result:type_name -> google.protobuf.StringValue
-	2667, // 4649: mtproto.InputSimBindDiagnosticEvent.retriever_error:type_name -> google.protobuf.StringValue
-	2668, // 4650: mtproto.InputSimBindDiagnosticEvent.cached_state_age_seconds:type_name -> google.protobuf.Int32Value
-	2667, // 4651: mtproto.InputSimBindDiagnosticEvent.last_server_outcome:type_name -> google.protobuf.StringValue
+	2670, // 4641: mtproto.InputSimBindDiagnosticEvent.active_subscription_count:type_name -> google.protobuf.Int32Value
+	2670, // 4642: mtproto.InputSimBindDiagnosticEvent.background_seconds:type_name -> google.protobuf.Int32Value
+	2670, // 4643: mtproto.InputSimBindDiagnosticEvent.check_duration_ms:type_name -> google.protobuf.Int32Value
+	2669, // 4644: mtproto.InputSimBindDiagnosticEvent.reason:type_name -> google.protobuf.StringValue
+	2669, // 4645: mtproto.InputSimBindDiagnosticEvent.ui_event:type_name -> google.protobuf.StringValue
+	2670, // 4646: mtproto.InputSimBindDiagnosticEvent.local_bound_subscription_id:type_name -> google.protobuf.Int32Value
+	2669, // 4647: mtproto.InputSimBindDiagnosticEvent.code_entry:type_name -> google.protobuf.StringValue
+	2669, // 4648: mtproto.InputSimBindDiagnosticEvent.retriever_result:type_name -> google.protobuf.StringValue
+	2669, // 4649: mtproto.InputSimBindDiagnosticEvent.retriever_error:type_name -> google.protobuf.StringValue
+	2670, // 4650: mtproto.InputSimBindDiagnosticEvent.cached_state_age_seconds:type_name -> google.protobuf.Int32Value
+	2669, // 4651: mtproto.InputSimBindDiagnosticEvent.last_server_outcome:type_name -> google.protobuf.StringValue
 	2568, // 4652: mtproto.InputSimBindDiagnosticEvent.sim:type_name -> mtproto.InputSimInfo
-	2665, // 4653: mtproto.account_SimBindState.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4654: mtproto.account_SimBindState.until_date:type_name -> google.protobuf.Int32Value
-	2665, // 4655: mtproto.account_SimBindChallenge.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4656: mtproto.FeedSourcesSettings.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4657: mtproto.FeedSettings.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4658: mtproto.FeedSettings.for_you_translate_to_lang:type_name -> google.protobuf.StringValue
-	2665, // 4659: mtproto.InputFeedPost.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4653: mtproto.account_SimBindState.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4654: mtproto.account_SimBindState.until_date:type_name -> google.protobuf.Int32Value
+	2667, // 4655: mtproto.account_SimBindChallenge.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4656: mtproto.FeedSourcesSettings.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4657: mtproto.FeedSettings.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4658: mtproto.FeedSettings.for_you_translate_to_lang:type_name -> google.protobuf.StringValue
+	2667, // 4659: mtproto.InputFeedPost.constructor:type_name -> mtproto.TLConstructor
 	620,  // 4660: mtproto.InputFeedPost.peer:type_name -> mtproto.InputPeer
 	1553, // 4661: mtproto.InputFeedPost.text:type_name -> mtproto.TextWithEntities
-	2665, // 4662: mtproto.feed_HiddenChannel.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4662: mtproto.feed_HiddenChannel.constructor:type_name -> mtproto.TLConstructor
 	1111, // 4663: mtproto.feed_HiddenChannel.peer:type_name -> mtproto.Peer
-	2665, // 4664: mtproto.feed_HiddenChannels.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4664: mtproto.feed_HiddenChannels.constructor:type_name -> mtproto.TLConstructor
 	2576, // 4665: mtproto.feed_HiddenChannels.items:type_name -> mtproto.feed_HiddenChannel
 	224,  // 4666: mtproto.feed_HiddenChannels.chats:type_name -> mtproto.Chat
 	1783, // 4667: mtproto.feed_HiddenChannels.users:type_name -> mtproto.User
@@ -202551,60 +202710,60 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	2575, // 4678: mtproto.TL_inputFeedPostText.data2:type_name -> mtproto.InputFeedPost
 	2576, // 4679: mtproto.TL_feed_hiddenChannel.data2:type_name -> mtproto.feed_HiddenChannel
 	2577, // 4680: mtproto.TL_feed_hiddenChannels.data2:type_name -> mtproto.feed_HiddenChannels
-	2665, // 4681: mtproto.PlumaMusicTrack.constructor:type_name -> mtproto.TLConstructor
-	2666, // 4682: mtproto.PlumaMusicTrack.album_id:type_name -> google.protobuf.Int64Value
-	2667, // 4683: mtproto.PlumaMusicTrack.album:type_name -> google.protobuf.StringValue
-	2666, // 4684: mtproto.PlumaMusicTrack.artist_id:type_name -> google.protobuf.Int64Value
+	2667, // 4681: mtproto.PlumaMusicTrack.constructor:type_name -> mtproto.TLConstructor
+	2668, // 4682: mtproto.PlumaMusicTrack.album_id:type_name -> google.protobuf.Int64Value
+	2669, // 4683: mtproto.PlumaMusicTrack.album:type_name -> google.protobuf.StringValue
+	2668, // 4684: mtproto.PlumaMusicTrack.artist_id:type_name -> google.protobuf.Int64Value
 	1153, // 4685: mtproto.PlumaMusicTrack.cover:type_name -> mtproto.Photo
-	2665, // 4686: mtproto.PlumaMusicAlbum.constructor:type_name -> mtproto.TLConstructor
-	2666, // 4687: mtproto.PlumaMusicAlbum.artist_id:type_name -> google.protobuf.Int64Value
-	2668, // 4688: mtproto.PlumaMusicAlbum.year:type_name -> google.protobuf.Int32Value
+	2667, // 4686: mtproto.PlumaMusicAlbum.constructor:type_name -> mtproto.TLConstructor
+	2668, // 4687: mtproto.PlumaMusicAlbum.artist_id:type_name -> google.protobuf.Int64Value
+	2670, // 4688: mtproto.PlumaMusicAlbum.year:type_name -> google.protobuf.Int32Value
 	1153, // 4689: mtproto.PlumaMusicAlbum.cover:type_name -> mtproto.Photo
-	2665, // 4690: mtproto.PlumaMusicArtist.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4690: mtproto.PlumaMusicArtist.constructor:type_name -> mtproto.TLConstructor
 	1153, // 4691: mtproto.PlumaMusicArtist.photo:type_name -> mtproto.Photo
-	2665, // 4692: mtproto.PlumaMusicPlaylist.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4693: mtproto.PlumaMusicPlaylist.about:type_name -> google.protobuf.StringValue
+	2667, // 4692: mtproto.PlumaMusicPlaylist.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4693: mtproto.PlumaMusicPlaylist.about:type_name -> google.protobuf.StringValue
 	1153, // 4694: mtproto.PlumaMusicPlaylist.cover:type_name -> mtproto.Photo
-	2665, // 4695: mtproto.InputPlumaMusicPlaylist.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4696: mtproto.InputPlumaMusicItem.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4695: mtproto.InputPlumaMusicPlaylist.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4696: mtproto.InputPlumaMusicItem.constructor:type_name -> mtproto.TLConstructor
 	2595, // 4697: mtproto.InputPlumaMusicItem.playlist:type_name -> mtproto.InputPlumaMusicPlaylist
-	2665, // 4698: mtproto.PlumaMusicFilter.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4699: mtproto.PlumaMusicChart.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4700: mtproto.PlumaMusicQuality.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4701: mtproto.PlumaMusicPlaybackState.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4702: mtproto.PlumaMusicSection.constructor:type_name -> mtproto.TLConstructor
-	2667, // 4703: mtproto.PlumaMusicSection.title:type_name -> google.protobuf.StringValue
+	2667, // 4698: mtproto.PlumaMusicFilter.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4699: mtproto.PlumaMusicChart.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4700: mtproto.PlumaMusicQuality.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4701: mtproto.PlumaMusicPlaybackState.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4702: mtproto.PlumaMusicSection.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4703: mtproto.PlumaMusicSection.title:type_name -> google.protobuf.StringValue
 	2591, // 4704: mtproto.PlumaMusicSection.tracks:type_name -> mtproto.PlumaMusicTrack
 	2592, // 4705: mtproto.PlumaMusicSection.albums:type_name -> mtproto.PlumaMusicAlbum
 	2593, // 4706: mtproto.PlumaMusicSection.artists:type_name -> mtproto.PlumaMusicArtist
 	2594, // 4707: mtproto.PlumaMusicSection.playlists:type_name -> mtproto.PlumaMusicPlaylist
-	2665, // 4708: mtproto.PlumaMusicLyricsLine.constructor:type_name -> mtproto.TLConstructor
-	2668, // 4709: mtproto.PlumaMusicLyricsLine.time_ms:type_name -> google.protobuf.Int32Value
-	2665, // 4710: mtproto.PlumaUserListening.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4708: mtproto.PlumaMusicLyricsLine.constructor:type_name -> mtproto.TLConstructor
+	2670, // 4709: mtproto.PlumaMusicLyricsLine.time_ms:type_name -> google.protobuf.Int32Value
+	2667, // 4710: mtproto.PlumaUserListening.constructor:type_name -> mtproto.TLConstructor
 	2591, // 4711: mtproto.PlumaUserListening.track:type_name -> mtproto.PlumaMusicTrack
-	2665, // 4712: mtproto.plumaMusic_Home.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4712: mtproto.plumaMusic_Home.constructor:type_name -> mtproto.TLConstructor
 	2601, // 4713: mtproto.plumaMusic_Home.sections:type_name -> mtproto.PlumaMusicSection
-	2665, // 4714: mtproto.plumaMusic_Items.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4714: mtproto.plumaMusic_Items.constructor:type_name -> mtproto.TLConstructor
 	2591, // 4715: mtproto.plumaMusic_Items.tracks:type_name -> mtproto.PlumaMusicTrack
 	2592, // 4716: mtproto.plumaMusic_Items.albums:type_name -> mtproto.PlumaMusicAlbum
 	2593, // 4717: mtproto.plumaMusic_Items.artists:type_name -> mtproto.PlumaMusicArtist
 	2594, // 4718: mtproto.plumaMusic_Items.playlists:type_name -> mtproto.PlumaMusicPlaylist
-	2667, // 4719: mtproto.plumaMusic_Items.next_offset:type_name -> google.protobuf.StringValue
-	2665, // 4720: mtproto.plumaMusic_AlbumFull.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4719: mtproto.plumaMusic_Items.next_offset:type_name -> google.protobuf.StringValue
+	2667, // 4720: mtproto.plumaMusic_AlbumFull.constructor:type_name -> mtproto.TLConstructor
 	2592, // 4721: mtproto.plumaMusic_AlbumFull.album:type_name -> mtproto.PlumaMusicAlbum
 	2591, // 4722: mtproto.plumaMusic_AlbumFull.tracks:type_name -> mtproto.PlumaMusicTrack
-	2665, // 4723: mtproto.plumaMusic_ArtistFull.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4723: mtproto.plumaMusic_ArtistFull.constructor:type_name -> mtproto.TLConstructor
 	2593, // 4724: mtproto.plumaMusic_ArtistFull.artist:type_name -> mtproto.PlumaMusicArtist
 	2591, // 4725: mtproto.plumaMusic_ArtistFull.top_tracks:type_name -> mtproto.PlumaMusicTrack
 	2592, // 4726: mtproto.plumaMusic_ArtistFull.albums:type_name -> mtproto.PlumaMusicAlbum
-	2665, // 4727: mtproto.plumaMusic_PlaylistFull.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4727: mtproto.plumaMusic_PlaylistFull.constructor:type_name -> mtproto.TLConstructor
 	2594, // 4728: mtproto.plumaMusic_PlaylistFull.playlist:type_name -> mtproto.PlumaMusicPlaylist
 	2591, // 4729: mtproto.plumaMusic_PlaylistFull.tracks:type_name -> mtproto.PlumaMusicTrack
 	1783, // 4730: mtproto.plumaMusic_PlaylistFull.users:type_name -> mtproto.User
-	2665, // 4731: mtproto.plumaMusic_LibraryIds.constructor:type_name -> mtproto.TLConstructor
-	2665, // 4732: mtproto.plumaMusic_Lyrics.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4731: mtproto.plumaMusic_LibraryIds.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4732: mtproto.plumaMusic_Lyrics.constructor:type_name -> mtproto.TLConstructor
 	2602, // 4733: mtproto.plumaMusic_Lyrics.lines:type_name -> mtproto.PlumaMusicLyricsLine
-	2665, // 4734: mtproto.plumaMusic_TrackFile.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4734: mtproto.plumaMusic_TrackFile.constructor:type_name -> mtproto.TLConstructor
 	2591, // 4735: mtproto.plumaMusic_TrackFile.track:type_name -> mtproto.PlumaMusicTrack
 	311,  // 4736: mtproto.plumaMusic_TrackFile.document:type_name -> mtproto.Document
 	2599, // 4737: mtproto.plumaMusic_TrackFile.quality:type_name -> mtproto.PlumaMusicQuality
@@ -202657,17 +202816,20 @@ var file_schema_tl_sync_proto_depIdxs = []int32{
 	1590, // 4784: mtproto.TL_updatePlumaMusicTrack.data2:type_name -> mtproto.Update
 	1590, // 4785: mtproto.TL_updatePlumaMusicLibrary.data2:type_name -> mtproto.Update
 	1590, // 4786: mtproto.TL_updatePlumaUserListening.data2:type_name -> mtproto.Update
-	2665, // 4787: mtproto.plumaMusic_Player.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4787: mtproto.plumaMusic_Player.constructor:type_name -> mtproto.TLConstructor
 	2591, // 4788: mtproto.plumaMusic_Player.queue:type_name -> mtproto.PlumaMusicTrack
 	2661, // 4789: mtproto.TL_plumaMusic_player.data2:type_name -> mtproto.plumaMusic_Player
-	2665, // 4790: mtproto.PlumaMusicTransfer.constructor:type_name -> mtproto.TLConstructor
+	2667, // 4790: mtproto.PlumaMusicTransfer.constructor:type_name -> mtproto.TLConstructor
 	2594, // 4791: mtproto.PlumaMusicTransfer.playlist:type_name -> mtproto.PlumaMusicPlaylist
 	2663, // 4792: mtproto.TL_plumaMusicTransfer.data2:type_name -> mtproto.PlumaMusicTransfer
-	4793, // [4793:4793] is the sub-list for method output_type
-	4793, // [4793:4793] is the sub-list for method input_type
-	4793, // [4793:4793] is the sub-list for extension type_name
-	4793, // [4793:4793] is the sub-list for extension extendee
-	0,    // [0:4793] is the sub-list for field type_name
+	2667, // 4793: mtproto.PlumaMusicSignIn.constructor:type_name -> mtproto.TLConstructor
+	2669, // 4794: mtproto.PlumaMusicSignIn.error:type_name -> google.protobuf.StringValue
+	2665, // 4795: mtproto.TL_plumaMusicSignIn.data2:type_name -> mtproto.PlumaMusicSignIn
+	4796, // [4796:4796] is the sub-list for method output_type
+	4796, // [4796:4796] is the sub-list for method input_type
+	4796, // [4796:4796] is the sub-list for extension type_name
+	4796, // [4796:4796] is the sub-list for extension extendee
+	0,    // [0:4796] is the sub-list for field type_name
 }
 
 func init() { file_schema_tl_sync_proto_init() }
@@ -202683,7 +202845,7 @@ func file_schema_tl_sync_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_schema_tl_sync_proto_rawDesc), len(file_schema_tl_sync_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2665,
+			NumMessages:   2667,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -37,6 +37,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/catalog"
 	"github.com/teamgram/teamgram-server/pkg/conf"
 	"github.com/teamgram/teamgram-server/pkg/env2"
+	"github.com/teamgram/teamgram-server/pkg/musicsignin"
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/kv"
@@ -132,17 +133,23 @@ func setupOAuth(c config.Config, h *links.Handler, b *links.Builder, db *sqlx.DB
 	if err != nil {
 		return err
 	}
+	store := kv.NewStore(c.KV)
 	p := &oauth.Provider{
 		Issuer:   issuer,
 		Site:     b.Site,
 		Keys:     keys,
-		KV:       kv.NewStore(c.KV),
+		KV:       store,
 		Bots:     botstore.New(db),
 		BotKeys:  botkeys.NewStore(db, sealer),
 		Accounts: source,
 		Regions:  oauth.AuthsessionRegions{Client: authsession_client.NewAuthsessionClient(rpcx.GetCachedRpcClient(c.AuthsessionClient))},
 		Texts:    links.SiteTexts{},
 		Wordmark: wordmark,
+		Music: &oauth.MusicSignIn{
+			Services: musicsignin.Services(c.Music.GoogleClientID, c.Music.SpotifyClientID),
+			Store:    musicsignin.NewStore(store),
+			Mirrors:  []string{strings.ToLower(c.Music.Mirror)},
+		},
 	}
 	if err = p.Init(); err != nil {
 		return err

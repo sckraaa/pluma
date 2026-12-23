@@ -44,6 +44,10 @@
 //	GET /tracks/ID/artists       everybody a track is by
 //	GET /tracks/ID/picture.jpg   the picture of its album
 //
+// and, of a person who signed in to another music service (libraries.go):
+//
+//	POST /library                the liked tracks and the playlists
+//
 // A failure is a JSON object with "error": gone (404: this video cannot be
 // had), limited (503, with Retry-After: YouTube refuses this address for
 // now), busy (503) or failed (502).
@@ -54,6 +58,9 @@
 //	CLIPS_WORK       the directory videos are put together in, default /work
 //	CLIPS_MAX_BYTES  the largest video, default 512 MiB
 //	CLIPS_PARALLEL   videos at once, default 2
+//	CLIPS_GOOGLE_CLIENT_ID, CLIPS_GOOGLE_CLIENT_SECRET,
+//	CLIPS_SPOTIFY_CLIENT_ID, CLIPS_SPOTIFY_CLIENT_SECRET
+//	                 our applications there, empty for none
 package main
 
 import (
@@ -97,6 +104,9 @@ type config struct {
 	// account is the helper of the engine, which is signed in to YouTube;
 	// empty without one.
 	account string
+	// google and spotify are our applications there, by which people let
+	// their libraries be read.
+	google, spotify application
 }
 
 func configFromEnv(getenv func(string) string) (config, error) {
@@ -118,6 +128,8 @@ func configFromEnv(getenv func(string) string) (config, error) {
 			return c, errors.New("CLIPS_PARALLEL must be a number from 1 to 16")
 		}
 	}
+	c.google = application{id: getenv("CLIPS_GOOGLE_CLIENT_ID"), secret: getenv("CLIPS_GOOGLE_CLIENT_SECRET")}
+	c.spotify = application{id: getenv("CLIPS_SPOTIFY_CLIENT_ID"), secret: getenv("CLIPS_SPOTIFY_CLIENT_SECRET")}
 	if c.account = strings.TrimSuffix(getenv("CLIPS_ACCOUNT_URL"), "/"); c.account != "" {
 		if u, err := url.Parse(c.account); err != nil || u.Scheme != "http" || u.Host == "" || u.Path != "" {
 			return c, errors.New("CLIPS_ACCOUNT_URL must be http://host:port")

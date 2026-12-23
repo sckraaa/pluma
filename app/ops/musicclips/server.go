@@ -43,13 +43,14 @@ var (
 )
 
 type service struct {
-	cfg      config
-	youtube  *youtube
-	catalogs *catalogs
-	lists    *lists
-	slots    chan struct{}
-	cooldown *cooldown
-	running  sync.WaitGroup
+	cfg       config
+	youtube   *youtube
+	catalogs  *catalogs
+	lists     *lists
+	libraries *libraries
+	slots     chan struct{}
+	cooldown  *cooldown
+	running   sync.WaitGroup
 }
 
 func newService(cfg config) (*service, error) {
@@ -64,6 +65,7 @@ func newService(cfg config) (*service, error) {
 		cooldown: newCooldown(time.Now),
 	}
 	s.lists = newLists(s.youtube, s.asking)
+	s.libraries = newLibraries(cfg.google, cfg.spotify)
 	return s, nil
 }
 
@@ -80,6 +82,7 @@ func (s *service) handler() http.Handler {
 	mux.HandleFunc("GET /videos/{id}/sound.m4a", s.take(sound))
 	mux.HandleFunc("GET /videos/{id}/preview.jpg", s.preview)
 	s.catalogRoutes(mux)
+	mux.HandleFunc("POST /library", s.library)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		s.running.Add(1)
 		defer s.running.Done()
@@ -220,6 +223,10 @@ func (s *service) fail(w http.ResponseWriter, r *http.Request, what string, err 
 	case errors.Is(err, errBusy):
 		w.Header().Set("Retry-After", "5")
 		answer(w, http.StatusServiceUnavailable, map[string]any{"error": "busy"})
+	case errors.Is(err, errClosed):
+		answer(w, http.StatusForbidden, map[string]any{"error": "refused"})
+	case errors.Is(err, errQuota):
+		answer(w, http.StatusServiceUnavailable, map[string]any{"error": "limited"})
 	case errors.Is(err, errGone):
 		answer(w, http.StatusNotFound, map[string]any{"error": "gone"})
 	default:

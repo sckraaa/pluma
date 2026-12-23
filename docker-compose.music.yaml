@@ -74,6 +74,11 @@ services:
       # for never (Canary of music.yaml).
       MUSIC_CLIPS_URL: ${MUSIC_CLIPS_URL:-http://music-clips:9381}
       MUSIC_CANARY: ${MUSIC_CANARY:-Queen Bohemian Rhapsody}
+      # The other music services people sign in to (docs/ops/music.md,
+      # "Вход в другой сервис"): the ids alone, the secrets are with the
+      # service that reads the libraries.
+      MUSIC_GOOGLE_CLIENT_ID: ${MUSIC_GOOGLE_CLIENT_ID:-}
+      MUSIC_SPOTIFY_CLIENT_ID: ${MUSIC_SPOTIFY_CLIENT_ID:-}
       # With a second network go-zero must be told which address to register
       # in etcd (see bff in docker-compose.maps.yaml).
       POD_IP: ${PLUMA_MUSIC_IP:-172.20.255.11}
@@ -205,6 +210,12 @@ services:
       # "Качество 256") it answers a person's search while YouTube refuses
       # the address.
       CLIPS_ACCOUNT_URL: ${MUSIC_CLIPS_ACCOUNT_URL-http://music-ytdlp:8080}
+      # Our applications in the services people sign in to (docs/ops/music.md,
+      # "Вход в другой сервис"): their secrets are here alone.
+      CLIPS_GOOGLE_CLIENT_ID: ${MUSIC_GOOGLE_CLIENT_ID:-}
+      CLIPS_GOOGLE_CLIENT_SECRET: ${MUSIC_GOOGLE_CLIENT_SECRET:-}
+      CLIPS_SPOTIFY_CLIENT_ID: ${MUSIC_SPOTIFY_CLIENT_ID:-}
+      CLIPS_SPOTIFY_CLIENT_SECRET: ${MUSIC_SPOTIFY_CLIENT_SECRET:-}
     volumes:
       # Where a video is put together before it is sent and removed, and the
       # cache of yt-dlp; written by the user 65532.

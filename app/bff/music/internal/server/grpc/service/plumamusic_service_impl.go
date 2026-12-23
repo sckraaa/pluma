@@ -445,3 +445,59 @@ func (s *Service) PlumaMusicDeleteTransfer(ctx context.Context, request *mtproto
 
 	return r, nil
 }
+
+// PlumaMusicGetSignInServices
+// plumaMusic.getSignInServices = Vector<string>;
+func (s *Service) PlumaMusicGetSignInServices(ctx context.Context, request *mtproto.TLPlumaMusicGetSignInServices) (*mtproto.Vector_String, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getSignInServices - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetSignInServices(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicStartSignIn
+// plumaMusic.startSignIn service:string = PlumaMusicSignIn;
+func (s *Service) PlumaMusicStartSignIn(ctx context.Context, request *mtproto.TLPlumaMusicStartSignIn) (*mtproto.PlumaMusicSignIn, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.startSignIn - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicStartSignIn(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicFinishSignIn
+// plumaMusic.finishSignIn id:string ticket:string = PlumaMusicSignIn;
+func (s *Service) PlumaMusicFinishSignIn(ctx context.Context, request *mtproto.TLPlumaMusicFinishSignIn) (*mtproto.PlumaMusicSignIn, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.finishSignIn - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicFinishSignIn(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicGetSignIn
+// plumaMusic.getSignIn id:string = PlumaMusicSignIn;
+func (s *Service) PlumaMusicGetSignIn(ctx context.Context, request *mtproto.TLPlumaMusicGetSignIn) (*mtproto.PlumaMusicSignIn, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getSignIn - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetSignIn(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}

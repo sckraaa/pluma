@@ -3738,4 +3738,9 @@ enum TLConstructor {
   CRC32_plumaMusic_getTransfers = 2135576402; // 7f4a4f52
   CRC32_plumaMusic_getTransferMissing = 1786071087; // 6a75482f
   CRC32_plumaMusic_deleteTransfer = 1102387391; // 41b518bf
+  CRC32_plumaMusicSignIn = -790402516; // d0e36a2c
+  CRC32_plumaMusic_getSignInServices = 569107592; // 21ebe488
+  CRC32_plumaMusic_startSignIn = -1967832891; // 8ab540c5
+  CRC32_plumaMusic_finishSignIn = -538918536; // dfe0c178
+  CRC32_plumaMusic_getSignIn = 1263061027; // 4b48c823
 }

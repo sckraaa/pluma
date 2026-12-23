@@ -32,6 +32,10 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
 
 id ci >/dev/null 2>&1 || sudo useradd --create-home --home-dir "$DATA/ci" --shell /bin/bash --groups docker ci
 sudo chmod 0755 "$DATA/ci"
+# What Go builds goes to the data disk too: three jobs at once fill the system one.
+sudo -u ci mkdir -p "$DATA/ci/tmp"
+sudo -u ci mkdir -p "$DATA/ci/.config/go"
+echo "GOTMPDIR=$DATA/ci/tmp" | sudo -u ci tee "$DATA/ci/.config/go/env" >/dev/null
 sudo install -d -m 0755 /etc/pluma-ci
 echo "$REPO" | sudo tee /etc/pluma-ci/repository >/dev/null
 sudo install -m 0755 "$HERE/guard.sh" /etc/pluma-ci/guard.sh

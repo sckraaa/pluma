@@ -110,6 +110,9 @@ func (s *Server) Destroy() {
 	if s.svcCtx.Clips != nil {
 		s.svcCtx.Clips.Stop()
 	}
+	if s.svcCtx.SignIns != nil {
+		s.svcCtx.SignIns.Stop()
+	}
 	s.background.Wait()
 	// Last: it closes the log.
 	s.grpcSrv.Stop()

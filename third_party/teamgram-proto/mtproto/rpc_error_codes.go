@@ -2780,6 +2780,9 @@ var (
 	// ErrMusicTransfersTooMuch
 	// | 400 | MUSIC_TRANSFERS_TOO_MUCH | Too many lists of the user wait to be moved. |
 	ErrMusicTransfersTooMuch = status.Error(ErrBadRequest, "MUSIC_TRANSFERS_TOO_MUCH")
+	// ErrMusicSignInInvalid
+	// | 400 | MUSIC_SIGN_IN_INVALID | There is no such service to sign in to, or the sign-in is over, or not of the caller. |
+	ErrMusicSignInInvalid = status.Error(ErrBadRequest, "MUSIC_SIGN_IN_INVALID")
 )
 
 // NewErrRedirectToX

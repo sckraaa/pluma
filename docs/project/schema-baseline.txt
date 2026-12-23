@@ -4145,6 +4145,11 @@ TLPlumaMusicSection.Kind
 TLPlumaMusicSection.Playlists
 TLPlumaMusicSection.Title
 TLPlumaMusicSection.Tracks
+TLPlumaMusicSignIn.Done
+TLPlumaMusicSignIn.Error
+TLPlumaMusicSignIn.Id
+TLPlumaMusicSignIn.Reading
+TLPlumaMusicSignIn.Service
 TLPlumaMusicTrack.Album
 TLPlumaMusicTrack.AlbumId
 TLPlumaMusicTrack.ArtistId

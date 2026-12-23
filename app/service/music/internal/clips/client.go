@@ -19,6 +19,7 @@
 package clips
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -52,6 +53,9 @@ var (
 	// ErrLimited is YouTube refusing the server for a while; it is an
 	// ErrUnavailable.
 	ErrLimited = fmt.Errorf("%w: the source refuses this address for now", ErrUnavailable)
+	// ErrRefused is another music service that does not let a person's
+	// account in.
+	ErrRefused = errors.New("clips: the service refuses the account")
 	// ErrUnavailable is a service that does not answer or could not take
 	// the video now.
 	ErrUnavailable = errors.New("clips: unavailable")
@@ -114,8 +118,10 @@ type List struct {
 	// Source tells the list among those of all services.
 	Source string `json:"source"`
 	// Total is how many tracks the list has there.
-	Total  int `json:"total"`
-	Tracks []struct {
+	Total int `json:"total"`
+	// Favorites is the list of the liked tracks of a library.
+	Favorites bool `json:"favorites"`
+	Tracks    []struct {
 		Title   string `json:"title"`
 		Artist  string `json:"artist"`
 		Seconds int32  `json:"seconds"`
@@ -128,6 +134,36 @@ func (c *Client) List(ctx context.Context, link string) (*List, error) {
 	var out List
 	if err := c.readIn(ctx, listCall, "/lists", link, &out); err != nil {
 		return nil, err
+	}
+	return &out, nil
+}
+
+// Library is the library of a person in another music service. Error is why
+// some of it is missing: "partial" or "limited", as music-clips says.
+type Library struct {
+	Lists []List `json:"lists"`
+	Error string `json:"error"`
+}
+
+// maxLibrary bounds the answer with a library: 50 000 liked tracks and as
+// many again in playlists take a fifth of it.
+const maxLibrary = 64 << 20
+
+// Library reads the library of the person who signed in to service, which
+// gave code to redirect. It takes as long as ctx lets it.
+func (c *Client) Library(ctx context.Context, service, code, redirect string) (*Library, error) {
+	body, err := json.Marshal(map[string]string{"service": service, "code": code, "redirect": redirect})
+	if err != nil {
+		return nil, fmt.Errorf("clips: a call: %w", err)
+	}
+	resp, err := c.do(ctx, http.MethodPost, "/library", bytes.NewReader(body))
+	if err != nil {
+		return nil, err
+	}
+	defer resp.Body.Close()
+	var out Library
+	if err := json.NewDecoder(io.LimitReader(resp.Body, maxLibrary)).Decode(&out); err != nil {
+		return nil, fmt.Errorf("%w: a library: %v", ErrUnavailable, err)
 	}
 	return &out, nil
 }
@@ -214,7 +250,11 @@ func (c *Client) short(ctx context.Context, path string) (*http.Response, contex
 // get makes a call and returns its answer if it is one. The errors never
 // hold the address: it names what was looked for.
 func (c *Client) get(ctx context.Context, path string) (*http.Response, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.base+path, nil)
+	return c.do(ctx, http.MethodGet, path, nil)
+}
+
+func (c *Client) do(ctx context.Context, method, path string, body io.Reader) (*http.Response, error) {
+	req, err := http.NewRequestWithContext(ctx, method, c.base+path, body)
 	if err != nil {
 		return nil, errors.New("clips: a bad call")
 	}
@@ -240,6 +280,8 @@ func (c *Client) get(ctx context.Context, path string) (*http.Response, error) {
 	switch {
 	case resp.StatusCode == http.StatusNotFound && why.Error == "gone":
 		return nil, ErrGone
+	case why.Error == "refused":
+		return nil, ErrRefused
 	case why.Error == "limited":
 		return nil, ErrLimited
 	}

@@ -38,6 +38,7 @@ var assetFS embed.FS
 var assetTypes = map[string]string{
 	"oauth.css": "text/css; charset=utf-8",
 	"poll.js":   "text/javascript; charset=utf-8",
+	"back.js":   "text/javascript; charset=utf-8",
 }
 
 // pageCSP is the site's policy (teamgramd/deploy/web/Caddyfile): the page
@@ -77,12 +78,12 @@ type page struct {
 	Error string
 }
 
-func parsePage() (*template.Template, error) {
-	b, err := assetFS.ReadFile("assets/oauth.html")
+func parsePage(name string) (*template.Template, error) {
+	b, err := assetFS.ReadFile("assets/" + name)
 	if err != nil {
 		return nil, err
 	}
-	return template.New("oauth").Parse(string(b))
+	return template.New(name).Parse(string(b))
 }
 
 func serveAsset(w http.ResponseWriter, r *http.Request, name string) {

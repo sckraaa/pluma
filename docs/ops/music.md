@@ -344,6 +344,27 @@ docker compose exec bff ./pluma-admin -f ../etc2/bff.yaml music library-stats
 - **Метрика:** `music_transfer_tracks_total{result="moved|missing|failed"}`.
 - **Остановить перенос:** `UPDATE music_transfers SET done_at = UNIX_TIMESTAMP() * 1000 WHERE id = …`. Законченные забываются через 30 дней.
 
+## Вход в другой сервис (задача 166)
+
+Кнопки «YouTube Music» и «Spotify» на экране переноса появляются, когда в `.env` заданы ключи приложения. Человек входит на странице самого сервиса, и вся медиатека (понравившееся и плейлисты) уходит в обычный перенос; повтор дополняет.
+
+**Включение.** Ключи вписывает владелец в `/opt/pluma/.env`:
+
+```
+MUSIC_GOOGLE_CLIENT_ID=
+MUSIC_GOOGLE_CLIENT_SECRET=
+MUSIC_SPOTIFY_CLIENT_ID=
+MUSIC_SPOTIFY_CLIENT_SECRET=
+```
+
+затем пересоздать `links`, `music`, `music-clips` с обычным набором compose-файлов. Адреса возврата в обоих кабинетах: `https://<PLUMA_OAUTH_DOMAIN>/music/callback` и `https://<PLUMA_RU_OAUTH_DOMAIN>/music/callback`. Приложения открывают второй: он доступен и из России.
+
+- **Google:** проект с YouTube Data API v3, Audience External, статус Testing (не Publish), право `youtube.readonly`, клиент Web application. Почту каждого человека (до 100) владелец добавляет в Test users. Google предупреждает о непроверенном приложении — нажать «Продолжить». Чужие сохранённые плейлисты и альбомы API не отдаёт.
+- **Spotify:** Web API, личный доступ: владелец с Premium и ещё 5 человек из User Management. Плейлисты, созданные самим Spotify, API не отдаёт.
+- **Пути:** `music` создаёт вход (Redis `music_signin:*`, 15 минут) → `links` `/music/start/<id>` → сервис → `/music/callback` → приложение с билетом → `music` → `music-clips` `POST /library`. Код обменивается сразу, затем медиатека ждёт очереди (две разом, до 20 минут) и читается до 15 минут; прочитанное к этому сроку переносится. У человека — одно чтение за раз и не больше 6 подряд (дальше раз в 2 часа).
+- **Чем кончилось** (`error` в `plumaMusicSignIn`): `EMPTY` — пусто; `REFUSED` — почты нет в списке или право не дано; `LIMITED` — исчерпан предел API (Google: 10 000 единиц в сутки, около 2 на 50 треков); `PARTIAL` — часть списков сервис не отдал; `TOO_MUCH` — больше 500 списков в очереди; `FAILED` — остальное, причина в журнале `music-clips`. Обрыв перезапуском — тоже `FAILED`: войти снова.
+- Ни кодов, ни токенов, ни названий в журналах нет; адреса `/music/` вырезает из журнала ошибок и Caddy.
+
 ## Стенд e2e
 `test/e2e/run.sh` всегда подключает `docker-compose.music.yaml` и запускает сервис `music`; у стенда нет постоянной подсети, поэтому `docker-compose.e2e.yaml` переводит музыку на одну сеть `teamgram_net` и убирает `POD_IP`. Движок, помощник и `music-clips` запускаются только с `E2E_MUSIC_ENGINE=1`: им нужен интернет (каталоги, YouTube), а тесты, которым нужен настоящий каталог, читают `PLUMA_E2E_MUSIC_ENGINE`. Без движка сервис работает и отвечает из реестра, на остальное — `MUSIC_UNAVAILABLE`.
 

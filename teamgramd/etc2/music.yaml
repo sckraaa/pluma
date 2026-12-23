@@ -76,6 +76,13 @@ Clips:
   Wait: 8s
   Parallel: 2
 
+# The services people sign in to, so that their whole library moves here (task
+# 166, docs/ops/music.md): the ids of our applications there, empty for none.
+# music-clips, which reads the libraries, has their secrets.
+SignIn:
+  GoogleClientID: "${MUSIC_GOOGLE_CLIENT_ID}"
+  SpotifyClientID: "${MUSIC_SPOTIFY_CLIENT_ID}"
+
 # Once in Every the song Query finds first is taken whole from the source, to
 # know that it still gives recordings before a listener does (the alert
 # MusicCanaryFailing). Longer than the hour the YouTube helper remembers the

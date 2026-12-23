@@ -56,6 +56,10 @@ type MusicClient interface {
 	PlumaMusicGetTransfers(ctx context.Context, in *mtproto.TLPlumaMusicGetTransfers) (*mtproto.Vector_PlumaMusicTransfer, error)
 	PlumaMusicGetTransferMissing(ctx context.Context, in *mtproto.TLPlumaMusicGetTransferMissing) (*mtproto.Vector_String, error)
 	PlumaMusicDeleteTransfer(ctx context.Context, in *mtproto.TLPlumaMusicDeleteTransfer) (*mtproto.Bool, error)
+	PlumaMusicGetSignInServices(ctx context.Context, in *mtproto.TLPlumaMusicGetSignInServices) (*mtproto.Vector_String, error)
+	PlumaMusicStartSignIn(ctx context.Context, in *mtproto.TLPlumaMusicStartSignIn) (*mtproto.PlumaMusicSignIn, error)
+	PlumaMusicFinishSignIn(ctx context.Context, in *mtproto.TLPlumaMusicFinishSignIn) (*mtproto.PlumaMusicSignIn, error)
+	PlumaMusicGetSignIn(ctx context.Context, in *mtproto.TLPlumaMusicGetSignIn) (*mtproto.PlumaMusicSignIn, error)
 }
 
 type defaultMusicClient struct {
@@ -228,4 +232,24 @@ func (m *defaultMusicClient) PlumaMusicGetTransferMissing(ctx context.Context, i
 // PlumaMusicDeleteTransfer is plumaMusic.deleteTransfer id:long = Bool;
 func (m *defaultMusicClient) PlumaMusicDeleteTransfer(ctx context.Context, in *mtproto.TLPlumaMusicDeleteTransfer) (*mtproto.Bool, error) {
 	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicDeleteTransfer(outgoing(ctx), in)
+}
+
+// PlumaMusicGetSignInServices is plumaMusic.getSignInServices = Vector<string>;
+func (m *defaultMusicClient) PlumaMusicGetSignInServices(ctx context.Context, in *mtproto.TLPlumaMusicGetSignInServices) (*mtproto.Vector_String, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetSignInServices(outgoing(ctx), in)
+}
+
+// PlumaMusicStartSignIn is plumaMusic.startSignIn service:string = PlumaMusicSignIn;
+func (m *defaultMusicClient) PlumaMusicStartSignIn(ctx context.Context, in *mtproto.TLPlumaMusicStartSignIn) (*mtproto.PlumaMusicSignIn, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicStartSignIn(outgoing(ctx), in)
+}
+
+// PlumaMusicFinishSignIn is plumaMusic.finishSignIn id:string ticket:string = PlumaMusicSignIn;
+func (m *defaultMusicClient) PlumaMusicFinishSignIn(ctx context.Context, in *mtproto.TLPlumaMusicFinishSignIn) (*mtproto.PlumaMusicSignIn, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicFinishSignIn(outgoing(ctx), in)
+}
+
+// PlumaMusicGetSignIn is plumaMusic.getSignIn id:string = PlumaMusicSignIn;
+func (m *defaultMusicClient) PlumaMusicGetSignIn(ctx context.Context, in *mtproto.TLPlumaMusicGetSignIn) (*mtproto.PlumaMusicSignIn, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetSignIn(outgoing(ctx), in)
 }

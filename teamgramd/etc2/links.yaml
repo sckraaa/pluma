@@ -51,3 +51,10 @@ AuthsessionClient:
   Timeout: 2000
 BotSecrets:
   EncryptionKey: "${BOT_SECRET_ENCRYPTION_KEY}"
+# The sign-in to other music services, by which a whole library moves into
+# the Music section (task 166, docs/ops/music.md): the ids of our applications
+# there, empty for none, and the other name of this host.
+Music:
+  GoogleClientID: "${MUSIC_GOOGLE_CLIENT_ID}"
+  SpotifyClientID: "${MUSIC_SPOTIFY_CLIENT_ID}"
+  Mirror: "${PLUMA_RU_OAUTH_DOMAIN}"

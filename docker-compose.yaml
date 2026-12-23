@@ -542,6 +542,10 @@ services:
       # The provider's name, the site Caddy of docker-compose.web.yaml
       # sends here, with the same default.
       PLUMA_OAUTH_DOMAIN: ${PLUMA_OAUTH_DOMAIN:-oauth.pluma.chat}
+      # The sign-in to other music services (task 166, docs/ops/music.md).
+      PLUMA_RU_OAUTH_DOMAIN: ${PLUMA_RU_OAUTH_DOMAIN:-}
+      MUSIC_GOOGLE_CLIENT_ID: ${MUSIC_GOOGLE_CLIENT_ID:-}
+      MUSIC_SPOTIFY_CLIENT_ID: ${MUSIC_SPOTIFY_CLIENT_ID:-}
     secrets:
       # Mounted read-only at /run/secrets/oauth_signing_key.pem
       # (teamgramd/etc2/links.yaml): the keys of the ID tokens of

@@ -316,6 +316,11 @@ var optionalVars = map[string]bool{
 	// The App Store review account (pkg/logincode, task 029).
 	"LOGIN_REVIEW_PHONE": true,
 	"LOGIN_REVIEW_CODE":  true,
+	// The applications in other music services (task 166): none is offered
+	// when empty; and the mirror their pages may answer to (task 113).
+	"MUSIC_GOOGLE_CLIENT_ID":  true,
+	"MUSIC_SPOTIFY_CLIENT_ID": true,
+	"PLUMA_RU_OAUTH_DOMAIN":   true,
 	// The service of login codes (task 073): none when empty.
 	"LOGIN_CODES_SENDER_URL":   true,
 	"LOGIN_CODES_SENDER_TOKEN": true,

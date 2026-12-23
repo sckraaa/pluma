@@ -382265,3 +382265,286 @@ func (m *TLPlumaMusicDeleteTransfer) Decode(dBuf *DecodeBuf) error {
 		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
 	}
 }
+
+///////////////////////////////////////////////////////////////////////////////
+// PlumaMusicSignIn
+
+func (m *PlumaMusicSignIn) Encode(x *EncodeBuf, layer int32) error {
+	if m == nil { // pluma: a required field left unset is an error, not a panic
+		return fmt.Errorf("PlumaMusicSignIn: nil object")
+	}
+	predicateName := m.PredicateName
+	if predicateName == "" {
+		if n, ok := clazzIdNameRegisters2[int32(m.Constructor)]; ok {
+			predicateName = n
+		}
+	}
+
+	switch predicateName {
+
+	case Predicate_plumaMusicSignIn:
+		t := m.To_PlumaMusicSignIn()
+		err := t.Encode(x, layer)
+		if err != nil {
+			return err
+		}
+	default:
+		return fmt.Errorf("invalid predicate error: %s", m.PredicateName)
+	}
+
+	return nil
+}
+
+func (m *PlumaMusicSignIn) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *PlumaMusicSignIn) Decode(dBuf *DecodeBuf) error {
+	m.Constructor = TLConstructor(dBuf.Int())
+	switch uint32(m.Constructor) {
+
+	case 0xd0e36a2c:
+		m2 := MakeTLPlumaMusicSignIn(m)
+		m2.Decode(dBuf)
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+	return dBuf.GetError()
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// TLPlumaMusicSignIn
+
+// To_PlumaMusicSignIn
+func (m *PlumaMusicSignIn) To_PlumaMusicSignIn() *TLPlumaMusicSignIn {
+	m.PredicateName = Predicate_plumaMusicSignIn
+	return &TLPlumaMusicSignIn{
+		Data2: m,
+	}
+}
+
+// MakeTLPlumaMusicSignIn
+func MakeTLPlumaMusicSignIn(data2 *PlumaMusicSignIn) *TLPlumaMusicSignIn {
+	if data2 == nil {
+		return &TLPlumaMusicSignIn{Data2: &PlumaMusicSignIn{
+			PredicateName: Predicate_plumaMusicSignIn,
+		}}
+	} else {
+		data2.PredicateName = Predicate_plumaMusicSignIn
+		return &TLPlumaMusicSignIn{Data2: data2}
+	}
+}
+
+func (m *TLPlumaMusicSignIn) To_PlumaMusicSignIn() *PlumaMusicSignIn {
+	m.Data2.PredicateName = Predicate_plumaMusicSignIn
+	return m.Data2
+}
+
+func (m *TLPlumaMusicSignIn) SetDone(v bool) { m.Data2.Done = v }
+func (m *TLPlumaMusicSignIn) GetDone() bool  { return m.Data2.Done }
+
+func (m *TLPlumaMusicSignIn) SetError(v *wrapperspb.StringValue) { m.Data2.Error = v }
+func (m *TLPlumaMusicSignIn) GetError() *wrapperspb.StringValue  { return m.Data2.Error }
+
+func (m *TLPlumaMusicSignIn) SetId(v string) { m.Data2.Id = v }
+func (m *TLPlumaMusicSignIn) GetId() string  { return m.Data2.Id }
+
+func (m *TLPlumaMusicSignIn) SetReading(v bool) { m.Data2.Reading = v }
+func (m *TLPlumaMusicSignIn) GetReading() bool  { return m.Data2.Reading }
+
+func (m *TLPlumaMusicSignIn) SetService(v string) { m.Data2.Service = v }
+func (m *TLPlumaMusicSignIn) GetService() string  { return m.Data2.Service }
+
+func (m *TLPlumaMusicSignIn) GetPredicateName() string {
+	return Predicate_plumaMusicSignIn
+}
+
+func (m *TLPlumaMusicSignIn) Encode(x *EncodeBuf, layer int32) error {
+	clazzId := GetClazzID(Predicate_plumaMusicSignIn, int(layer))
+	switch uint32(clazzId) {
+	case 0xd0e36a2c:
+		x.UInt(0xd0e36a2c)
+
+		var getFlags = func() uint32 {
+			var flags uint32 = 0
+
+			if m.GetReading() == true {
+				flags |= 1 << 0
+			}
+			if m.GetDone() == true {
+				flags |= 1 << 1
+			}
+			if m.GetError() != nil {
+				flags |= 1 << 2
+			}
+
+			return flags
+		}
+
+		x.UInt(getFlags())
+		if m.GetError() != nil {
+			x.String(m.GetError().Value)
+		}
+
+		x.String(m.GetId())
+		x.String(m.GetService())
+
+		return nil
+	default:
+		return fmt.Errorf("not found clazzId by (%s, %d)", Predicate_plumaMusicSignIn, layer)
+	}
+}
+
+func (m *TLPlumaMusicSignIn) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicSignIn) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Data2.Constructor) {
+	case 0xd0e36a2c:
+		var flags = dBuf.UInt()
+		_ = flags
+		if (flags & (1 << 0)) != 0 {
+			m.SetReading(true)
+		}
+		if (flags & (1 << 1)) != 0 {
+			m.SetDone(true)
+		}
+		if (flags & (1 << 2)) != 0 {
+			m.SetError(&wrapperspb.StringValue{Value: dBuf.String()})
+		}
+		m.SetId(dBuf.String())
+		m.SetService(dBuf.String())
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Data2.Constructor))
+	}
+}
+
+// TLPlumaMusicGetSignInServices
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetSignInServices) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x21ebe488:
+		x.UInt(0x21ebe488)
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetSignInServices) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetSignInServices) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x21ebe488:
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicStartSignIn
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicStartSignIn) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x8ab540c5:
+		x.UInt(0x8ab540c5)
+
+		x.String(m.GetService())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicStartSignIn) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicStartSignIn) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x8ab540c5:
+		m.Service = dBuf.String()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicFinishSignIn
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicFinishSignIn) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0xdfe0c178:
+		x.UInt(0xdfe0c178)
+
+		x.String(m.GetId())
+		x.String(m.GetTicket())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicFinishSignIn) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicFinishSignIn) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0xdfe0c178:
+		m.Id = dBuf.String()
+		m.Ticket = dBuf.String()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}
+
+// TLPlumaMusicGetSignIn
+// /////////////////////////////////////////////////////////////////////////////
+func (m *TLPlumaMusicGetSignIn) Encode(x *EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x4b48c823:
+		x.UInt(0x4b48c823)
+
+		x.String(m.GetId())
+
+		return nil
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+
+	return nil
+}
+
+func (m *TLPlumaMusicGetSignIn) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLPlumaMusicGetSignIn) Decode(dBuf *DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x4b48c823:
+		m.Id = dBuf.String()
+
+		return dBuf.GetError()
+	default:
+		return fmt.Errorf("invalid constructorId: 0x%x", uint32(m.Constructor))
+	}
+}

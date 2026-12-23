@@ -48,6 +48,9 @@ type Config struct {
 	// Clips is the cache of the music videos beside them (task 155,
 	// migrate-20261222-music-155.sql).
 	Clips renditions.ClipsConfig
+	// SignIn are our applications in the services people sign in to, so that
+	// their whole library moves here (task 166): their public ids.
+	SignIn SignIn `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	// Canary proves that the source still gives recordings (task 133).
 	Canary watch.Canary
 	// Charts is what the charts are made of (task 138,
@@ -58,4 +61,10 @@ type Config struct {
 	// Dfs and Media store the covers as photos of Pluma.
 	Dfs   zrpc.RpcClientConf
 	Media zrpc.RpcClientConf
+}
+
+// SignIn are the ids, empty for none.
+type SignIn struct {
+	GoogleClientID  string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	SpotifyClientID string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }
