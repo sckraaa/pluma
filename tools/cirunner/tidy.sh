@@ -10,6 +10,8 @@ full() {
 	used=$(df --output=pcent /var/lib/docker | tail -n 1 | tr -dc '0-9')
 	[ "${used:-0}" -ge 66 ]
 }
+# A cancelled job leaves what Go was building: gigabytes each time.
+find "$HOME/tmp" -mindepth 1 -maxdepth 1 -name 'go-*' -mmin +120 -exec rm -rf {} + 2>/dev/null
 full || exit 0
 docker volume prune -f >/dev/null
 for hours in 72 24 6 2; do
