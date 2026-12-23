@@ -68,7 +68,7 @@ GitHub Actions в `ci.yml` закреплены полным SHA коммита,
 
 - **Build and checks**, **Unit tests**, **Race tests**, **Lint** — вместе то же, что `make ci`, разбито ради скорости. Go ставится по `go.mod`, модули и кэш сборки кэшируются. Сводка API-покрытия выводится в summary прогона. Задачи со сборкой и тестами последним шагом проверяют, что прогон не изменил ни одного файла в репозитории. ffmpeg ставит общий шаг `.github/actions/ffmpeg`.
 - **Integration tests** — `make test-integration` на Docker раннера.
-- **End-to-end** — `make e2e`. При падении логи сервисов из `.e2e/logs` загружаются артефактом `e2e-service-logs` (хранится 14 дней).
+- **End-to-end** — `make e2e` двумя частями рядом (`E2E_SHARD=1/2` и `2/2`), каждая на своём стенде; вместе это все тесты. При падении логи сервисов из `.e2e/logs` загружаются артефактом `e2e-service-logs-<часть>` (хранится 14 дней).
 
 Ключ кэша `actions/setup-go` — это хэш файлов из `cache-dependency-path`, и больше ничего. Поэтому у каждой задачи свой набор файлов: `go.sum` плюс свои файлы (см. `ci.yml`). Иначе ключ у задач общий, кэш сохраняет та, что закончит первой, и integration каждый раз заново собирает всё с `-race`.
 
@@ -145,6 +145,7 @@ PLUMA_E2E_LATENCY=1 PLUMA_E2E_LATENCY_SENDS=100 E2E_GOTEST_FLAGS='-run TestSendL
 ```sh
 test/e2e/run.sh up                       # поднять стек (секреты в .e2e/)
 test/e2e/run.sh test                     # прогнать тесты; E2E_GOTEST_FLAGS='-run TestPrivateMessage'
+E2E_SHARD=1/2 test/e2e/run.sh test       # половина тестов, как в CI
 test/e2e/run.sh admin allowlist list     # pluma-admin внутри контейнера
 test/e2e/run.sh compose logs -f teamgram # любая команда docker compose над тестовым проектом
 test/e2e/run.sh logs                     # логи в .e2e/logs

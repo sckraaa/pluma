@@ -315,13 +315,18 @@ jobs:
         run: make test-integration
 
   e2e:
-    name: End-to-end (docker compose)
+    name: End-to-end (docker compose, ${{ matrix.part }}/2)
     needs: plan
     if: needs.plan.outputs.tests == 'true'
     runs-on: ${{ github.event_name != 'pull_request' && vars.CI_RUNNER || 'ubuntu-24.04' }}
-    # The suite alone takes over 20 minutes on a runner (344 tests,
-    # 2026-11-17), plus the image build.
+    # The suite alone takes 28 minutes on the build machine (369 tests,
+    # 2026-12-23), plus the image build: it runs in two parts side by side,
+    # each on a stack of its own (E2E_SHARD, test/e2e/run.sh).
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -345,12 +350,14 @@ jobs:
         # test/e2e and stops the stack; on failure the service logs are saved
         # to .e2e/logs first.
         run: make e2e
+        env:
+          E2E_SHARD: ${{ matrix.part }}/2
 
       - name: Upload service logs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: e2e-service-logs
+          name: e2e-service-logs-${{ matrix.part }}
           path: .e2e/logs/
           if-no-files-found: ignore
           retention-days: 14

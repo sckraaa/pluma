@@ -21,6 +21,9 @@
 #   E2E_PROJECT  compose project name (default pluma-e2e)
 #   E2E_KEEP=1   `all` leaves the stack running after the tests
 #   E2E_GOTEST_FLAGS  extra flags for go test (e.g. -run TestX)
+#   E2E_SHARD=I/N  only the I-th of N parts of the tests, which together are all
+#                of them: CI runs the parts side by side, each on a stack of its
+#                own
 #   E2E_GATEWAY_PORT  the host port of the gateway's TCP transport on
 #                127.0.0.1 (default: an ephemeral one)
 #   E2E_GATEWAY_WS_PORT  the same for its WebSocket transport
@@ -508,7 +511,32 @@ gen_releases() {
 	(umask 077 && secret 32 >"$RELEASES_SECRETS/upload-token") || return
 }
 
+# drop_orphans removes the stack of a run that was cut off (a cancelled job)
+# and whose secrets are gone with its work directory: new secrets open none of
+# its data, e.g. the backup repository.
+drop_orphans() {
+	local filter=label=com.docker.compose.project=$E2E_PROJECT ids
+	[[ ! -f $ENV_FILE ]] || return 0
+	ids=$(docker ps --all --quiet --filter "$filter") || return
+	# shellcheck disable=SC2086 # one id per word
+	if [[ -n $ids ]]; then
+		log "removing the stack of an earlier run"
+		docker rm --force --volumes $ids >/dev/null || return
+	fi
+	ids=$(docker volume ls --quiet --filter "$filter") || return
+	# shellcheck disable=SC2086
+	if [[ -n $ids ]]; then
+		docker volume rm $ids >/dev/null || return
+	fi
+	ids=$(docker network ls --quiet --filter "$filter") || return
+	# shellcheck disable=SC2086
+	if [[ -n $ids ]]; then
+		docker network rm $ids >/dev/null || return
+	fi
+}
+
 cmd_up() {
+	drop_orphans || return
 	gen_secrets || return
 	gen_push || return
 	gen_bff || return
@@ -591,10 +619,33 @@ gateway_addr() {
 	compose port gnetway 10443
 }
 
+# The -run flag of the I-th of N parts: every N-th test by name, those of the
+# conformance tests among them. A part without a test would run nothing and
+# pass, so it is an error.
+shard_flag() {
+	local part=${1%/*} parts=${1#*/} names
+	if ! [[ $1 =~ ^[1-9][0-9]*/[1-9][0-9]*$ ]] || ((part > parts)); then
+		echo "e2e: E2E_SHARD=$1: want I/N" >&2
+		return 1
+	fi
+	# Of the sources: `go test -list` asks for the running stack (TestMain).
+	names=$(grep -rhoE '^func Test[^( ]*\(' --include='*_test.go' "$ROOT/test/e2e" "$ROOT/test/conformance" |
+		sed 's/^func //; s/($//' | grep -vx TestMain | LC_ALL=C sort -u | awk -v i="$part" -v n="$parts" 'NR % n == i % n' | paste -sd '|' -)
+	if [[ -z $names ]]; then
+		echo "e2e: no tests in part $1" >&2
+		return 1
+	fi
+	echo "-run=^($names)\$"
+}
+
 cmd_test() {
 	local addr
 	addr=$(gateway_addr) || return
-	log "running the e2e tests against $addr"
+	local shard=()
+	if [[ -n ${E2E_SHARD:-} ]]; then
+		shard=("$(shard_flag "$E2E_SHARD")") || return
+	fi
+	log "running the e2e tests${E2E_SHARD:+ (part $E2E_SHARD)} against $addr"
 	(
 		cd "$ROOT"
 		# shellcheck disable=SC2086 # E2E_GOTEST_FLAGS is a list of flags
@@ -624,7 +675,7 @@ cmd_test() {
 			PLUMA_E2E_SERVER_KEY=$KEY_FILE \
 			PLUMA_E2E_MUSIC_ENGINE=${E2E_MUSIC_ENGINE:-} \
 			PLUMA_E2E_RUN="$ROOT/test/e2e/run.sh" \
-			go test -tags e2e -count=1 -timeout 60m -v ${E2E_GOTEST_FLAGS:-} ./test/e2e/... ./test/conformance/...
+			go test -tags e2e -count=1 -timeout 60m -v ${E2E_GOTEST_FLAGS:-} ${shard[@]+"${shard[@]}"} ./test/e2e/... ./test/conformance/...
 	) || return
 	check_running
 }
