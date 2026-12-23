@@ -6,6 +6,12 @@
 # change of documentation alone runs nothing; the API coverage matrix is
 # generated and checked and a test reads docs/ops/app-config.md, so they are
 # not counted as documentation. A push to master that passes builds its images.
+# Each content is tested once: the pull request of a branch of this repository
+# leaves it to the push of the branch, and a merge whose files are exactly
+# those of the branch that passed goes straight to the images.
+# What is pushed here runs on the machine the variable CI_RUNNER names
+# (docs/ops/ci-runner.md), or on one of GitHub without it; a pull request of a
+# fork always runs on GitHub's.
 # Tool versions are pinned in the Makefile; actions are pinned by commit SHA.
 # Updates of everything pinned come as Dependabot pull requests
 # (.github/dependabot.yml); the weekly run catches vulnerabilities published
@@ -42,9 +48,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  plan:
+    name: What to run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      tests: ${{ steps.plan.outputs.tests }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Has this content passed already
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWN_BRANCH: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'dependabot/') }}
+          MASTER: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
+        run: |
+          tests=true
+          if [ "$OWN_BRANCH" = true ]; then
+            echo "The push of the branch runs the tests."
+            tests=false
+          elif [ "$MASTER" = true ] && merged=$(git rev-parse -q --verify 'HEAD^2') &&
+            [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse "$merged^{tree}")" ]; then
+            passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$merged&event=push&status=success" --jq .total_count)
+            if [ "$passed" -gt 0 ]; then
+              echo "The files are those of $merged, which passed."
+              tests=false
+            fi
+          fi
+          echo "tests=$tests" >>"$GITHUB_OUTPUT"
+
   ci:
     name: Build and checks
-    runs-on: ubuntu-24.04
+    needs: plan
+    if: needs.plan.outputs.tests == 'true'
+    runs-on: ${{ github.event_name != 'pull_request' && vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -56,6 +101,8 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # The build machine keeps Go's own cache between runs.
+          cache: ${{ runner.environment == 'github-hosted' }}
           # The cache key is the hash of these files and nothing else: each
           # job lists files of its own, or the jobs share a key and only the
           # first to finish saves its cache.
@@ -104,7 +151,9 @@ jobs:
 
   test:
     name: Unit tests
-    runs-on: ubuntu-24.04
+    needs: plan
+    if: needs.plan.outputs.tests == 'true'
+    runs-on: ${{ github.event_name != 'pull_request' && vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -116,6 +165,8 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # The build machine keeps Go's own cache between runs.
+          cache: ${{ runner.environment == 'github-hosted' }}
           # A cache key of its own (see the ci job).
           cache-dependency-path: |
             go.sum
@@ -141,7 +192,9 @@ jobs:
 
   race:
     name: Race tests
-    runs-on: ubuntu-24.04
+    needs: plan
+    if: needs.plan.outputs.tests == 'true'
+    runs-on: ${{ github.event_name != 'pull_request' && vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 40
     steps:
       - name: Checkout
@@ -153,6 +206,8 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # The build machine keeps Go's own cache between runs.
+          cache: ${{ runner.environment == 'github-hosted' }}
           # A cache key of its own (see the ci job).
           cache-dependency-path: |
             go.sum
@@ -179,7 +234,9 @@ jobs:
 
   lint:
     name: Lint
-    runs-on: ubuntu-24.04
+    needs: plan
+    if: needs.plan.outputs.tests == 'true'
+    runs-on: ${{ github.event_name != 'pull_request' && vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -194,6 +251,8 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # The build machine keeps Go's own cache between runs.
+          cache: ${{ runner.environment == 'github-hosted' }}
           # A cache key of its own (see the ci job).
           cache-dependency-path: |
             go.sum
@@ -210,18 +269,22 @@ jobs:
           # Built with the go.mod toolchain, like `make lint`: a prebuilt
           # binary may be built with an older Go than the code targets.
           install-mode: goinstall
+          skip-cache: ${{ runner.environment != 'github-hosted' }}
 
       - name: golangci-lint (third_party/teamgram-proto)
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: ${{ steps.tools.outputs.golangci_lint }}
           install-mode: goinstall
+          skip-cache: ${{ runner.environment != 'github-hosted' }}
           working-directory: third_party/teamgram-proto
           args: --config=${{ github.workspace }}/.golangci.yml --new-from-rev=${{ steps.tools.outputs.proto_lint_base }}
 
   integration:
     name: Integration tests (MySQL, Redis, Kafka)
-    runs-on: ubuntu-24.04
+    needs: plan
+    if: needs.plan.outputs.tests == 'true'
+    runs-on: ${{ github.event_name != 'pull_request' && vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - name: Checkout
@@ -233,6 +296,8 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # The build machine keeps Go's own cache between runs.
+          cache: ${{ runner.environment == 'github-hosted' }}
           # The cache key is the hash of these files and nothing else: each
           # job lists a file of its own, or the jobs share a key and only the
           # first to finish saves its cache (this one builds with -race).
@@ -251,7 +316,9 @@ jobs:
 
   e2e:
     name: End-to-end (docker compose)
-    runs-on: ubuntu-24.04
+    needs: plan
+    if: needs.plan.outputs.tests == 'true'
+    runs-on: ${{ github.event_name != 'pull_request' && vars.CI_RUNNER || 'ubuntu-24.04' }}
     # The suite alone takes over 20 minutes on a runner (344 tests,
     # 2026-11-17), plus the image build.
     timeout-minutes: 90
@@ -266,6 +333,8 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
+          # The build machine keeps Go's own cache between runs.
+          cache: ${{ runner.environment == 'github-hosted' }}
           # A cache key of its own (see the integration job).
           cache-dependency-path: |
             go.sum
@@ -288,8 +357,12 @@ jobs:
 
   images:
     name: Images
-    needs: [ci, test, race, lint, integration, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [plan, ci, test, race, lint, integration, e2e]
+    # Skipped tests are those of a content that has passed (plan).
+    if: >-
+      !cancelled() && needs.plan.result == 'success' &&
+      !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
+      github.event_name == 'push' && github.ref == 'refs/heads/master'
     permissions:
       contents: read
       packages: write
