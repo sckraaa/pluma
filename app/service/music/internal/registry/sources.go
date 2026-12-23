@@ -20,6 +20,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/identity"
@@ -77,6 +78,37 @@ func (r *Registry) FindTrackAgain(ctx context.Context, id int64) error {
 	}
 	_, err = r.RegisterSongs(ctx, res.Songs)
 	return err
+}
+
+// FindVideo returns the video of the recording of the track in YouTube Music,
+// empty when it has none: for a track the engine does not know, or knows of
+// another length only. The song is of the same names, the same take and about
+// the same length; of several the one by the most of its people, then the
+// nearest in length.
+func (r *Registry) FindVideo(ctx context.Context, id int64) (string, error) {
+	if r.catalogs == nil {
+		return "", nil
+	}
+	var s wanted
+	err := r.db.QueryRowContext(ctx, "SELECT title, performer, credits, duration FROM music_tracks WHERE id = ?", id).Scan(&s.title, &s.performer, &s.credits, &s.seconds)
+	if err != nil {
+		return "", fmt.Errorf("registry: track %d: %w", id, err)
+	}
+	list, err := r.catalogs.Songs(ctx, s.performer+" "+s.title)
+	if err != nil {
+		return "", fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	video, shared, off := "", 0, int32(0)
+	for _, v := range list {
+		if v.ID == "" || !s.titled(v.Title) || !s.long(v.Seconds) {
+			continue
+		}
+		have, away := s.shared(strings.Join(v.Artists, ", ")+", "+featured(v.Title)), max(v.Seconds-s.seconds, s.seconds-v.Seconds)
+		if have > shared || have == shared && have > 0 && away < off {
+			video, shared, off = v.ID, have, away
+		}
+	}
+	return video, nil
 }
 
 // findAlbumAgain searches the engine for the album by its names and returns

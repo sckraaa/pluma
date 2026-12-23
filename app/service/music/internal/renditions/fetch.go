@@ -428,6 +428,17 @@ func (f *Files) open(ctx context.Context, trackID int64, alive func()) (*incomin
 			return f.openUpload(ctx, trackID, video)
 		}
 	}
+	if len(ids) == 0 {
+		// The engine has no such track, so there is nothing to ask it twice.
+		s, err := f.openFound(ctx, trackID)
+		if errors.Is(err, engine.ErrNoSource) {
+			return nil, errors.Join(fmt.Errorf("%w: %w", ErrGone, err), f.mark(ctx, trackID))
+		}
+		if err != nil {
+			return nil, err
+		}
+		return &incoming{Stream: s}, nil
+	}
 	s, err := f.openTwice(ctx, trackID, alive)
 	if err != nil {
 		return nil, err
@@ -485,7 +496,38 @@ func (f *Files) openTwice(ctx context.Context, trackID int64, alive func()) (*en
 	if s, err = f.openAny(ctx, trackID, alive); !errors.Is(err, engine.ErrNoSource) {
 		return s, f.opened(ctx, trackID, err)
 	}
+	if s, err = f.openFound(ctx, trackID); !errors.Is(err, engine.ErrNoSource) {
+		return s, err
+	}
 	return nil, errors.Join(fmt.Errorf("%w: %w", ErrGone, err), f.mark(ctx, trackID))
+}
+
+// openFound asks YouTube itself for the recording of a track the engine gives
+// none of: a list moved from another service has tracks the engine does not
+// know, or knows of another length only. ErrNoSource is the word that YouTube
+// has none either.
+func (f *Files) openFound(ctx context.Context, trackID int64) (*engine.Stream, error) {
+	if f.uploads == nil {
+		return nil, engine.ErrNoSource
+	}
+	video, err := f.reg.FindVideo(ctx, trackID)
+	if errors.Is(err, registry.ErrUnavailable) {
+		return nil, fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
+	if err != nil {
+		return nil, err
+	}
+	if video == "" {
+		return nil, engine.ErrNoSource
+	}
+	s, err := f.uploads.Sound(ctx, video)
+	switch {
+	case err == nil:
+		return s, nil
+	case errors.Is(err, clips.ErrGone):
+		return nil, fmt.Errorf("%w: %w", engine.ErrNoSource, err)
+	}
+	return nil, fmt.Errorf("%w: %w", ErrUnavailable, err)
 }
 
 // opened turns the error of an attempt that gave no "no source" into one of
