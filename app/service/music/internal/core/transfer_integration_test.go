@@ -32,6 +32,8 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/transfer"
 
+	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
+
 	"google.golang.org/protobuf/types/known/wrapperspb"
 )
 
@@ -42,7 +44,7 @@ func (outer) List(_ context.Context, link string) (*clips.List, error) {
 	if link != "https://open.spotify.com/playlist/1" {
 		return nil, clips.ErrGone
 	}
-	l := &clips.List{Title: "Road", Total: 150}
+	l := &clips.List{Title: "Road", Total: 150, Source: "spotify:playlist:1"}
 	for _, n := range []string{"Two", "Nowhere", "One", "Two"} {
 		l.Tracks = append(l.Tracks, struct {
 			Title   string `json:"title"`
@@ -180,6 +182,29 @@ func TestTransfer(t *testing.T) {
 
 	if n := catalog.asked.Load(); n != 0 {
 		t.Errorf("the catalog was asked %d times for a track the registry knows", n)
+	}
+
+	// Moved again, the list adds to its playlist, also to one with another
+	// name by now, and takes the place of its earlier transfer.
+	renamed := "My road"
+	f.must(f.svc.Library.EditPlaylist(ctx, me, road.GetPlaylist().GetId(), road.GetPlaylist().GetAccessHash(), musiclibrary.Edit{Title: &renamed}))
+	r, err = start("https://open.spotify.com/playlist/1", nil)
+	f.must(err)
+	if len(r.Datas) != 2 || r.Datas[0].GetPlaylist().GetId() != road.GetPlaylist().GetId() || r.Datas[0].GetPlaylist().GetTitle() != renamed {
+		t.Fatal("the list moved again:", r)
+	}
+	for deadline := time.Now().Add(20 * time.Second); ; time.Sleep(20 * time.Millisecond) {
+		again, err := f.as(me).PlumaMusicGetTransfers(&mtproto.TLPlumaMusicGetTransfers{})
+		f.must(err)
+		if road = again.Datas[0]; road.GetDone() {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("the list moved again does not end:", road)
+		}
+	}
+	if n := road.GetPlaylist().GetTracksCount(); n != 2 {
+		t.Error("the playlist of a list moved twice has", n, "tracks")
 	}
 
 	// Another user has none of it.

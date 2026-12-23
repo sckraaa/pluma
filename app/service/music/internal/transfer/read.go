@@ -33,20 +33,29 @@ import (
 	"unicode"
 	"unicode/utf16"
 	"unicode/utf8"
+
+	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 )
 
 const (
 	// MaxFile bounds a file with lists.
 	MaxFile = 32 << 20
-	// MaxTracks bounds the tracks of one list, MaxLists the lists of a file.
-	MaxTracks = 5000
-	MaxLists  = 200
+	// MaxTracks bounds the tracks of a list that makes a playlist,
+	// MaxFavorites those of the liked ones, MaxLists the lists of a file.
+	MaxTracks    = musiclibrary.MaxPlaylistTracks
+	MaxFavorites = musiclibrary.MaxIDs
+	MaxLists     = musiclibrary.MaxTransfers
+	// maxSource bounds the name of a list in its service.
+	maxSource = 150
 	// maxUnpacked bounds a file of an archive.
 	maxUnpacked = 64 << 20
 )
 
 // ErrFile is a file without a list in it.
 var ErrFile = errors.New("transfer: no list in the file")
+
+// ErrMany is a file with more than MaxLists lists.
+var ErrMany = errors.New("transfer: too many lists in the file")
 
 // List is a list of another service.
 type List struct {
@@ -57,6 +66,8 @@ type List struct {
 	// Listed is how many tracks the list has there, when that is more than
 	// were read of it.
 	Listed int
+	// Source tells the list in its service, empty when nothing does.
+	Source string
 	Tracks []Track
 }
 
@@ -82,11 +93,18 @@ func ReadFile(name string, data []byte) ([]List, error) {
 	}
 	out := lists[:0]
 	for _, l := range lists {
-		if len(l.Tracks) == 0 || len(out) == MaxLists {
+		if len(l.Tracks) == 0 {
 			continue
 		}
-		if len(l.Tracks) > MaxTracks {
-			l.Listed, l.Tracks = len(l.Tracks), l.Tracks[:MaxTracks]
+		if len(out) == MaxLists {
+			return nil, ErrMany
+		}
+		most := MaxTracks
+		if l.Favorites {
+			most = MaxFavorites
+		}
+		if len(l.Tracks) > most {
+			l.Listed, l.Tracks = len(l.Tracks), l.Tracks[:most]
 		}
 		out = append(out, l)
 	}
@@ -210,6 +228,7 @@ var columns = map[string][]string{
 	"ms":       {"track duration ms", "duration ms"},
 	"time":     {"duration", "time", "время", "длительность"},
 	"playlist": {"playlist name", "playlist"},
+	"source":   {"playlist id"},
 	"kind":     {"type"},
 }
 
@@ -255,7 +274,7 @@ func readTable(title, s string) ([]List, bool) {
 		return ""
 	}
 	var out []List
-	index := map[string]int{}
+	index, liked := map[string]int{}, map[string]bool{}
 	for {
 		if row, err = r.Read(); err != nil {
 			break // the end, or a row nothing can be read after
@@ -270,21 +289,36 @@ func readTable(title, s string) ([]List, bool) {
 			name = title
 			favorites = isFavorites(name)
 		}
-		key := name
+		// Two lists may have one name; what a service calls them does not
+		// repeat.
+		source := cell("source")
+		if len(source) > maxSource {
+			source = ""
+		}
+		key := name + "\x00" + source
 		if favorites {
-			key = "\x00"
+			key = ""
 		}
 		i, ok := index[key]
 		if !ok {
 			i = len(out)
 			index[key] = i
-			out = append(out, List{Title: name, Favorites: favorites})
+			out = append(out, List{Title: name, Favorites: favorites, Source: source})
 		}
 		seconds := 0
 		if ms, err := strconv.Atoi(cell("ms")); err == nil {
 			seconds = ms / 1000
 		} else {
 			seconds = length(cell("time"))
+		}
+		if favorites {
+			// A library lists a track among its songs and in its list of
+			// loved ones.
+			track := strings.ToLower(cell("artist") + "\x00" + cell("title"))
+			if liked[track] {
+				continue
+			}
+			liked[track] = true
 		}
 		out[i].Add(cell("title"), cell("artist"), seconds)
 	}
