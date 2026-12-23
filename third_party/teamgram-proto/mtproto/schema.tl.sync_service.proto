@@ -7546,6 +7546,10 @@ service RPCPlumaMusic {
   rpc plumaMusic_getTrackClip(TL_plumaMusic_getTrackClip) returns (Document) {}
   rpc plumaMusic_reportPlayback(TL_plumaMusic_reportPlayback) returns (Bool) {}
   rpc plumaMusic_getListening(TL_plumaMusic_getListening) returns (Vector_PlumaUserListening) {}
+  rpc plumaMusic_getHints(TL_plumaMusic_getHints) returns (plumaMusic_Items) {}
+  rpc plumaMusic_getPlayer(TL_plumaMusic_getPlayer) returns (plumaMusic_Player) {}
+  rpc plumaMusic_savePlayer(TL_plumaMusic_savePlayer) returns (Bool) {}
+  rpc plumaMusic_setPlaylistCover(TL_plumaMusic_setPlaylistCover) returns (PlumaMusicPlaylist) {}
 }
 
 service RPCPolls {
@@ -8855,4 +8859,26 @@ message TL_plumaMusic_getListening {
 
 message Vector_PlumaUserListening {
   repeated PlumaUserListening datas = 1;
+}
+
+message TL_plumaMusic_getHints {
+  TLConstructor constructor = 1;
+  string q = 3;
+}
+
+message TL_plumaMusic_getPlayer {
+  TLConstructor constructor = 1;
+}
+
+message TL_plumaMusic_savePlayer {
+  TLConstructor constructor = 1;
+  repeated int64 queue = 3;
+  int32 index = 4;
+  int32 position = 5;
+}
+
+message TL_plumaMusic_setPlaylistCover {
+  TLConstructor constructor = 1;
+  InputPlumaMusicPlaylist playlist = 3;
+  InputFile file = 4;
 }

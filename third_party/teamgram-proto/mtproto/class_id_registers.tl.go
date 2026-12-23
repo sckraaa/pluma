@@ -18414,6 +18414,31 @@ var clazzIdRegisters2 = map[int32]func() TLObject{
 			Constructor: 1301913893,
 		}
 	},
+	1814073632: func() TLObject { // 0x6c209120
+		o := MakeTLPlumaMusicPlayer(nil)
+		o.Data2.Constructor = 1814073632
+		return o
+	},
+	-910331917: func() TLObject { // 0xc9bd6ff3
+		return &TLPlumaMusicGetHints{
+			Constructor: -910331917,
+		}
+	},
+	-1091481176: func() TLObject { // 0xbef151a8
+		return &TLPlumaMusicGetPlayer{
+			Constructor: -1091481176,
+		}
+	},
+	-1644957694: func() TLObject { // 0x9df3f002
+		return &TLPlumaMusicSavePlayer{
+			Constructor: -1644957694,
+		}
+	},
+	-888478980: func() TLObject { // 0xcb0ae2fc
+		return &TLPlumaMusicSetPlaylistCover{
+			Constructor: -888478980,
+		}
+	},
 }
 
 func NewTLObjectByClassID(classId int32) TLObject {
