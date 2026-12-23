@@ -70,9 +70,9 @@ func (c *MusicCore) PlumaMusicSearch(in *mtproto.TLPlumaMusicSearch) (*mtproto.P
 		}
 	}
 	if from == 0 {
-		// Whoever looks for a song plays one of the first.
+		// Whoever looks for a song most often plays the first.
 		tracks := found[musiclibrary.Track]
-		c.svcCtx.Files.Soon(tracks[:min(len(tracks), 3)]...)
+		c.svcCtx.Files.Soon(tracks[:min(len(tracks), 1)]...)
 	}
 	out, err := c.items(me, page, int32(count), next)
 	if err != nil {

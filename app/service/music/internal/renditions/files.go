@@ -176,6 +176,9 @@ type cache struct {
 	stopped bool
 	flights map[int64]*flight
 
+	// spare is what may be fetched ahead of a play.
+	spare budget
+
 	space    sync.Mutex // held while room is made for a file
 	reserved int64      // the bytes of the files being written; guarded by space
 }
@@ -255,6 +258,9 @@ func (f *Files) ahead(ctx context.Context, id int64) error {
 		return nil
 	}
 	release()
+	if !f.spare.take(f.now()) {
+		return nil
+	}
 	fl := f.fetching(id)
 	if fl == nil {
 		return nil

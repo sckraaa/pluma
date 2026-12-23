@@ -66,6 +66,9 @@ func (f *cache) fetch(trackID int64) error {
 	ctx, cancel := context.WithTimeoutCause(f.ctx, f.timing.total, errStalled)
 	defer cancel()
 	done, err := f.fetchLeased(ctx, trackID)
+	if errors.Is(err, engine.ErrLimited) || errors.Is(err, clips.ErrLimited) {
+		f.spare.refused(f.now())
+	}
 	switch {
 	case err == nil && !done:
 		return nil // another process fetched it
