@@ -62,10 +62,20 @@ func (s *Store) SavePlaylist(ctx context.Context, userID, id, accessHash int64) 
 }
 
 func (s *Store) add(ctx context.Context, tx *sql.Tx, userID int64, kind Kind, id int64) error {
-	_, err := tx.ExecContext(ctx,
+	_, err := s.addNew(ctx, tx, userID, kind, id)
+	return err
+}
+
+// addNew tells whether the item was not in the library before.
+func (s *Store) addNew(ctx context.Context, tx *sql.Tx, userID int64, kind Kind, id int64) (bool, error) {
+	res, err := tx.ExecContext(ctx,
 		"INSERT INTO music_library (user_id, kind, item_id, saved_at) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE user_id = user_id",
 		userID, kind, id, s.now().UnixMilli())
-	return err
+	if err != nil {
+		return false, err
+	}
+	n, err := res.RowsAffected()
+	return n == 1, err
 }
 
 // Unsave takes an item out of the library of userID; one that is not there

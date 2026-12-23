@@ -494,3 +494,58 @@ func TestTransferNames(t *testing.T) {
 		t.Errorf("%+v, %v", got, err)
 	}
 }
+
+// Moved again, a list puts what was missing between the same neighbours as in
+// the other service, in a playlist and among the liked ones.
+func TestTransferAgain(t *testing.T) {
+	f := setup(t)
+	ctx := context.Background()
+	move := func(favorites bool, tracks ...int64) *Transfer {
+		t.Helper()
+		names := make([]TransferName, len(tracks))
+		for i := range names {
+			names[i] = TransferName{Title: "t", Artist: "p"}
+		}
+		f.must(f.AddTransfers(ctx, alice, []NewTransfer{{Title: "Road", Favorites: favorites, Source: "youtube:x", Names: names}}))
+		waiting, err := f.WaitingTransfers(ctx)
+		if err != nil || len(waiting) != 1 {
+			t.Fatal(waiting, err)
+		}
+		// By two, as the worker does it by twelve.
+		for from := 0; from < len(tracks); from += 2 {
+			var found []TransferFound
+			for i := from; i < min(from+2, len(tracks)); i++ {
+				found = append(found, TransferFound{Position: int32(i), Track: tracks[i]})
+			}
+			f.must(f.MoveFound(ctx, waiting[0], found))
+		}
+		return waiting[0]
+	}
+
+	first := move(false, 1, 0, 3, 4, 0, 6)
+	if again := move(false, 1, 2, 3, 4, 5, 6, 7); again.PlaylistID != first.PlaylistID {
+		t.Fatal("another playlist")
+	}
+	if got, err := f.PlaylistTracks(ctx, first.PlaylistID, 0, 20); err != nil || !slices.Equal(got, []int64{1, 2, 3, 4, 5, 6, 7}) {
+		t.Errorf("the playlist: %v, %v", got, err)
+	}
+
+	// The other service lists what was liked last first, so the names wait
+	// from the first liked on.
+	f.must(f.Save(ctx, alice, Track, 12))
+	move(true, 1, 0, 3, 4, 0, 6)
+	f.must(f.Save(ctx, alice, Track, 11))
+	f.must(f.Save(ctx, alice, Album, 1))
+	move(true, 1, 2, 3, 4, 5, 6, 7)
+	liked, _, _, err := f.IDs(ctx, alice)
+	if err != nil || !slices.Equal(liked, []int64{7, 11, 6, 5, 4, 3, 2, 1, 12}) {
+		t.Errorf("the liked ones, the last first: %v, %v", liked, err)
+	}
+	page, err := f.Page(ctx, alice, 0, 0, 3)
+	if err != nil || len(page.Entries) != 3 {
+		t.Fatal(page, err)
+	}
+	if n := slices.Index(page.Entries, Entry{Kind: Album, ID: 1}); n != 1 {
+		t.Errorf("the album is at %d of %v", n, page.Entries)
+	}
+}
