@@ -241,7 +241,7 @@ func upload(t Track) (Track, bool) {
 	name, _, _ := strings.Cut(t.Title, " | ")
 	artist, title, ok := strings.Cut(name, " - ")
 	artist, title = strings.TrimSpace(artist), strings.TrimSpace(title)
-	return Track{Title: title, Artist: artist, Seconds: t.Seconds}, ok && artist != "" && title != ""
+	return Track{Title: title, Artist: artist, Seconds: t.Seconds, Video: t.Video}, ok && artist != "" && title != ""
 }
 
 func (m *Mover) findNamed(ctx context.Context, t Track) (int64, error) {
