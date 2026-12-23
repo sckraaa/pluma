@@ -1,0 +1,5 @@
+# yt-dlp of the engine's YouTube helper reads this file at every start
+# (docker-compose.music.yaml, MUSIC_YTDLP_ACCOUNT). Without an account of
+# YouTube there is nothing to say: AAC of about 128 kbit/s. With one,
+# account.sh writes a directory that takes the place of this one
+# (docs/ops/music.md, "Качество 256").

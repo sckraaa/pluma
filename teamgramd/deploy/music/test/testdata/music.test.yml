@@ -61,6 +61,22 @@ tests:
               summary: "No track comes from YouTube: new tracks do not play"
               description: "Why: increase(music_canary_total[1h]) by result. limited: YouTube refuses the address, it passes by itself; no_source or cut: usually yt-dlp is behind YouTube, its version and the pinned images: docs/ops/music.md, «Обновление закреплённых версий»"
 
+  # The sign-in of the account ends after an hour; a server without one next
+  # to it was never better.
+  - interval: 1m
+    input_series:
+      - {series: 'music_canary_kbps{instance="a"}', values: '257x60 129x300'}
+      - {series: 'music_canary_kbps{instance="b"}', values: '129x360'}
+    alert_rule_test:
+      - {eval_time: 3h, alertname: MusicQualityFell, exp_alerts: []}
+      - eval_time: 5h
+        alertname: MusicQualityFell
+        exp_alerts:
+          - exp_labels: {severity: warning, instance: a}
+            exp_annotations:
+              summary: "New tracks come at 129 kbit/s instead of 256"
+              description: "They play, with the quality of YouTube without an account: sign in again, docs/ops/music.md, «Качество 256»"
+
   # A server without music, or one where it was turned off two days ago.
   - interval: 30m
     input_series:

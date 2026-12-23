@@ -28,7 +28,8 @@
 # download on play, no prefetch, no Last.fm, no sounds-alike radio (its
 # analyser is not deployed), no update checks, covers without its badge.
 # Only m4a comes from YouTube: the helper's format selector without the
-# WebM fallback.
+# WebM fallback; of 256 kbit/s with an account of YouTube with Premium
+# (MUSIC_YTDLP_ACCOUNT, docs/ops/music.md, "Качество 256").
 #
 # Limits: MUSIC_MEMORY, MUSIC_ENGINE_MEMORY, MUSIC_YTDLP_MEMORY,
 # MUSIC_CLIPS_MEMORY and the CPUs in .env (.env.example has the defaults),
@@ -161,9 +162,13 @@ services:
       # gunicorn's control socket.
       - /root/.gunicorn:size=1m
     environment:
-      # m4a (AAC) only: format 140, else another m4a, never WebM (ADR 0077
-      # §3, §4). The helper reads this variable itself.
-      YTDLP_AUDIO_FORMAT: 140/bestaudio[ext=m4a]
+      # m4a (AAC) only: format 141 (256 kbit/s, with an account that has
+      # Premium), else 140, else another m4a, never WebM (ADR 0077 §3, §4).
+      # The helper reads this variable itself.
+      YTDLP_AUDIO_FORMAT: 141/140/bestaudio[ext=m4a]
+      # The player of YouTube it asks first. Its own choice, visionos, knows
+      # no accounts: with one, web_music.
+      YTDLP_PLAYER_CLIENT: ${MUSIC_YTDLP_CLIENT:-visionos}
       # yt-dlp runs from the volume below, so the copy it updates itself to
       # when YouTube changes outlives a recreated container.
       YTDLP_PATH: /data/bin/yt-dlp
@@ -171,6 +176,9 @@ services:
       XDG_CACHE_HOME: /data/cache
     volumes:
       - ${MUSIC_YTDLP_DATA:-music_ytdlp}:/data
+      # The configuration of yt-dlp and the sign-in it names, never written
+      # (teamgramd/deploy/music/account.sh).
+      - ${MUSIC_YTDLP_ACCOUNT:-./teamgramd/deploy/music/no-account}:/etc/yt-dlp:ro
     networks:
       - music_net
     stop_grace_period: 20s

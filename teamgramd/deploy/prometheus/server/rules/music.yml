@@ -59,6 +59,16 @@ groups:
 
       # More than half of at least five fetches of tracks in half an hour
       # failed for another reason than that the source has none.
+      # The account of YouTube no longer gives its quality: the sign-in
+      # ended, or the subscription. A server that never had one is silent.
+      - alert: MusicQualityFell
+        expr: music_canary_kbps < 200 and max_over_time(music_canary_kbps[14d]) > 200
+        for: 3h
+        labels: {severity: warning}
+        annotations:
+          summary: "New tracks come at {{ $value | humanize }} kbit/s instead of 256"
+          description: "They play, with the quality of YouTube without an account: sign in again, docs/ops/music.md, «Качество 256»"
+
       - alert: MusicFetchesFailing
         expr: |
           sum(increase(music_fetches_total[30m])) >= 5
