@@ -17,9 +17,11 @@ package search
 
 import (
 	"context"
+	"errors"
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
@@ -98,13 +100,19 @@ func wantsRemix(query string) bool { return hasAny(query, remixWords) }
 // video: YouTube Music finds music alone, and of that those are taken that
 // their makers call a remix and that have every word of the query in the
 // title.
-func (s *Searcher) remixes(ctx context.Context, query string) []clips.Video {
+func (s *Searcher) remixes(ctx context.Context, query string, refused *atomic.Bool) []clips.Video {
 	text := query
 	if !wantsRemix(query) {
 		text += " slowed reverb remix"
 	}
 	list, err := s.outside.Videos(ctx, text)
+	if errors.Is(err, clips.ErrLimited) {
+		// The search of all uploads has another way when YouTube refuses
+		// this address.
+		list, err = s.outside.Uploads(ctx, text)
+	}
 	if err != nil {
+		refused.Store(true)
 		logx.WithContext(ctx).Infof("search: uploads: %v", err)
 		return nil
 	}
@@ -177,9 +185,10 @@ type sung struct {
 // byLine returns the tracks query is a line of. YouTube knows songs by their
 // words; which song an upload is of is proved by the words written down for
 // it, or by several uploads being of one song.
-func (s *Searcher) byLine(ctx context.Context, query string) []sung {
+func (s *Searcher) byLine(ctx context.Context, query string, refused *atomic.Bool) []sung {
 	list, err := s.outside.Uploads(ctx, query+" текст песни")
 	if err != nil {
+		refused.Store(true)
 		logx.WithContext(ctx).Infof("search: by a line: %v", err)
 		return nil
 	}
@@ -285,18 +294,19 @@ func beside[T any](ctx context.Context, fn func(context.Context) []T) <-chan []T
 }
 
 // lookOutside starts to look for query outside the catalog; the answer waits
-// for what it needs of it.
-func (s *Searcher) lookOutside(ctx context.Context, query string) (line <-chan []sung, remixes <-chan []Row) {
+// for what it needs of it. refused is set, before the channels answer, when
+// what is outside could not be asked: nothing found is not the answer then.
+func (s *Searcher) lookOutside(ctx context.Context, query string, refused *atomic.Bool) (line <-chan []sung, remixes <-chan []Row) {
 	if s.outside == nil {
 		return none[sung](), none[Row]()
 	}
 	line = none[sung]()
 	if len(musicquery.Tokens(query)) >= lineWords {
-		line = beside(ctx, func(ctx context.Context) []sung { return s.byLine(ctx, query) })
+		line = beside(ctx, func(ctx context.Context) []sung { return s.byLine(ctx, query, refused) })
 	}
 	remixes = beside(ctx, func(ctx context.Context) []Row {
 		var out []Row
-		for _, v := range s.remixes(ctx, query) {
+		for _, v := range s.remixes(ctx, query, refused) {
 			id, err := s.catalog.RegisterUpload(ctx, v)
 			if err != nil {
 				logx.WithContext(ctx).Errorf("search: an upload: %v", err)

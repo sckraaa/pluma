@@ -58,7 +58,7 @@ func newService(cfg config) (*service, error) {
 	return &service{
 		cfg:      cfg,
 		youtube:  newYouTube(cfg),
-		catalogs: newCatalogs(),
+		catalogs: newCatalogs(cfg.account),
 		slots:    make(chan struct{}, cfg.parallel),
 		cooldown: newCooldown(time.Now),
 	}, nil

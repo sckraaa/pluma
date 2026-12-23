@@ -21,6 +21,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -95,20 +96,23 @@ type catalogs struct {
 	songs string // the catalog of tracks and artists
 	words string // the words people wrote down
 	web   string // the search of YouTube
+	// account answers the search of YouTube signed in, empty without one.
+	account string
 	// pace is that of the calls to songs, pause that before one is made
 	// again.
 	pace  *rate.Limiter
 	pause time.Duration
 }
 
-func newCatalogs() *catalogs {
+func newCatalogs(account string) *catalogs {
 	return &catalogs{
-		http:  &http.Client{Timeout: 15 * time.Second},
-		songs: "https://api.deezer.com",
-		words: "https://lrclib.net",
-		web:   "https://www.youtube.com",
-		pace:  rate.NewLimiter(songsRate, songsBurst),
-		pause: quotaPause,
+		account: account,
+		http:    &http.Client{Timeout: 15 * time.Second},
+		songs:   "https://api.deezer.com",
+		words:   "https://lrclib.net",
+		web:     "https://www.youtube.com",
+		pace:    rate.NewLimiter(songsRate, songsBurst),
+		pause:   quotaPause,
 	}
 }
 
@@ -144,6 +148,15 @@ func (s *service) catalogRoutes(mux *http.ServeMux) {
 			list, err = s.catalogs.uploads(ctx, q)
 			return err
 		})
+		if errors.Is(err, errLimited) && s.catalogs.account != "" {
+			// Somebody waits for this answer. Everything else that asks
+			// YouTube keeps to the pause: the account is not for bulk.
+			found, aerr := s.catalogs.signedIn(ctx, q)
+			if aerr == nil {
+				return map[string]any{"videos": found}, nil
+			}
+			log.Printf("musicclips: a search by the account: %v", aerr)
+		}
 		return map[string]any{"videos": list}, err
 	}))
 	mux.HandleFunc("GET /words", s.list("a search of words", func(ctx context.Context, q string) (any, error) {
@@ -483,7 +496,8 @@ func post(ctx context.Context, client *http.Client, base, method, name, version 
 	switch {
 	case err != nil:
 		return nil, fmt.Errorf("%s: %w", method, err)
-	case status == http.StatusTooManyRequests:
+	case status == http.StatusTooManyRequests, status == http.StatusForbidden:
+		// 403 is the page "Sorry..." an address gets that asked too much.
 		return nil, errLimited
 	case status == http.StatusNotFound:
 		return nil, errGone
@@ -564,6 +578,34 @@ func parseWords(b []byte) ([]Line, error) {
 		}
 	}
 	return nil, errGone
+}
+
+// signedIn is uploads asked through the helper of the engine (its
+// GET /candidates), whose requests are of an account of YouTube.
+func (c *catalogs) signedIn(ctx context.Context, q string) ([]Video, error) {
+	var in struct {
+		Candidates []struct {
+			ID       string  `json:"video_id"`
+			Title    string  `json:"title"`
+			Channel  string  `json:"channel"`
+			Duration float64 `json:"duration"`
+		} `json:"candidates"`
+	}
+	err := c.get(ctx, c.account+"/candidates?"+url.Values{"q": {q}, "limit": {strconv.Itoa(min(maxRows, 20))}}.Encode(), &in)
+	if errors.Is(err, errGone) {
+		return []Video{}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	out := []Video{}
+	for _, v := range in.Candidates {
+		if !validID(v.ID) {
+			continue
+		}
+		out = append(out, Video{ID: v.ID, Title: v.Title, Artists: []string{v.Channel}, Seconds: int(v.Duration)})
+	}
+	return out, nil
 }
 
 // uploads returns what the search of YouTube itself finds for q: it knows a
