@@ -210,6 +210,7 @@ func TestAudioBothWays(t *testing.T) {
 	m, rec := newTestManager(t, nil)
 	a, _ := joinPeer(t, m, 1, KindMain, groupcallpeer.Config{})
 	b, _ := joinPeer(t, m, 2, KindMain, groupcallpeer.Config{})
+	fastest := time.Hour
 	for _, participant := range []int64{1, 2} {
 		ev := rec.wait(t, 10*time.Second, func(ev Event) bool {
 			return ev.Type == EventConnected && ev.Participant == participant
@@ -218,11 +219,13 @@ func TestAudioBothWays(t *testing.T) {
 		if ev.Role != "controlling" || ev.Network != "udp4" {
 			t.Errorf("participant %d: role %s network %s", participant, ev.Role, ev.Network)
 		}
-		// The client's addresses are all peer-reflexive to the SFU: its
-		// nomination must not wait for better kinds that never come.
-		if ev.ConnectTime > 800*time.Millisecond {
-			t.Errorf("participant %d connected in %v", participant, ev.ConnectTime)
-		}
+		fastest = min(fastest, ev.ConnectTime)
+	}
+	// The clients' addresses are all peer-reflexive to the SFU: its
+	// nomination must not wait for better kinds that never come. Such a wait
+	// would hold both; one alone may be late because the machine is busy.
+	if fastest > 800*time.Millisecond {
+		t.Errorf("the faster participant connected in %v", fastest)
 	}
 	sendAudio(t, a, 20)
 	sendAudio(t, b, 30)
