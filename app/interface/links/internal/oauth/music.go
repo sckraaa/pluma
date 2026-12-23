@@ -107,10 +107,15 @@ func (p *Provider) musicRedirect(r *http.Request) string {
 }
 
 func (p *Provider) musicStart(w http.ResponseWriter, r *http.Request, id string) {
-	browser, err := musicsignin.Secret()
-	if err != nil {
-		p.musicFailed(w, r, err)
-		return
+	// A browser with a sign-in under way keeps its secret: the first of two
+	// is not over when the second begins.
+	browser := musicBrowser(r)
+	if !musicsignin.Valid(browser) {
+		var err error
+		if browser, err = musicsignin.Secret(); err != nil {
+			p.musicFailed(w, r, err)
+			return
+		}
 	}
 	redirect := p.musicRedirect(r)
 	name, err := p.Music.Store.Open(r.Context(), id, browser, redirect)
@@ -123,15 +128,23 @@ func (p *Provider) musicStart(w http.ResponseWriter, r *http.Request, id string)
 		p.musicFailed(w, r, musicsignin.ErrInvalid)
 		return
 	}
-	http.SetCookie(w, musicCookieOf(browser, int(musicsignin.TTL/time.Second)))
+	http.SetCookie(w, musicCookieOf(browser))
 	w.Header().Set("Cache-Control", "no-store")
 	http.Redirect(w, r, service.AuthorizeURL(redirect, id), http.StatusFound) //nolint:gosec // G710: to the constant page of the service, the values escaped
 }
 
 // musicCookieOf is Lax: the service sends the browser here by a navigation
-// from its own site.
-func musicCookieOf(value string, age int) *http.Cookie {
-	return &http.Cookie{Name: musicCookie, Value: value, Path: "/", MaxAge: age, Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode}
+// from its own site. It ends by itself: another sign-in may need it.
+func musicCookieOf(value string) *http.Cookie {
+	return &http.Cookie{Name: musicCookie, Value: value, Path: "/", MaxAge: int(musicsignin.TTL / time.Second), Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode}
+}
+
+func musicBrowser(r *http.Request) string {
+	c, err := r.Cookie(musicCookie)
+	if err != nil {
+		return ""
+	}
+	return c.Value
 }
 
 func (p *Provider) musicReturn(w http.ResponseWriter, r *http.Request) {
@@ -139,20 +152,14 @@ func (p *Provider) musicReturn(w http.ResponseWriter, r *http.Request) {
 	id, code := q.Get("state"), q.Get("code")
 	if code == "" || len(code) > maxMusicCode {
 		// The person refused, or the service did.
-		http.SetCookie(w, musicCookieOf("", -1))
 		p.musicPage(w, r, http.StatusOK, "music_refused", musicBack)
 		return
 	}
-	var browser string
-	if c, err := r.Cookie(musicCookie); err == nil {
-		browser = c.Value
-	}
-	ticket, err := p.Music.Store.Return(r.Context(), id, browser, code)
+	ticket, err := p.Music.Store.Return(r.Context(), id, musicBrowser(r), code)
 	if err != nil {
 		p.musicFailed(w, r, err)
 		return
 	}
-	http.SetCookie(w, musicCookieOf("", -1))
 	p.musicPage(w, r, http.StatusOK, "music_done", musicBack+"?"+url.Values{"id": {id}, "ticket": {ticket}}.Encode())
 }
 

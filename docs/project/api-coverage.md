@@ -1002,7 +1002,7 @@
 | `plumaMusic.getPlayer` | ok |  | app/bff/music/internal/core/plumaMusic.getPlayer_handler.go:24 |
 | `plumaMusic.getPlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.getPlaylist_handler.go:24 |
 | `plumaMusic.getRadio` | ok |  | app/bff/music/internal/core/plumaMusic.getRadio_handler.go:25 |
-| `plumaMusic.getSignIn` | ok |  | app/bff/music/internal/core/plumaMusic.getSignIn_handler.go:24 |
+| `plumaMusic.getSignIn` | ok |  | app/bff/music/internal/core/plumaMusic.getSignIn_handler.go:25 |
 | `plumaMusic.getSignInServices` | ok |  | app/bff/music/internal/core/plumaMusic.getSignInServices_handler.go:24 |
 | `plumaMusic.getSuggestions` | ok |  | app/bff/music/internal/core/plumaMusic.getSuggestions_handler.go:24 |
 | `plumaMusic.getTrackClip` | ok |  | app/bff/music/internal/core/plumaMusic.getTrackClip_handler.go:30 |

@@ -26,7 +26,7 @@ func (c *MusicCore) PlumaMusicFinishSignIn(in *mtproto.TLPlumaMusicFinishSignIn)
 	if err := c.check(); err != nil {
 		return nil, err
 	}
-	if err := c.svcCtx.Limits.Take(c.ctx, limits.SignIn, c.MD.UserId); err != nil {
+	if err := c.svcCtx.Limits.Take(c.ctx, limits.SignInRead, c.MD.UserId); err != nil {
 		return nil, err
 	}
 	r, err := c.svcCtx.Music.PlumaMusicFinishSignIn(c.ctx, in)

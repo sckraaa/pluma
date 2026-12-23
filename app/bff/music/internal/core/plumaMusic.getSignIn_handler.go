@@ -17,12 +17,16 @@ package core
 
 import (
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/app/bff/music/internal/limits"
 )
 
 // PlumaMusicGetSignIn
 // plumaMusic.getSignIn id:string = PlumaMusicSignIn;
 func (c *MusicCore) PlumaMusicGetSignIn(in *mtproto.TLPlumaMusicGetSignIn) (*mtproto.PlumaMusicSignIn, error) {
 	if err := c.check(); err != nil {
+		return nil, err
+	}
+	if err := c.svcCtx.Limits.Take(c.ctx, limits.SignInState, c.MD.UserId); err != nil {
 		return nil, err
 	}
 	r, err := c.svcCtx.Music.PlumaMusicGetSignIn(c.ctx, in)

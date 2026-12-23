@@ -52,8 +52,9 @@ const (
 	// TTL is how long a sign-in may take in the browser.
 	TTL = 15 * time.Minute
 	// ReadTTL bounds the reading of the library after it: a reading not
-	// ended by then was cut short, by a restart.
-	ReadTTL = 20 * time.Minute
+	// ended by then was cut short, by a restart. It has room for the wait
+	// for a turn and for the time a reading may take (app/ops/musicclips).
+	ReadTTL = 40 * time.Minute
 
 	secretBytes = 32
 )
@@ -200,6 +201,9 @@ if redis.call('HGET', KEYS[1], 'state') ~= 'reading' then return 0 end
 redis.call('HSET', KEYS[1], 'state', ARGV[1], 'error', ARGV[2])
 return 1`
 )
+
+// Valid tells a text of Secret's from one somebody made up.
+func Valid(s string) bool { return valid(s) }
 
 // Secret is a random text nobody guesses, for an id, a ticket or a cookie.
 func Secret() (string, error) {

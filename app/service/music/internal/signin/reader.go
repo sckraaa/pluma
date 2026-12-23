@@ -34,8 +34,6 @@ import (
 )
 
 const (
-	// atOnce is how many libraries are read at a time; the others wait.
-	atOnce = 2
 	// endTimeout bounds the word of how it ended.
 	endTimeout = 5 * time.Second
 )
@@ -61,30 +59,38 @@ type Reader struct {
 
 	ctx     context.Context
 	stop    context.CancelFunc
-	turns   chan struct{}
 	mu      sync.Mutex
 	stopped bool
+	users   map[int64]bool // whose libraries are being read
 	running sync.WaitGroup
 }
 
 // New returns a Reader; wake is called when lists wait to be moved.
 func New(services []musicsignin.Service, store *musicsignin.Store, source Source, library Transfers, wake func()) *Reader {
-	r := &Reader{Services: services, Store: store, source: source, library: library, wake: wake, turns: make(chan struct{}, atOnce)}
+	r := &Reader{Services: services, Store: store, source: source, library: library, wake: wake, users: map[int64]bool{}}
 	r.ctx, r.stop = context.WithCancel(context.Background())
 	return r
 }
 
 // Begin reads the library of the grant for user; id is the sign-in it is of.
+// A person has one read at a time: a second reading of the same account would
+// end with the first, whose token Google takes back with all the others.
 func (r *Reader) Begin(user int64, id string, g *musicsignin.Grant) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if r.stopped {
+	if r.stopped || r.users[user] {
 		r.end(id, false, musicsignin.ErrorFailed)
 		return
 	}
+	r.users[user] = true
 	r.running.Add(1)
 	threading.GoSafe(func() {
 		defer r.running.Done()
+		defer func() {
+			r.mu.Lock()
+			delete(r.users, user)
+			r.mu.Unlock()
+		}()
 		done, why := false, musicsignin.ErrorFailed
 		defer func() { r.end(id, done, why) }()
 		done, why = r.read(user, g)
@@ -112,12 +118,6 @@ func (r *Reader) end(id string, done bool, why string) {
 func (r *Reader) read(user int64, g *musicsignin.Grant) (done bool, why string) {
 	ctx, cancel := context.WithTimeout(r.ctx, musicsignin.ReadTTL-endTimeout)
 	defer cancel()
-	select {
-	case r.turns <- struct{}{}:
-		defer func() { <-r.turns }()
-	case <-ctx.Done():
-		return false, musicsignin.ErrorFailed
-	}
 	lib, err := r.source.Library(ctx, g.Service, g.Code, g.Redirect)
 	switch {
 	case errors.Is(err, clips.ErrRefused):

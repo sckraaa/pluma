@@ -116,6 +116,29 @@ func TestMusicSignIn(t *testing.T) {
 	}
 }
 
+// Two sign-ins in one browser do not end one another.
+func TestMusicSignInTwo(t *testing.T) {
+	p, first := musicProvider(t)
+	second, err := p.Music.Store.Create(context.Background(), testUser, first.Service)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cookie := musicGet(p, "/music/start/"+first.ID, "").Cookies[0]
+	if again := musicGet(p, "/music/start/"+second.ID, "", cookie).Cookies[0]; again.Value != cookie.Value {
+		t.Error("the browser got another secret")
+	}
+	if res := musicGet(p, "/music/callback?error=access_denied&state="+second.ID, "", cookie); len(res.Cookies) != 0 {
+		t.Errorf("a refusal touched the cookie: %v", res.Cookies)
+	}
+	if res := musicGet(p, "/music/callback?code=c&state="+first.ID, "", cookie); res.StatusCode != http.StatusOK {
+		t.Errorf("the first: HTTP %d", res.StatusCode)
+	}
+	forged := &http.Cookie{Name: cookie.Name, Value: "made-up"}
+	if res := musicGet(p, "/music/start/"+second.ID, "", forged); res.Cookies[0].Value == forged.Value {
+		t.Error("a made-up secret was kept")
+	}
+}
+
 func TestMusicSignInRefused(t *testing.T) {
 	p, in := musicProvider(t)
 	cookie := musicGet(p, "/music/start/"+in.ID, "").Cookies[0]

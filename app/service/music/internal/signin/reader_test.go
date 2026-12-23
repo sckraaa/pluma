@@ -157,6 +157,12 @@ func TestReaderStops(t *testing.T) {
 	case <-time.After(10 * time.Second):
 		t.Fatal("nothing is read")
 	}
+	// Another sign-in of the same person meanwhile reads nothing.
+	second, err := r.Store.Create(context.Background(), user, musicsignin.YouTube)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r.Begin(user, second.ID, nil)
 	r.Stop()
 	if got, err := r.Store.Get(context.Background(), user, id); err != nil || got.Reading || got.Error != musicsignin.ErrorFailed {
 		t.Errorf("%+v, %v", got, err)

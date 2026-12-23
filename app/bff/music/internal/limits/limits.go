@@ -71,7 +71,12 @@ var (
 	Transfer = Limit{Name: "transfer", Every: 10 * time.Second, Burst: 20}
 	// SignIn is that of beginning and ending a sign-in to another service.
 	SignIn = Limit{Name: "signin", Every: 10 * time.Second, Burst: 20}
-	Lyrics = Limit{Name: "lyrics", Every: time.Second, Burst: 60}
+	// SignInRead is that of reading a library: every reading spends what the
+	// service gives all of us in a day.
+	SignInRead = Limit{Name: "signin_read", Every: 2 * time.Hour, Burst: 6}
+	// SignInState is that of asking how far a reading is.
+	SignInState = Limit{Name: "signin_state", Every: 2 * time.Second, Burst: 30}
+	Lyrics      = Limit{Name: "lyrics", Every: time.Second, Burst: 60}
 )
 
 // Taker counts a call.

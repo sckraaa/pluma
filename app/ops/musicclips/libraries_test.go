@@ -26,6 +26,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 )
 
 const libraryToken = "token-of-the-person"
@@ -84,6 +85,10 @@ func youtubeAPI(lists map[string][][]object, playlists []object) *http.ServeMux 
 			refuse(w, http.StatusNotFound, "playlistNotFound")
 			return
 		}
+		if len(pages) == 0 {
+			refuse(w, http.StatusForbidden, "playlistItemsNotAccessible")
+			return
+		}
 		n, _ := strconv.Atoi(r.FormValue("pageToken"))
 		total := 0
 		for _, p := range pages {
@@ -97,7 +102,7 @@ func youtubeAPI(lists map[string][][]object, playlists []object) *http.ServeMux 
 	})
 	mux.HandleFunc("GET /playlists", func(w http.ResponseWriter, r *http.Request) {
 		if playlists == nil {
-			refuse(w, http.StatusNotFound, "channelNotFound")
+			refuse(w, http.StatusUnauthorized, "youtubeSignupRequired")
 			return
 		}
 		give(w, object{"items": playlists})
@@ -164,6 +169,7 @@ func TestLibraryRefusals(t *testing.T) {
 		err    error
 	}{
 		"quotaExceeded":           {http.StatusForbidden, errQuota},
+		"rateLimitExceeded":       {http.StatusForbidden, errQuota}, // however often it is asked
 		"insufficientPermissions": {http.StatusForbidden, errClosed},
 	} {
 		mux := http.NewServeMux()
@@ -179,6 +185,72 @@ func TestLibraryRefusals(t *testing.T) {
 	l, _ := testLibraries(t, http.NewServeMux())
 	if _, err := l.ofYouTube(context.Background(), "bad", "https://o.example/cb"); err == nil || strings.Contains(err.Error(), "bad") {
 		t.Errorf("a code that is no good: %v", err)
+	}
+}
+
+// LM is not described: one that is empty or refused is as one not there. The
+// account has no channel, and so no playlists.
+func TestLibraryOfYouTubeWithoutLM(t *testing.T) {
+	for _, refused := range []bool{false, true} {
+		lists := map[string][][]object{"LM": {{}}, "LL": {{video("a", "One", "Band - Topic", "")}}}
+		if refused {
+			lists["LM"] = nil
+		}
+		l, _ := testLibraries(t, youtubeAPI(lists, nil))
+		got, err := l.ofYouTube(context.Background(), "good", "https://o.example/cb")
+		if err != nil || got.Error != "" || len(got.Lists) != 1 || got.Lists[0].Source != "youtube:LL" {
+			t.Errorf("refused %v: %+v, %v", refused, got, err)
+		}
+	}
+}
+
+// A list that goes round gives each of its rows once, and one asked for too
+// fast goes on after a pause.
+func TestLibraryRowsOnce(t *testing.T) {
+	row := video("a", "One", "Band", "")
+	api := youtubeAPI(map[string][][]object{"LM": {{row, video("b", "Two", "Band", "")}, {row, video("c", "Three", "Band", "")}, {row}, {video("d", "Never", "Band", "")}}}, nil)
+	mux := http.NewServeMux()
+	asked := 0
+	mux.HandleFunc("GET /playlistItems", func(w http.ResponseWriter, r *http.Request) {
+		if asked++; asked == 2 {
+			refuse(w, http.StatusForbidden, "rateLimitExceeded")
+			return
+		}
+		api.ServeHTTP(w, r)
+	})
+	mux.Handle("/", api)
+	l, _ := testLibraries(t, mux)
+	got, err := l.ofYouTube(context.Background(), "good", "https://o.example/cb")
+	if err != nil || got.Error != "" || len(got.Lists) != 1 || len(got.Lists[0].Tracks) != 3 {
+		b, _ := json.Marshal(got)
+		t.Errorf("%s, %v", b, err)
+	}
+}
+
+// What was read in the time there is is not lost, nor are the playlists that
+// fit when there are more.
+func TestLibraryOfMany(t *testing.T) {
+	var playlists []object
+	lists := map[string][][]object{"LM": {{video("a", "One", "Band", "")}}}
+	for i := range maxLibraryLists {
+		id := fmt.Sprintf("PL%d", i)
+		playlists = append(playlists, object{"id": id, "snippet": object{"title": id}})
+		lists[id] = [][]object{{video(id, "One", "Band", "")}}
+	}
+	l, _ := testLibraries(t, youtubeAPI(lists, playlists))
+	got, err := l.ofYouTube(context.Background(), "good", "https://o.example/cb")
+	if err != nil || got.Error != "partial" || len(got.Lists) != maxLibraryLists {
+		t.Fatalf("%v", err)
+	}
+	api := youtubeAPI(lists, playlists)
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /playlists", func(_ http.ResponseWriter, r *http.Request) { <-r.Context().Done() })
+	mux.Handle("/", api)
+	l, given := testLibraries(t, mux)
+	l.time = 300 * time.Millisecond
+	got, err = l.ofYouTube(context.Background(), "good", "https://o.example/cb")
+	if err != nil || got.Error != "partial" || len(got.Lists) != 1 || len(*given) != 1 {
+		t.Errorf("out of time: %+v, %v", got, err)
 	}
 }
 
