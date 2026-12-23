@@ -36,7 +36,7 @@ Engine:
   User: pluma
   Password: "${MUSIC_ENGINE_PASSWORD}"
   # Calls at once for the whole service, and how many more may wait.
-  Slots: 4
+  Slots: 8
   Queue: 64
   Timeout: 15s
   # Recordings taken from the source at once, and how many more may wait

@@ -21,7 +21,9 @@ import (
 	"net/http/httptest"
 	"reflect"
 	"strings"
+	"sync/atomic"
 	"testing"
+	"time"
 )
 
 // openCatalog stands in for the open catalog: a track of two performers with
@@ -80,6 +82,32 @@ func TestCatalog(t *testing.T) {
 	}
 	if status, _, _ := s.get(t, "/tracks/9/picture.jpg"); status == http.StatusOK {
 		t.Error("a picture of a track that is not there")
+	}
+}
+
+// TestCatalogAskedTooOften: a call the catalog refuses for coming too often
+// is made again; one it keeps refusing fails and does not go on for ever.
+func TestCatalogAskedTooOften(t *testing.T) {
+	const refused = `{"error":{"type":"Exception","message":"Quota limit exceeded","code":4}}`
+	for name, c := range map[string]struct{ refusals, status, calls int }{
+		"once":   {1, http.StatusOK, 2},
+		"always": {100, http.StatusBadGateway, quotaTries},
+	} {
+		s := newStand(t, "exit 1")
+		var calls atomic.Int32
+		remote := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			if int(calls.Add(1)) <= c.refusals {
+				_, _ = io.WriteString(w, refused)
+				return
+			}
+			_, _ = io.WriteString(w, `{"data":[{"id":7,"title":"Дуэт","duration":201,"artist":{"id":70,"name":"MACAN"}}]}`)
+		}))
+		t.Cleanup(remote.Close)
+		s.service.catalogs.songs, s.service.catalogs.pause = remote.URL, time.Millisecond
+		status, body, _ := s.get(t, "/tracks?q=a")
+		if status != c.status || int(calls.Load()) != c.calls || (status == http.StatusOK) != strings.Contains(body, `"id":7`) {
+			t.Errorf("%s: %d %q after %d calls, want %d after %d", name, status, body, calls.Load(), c.status, c.calls)
+		}
 	}
 }
 
