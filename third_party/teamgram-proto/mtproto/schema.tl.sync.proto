@@ -21867,3 +21867,18 @@ message PlumaMusicTransfer {
 message TL_plumaMusicTransfer {
   PlumaMusicTransfer data2 = 1;
 }
+
+message PlumaMusicSignIn {
+  string predicate_name = 1;
+  TLConstructor constructor = 2;
+  bool reading = 3;
+  bool done = 4;
+  google.protobuf.StringValue error = 5;
+  string id = 6;
+  string service = 7;
+}
+
+// plumaMusicSignIn
+message TL_plumaMusicSignIn {
+  PlumaMusicSignIn data2 = 1;
+}

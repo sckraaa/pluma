@@ -134,3 +134,16 @@ plumaMusic.startTransfer#a4d125d9 flags:# link:flags.0?string file:flags.1?Input
 plumaMusic.getTransfers#7f4a4f52 = Vector<PlumaMusicTransfer>;
 plumaMusic.getTransferMissing#6a75482f id:long = Vector<string>;
 plumaMusic.deleteTransfer#41b518bf id:long = Bool;
+
+// capability: music 4
+
+---types---
+
+plumaMusicSignIn#d0e36a2c flags:# reading:flags.0?true done:flags.1?true error:flags.2?string id:string service:string = PlumaMusicSignIn;
+
+---functions---
+
+plumaMusic.getSignInServices#21ebe488 = Vector<string>;
+plumaMusic.startSignIn#8ab540c5 service:string = PlumaMusicSignIn;
+plumaMusic.finishSignIn#dfe0c178 id:string ticket:string = PlumaMusicSignIn;
+plumaMusic.getSignIn#4b48c823 id:string = PlumaMusicSignIn;

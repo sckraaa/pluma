@@ -27516,6 +27516,10 @@ const (
 	RPCPlumaMusic_PlumaMusicGetTransfers_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getTransfers"
 	RPCPlumaMusic_PlumaMusicGetTransferMissing_FullMethodName = "/mtproto.RPCPlumaMusic/plumaMusic_getTransferMissing"
 	RPCPlumaMusic_PlumaMusicDeleteTransfer_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_deleteTransfer"
+	RPCPlumaMusic_PlumaMusicGetSignInServices_FullMethodName  = "/mtproto.RPCPlumaMusic/plumaMusic_getSignInServices"
+	RPCPlumaMusic_PlumaMusicStartSignIn_FullMethodName        = "/mtproto.RPCPlumaMusic/plumaMusic_startSignIn"
+	RPCPlumaMusic_PlumaMusicFinishSignIn_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_finishSignIn"
+	RPCPlumaMusic_PlumaMusicGetSignIn_FullMethodName          = "/mtproto.RPCPlumaMusic/plumaMusic_getSignIn"
 )
 
 // RPCPlumaMusicClient is the client API for RPCPlumaMusic service.
@@ -27555,6 +27559,10 @@ type RPCPlumaMusicClient interface {
 	PlumaMusicGetTransfers(ctx context.Context, in *TLPlumaMusicGetTransfers, opts ...grpc.CallOption) (*Vector_PlumaMusicTransfer, error)
 	PlumaMusicGetTransferMissing(ctx context.Context, in *TLPlumaMusicGetTransferMissing, opts ...grpc.CallOption) (*Vector_String, error)
 	PlumaMusicDeleteTransfer(ctx context.Context, in *TLPlumaMusicDeleteTransfer, opts ...grpc.CallOption) (*Bool, error)
+	PlumaMusicGetSignInServices(ctx context.Context, in *TLPlumaMusicGetSignInServices, opts ...grpc.CallOption) (*Vector_String, error)
+	PlumaMusicStartSignIn(ctx context.Context, in *TLPlumaMusicStartSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error)
+	PlumaMusicFinishSignIn(ctx context.Context, in *TLPlumaMusicFinishSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error)
+	PlumaMusicGetSignIn(ctx context.Context, in *TLPlumaMusicGetSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error)
 }
 
 type rPCPlumaMusicClient struct {
@@ -27865,6 +27873,46 @@ func (c *rPCPlumaMusicClient) PlumaMusicDeleteTransfer(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *rPCPlumaMusicClient) PlumaMusicGetSignInServices(ctx context.Context, in *TLPlumaMusicGetSignInServices, opts ...grpc.CallOption) (*Vector_String, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_String)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetSignInServices_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicStartSignIn(ctx context.Context, in *TLPlumaMusicStartSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusicSignIn)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicStartSignIn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicFinishSignIn(ctx context.Context, in *TLPlumaMusicFinishSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusicSignIn)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicFinishSignIn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetSignIn(ctx context.Context, in *TLPlumaMusicGetSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusicSignIn)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetSignIn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RPCPlumaMusicServer is the server API for RPCPlumaMusic service.
 // All implementations should embed UnimplementedRPCPlumaMusicServer
 // for forward compatibility.
@@ -27902,6 +27950,10 @@ type RPCPlumaMusicServer interface {
 	PlumaMusicGetTransfers(context.Context, *TLPlumaMusicGetTransfers) (*Vector_PlumaMusicTransfer, error)
 	PlumaMusicGetTransferMissing(context.Context, *TLPlumaMusicGetTransferMissing) (*Vector_String, error)
 	PlumaMusicDeleteTransfer(context.Context, *TLPlumaMusicDeleteTransfer) (*Bool, error)
+	PlumaMusicGetSignInServices(context.Context, *TLPlumaMusicGetSignInServices) (*Vector_String, error)
+	PlumaMusicStartSignIn(context.Context, *TLPlumaMusicStartSignIn) (*PlumaMusicSignIn, error)
+	PlumaMusicFinishSignIn(context.Context, *TLPlumaMusicFinishSignIn) (*PlumaMusicSignIn, error)
+	PlumaMusicGetSignIn(context.Context, *TLPlumaMusicGetSignIn) (*PlumaMusicSignIn, error)
 }
 
 // UnimplementedRPCPlumaMusicServer should be embedded to have
@@ -28000,6 +28052,18 @@ func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetTransferMissing(context.Con
 }
 func (UnimplementedRPCPlumaMusicServer) PlumaMusicDeleteTransfer(context.Context, *TLPlumaMusicDeleteTransfer) (*Bool, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicDeleteTransfer not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetSignInServices(context.Context, *TLPlumaMusicGetSignInServices) (*Vector_String, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetSignInServices not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicStartSignIn(context.Context, *TLPlumaMusicStartSignIn) (*PlumaMusicSignIn, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicStartSignIn not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicFinishSignIn(context.Context, *TLPlumaMusicFinishSignIn) (*PlumaMusicSignIn, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicFinishSignIn not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetSignIn(context.Context, *TLPlumaMusicGetSignIn) (*PlumaMusicSignIn, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetSignIn not implemented")
 }
 func (UnimplementedRPCPlumaMusicServer) testEmbeddedByValue() {}
 
@@ -28561,6 +28625,78 @@ func _RPCPlumaMusic_PlumaMusicDeleteTransfer_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RPCPlumaMusic_PlumaMusicGetSignInServices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetSignInServices)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetSignInServices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetSignInServices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetSignInServices(ctx, req.(*TLPlumaMusicGetSignInServices))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicStartSignIn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicStartSignIn)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicStartSignIn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicStartSignIn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicStartSignIn(ctx, req.(*TLPlumaMusicStartSignIn))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicFinishSignIn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicFinishSignIn)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicFinishSignIn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicFinishSignIn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicFinishSignIn(ctx, req.(*TLPlumaMusicFinishSignIn))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetSignIn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetSignIn)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetSignIn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetSignIn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetSignIn(ctx, req.(*TLPlumaMusicGetSignIn))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RPCPlumaMusic_ServiceDesc is the grpc.ServiceDesc for RPCPlumaMusic service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -28687,6 +28823,22 @@ var RPCPlumaMusic_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "plumaMusic_deleteTransfer",
 			Handler:    _RPCPlumaMusic_PlumaMusicDeleteTransfer_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getSignInServices",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetSignInServices_Handler,
+		},
+		{
+			MethodName: "plumaMusic_startSignIn",
+			Handler:    _RPCPlumaMusic_PlumaMusicStartSignIn_Handler,
+		},
+		{
+			MethodName: "plumaMusic_finishSignIn",
+			Handler:    _RPCPlumaMusic_PlumaMusicFinishSignIn_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getSignIn",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetSignIn_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -44228,6 +44380,10 @@ const (
 	RPCNotServed_AccountGetSimBindState_FullMethodName               = "/mtproto.RPCNotServed/account_getSimBindState"
 	RPCNotServed_AccountReportSimState_FullMethodName                = "/mtproto.RPCNotServed/account_reportSimState"
 	RPCNotServed_AccountReportSimBindDiagnostics_FullMethodName      = "/mtproto.RPCNotServed/account_reportSimBindDiagnostics"
+	RPCNotServed_PlumaMusicGetSignInServices_FullMethodName          = "/mtproto.RPCNotServed/plumaMusic_getSignInServices"
+	RPCNotServed_PlumaMusicStartSignIn_FullMethodName                = "/mtproto.RPCNotServed/plumaMusic_startSignIn"
+	RPCNotServed_PlumaMusicFinishSignIn_FullMethodName               = "/mtproto.RPCNotServed/plumaMusic_finishSignIn"
+	RPCNotServed_PlumaMusicGetSignIn_FullMethodName                  = "/mtproto.RPCNotServed/plumaMusic_getSignIn"
 )
 
 // RPCNotServedClient is the client API for RPCNotServed service.
@@ -44275,6 +44431,10 @@ type RPCNotServedClient interface {
 	AccountGetSimBindState(ctx context.Context, in *TLAccountGetSimBindState, opts ...grpc.CallOption) (*Updates, error)
 	AccountReportSimState(ctx context.Context, in *TLAccountReportSimState, opts ...grpc.CallOption) (*Updates, error)
 	AccountReportSimBindDiagnostics(ctx context.Context, in *TLAccountReportSimBindDiagnostics, opts ...grpc.CallOption) (*Updates, error)
+	PlumaMusicGetSignInServices(ctx context.Context, in *TLPlumaMusicGetSignInServices, opts ...grpc.CallOption) (*Vector_String, error)
+	PlumaMusicStartSignIn(ctx context.Context, in *TLPlumaMusicStartSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error)
+	PlumaMusicFinishSignIn(ctx context.Context, in *TLPlumaMusicFinishSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error)
+	PlumaMusicGetSignIn(ctx context.Context, in *TLPlumaMusicGetSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error)
 }
 
 type rPCNotServedClient struct {
@@ -44665,6 +44825,46 @@ func (c *rPCNotServedClient) AccountReportSimBindDiagnostics(ctx context.Context
 	return out, nil
 }
 
+func (c *rPCNotServedClient) PlumaMusicGetSignInServices(ctx context.Context, in *TLPlumaMusicGetSignInServices, opts ...grpc.CallOption) (*Vector_String, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_String)
+	err := c.cc.Invoke(ctx, RPCNotServed_PlumaMusicGetSignInServices_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PlumaMusicStartSignIn(ctx context.Context, in *TLPlumaMusicStartSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusicSignIn)
+	err := c.cc.Invoke(ctx, RPCNotServed_PlumaMusicStartSignIn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PlumaMusicFinishSignIn(ctx context.Context, in *TLPlumaMusicFinishSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusicSignIn)
+	err := c.cc.Invoke(ctx, RPCNotServed_PlumaMusicFinishSignIn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCNotServedClient) PlumaMusicGetSignIn(ctx context.Context, in *TLPlumaMusicGetSignIn, opts ...grpc.CallOption) (*PlumaMusicSignIn, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PlumaMusicSignIn)
+	err := c.cc.Invoke(ctx, RPCNotServed_PlumaMusicGetSignIn_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RPCNotServedServer is the server API for RPCNotServed service.
 // All implementations should embed UnimplementedRPCNotServedServer
 // for forward compatibility.
@@ -44710,6 +44910,10 @@ type RPCNotServedServer interface {
 	AccountGetSimBindState(context.Context, *TLAccountGetSimBindState) (*Updates, error)
 	AccountReportSimState(context.Context, *TLAccountReportSimState) (*Updates, error)
 	AccountReportSimBindDiagnostics(context.Context, *TLAccountReportSimBindDiagnostics) (*Updates, error)
+	PlumaMusicGetSignInServices(context.Context, *TLPlumaMusicGetSignInServices) (*Vector_String, error)
+	PlumaMusicStartSignIn(context.Context, *TLPlumaMusicStartSignIn) (*PlumaMusicSignIn, error)
+	PlumaMusicFinishSignIn(context.Context, *TLPlumaMusicFinishSignIn) (*PlumaMusicSignIn, error)
+	PlumaMusicGetSignIn(context.Context, *TLPlumaMusicGetSignIn) (*PlumaMusicSignIn, error)
 }
 
 // UnimplementedRPCNotServedServer should be embedded to have
@@ -44832,6 +45036,18 @@ func (UnimplementedRPCNotServedServer) AccountReportSimState(context.Context, *T
 }
 func (UnimplementedRPCNotServedServer) AccountReportSimBindDiagnostics(context.Context, *TLAccountReportSimBindDiagnostics) (*Updates, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AccountReportSimBindDiagnostics not implemented")
+}
+func (UnimplementedRPCNotServedServer) PlumaMusicGetSignInServices(context.Context, *TLPlumaMusicGetSignInServices) (*Vector_String, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetSignInServices not implemented")
+}
+func (UnimplementedRPCNotServedServer) PlumaMusicStartSignIn(context.Context, *TLPlumaMusicStartSignIn) (*PlumaMusicSignIn, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicStartSignIn not implemented")
+}
+func (UnimplementedRPCNotServedServer) PlumaMusicFinishSignIn(context.Context, *TLPlumaMusicFinishSignIn) (*PlumaMusicSignIn, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicFinishSignIn not implemented")
+}
+func (UnimplementedRPCNotServedServer) PlumaMusicGetSignIn(context.Context, *TLPlumaMusicGetSignIn) (*PlumaMusicSignIn, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetSignIn not implemented")
 }
 func (UnimplementedRPCNotServedServer) testEmbeddedByValue() {}
 
@@ -45537,6 +45753,78 @@ func _RPCNotServed_AccountReportSimBindDiagnostics_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RPCNotServed_PlumaMusicGetSignInServices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetSignInServices)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PlumaMusicGetSignInServices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PlumaMusicGetSignInServices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PlumaMusicGetSignInServices(ctx, req.(*TLPlumaMusicGetSignInServices))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PlumaMusicStartSignIn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicStartSignIn)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PlumaMusicStartSignIn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PlumaMusicStartSignIn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PlumaMusicStartSignIn(ctx, req.(*TLPlumaMusicStartSignIn))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PlumaMusicFinishSignIn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicFinishSignIn)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PlumaMusicFinishSignIn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PlumaMusicFinishSignIn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PlumaMusicFinishSignIn(ctx, req.(*TLPlumaMusicFinishSignIn))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCNotServed_PlumaMusicGetSignIn_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetSignIn)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCNotServedServer).PlumaMusicGetSignIn(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCNotServed_PlumaMusicGetSignIn_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCNotServedServer).PlumaMusicGetSignIn(ctx, req.(*TLPlumaMusicGetSignIn))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RPCNotServed_ServiceDesc is the grpc.ServiceDesc for RPCNotServed service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -45695,6 +45983,22 @@ var RPCNotServed_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "account_reportSimBindDiagnostics",
 			Handler:    _RPCNotServed_AccountReportSimBindDiagnostics_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getSignInServices",
+			Handler:    _RPCNotServed_PlumaMusicGetSignInServices_Handler,
+		},
+		{
+			MethodName: "plumaMusic_startSignIn",
+			Handler:    _RPCNotServed_PlumaMusicStartSignIn_Handler,
+		},
+		{
+			MethodName: "plumaMusic_finishSignIn",
+			Handler:    _RPCNotServed_PlumaMusicFinishSignIn_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getSignIn",
+			Handler:    _RPCNotServed_PlumaMusicGetSignIn_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -7554,6 +7554,10 @@ service RPCPlumaMusic {
   rpc plumaMusic_getTransfers(TL_plumaMusic_getTransfers) returns (Vector_PlumaMusicTransfer) {}
   rpc plumaMusic_getTransferMissing(TL_plumaMusic_getTransferMissing) returns (Vector_String) {}
   rpc plumaMusic_deleteTransfer(TL_plumaMusic_deleteTransfer) returns (Bool) {}
+  rpc plumaMusic_getSignInServices(TL_plumaMusic_getSignInServices) returns (Vector_String) {}
+  rpc plumaMusic_startSignIn(TL_plumaMusic_startSignIn) returns (PlumaMusicSignIn) {}
+  rpc plumaMusic_finishSignIn(TL_plumaMusic_finishSignIn) returns (PlumaMusicSignIn) {}
+  rpc plumaMusic_getSignIn(TL_plumaMusic_getSignIn) returns (PlumaMusicSignIn) {}
 }
 
 service RPCPolls {
@@ -8413,6 +8417,10 @@ service RPCNotServed {
   rpc account_getSimBindState(TL_account_getSimBindState) returns (Updates) {}
   rpc account_reportSimState(TL_account_reportSimState) returns (Updates) {}
   rpc account_reportSimBindDiagnostics(TL_account_reportSimBindDiagnostics) returns (Updates) {}
+  rpc plumaMusic_getSignInServices(TL_plumaMusic_getSignInServices) returns (Vector_String) {}
+  rpc plumaMusic_startSignIn(TL_plumaMusic_startSignIn) returns (PlumaMusicSignIn) {}
+  rpc plumaMusic_finishSignIn(TL_plumaMusic_finishSignIn) returns (PlumaMusicSignIn) {}
+  rpc plumaMusic_getSignIn(TL_plumaMusic_getSignIn) returns (PlumaMusicSignIn) {}
 }
 
 message TL_messages_inviteUsersToBot {
@@ -8909,4 +8917,24 @@ message TL_plumaMusic_getTransferMissing {
 message TL_plumaMusic_deleteTransfer {
   TLConstructor constructor = 1;
   int64 id = 3;
+}
+
+message TL_plumaMusic_getSignInServices {
+  TLConstructor constructor = 1;
+}
+
+message TL_plumaMusic_startSignIn {
+  TLConstructor constructor = 1;
+  string service = 3;
+}
+
+message TL_plumaMusic_finishSignIn {
+  TLConstructor constructor = 1;
+  string id = 3;
+  string ticket = 4;
+}
+
+message TL_plumaMusic_getSignIn {
+  TLConstructor constructor = 1;
+  string id = 3;
 }
