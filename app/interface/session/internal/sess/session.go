@@ -349,8 +349,14 @@ func (c *session) onSessionMessageData(ctx context.Context, gatewayId, clientIp 
 			} else {
 				// Duplicate message: for large RPC replies, prefer sending MsgDetailedInfo
 				// instead of resending the full answer.
-				if o := c.outQueue.Lookup(inMsg.msgId); o != nil && o.msg != nil && o.msg.Bytes > detailedInfoThreshold {
-					c.notifyMsgDetailedInfo(ctx, gatewayId, inMsg, o)
+				if o := c.outQueue.Lookup(inMsg.msgId); o != nil && o.msg != nil {
+					if o.msg.Bytes > detailedInfoThreshold {
+						c.notifyMsgDetailedInfo(ctx, gatewayId, inMsg, o)
+					} else {
+						// A small one goes again at once: the client asks
+						// again because it did not get it.
+						o.sent = 0
+					}
 				}
 				continue
 			}

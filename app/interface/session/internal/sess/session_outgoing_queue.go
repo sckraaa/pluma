@@ -132,6 +132,17 @@ func (q *sessionOutgoingQueue) Lookup(msgId int64) (oMsg *outboxMsg) {
 	return
 }
 
+// LookupSent returns the message sent under msgId, its own id and not that of
+// the request it answers; nil once it is acknowledged or forgotten.
+func (q *sessionOutgoingQueue) LookupSent(msgId int64) *outboxMsg {
+	for e := q.oMsgs.Front(); e != nil; e = e.Next() {
+		if o := e.Value.(*outboxMsg); o.msg != nil && o.msg.MsgId == msgId {
+			return o
+		}
+	}
+	return nil
+}
+
 func (q *sessionOutgoingQueue) Remove(msgId int64) (oMsg *outboxMsg) {
 	for e := q.oMsgs.Front(); e != nil; e = e.Next() {
 		if msgId == e.Value.(*outboxMsg).msgId {
