@@ -61,6 +61,32 @@ func TestChoose(t *testing.T) {
 	}
 }
 
+func TestChooseSpelled(t *testing.T) {
+	list := []*registry.Track{
+		{ID: 1, Title: "Положение (Izzamuzzic Remix)", Performer: "Скриптонит", Duration: 282},
+		{ID: 2, Title: "Положение", Performer: "Somebody", Duration: 282},
+		{ID: 3, Title: "Положение", Performer: "Скриптонит", Duration: 283},
+		{ID: 4, Title: "Lemon", Performer: "Kenshi Yonezu", Duration: 255},
+	}
+	for name, tt := range map[string]struct {
+		ask  Track
+		want int64
+	}{
+		"in Latin letters":    {Track{Title: "Положение", Artist: "Skryptonite", Seconds: 282}, 3},
+		"with a guest":        {Track{Title: "Положение (feat. 104)", Artist: "Skryptonite & T-Fest", Seconds: 282}, 3},
+		"the other way round": {Track{Title: "Lemon", Artist: "米津玄師", Seconds: 255}, 4},
+		"of another length":   {Track{Title: "Положение", Artist: "Skryptonite", Seconds: 290}, 0},
+		"of no length":        {Track{Title: "Положение", Artist: "Skryptonite"}, 0},
+		"in Cyrillic letters": {Track{Title: "Положение", Artist: "Баста", Seconds: 282}, 2},
+		"another title":       {Track{Title: "Притон", Artist: "Skryptonite", Seconds: 282}, 0},
+		"no artist":           {Track{Title: "Положение", Seconds: 282}, 0},
+	} {
+		if got := chooseSpelled(tt.ask, list); got != tt.want {
+			t.Errorf("%s: %d, want %d", name, got, tt.want)
+		}
+	}
+}
+
 func TestUpload(t *testing.T) {
 	got, ok := upload(Track{Title: "Coldplay - Sparks | Official Video", Artist: "Somber Sounds", Seconds: 227})
 	if want := (Track{Title: "Sparks", Artist: "Coldplay", Seconds: 227}); !ok || got != want {
