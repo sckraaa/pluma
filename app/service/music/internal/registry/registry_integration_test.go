@@ -30,6 +30,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine/enginetest"
 	"github.com/teamgram/teamgram-server/pkg/testinfra"
@@ -397,9 +398,11 @@ func TestCovers(t *testing.T) {
 		t.Errorf("again: %q, %d calls", list[0].Cover.Photo, f.engine.CallsOf("getCoverArt"))
 	}
 
-	// media down: the cover is failed, and tried again after an hour.
-	f.engine.Artists["ar-Кино"] = &engine.Artist{ID: "ar-Кино", Name: "Кино"}
-	f.engine.Covers["ar-Кино"] = jpegOf(t, 48)
+	// media down: the cover is failed, and tried again some minutes later.
+	f.r.UseCatalogs(&catalogs{
+		tracks:   []clips.Track{{ID: 9, Title: "Группа крови", Artist: "Кино", ArtistID: 90, Seconds: 236}},
+		pictures: map[int64][]byte{90: jpegOf(t, 48)},
+	})
 	f.photos.fail.Store(true)
 	artist, err := f.r.artist(ctx, list[0].ArtistID)
 	if err != nil || artist == nil {
@@ -415,11 +418,11 @@ func TestCovers(t *testing.T) {
 	if artist.Cover.Photo != nil {
 		t.Error("a failed cover was tried again at once")
 	}
-	f.r.now = func() time.Time { return time.Now().Add(2 * time.Hour) }
+	f.r.now = func() time.Time { return time.Now().Add(2 * coverRetry) }
 	artist, _ = f.r.artist(ctx, artist.ID)
 	f.r.EnsureCovers(ctx, []*Cover{artist.Cover}, 5*time.Second)
 	if string(artist.Cover.Photo) != "photo 2" {
-		t.Errorf("after an hour: %q", artist.Cover.Photo)
+		t.Errorf("later: %q", artist.Cover.Photo)
 	}
 }
 
@@ -456,9 +459,8 @@ func TestCoverWait(t *testing.T) {
 	}
 }
 
-// TestCoversOfLongList: one answer starts at most maxCoverFetches covers;
-// a cover the busy engine was not asked for keeps its state and is fetched
-// for a later answer, not marked failed for an hour.
+// TestCoversOfLongList: every cover of an answer is fetched, however many;
+// one the busy engine was not asked for keeps its state and waits.
 func TestCoversOfLongList(t *testing.T) {
 	// Two slots: the covers may take one of them.
 	f := setup(t, func(c *engine.Config) { c.Slots, c.Queue = 2, 4 })
@@ -508,22 +510,21 @@ func TestCoversOfLongList(t *testing.T) {
 	}
 	wg.Wait()
 
-	// The engine free: the first maxCoverFetches covers, and the two
-	// placeholders once.
+	// The engine free: all of them, and the two placeholders once.
 	list, _ = f.r.Tracks(ctx, ids)
 	covers = covers[:0]
 	for _, tr := range list {
 		covers = append(covers, tr.Cover)
 	}
-	f.r.EnsureCovers(ctx, covers, 10*time.Second)
-	if n := f.engine.CallsOf("getCoverArt"); n != maxCoverFetches+2 {
-		t.Errorf("%d calls of getCoverArt, want %d", n, maxCoverFetches+2)
+	f.r.EnsureCovers(ctx, covers, 20*time.Second)
+	if n := f.engine.CallsOf("getCoverArt"); n != albums+2 {
+		t.Errorf("%d calls of getCoverArt, want %d", n, albums+2)
 	}
-	if n := f.count(t, "SELECT COUNT(*) FROM music_albums WHERE cover_state = 1"); n != maxCoverFetches {
-		t.Errorf("%d covers stored, want %d", n, maxCoverFetches)
+	if n := f.count(t, "SELECT COUNT(*) FROM music_albums WHERE cover_state = 1"); n != albums {
+		t.Errorf("%d covers stored, want %d", n, albums)
 	}
 	for i, c := range covers {
-		if (len(c.Photo) != 0) != (i < maxCoverFetches) {
+		if len(c.Photo) == 0 {
 			t.Errorf("cover %d: photo %q", i, c.Photo)
 		}
 	}

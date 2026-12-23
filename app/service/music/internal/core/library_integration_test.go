@@ -87,7 +87,7 @@ func setup(t *testing.T) *fixture {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return &fixture{t: t, db: db, svc: &svc.ServiceContext{Registry: registry.New(db, client, noPhotos{}), Library: musiclibrary.New(db)}}
+	return &fixture{t: t, db: db, svc: &svc.ServiceContext{Registry: registry.New(db, client, noPhotos{}), Library: musiclibrary.New(db), Photos: noPhotos{}}}
 }
 
 // as is the core of a request of user.

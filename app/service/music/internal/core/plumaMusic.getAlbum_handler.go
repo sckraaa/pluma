@@ -33,6 +33,9 @@ func (c *MusicCore) PlumaMusicGetAlbum(in *mtproto.TLPlumaMusicGetAlbum) (*mtpro
 	if album == nil {
 		return nil, mtproto.ErrMusicAlbumInvalid
 	}
+	if len(list) > 0 {
+		c.svcCtx.Files.Soon(list[0].ID)
+	}
 	c.ensureCovers(append([]*registry.Cover{album.Cover}, trackCovers(list)...))
 	return mtproto.MakeTLPlumaMusicAlbumFull(&mtproto.PlumaMusic_AlbumFull{
 		Album:  c.album(album),

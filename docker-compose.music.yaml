@@ -147,8 +147,8 @@ services:
     stop_grace_period: 20s
 
   music-ytdlp:
-    mem_limit: ${MUSIC_YTDLP_MEMORY:-384m}
-    memswap_limit: ${MUSIC_YTDLP_MEMORY:-384m}
+    mem_limit: ${MUSIC_YTDLP_MEMORY:-1g}
+    memswap_limit: ${MUSIC_YTDLP_MEMORY:-1g}
     cpus: ${MUSIC_YTDLP_CPUS:-2}
     cgroup_parent: ${MUSIC_CGROUP_PARENT:-}
     image: ${MUSIC_YTDLP_IMAGE:-ghcr.io/winters27/octo-yt-dlp-shim@sha256:6018d31e36f53bff93ed6b223894206189e65e8339784b3e2d209a7854c82a5d}

@@ -42,28 +42,32 @@ import (
 )
 
 var served = map[string]bool{
-	"PlumaMusicSearch":         true,
-	"PlumaMusicGetSuggestions": true,
-	"PlumaMusicGetHome":        true,
-	"PlumaMusicGetChart":       true,
-	"PlumaMusicGetRadio":       true,
-	"PlumaMusicGetLyrics":      true,
-	"PlumaMusicGetTracks":      true,
-	"PlumaMusicGetAlbum":       true,
-	"PlumaMusicGetArtist":      true,
-	"PlumaMusicGetTrackFile":   true,
-	"PlumaMusicGetTrackClip":   true,
-	"PlumaMusicGetLibrary":     true,
-	"PlumaMusicGetLibraryIds":  true,
-	"PlumaMusicSaveToLibrary":  true,
-	"PlumaMusicCreatePlaylist": true,
-	"PlumaMusicEditPlaylist":   true,
-	"PlumaMusicDeletePlaylist": true,
-	"PlumaMusicGetPlaylist":    true,
-	"PlumaMusicGetHistory":     true,
-	"PlumaMusicClearHistory":   true,
-	"PlumaMusicReportPlayback": true,
-	"PlumaMusicGetListening":   true,
+	"PlumaMusicSearch":           true,
+	"PlumaMusicGetHints":         true,
+	"PlumaMusicGetPlayer":        true,
+	"PlumaMusicSavePlayer":       true,
+	"PlumaMusicSetPlaylistCover": true,
+	"PlumaMusicGetSuggestions":   true,
+	"PlumaMusicGetHome":          true,
+	"PlumaMusicGetChart":         true,
+	"PlumaMusicGetRadio":         true,
+	"PlumaMusicGetLyrics":        true,
+	"PlumaMusicGetTracks":        true,
+	"PlumaMusicGetAlbum":         true,
+	"PlumaMusicGetArtist":        true,
+	"PlumaMusicGetTrackFile":     true,
+	"PlumaMusicGetTrackClip":     true,
+	"PlumaMusicGetLibrary":       true,
+	"PlumaMusicGetLibraryIds":    true,
+	"PlumaMusicSaveToLibrary":    true,
+	"PlumaMusicCreatePlaylist":   true,
+	"PlumaMusicEditPlaylist":     true,
+	"PlumaMusicDeletePlaylist":   true,
+	"PlumaMusicGetPlaylist":      true,
+	"PlumaMusicGetHistory":       true,
+	"PlumaMusicClearHistory":     true,
+	"PlumaMusicReportPlayback":   true,
+	"PlumaMusicGetListening":     true,
 }
 
 // TestNotServed: every method of RPCPlumaMusic the session routes to bff
@@ -85,8 +89,8 @@ func TestNotServed(t *testing.T) {
 			t.Errorf("%s: %v, want ERR_ENTERPRISE_IS_BLOCKED", m.Name, err)
 		}
 	}
-	if n := iface.NumMethod(); n != 22 {
-		t.Errorf("%d methods in RPCPlumaMusic, want 22", n)
+	if n := iface.NumMethod(); n != 26 {
+		t.Errorf("%d methods in RPCPlumaMusic, want 26", n)
 	}
 }
 

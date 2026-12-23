@@ -42,7 +42,7 @@ const oldLayer = 228
 // layer (api_232.tl to api_237.tl).
 const unsupportedMediaID = 0x9f84f49e
 
-var music = Caps{Music: 1}
+var music = Caps{Music: 2}
 
 type ownConstructor struct {
 	id     uint32
@@ -60,14 +60,20 @@ func ownSchema(t *testing.T) map[string]ownConstructor {
 		t.Fatal(err)
 	}
 	own := map[string]ownConstructor{}
+	functions := false
 	for _, l := range strings.Split(string(text), "\n") {
 		l = strings.TrimSpace(l)
-		if l == "---functions---" {
-			break
+		if strings.HasPrefix(l, "---") {
+			// Each capability has its types and then its functions.
+			functions = l == "---functions---"
+			continue
+		}
+		if functions {
+			continue
 		}
 		m := ownLineRe.FindStringSubmatch(l)
 		if m == nil {
-			if l != "" && !strings.HasPrefix(l, "//") && l != "---types---" {
+			if l != "" && !strings.HasPrefix(l, "//") {
 				t.Fatalf("%s: line %q is not read", schema.Own, l)
 			}
 			continue
@@ -188,6 +194,9 @@ func ownFixtures() map[string]mtproto.TLObject {
 		mtproto.Predicate_plumaMusic_lyrics: mtproto.MakeTLPlumaMusicLyrics(&mtproto.PlumaMusic_Lyrics{
 			Synced: true, Lines: []*mtproto.PlumaMusicLyricsLine{line()},
 		}).To_PlumaMusic_Lyrics(),
+		mtproto.Predicate_plumaMusic_player: mtproto.MakeTLPlumaMusicPlayer(&mtproto.PlumaMusic_Player{
+			Index: 0, Position: 73, Date: 1700000000, Queue: []*mtproto.PlumaMusicTrack{track()},
+		}).To_PlumaMusic_Player(),
 		mtproto.Predicate_plumaMusic_trackFile: mtproto.MakeTLPlumaMusicTrackFile(&mtproto.PlumaMusic_TrackFile{
 			BetterPending: true, Track: track(), Document: mtproto.MakeTLDocumentEmpty(&mtproto.Document{Id: 9}).To_Document(),
 			Quality: mtproto.MakeTLPlumaMusicQualityHigh(nil).To_PlumaMusicQuality(),

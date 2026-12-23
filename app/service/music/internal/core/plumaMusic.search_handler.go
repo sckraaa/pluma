@@ -69,6 +69,11 @@ func (c *MusicCore) PlumaMusicSearch(in *mtproto.TLPlumaMusicSearch) (*mtproto.P
 			next = strconv.Itoa(to)
 		}
 	}
+	if from == 0 {
+		// Whoever looks for a song plays one of the first.
+		tracks := found[musiclibrary.Track]
+		c.svcCtx.Files.Soon(tracks[:min(len(tracks), 3)]...)
+	}
 	out, err := c.items(me, page, int32(count), next)
 	if err != nil {
 		return nil, c.failLibrary("plumaMusic.search", err)

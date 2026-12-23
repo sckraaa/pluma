@@ -36,6 +36,7 @@ import (
 
 	"github.com/zeromicro/go-zero/core/stores/kv"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
+	"golang.org/x/sync/singleflight"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -58,6 +59,12 @@ type ServiceContext struct {
 	Library *musiclibrary.Store
 	// Home makes the charts, the home screen and the radio (task 138).
 	Home *home.Home
+	// Photos stores the covers drawn of playlists, Media the pictures their
+	// owners upload.
+	Photos registry.Photos
+	Media  media_client.MediaClient
+	// Drawing are the covers drawn now, by playlist.
+	Drawing singleflight.Group
 }
 
 // NewServiceContext connects the service. A configuration that cannot work
@@ -76,9 +83,10 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		db.SetMaxOpenConns(c.Mysql.Active)
 		db.SetMaxIdleConns(c.Mysql.Active)
 	}
+	mediaClient := media_client.NewMediaClient(rpcx.GetCachedRpcClient(c.Media))
 	photos := Photos{RPCPhotos: webfetch.RPCPhotos{
 		Dfs:   dfs_client.NewDfsClient(rpcx.GetCachedRpcClient(c.Dfs)),
-		Media: media_client.NewMediaClient(rpcx.GetCachedRpcClient(c.Media)),
+		Media: mediaClient,
 	}}
 	reg := registry.New(db, e, photos)
 	ids := idgen_client.NewIDGenClient2(rpcx.GetCachedRpcClient(c.IdGen))
@@ -87,6 +95,7 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		return nil, err
 	}
 	backends := map[string]watch.Backend{"engine": e}
+	find := search.New(e, reg, kv.NewStore(c.KV), c.SearchWait)
 	var videos *renditions.Clips
 	if c.Clips.On() {
 		source, err := clips.NewClient(c.Clips.URL)
@@ -94,6 +103,9 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 			return nil, err
 		}
 		backends["clips"] = source
+		reg.UseCatalogs(source)
+		files.UseUploads(source)
+		find.UseOutside(source)
 		if videos, err = renditions.NewClips(c.Clips, c.Renditions, db, e, source, photos, &ids); err != nil {
 			return nil, err
 		}
@@ -107,12 +119,14 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		Config:   c,
 		Engine:   e,
 		Registry: reg,
-		Search:   search.New(e, reg, kv.NewStore(c.KV), c.SearchWait),
+		Search:   find,
 		Files:    files,
 		Clips:    videos,
 		Watch:    watch.New(c.Canary, e, backends),
 		Library:  library,
 		Home:     lists,
+		Photos:   photos,
+		Media:    mediaClient,
 	}, nil
 }
 

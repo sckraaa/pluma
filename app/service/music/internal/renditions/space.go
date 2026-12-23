@@ -181,9 +181,6 @@ func (f *cache) sweep(ctx context.Context) {
 	}
 }
 
-// Run keeps the cache in order until ctx is done.
-func (f *Files) Run(ctx context.Context) { every(ctx, sweepEvery, f.sweep) }
-
 func (f *Files) sweep(ctx context.Context) {
 	f.cache.sweep(ctx)
 	if err := f.recheck(ctx); err != nil && ctx.Err() == nil {

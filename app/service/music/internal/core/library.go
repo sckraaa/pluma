@@ -22,9 +22,9 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/teamgram/proto/mtproto"
-	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 
 	"google.golang.org/protobuf/proto"
@@ -85,6 +85,16 @@ func contentHash(m proto.Message) (int64, error) {
 // items builds the answer with the items of a list in their order; next is
 // the offset of the page after it, empty for the last one.
 func (c *MusicCore) items(viewer int64, entries []musiclibrary.Entry, count int32, next string) (*mtproto.PlumaMusic_Items, error) {
+	return c.itemsWaiting(viewer, entries, count, next, c.svcCtx.Config.CoverWait)
+}
+
+// itemsNow is items without the covers that are not stored yet: they are
+// fetched for the next answer.
+func (c *MusicCore) itemsNow(viewer int64, entries []musiclibrary.Entry, count int32, next string) (*mtproto.PlumaMusic_Items, error) {
+	return c.itemsWaiting(viewer, entries, count, next, 0)
+}
+
+func (c *MusicCore) itemsWaiting(viewer int64, entries []musiclibrary.Entry, count int32, next string, wait time.Duration) (*mtproto.PlumaMusic_Items, error) {
 	ids := map[musiclibrary.Kind][]int64{}
 	for _, e := range entries {
 		ids[e.Kind] = append(ids[e.Kind], e.ID)
@@ -112,7 +122,7 @@ func (c *MusicCore) items(viewer int64, entries []musiclibrary.Entry, count int3
 	for _, a := range artists {
 		covers = append(covers, a.Cover)
 	}
-	c.ensureCovers(covers)
+	c.svcCtx.Registry.EnsureCovers(c.ctx, covers, wait)
 
 	out := &mtproto.PlumaMusic_Items{
 		Count:   count,
@@ -138,32 +148,20 @@ func (c *MusicCore) items(viewer int64, entries []musiclibrary.Entry, count int3
 	return mtproto.MakeTLPlumaMusicItems(out).To_PlumaMusic_Items(), nil
 }
 
-// playlists are the playlists as viewer sees them. The cover of one is
-// that of its first track that has one.
+// playlists are the playlists as viewer sees them, with their own covers:
+// those their owners set or those drawn of their tracks (covers.go).
 func (c *MusicCore) playlists(viewer int64, list []*musiclibrary.PlaylistInfo) ([]*mtproto.PlumaMusicPlaylist, error) {
-	var firsts []int64
-	for _, p := range list {
-		if p.CoverTrack != 0 {
-			firsts = append(firsts, p.CoverTrack)
-		}
-	}
-	tracks, err := c.svcCtx.Registry.Tracks(c.ctx, firsts)
-	if err != nil {
-		return nil, err
-	}
-	covers := map[int64]*registry.Cover{}
-	for _, t := range tracks {
-		covers[t.ID] = t.Cover
-	}
+	c.drawCovers(list)
 	out := make([]*mtproto.PlumaMusicPlaylist, 0, len(list))
 	for _, p := range list {
 		m := &mtproto.PlumaMusicPlaylist{
 			Creator:     p.OwnerID == viewer,
+			OwnCover:    p.OwnCover,
 			Id:          p.ID,
 			AccessHash:  p.AccessHash,
 			OwnerId:     p.OwnerID,
 			Title:       p.Title,
-			Cover:       c.photo(covers[p.CoverTrack]),
+			Cover:       c.stored(p.Cover),
 			TracksCount: p.TracksCount,
 			Duration:    p.Duration,
 			Date:        int32(p.CreatedAt / 1000),

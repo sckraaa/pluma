@@ -24,7 +24,7 @@ import (
 
 // trackColumns are the columns scanTracks reads: a track with the title and
 // the cover of its album.
-const trackColumns = "t.id, t.title, t.performer, t.duration, t.album_id, t.artist_id, t.explicit," +
+const trackColumns = "t.id, t.title, COALESCE(NULLIF(t.credits, ''), t.performer), t.credits_checked_at, t.duration, t.album_id, t.artist_id, t.explicit," +
 	" COALESCE(a.title, ''), COALESCE(a.engine_id, ''), COALESCE(a.cover_state, 0), a.cover_photo, COALESCE(a.cover_checked_at, 0), u.track_id IS NOT NULL, COALESCE(w.state, 0) > 0, COALESCE(v.state, 0) > 0" +
 	" FROM music_tracks t LEFT JOIN music_albums a ON a.id = t.album_id" +
 	" LEFT JOIN music_unavailable_tracks u ON u.track_id = t.id" +
@@ -45,11 +45,13 @@ func scanTracks(rows *sql.Rows) (map[int64]*Track, []*Track, error) {
 			state     int
 			photo     []byte
 			checkedAt int64
+			credited  int64
 		)
-		if err := rows.Scan(&t.ID, &t.Title, &t.Performer, &t.Duration, &t.AlbumID, &t.ArtistID, &t.Explicit,
+		if err := rows.Scan(&t.ID, &t.Title, &t.Performer, &credited, &t.Duration, &t.AlbumID, &t.ArtistID, &t.Explicit,
 			&t.Album, &engineID, &state, &photo, &checkedAt, &t.Unavailable, &t.HasLyrics, &t.HasClip); err != nil {
 			return nil, nil, fmt.Errorf("registry: tracks: %w", err)
 		}
+		t.creditsDue = credited == 0
 		if t.AlbumID != 0 && t.Album != "" {
 			c, ok := covers[t.AlbumID]
 			if !ok {
@@ -86,10 +88,11 @@ func (r *Registry) Tracks(ctx context.Context, ids []int64) ([]*Track, error) {
 	if err != nil {
 		return nil, fmt.Errorf("registry: tracks: %w", err)
 	}
-	byID, _, err := scanTracks(rows)
+	byID, list, err := scanTracks(rows)
 	if err != nil {
 		return nil, err
 	}
+	r.credit(list)
 	out := make([]*Track, 0, len(byID))
 	seen := map[int64]bool{}
 	for _, id := range ids {
@@ -109,6 +112,7 @@ func (r *Registry) listTracks(ctx context.Context, table, owner string, id int64
 		return nil, fmt.Errorf("registry: tracks of %s %d: %w", owner, id, err)
 	}
 	_, list, err := scanTracks(rows)
+	r.credit(list)
 	return list, err
 }
 
@@ -163,7 +167,9 @@ func (r *Registry) artistAlbums(ctx context.Context, artistID int64) ([]*Album, 
 	return out, nil
 }
 
-const artistColumns = "id, name, engine_id, loaded_at, cover_state, cover_photo, cover_checked_at FROM music_artists"
+// artistColumns: a cover that is not known to be of the artist themselves
+// (cover_own 0: the engine gave it) is as good as not tried.
+const artistColumns = "id, name, engine_id, loaded_at, IF(cover_own = 1, cover_state, 0), cover_photo, cover_checked_at FROM music_artists"
 
 func scanArtist(scan func(...any) error) (*Artist, error) {
 	a := &Artist{}

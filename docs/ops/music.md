@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | `music` | образ сервисов Pluma (`TEAMGRAM_IMAGE`) | `teamgram_net` (адрес `PLUMA_MUSIC_IP`, по умолчанию 172.20.255.11), `music_net` | `MUSIC_MEMORY` = 256m | реестр каталога в MySQL, обложки через dfs и media, вызовы движка, кэш звука и клипов (`MUSIC_FILES`, по умолчанию том `music_files`) |
 | `music-engine` | движок, официальный образ по digest (`MUSIC_ENGINE_IMAGE`) | `music_net` | `MUSIC_ENGINE_MEMORY` = 768m, `MUSIC_ENGINE_CPUS` = 2 | каталог, поиск, обложки, поток с YouTube |
-| `music-ytdlp` | помощник движка для YouTube (yt-dlp за HTTP), официальный образ по digest (`MUSIC_YTDLP_IMAGE`) | `music_net` | `MUSIC_YTDLP_MEMORY` = 384m, `MUSIC_YTDLP_CPUS` = 2 | адреса и поток звука с YouTube |
+| `music-ytdlp` | помощник движка для YouTube (yt-dlp за HTTP), официальный образ по digest (`MUSIC_YTDLP_IMAGE`) | `music_net` | `MUSIC_YTDLP_MEMORY` = 1g, `MUSIC_YTDLP_CPUS` = 2 | адреса и поток звука с YouTube |
 | `music-clips` | свой образ с yt-dlp и ffmpeg (`PLUMA_MUSIC_CLIPS_IMAGE`) | `music_net` | `MUSIC_CLIPS_MEMORY` = 1024m, `MUSIC_CLIPS_CPUS` = 2 | клипы с YouTube (раздел «Клипы») |
 
 - Портов наружу нет ни у одного контейнера. Все — `read_only`; пишут только в свои тома, дома — в каталоги одного тома (раздел «Том»): движок — в `MUSIC_ENGINE_DATA` (`/app/config`: его база, учётная запись сервиса, кэш обложек), помощник — в `MUSIC_YTDLP_DATA` (yt-dlp, который он сам обновляет при поломках YouTube, и его кэш), `music-clips` — в `MUSIC_CLIPS_WORK`. Каталог музыки движка (`/music`) — tmpfs на 16 МиБ: в режиме «только поток» туда не пишется ничего, и попытка сохранить файл упадёт, а не займёт диск.

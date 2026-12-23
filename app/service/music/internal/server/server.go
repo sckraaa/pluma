@@ -79,6 +79,7 @@ func (s *Server) startBackground() {
 	if s.svcCtx.Clips != nil {
 		s.background.RunSafe(func() { s.svcCtx.Clips.Run(ctx) })
 	}
+	s.background.RunSafe(func() { s.svcCtx.Registry.Run(ctx) })
 	s.background.RunSafe(func() { s.svcCtx.Watch.Run(ctx) })
 	s.background.RunSafe(func() { core.MeasureLibraries(ctx, s.svcCtx.Library) })
 	s.background.RunSafe(func() { s.svcCtx.Home.Run(ctx) })

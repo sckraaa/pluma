@@ -185,9 +185,85 @@ type Files struct {
 	*cache
 	engine *engine.Client
 	reg    *registry.Registry
+	// uploads gives the sound of the uploads of YouTube, nil without them.
+	uploads Uploads
+	// soon are the tracks somebody is likely to play next.
+	soon chan int64
 	// lastOK is when the source was asked for the last recording it gave;
 	// guarded by mu.
 	lastOK time.Time
+}
+
+// Uploads gives the sound of an upload of YouTube (*clips.Client).
+type Uploads interface {
+	Sound(ctx context.Context, id string) (*engine.Stream, error)
+}
+
+// soonQueue bounds the tracks fetched ahead of a play.
+const soonQueue = 8
+
+// UseUploads gives the cache the uploads of YouTube, before it is used.
+func (f *Files) UseUploads(u Uploads) { f.uploads = u }
+
+// Soon has the tracks fetched before somebody plays them: those an answer
+// shows first. They come one at a time and only while the source has free
+// turns, so that they never take one from a track that is played.
+func (f *Files) Soon(ids ...int64) {
+	if f == nil {
+		return
+	}
+	for _, id := range ids {
+		select {
+		case f.soon <- id:
+		default:
+			return
+		}
+	}
+}
+
+// Run keeps the cache in order and fetches what is likely to be played,
+// until ctx is done.
+func (f *Files) Run(ctx context.Context) {
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		every(ctx, sweepEvery, f.sweep)
+	}()
+	defer func() { <-done }()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case id := <-f.soon:
+			if err := f.ahead(ctx, id); err != nil && ctx.Err() == nil {
+				logx.WithContext(ctx).Infof("renditions: track %d not fetched ahead: %v", id, err)
+			}
+		}
+	}
+}
+
+func (f *Files) ahead(ctx context.Context, id int64) error {
+	r, err := f.ready(ctx, id)
+	if err != nil || r != nil {
+		return err
+	}
+	if gone, err := f.gone(ctx, id); err != nil || gone {
+		return err
+	}
+	release, ok := f.engine.TryStreamSlot()
+	if !ok {
+		return nil
+	}
+	release()
+	fl := f.fetching(id)
+	if fl == nil {
+		return nil
+	}
+	select {
+	case <-fl.done:
+	case <-ctx.Done():
+	}
+	return nil // the fetch says itself what went wrong
 }
 
 // timing are the times of a fetch, shorter in the tests.
@@ -230,7 +306,7 @@ var audio = kind{
 // New returns the cache in c.Dir over db, filled through e with the tracks
 // of r.
 func New(c Config, db *sql.DB, e *engine.Client, r *registry.Registry, ids IDs) (*Files, error) {
-	f := &Files{engine: e, reg: r}
+	f := &Files{engine: e, reg: r, soon: make(chan int64, soonQueue)}
 	var err error
 	if f.cache, err = newCache(c, audio, f, db, ids); err != nil {
 		return nil, err

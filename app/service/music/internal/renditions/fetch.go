@@ -27,8 +27,10 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/pkg/musicfiles"
@@ -411,11 +413,36 @@ func (f *Files) inspect(r io.ReaderAt, size int64) (*media, error) { return insp
 // away for a moment, when YouTube is out of reach and for an id it forgot.
 // The track is then marked and ErrGone returned.
 func (f *Files) open(ctx context.Context, trackID int64, alive func()) (*incoming, error) {
+	ids, err := f.reg.TrackEngineIDs(ctx, trackID)
+	if err != nil {
+		return nil, err
+	}
+	for _, id := range ids {
+		if video, ok := strings.CutPrefix(id, registry.UploadPrefix); ok {
+			return f.openUpload(ctx, trackID, video)
+		}
+	}
 	s, err := f.openTwice(ctx, trackID, alive)
 	if err != nil {
 		return nil, err
 	}
 	return &incoming{Stream: s}, nil
+}
+
+// openUpload asks for the sound of an upload of YouTube: there is one place
+// to ask, and its word that the upload is gone is taken at once.
+func (f *Files) openUpload(ctx context.Context, trackID int64, video string) (*incoming, error) {
+	if f.uploads == nil {
+		return nil, fmt.Errorf("%w: no source of uploads", ErrUnavailable)
+	}
+	s, err := f.uploads.Sound(ctx, video)
+	switch {
+	case err == nil:
+		return &incoming{Stream: s}, nil
+	case errors.Is(err, clips.ErrGone):
+		return nil, errors.Join(fmt.Errorf("%w: %w", ErrGone, err), f.mark(ctx, trackID))
+	}
+	return nil, fmt.Errorf("%w: %w", ErrUnavailable, err)
 }
 
 func (f *Files) openTwice(ctx context.Context, trackID int64, alive func()) (*engine.Stream, error) {

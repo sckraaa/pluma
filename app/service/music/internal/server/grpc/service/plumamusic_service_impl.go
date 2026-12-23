@@ -317,3 +317,59 @@ func (s *Service) PlumaMusicReportPlayback(context.Context, *mtproto.TLPlumaMusi
 func (s *Service) PlumaMusicGetListening(context.Context, *mtproto.TLPlumaMusicGetListening) (*mtproto.Vector_PlumaUserListening, error) {
 	return nil, mtproto.ErrEnterpriseIsBlocked
 }
+
+// PlumaMusicGetHints
+// plumaMusic.getHints q:string = plumaMusic.Items;
+func (s *Service) PlumaMusicGetHints(ctx context.Context, request *mtproto.TLPlumaMusicGetHints) (*mtproto.PlumaMusic_Items, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getHints - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetHints(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicGetPlayer
+// plumaMusic.getPlayer = plumaMusic.Player;
+func (s *Service) PlumaMusicGetPlayer(ctx context.Context, request *mtproto.TLPlumaMusicGetPlayer) (*mtproto.PlumaMusic_Player, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getPlayer - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetPlayer(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicSavePlayer
+// plumaMusic.savePlayer queue:Vector<long> index:int position:int = Bool;
+func (s *Service) PlumaMusicSavePlayer(ctx context.Context, request *mtproto.TLPlumaMusicSavePlayer) (*mtproto.Bool, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.savePlayer - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicSavePlayer(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicSetPlaylistCover
+// plumaMusic.setPlaylistCover flags:# playlist:InputPlumaMusicPlaylist file:flags.0?InputFile = PlumaMusicPlaylist;
+func (s *Service) PlumaMusicSetPlaylistCover(ctx context.Context, request *mtproto.TLPlumaMusicSetPlaylistCover) (*mtproto.PlumaMusicPlaylist, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.setPlaylistCover - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicSetPlaylistCover(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}

@@ -38,7 +38,7 @@ func (r *Registry) Search(ctx context.Context, words []string, user int64, limit
 		return out, nil
 	}
 	err := errors.Join(
-		r.searchRows(ctx, "x.title, x.performer, COALESCE(a.title, ''), x.duration FROM music_tracks x LEFT JOIN music_albums a ON a.id = x.album_id",
+		r.searchRows(ctx, "x.title, COALESCE(NULLIF(x.credits, ''), x.performer), COALESCE(a.title, ''), x.duration FROM music_tracks x LEFT JOIN music_albums a ON a.id = x.album_id",
 			musiclibrary.Track, words, user, limit, func(rows *sql.Rows) error {
 				var (
 					id int64
@@ -100,6 +100,10 @@ func (r *Registry) searchRows(ctx context.Context, from string, kind musiclibrar
 		// of LIKE can be in it.
 		query.WriteString("(x.search_key LIKE CONCAT(?, '%') OR x.search_key LIKE CONCAT('% ', ?, '%'))")
 		args = append(args, w, w)
+	}
+	if kind == musiclibrary.Album {
+		// An upload is a track, its album is only for the picture.
+		query.WriteString(" AND x.engine_id NOT LIKE '" + UploadPrefix + "%'")
 	}
 	query.WriteString(" ORDER BY CHAR_LENGTH(x.search_key), x.id LIMIT ?")
 	rows, err := r.db.QueryContext(ctx, query.String(), append(args, limit)...)

@@ -28,6 +28,7 @@ var ownCapability = map[string]capability{
 	mtproto.Predicate_plumaMusic_libraryIds:              {capMusic, 1},
 	mtproto.Predicate_plumaMusic_libraryIdsNotModified:   {capMusic, 1},
 	mtproto.Predicate_plumaMusic_lyrics:                  {capMusic, 1},
+	mtproto.Predicate_plumaMusic_player:                  {capMusic, 2},
 	mtproto.Predicate_plumaMusic_playlistFull:            {capMusic, 1},
 	mtproto.Predicate_plumaMusic_playlistFullNotModified: {capMusic, 1},
 	mtproto.Predicate_plumaMusic_trackFile:               {capMusic, 1},

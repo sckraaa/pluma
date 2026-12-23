@@ -34,6 +34,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/pkg/musicquery"
@@ -52,6 +53,9 @@ const (
 	// askTimeout bounds one search with all its variants. It goes on
 	// without the request that started it.
 	askTimeout = 45 * time.Second
+	// fresh is how long an answer is given without looking again: new songs
+	// come out by the day.
+	fresh = time.Hour
 	// cacheTimeout bounds one call of Redis: it answers at once or, when it
 	// is away, the client would try for seconds.
 	cacheTimeout = 250 * time.Millisecond
@@ -75,6 +79,7 @@ type Engine interface {
 
 // Catalog is the registry (*registry.Registry).
 type Catalog interface {
+	RegisterUpload(ctx context.Context, v clips.Video) (int64, error)
 	RegisterSearch(ctx context.Context, res *engine.SearchResult) (tracks, albums, artists []int64, err error)
 	Search(ctx context.Context, words []string, user int64, limit int) (musicquery.Results, error)
 }
@@ -91,6 +96,9 @@ type Answer struct {
 	Tracks  []Row `json:"t,omitempty"`
 	Albums  []Row `json:"l,omitempty"`
 	Artists []Row `json:"r,omitempty"`
+	// At is when it was found, in unix seconds: an answer older than
+	// fresh is given and found anew.
+	At int64 `json:"a,omitempty"`
 }
 
 func (a *Answer) empty() bool { return len(a.Tracks)+len(a.Albums)+len(a.Artists) == 0 }
@@ -102,7 +110,13 @@ type Searcher struct {
 	kv      kv.Store
 	wait    time.Duration
 	asks    singleflight.Group
+	texts   singleflight.Group
+	// outside finds what the engine cannot, nil without it.
+	outside Outside
 }
+
+// UseOutside has the songs looked for outside the catalog too.
+func (s *Searcher) UseOutside(o Outside) { s.outside = o }
 
 // New returns a Searcher that waits for the engine at most wait and keeps
 // its answers in store.
@@ -118,13 +132,12 @@ func (s *Searcher) Find(ctx context.Context, query string) (*Answer, error) {
 	var cached Answer
 	if s.read(ctx, key, &cached) {
 		metricSearches.Inc("cached")
+		if time.Since(time.Unix(cached.At, 0)) > fresh {
+			s.start(ctx, key, query)
+		}
 		return &cached, nil
 	}
-	ch := s.asks.DoChan(key, func() (any, error) {
-		actx, cancel := context.WithTimeout(context.WithoutCancel(ctx), askTimeout)
-		defer cancel()
-		return s.ask(actx, query, nil)
-	})
+	ch := s.start(ctx, key, query)
 	t := time.NewTimer(s.wait)
 	defer t.Stop()
 	select {
@@ -140,10 +153,28 @@ func (s *Searcher) Find(ctx context.Context, query string) (*Answer, error) {
 	}
 }
 
+// start makes the search once for all who ask for it, beside the request.
+func (s *Searcher) start(ctx context.Context, key, query string) <-chan singleflight.Result {
+	return s.asks.DoChan(key, func() (any, error) {
+		actx, cancel := context.WithTimeout(context.WithoutCancel(ctx), askTimeout)
+		defer cancel()
+		return s.ask(actx, query, nil)
+	})
+}
+
 // ask makes the search; with an error of the engine given it is not asked.
 func (s *Searcher) ask(ctx context.Context, query string, engineErr error) (*Answer, error) {
 	src := newSource(s, 0, known)
 	src.engineErr = engineErr
+	line, remixes := none(), none()
+	if engineErr == nil {
+		line, remixes = s.lookOutside(ctx, query)
+		// The second spelling is asked for beside the first: most queries
+		// that need one need just it.
+		if v := musicquery.Variants(query); len(v) > 1 {
+			go func() { _, _ = s.rows(ctx, v[1].Text) }()
+		}
+	}
 	ranked, err := musicquery.Search(ctx, src, query)
 	if err == nil {
 		err = ranked.Incomplete // of the registry: source keeps those of the engine
@@ -152,13 +183,27 @@ func (s *Searcher) ask(ctx context.Context, query string, engineErr error) (*Ans
 	if err == nil {
 		out, err = src.answer(ctx, ranked)
 	}
+	if err == nil {
+		found := extra{}
+		at := time.Now().Unix()
+		select {
+		case found.remixes = <-remixes:
+		case <-time.After(remixWait(query)):
+			at = 0 // the next one asks again and finds them
+		}
+		if !ranked.Confident {
+			found.line = <-line
+		}
+		out.join(query, found)
+		out.At = at
+	}
 	switch {
 	case err != nil:
 		metricSearches.Inc("error")
 		return nil, err
 	case src.engineErr == nil:
 		metricSearches.Inc("found")
-		s.write(ctx, musicquery.AnswerCacheKey(query), out)
+		s.write(ctx, musicquery.AnswerCacheKey(query), out, musicquery.CacheTTL)
 	case out.empty():
 		metricSearches.Inc("unavailable")
 		return nil, fmt.Errorf("%w: %w", ErrUnavailable, src.engineErr)
@@ -220,12 +265,17 @@ func (s *Searcher) rows(ctx context.Context, text string) (*engine.SearchResult,
 	if s.read(ctx, key, res) {
 		return res, nil
 	}
-	res, err := s.engine.Search(ctx, text, counts)
+	v, err, _ := s.texts.Do(key, func() (any, error) {
+		res, err := s.engine.Search(ctx, text, counts)
+		if err == nil {
+			s.write(ctx, key, res, fresh/2)
+		}
+		return res, err
+	})
 	if err != nil {
 		return nil, err
 	}
-	s.write(ctx, key, res)
-	return res, nil
+	return v.(*engine.SearchResult), nil
 }
 
 // read reads what is kept under key into v and tells whether there was
@@ -248,12 +298,12 @@ func (s *Searcher) read(ctx context.Context, key string, v any) bool {
 	return true
 }
 
-func (s *Searcher) write(ctx context.Context, key string, v any) {
+func (s *Searcher) write(ctx context.Context, key string, v any, ttl time.Duration) {
 	ctx, cancel := context.WithTimeout(ctx, cacheTimeout)
 	defer cancel()
 	data, err := json.Marshal(v)
 	if err == nil {
-		err = s.kv.SetexCtx(ctx, key, string(data), int(musicquery.CacheTTL/time.Second))
+		err = s.kv.SetexCtx(ctx, key, string(data), int(ttl/time.Second))
 	}
 	if err != nil {
 		logx.WithContext(ctx).Errorf("search: writing the cache: %v", err)

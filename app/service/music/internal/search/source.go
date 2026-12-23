@@ -122,7 +122,10 @@ func (q *source) known(ctx context.Context, text string, out *musicquery.Results
 		return err
 	}
 	for _, r := range rows.Songs {
-		if !q.names[nameOf("song", r.Artist, r.Title)] {
+		// The registry names everybody a song is by, the engine the main
+		// one.
+		main, _, _ := strings.Cut(r.Artist, ", ")
+		if !q.names[nameOf("song", r.Artist, r.Title)] && !q.names[nameOf("song", main, r.Title)] {
 			r.ID = ours + r.ID
 			out.Songs = append(out.Songs, r)
 		}

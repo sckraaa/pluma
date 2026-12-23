@@ -29,6 +29,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine/enginetest"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/search"
+	"github.com/teamgram/teamgram-server/pkg/musicquery"
 
 	"github.com/alicebob/miniredis/v2"
 	"github.com/zeromicro/go-zero/core/stores/cache"
@@ -165,7 +166,7 @@ func TestSearch(t *testing.T) {
 		t.Errorf("%d more searches of the engine for the tabs and the pages", n-calls)
 	}
 	for _, key := range s.redis.Keys() {
-		if ttl := s.redis.TTL(key); ttl <= 0 || ttl > 10*time.Minute {
+		if ttl := s.redis.TTL(key); ttl <= 0 || ttl > musicquery.CacheTTL {
 			t.Errorf("%s is kept %v", key, ttl)
 		}
 	}
@@ -241,8 +242,8 @@ func TestSearchWithoutEngine(t *testing.T) {
 	if _, err := s.find("кино группа крови", allKinds, "", 0); !mtproto.StatusErrEqual(err, mtproto.ErrMusicUnavailable) {
 		t.Errorf("nothing known: %v", err)
 	}
-	if n := s.engine.CallsOf("search3"); n != 1 {
-		t.Errorf("%d calls of a failing engine for one search, want 1", n)
+	if n := s.engine.CallsOf("search3"); n != 2 {
+		t.Errorf("%d calls of a failing engine for the two spellings of a search, want 2", n)
 	}
 	_, err := s.svc.Registry.RegisterSongs(context.Background(), []engine.Song{song("s2", "Кино", "Группа крови", "Группа крови", 286)})
 	s.must(err)
@@ -290,8 +291,8 @@ func TestSearchSlowEngine(t *testing.T) {
 	if r := s.found("кино группа крови", onlyTracks, "", 0); r.GetCount() != 4 {
 		t.Errorf("after the engine answered: %v", r)
 	}
-	if n := s.engine.CallsOf("search3"); n != 1 {
-		t.Errorf("%d searches of the engine, want 1", n)
+	if n := s.engine.CallsOf("search3"); n != 2 {
+		t.Errorf("%d searches of the engine for the two spellings, want 2", n)
 	}
 }
 
