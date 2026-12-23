@@ -152,10 +152,13 @@ func (r *Registry) picture(ctx context.Context, c *Cover) ([]byte, error) {
 		}
 		return square(img)
 	}
-	if c.engineID == "" {
-		return nil, engine.ErrNoCover
+	if c.engineID != "" {
+		img, err := r.engine.CoverArt(ctx, c.engineID, CoverSize)
+		if !errors.Is(err, engine.ErrNoCover) {
+			return img, err
+		}
 	}
-	return r.engine.CoverArt(ctx, c.engineID, CoverSize)
+	return r.albumPicture(ctx, c.id)
 }
 
 // fetchCover fetches the cover of c from its source, stores it as a photo

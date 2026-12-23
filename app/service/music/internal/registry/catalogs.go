@@ -49,6 +49,8 @@ type Catalogs interface {
 	// Tracks and Performers are for everybody a track is by.
 	Tracks(ctx context.Context, query string) ([]clips.Track, error)
 	Performers(ctx context.Context, id int64) ([]string, error)
+	// TrackPicture is for an album the engine has no picture of.
+	TrackPicture(ctx context.Context, id int64) ([]byte, error)
 	// Preview is the picture of an upload.
 	Preview(ctx context.Context, id string) ([]byte, error)
 }
@@ -61,6 +63,9 @@ const UploadPrefix = "yt:"
 const (
 	// artistTitles is by how many of an artist's tracks they are looked for.
 	artistTitles = 3
+	// albumTitles is by how many of an album's tracks its picture is looked
+	// for.
+	albumTitles = 3
 	// dominates is how many times the listeners of the next one of the same
 	// name an artist must have to be the one meant when no track tells.
 	dominates = 20
@@ -99,6 +104,66 @@ func (r *Registry) artistPicture(ctx context.Context, id int64) ([]byte, error) 
 		return nil, engine.ErrNoCover
 	}
 	return img, err
+}
+
+// albumPicture is the picture of an album the engine has none of: that of
+// the same recording of one of its tracks in the open catalog.
+func (r *Registry) albumPicture(ctx context.Context, id int64) (img []byte, err error) {
+	if r.catalogs == nil {
+		return nil, engine.ErrNoCover
+	}
+	rows, err := r.db.QueryContext(ctx, "SELECT title, performer, duration FROM music_tracks WHERE album_id = ? ORDER BY id LIMIT ?", id, albumTitles)
+	if err != nil {
+		return nil, fmt.Errorf("registry: tracks of album %d: %w", id, err)
+	}
+	type song struct {
+		title, performer string
+		duration         int32
+	}
+	var songs []song
+	for rows.Next() {
+		var s song
+		if err := rows.Scan(&s.title, &s.performer, &s.duration); err != nil {
+			_ = rows.Close()
+			return nil, fmt.Errorf("registry: tracks of album %d: %w", id, err)
+		}
+		songs = append(songs, s)
+	}
+	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
+		return nil, fmt.Errorf("registry: tracks of album %d: %w", id, err)
+	}
+	for _, s := range songs {
+		found, err := r.sameTrack(ctx, s.title, s.performer, s.duration)
+		if err != nil {
+			return nil, err
+		}
+		if found == 0 {
+			continue
+		}
+		img, err := r.catalogs.TrackPicture(ctx, found)
+		if errors.Is(err, clips.ErrGone) {
+			continue
+		}
+		return img, err
+	}
+	return nil, engine.ErrNoCover
+}
+
+// sameTrack is the id of the very recording in the catalog, 0 when it is not
+// there.
+func (r *Registry) sameTrack(ctx context.Context, title, performer string, duration int32) (int64, error) {
+	core, version := identity.SplitTitle(title)
+	list, err := r.catalogs.Tracks(ctx, performer+" "+core)
+	if err != nil {
+		return 0, err
+	}
+	for _, t := range list {
+		theirs, v := identity.SplitTitle(t.Title)
+		if v == version && sameName(t.Artist, performer) && musicquery.SearchKey(theirs) == musicquery.SearchKey(core) && identity.SameTrack(t.Seconds, duration) {
+			return t.ID, nil
+		}
+	}
+	return 0, nil
 }
 
 func (r *Registry) findArtist(ctx context.Context, id int64, name string) (int64, error) {
@@ -249,18 +314,13 @@ func (r *Registry) learnCredits(ctx context.Context, id int64) (asked bool, err 
 	}
 	ctx, cancel := context.WithTimeout(ctx, coverTimeout)
 	defer cancel()
-	core, version := identity.SplitTitle(title)
-	list, err := r.catalogs.Tracks(ctx, performer+" "+core)
+	found, err := r.sameTrack(ctx, title, performer, duration)
 	if err != nil {
 		return true, err
 	}
 	var credits string
-	for _, t := range list {
-		theirs, v := identity.SplitTitle(t.Title)
-		if v != version || !sameName(t.Artist, performer) || musicquery.SearchKey(theirs) != musicquery.SearchKey(core) || !identity.SameTrack(t.Seconds, duration) {
-			continue
-		}
-		names, err := r.catalogs.Performers(ctx, t.ID)
+	if found != 0 {
+		names, err := r.catalogs.Performers(ctx, found)
 		if err != nil {
 			return true, err
 		}
@@ -273,7 +333,6 @@ func (r *Registry) learnCredits(ctx context.Context, id int64) (asked bool, err 
 				}
 			}
 		}
-		break
 	}
 	credits = cut(credits)
 	by := credits

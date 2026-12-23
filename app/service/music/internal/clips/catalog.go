@@ -122,6 +122,12 @@ func (c *Client) Performers(ctx context.Context, id int64) ([]string, error) {
 	return out.Names, err
 }
 
+// TrackPicture returns the picture of the album the track is on, a JPEG;
+// ErrGone when it has none.
+func (c *Client) TrackPicture(ctx context.Context, id int64) ([]byte, error) {
+	return c.picture(ctx, "/tracks/"+strconv.FormatInt(id, 10)+"/picture.jpg")
+}
+
 // ArtistPicture returns the artist's own picture, a JPEG; ErrGone when they
 // have none.
 func (c *Client) ArtistPicture(ctx context.Context, id int64) ([]byte, error) {

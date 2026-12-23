@@ -37,6 +37,7 @@ type catalogs struct {
 	tracks   []clips.Track
 	by       map[int64][]string
 	pictures map[int64][]byte
+	covers   map[int64][]byte
 	preview  []byte
 }
 
@@ -57,6 +58,13 @@ func (c *catalogs) Performers(_ context.Context, id int64) ([]string, error) { r
 
 func (c *catalogs) ArtistPicture(_ context.Context, id int64) ([]byte, error) {
 	if p, ok := c.pictures[id]; ok {
+		return p, nil
+	}
+	return nil, clips.ErrGone
+}
+
+func (c *catalogs) TrackPicture(_ context.Context, id int64) ([]byte, error) {
+	if p, ok := c.covers[id]; ok {
 		return p, nil
 	}
 	return nil, clips.ErrGone
@@ -192,5 +200,31 @@ func TestUpload(t *testing.T) {
 	}
 	if eids, err := f.r.TrackEngineIDs(ctx, id); err != nil || len(eids) != 1 || eids[0] != UploadPrefix+v.ID {
 		t.Errorf("ids %v %v", eids, err)
+	}
+}
+
+// TestAlbumPicture: an album the engine has no picture of gets that of the
+// same recording in the open catalog, and none of another one.
+func TestAlbumPicture(t *testing.T) {
+	f := setup(t, nil)
+	ctx := context.Background()
+	ids, err := f.r.RegisterSongs(ctx, []engine.Song{song("s1", "Тест", "Одна", 180, "Альбом", "a1"), song("s2", "Тест", "Другая", 200, "Второй", "a2")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := &catalogs{
+		tracks: []clips.Track{{ID: 7, Title: "Одна", Artist: "Тест", Seconds: 181}, {ID: 8, Title: "Другая (Live)", Artist: "Тест", Seconds: 200}},
+		covers: map[int64][]byte{7: jpegOf(t, 48), 8: jpegOf(t, 48)},
+	}
+	f.r.UseCatalogs(c)
+	list, err := f.r.Tracks(ctx, ids)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if img, err := f.r.albumPicture(ctx, list[0].AlbumID); err != nil || !reflect.DeepEqual(img, c.covers[7]) {
+		t.Errorf("the same recording: %d bytes, %v", len(img), err)
+	}
+	if img, err := f.r.albumPicture(ctx, list[1].AlbumID); err == nil {
+		t.Errorf("a picture of another recording: %d bytes", len(img))
 	}
 }

@@ -153,21 +153,26 @@ func (s *service) catalogRoutes(mux *http.ServeMux) {
 		}
 		answer(w, http.StatusOK, map[string]any{"names": names})
 	})
-	mux.HandleFunc("GET /artists/{id}/picture.jpg", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /artists/{id}/picture.jpg", s.pictured("the picture of an artist", s.catalogs.picture))
+	mux.HandleFunc("GET /tracks/{id}/picture.jpg", s.pictured("the picture of a track", s.catalogs.cover))
+}
+
+func (s *service) pictured(what string, fn func(ctx context.Context, id int64) ([]byte, error)) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 		if err != nil || id <= 0 {
 			answer(w, http.StatusBadRequest, map[string]any{"error": "bad_request"})
 			return
 		}
-		img, err := s.catalogs.picture(r.Context(), id)
+		img, err := fn(r.Context(), id)
 		if err != nil {
-			s.fail(w, r, "the picture of an artist", err)
+			s.fail(w, r, what, err)
 			return
 		}
 		w.Header().Set("Content-Type", "image/jpeg")
 		w.Header().Set("Content-Length", strconv.Itoa(len(img)))
 		_, _ = w.Write(img) //nolint:gosec // G705: a picture, answered as image/jpeg
-	})
+	}
 }
 
 // list serves a search by the parameter q.
@@ -309,7 +314,30 @@ func (c *catalogs) picture(ctx context.Context, id int64) ([]byte, error) {
 	if err := a.err(); err != nil {
 		return nil, err
 	}
-	address := a.own()
+	return c.fetch(ctx, a.own())
+}
+
+// cover returns the picture of the album a track is on, errGone without one.
+func (c *catalogs) cover(ctx context.Context, id int64) ([]byte, error) {
+	var t struct {
+		catalogError
+		Album struct {
+			Cover string `json:"cover_xl"`
+		} `json:"album"`
+	}
+	if err := c.get(ctx, c.songs+"/track/"+strconv.FormatInt(id, 10), &t); err != nil {
+		return nil, err
+	}
+	if err := t.err(); err != nil {
+		return nil, err
+	}
+	if strings.Contains(t.Album.Cover, "/cover//") { // the grey one, as of artists
+		return nil, errGone
+	}
+	return c.fetch(ctx, t.Album.Cover)
+}
+
+func (c *catalogs) fetch(ctx context.Context, address string) ([]byte, error) {
 	if address == "" {
 		return nil, errGone
 	}

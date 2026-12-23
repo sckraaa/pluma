@@ -42,6 +42,7 @@
 //	GET /artists/ID/picture.jpg  the picture of an artist
 //	GET /tracks?q=TEXT           tracks by name
 //	GET /tracks/ID/artists       everybody a track is by
+//	GET /tracks/ID/picture.jpg   the picture of its album
 //
 // A failure is a JSON object with "error": gone (404: this video cannot be
 // had), limited (503, with Retry-After: YouTube refuses this address for
