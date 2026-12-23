@@ -23,6 +23,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sync"
@@ -30,6 +31,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine/enginetest"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
@@ -544,6 +546,73 @@ func TestFoundAgain(t *testing.T) {
 	if data, err := os.ReadFile(e.path(r)); err != nil || !bytes.Equal(data, recording(1)) {
 		t.Errorf("another recording than the track's: %v", err)
 	}
+}
+
+// songs is YouTube: what its search finds and the recordings it has.
+type songs struct {
+	registry.Catalogs
+	found []clips.Video
+	err   error
+	data  map[string][]byte
+}
+
+func (s *songs) Songs(context.Context, string) ([]clips.Video, error) { return s.found, s.err }
+
+func (s *songs) Sound(_ context.Context, id string) (*engine.Stream, error) {
+	data, ok := s.data[id]
+	if !ok {
+		return nil, clips.ErrGone
+	}
+	return &engine.Stream{Body: io.NopCloser(bytes.NewReader(data)), Size: int64(len(data))}, nil
+}
+
+// TestFoundInYouTube: a track the engine does not know, or gives no recording
+// of, is played from YouTube when that has the very recording.
+func TestFoundInYouTube(t *testing.T) {
+	e := newEnv(t, nil)
+	f := e.files(nil)
+	y := &songs{
+		found: []clips.Video{
+			{ID: "live", Title: "Song 2 (Live)", Artists: []string{"Artist"}, Seconds: 200},
+			{ID: "short", Title: "Song 2", Artists: []string{"Artist"}, Seconds: 120},
+			{ID: "theirs", Title: "Song 2", Artists: []string{"Somebody"}, Seconds: 200},
+			{ID: "it", Title: "Song 2 (feat. Guest)", Artists: []string{"Artist"}, Seconds: 201},
+		},
+		data: map[string][]byte{"live": recording(7), "short": recording(7), "theirs": recording(7), "it": recording(2)},
+	}
+	e.reg.UseCatalogs(y)
+	f.UseUploads(y)
+	e.must(f.Get(t.Context(), e.track(1, true))) // the source works
+	refused := e.track(2, false)
+	listed, err := e.reg.RegisterListed(t.Context(), clips.Track{Title: "Song 2", Artist: "Artist", Seconds: 230})
+	if err != nil || listed == refused {
+		t.Fatal(listed, err)
+	}
+	same := func(id int64) {
+		t.Helper()
+		r := e.must(f.Get(t.Context(), id))
+		if data, err := os.ReadFile(e.path(r)); err != nil || !bytes.Equal(data, recording(2)) {
+			t.Errorf("another recording than the track's: %v", err)
+		}
+	}
+	same(refused)
+
+	// YouTube away says nothing of the track; without the recording it is
+	// gone, until the daily look finds it.
+	y.err = clips.ErrUnavailable
+	if _, err := f.Get(t.Context(), listed); !errors.Is(err, ErrUnavailable) {
+		t.Fatalf("%v, want ErrUnavailable", err)
+	}
+	y.err = nil
+	if _, err := f.Get(t.Context(), listed); !errors.Is(err, ErrGone) || !e.unavailable(listed) {
+		t.Fatalf("%v, want ErrGone and a mark", err)
+	}
+	y.found[3].Seconds = 231
+	e.clock.add(Recheck + time.Minute)
+	if err := f.recheck(t.Context()); err != nil || e.unavailable(listed) {
+		t.Fatalf("still marked: %v", err)
+	}
+	same(listed)
 }
 
 // TestBrokenRecordings: only a whole m4a gets into the cache.

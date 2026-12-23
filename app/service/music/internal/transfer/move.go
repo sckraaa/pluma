@@ -21,6 +21,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/identity"
@@ -82,6 +83,7 @@ type Catalog interface {
 type Registry interface {
 	Tracks(ctx context.Context, ids []int64) ([]*registry.Track, error)
 	RegisterListed(ctx context.Context, t clips.Track) (int64, error)
+	RegisterUpload(ctx context.Context, v clips.Video) (int64, error)
 }
 
 // Mover moves the lists.
@@ -172,7 +174,7 @@ func (m *Mover) serve(ctx context.Context, t *musiclibrary.Transfer) error {
 	var failed error
 	answered := 0
 	for i, n := range names {
-		id, err := m.find(ctx, Track{Title: n.Title, Artist: n.Artist, Seconds: n.Seconds})
+		id, err := m.find(ctx, Track{Title: n.Title, Artist: n.Artist, Seconds: n.Seconds, Video: n.Video})
 		if ctx.Err() != nil {
 			return ctx.Err() // of a stop, nothing is written
 		}
@@ -220,9 +222,17 @@ func (m *Mover) find(ctx context.Context, t Track) (int64, error) {
 		return id, err
 	}
 	if v, ok := upload(t); ok {
-		return m.findNamed(ctx, v)
+		if id, err := m.findNamed(ctx, v); id != 0 || err != nil {
+			return id, err
+		}
 	}
-	return 0, nil
+	if t.Video == "" {
+		return 0, nil
+	}
+	// The catalog does not have it, or not under this name: a remix somebody
+	// made, a song whose names YouTube tells in other letters. Its video is
+	// the very recording the person chose.
+	return m.registry.RegisterUpload(ctx, clips.Video{ID: t.Video, Title: t.Title, Artists: []string{t.Artist}, Seconds: t.Seconds})
 }
 
 // upload is the track an upload of a video names in its title: "Artist -
@@ -275,7 +285,11 @@ func (m *Mover) findNamed(ctx context.Context, t Track) (int64, error) {
 			// ID is the place in found: the registry has none of them yet.
 			list[i] = &registry.Track{ID: int64(i + 1), Title: f.Title, Performer: f.Artist, Duration: f.Seconds}
 		}
-		if i := choose(t, list); i != 0 {
+		i := choose(t, list)
+		if i == 0 {
+			i = chooseSpelled(t, list)
+		}
+		if i != 0 {
 			return m.registry.RegisterListed(ctx, found[i-1])
 		}
 	}
@@ -323,6 +337,50 @@ func choose(t Track, list []*registry.Track) int64 {
 		}
 	}
 	return best
+}
+
+// spelledNear is by how many seconds a recording may differ whose artist is
+// told by the catalog alone.
+const spelledNear = 2
+
+// chooseSpelled returns the track of list that is t with its artist in other
+// letters: Apple Music has "Skryptonite" and "Allj" where the catalog has
+// "Скриптонит" and "Элджей". No rule of spelling leads from one to the other,
+// but the catalog, asked for the artist and the title, knows whom it is asked
+// for: its answer is taken when the title, the take and the length agree.
+func chooseSpelled(t Track, list []*registry.Track) int64 {
+	if t.Artist == "" || t.Seconds <= 0 {
+		return 0
+	}
+	core, version := identity.SplitTitle(t.Title)
+	latin, other := letters(performers(t.Artist)[0])
+	for _, c := range list {
+		if c.Performer == "" || c.Duration <= 0 {
+			continue
+		}
+		name, take := identity.SplitTitle(c.Title)
+		if take != version || !same(name, core) || max(c.Duration-t.Seconds, t.Seconds-c.Duration) > spelledNear {
+			continue
+		}
+		theirLatin, theirOther := letters(performers(c.Performer)[0])
+		if latin && !other && theirOther && !theirLatin || other && !latin && theirLatin && !theirOther {
+			return c.ID
+		}
+	}
+	return 0
+}
+
+// letters tells whether s has Latin letters and whether it has others.
+func letters(s string) (latin, other bool) {
+	for _, r := range s {
+		switch {
+		case unicode.Is(unicode.Latin, r):
+			latin = true
+		case unicode.IsLetter(r):
+			other = true
+		}
+	}
+	return latin, other
 }
 
 // same tells whether two names are one, however they are spelled.

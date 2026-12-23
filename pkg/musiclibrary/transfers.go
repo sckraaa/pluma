@@ -63,6 +63,9 @@ type TransferName struct {
 	Position      int32
 	Title, Artist string
 	Seconds       int32
+	// Video is the id of its video in YouTube, empty for the lists of other
+	// services.
+	Video string
 }
 
 // NewTransfer is a list to be moved.
@@ -144,13 +147,13 @@ func (s *Store) AddTransfers(ctx context.Context, userID int64, lists []NewTrans
 			}
 			position := 0
 			for chunk := range slices.Chunk(names, batch) {
-				args := make([]any, 0, 5*len(chunk))
+				args := make([]any, 0, 6*len(chunk))
 				for _, n := range chunk {
-					args = append(args, id, position, n.Title, n.Artist, n.Seconds)
+					args = append(args, id, position, n.Title, n.Artist, n.Seconds, n.Video)
 					position++
 				}
-				if _, err := tx.ExecContext(ctx, "INSERT INTO music_transfer_tracks (transfer_id, position, title, artist, seconds) VALUES "+ //nolint:gosec // only placeholders are joined into the query
-					strings.TrimSuffix(strings.Repeat("(?,?,?,?,?),", len(chunk)), ","), args...); err != nil {
+				if _, err := tx.ExecContext(ctx, "INSERT INTO music_transfer_tracks (transfer_id, position, title, artist, seconds, video) VALUES "+ //nolint:gosec // only placeholders are joined into the query
+					strings.TrimSuffix(strings.Repeat("(?,?,?,?,?,?),", len(chunk)), ","), args...); err != nil {
 					return err
 				}
 			}
@@ -214,7 +217,7 @@ func (s *Store) MissingNames(ctx context.Context, userID, id int64, limit int) (
 }
 
 func (s *Store) names(ctx context.Context, id int64, state, limit int) ([]TransferName, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT position, title, artist, seconds FROM music_transfer_tracks WHERE transfer_id = ? AND state = ? ORDER BY position LIMIT ?", id, state, limit)
+	rows, err := s.db.QueryContext(ctx, "SELECT position, title, artist, seconds, video FROM music_transfer_tracks WHERE transfer_id = ? AND state = ? ORDER BY position LIMIT ?", id, state, limit)
 	if err != nil {
 		return nil, fmt.Errorf("music library: names of a transfer: %w", err)
 	}
@@ -222,7 +225,7 @@ func (s *Store) names(ctx context.Context, id int64, state, limit int) ([]Transf
 	var out []TransferName
 	for rows.Next() {
 		var n TransferName
-		if err := rows.Scan(&n.Position, &n.Title, &n.Artist, &n.Seconds); err != nil {
+		if err := rows.Scan(&n.Position, &n.Title, &n.Artist, &n.Seconds, &n.Video); err != nil {
 			return nil, fmt.Errorf("music library: names of a transfer: %w", err)
 		}
 		out = append(out, n)
@@ -272,7 +275,8 @@ func (s *Store) MoveFound(ctx context.Context, t *Transfer, found []TransferFoun
 		if err != nil {
 			return err
 		}
-		var tracks []int64
+		// fresh are the tracks this transfer adds, of those found.
+		var tracks, fresh []int64
 		for _, f := range found {
 			switch {
 			case f.Failed:
@@ -282,7 +286,7 @@ func (s *Store) MoveFound(ctx context.Context, t *Transfer, found []TransferFoun
 				_, err = tx.ExecContext(ctx, "UPDATE music_transfer_tracks SET state = ? WHERE transfer_id = ? AND position = ?", transferMissing, t.ID, f.Position)
 			default:
 				tracks = append(tracks, f.Track)
-				_, err = tx.ExecContext(ctx, "UPDATE music_transfer_tracks SET state = ? WHERE transfer_id = ? AND position = ?", transferMoved, t.ID, f.Position)
+				_, err = tx.ExecContext(ctx, "UPDATE music_transfer_tracks SET state = ?, track_id = ? WHERE transfer_id = ? AND position = ?", transferMoved, f.Track, t.ID, f.Position)
 			}
 			if err != nil {
 				return err
@@ -290,12 +294,16 @@ func (s *Store) MoveFound(ctx context.Context, t *Transfer, found []TransferFoun
 		}
 		now := s.now().UnixMilli()
 		if t.Favorites {
-			for _, track := range tracks {
-				if err := s.add(ctx, tx, t.UserID, Track, track); err != nil {
+			for _, track := range unique(tracks) {
+				added, err := s.addNew(ctx, tx, t.UserID, Track, track)
+				if err != nil {
 					return err
 				}
+				if added {
+					fresh = append(fresh, track)
+				}
 			}
-		} else if fresh := unique(append(slices.Clone(has), tracks...))[len(has):]; len(fresh) > 0 && len(has)+len(fresh) <= MaxPlaylistTracks {
+		} else if fresh = unique(append(slices.Clone(has), tracks...))[len(has):]; len(fresh) > 0 && len(has)+len(fresh) <= MaxPlaylistTracks {
 			var last sql.NullInt64
 			if err := tx.QueryRowContext(ctx, "SELECT MAX(position) FROM music_playlist_tracks WHERE playlist_id = ?", t.PlaylistID).Scan(&last); err != nil {
 				return err
@@ -307,9 +315,21 @@ func (s *Store) MoveFound(ctx context.Context, t *Transfer, found []TransferFoun
 				return err
 			}
 		}
-		_, err = tx.ExecContext(ctx, "UPDATE music_transfers SET done_at = ? WHERE id = ? AND NOT EXISTS (SELECT 1 FROM music_transfer_tracks WHERE transfer_id = ? AND state = ?)",
+		if len(fresh) > 0 {
+			args := append([]any{t.ID}, anys(fresh)...)
+			if _, err := tx.ExecContext(ctx, "UPDATE music_transfer_tracks SET added = 1 WHERE transfer_id = ? AND track_id IN ("+placeholders(len(fresh))+")", args...); err != nil { //nolint:gosec // only placeholders are joined into the query
+				return err
+			}
+		}
+		res, err := tx.ExecContext(ctx, "UPDATE music_transfers SET done_at = ? WHERE id = ? AND NOT EXISTS (SELECT 1 FROM music_transfer_tracks WHERE transfer_id = ? AND state = ?)",
 			now, t.ID, t.ID, transferWaits)
-		return err
+		if err != nil {
+			return err
+		}
+		if n, err := res.RowsAffected(); err != nil || n == 0 {
+			return err
+		}
+		return arrangeMoved(ctx, tx, t)
 	})
 }
 

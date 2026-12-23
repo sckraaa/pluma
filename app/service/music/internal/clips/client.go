@@ -125,6 +125,8 @@ type List struct {
 		Title   string `json:"title"`
 		Artist  string `json:"artist"`
 		Seconds int32  `json:"seconds"`
+		// Video is its video, of a list of YouTube alone.
+		Video string `json:"video"`
 	} `json:"tracks"`
 }
 

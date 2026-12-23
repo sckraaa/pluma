@@ -75,6 +75,9 @@ type List struct {
 type Track struct {
 	Title, Artist string
 	Seconds       int32
+	// Video is the id of its video in YouTube, empty when it is of another
+	// service.
+	Video string
 }
 
 // ReadFile reads the lists of a file a person has: a table of TuneMyMusic,

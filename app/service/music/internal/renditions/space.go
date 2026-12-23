@@ -353,6 +353,9 @@ func (f *Files) recheckTrack(ctx context.Context, trackID int64) error {
 	alive, stop := f.watch(cancel)
 	defer stop()
 	s, err := f.openAny(ctx, trackID, alive)
+	if errors.Is(err, engine.ErrNoSource) {
+		s, err = f.openFound(ctx, trackID)
+	}
 	switch {
 	case err == nil:
 		s.Body.Close()

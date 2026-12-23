@@ -16,8 +16,12 @@
 package transfer
 
 import (
+	"context"
+	"errors"
+	"reflect"
 	"testing"
 
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 )
 
@@ -57,6 +61,32 @@ func TestChoose(t *testing.T) {
 	}
 }
 
+func TestChooseSpelled(t *testing.T) {
+	list := []*registry.Track{
+		{ID: 1, Title: "Положение (Izzamuzzic Remix)", Performer: "Скриптонит", Duration: 282},
+		{ID: 2, Title: "Положение", Performer: "Somebody", Duration: 282},
+		{ID: 3, Title: "Положение", Performer: "Скриптонит", Duration: 283},
+		{ID: 4, Title: "Lemon", Performer: "Kenshi Yonezu", Duration: 255},
+	}
+	for name, tt := range map[string]struct {
+		ask  Track
+		want int64
+	}{
+		"in Latin letters":    {Track{Title: "Положение", Artist: "Skryptonite", Seconds: 282}, 3},
+		"with a guest":        {Track{Title: "Положение (feat. 104)", Artist: "Skryptonite & T-Fest", Seconds: 282}, 3},
+		"the other way round": {Track{Title: "Lemon", Artist: "米津玄師", Seconds: 255}, 4},
+		"of another length":   {Track{Title: "Положение", Artist: "Skryptonite", Seconds: 290}, 0},
+		"of no length":        {Track{Title: "Положение", Artist: "Skryptonite"}, 0},
+		"in Cyrillic letters": {Track{Title: "Положение", Artist: "Баста", Seconds: 282}, 2},
+		"another title":       {Track{Title: "Притон", Artist: "Skryptonite", Seconds: 282}, 0},
+		"no artist":           {Track{Title: "Положение", Seconds: 282}, 0},
+	} {
+		if got := chooseSpelled(tt.ask, list); got != tt.want {
+			t.Errorf("%s: %d, want %d", name, got, tt.want)
+		}
+	}
+}
+
 func TestUpload(t *testing.T) {
 	got, ok := upload(Track{Title: "Coldplay - Sparks | Official Video", Artist: "Somber Sounds", Seconds: 227})
 	if want := (Track{Title: "Sparks", Artist: "Coldplay", Seconds: 227}); !ok || got != want {
@@ -64,5 +94,54 @@ func TestUpload(t *testing.T) {
 	}
 	if got, ok := upload(Track{Title: "Sparks", Artist: "Coldplay"}); ok {
 		t.Errorf("%+v", got)
+	}
+}
+
+// nowhere is a catalog and a registry that know nothing but uploads.
+type nowhere struct{ uploads []clips.Video }
+
+func (n *nowhere) Known(context.Context, string) ([]int64, error)             { return nil, nil }
+func (n *nowhere) Tracks(context.Context, []int64) ([]*registry.Track, error) { return nil, nil }
+
+func (n *nowhere) RegisterListed(context.Context, clips.Track) (int64, error) {
+	return 0, errors.New("nothing was found")
+}
+
+func (n *nowhere) RegisterUpload(_ context.Context, v clips.Video) (int64, error) {
+	n.uploads = append(n.uploads, v)
+	return 7, nil
+}
+
+type noCatalog struct{ err error }
+
+func (c noCatalog) Tracks(context.Context, string) ([]clips.Track, error) { return nil, c.err }
+
+// What the catalog does not have is taken by its video, unless the catalog
+// did not answer: then it may have it.
+func TestFindByVideo(t *testing.T) {
+	away := errors.New("away")
+	song := Track{Title: "XXX - Save Me (LXRY Remix)", Artist: "Saint Beatz", Seconds: 137, Video: "abcdefghijk"}
+	bare := song
+	bare.Video = ""
+	for name, tt := range map[string]struct {
+		ask  Track
+		err  error
+		want int64
+	}{
+		"by its video":     {ask: song, want: 7},
+		"without a video":  {ask: bare},
+		"the catalog away": {ask: song, err: away},
+	} {
+		reg := &nowhere{}
+		id, err := New(nil, reg, noCatalog{tt.err}, reg, 0).find(context.Background(), tt.ask)
+		if id != tt.want || !errors.Is(err, tt.err) {
+			t.Errorf("%s: %d, %v", name, id, err)
+		}
+		if tt.want == 0 && len(reg.uploads) > 0 {
+			t.Errorf("%s: registered %+v", name, reg.uploads)
+		}
+		if want := []clips.Video{{ID: "abcdefghijk", Title: song.Title, Artists: []string{"Saint Beatz"}, Seconds: 137}}; tt.want != 0 && !reflect.DeepEqual(reg.uploads, want) {
+			t.Errorf("%s: %+v", name, reg.uploads)
+		}
 	}
 }

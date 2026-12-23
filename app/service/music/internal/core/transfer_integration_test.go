@@ -50,7 +50,8 @@ func (outer) List(_ context.Context, link string) (*clips.List, error) {
 			Title   string `json:"title"`
 			Artist  string `json:"artist"`
 			Seconds int32  `json:"seconds"`
-		}{n, "Band", 100})
+			Video   string `json:"video"`
+		}{n, "Band", 100, ""})
 	}
 	return l, nil
 }
