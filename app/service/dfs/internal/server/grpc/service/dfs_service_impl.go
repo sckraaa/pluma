@@ -211,3 +211,9 @@ func (s *Service) DfsImportDocument(ctx context.Context, request *dfs.TLDfsImpor
 func (s *Service) DfsDownloadMusicFile(ctx context.Context, request *dfs.TLDfsDownloadMusicFile) (*mtproto.Upload_File, error) {
 	return core.New(ctx, s.svcCtx).DfsDownloadMusicFile(request)
 }
+
+// DfsReadUploadedFile
+// dfs.readUploadedFile creator:long file:InputFile offset:long limit:int = upload.File;
+func (s *Service) DfsReadUploadedFile(ctx context.Context, request *dfs.TLDfsReadUploadedFile) (*mtproto.Upload_File, error) {
+	return core.New(ctx, s.svcCtx).DfsReadUploadedFile(request)
+}

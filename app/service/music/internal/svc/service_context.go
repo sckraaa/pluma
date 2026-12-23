@@ -30,6 +30,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/search"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/transfer"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/watch"
 	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 	"github.com/teamgram/teamgram-server/pkg/webfetch"
@@ -57,6 +58,12 @@ type ServiceContext struct {
 	Watch *watch.Watch
 	// Library is what each user saved, their playlists and history.
 	Library *musiclibrary.Store
+	// Lists reads the lists of other music services, nil without the service
+	// of the videos; Transfers moves them here (task 157).
+	Lists     Lists
+	Transfers *transfer.Mover
+	// Dfs reads the files with lists people upload.
+	Dfs dfs_client.DfsClient
 	// Home makes the charts, the home screen and the radio (task 138).
 	Home *home.Home
 	// Photos stores the covers drawn of playlists, Media the pictures their
@@ -65,6 +72,11 @@ type ServiceContext struct {
 	Media  media_client.MediaClient
 	// Drawing are the covers drawn now, by playlist.
 	Drawing singleflight.Group
+}
+
+// Lists reads the list a link leads to (*clips.Client).
+type Lists interface {
+	List(ctx context.Context, link string) (*clips.List, error)
 }
 
 // NewServiceContext connects the service. A configuration that cannot work
@@ -84,8 +96,9 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		db.SetMaxIdleConns(c.Mysql.Active)
 	}
 	mediaClient := media_client.NewMediaClient(rpcx.GetCachedRpcClient(c.Media))
+	dfsClient := dfs_client.NewDfsClient(rpcx.GetCachedRpcClient(c.Dfs))
 	photos := Photos{RPCPhotos: webfetch.RPCPhotos{
-		Dfs:   dfs_client.NewDfsClient(rpcx.GetCachedRpcClient(c.Dfs)),
+		Dfs:   dfsClient,
 		Media: mediaClient,
 	}}
 	reg := registry.New(db, e, photos)
@@ -97,6 +110,7 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 	backends := map[string]watch.Backend{"engine": e}
 	find := search.New(e, reg, kv.NewStore(c.KV), c.SearchWait)
 	var videos *renditions.Clips
+	var outer Lists
 	if c.Clips.On() {
 		source, err := clips.NewClient(c.Clips.URL)
 		if err != nil {
@@ -106,6 +120,7 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		reg.UseCatalogs(source)
 		files.UseUploads(source)
 		find.UseOutside(source)
+		outer = source
 		if videos, err = renditions.NewClips(c.Clips, c.Renditions, db, e, source, photos, &ids); err != nil {
 			return nil, err
 		}
@@ -116,17 +131,20 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		return nil, err
 	}
 	return &ServiceContext{
-		Config:   c,
-		Engine:   e,
-		Registry: reg,
-		Search:   find,
-		Files:    files,
-		Clips:    videos,
-		Watch:    watch.New(c.Canary, e, backends),
-		Library:  library,
-		Home:     lists,
-		Photos:   photos,
-		Media:    mediaClient,
+		Config:    c,
+		Engine:    e,
+		Registry:  reg,
+		Search:    find,
+		Files:     files,
+		Clips:     videos,
+		Watch:     watch.New(c.Canary, e, backends),
+		Library:   library,
+		Home:      lists,
+		Lists:     outer,
+		Transfers: transfer.New(library, find, reg),
+		Dfs:       dfsClient,
+		Photos:    photos,
+		Media:     mediaClient,
 	}, nil
 }
 

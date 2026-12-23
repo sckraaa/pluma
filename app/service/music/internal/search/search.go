@@ -153,6 +153,25 @@ func (s *Searcher) Find(ctx context.Context, query string) (*Answer, error) {
 	}
 }
 
+// Whole answers query as Find does, but waits for the engine for as long as
+// ctx lets it, and is ErrUnavailable without it: for what nobody looks at.
+func (s *Searcher) Whole(ctx context.Context, query string) (*Answer, error) {
+	key := musicquery.AnswerCacheKey(query)
+	var cached Answer
+	if s.read(ctx, key, &cached) {
+		return &cached, nil
+	}
+	select {
+	case res := <-s.start(ctx, key, query):
+		if res.Err != nil {
+			return nil, res.Err
+		}
+		return res.Val.(*Answer), nil
+	case <-ctx.Done():
+		return nil, fmt.Errorf("%w: %w", ErrUnavailable, ctx.Err())
+	}
+}
+
 // start makes the search once for all who ask for it, beside the request.
 func (s *Searcher) start(ctx context.Context, key, query string) <-chan singleflight.Result {
 	return s.asks.DoChan(key, func() (any, error) {

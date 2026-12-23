@@ -7,7 +7,7 @@
 
 ## Summary
 
-    layer 237: 1003 methods — ok 645, partial 7, blocked 92, notimpl 1, fake 0, missing 258 (ok = 64.3%); with a conformance scenario 9
+    layer 237: 1007 methods — ok 649, partial 7, blocked 92, notimpl 1, fake 0, missing 258 (ok = 64.4%); with a conformance scenario 9
 
 | namespace | total | ok | partial | blocked | notimpl | fake | missing | scenario |
 |---|---|---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@
 | payments | 90 | 0 | 1 | 4 | 0 | 0 | 85 | 0 |
 | phone | 45 | 33 | 1 | 11 | 0 | 0 | 0 | 0 |
 | photos | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
-| plumaMusic | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plumaMusic | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 |
 | predefined | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
 | premium | 5 | 2 | 0 | 3 | 0 | 0 | 0 | 0 |
 | smsjobs | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
@@ -986,6 +986,7 @@
 | `plumaMusic.clearHistory` | ok |  | app/bff/music/internal/core/plumaMusic.clearHistory_handler.go:24 |
 | `plumaMusic.createPlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.createPlaylist_handler.go:25 |
 | `plumaMusic.deletePlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.deletePlaylist_handler.go:25 |
+| `plumaMusic.deleteTransfer` | ok |  | app/bff/music/internal/core/plumaMusic.deleteTransfer_handler.go:24 |
 | `plumaMusic.editPlaylist` | ok |  | app/bff/music/internal/core/plumaMusic.editPlaylist_handler.go:25 |
 | `plumaMusic.getAlbum` | ok |  | app/bff/music/internal/core/plumaMusic.getAlbum_handler.go:24 |
 | `plumaMusic.getArtist` | ok |  | app/bff/music/internal/core/plumaMusic.getArtist_handler.go:24 |
@@ -1004,11 +1005,14 @@
 | `plumaMusic.getTrackClip` | ok |  | app/bff/music/internal/core/plumaMusic.getTrackClip_handler.go:30 |
 | `plumaMusic.getTrackFile` | ok |  | app/bff/music/internal/core/plumaMusic.getTrackFile_handler.go:30 |
 | `plumaMusic.getTracks` | ok |  | app/bff/music/internal/core/plumaMusic.getTracks_handler.go:24 |
+| `plumaMusic.getTransferMissing` | ok |  | app/bff/music/internal/core/plumaMusic.getTransferMissing_handler.go:24 |
+| `plumaMusic.getTransfers` | ok |  | app/bff/music/internal/core/plumaMusic.getTransfers_handler.go:24 |
 | `plumaMusic.reportPlayback` | ok |  | app/bff/music/internal/core/plumaMusic.reportPlayback_handler.go:42 |
 | `plumaMusic.savePlayer` | ok |  | app/bff/music/internal/core/plumaMusic.savePlayer_handler.go:25 |
 | `plumaMusic.saveToLibrary` | ok |  | app/bff/music/internal/core/plumaMusic.saveToLibrary_handler.go:24 |
 | `plumaMusic.search` | ok |  | app/bff/music/internal/core/plumaMusic.search_handler.go:25 |
 | `plumaMusic.setPlaylistCover` | ok |  | app/bff/music/internal/core/plumaMusic.setPlaylistCover_handler.go:25 |
+| `plumaMusic.startTransfer` | ok |  | app/bff/music/internal/core/plumaMusic.startTransfer_handler.go:25 |
 
 ### predefined
 

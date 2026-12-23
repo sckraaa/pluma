@@ -138,6 +138,9 @@ func (s *service) catalogRoutes(mux *http.ServeMux) {
 		}
 		answer(w, http.StatusOK, map[string]any{"lines": lines})
 	})
+	mux.HandleFunc("GET /lists", s.list("a list of another service", func(ctx context.Context, q string) (any, error) {
+		return s.lists.read(ctx, q)
+	}))
 	mux.HandleFunc("GET /uploads", s.list("a search of uploads", func(ctx context.Context, q string) (any, error) {
 		var list []Video
 		err := s.asking(func() (err error) {

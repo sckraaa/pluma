@@ -37,6 +37,8 @@ enum TLConstructor {
   CRC32_dfs_importDocument = -912818358;
   // pluma: task 135
   CRC32_dfs_downloadMusicFile = -137863533;
+  // pluma: task 157
+  CRC32_dfs_readUploadedFile = -2005066713;
 }
 
 //--------------------------------------------------------------------------------------------
@@ -174,6 +176,20 @@ message TL_dfs_downloadMusicFile {
 }
 
 //--------------------------------------------------------------------------------------------
+// pluma: dfs.readUploadedFile creator:long file:InputFile offset:long limit:int = upload.File;
+//
+// A part of a file a client uploaded and that is only read, never stored
+// (task 157): the parts leave the disk as those of any upload do. At the end
+// of the file the answer has no bytes.
+message TL_dfs_readUploadedFile {
+  TLConstructor constructor = 1;
+  int64 creator = 3;
+  mtproto.InputFile file = 4;
+  int64 offset = 5;
+  int32 limit = 6;
+}
+
+//--------------------------------------------------------------------------------------------
 // Vector api result type
 
 //--------------------------------------------------------------------------------------------
@@ -202,5 +218,7 @@ service RPCDfs {
       returns (mtproto.Photo) {}
   rpc dfs_importDocument(TL_dfs_importDocument) returns (mtproto.Document) {}
   rpc dfs_downloadMusicFile(TL_dfs_downloadMusicFile)
+      returns (mtproto.upload_File) {}
+  rpc dfs_readUploadedFile(TL_dfs_readUploadedFile)
       returns (mtproto.upload_File) {}
 }
