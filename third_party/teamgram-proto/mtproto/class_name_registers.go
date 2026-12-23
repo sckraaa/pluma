@@ -3014,6 +3014,11 @@ const (
 	Predicate_plumaMusic_getPlayer                               = "plumaMusic_getPlayer"
 	Predicate_plumaMusic_savePlayer                              = "plumaMusic_savePlayer"
 	Predicate_plumaMusic_setPlaylistCover                        = "plumaMusic_setPlaylistCover"
+	Predicate_plumaMusicTransfer                                 = "plumaMusicTransfer"
+	Predicate_plumaMusic_startTransfer                           = "plumaMusic_startTransfer"
+	Predicate_plumaMusic_getTransfers                            = "plumaMusic_getTransfers"
+	Predicate_plumaMusic_getTransferMissing                      = "plumaMusic_getTransferMissing"
+	Predicate_plumaMusic_deleteTransfer                          = "plumaMusic_deleteTransfer"
 )
 
 var clazzNameRegisters2 = map[string]map[int]int32{
@@ -208171,6 +208176,46 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		233: -888478980, // cb0ae2fc
 		232: -888478980, // cb0ae2fc
 	},
+	Predicate_plumaMusicTransfer: {
+		237: 30040802, // 01ca62e2
+		236: 30040802, // 01ca62e2
+		235: 30040802, // 01ca62e2
+		234: 30040802, // 01ca62e2
+		233: 30040802, // 01ca62e2
+		232: 30040802, // 01ca62e2
+	},
+	Predicate_plumaMusic_deleteTransfer: {
+		237: 1102387391, // 41b518bf
+		236: 1102387391, // 41b518bf
+		235: 1102387391, // 41b518bf
+		234: 1102387391, // 41b518bf
+		233: 1102387391, // 41b518bf
+		232: 1102387391, // 41b518bf
+	},
+	Predicate_plumaMusic_getTransferMissing: {
+		237: 1786071087, // 6a75482f
+		236: 1786071087, // 6a75482f
+		235: 1786071087, // 6a75482f
+		234: 1786071087, // 6a75482f
+		233: 1786071087, // 6a75482f
+		232: 1786071087, // 6a75482f
+	},
+	Predicate_plumaMusic_getTransfers: {
+		237: 2135576402, // 7f4a4f52
+		236: 2135576402, // 7f4a4f52
+		235: 2135576402, // 7f4a4f52
+		234: 2135576402, // 7f4a4f52
+		233: 2135576402, // 7f4a4f52
+		232: 2135576402, // 7f4a4f52
+	},
+	Predicate_plumaMusic_startTransfer: {
+		237: -1529797159, // a4d125d9
+		236: -1529797159, // a4d125d9
+		235: -1529797159, // a4d125d9
+		234: -1529797159, // a4d125d9
+		233: -1529797159, // a4d125d9
+		232: -1529797159, // a4d125d9
+	},
 }
 
 var clazzIdNameRegisters2 = map[int32]string{
@@ -211856,6 +211901,11 @@ var clazzIdNameRegisters2 = map[int32]string{
 	-1091481176: Predicate_plumaMusic_getPlayer,                     // bef151a8
 	-1644957694: Predicate_plumaMusic_savePlayer,                    // 9df3f002
 	-888478980:  Predicate_plumaMusic_setPlaylistCover,              // cb0ae2fc
+	30040802:    Predicate_plumaMusicTransfer,                       // 01ca62e2
+	-1529797159: Predicate_plumaMusic_startTransfer,                 // a4d125d9
+	2135576402:  Predicate_plumaMusic_getTransfers,                  // 7f4a4f52
+	1786071087:  Predicate_plumaMusic_getTransferMissing,            // 6a75482f
+	1102387391:  Predicate_plumaMusic_deleteTransfer,                // 41b518bf
 }
 
 func GetClazzID(clazzName string, layer int) int32 {

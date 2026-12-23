@@ -121,3 +121,16 @@ plumaMusic.getHints#c9bd6ff3 q:string = plumaMusic.Items;
 plumaMusic.getPlayer#bef151a8 = plumaMusic.Player;
 plumaMusic.savePlayer#9df3f002 queue:Vector<long> index:int position:int = Bool;
 plumaMusic.setPlaylistCover#cb0ae2fc flags:# playlist:InputPlumaMusicPlaylist file:flags.0?InputFile = PlumaMusicPlaylist;
+
+// capability: music 3
+
+---types---
+
+plumaMusicTransfer#01ca62e2 flags:# done:flags.0?true favorites:flags.1?true id:long title:string listed:int total:int moved:int missing:int playlist:flags.2?PlumaMusicPlaylist = PlumaMusicTransfer;
+
+---functions---
+
+plumaMusic.startTransfer#a4d125d9 flags:# link:flags.0?string file:flags.1?InputFile = Vector<PlumaMusicTransfer>;
+plumaMusic.getTransfers#7f4a4f52 = Vector<PlumaMusicTransfer>;
+plumaMusic.getTransferMissing#6a75482f id:long = Vector<string>;
+plumaMusic.deleteTransfer#41b518bf id:long = Bool;
