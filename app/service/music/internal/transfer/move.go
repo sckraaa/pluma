@@ -221,7 +221,7 @@ func (m *Mover) find(ctx context.Context, t Track) (int64, error) {
 	if id != 0 || err != nil {
 		return id, err
 	}
-	if v, ok := upload(t); ok {
+	if v, ok := upload(t); ok && altered(v.Title) == altered(t.Title) {
 		if id, err := m.findNamed(ctx, v); id != 0 || err != nil {
 			return id, err
 		}
@@ -230,8 +230,8 @@ func (m *Mover) find(ctx context.Context, t Track) (int64, error) {
 		return 0, nil
 	}
 	// The catalog does not have it, or not under this name: a remix somebody
-	// made, a song whose names YouTube tells in other letters. Its video is
-	// the very recording the person chose.
+	// made, a song slowed down, one whose names YouTube tells in other
+	// letters. Its video is the very recording the person chose.
 	return m.registry.RegisterUpload(ctx, clips.Video{ID: t.Video, Title: t.Title, Artists: []string{t.Artist}, Seconds: t.Seconds})
 }
 
@@ -311,15 +311,17 @@ func (m *Mover) wait(ctx context.Context) error {
 
 // choose returns the track of list that is t: of the same name, the same take
 // and an artist of t (akin). Among those the first one of about its length, or the
-// one nearest to it.
+// one nearest to it; of a track whose video is known only one of about its
+// length, for the video is the recording itself.
 func choose(t Track, list []*registry.Track) int64 {
 	core, version := identity.SplitTitle(t.Title)
+	speed := altered(t.Title)
 	artists := performers(t.Artist)
 	var best int64
 	var bestOff int32
 	for _, c := range list {
 		name, take := identity.SplitTitle(c.Title)
-		if take != version || !same(name, core) {
+		if take != version || !same(name, core) || altered(c.Title) != speed {
 			continue
 		}
 		off := int32(0)
@@ -327,6 +329,9 @@ func choose(t Track, list []*registry.Track) int64 {
 			if off = max(c.Duration-t.Seconds, t.Seconds-c.Duration); off <= near {
 				off = 0
 			}
+		}
+		if off > 0 && t.Video != "" {
+			continue
 		}
 		theirs := performers(c.Performer)
 		if !share(artists, theirs, same) && (t.Seconds <= 0 || c.Duration <= 0 || off > 0 || !share(artists, theirs, akin)) {
@@ -353,13 +358,14 @@ func chooseSpelled(t Track, list []*registry.Track) int64 {
 		return 0
 	}
 	core, version := identity.SplitTitle(t.Title)
+	speed := altered(t.Title)
 	latin, other := letters(performers(t.Artist)[0])
 	for _, c := range list {
 		if c.Performer == "" || c.Duration <= 0 {
 			continue
 		}
 		name, take := identity.SplitTitle(c.Title)
-		if take != version || !same(name, core) || max(c.Duration-t.Seconds, t.Seconds-c.Duration) > spelledNear {
+		if take != version || !same(name, core) || altered(c.Title) != speed || max(c.Duration-t.Seconds, t.Seconds-c.Duration) > spelledNear {
 			continue
 		}
 		theirLatin, theirOther := letters(performers(c.Performer)[0])
@@ -368,6 +374,26 @@ func chooseSpelled(t Track, list []*registry.Track) int64 {
 		}
 	}
 	return 0
+}
+
+// altered tells which way the speed of a recording was changed, as its title
+// says: "slowed", "sped" or "" of one that plays as it was made. The names of
+// such a one and of the original are the same but for this, and people keep
+// them for it. A word that is of the name of the song itself ("Slow Dancing")
+// is in both titles.
+func altered(title string) string {
+	name := " " + strings.ToLower(identity.Normalize(title)) + " "
+	for _, w := range []string{" slowed", " slow ", " slowly ", " s l o w e d ", " zamedl", " daycore "} {
+		if strings.Contains(name, w) {
+			return "slowed"
+		}
+	}
+	for _, w := range []string{" sped ", " speed up ", " speedup ", " speeded ", " s p e d ", " nightcore ", " uskoren"} {
+		if strings.Contains(name, w) {
+			return "sped"
+		}
+	}
+	return ""
 }
 
 // letters tells whether s has Latin letters and whether it has others.

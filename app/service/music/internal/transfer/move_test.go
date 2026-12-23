@@ -61,6 +61,33 @@ func TestChoose(t *testing.T) {
 	}
 }
 
+// A slowed down or sped up recording has the names of the original, and is
+// kept for not being it.
+func TestChooseAltered(t *testing.T) {
+	list := []*registry.Track{
+		{ID: 1, Title: "WASTE", Performer: "KXLLSWXTCH", Duration: 93},
+		{ID: 2, Title: "WASTE (Slowed)", Performer: "KXLLSWXTCH", Duration: 134},
+		{ID: 3, Title: "Slow Dancing in the Dark", Performer: "Joji", Duration: 209},
+	}
+	for name, tt := range map[string]struct {
+		ask  Track
+		want int64
+	}{
+		"the original":                   {Track{Title: "WASTE", Artist: "KXLLSWXTCH", Seconds: 93}, 1},
+		"slowed":                         {Track{Title: "WASTE (ＳＬＯＷＥＤ + reverb)", Artist: "KXLLSWXTCH", Seconds: 134}, 2},
+		"slowed, of the original length": {Track{Title: "WASTE [s l o w e d]", Artist: "KXLLSWXTCH", Seconds: 95}, 2},
+		"sped up":                        {Track{Title: "WASTE (Sped Up/Nightcore)", Artist: "KXLLSWXTCH", Seconds: 90}, 0},
+		"a word of the name":             {Track{Title: "Slow Dancing in the Dark", Artist: "Joji", Seconds: 209}, 3},
+		"its video is of another length": {Track{Title: "WASTE", Artist: "KXLLSWXTCH", Seconds: 143, Video: "abcdefghijk"}, 0},
+		"its video is of the length":     {Track{Title: "WASTE", Artist: "KXLLSWXTCH", Seconds: 100, Video: "abcdefghijk"}, 1},
+		"another length without a video": {Track{Title: "WASTE", Artist: "KXLLSWXTCH", Seconds: 143}, 1},
+	} {
+		if got := choose(tt.ask, list); got != tt.want {
+			t.Errorf("%s: %d, want %d", name, got, tt.want)
+		}
+	}
+}
+
 func TestChooseSpelled(t *testing.T) {
 	list := []*registry.Track{
 		{ID: 1, Title: "Положение (Izzamuzzic Remix)", Performer: "Скриптонит", Duration: 282},
