@@ -30,6 +30,8 @@ func TestChoose(t *testing.T) {
 		{ID: 5, Title: "Группа крови", Performer: "Кино", Duration: 285},
 		{ID: 6, Title: "The Boxer", Performer: "Simon & Garfunkel", Duration: 308},
 		{ID: 7, Title: "Stay", Performer: "The Kid LAROI, Justin Bieber", Duration: 141},
+		{ID: 8, Title: "I Gotta Feeling", Performer: "Black Eyed Peas", Duration: 289},
+		{ID: 9, Title: "Seven (feat. Latto)", Performer: "Jungkook", Duration: 184},
 	}
 	for name, tt := range map[string]struct {
 		ask  Track
@@ -43,10 +45,24 @@ func TestChoose(t *testing.T) {
 		"a duo of one name":                     {Track{Title: "The Boxer", Artist: "Simon & Garfunkel"}, 6},
 		"one of the performers is enough":       {Track{Title: "Stay", Artist: "Justin Bieber"}, 7},
 		"no artist named":                       {Track{Title: "The Boxer"}, 6},
+		"an artist said longer":                 {Track{Title: "I Gotta Feeling", Artist: "The Black Eyed Peas", Seconds: 289}, 8},
+		"an artist written apart":               {Track{Title: "Seven (feat. Latto)", Artist: "Jung Kook", Seconds: 184}, 9},
+		"longer, and of another length":         {Track{Title: "I Gotta Feeling", Artist: "The Black Eyed Peas", Seconds: 200}, 0},
+		"longer, and of no length":              {Track{Title: "I Gotta Feeling", Artist: "The Black Eyed Peas"}, 0},
 		"another title":                         {Track{Title: "Numb/Encore", Artist: "Linkin Park"}, 0},
 	} {
 		if got := choose(tt.ask, list); got != tt.want {
 			t.Errorf("%s: %d, want %d", name, got, tt.want)
 		}
+	}
+}
+
+func TestUpload(t *testing.T) {
+	got, ok := upload(Track{Title: "Coldplay - Sparks | Official Video", Artist: "Somber Sounds", Seconds: 227})
+	if want := (Track{Title: "Sparks", Artist: "Coldplay", Seconds: 227}); !ok || got != want {
+		t.Errorf("%+v %v", got, ok)
+	}
+	if got, ok := upload(Track{Title: "Sparks", Artist: "Coldplay"}); ok {
+		t.Errorf("%+v", got)
 	}
 }

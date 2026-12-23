@@ -109,8 +109,10 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 	}
 	backends := map[string]watch.Backend{"engine": e}
 	find := search.New(e, reg, kv.NewStore(c.KV), c.SearchWait)
+	library := musiclibrary.New(db)
 	var videos *renditions.Clips
 	var outer Lists
+	var mover *transfer.Mover
 	if c.Clips.On() {
 		source, err := clips.NewClient(c.Clips.URL)
 		if err != nil {
@@ -121,11 +123,11 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		files.UseUploads(source)
 		find.UseOutside(source)
 		outer = source
+		mover = transfer.New(library, find, source, reg, transfer.Gap)
 		if videos, err = renditions.NewClips(c.Clips, c.Renditions, db, e, source, photos, &ids); err != nil {
 			return nil, err
 		}
 	}
-	library := musiclibrary.New(db)
 	lists, err := home.New(c.Charts, reg, library, e)
 	if err != nil {
 		return nil, err
@@ -141,7 +143,7 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		Library:   library,
 		Home:      lists,
 		Lists:     outer,
-		Transfers: transfer.New(library, find, reg),
+		Transfers: mover,
 		Dfs:       dfsClient,
 		Photos:    photos,
 		Media:     mediaClient,

@@ -35,18 +35,25 @@ func TestMusicTransfer(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
 	cfg := config(t, "e2e Music")
-	cfg.Params = musicParams()
+	cfg.Params = musicParamsOf(3)
 	alice := loginWith(ctx, t, testPhones(t, 1)[0], "Alice", cfg)
-	invoke := func(in mtproto.TLObject) mtproto.TLObject {
+	transfers := func(raw []byte, err error) []*mtproto.PlumaMusicTransfer {
 		t.Helper()
-		o, err := alice.c.Invoke(ctx, in)
 		if err != nil {
-			t.Fatalf("%T: %v", in, err)
+			t.Fatal(err)
 		}
-		return o
+		list, err := mtclient.DecodeVector(raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out := make([]*mtproto.PlumaMusicTransfer, 0, len(list))
+		for _, o := range list {
+			out = append(out, o.(*mtproto.TLPlumaMusicTransfer).To_PlumaMusicTransfer())
+		}
+		return out
 	}
-	start := func(data, name string) (mtproto.TLObject, error) {
-		return alice.c.Invoke(ctx, &mtproto.TLPlumaMusicStartTransfer{
+	start := func(data, name string) ([]byte, error) {
+		return alice.c.InvokeRaw(ctx, &mtproto.TLPlumaMusicStartTransfer{
 			Constructor: alice.c.Constructor(mtproto.Predicate_plumaMusic_startTransfer),
 			File:        uploadBigFile(ctx, t, alice, []byte(data), name),
 		})
@@ -54,11 +61,7 @@ func TestMusicTransfer(t *testing.T) {
 	if _, err := start("\x00\x01\x02", "noise.bin"); !mtclient.IsRPCError(err, "MUSIC_FILE_INVALID") {
 		t.Errorf("a file without a list: %v", err)
 	}
-	o, err := start("Track name,Artist name,Album,Playlist name,Type,ISRC\nOne,Band,,Road,Playlist,\nTwo,Band,,Road,Playlist,\nThree,Band,,,Favorite,\n", "My music.csv")
-	if err != nil {
-		t.Fatal(err)
-	}
-	list := o.(*mtproto.Vector_PlumaMusicTransfer).GetDatas()
+	list := transfers(start("Track name,Artist name,Album,Playlist name,Type,ISRC\nOne,Band,,Road,Playlist,\nTwo,Band,,Road,Playlist,\nThree,Band,,,Favorite,\n", "My music.csv"))
 	if len(list) != 2 {
 		t.Fatalf("%d transfers of a playlist and the liked ones: %v", len(list), list)
 	}
@@ -66,10 +69,12 @@ func TestMusicTransfer(t *testing.T) {
 		if m.GetFavorites() != (m.GetPlaylist() == nil) || !m.GetFavorites() && (m.GetTitle() != "Road" || m.GetTotal() != 2) {
 			t.Errorf("a transfer: %v", m)
 		}
-		invoke(&mtproto.TLPlumaMusicDeleteTransfer{Constructor: alice.c.Constructor(mtproto.Predicate_plumaMusic_deleteTransfer), Id: m.GetId()})
+		if _, err := alice.c.Invoke(ctx, &mtproto.TLPlumaMusicDeleteTransfer{Constructor: alice.c.Constructor(mtproto.Predicate_plumaMusic_deleteTransfer), Id: m.GetId()}); err != nil {
+			t.Errorf("giving up a transfer: %v", err)
+		}
 	}
-	o = invoke(&mtproto.TLPlumaMusicGetTransfers{Constructor: alice.c.Constructor(mtproto.Predicate_plumaMusic_getTransfers)})
-	if left := o.(*mtproto.Vector_PlumaMusicTransfer).GetDatas(); len(left) != 0 {
+	left := transfers(alice.c.InvokeRaw(ctx, &mtproto.TLPlumaMusicGetTransfers{Constructor: alice.c.Constructor(mtproto.Predicate_plumaMusic_getTransfers)}))
+	if len(left) != 0 {
 		t.Errorf("after they were given up: %v", left)
 	}
 }

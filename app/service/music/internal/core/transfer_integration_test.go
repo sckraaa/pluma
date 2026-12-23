@@ -30,8 +30,6 @@ import (
 	dfsclient "github.com/teamgram/teamgram-server/app/service/dfs/client"
 	"github.com/teamgram/teamgram-server/app/service/dfs/dfs"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
-	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
-	"github.com/teamgram/teamgram-server/app/service/music/internal/search"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/transfer"
 
 	"google.golang.org/protobuf/types/known/wrapperspb"
@@ -56,28 +54,34 @@ func (outer) List(_ context.Context, link string) (*clips.List, error) {
 }
 
 // shelf is a catalog of the tracks One, Two and Three of a band; away makes it
-// not answer.
-type shelf struct{ away atomic.Bool }
+// not answer. The registry knows Three already; asked are the searches of the
+// catalog for it.
+type shelf struct {
+	away  atomic.Bool
+	asked atomic.Int32
+}
 
 var shelfTitles = []string{"One", "Two", "Three"}
 
-func (s *shelf) Whole(_ context.Context, q string) (*search.Answer, error) {
-	if s.away.Load() {
-		return nil, search.ErrUnavailable
+func (s *shelf) Known(_ context.Context, q string) ([]int64, error) {
+	if strings.Contains(q, "Three") {
+		return []int64{3}, nil
 	}
-	a := &search.Answer{}
-	for i, t := range shelfTitles {
-		if strings.Contains(q, t) {
-			a.Tracks = append(a.Tracks, search.Row{ID: int64(i + 1)})
-		}
-	}
-	return a, nil
+	return nil, nil
 }
 
-func (s *shelf) Tracks(_ context.Context, ids []int64) ([]*registry.Track, error) {
-	var out []*registry.Track
-	for _, id := range ids {
-		out = append(out, &registry.Track{ID: id, Title: shelfTitles[id-1], Performer: "Band", Duration: 100})
+func (s *shelf) Tracks(_ context.Context, q string) ([]clips.Track, error) {
+	if s.away.Load() {
+		return nil, clips.ErrUnavailable
+	}
+	var out []clips.Track
+	for _, t := range shelfTitles {
+		if strings.Contains(q, t) {
+			out = append(out, clips.Track{Title: t, Artist: "Band", Seconds: 100, Album: "Shelf"})
+			if t == "Three" {
+				s.asked.Add(1)
+			}
+		}
 	}
 	return out, nil
 }
@@ -98,14 +102,12 @@ func (u uploaded) DfsReadUploadedFile(_ context.Context, in *dfs.TLDfsReadUpload
 
 func TestTransfer(t *testing.T) {
 	f := setup(t)
-	for i, title := range shelfTitles {
-		_, err := f.db.Exec("INSERT INTO music_tracks (id, title, performer, duration, album_id, identity_key, key_hash, search_key, created_at, updated_at) VALUES (?, ?, 'Band', 100, 0, 'k', UNHEX(SHA2(?, 256)), 's', 1, 1)", i+1, title, title)
-		f.must(err)
-	}
+	_, err := f.db.Exec("INSERT INTO music_tracks (id, title, performer, duration, album_id, identity_key, key_hash, search_key, created_at, updated_at) VALUES (3, 'Three', 'Band', 100, 0, 'k', UNHEX(SHA2('k', 256)), 's', 1, 1)")
+	f.must(err)
 	catalog := &shelf{}
 	f.svc.Lists = outer{}
 	f.svc.Dfs = uploaded{data: []byte("Track name,Artist name,Album,Playlist name,Type,ISRC\nThree,Band,,,Favorite,\nOne,Band,,,Favorite,\n")}
-	f.svc.Transfers = transfer.New(f.svc.Library, catalog, catalog)
+	f.svc.Transfers = transfer.New(f.svc.Library, catalog, catalog, f.svc.Registry, time.Millisecond)
 	const me, other = int64(101), int64(102)
 
 	start := func(link string, file *mtproto.InputFile) (*mtproto.Vector_PlumaMusicTransfer, error) {
@@ -152,20 +154,32 @@ func TestTransfer(t *testing.T) {
 	if m := list[1]; m.GetMoved() != 3 || m.GetMissing() != 1 || m.GetPlaylist().GetTracksCount() != 2 {
 		t.Error("the moved list:", m)
 	}
+	titles := func(ids []int64) (out []string) {
+		tracks, err := f.svc.Registry.Tracks(ctx, ids)
+		f.must(err)
+		for _, t := range tracks {
+			out = append(out, t.Title)
+		}
+		return out
+	}
 	ids, err := f.svc.Library.PlaylistTracks(ctx, road.GetPlaylist().GetId(), 0, 10)
 	f.must(err)
-	if !slices.Equal(ids, []int64{2, 1}) {
-		t.Error("the playlist has", ids)
+	if !slices.Equal(titles(ids), []string{"Two", "One"}) {
+		t.Error("the playlist has", titles(ids))
 	}
 	liked, _, _, err := f.svc.Library.IDs(ctx, me)
 	f.must(err)
-	if !slices.Equal(liked, []int64{3, 1}) {
-		t.Error("the liked tracks, the last first:", liked)
+	if !slices.Equal(titles(liked), []string{"Three", "One"}) {
+		t.Error("the liked tracks, the last first:", titles(liked))
 	}
 	missing, err := f.as(me).PlumaMusicGetTransferMissing(&mtproto.TLPlumaMusicGetTransferMissing{Id: road.GetId()})
 	f.must(err)
 	if !slices.Equal(missing.Datas, []string{"Band — Nowhere"}) {
 		t.Error("missing:", missing.Datas)
+	}
+
+	if n := catalog.asked.Load(); n != 0 {
+		t.Errorf("the catalog was asked %d times for a track the registry knows", n)
 	}
 
 	// Another user has none of it.

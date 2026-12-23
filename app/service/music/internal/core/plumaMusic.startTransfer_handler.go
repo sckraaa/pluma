@@ -40,6 +40,10 @@ func (c *MusicCore) PlumaMusicStartTransfer(in *mtproto.TLPlumaMusicStartTransfe
 	if err != nil {
 		return nil, err
 	}
+	if c.svcCtx.Transfers == nil {
+		// Without the open catalog there is nowhere to look.
+		return nil, mtproto.ErrMusicUnavailable
+	}
 	var lists []transfer.List
 	switch {
 	case in.GetFile() != nil:

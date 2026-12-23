@@ -87,6 +87,8 @@ type Track struct {
 	Artist   string `json:"artist"`
 	ArtistID int64  `json:"artist_id"`
 	Seconds  int    `json:"seconds"`
+	Album    string `json:"album,omitempty"`
+	Explicit bool   `json:"explicit,omitempty"`
 }
 
 // catalogs are the open catalogs; their addresses are fields for the tests.
@@ -326,6 +328,10 @@ func (c *catalogs) tracks(ctx context.Context, q string) ([]Track, error) {
 			Title    string        `json:"title"`
 			Duration int           `json:"duration"`
 			Artist   catalogArtist `json:"artist"`
+			Explicit bool          `json:"explicit_lyrics"`
+			Album    struct {
+				Title string `json:"title"`
+			} `json:"album"`
 		} `json:"data"`
 	}
 	if err := c.song(ctx, "/search?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
@@ -333,7 +339,7 @@ func (c *catalogs) tracks(ctx context.Context, q string) ([]Track, error) {
 	}
 	list := []Track{}
 	for _, t := range out.Data {
-		list = append(list, Track{ID: t.ID, Title: t.Title, Artist: t.Artist.Name, ArtistID: t.Artist.ID, Seconds: t.Duration})
+		list = append(list, Track{ID: t.ID, Title: t.Title, Artist: t.Artist.Name, ArtistID: t.Artist.ID, Seconds: t.Duration, Album: t.Album.Title, Explicit: t.Explicit})
 	}
 	return list, nil
 }

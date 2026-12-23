@@ -233,6 +233,28 @@ func (r *Registry) RegisterUpload(ctx context.Context, v clips.Video) (int64, er
 	})
 }
 
+// RegisterListed registers a track of the open catalog. It has no id of the
+// engine until it is played (TrackEngineIDs), so that moving a list of a
+// thousand tracks asks the engine, and YouTube behind it, nothing.
+func (r *Registry) RegisterListed(ctx context.Context, t clips.Track) (int64, error) {
+	if cut(t.Title) == "" || cut(t.Artist) == "" {
+		return 0, nil
+	}
+	return retrying(func() (int64, error) {
+		artistID, err := r.upsertArtist(ctx, r.db, t.Artist, "")
+		if err != nil {
+			return 0, err
+		}
+		albumID := int64(0)
+		if cut(t.Album) != "" {
+			if albumID, err = r.upsertAlbum(ctx, r.db, albumRecord{title: t.Album, performer: t.Artist, artistID: artistID}); err != nil {
+				return 0, err
+			}
+		}
+		return r.registerTrack(ctx, &trackRecord{title: cut(t.Title), performer: cut(t.Artist), duration: max(t.Seconds, 0), albumID: albumID, artistID: artistID, explicit: t.Explicit})
+	})
+}
+
 // square cuts the middle out of the picture of a video, which is 16:9 and in
 // older ones has black bars above and below to make it 4:3.
 func square(img []byte) ([]byte, error) {
@@ -321,12 +343,14 @@ func (r *Registry) learnCredits(ctx context.Context, id int64) (asked bool, err 
 		}
 		if len(names) > 1 {
 			// The main one as the registry spells them.
-			credits = performer
+			// The catalog names some of them twice.
+			named := []string{performer}
 			for _, n := range names {
-				if !sameName(n, performer) {
-					credits += ", " + n
+				if !slices.ContainsFunc(named, func(have string) bool { return sameName(n, have) }) {
+					named = append(named, n)
 				}
 			}
+			credits = strings.Join(named, ", ")
 		}
 	}
 	credits = cut(credits)

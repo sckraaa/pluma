@@ -32,6 +32,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
@@ -153,23 +154,22 @@ func (s *Searcher) Find(ctx context.Context, query string) (*Answer, error) {
 	}
 }
 
-// Whole answers query as Find does, but waits for the engine for as long as
-// ctx lets it, and is ErrUnavailable without it: for what nobody looks at.
-func (s *Searcher) Whole(ctx context.Context, query string) (*Answer, error) {
-	key := musicquery.AnswerCacheKey(query)
-	var cached Answer
-	if s.read(ctx, key, &cached) {
-		return &cached, nil
+// Known returns the tracks of the registry by the names of query. Nobody
+// outside is asked.
+func (s *Searcher) Known(ctx context.Context, query string) ([]int64, error) {
+	found, err := s.catalog.Search(ctx, musicquery.KeyWords(query), 0, counts.Songs)
+	if err != nil {
+		return nil, err
 	}
-	select {
-	case res := <-s.start(ctx, key, query):
-		if res.Err != nil {
-			return nil, res.Err
+	out := make([]int64, 0, len(found.Songs))
+	for _, r := range found.Songs {
+		id, err := strconv.ParseInt(r.ID, 10, 64)
+		if err != nil {
+			return nil, fmt.Errorf("search: a row of the registry: %w", err)
 		}
-		return res.Val.(*Answer), nil
-	case <-ctx.Done():
-		return nil, fmt.Errorf("%w: %w", ErrUnavailable, ctx.Err())
+		out = append(out, id)
 	}
+	return out, nil
 }
 
 // start makes the search once for all who ask for it, beside the request.

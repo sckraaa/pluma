@@ -38,7 +38,8 @@ const (
 )
 
 // TrackEngineIDs returns the ids the engine knows the track by, the one it
-// is asked by first; none for a track the registry does not have.
+// is asked by first; none for a track the registry does not have. One it was
+// never asked for is looked for now, with ErrUnavailable when it is away.
 func (r *Registry) TrackEngineIDs(ctx context.Context, id int64) ([]string, error) {
 	var first string
 	err := r.db.QueryRowContext(ctx, "SELECT engine_id FROM music_tracks WHERE id = ?", id).Scan(&first)
@@ -48,7 +49,16 @@ func (r *Registry) TrackEngineIDs(ctx context.Context, id int64) ([]string, erro
 	if err != nil {
 		return nil, fmt.Errorf("registry: track %d: %w", id, err)
 	}
-	return r.engineIDs(ctx, kindTrack, id, first)
+	ids, err := r.engineIDs(ctx, kindTrack, id, first)
+	if err != nil || len(ids) > 0 {
+		return ids, err
+	}
+	// A track of a list moved from another service (RegisterListed): the
+	// engine is asked for it when somebody plays it.
+	if err := r.FindTrackAgain(ctx, id); err != nil {
+		return nil, err
+	}
+	return r.engineIDs(ctx, kindTrack, id, "")
 }
 
 // FindTrackAgain searches the catalog for the track by its names and
