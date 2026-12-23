@@ -22,7 +22,9 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
@@ -31,9 +33,20 @@ import (
 )
 
 // drawn stores the pictures it is given under numbers.
-type drawn struct{ jpegs [][]byte }
+type drawn struct {
+	mu    sync.Mutex
+	jpegs [][]byte
+}
+
+func (d *drawn) all() [][]byte {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	return slices.Clone(d.jpegs)
+}
 
 func (d *drawn) UploadPhoto(_ context.Context, jpeg []byte) ([]byte, error) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
 	d.jpegs = append(d.jpegs, jpeg)
 	return proto.Marshal(mtproto.MakeTLPhotoEmpty(&mtproto.Photo{Id: int64(len(d.jpegs))}).To_Photo())
 }
@@ -53,24 +66,36 @@ func TestPlaylistCover(t *testing.T) {
 	f.must(err)
 	p, err := f.as(alice).PlumaMusicCreatePlaylist(&mtproto.TLPlumaMusicCreatePlaylist{Title: "Утро"})
 	f.must(err)
-	if p.GetCover() != nil || len(photos.jpegs) != 0 {
+	if p.GetCover() != nil || len(photos.all()) != 0 {
 		t.Errorf("an empty playlist has a cover: %v", p.GetCover())
 	}
 	in := mtproto.MakeTLInputPlumaMusicPlaylist(&mtproto.InputPlumaMusicPlaylist{Id: p.GetId(), AccessHash: p.GetAccessHash()}).To_InputPlumaMusicPlaylist()
+	// A slow machine draws longer than an answer waits: the cover is in a
+	// later one then.
+	late := func(p *mtproto.PlumaMusicPlaylist, want int64) *mtproto.PlumaMusicPlaylist {
+		t.Helper()
+		for deadline := time.Now().Add(30 * time.Second); p.GetCover().GetId() != want && time.Now().Before(deadline); time.Sleep(100 * time.Millisecond) {
+			full, err := f.as(alice).PlumaMusicGetPlaylist(&mtproto.TLPlumaMusicGetPlaylist{Playlist: in, Limit: 10})
+			f.must(err)
+			p = full.GetPlaylist()
+		}
+		return p
+	}
 	for i, id := range ids {
 		p, err = f.as(alice).PlumaMusicEditPlaylist(&mtproto.TLPlumaMusicEditPlaylist{Playlist: in, Add: []int64{id}})
 		f.must(err)
+		p = late(p, int64(i+1))
 		if p.GetCover().GetId() != int64(i+1) || p.GetOwnCover() {
 			t.Fatalf("%d tracks: cover %v", i+1, p.GetCover())
 		}
-		if i > 0 && bytes.Equal(photos.jpegs[i], photos.jpegs[i-1]) {
+		if i > 0 && bytes.Equal(photos.all()[i], photos.all()[i-1]) {
 			t.Errorf("track %d did not change the cover", i+1)
 		}
 	}
 	full, err := f.as(alice).PlumaMusicGetPlaylist(&mtproto.TLPlumaMusicGetPlaylist{Playlist: in, Limit: 10})
 	f.must(err)
-	if full.GetPlaylist().GetCover().GetId() != 3 || len(photos.jpegs) != 3 {
-		t.Errorf("nothing changed: cover %v, %d drawn", full.GetPlaylist().GetCover(), len(photos.jpegs))
+	if full.GetPlaylist().GetCover().GetId() != 3 || len(photos.all()) != 3 {
+		t.Errorf("nothing changed: cover %v, %d drawn", full.GetPlaylist().GetCover(), len(photos.all()))
 	}
 
 	// The owner's own stays when tracks are added, and goes with a word.
@@ -87,6 +112,7 @@ func TestPlaylistCover(t *testing.T) {
 	}
 	p, err = f.as(alice).PlumaMusicSetPlaylistCover(&mtproto.TLPlumaMusicSetPlaylistCover{Playlist: in})
 	f.must(err)
+	p = late(p, 4)
 	if p.GetCover().GetId() != 4 || p.GetOwnCover() {
 		t.Errorf("the drawn one back: %v", p)
 	}

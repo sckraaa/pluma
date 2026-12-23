@@ -84,7 +84,18 @@ func (c *MusicCore) drawCovers(list []*musiclibrary.PlaylistInfo) {
 	}
 }
 
+// drawCover draws the cover of the playlist of id for the tracks key names.
+// It may have been drawn since key was read, or the tracks may be others by
+// now: it is not drawn twice, and a late one does not replace that of newer
+// tracks.
 func (c *MusicCore) drawCover(ctx context.Context, id int64, key string) ([]byte, error) {
+	now, err := c.playlistOf(ctx, id, key)
+	if err != nil || now == nil {
+		return nil, err
+	}
+	if now.CoverKey == key {
+		return now.Cover, nil
+	}
 	ids, err := c.svcCtx.Library.PlaylistTracks(ctx, id, 0, drawnTracks)
 	if err != nil {
 		return nil, err
@@ -106,7 +117,20 @@ func (c *MusicCore) drawCover(ctx context.Context, id int64, key string) ([]byte
 	if err != nil {
 		return nil, err
 	}
+	if now, err = c.playlistOf(ctx, id, key); err != nil || now == nil {
+		return photo, err
+	}
 	return photo, c.svcCtx.Library.SetDrawnCover(ctx, id, key, photo)
+}
+
+// playlistOf is the playlist of id while a cover drawn for key is still
+// wanted: its tracks are those, and its owner has set none.
+func (c *MusicCore) playlistOf(ctx context.Context, id int64, key string) (*musiclibrary.PlaylistInfo, error) {
+	list, err := c.svcCtx.Library.Playlists(ctx, []int64{id})
+	if err != nil || len(list) == 0 || list[0].OwnCover || drawnBy+list[0].ContentKey != key {
+		return nil, err
+	}
+	return list[0], nil
 }
 
 // palette are the colours of a photo, read from its smallest size.
