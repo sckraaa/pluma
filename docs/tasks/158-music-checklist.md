@@ -52,8 +52,8 @@
 
 ## Выпуск
 - [x] миграция, STATUS, ADR 0077, `docs/ops/music.md`, TESTING-BACKLOG, `make apicoverage-check`, полный прогон
-- [ ] PR сервера → слит → выложен на домашний сервер → проверен
-- [ ] PR Android → слит → выпуск → проверен
+- [x] PR сервера → слит → выложен на домашний сервер → проверен: sckraaa/pluma#98, `d2917b947`, 2026-12-23
+- [x] PR Android → слит → выпуск: sckraaa/pluma-android#36, 13.4.6.00117, 2026-12-23; на телефоне ещё не проверен
 - [x] iOS, Web, Desktop, macOS: задача 164 с перечнем пунктов, которые не перенесены
 - [ ] уборка: стенд, эмулятор, `/srv/pluma-music/engprobe`, кэши, caffeinate; Mac в сон
 
