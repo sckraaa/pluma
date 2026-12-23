@@ -61,6 +61,9 @@ type MusicConf struct {
 	SpotifyClientID string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	// Mirror is another name of the provider's host (PLUMA_RU_OAUTH_DOMAIN).
 	Mirror string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// WebMirror is another name of the web client (PLUMA_RU_EDGE_DOMAIN):
+	// a sign-in begun there goes back there.
+	WebMirror string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }
 
 // OAuthConf is the provider of oauth.pluma.chat.

@@ -125,6 +125,10 @@ func setupOAuth(c config.Config, h *links.Handler, b *links.Builder, db *sqlx.DB
 	if u, err := url.Parse(issuer); err != nil || u.Scheme != "https" || u.Host == "" || u.Path != "" {
 		return errors.New("links: OAuth.Issuer is not an https:// origin")
 	}
+	web, err := url.Parse(c.WebURL)
+	if err != nil || web.Scheme != "https" || web.Host == "" {
+		return errors.New("links: WebURL is not an https:// address")
+	}
 	sealer, err := c.BotSecrets.Sealer()
 	if err != nil {
 		return err
@@ -149,6 +153,7 @@ func setupOAuth(c config.Config, h *links.Handler, b *links.Builder, db *sqlx.DB
 			Services: musicsignin.Services(c.Music.GoogleClientID, c.Music.SpotifyClientID),
 			Store:    musicsignin.NewStore(store),
 			Mirrors:  []string{strings.ToLower(c.Music.Mirror)},
+			Webs:     []string{web.Host, strings.ToLower(c.Music.WebMirror)},
 		},
 	}
 	if err = p.Init(); err != nil {

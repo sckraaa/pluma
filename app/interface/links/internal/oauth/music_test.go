@@ -30,7 +30,7 @@ import (
 func musicProvider(t *testing.T) (*Provider, *musicsignin.SignIn) {
 	t.Helper()
 	p, _ := testProvider(t)
-	p.Music = &MusicSignIn{Services: musicsignin.Services("google-id", ""), Store: musicsignin.NewStore(p.KV), Mirrors: []string{"", "oauth.mirror.example"}}
+	p.Music = &MusicSignIn{Services: musicsignin.Services("google-id", ""), Store: musicsignin.NewStore(p.KV), Mirrors: []string{"", "oauth.mirror.example"}, Webs: []string{"web.pluma.chat", "", "web.mirror.example"}}
 	in, err := p.Music.Store.Create(context.Background(), testUser, musicsignin.YouTube)
 	if err != nil {
 		t.Fatal(err)
@@ -161,5 +161,59 @@ func TestMusicSignInRefused(t *testing.T) {
 	p.Music.Services = nil
 	if res := musicGet(p, "/music/start/"+in.ID, ""); res.StatusCode != http.StatusNotFound {
 		t.Errorf("without an application: HTTP %d", res.StatusCode)
+	}
+}
+
+// A sign-in begun in the web client goes back to it, on the name it was
+// begun by, and to no address but ours.
+func TestMusicSignInWeb(t *testing.T) {
+	for web, home := range map[string]string{
+		"1":                      "https://web.pluma.chat/",
+		"web.pluma.chat":         "https://web.pluma.chat/",
+		"web.mirror.example":     "https://web.mirror.example/",
+		"evil.example":           "https://web.pluma.chat/",
+		"web.pluma.chat@evil.ex": "https://web.pluma.chat/",
+	} {
+		p, in := musicProvider(t)
+		cookies := musicGet(p, "/music/start/"+in.ID+"?web="+url.QueryEscape(web), "").Cookies
+		if len(cookies) != 2 {
+			t.Fatalf("by %q: the cookies: %v", web, cookies)
+		}
+		back := func(query string) (string, url.Values) {
+			t.Helper()
+			link := appLinkOf(t, musicGet(p, "/music/callback?"+query, "", cookies...))
+			name, values, _ := strings.Cut(link.Fragment, "?")
+			q, err := url.ParseQuery(values)
+			if err != nil || name != "musicsignin" || link.RawQuery != "" {
+				t.Fatalf("by %q: the link back: %s", web, link)
+			}
+			link.Fragment, link.RawFragment = "", ""
+			return link.String(), q
+		}
+		if to, q := back("error=access_denied&state=" + in.ID); to != home || q.Get("id") != in.ID || q.Has("ticket") {
+			t.Errorf("by %q: a refusal goes to %s with %v", web, to, q)
+		}
+		to, q := back("code=c&state=" + in.ID)
+		if to != home || q.Get("id") != in.ID {
+			t.Errorf("by %q: back to %s with %v", web, to, q)
+		}
+		if _, err := p.Music.Store.Take(context.Background(), testUser, in.ID, q.Get("ticket")); err != nil {
+			t.Errorf("by %q: the ticket: %v", web, err)
+		}
+		// One begun in an app by the same browser goes back to the app.
+		app, err := p.Music.Store.Create(context.Background(), testUser, musicsignin.YouTube)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if more := musicGet(p, "/music/start/"+app.ID, "", cookies...).Cookies; len(more) != 1 {
+			t.Errorf("the app's: %v", more)
+		}
+		if link := appLinkOf(t, musicGet(p, "/music/callback?code=c&state="+app.ID, "", cookies...)); link.Scheme != "plm" {
+			t.Errorf("the app's goes to %s", link)
+		}
+	}
+	p, _ := musicProvider(t)
+	if res := musicGet(p, "/music/start/"+strings.Repeat("A", 43)+"?web=1", ""); appLinkOf(t, res).Host != "web.pluma.chat" || len(res.Cookies) != 0 {
+		t.Error("an unknown sign-in of the web client does not go back to it")
 	}
 }
