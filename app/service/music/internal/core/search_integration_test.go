@@ -21,10 +21,12 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strconv"
 	"testing"
 	"time"
 
 	"github.com/teamgram/proto/mtproto"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine/enginetest"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
@@ -230,6 +232,53 @@ func TestSearchOwnFirst(t *testing.T) {
 	}
 	if he, err = s.as(listener + 1).PlumaMusicSearch(&mtproto.TLPlumaMusicSearch{Q: "kino", Filter: onlyPlaylists}); err != nil || he.GetCount() != 0 {
 		t.Errorf("playlists of another user: %v, %v", he, err)
+	}
+}
+
+// uploads is YouTube finding uploads of a song by a line of its words, which
+// are written down when lines is not empty.
+type uploads struct {
+	titles []string
+	lines  []string
+}
+
+func (u uploads) Uploads(context.Context, string) ([]clips.Video, error) {
+	var list []clips.Video
+	for i, title := range u.titles {
+		list = append(list, clips.Video{ID: "upload" + strconv.Itoa(i), Title: title, Seconds: 180})
+	}
+	return list, nil
+}
+
+func (uploads) Videos(context.Context, string) ([]clips.Video, error) { return nil, nil }
+
+func (u uploads) Written(context.Context, string) ([]clips.Words, error) {
+	var w clips.Words
+	for _, l := range u.lines {
+		w.Lines = append(w.Lines, clips.Line{MS: -1, Text: l})
+	}
+	return []clips.Words{w}, nil
+}
+
+// TestSearchTitledByLine: a line of a song brings that song though somebody
+// has called an upload by the line; an upload alone, whose words nobody
+// wrote down, does not move the song that is called so.
+func TestSearchTitledByLine(t *testing.T) {
+	const line = "ночь темна дорога длинна"
+	for name, c := range map[string]struct {
+		lines []string
+		want  string
+	}{
+		"written down": {[]string{"Ночь темна, дорога длинна,", "а я иду"}, "Династия"},
+		"not written":  {nil, "Ночь темна дорога длинна"},
+	} {
+		s := newSearchStand(t, 5*time.Second)
+		s.engine.Search[line] = engine.SearchResult{Songs: []engine.Song{song("u1", "Кто-то", "Ночь темна дорога длинна", "", 180)}}
+		s.engine.Search["Дуэт Династия"] = engine.SearchResult{Songs: []engine.Song{song("d1", "Дуэт", "Династия", "Династия", 180)}}
+		s.svc.Search.UseOutside(uploads{titles: []string{"Дуэт - Династия", "Дуэт - Династия (текст)", "Дуэт — Династия (lyrics)"}, lines: c.lines})
+		if got := titles(s.found(line, onlyTracks, "", 0)); len(got) == 0 || got[0] != c.want {
+			t.Errorf("%s: %q, want %q first", name, got, c.want)
+		}
 	}
 }
 
