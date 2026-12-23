@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | `music` | образ сервисов Pluma (`TEAMGRAM_IMAGE`) | `teamgram_net` (адрес `PLUMA_MUSIC_IP`, по умолчанию 172.20.255.11), `music_net` | `MUSIC_MEMORY` = 256m | реестр каталога в MySQL, обложки через dfs и media, вызовы движка, кэш звука и клипов (`MUSIC_FILES`, по умолчанию том `music_files`) |
 | `music-engine` | движок, официальный образ по digest (`MUSIC_ENGINE_IMAGE`) | `music_net` | `MUSIC_ENGINE_MEMORY` = 768m, `MUSIC_ENGINE_CPUS` = 2 | каталог, поиск, обложки, поток с YouTube |
-| `music-ytdlp` | помощник движка для YouTube (yt-dlp за HTTP), официальный образ по digest (`MUSIC_YTDLP_IMAGE`) | `music_net` | `MUSIC_YTDLP_MEMORY` = 1g, `MUSIC_YTDLP_CPUS` = 2 | адреса и поток звука с YouTube |
+| `music-ytdlp` | помощник движка для YouTube (yt-dlp за HTTP), официальный образ по digest (`MUSIC_YTDLP_IMAGE`) | `music_net` | `MUSIC_YTDLP_MEMORY` = 1024m, `MUSIC_YTDLP_CPUS` = 2 | адреса и поток звука с YouTube |
 | `music-clips` | свой образ с yt-dlp и ffmpeg (`PLUMA_MUSIC_CLIPS_IMAGE`) | `music_net` | `MUSIC_CLIPS_MEMORY` = 1024m, `MUSIC_CLIPS_CPUS` = 2 | клипы с YouTube (раздел «Клипы») |
 
 - Портов наружу нет ни у одного контейнера. Все — `read_only`; пишут только в свои тома, дома — в каталоги одного тома (раздел «Том»): движок — в `MUSIC_ENGINE_DATA` (`/app/config`: его база, учётная запись сервиса, кэш обложек), помощник — в `MUSIC_YTDLP_DATA` (yt-dlp, который он сам обновляет при поломках YouTube, и его кэш), `music-clips` — в `MUSIC_CLIPS_WORK`. Каталог музыки движка (`/music`) — tmpfs на 16 МиБ: в режиме «только поток» туда не пишется ничего, и попытка сохранить файл упадёт, а не займёт диск.
@@ -78,7 +78,7 @@
    docker compose -f docker-compose-env.yaml -f docker-compose.public-ip.yaml up -d --no-build    # backup с данными движка, правила Prometheus
    $C2 up -d --no-build
    ```
-   Миграции применяет `migrate` до старта сервисов: `migrate-20261221-music.sql` (реестр), `migrate-20261222-music-135.sql` (файлы), `-137.sql` (медиатеки), `-138.sql` (чарты, тексты), `-155.sql` (клипы, удалённые треки), `-covers.sql` (отметка проверенных обложек). Они нужны не только `music`: `biz` чистит таблицы при удалении аккаунта, `bff` пишет историю и узнаёт файлы треков. `biz`, `msg`, `bff` и `session` — одного коммита («Музыка в сообщениях» и «Что слушает человек» ниже).
+   Миграции применяет `migrate` до старта сервисов: `migrate-20261221-music.sql` (реестр), `migrate-20261222-music-135.sql` (файлы), `-137.sql` (медиатеки), `-138.sql` (чарты, тексты), `-155.sql` (клипы, удалённые треки), `-covers.sql` (отметка проверенных обложек), `migrate-20261223-music-158.sql` (место прослушивания, обложки плейлистов, все исполнители трека), `migrate-20261223-music-covers.sql` (альбомы без обложки спрашиваются ещё раз). Они нужны не только `music`: `biz` чистит таблицы при удалении аккаунта, `bff` пишет историю и узнаёт файлы треков. `biz`, `msg`, `bff` и `session` — одного коммита («Музыка в сообщениях» и «Что слушает человек» ниже).
 9. `docker compose -f docker-compose-env.yaml -f docker-compose.public-ip.yaml up -d --no-build --force-recreate prometheus` — цель `service.music`: `prometheus.yml` примонтирован файлом, и после `git checkout` контейнер видит прежний.
 
    Раздел после этого ещё **выключен**: клиенты его не показывают, треки в чаты не отправляются. Включается последним, после проверки: `MUSIC_ENABLED=on` в `.env` и `$C2 up -d --no-build bff` («Включение раздела» ниже).
@@ -86,7 +86,7 @@
 **Проверка**
 10. `$C2 ps music music-engine music-ytdlp music-clips dfs bff` — все работают; в журнале `music` после первого запуска движка (десятки секунд) нет «the engine does not answer yet».
 11. Адрес выхода — домашний, а не 195.201.252.126: `docker run --rm --network pluma_music_net alpine wget -qO- https://ifconfig.me`. Он же не достаёт домашнюю сеть: `docker run --rm --network pluma_music_net alpine wget -qO- -T3 http://192.168.0.1` — «timed out».
-12. `docker inspect -f '{{.HostConfig.CgroupParent}}' pluma-music-engine-1` — `music.slice`; `systemctl status music.slice` — `max: 2.5G`.
+12. `docker inspect -f '{{.HostConfig.CgroupParent}}' pluma-music-engine-1` — `music.slice`; `systemctl status music.slice` — `max: 3.1G`.
 13. Через две минуты Prometheus: `music_canary_ok` = 1, `music_backend_up` = 1 для `engine` и `clips`, `pluma_music_volume_mounted` = 1, `pluma_music_rules_up` = 1.
 14. Клиент с разделом «Музыка»: поиск, трек, клип (`docs/project/TESTING-BACKLOG.md`).
 15. На следующее утро: `docker compose -f docker-compose-env.yaml -f docker-compose.public-ip.yaml run --rm backup snapshots` показывает снимок `music`.

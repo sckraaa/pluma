@@ -5,7 +5,7 @@
 # the messenger.
 #
 # MemoryMax = the limits of the four containers (docker-compose.music.yaml:
-# 256 + 768 + 384 + 1024 = 2432 MiB) and a little for what Docker adds. The
+# 256 + 768 + 1024 + 1024 = 3072 MiB) and a little for what Docker adds. The
 # weights are half of the default 100: with the processor or the disk short,
 # the messenger goes first.
 #
@@ -15,7 +15,7 @@ Description=Containers of the music section of Pluma
 
 [Slice]
 MemoryAccounting=yes
-MemoryMax=2560M
+MemoryMax=3200M
 MemorySwapMax=0
 CPUWeight=50
 IOWeight=50

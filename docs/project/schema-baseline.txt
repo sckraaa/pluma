@@ -4119,6 +4119,10 @@ TLPlumaMusicLyrics.Lines
 TLPlumaMusicLyrics.Synced
 TLPlumaMusicLyricsLine.Text
 TLPlumaMusicLyricsLine.TimeMs
+TLPlumaMusicPlayer.Date
+TLPlumaMusicPlayer.Index
+TLPlumaMusicPlayer.Position
+TLPlumaMusicPlayer.Queue
 TLPlumaMusicPlaylist.About
 TLPlumaMusicPlaylist.AccessHash
 TLPlumaMusicPlaylist.Cover
@@ -4126,6 +4130,7 @@ TLPlumaMusicPlaylist.Creator
 TLPlumaMusicPlaylist.Date
 TLPlumaMusicPlaylist.Duration
 TLPlumaMusicPlaylist.Id
+TLPlumaMusicPlaylist.OwnCover
 TLPlumaMusicPlaylist.OwnerId
 TLPlumaMusicPlaylist.Title
 TLPlumaMusicPlaylist.TracksCount

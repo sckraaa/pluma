@@ -112,24 +112,8 @@ func (r *Registry) albumPicture(ctx context.Context, id int64) (img []byte, err 
 	if r.catalogs == nil {
 		return nil, engine.ErrNoCover
 	}
-	rows, err := r.db.QueryContext(ctx, "SELECT title, performer, duration FROM music_tracks WHERE album_id = ? ORDER BY id LIMIT ?", id, albumTitles)
+	songs, err := r.someTracks(ctx, "SELECT title, performer, duration FROM music_tracks WHERE album_id = ? ORDER BY id LIMIT ?", id, albumTitles)
 	if err != nil {
-		return nil, fmt.Errorf("registry: tracks of album %d: %w", id, err)
-	}
-	type song struct {
-		title, performer string
-		duration         int32
-	}
-	var songs []song
-	for rows.Next() {
-		var s song
-		if err := rows.Scan(&s.title, &s.performer, &s.duration); err != nil {
-			_ = rows.Close()
-			return nil, fmt.Errorf("registry: tracks of album %d: %w", id, err)
-		}
-		songs = append(songs, s)
-	}
-	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
 		return nil, fmt.Errorf("registry: tracks of album %d: %w", id, err)
 	}
 	for _, s := range songs {
@@ -147,6 +131,29 @@ func (r *Registry) albumPicture(ctx context.Context, id int64) (img []byte, err 
 		return img, err
 	}
 	return nil, engine.ErrNoCover
+}
+
+type trackNames struct {
+	title, performer string
+	duration         int32
+}
+
+// someTracks are the first limit tracks of an album or an artist.
+func (r *Registry) someTracks(ctx context.Context, query string, id int64, limit int) ([]trackNames, error) {
+	rows, err := r.db.QueryContext(ctx, query, id, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = rows.Close() }()
+	var list []trackNames
+	for rows.Next() {
+		var t trackNames
+		if err := rows.Scan(&t.title, &t.performer, &t.duration); err != nil {
+			return nil, err
+		}
+		list = append(list, t)
+	}
+	return list, rows.Err()
 }
 
 // sameTrack is the id of the very recording in the catalog, 0 when it is not
@@ -168,24 +175,12 @@ func (r *Registry) sameTrack(ctx context.Context, title, performer string, durat
 
 func (r *Registry) findArtist(ctx context.Context, id int64, name string) (int64, error) {
 	key := identity.ArtistKey(name)
-	rows, err := r.db.QueryContext(ctx, "SELECT title FROM music_tracks WHERE artist_id = ? ORDER BY id LIMIT ?", id, artistTitles)
+	songs, err := r.someTracks(ctx, "SELECT title, performer, duration FROM music_tracks WHERE artist_id = ? ORDER BY id LIMIT ?", id, artistTitles)
 	if err != nil {
 		return 0, fmt.Errorf("registry: tracks of artist %d: %w", id, err)
 	}
-	var titles []string
-	for rows.Next() {
-		var t string
-		if err := rows.Scan(&t); err != nil {
-			_ = rows.Close()
-			return 0, fmt.Errorf("registry: tracks of artist %d: %w", id, err)
-		}
-		titles = append(titles, t)
-	}
-	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
-		return 0, fmt.Errorf("registry: tracks of artist %d: %w", id, err)
-	}
-	for _, title := range titles {
-		core, _ := identity.SplitTitle(title)
+	for _, s := range songs {
+		core, _ := identity.SplitTitle(s.title)
 		list, err := r.catalogs.Tracks(ctx, name+" "+core)
 		if err != nil {
 			return 0, err

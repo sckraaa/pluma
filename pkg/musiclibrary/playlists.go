@@ -310,8 +310,8 @@ func (s *Store) Playlists(ctx context.Context, ids []int64) ([]*PlaylistInfo, er
 	}
 	// cover_state 1 is an album whose cover is stored
 	// (migrate-20261221-music.sql).
-	rows, err := s.db.QueryContext(ctx, "SELECT p.id, p.access_hash, p.owner_id, p.title, p.about, p.created_at, p.cover_photo, p.own_cover, p.cover_key,"+
-		" IF(COUNT(l.track_id) = 0, '', LEFT(SHA2(CONCAT(COUNT(l.track_id), ':', GROUP_CONCAT(l.track_id ORDER BY l.position)), 256), 60)),"+ //nolint:gosec // only placeholders are joined into the query
+	rows, err := s.db.QueryContext(ctx, "SELECT p.id, p.access_hash, p.owner_id, p.title, p.about, p.created_at, p.cover_photo, p.own_cover, p.cover_key,"+ //nolint:gosec // only placeholders are joined into the query
+		" IF(COUNT(l.track_id) = 0, '', LEFT(SHA2(CONCAT(COUNT(l.track_id), ':', GROUP_CONCAT(l.track_id ORDER BY l.position)), 256), 60)),"+
 		" COUNT(l.track_id), LEAST(COALESCE(SUM(t.duration), 0), 2147483647),"+
 		" COALESCE((SELECT cl.track_id FROM music_playlist_tracks cl JOIN music_tracks ct ON ct.id = cl.track_id"+
 		" JOIN music_albums ca ON ca.id = ct.album_id AND ca.cover_state = 1"+

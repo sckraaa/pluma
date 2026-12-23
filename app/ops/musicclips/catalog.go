@@ -171,7 +171,7 @@ func (s *service) pictured(what string, fn func(ctx context.Context, id int64) (
 		}
 		w.Header().Set("Content-Type", "image/jpeg")
 		w.Header().Set("Content-Length", strconv.Itoa(len(img)))
-		_, _ = w.Write(img) //nolint:gosec // G705: a picture, answered as image/jpeg
+		_, _ = w.Write(img)
 	}
 }
 
@@ -207,7 +207,7 @@ func (c *catalogs) read(ctx context.Context, req *http.Request, v any) error {
 }
 
 func (c *catalogs) get(ctx context.Context, address string, v any) error {
-	req, err := http.NewRequest(http.MethodGet, address, nil)
+	req, err := http.NewRequest(http.MethodGet, address, nil) //nolint:gosec // G704: the hosts are constants, the queries escaped
 	if err != nil {
 		return errors.New("a bad address")
 	}

@@ -145,7 +145,7 @@ docker run --rm --network <сеть 172.20.0.0/16> alpine wget -qO- -T5 http://1
   - с `PLUMA_RU_TUNNEL_IPV4` любая команда compose, пересоздающая `web`, включает `-f docker-compose.ru.yaml` после `docker-compose.web.yaml`, иначе Caddy потеряет порты туннеля; то же — в `pluma-deploy.sh`.
 - **Музыка** (задачи 133 и 155, ADR 0077 §2, `docs/ops/music.md` — выкладка, откат, тревоги):
   - контейнеры `music`, `music-engine`, `music-ytdlp`, `music-clips` — только дома, портов наружу нет; на краю ничего нового;
-  - `music.slice` рядом с `pluma.slice` (`MemoryMax=2560M`, половинный вес процессора и диска): ставит `teamgramd/deploy/music/host.sh install`, в `.env` — `MUSIC_CGROUP_PARENT=music.slice`;
+  - `music.slice` рядом с `pluma.slice` (`MemoryMax=3200M`, половинный вес процессора и диска): ставит `teamgramd/deploy/music/host.sh install`, в `.env` — `MUSIC_CGROUP_PARENT=music.slice`;
   - том жёсткого размера 40 ГиБ — файл `/var/lib/pluma-music/volume.img`, подключённый в `/srv/pluma-music`; Docker стартует после него (`docker.service.d/20-pluma-music.conf`, `Wants=`), но без него мессенджер работает;
   - **выход на YouTube — прямо с домашнего адреса, мимо туннеля**: сеть `music_net` 172.30.50.0/24 не входит в правило `from 172.20.0.0/16` (решение владельца 2026-12-21, исключение из ADR 0061). Частные сети этим контейнерам закрывает служба `pluma-music-rules` в `DOCKER-USER`;
   - `.env` дома (только имена): `MUSIC_ENGINE_PASSWORD`, `MUSIC_FILE_KEY`, `MUSIC_ENABLED`, `PLUMA_MUSIC_CLIPS_IMAGE`, `MUSIC_CGROUP_PARENT`, `MUSIC_FILES`, `MUSIC_ENGINE_DATA`, `MUSIC_YTDLP_DATA`, `MUSIC_CLIPS_WORK`;
