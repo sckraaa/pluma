@@ -90,19 +90,34 @@ type Registry struct {
 	// for the words once more.
 	lyricsAgain time.Duration
 
+	// catalogs are the open catalogs, nil without them.
+	catalogs Catalogs
+	// credits are the tracks to be looked for in them.
+	credits chan int64
+
 	loads  singleflight.Group
 	covers singleflight.Group
+	// fetching holds the covers fetched now.
+	fetching chan struct{}
 }
 
 // New returns the registry in db, filled from e, with covers stored by p.
 func New(db *sql.DB, e *engine.Client, p Photos) *Registry {
-	return &Registry{db: db, engine: e, photos: p, now: time.Now, lyricsAgain: lyricsAgain}
+	return &Registry{
+		db: db, engine: e, photos: p, now: time.Now, lyricsAgain: lyricsAgain,
+		credits: make(chan int64, creditsQueue), fetching: make(chan struct{}, coverFetches),
+	}
 }
+
+// UseCatalogs gives the registry the open catalogs, before it is used.
+func (r *Registry) UseCatalogs(c Catalogs) { r.catalogs = c }
 
 // Track is a track of the registry.
 type Track struct {
-	ID        int64
-	Title     string
+	ID    int64
+	Title string
+	// Performer names everybody the track is by, once they are known; the
+	// main artist until then.
 	Performer string
 	Duration  int32
 	AlbumID   int64
@@ -121,6 +136,8 @@ type Track struct {
 	// an album.
 	Album string
 	Cover *Cover
+
+	creditsDue bool
 }
 
 // Album is an album of the registry.

@@ -20,6 +20,7 @@ import (
 	"errors"
 	"fmt"
 	"math/rand/v2"
+	"strings"
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
@@ -188,6 +189,9 @@ func (h *Home) playlistRadio(ctx context.Context, userID, id int64, a *arrangeme
 // turn until one gives some, and registers them.
 func (h *Home) similar(ctx context.Context, ids []string) ([]song, error) {
 	for _, id := range ids[:min(len(ids), maxSeedIDs)] {
+		if strings.HasPrefix(id, registry.UploadPrefix) {
+			continue // an upload of YouTube: the engine does not know it
+		}
 		songs, err := h.engine.Similar(ctx, id, engine.MaxSimilar)
 		switch {
 		case errors.Is(err, engine.ErrNotFound):

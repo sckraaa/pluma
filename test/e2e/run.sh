@@ -517,6 +517,11 @@ cmd_up() {
 	gen_releases || return
 	log "building the teamgram image"
 	compose build idgen || return
+	if [[ -n ${E2E_MUSIC_ENGINE:-} ]]; then
+		# Our own image, not the one of the services: it would stay the one
+		# of an earlier run.
+		compose build music-clips || return
+	fi
 	log "starting ${SERVICES[*]}"
 	compose up --detach --wait --wait-timeout 300 "${SERVICES[@]}" || return
 	wait_consumers || return

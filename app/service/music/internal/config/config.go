@@ -36,7 +36,7 @@ type Config struct {
 	Engine engine.Config
 	// CoverWait is how long an answer waits for covers not stored yet;
 	// the rest are stored in the background for the next answer.
-	CoverWait time.Duration `json:",default=2s"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	CoverWait time.Duration `json:",default=400ms"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 	// SearchWait is how long plumaMusic.search waits for the engine before
 	// it answers from the registry.
 	SearchWait time.Duration `json:",default=6s"` //nolint:staticcheck // a go-zero conf option, not encoding/json's

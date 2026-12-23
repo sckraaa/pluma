@@ -48,6 +48,10 @@ type MusicClient interface {
 	PlumaMusicGetChart(ctx context.Context, in *mtproto.TLPlumaMusicGetChart) (*mtproto.PlumaMusic_Items, error)
 	PlumaMusicGetRadio(ctx context.Context, in *mtproto.TLPlumaMusicGetRadio) (*mtproto.PlumaMusic_Items, error)
 	PlumaMusicGetLyrics(ctx context.Context, in *mtproto.TLPlumaMusicGetLyrics) (*mtproto.PlumaMusic_Lyrics, error)
+	PlumaMusicGetHints(ctx context.Context, in *mtproto.TLPlumaMusicGetHints) (*mtproto.PlumaMusic_Items, error)
+	PlumaMusicGetPlayer(ctx context.Context, in *mtproto.TLPlumaMusicGetPlayer) (*mtproto.PlumaMusic_Player, error)
+	PlumaMusicSavePlayer(ctx context.Context, in *mtproto.TLPlumaMusicSavePlayer) (*mtproto.Bool, error)
+	PlumaMusicSetPlaylistCover(ctx context.Context, in *mtproto.TLPlumaMusicSetPlaylistCover) (*mtproto.PlumaMusicPlaylist, error)
 }
 
 type defaultMusicClient struct {
@@ -180,4 +184,24 @@ func (m *defaultMusicClient) PlumaMusicGetRadio(ctx context.Context, in *mtproto
 // PlumaMusicGetLyrics is plumaMusic.getLyrics track_id:long = plumaMusic.Lyrics;
 func (m *defaultMusicClient) PlumaMusicGetLyrics(ctx context.Context, in *mtproto.TLPlumaMusicGetLyrics) (*mtproto.PlumaMusic_Lyrics, error) {
 	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetLyrics(outgoing(ctx), in)
+}
+
+// PlumaMusicGetHints is plumaMusic.getHints q:string = plumaMusic.Items;
+func (m *defaultMusicClient) PlumaMusicGetHints(ctx context.Context, in *mtproto.TLPlumaMusicGetHints) (*mtproto.PlumaMusic_Items, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetHints(outgoing(ctx), in)
+}
+
+// PlumaMusicGetPlayer is plumaMusic.getPlayer = plumaMusic.Player;
+func (m *defaultMusicClient) PlumaMusicGetPlayer(ctx context.Context, in *mtproto.TLPlumaMusicGetPlayer) (*mtproto.PlumaMusic_Player, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetPlayer(outgoing(ctx), in)
+}
+
+// PlumaMusicSavePlayer is plumaMusic.savePlayer queue:Vector<long> index:int position:int = Bool;
+func (m *defaultMusicClient) PlumaMusicSavePlayer(ctx context.Context, in *mtproto.TLPlumaMusicSavePlayer) (*mtproto.Bool, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicSavePlayer(outgoing(ctx), in)
+}
+
+// PlumaMusicSetPlaylistCover is plumaMusic.setPlaylistCover flags:# playlist:InputPlumaMusicPlaylist file:flags.0?InputFile = PlumaMusicPlaylist;
+func (m *defaultMusicClient) PlumaMusicSetPlaylistCover(ctx context.Context, in *mtproto.TLPlumaMusicSetPlaylistCover) (*mtproto.PlumaMusicPlaylist, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicSetPlaylistCover(outgoing(ctx), in)
 }

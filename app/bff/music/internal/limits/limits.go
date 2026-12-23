@@ -61,7 +61,11 @@ var (
 // Radio and Lyrics are the limits of plumaMusic.getRadio and getLyrics (task
 // 138): each may ask the engine and its sources.
 var (
-	Radio  = Limit{Name: "radio", Every: 2 * time.Second, Burst: 30}
+	Radio = Limit{Name: "radio", Every: 2 * time.Second, Burst: 30}
+	// Hints is the limit of plumaMusic.getHints, asked with every letter.
+	Hints = Limit{Name: "hints", Every: time.Second / 8, Burst: 40}
+	// Player is the limit of plumaMusic.savePlayer.
+	Player = Limit{Name: "player", Every: 3 * time.Second, Burst: 20}
 	Lyrics = Limit{Name: "lyrics", Every: time.Second, Burst: 60}
 )
 

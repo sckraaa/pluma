@@ -62,7 +62,7 @@ func TestMusicHome(t *testing.T) {
 	stackSQL(t, "INSERT INTO music_lists (kind, owner_id, name, updated_at) VALUES (2, 0, 'pluma', 1) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id);"+
 		" SET @list = LAST_INSERT_ID(); DELETE FROM music_list_items WHERE list_id = @list;"+
 		fmt.Sprintf(" INSERT INTO music_list_items VALUES (@list, 0, %d), (@list, 1, %d), (@list, 2, %d)", tracks[2], tracks[0], tracks[1]))
-	stackSQL(t, fmt.Sprintf("INSERT INTO music_lyrics (track_id, state, words, checked_at) VALUES (%d, 2, '[{\"s\": \"one\"}, {\"t\": 1500, \"s\": \"two\"}]', %d)", tracks[0], time.Now().UnixMilli()))
+	stackSQL(t, fmt.Sprintf("INSERT INTO music_lyrics (track_id, state, words, checked_at, source) VALUES (%d, 2, '[{\"s\": \"one\"}, {\"t\": 1500, \"s\": \"two\"}]', %d, 2)", tracks[0], time.Now().UnixMilli()))
 
 	chart := func(offset string, limit int32, hash int64) (*mtproto.PlumaMusic_Items, error) {
 		o, err := c.Invoke(ctx, &mtproto.TLPlumaMusicGetChart{

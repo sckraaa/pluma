@@ -635,7 +635,7 @@ func (c *session) onMsgsStateInfo(ctx context.Context, gatewayId string, msgId *
 	if len(resendIds) > 0 && gatewayId != "" {
 		sentTime := time.Now().Unix()
 		for _, id := range resendIds {
-			if o := c.outQueue.Lookup(id); o != nil && o.msg != nil {
+			if o := c.outQueue.LookupSent(id); o != nil {
 				if ok, err := c.sendRawDirectToGateway(ctx, gatewayId, o.msg); err != nil || !ok {
 					logx.WithContext(ctx).Errorf("onMsgsStateInfo - resend msg_id %d failed: %v", id, err)
 					continue
@@ -701,7 +701,7 @@ func (c *session) onMsgsAllInfo(ctx context.Context, gatewayId string, msgId *in
 	if len(resendIds) > 0 && gatewayId != "" {
 		sentTime := time.Now().Unix()
 		for _, id := range resendIds {
-			if o := c.outQueue.Lookup(id); o != nil && o.msg != nil {
+			if o := c.outQueue.LookupSent(id); o != nil {
 				if ok, err := c.sendRawDirectToGateway(ctx, gatewayId, o.msg); err != nil || !ok {
 					logx.WithContext(ctx).Errorf("onMsgsAllInfo - resend msg_id %d failed: %v", id, err)
 					continue
@@ -716,7 +716,7 @@ func (c *session) onMsgsAllInfo(ctx context.Context, gatewayId string, msgId *in
 }
 
 func (c *session) onMsgResendReq(ctx context.Context, gatewayId string, msgId *inboxMsg, request *mtproto.TLMsgResendReq) {
-	logx.WithContext(ctx).Errorf("onMsgResendReq - request data: {sess: %s, conn_id: %s, msg_id: %d, seq_no: %d, msg_ids: %d}",
+	logx.WithContext(ctx).Infof("onMsgResendReq - request data: {sess: %s, conn_id: %s, msg_id: %d, seq_no: %d, msg_ids: %d}",
 		c,
 		gatewayId,
 		msgId.msgId,
@@ -735,72 +735,38 @@ func (c *session) onMsgResendReq(ctx context.Context, gatewayId string, msgId *i
 	// as if the MsgResendReq query had been a MsgsStateReq query as well.
 	//
 
+	// The ids are those of messages of the server: the answer_msg_id of a
+	// msg_detailed_info. They were looked for among the messages of the
+	// client, never found, and the answer never came: tgnet takes the
+	// msgs_state_info for the end of it (ConnectionsManager.cpp, MsgsStateInfo),
+	// so that a part of a file was missing for ever.
 	var (
-		msgIds         = request.GetMsgIds()
-		info           = make([]byte, len(msgIds))
-		bMsgsStateInfo = false
+		msgIds = request.GetMsgIds()
+		found  = make([]*outboxMsg, 0, len(msgIds))
+		info   = make([]byte, len(msgIds))
 	)
-
-	for i := 0; i < len(msgIds); i++ {
-		if msgIds[i] < c.inQueue.GetMinMsgId() {
-			bMsgsStateInfo = true
-			break
-		}
-		if msgIds[i] > c.inQueue.GetMaxMsgId() {
-			bMsgsStateInfo = true
-			break
-		}
-
-		iMsgId := c.inQueue.Lookup(msgIds[i])
-		if iMsgId == nil {
-			bMsgsStateInfo = true
-			break
+	for i, id := range msgIds {
+		if o := c.outQueue.LookupSent(id); o != nil {
+			found = append(found, o)
+			info[i] = RECEIVED
+		} else {
+			info[i] = UNKNOWN
 		}
 	}
 
-	if bMsgsStateInfo {
-		for i := 0; i < len(msgIds); i++ {
-			if msgIds[i] < c.inQueue.GetMinMsgId() {
-				info[i] = UNKNOWN
-				continue
-			}
-			if msgIds[i] > c.inQueue.GetMaxMsgId() {
-				info[i] = NOT_RECEIVED_SURE
-				continue
-			}
-
-			// TODO(@benqi):
-			iMsgId := c.inQueue.Lookup(msgIds[i])
-			if iMsgId == nil {
-				info[i] = NOT_RECEIVED
-				continue
-			}
-
-			info[i] = iMsgId.state
-		}
-
+	if len(found) != len(msgIds) {
 		msgsStateInfo := mtproto.MakeTLMsgsStateInfo(&mtproto.MsgsStateInfo{
 			ReqMsgId: msgId.msgId,
 			Info:     string(info),
 		}).To_MsgsStateInfo()
-
 		c.sendRawToQueue(ctx, gatewayId, msgId.msgId, false, msgsStateInfo)
-		msgId.state = RECEIVED | NEED_NO_ACK
-	} else if gatewayId != "" {
-		// 请求的所有 msg_id 都在本端当前窗口内，尝试重发这些消息。
-		sentTime := time.Now().Unix()
-		for i := 0; i < len(msgIds); i++ {
-			o := c.outQueue.Lookup(msgIds[i])
-			if o == nil || o.msg == nil {
-				continue
-			}
-			if ok, err := c.sendRawDirectToGateway(ctx, gatewayId, o.msg); err != nil || !ok {
-				logx.WithContext(ctx).Errorf("onMsgResendReq - resend msg_id %d failed: %v", msgIds[i], err)
-				continue
-			}
-			o.sent = sentTime
-		}
 	}
+	// Sent by sendQueueToGateway at the end of this batch, as any message not
+	// sent yet.
+	for _, o := range found {
+		o.sent = 0
+	}
+	msgId.state = RECEIVED | NEED_NO_ACK
 }
 
 func (c *session) onMsgDetailInfo(ctx context.Context, gatewayId string, msgId *inboxMsg, request *mtproto.TLMsgDetailedInfo) {

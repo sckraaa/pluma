@@ -33,7 +33,7 @@ func (r *Registry) UpdateSearchKeys(ctx context.Context) (int, error) {
 	for _, t := range []struct{ table, names string }{
 		{"music_artists", "name, ''"},
 		{"music_albums", "performer, title"},
-		{"music_tracks", "performer, title"},
+		{"music_tracks", "COALESCE(NULLIF(credits, ''), performer), title"},
 	} {
 		for after := int64(0); ; {
 			last, stale, err := r.staleKeys(ctx, "SELECT id, search_key, "+t.names+" FROM "+t.table+" WHERE id > ? ORDER BY id LIMIT ?", after)

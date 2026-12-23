@@ -47,6 +47,9 @@ func (c *MusicCore) PlumaMusicGetPlaylist(in *mtproto.TLPlumaMusicGetPlaylist) (
 	if err != nil {
 		return fail(err)
 	}
+	if in.GetOffset() == 0 && len(tracks) > 0 {
+		c.svcCtx.Files.Soon(tracks[0].ID)
+	}
 	c.ensureCovers(trackCovers(tracks))
 	playlists, err := c.playlists(me, []*musiclibrary.PlaylistInfo{p})
 	if err != nil {

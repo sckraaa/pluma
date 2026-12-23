@@ -73,7 +73,7 @@ func bounded(s string) string {
 func Choose(s Song, videos []Video, refused ...string) *Video {
 	title, version := identity.SplitTitle(s.Title)
 	want := musicquery.SearchKey(title)
-	names := performers(s.Performer)
+	names := Performers(s.Performer)
 	if want == "" || len(names) == 0 {
 		return nil
 	}
@@ -87,7 +87,7 @@ func Choose(s Song, videos []Video, refused ...string) *Video {
 		}
 		var theirs []string
 		for _, a := range v.Artists {
-			theirs = append(theirs, performers(a)...)
+			theirs = append(theirs, Performers(a)...)
 		}
 		if !slices.ContainsFunc(theirs, func(n string) bool { return slices.Contains(names, n) }) {
 			continue
@@ -101,7 +101,7 @@ func Choose(s Song, videos []Video, refused ...string) *Video {
 		}
 		// "The Weeknd - Blinding Lights": the artist before the title.
 		if artist, rest, ok := strings.Cut(core, " - "); ok && musicquery.SearchKey(rest) == want {
-			if slices.ContainsFunc(performers(artist), func(n string) bool { return slices.Contains(names, n) }) {
+			if slices.ContainsFunc(Performers(artist), func(n string) bool { return slices.Contains(names, n) }) {
 				return v
 			}
 		}
@@ -113,9 +113,9 @@ func Choose(s Song, videos []Video, refused ...string) *Video {
 var between = strings.NewReplacer("&", "\n", ",", "\n", ";", "\n", " x ", "\n", " X ", "\n", " и ", "\n", " and ", "\n",
 	" feat. ", "\n", " feat ", "\n", " ft. ", "\n", " ft ", "\n")
 
-// performers returns the search keys of a credit: of the whole and of each
+// Performers returns the search keys of a credit: of the whole and of each
 // name in it ("Miyagi & Andy Panda" is also "Miyagi").
-func performers(credit string) []string {
+func Performers(credit string) []string {
 	var out []string
 	for _, name := range append([]string{credit}, strings.Split(between.Replace(credit), "\n")...) {
 		if k := musicquery.SearchKey(name); k != "" && !slices.Contains(out, k) {

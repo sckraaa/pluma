@@ -22,8 +22,8 @@ import (
 )
 
 func TestCacheKeys(t *testing.T) {
-	if CacheTTL != 10*time.Minute {
-		t.Errorf("CacheTTL = %v, want 10m (ADR 0077 §5)", CacheTTL)
+	if CacheTTL != 14*24*time.Hour {
+		t.Errorf("CacheTTL = %v, want two weeks (ADR 0077 §5)", CacheTTL)
 	}
 	same := [][2]string{
 		{"Кино, Группа крови!", "кино группа крови"},
@@ -42,7 +42,7 @@ func TestCacheKeys(t *testing.T) {
 			t.Errorf("%q and %q share a key", q, other)
 		}
 		keys[k] = q
-		if !strings.HasPrefix(k, "music:search:answer:1:") || strings.Contains(k, q) || len(k) != len("music:search:answer:1:")+32 {
+		if !strings.HasPrefix(k, "music:search:answer:2:") || strings.Contains(k, q) || len(k) != len("music:search:answer:2:")+32 {
 			t.Errorf("AnswerCacheKey(%q) = %q", q, k)
 		}
 	}
@@ -50,7 +50,7 @@ func TestCacheKeys(t *testing.T) {
 		t.Error("EngineCacheKey folds texts the engine may treat differently")
 	}
 	text := "земфира искала"
-	if k := EngineCacheKey(text); k != EngineCacheKey(strings.Clone(text)) || !strings.HasPrefix(k, "music:search:engine:1:") {
+	if k := EngineCacheKey(text); k != EngineCacheKey(strings.Clone(text)) || !strings.HasPrefix(k, "music:search:engine:2:") {
 		t.Errorf("EngineCacheKey(%q) = %q", text, k)
 	}
 	if AnswerCacheKey("кино") == EngineCacheKey("кино") {

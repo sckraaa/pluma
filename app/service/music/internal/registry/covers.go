@@ -20,8 +20,10 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
 	"github.com/teamgram/teamgram-server/pkg/webfetch"
 
@@ -43,14 +45,17 @@ const (
 	CoverSize = 1000
 	// coverRetry is when a failed cover is tried again, coverRecheck when
 	// an item the engine had no cover for is asked again.
-	coverRetry   = time.Hour
+	coverRetry   = 5 * time.Minute
 	coverRecheck = 7 * 24 * time.Hour
 	// coverTimeout bounds the fetch and the storing of one cover.
 	coverTimeout = 30 * time.Second
-	// maxCoverFetches bounds the covers one answer starts to fetch, the
-	// first ones of the answer, which a client shows first; the others
-	// are fetched for the answers after it.
-	maxCoverFetches = 16
+	// coverFetches is how many covers are fetched at once; those of an
+	// answer beyond them wait for their turn, the first ones first.
+	coverFetches = 6
+	// coverBusy is how long a cover waits when the engine had no slot, and
+	// coverTries how many times.
+	coverBusy  = 2 * time.Second
+	coverTries = 5
 )
 
 // due reports whether the cover is to be fetched now.
@@ -71,7 +76,7 @@ func (c *Cover) due(now time.Time) bool {
 // them at most wait. A cover that takes longer is stored all the same, in
 // the background, for the next answer: a request is never held up long by
 // a cover, and every cover is fetched once however many requests show it.
-// At most maxCoverFetches covers are started by one call.
+// All of them are fetched, coverFetches at once.
 func (r *Registry) EnsureCovers(ctx context.Context, covers []*Cover, wait time.Duration) {
 	now := r.now()
 	type pending struct {
@@ -89,14 +94,7 @@ func (r *Registry) EnsureCovers(ctx context.Context, covers []*Cover, wait time.
 			p.covers = append(p.covers, c)
 			continue
 		}
-		if len(order) == maxCoverFetches {
-			continue
-		}
-		ch := r.covers.DoChan(key, func() (any, error) {
-			fctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), coverTimeout)
-			defer cancel()
-			return r.fetchCover(fctx, c)
-		})
+		ch := r.covers.DoChan(key, func() (any, error) { return r.fetchTurn(context.WithoutCancel(ctx), c) })
 		byKey[key] = &pending{ch: ch, covers: []*Cover{c}}
 		order = append(order, key)
 	}
@@ -120,25 +118,65 @@ func (r *Registry) EnsureCovers(ctx context.Context, covers []*Cover, wait time.
 	}
 }
 
-// fetchCover fetches the cover of c from the engine, stores it as a photo
+// fetchTurn fetches a cover in its turn, again while the engine is busy.
+func (r *Registry) fetchTurn(ctx context.Context, c *Cover) (photo []byte, err error) {
+	for range coverTries {
+		r.fetching <- struct{}{}
+		fctx, cancel := context.WithTimeout(ctx, coverTimeout)
+		photo, err = r.fetchCover(fctx, c)
+		cancel()
+		<-r.fetching
+		if !errors.Is(err, engine.ErrNoSlot) {
+			return photo, err
+		}
+		time.Sleep(coverBusy)
+	}
+	return photo, err
+}
+
+// picture is the picture of c as its source gives it.
+func (r *Registry) picture(ctx context.Context, c *Cover) ([]byte, error) {
+	if c.kind == kindArtist {
+		return r.artistPicture(ctx, c.id)
+	}
+	if id, ok := strings.CutPrefix(c.engineID, UploadPrefix); ok {
+		if r.catalogs == nil {
+			return nil, engine.ErrNoCover
+		}
+		img, err := r.catalogs.Preview(ctx, id)
+		if errors.Is(err, clips.ErrGone) {
+			return nil, engine.ErrNoCover
+		}
+		if err != nil {
+			return nil, err
+		}
+		return square(img)
+	}
+	if c.engineID != "" {
+		img, err := r.engine.CoverArt(ctx, c.engineID, CoverSize)
+		if !errors.Is(err, engine.ErrNoCover) {
+			return img, err
+		}
+	}
+	return r.albumPicture(ctx, c.id)
+}
+
+// fetchCover fetches the cover of c from its source, stores it as a photo
 // and records the outcome; it returns the photo.
 func (r *Registry) fetchCover(ctx context.Context, c *Cover) ([]byte, error) {
-	table := "music_albums"
+	table, own := "music_albums", ""
 	if c.kind == kindArtist {
-		table = "music_artists"
+		table, own = "music_artists", ", cover_own = 1"
 	}
 	record := func(state int, photo []byte) error {
-		_, err := r.db.ExecContext(ctx, "UPDATE "+table+" SET cover_state = ?, cover_photo = ?, cover_checked_at = ?, cover_recognized = 1 WHERE id = ?", // table is a constant of this function
+		_, err := r.db.ExecContext(ctx, "UPDATE "+table+" SET cover_state = ?, cover_photo = ?, cover_checked_at = ?, cover_recognized = 1"+own+" WHERE id = ?", // table and own are constants of this function
 			state, photo, r.millis(), c.id)
 		if err != nil {
 			return fmt.Errorf("registry: cover of %s %d: %w", table, c.id, err)
 		}
 		return nil
 	}
-	if c.engineID == "" {
-		return nil, errors.Join(errNoCover, record(coverNone, nil))
-	}
-	img, err := r.engine.CoverArt(ctx, c.engineID, CoverSize)
+	img, err := r.picture(ctx, c)
 	if errors.Is(err, engine.ErrNoCover) {
 		return nil, errors.Join(errNoCover, record(coverNone, nil))
 	}

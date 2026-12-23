@@ -71,11 +71,18 @@ func (c *MusicCore) ensureCovers(covers []*registry.Cover) {
 
 // photo is the stored photo of a cover, nil without one.
 func (c *MusicCore) photo(cover *registry.Cover) *mtproto.Photo {
-	if cover == nil || len(cover.Photo) == 0 {
+	if cover == nil {
+		return nil
+	}
+	return c.stored(cover.Photo)
+}
+
+func (c *MusicCore) stored(b []byte) *mtproto.Photo {
+	if len(b) == 0 {
 		return nil
 	}
 	p := &mtproto.Photo{}
-	if err := proto.Unmarshal(cover.Photo, p); err != nil {
+	if err := proto.Unmarshal(b, p); err != nil {
 		c.Logger.Errorf("music: a stored cover does not decode: %v", err)
 		return nil
 	}

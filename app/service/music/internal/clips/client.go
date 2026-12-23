@@ -63,6 +63,8 @@ type Video struct {
 	Seconds int32    `json:"seconds"`
 	// Official is a video the artist or the label published.
 	Official bool `json:"official"`
+	// Explicit is marked so by the label.
+	Explicit bool `json:"explicit"`
 }
 
 // Client calls the service.
@@ -97,29 +99,47 @@ func (c *Client) Ping(ctx context.Context) error {
 
 // Videos returns the videos YouTube Music finds for query, in its order.
 func (c *Client) Videos(ctx context.Context, query string) ([]Video, error) {
-	resp, cancel, err := c.short(ctx, "/videos?"+url.Values{"q": {query}}.Encode())
-	if err != nil {
-		return nil, err
-	}
-	defer cancel()
-	defer resp.Body.Close()
 	var out struct {
 		Videos []Video `json:"videos"`
 	}
-	if err := json.NewDecoder(io.LimitReader(resp.Body, maxAnswer)).Decode(&out); err != nil {
-		return nil, fmt.Errorf("%w: the videos: %v", ErrUnavailable, err)
+	err := c.read(ctx, "/videos", query, &out)
+	return out.Videos, err
+}
+
+// read reads the JSON of a call into v.
+func (c *Client) read(ctx context.Context, path, query string, v any) error {
+	if query != "" {
+		path += "?" + url.Values{"q": {query}}.Encode()
 	}
-	return out.Videos, nil
+	resp, cancel, err := c.short(ctx, path)
+	if err != nil {
+		return err
+	}
+	defer cancel()
+	defer resp.Body.Close()
+	if err := json.NewDecoder(io.LimitReader(resp.Body, maxAnswer)).Decode(v); err != nil {
+		return fmt.Errorf("%w: an answer: %v", ErrUnavailable, err)
+	}
+	return nil
 }
 
 // Clip returns the video of id. It answers once the video is put together,
 // which takes seconds to minutes; ctx bounds it and the reading of the body.
 func (c *Client) Clip(ctx context.Context, id string) (*engine.Stream, error) {
-	resp, err := c.get(ctx, "/videos/"+url.PathEscape(id)+"/clip.mp4")
+	return c.stream(ctx, id, "clip.mp4", "video/mp4")
+}
+
+// Sound returns the sound of the video of id, as Clip returns the video.
+func (c *Client) Sound(ctx context.Context, id string) (*engine.Stream, error) {
+	return c.stream(ctx, id, "sound.m4a", "audio/mp4")
+}
+
+func (c *Client) stream(ctx context.Context, id, name, format string) (*engine.Stream, error) {
+	resp, err := c.get(ctx, "/videos/"+url.PathEscape(id)+"/"+name)
 	if err != nil {
 		return nil, err
 	}
-	if mt, _, _ := mime.ParseMediaType(resp.Header.Get("Content-Type")); mt != "video/mp4" {
+	if mt, _, _ := mime.ParseMediaType(resp.Header.Get("Content-Type")); mt != format {
 		resp.Body.Close()
 		return nil, fmt.Errorf("%w: a video of type %q", ErrUnavailable, mt)
 	}
@@ -128,7 +148,11 @@ func (c *Client) Clip(ctx context.Context, id string) (*engine.Stream, error) {
 
 // Preview returns the picture of the video of id, a JPEG.
 func (c *Client) Preview(ctx context.Context, id string) ([]byte, error) {
-	resp, cancel, err := c.short(ctx, "/videos/"+url.PathEscape(id)+"/preview.jpg")
+	return c.picture(ctx, "/videos/"+url.PathEscape(id)+"/preview.jpg")
+}
+
+func (c *Client) picture(ctx context.Context, path string) ([]byte, error) {
+	resp, cancel, err := c.short(ctx, path)
 	if err != nil {
 		return nil, err
 	}

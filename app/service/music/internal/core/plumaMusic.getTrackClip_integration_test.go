@@ -166,9 +166,10 @@ func TestGetTrackClip(t *testing.T) {
 	}
 
 	// Without the service of the videos no track says that it has one.
-	off := *sc
-	off.Clips = nil
-	c = New(ctx, &off)
+	on := sc.Clips
+	sc.Clips = nil
+	defer func() { sc.Clips = on }()
+	c = New(ctx, sc)
 	if _, err := get(tracks[0]); !mtproto.StatusErrEqual(err, mtproto.ErrMusicUnavailable) || hasClip(c, tracks[0]) {
 		t.Errorf("without the service: %v, has_clip %v", err, hasClip(c, tracks[0]))
 	}

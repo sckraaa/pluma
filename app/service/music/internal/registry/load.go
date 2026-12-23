@@ -20,6 +20,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/engine"
@@ -38,7 +39,7 @@ func (r *Registry) AlbumFull(ctx context.Context, id int64) (*Album, []*Track, e
 	if err != nil || a == nil {
 		return nil, nil, err
 	}
-	if r.stale(a.loadedAt, AlbumTTL) {
+	if a.listed() && r.stale(a.loadedAt, AlbumTTL) {
 		err := r.load(ctx, "album:"+strconv.FormatInt(id, 10), func(ctx context.Context) error {
 			return r.loadAlbum(ctx, a)
 		})
@@ -93,6 +94,10 @@ func (r *Registry) ArtistFull(ctx context.Context, id int64) (*Artist, []*Track,
 	}
 	return a, top, albums, nil
 }
+
+// listed reports whether the engine lists the album: an upload is its own
+// album (RegisterUpload).
+func (a *Album) listed() bool { return !strings.HasPrefix(a.engineID, UploadPrefix) }
 
 func (r *Registry) stale(loadedAt int64, ttl time.Duration) bool {
 	return loadedAt == 0 || r.now().Sub(time.UnixMilli(loadedAt)) > ttl

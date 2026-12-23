@@ -29,7 +29,20 @@
 //	GET /videos?q=TEXT           the videos YouTube Music finds, in its order
 //	GET /videos/ID/clip.mp4      the video whole: H.264 and AAC in one MP4,
 //	                             at most 720 lines, playable from its start
+//	GET /videos/ID/sound.m4a     the sound of the video: AAC in MP4
 //	GET /videos/ID/preview.jpg   the picture of the video
+//
+// and, of the open catalogs (catalog.go):
+//
+//	GET /songs?q=TEXT            the songs YouTube Music finds
+//	GET /songs/ID/words          the words of a song with their times
+//	GET /words?q=TEXT            the words people wrote down
+//	GET /uploads?q=TEXT          what YouTube finds, by a line of words too
+//	GET /artists?q=TEXT          artists by name
+//	GET /artists/ID/picture.jpg  the picture of an artist
+//	GET /tracks?q=TEXT           tracks by name
+//	GET /tracks/ID/artists       everybody a track is by
+//	GET /tracks/ID/picture.jpg   the picture of its album
 //
 // A failure is a JSON object with "error": gone (404: this video cannot be
 // had), limited (503, with Retry-After: YouTube refuses this address for

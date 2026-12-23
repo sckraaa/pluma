@@ -61,6 +61,24 @@ const (
 		"b[height<=720][vcodec^=avc1][acodec^=mp4a][ext=mp4]"
 )
 
+// form is what is taken of a video.
+type form struct {
+	args []string // of yt-dlp
+	ext  string
+	mime string
+}
+
+var (
+	// picture is the video whole.
+	picture = form{args: []string{"--format", format, "--merge-output-format", "mp4"}, ext: "mp4", mime: "video/mp4"}
+	// sound is its sound alone, AAC as YouTube has it, in an MP4 that
+	// starts with its index.
+	sound = form{
+		args: []string{"--format", "140/ba[acodec^=mp4a][ext=m4a]", "--fixup", "force", "--postprocessor-args", "ffmpeg:-movflags +faststart"},
+		ext:  "m4a", mime: "audio/mp4",
+	}
+)
+
 // Video is a video YouTube Music finds.
 type Video struct {
 	ID      string   `json:"id"`
@@ -69,6 +87,8 @@ type Video struct {
 	Seconds int      `json:"seconds"`
 	// Official is a video the artist or the label published.
 	Official bool `json:"official"`
+	// Explicit is marked so by the label.
+	Explicit bool `json:"explicit,omitempty"`
 }
 
 var idRe = regexp.MustCompile(`^[A-Za-z0-9_-]{11}$`)
@@ -101,32 +121,14 @@ func newYouTube(c config) *youtube {
 
 // search returns the videos YouTube Music finds for q, in its order.
 func (y *youtube) search(ctx context.Context, q string) ([]Video, error) {
-	body, err := json.Marshal(map[string]any{
-		"context": map[string]any{"client": map[string]any{
-			"clientName":    "WEB_REMIX",
-			"clientVersion": "1." + time.Now().UTC().Format("20060102") + ".01.00",
-			"hl":            "en",
-		}},
-		"query":  q,
-		"params": videosFilter,
-	})
+	return y.ask(ctx, q, videosFilter)
+}
+
+// ask searches YouTube Music with one of its filters.
+func (y *youtube) ask(ctx context.Context, q, filter string) ([]Video, error) {
+	b, err := post(ctx, y.http, y.music, "search", "WEB_REMIX", webVersion("1."), map[string]any{"query": q, "params": filter})
 	if err != nil {
 		return nil, err
-	}
-	req, err := http.NewRequest(http.MethodPost, y.music+"/youtubei/v1/search?prettyPrint=false", bytes.NewReader(body))
-	if err != nil {
-		return nil, err
-	}
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Origin", "https://music.youtube.com")
-	b, status, err := remote(ctx, y.http, req, maxAnswer)
-	switch {
-	case err != nil:
-		return nil, fmt.Errorf("the search: %w", err)
-	case status == http.StatusTooManyRequests:
-		return nil, errLimited
-	case status != http.StatusOK:
-		return nil, fmt.Errorf("the search answered HTTP %d", status)
 	}
 	return parseSearch(b)
 }
@@ -192,7 +194,7 @@ func parseSearch(b []byte) ([]Video, error) {
 		if !validID(watch.VideoID) || len(r.Columns) < 2 {
 			continue // no video: an artist, a playlist
 		}
-		v := Video{ID: watch.VideoID, Official: watch.Configs.Config.Type == official}
+		v := Video{ID: watch.VideoID, Official: watch.Configs.Config.Type == official, Explicit: bytes.Contains(raw, []byte("MUSIC_EXPLICIT_BADGE"))}
 		for _, run := range r.Columns[0].Renderer.Text.Runs {
 			v.Title += run.Text
 		}
@@ -306,12 +308,12 @@ func (y *youtube) preview(ctx context.Context, id string) ([]byte, error) {
 // addresses YouTube gives for the parts of a video are refused now and then
 // though they were made a second ago (HTTP 403, one cold start in six on the
 // stand of 2026-12-21): new ones are asked for once.
-func (y *youtube) download(ctx context.Context, id, dir string) (string, error) {
+func (y *youtube) download(ctx context.Context, id, dir string, f form) (string, error) {
 	ctx, cancel := context.WithTimeout(ctx, y.timeout)
 	defer cancel()
-	path, err := y.run(ctx, id, dir)
+	path, err := y.run(ctx, id, dir, f)
 	if errors.Is(err, errRefused) {
-		path, err = y.run(ctx, id, dir)
+		path, err = y.run(ctx, id, dir, f)
 	}
 	return path, err
 }
@@ -322,16 +324,16 @@ var errRefused = errors.New("the address of the video was refused")
 // run runs yt-dlp once. The file starts with its index (moov before mdat,
 // yt-dlp's ffmpeg runs with +faststart), so a client plays it while it still
 // comes.
-func (y *youtube) run(ctx context.Context, id, dir string) (string, error) {
-	cmd := exec.CommandContext(ctx, y.ytdlp, //nolint:gosec // G204: the program of the configuration; id is validated
-		"--ignore-config", "--no-update", "--no-playlist", "--no-progress", "--quiet", "--no-mtime",
+func (y *youtube) run(ctx context.Context, id, dir string, f form) (string, error) {
+	args := append([]string{"--ignore-config", "--no-update", "--no-playlist", "--no-progress", "--quiet", "--no-mtime",
 		"--cache-dir", y.cache,
 		"--socket-timeout", "20", "--retries", "3", "--fragment-retries", "3",
 		"--match-filters", fmt.Sprintf("!is_live & duration<=%d", maxSeconds),
 		"--max-filesize", strconv.FormatInt(y.maxBytes, 10),
-		"--format", format, "--merge-output-format", "mp4",
 		"--output", filepath.Join(dir, "clip.%(ext)s"),
-		"--", "https://www.youtube.com/watch?v="+id)
+	}, f.args...)
+	args = append(args, "--", "https://www.youtube.com/watch?v="+id)
+	cmd := exec.CommandContext(ctx, y.ytdlp, args...) //nolint:gosec // G204: the program of the configuration; id is validated
 	cmd.Dir = dir
 	// Its helpers (ffmpeg, the JavaScript engine) end with it.
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
@@ -345,7 +347,7 @@ func (y *youtube) run(ctx context.Context, id, dir string) (string, error) {
 		}
 		return "", refusal(stderr.String(), err)
 	}
-	path := filepath.Join(dir, "clip.mp4")
+	path := filepath.Join(dir, "clip."+f.ext)
 	fi, err := os.Stat(path)
 	switch {
 	case errors.Is(err, fs.ErrNotExist):

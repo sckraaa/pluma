@@ -45,6 +45,7 @@ var (
 type service struct {
 	cfg      config
 	youtube  *youtube
+	catalogs *catalogs
 	slots    chan struct{}
 	cooldown *cooldown
 	running  sync.WaitGroup
@@ -57,6 +58,7 @@ func newService(cfg config) (*service, error) {
 	return &service{
 		cfg:      cfg,
 		youtube:  newYouTube(cfg),
+		catalogs: newCatalogs(),
 		slots:    make(chan struct{}, cfg.parallel),
 		cooldown: newCooldown(time.Now),
 	}, nil
@@ -71,8 +73,10 @@ func (s *service) handler() http.Handler {
 		answer(w, http.StatusOK, map[string]any{"status": "ok"})
 	})
 	mux.HandleFunc("GET /videos", s.search)
-	mux.HandleFunc("GET /videos/{id}/clip.mp4", s.clip)
+	mux.HandleFunc("GET /videos/{id}/clip.mp4", s.take(picture))
+	mux.HandleFunc("GET /videos/{id}/sound.m4a", s.take(sound))
 	mux.HandleFunc("GET /videos/{id}/preview.jpg", s.preview)
+	s.catalogRoutes(mux)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		s.running.Add(1)
 		defer s.running.Done()
@@ -98,7 +102,12 @@ func (s *service) search(w http.ResponseWriter, r *http.Request) {
 	answer(w, http.StatusOK, map[string]any{"videos": list})
 }
 
-func (s *service) clip(w http.ResponseWriter, r *http.Request) {
+// take serves a video in the form f.
+func (s *service) take(f form) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) { s.send(w, r, f) }
+}
+
+func (s *service) send(w http.ResponseWriter, r *http.Request, form form) {
 	id := r.PathValue("id")
 	if !validID(id) {
 		answer(w, http.StatusBadRequest, map[string]any{"error": "bad_request"})
@@ -124,7 +133,7 @@ func (s *service) clip(w http.ResponseWriter, r *http.Request) {
 	}()
 	var path string
 	err = s.asking(func() (err error) {
-		path, err = s.youtube.download(r.Context(), id, dir)
+		path, err = s.youtube.download(r.Context(), id, dir, form)
 		return err
 	})
 	if err != nil {
@@ -143,7 +152,7 @@ func (s *service) clip(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	log.Printf("musicclips: video %s: %d bytes in %.1f s", id, fi.Size(), time.Since(start).Seconds()) //nolint:gosec // G706: id passed validID
-	w.Header().Set("Content-Type", "video/mp4")
+	w.Header().Set("Content-Type", form.mime)
 	w.Header().Set("Content-Length", strconv.FormatInt(fi.Size(), 10))
 	if _, err := io.Copy(w, f); err != nil && r.Context().Err() == nil {
 		log.Printf("musicclips: video %s: sending: %v", id, err) //nolint:gosec // G706: id passed validID

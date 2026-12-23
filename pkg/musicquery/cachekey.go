@@ -21,15 +21,16 @@ import (
 	"time"
 )
 
-// CacheTTL is how long an answer is kept in Redis (ADR 0077 §5).
-const CacheTTL = 10 * time.Minute
+// CacheTTL is how long an answer is kept in Redis (ADR 0077 §5). One that is
+// not fresh any more is given at once all the same and found anew beside it.
+const CacheTTL = 14 * 24 * time.Hour
 
 // The prefixes of the cache keys. The number is the version of what is kept
 // under them: it changes when the ranking or the form of a cached value does,
 // so that an answer ranked by older rules is not served after a deploy.
 const (
-	answerKeyPrefix = "music:search:answer:1:"
-	engineKeyPrefix = "music:search:engine:1:"
+	answerKeyPrefix = "music:search:answer:2:"
+	engineKeyPrefix = "music:search:engine:2:"
 )
 
 // AnswerCacheKey is the Redis key of the ranked answer to query. Queries that

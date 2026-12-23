@@ -41,6 +41,14 @@ type PlaylistInfo struct {
 	Duration int32
 	// CoverTrack is the first track whose album has a cover, 0 for none.
 	CoverTrack int64
+	// Cover is the protobuf of the mtproto.Photo of its own cover, set by
+	// the owner (OwnCover) or drawn of the tracks CoverKey names.
+	Cover    []byte
+	OwnCover bool
+	CoverKey string
+	// ContentKey changes with the tracks and their order, empty without
+	// any; CoverKey is that of the tracks the cover was drawn of.
+	ContentKey string
 }
 
 // Edit is a change of a playlist, applied in the order of the fields.
@@ -302,7 +310,8 @@ func (s *Store) Playlists(ctx context.Context, ids []int64) ([]*PlaylistInfo, er
 	}
 	// cover_state 1 is an album whose cover is stored
 	// (migrate-20261221-music.sql).
-	rows, err := s.db.QueryContext(ctx, "SELECT p.id, p.access_hash, p.owner_id, p.title, p.about, p.created_at,"+ //nolint:gosec // only placeholders are joined into the query
+	rows, err := s.db.QueryContext(ctx, "SELECT p.id, p.access_hash, p.owner_id, p.title, p.about, p.created_at, p.cover_photo, p.own_cover, p.cover_key,"+ //nolint:gosec // only placeholders are joined into the query
+		" IF(COUNT(l.track_id) = 0, '', LEFT(SHA2(CONCAT(COUNT(l.track_id), ':', GROUP_CONCAT(l.track_id ORDER BY l.position)), 256), 60)),"+
 		" COUNT(l.track_id), LEAST(COALESCE(SUM(t.duration), 0), 2147483647),"+
 		" COALESCE((SELECT cl.track_id FROM music_playlist_tracks cl JOIN music_tracks ct ON ct.id = cl.track_id"+
 		" JOIN music_albums ca ON ca.id = ct.album_id AND ca.cover_state = 1"+
@@ -316,7 +325,7 @@ func (s *Store) Playlists(ctx context.Context, ids []int64) ([]*PlaylistInfo, er
 	byID := make(map[int64]*PlaylistInfo, len(ids))
 	for rows.Next() {
 		p := &PlaylistInfo{}
-		if err := rows.Scan(&p.ID, &p.AccessHash, &p.OwnerID, &p.Title, &p.About, &p.CreatedAt, &p.TracksCount, &p.Duration, &p.CoverTrack); err != nil {
+		if err := rows.Scan(&p.ID, &p.AccessHash, &p.OwnerID, &p.Title, &p.About, &p.CreatedAt, &p.Cover, &p.OwnCover, &p.CoverKey, &p.ContentKey, &p.TracksCount, &p.Duration, &p.CoverTrack); err != nil {
 			return nil, fmt.Errorf("music library: playlists: %w", err)
 		}
 		byID[p.ID] = p

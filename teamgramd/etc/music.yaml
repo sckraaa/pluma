@@ -40,13 +40,13 @@ Engine:
   # (the YouTube helper runs 5 yt-dlp at once).
   Streams: 5
   StreamQueue: 64
-CoverWait: 2s
+CoverWait: 400ms
 # How long a search waits for the engine before it answers with what the
 # registry knows.
 SearchWait: 6s
 
-# The answers of searches, kept for 10 minutes under the hashes of the
-# queries.
+# The answers of searches, kept for two weeks and found anew by the hour,
+# under the hashes of the queries.
 KV:
   - Host: 127.0.0.1:6379
     Pass: "${REDIS_PASSWORD}"

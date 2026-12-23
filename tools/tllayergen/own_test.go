@@ -263,11 +263,11 @@ func TestOwnFitsEveryLayer(t *testing.T) {
 		} else {
 			constructors++
 		}
-		if own[i].cap != (capability{"music", 1}) {
+		if own[i].cap != (capability{"music", 1}) && own[i].cap != (capability{"music", 2}) {
 			t.Errorf("%s: capability %+v", own[i].name, own[i].cap)
 		}
 	}
-	if constructors != 49 || methods != 22 {
+	if constructors != 50 || methods != 26 {
 		t.Errorf("%d constructors and %d methods: a changed schema is a new version of the capability (see the head of pluma_own.tl)", constructors, methods)
 	}
 }
