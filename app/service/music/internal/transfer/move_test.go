@@ -115,8 +115,8 @@ func TestChooseSpelled(t *testing.T) {
 }
 
 func TestUpload(t *testing.T) {
-	got, ok := upload(Track{Title: "Coldplay - Sparks | Official Video", Artist: "Somber Sounds", Seconds: 227})
-	if want := (Track{Title: "Sparks", Artist: "Coldplay", Seconds: 227}); !ok || got != want {
+	got, ok := upload(Track{Title: "Coldplay - Sparks | Official Video", Artist: "Somber Sounds", Seconds: 227, Video: "abcdefghijk"})
+	if want := (Track{Title: "Sparks", Artist: "Coldplay", Seconds: 227, Video: "abcdefghijk"}); !ok || got != want {
 		t.Errorf("%+v %v", got, ok)
 	}
 	if got, ok := upload(Track{Title: "Sparks", Artist: "Coldplay"}); ok {
