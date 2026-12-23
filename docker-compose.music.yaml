@@ -200,6 +200,11 @@ services:
     read_only: true
     tmpfs:
       - /tmp:size=64m
+    environment:
+      # The helper of the engine: with an account (docs/ops/music.md,
+      # "Качество 256") it answers a person's search while YouTube refuses
+      # the address.
+      CLIPS_ACCOUNT_URL: ${MUSIC_CLIPS_ACCOUNT_URL-http://music-ytdlp:8080}
     volumes:
       # Where a video is put together before it is sent and removed, and the
       # cache of yt-dlp; written by the user 65532.

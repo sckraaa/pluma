@@ -66,7 +66,10 @@ var (
 	Hints = Limit{Name: "hints", Every: time.Second / 8, Burst: 40}
 	// Player is the limit of plumaMusic.savePlayer.
 	Player = Limit{Name: "player", Every: 3 * time.Second, Burst: 20}
-	Lyrics = Limit{Name: "lyrics", Every: time.Second, Burst: 60}
+	// Transfer is the limit of plumaMusic.startTransfer: a person gives a
+	// link after a link.
+	Transfer = Limit{Name: "transfer", Every: 10 * time.Second, Burst: 20}
+	Lyrics   = Limit{Name: "lyrics", Every: time.Second, Burst: 60}
 )
 
 // Taker counts a call.

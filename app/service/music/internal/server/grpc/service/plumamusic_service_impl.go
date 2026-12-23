@@ -373,3 +373,59 @@ func (s *Service) PlumaMusicSetPlaylistCover(ctx context.Context, request *mtpro
 
 	return r, nil
 }
+
+// PlumaMusicStartTransfer
+// plumaMusic.startTransfer flags:# link:flags.0?string file:flags.1?InputFile = Vector<PlumaMusicTransfer>;
+func (s *Service) PlumaMusicStartTransfer(ctx context.Context, request *mtproto.TLPlumaMusicStartTransfer) (*mtproto.Vector_PlumaMusicTransfer, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.startTransfer - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicStartTransfer(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicGetTransfers
+// plumaMusic.getTransfers = Vector<PlumaMusicTransfer>;
+func (s *Service) PlumaMusicGetTransfers(ctx context.Context, request *mtproto.TLPlumaMusicGetTransfers) (*mtproto.Vector_PlumaMusicTransfer, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getTransfers - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetTransfers(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicGetTransferMissing
+// plumaMusic.getTransferMissing id:long = Vector<string>;
+func (s *Service) PlumaMusicGetTransferMissing(ctx context.Context, request *mtproto.TLPlumaMusicGetTransferMissing) (*mtproto.Vector_String, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.getTransferMissing - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicGetTransferMissing(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}
+
+// PlumaMusicDeleteTransfer
+// plumaMusic.deleteTransfer id:long = Bool;
+func (s *Service) PlumaMusicDeleteTransfer(ctx context.Context, request *mtproto.TLPlumaMusicDeleteTransfer) (*mtproto.Bool, error) {
+	c := core.New(ctx, s.svcCtx)
+	c.Logger.Debugf("plumaMusic.deleteTransfer - metadata: {%s}", c.MD)
+
+	r, err := c.PlumaMusicDeleteTransfer(request)
+	if err != nil {
+		return nil, err
+	}
+
+	return r, nil
+}

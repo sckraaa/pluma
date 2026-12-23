@@ -100,6 +100,9 @@ func (s *Store) DeleteUser(ctx context.Context, userID int64) error {
 				return err
 			}
 		}
+		if _, err := tx.ExecContext(ctx, "DELETE t, n FROM music_transfers t LEFT JOIN music_transfer_tracks n ON n.transfer_id = t.id WHERE t.user_id = ?", userID); err != nil {
+			return err
+		}
 		for _, table := range []string{"music_library", "music_plays", "music_history_clears", "music_players"} {
 			if _, err := tx.ExecContext(ctx, "DELETE FROM "+table+" WHERE user_id = ?", userID); err != nil { //nolint:gosec // table is one of the constants above
 				return err

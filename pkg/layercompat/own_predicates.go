@@ -52,6 +52,7 @@ var ownCapability = map[string]capability{
 	mtproto.Predicate_plumaMusicQualityLow:               {capMusic, 1},
 	mtproto.Predicate_plumaMusicSection:                  {capMusic, 1},
 	mtproto.Predicate_plumaMusicTrack:                    {capMusic, 1},
+	mtproto.Predicate_plumaMusicTransfer:                 {capMusic, 3},
 	mtproto.Predicate_plumaUserListening:                 {capMusic, 1},
 	mtproto.Predicate_privacyKeyPlumaListening:           {capMusic, 1},
 	mtproto.Predicate_updatePlumaMusicLibrary:            {capMusic, 1},

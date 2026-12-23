@@ -211,6 +211,35 @@ func TestRefusedAddress(t *testing.T) {
 	}
 }
 
+// TestSignedIn: while YouTube refuses the address, a person's search is
+// answered through the account, and nothing else is.
+func TestSignedIn(t *testing.T) {
+	s := newStand(t, `exit 1`)
+	asked := 0
+	account := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		asked++
+		if r.URL.Path != "/candidates" || r.URL.Query().Get("q") == "" {
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		_, _ = io.WriteString(w, `{"candidates":[{"channel":"Doomer","duration":265.0,"title":"Кино - Группа крови (slowed)","video_id":"9PyUVaNxKB8"},{"channel":"x","duration":null,"title":"bad","video_id":"--exec"}]}`)
+	}))
+	defer account.Close()
+	s.catalogs.web = s.youtube.music
+	s.status["search"] = http.StatusForbidden
+	if status, _, _ := s.get(t, "/uploads?q=kino"); status != 503 {
+		t.Errorf("without an account: %d", status)
+	}
+	s.catalogs.account = account.URL
+	status, body, _ := s.get(t, "/uploads?q=kino")
+	if status != 200 || !strings.Contains(body, `"9PyUVaNxKB8"`) || strings.Contains(body, "exec") || !strings.Contains(body, `"seconds":265`) {
+		t.Errorf("%d %s", status, body)
+	}
+	if status, _, _ := s.get(t, "/videos?q=kino"); status != 503 || asked != 1 {
+		t.Errorf("the clips asked the account: %d, asked %d times", status, asked)
+	}
+}
+
 // TestCooldown: after a refusal YouTube is not asked again for a while,
 // longer after each one, and a success ends it.
 func TestCooldown(t *testing.T) {
@@ -230,6 +259,11 @@ func TestCooldown(t *testing.T) {
 		t.Errorf("the second cooldown: %s", h.Get("Retry-After"))
 	}
 	s.now = s.now.Add(121 * time.Second)
+	s.status["search"] = http.StatusForbidden
+	if status, _, h := s.get(t, "/videos?q=kino"); status != 503 || h.Get("Retry-After") != "240" {
+		t.Errorf("refused with 403: %d, Retry-After %s", status, h.Get("Retry-After"))
+	}
+	s.now = s.now.Add(241 * time.Second)
 	s.status["search"] = 0
 	status, body, _ := s.get(t, "/videos?q=kino")
 	if status != 200 || !strings.Contains(body, `"official":true`) || s.agent != userAgent {

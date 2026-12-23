@@ -55,6 +55,8 @@ type Track struct {
 	Artist   string `json:"artist"`
 	ArtistID int64  `json:"artist_id"`
 	Seconds  int32  `json:"seconds"`
+	Album    string `json:"album"`
+	Explicit bool   `json:"explicit"`
 }
 
 // Songs returns the songs YouTube Music finds for query, in its order.

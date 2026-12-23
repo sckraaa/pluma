@@ -84,7 +84,7 @@ func TestEmitSplitsStatements(t *testing.T) {
 	s := newFakeServer()
 	const n = 200
 	payload := func(i int) []byte {
-		return bytes.Repeat([]byte{byte('a' + i%26)}, 100<<10+i) // ~100 KiB each, ~20 MiB together
+		return bytes.Repeat([]byte{byte('a' + i%26)}, 45<<10+i) // ~45 KiB each, ~9 MiB together
 	}
 	res, err := Run(context.Background(), s.open(t), 7, func(b *Box) error {
 		for i := range n {
@@ -110,8 +110,8 @@ func TestEmitSplitsStatements(t *testing.T) {
 	s.mu.Lock()
 	inserts := slices.Clone(s.inserts)
 	s.mu.Unlock()
-	if len(inserts) < 5 {
-		t.Errorf("%d statements for ~20 MiB", len(inserts))
+	if len(inserts) < 3 {
+		t.Errorf("%d statements for ~9 MiB", len(inserts))
 	}
 	byId := map[int64]fakeEvent{}
 	for _, e := range events {

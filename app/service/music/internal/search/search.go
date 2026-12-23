@@ -32,6 +32,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strconv"
+	"sync/atomic"
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
@@ -153,6 +155,24 @@ func (s *Searcher) Find(ctx context.Context, query string) (*Answer, error) {
 	}
 }
 
+// Known returns the tracks of the registry by the names of query. Nobody
+// outside is asked.
+func (s *Searcher) Known(ctx context.Context, query string) ([]int64, error) {
+	found, err := s.catalog.Search(ctx, musicquery.KeyWords(query), 0, counts.Songs)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]int64, 0, len(found.Songs))
+	for _, r := range found.Songs {
+		id, err := strconv.ParseInt(r.ID, 10, 64)
+		if err != nil {
+			return nil, fmt.Errorf("search: a row of the registry: %w", err)
+		}
+		out = append(out, id)
+	}
+	return out, nil
+}
+
 // start makes the search once for all who ask for it, beside the request.
 func (s *Searcher) start(ctx context.Context, key, query string) <-chan singleflight.Result {
 	return s.asks.DoChan(key, func() (any, error) {
@@ -166,9 +186,10 @@ func (s *Searcher) start(ctx context.Context, key, query string) <-chan singlefl
 func (s *Searcher) ask(ctx context.Context, query string, engineErr error) (*Answer, error) {
 	src := newSource(s, 0, known)
 	src.engineErr = engineErr
+	var refused atomic.Bool
 	line, remixes := none[sung](), none[Row]()
 	if engineErr == nil {
-		line, remixes = s.lookOutside(ctx, query)
+		line, remixes = s.lookOutside(ctx, query, &refused)
 		// The second spelling is asked for beside the first: most queries
 		// that need one need just it.
 		if v := musicquery.Variants(query); len(v) > 1 {
@@ -203,6 +224,9 @@ func (s *Searcher) ask(ctx context.Context, query string, engineErr error) (*Ans
 			}
 		}
 		out.join(query, found)
+		if refused.Load() {
+			at = 0
+		}
 		out.At = at
 	}
 	switch {

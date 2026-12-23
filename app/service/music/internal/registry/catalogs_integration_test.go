@@ -151,7 +151,7 @@ func TestCredits(t *testing.T) {
 	}
 	c := &catalogs{
 		tracks:   []clips.Track{{ID: 7, Title: "Дуэт", Artist: "Macan", ArtistID: 70, Seconds: 201}},
-		by:       map[int64][]string{7: {"MACAN", "Полка"}},
+		by:       map[int64][]string{7: {"MACAN", "Полка", "ПОЛКА"}},
 		artists:  []clips.Artist{{ID: 1, Name: "Тёзка", Fans: 90}, {ID: 2, Name: "Тёзка", Fans: 80}, {ID: 3, Name: "Похожий", Fans: 1 << 20}},
 		pictures: map[int64][]byte{70: jpegOf(t, 48), 1: jpegOf(t, 48), 3: jpegOf(t, 48)},
 	}
@@ -226,5 +226,49 @@ func TestAlbumPicture(t *testing.T) {
 	}
 	if img, err := f.r.albumPicture(ctx, list[1].AlbumID); err == nil {
 		t.Errorf("a picture of another recording: %d bytes", len(img))
+	}
+}
+
+// TestListed: a track of a moved list costs the engine nothing until it is
+// played, and is the one the engine then finds; its album has the picture of
+// the open catalog.
+func TestListed(t *testing.T) {
+	f := setup(t, nil)
+	ctx := context.Background()
+	c := &catalogs{
+		tracks: []clips.Track{{ID: 7, Title: "Одна", Artist: "Тест", Seconds: 181, Album: "Альбом"}},
+		covers: map[int64][]byte{7: jpegOf(t, 48)},
+	}
+	f.r.UseCatalogs(c)
+	id, err := f.r.RegisterListed(ctx, c.tracks[0])
+	if err != nil || id == 0 {
+		t.Fatal(id, err)
+	}
+	if again, err := f.r.RegisterListed(ctx, c.tracks[0]); err != nil || again != id {
+		t.Errorf("again: %d %v, want %d", again, err, id)
+	}
+	list, err := f.r.Tracks(ctx, []int64{id})
+	if err != nil || len(list) != 1 || list[0].AlbumID == 0 || list[0].ArtistID == 0 || list[0].Duration != 181 {
+		t.Fatalf("%+v %v", list, err)
+	}
+	f.r.EnsureCovers(ctx, []*Cover{list[0].Cover}, coverTimeout)
+	if len(list[0].Cover.Photo) == 0 {
+		t.Error("no cover")
+	}
+	if n := f.engine.CallsOf("search3") + f.engine.CallsOf("getCoverArt"); n != 0 {
+		t.Errorf("the engine was asked %d times", n)
+	}
+	s := song("s1", "Тест", "Одна", 180, "Альбом", "a1")
+	f.engine.Lock()
+	f.engine.Search["Тест Одна"] = engine.SearchResult{Songs: []engine.Song{s}}
+	f.engine.Unlock()
+	if ids, err := f.r.TrackEngineIDs(ctx, id); err != nil || len(ids) != 1 || ids[0] != "s1" {
+		t.Errorf("ids %v %v", ids, err)
+	}
+	if n := f.engine.CallsOf("search3"); n != 1 {
+		t.Errorf("%d searches", n)
+	}
+	if _, err := f.r.TrackEngineIDs(ctx, id); err != nil || f.engine.CallsOf("search3") != 1 {
+		t.Errorf("searched again: %v", err)
 	}
 }

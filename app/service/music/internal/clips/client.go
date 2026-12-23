@@ -37,11 +37,13 @@ const (
 	// userAgent names us, as the client of the engine does.
 	userAgent = "Pluma-Music/1.0"
 
-	maxAnswer  = 1 << 20
+	maxAnswer  = 4 << 20
 	maxPicture = 4 << 20
 	// shortCall bounds the calls that answer at once; a video comes when it
 	// is put together, and its caller bounds it.
 	shortCall = 25 * time.Second
+	// listCall bounds the reading of a long list, page after page.
+	listCall = 80 * time.Second
 )
 
 var (
@@ -106,16 +108,44 @@ func (c *Client) Videos(ctx context.Context, query string) ([]Video, error) {
 	return out.Videos, err
 }
 
-// read reads the JSON of a call into v.
+// List is a list of another music service.
+type List struct {
+	Title string `json:"title"`
+	// Total is how many tracks the list has there.
+	Total  int `json:"total"`
+	Tracks []struct {
+		Title   string `json:"title"`
+		Artist  string `json:"artist"`
+		Seconds int32  `json:"seconds"`
+	} `json:"tracks"`
+}
+
+// List reads the list link leads to; ErrGone is a link to none, or to a
+// private one.
+func (c *Client) List(ctx context.Context, link string) (*List, error) {
+	var out List
+	if err := c.readIn(ctx, listCall, "/lists", link, &out); err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// read reads the JSON of a call that answers at once into v.
 func (c *Client) read(ctx context.Context, path, query string, v any) error {
+	return c.readIn(ctx, shortCall, path, query, v)
+}
+
+// readIn reads the JSON of a call into v, within the time given.
+func (c *Client) readIn(ctx context.Context, within time.Duration, path, query string, v any) error {
 	if query != "" {
 		path += "?" + url.Values{"q": {query}}.Encode()
 	}
-	resp, cancel, err := c.short(ctx, path)
+	ctx, cancel := context.WithTimeout(ctx, within)
+	defer cancel()
+	resp, err := c.get(ctx, path)
 	if err != nil {
 		return err
 	}
-	defer cancel()
 	defer resp.Body.Close()
 	if err := json.NewDecoder(io.LimitReader(resp.Body, maxAnswer)).Decode(v); err != nil {
 		return fmt.Errorf("%w: an answer: %v", ErrUnavailable, err)

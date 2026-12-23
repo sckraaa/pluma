@@ -42,7 +42,7 @@ const oldLayer = 228
 // layer (api_232.tl to api_237.tl).
 const unsupportedMediaID = 0x9f84f49e
 
-var music = Caps{Music: 2}
+var music = Caps{Music: 3}
 
 type ownConstructor struct {
 	id     uint32
@@ -165,6 +165,9 @@ func ownFixtures() map[string]mtproto.TLObject {
 		mtproto.Predicate_plumaMusicSection:    section(),
 		mtproto.Predicate_plumaMusicLyricsLine: line(),
 		mtproto.Predicate_plumaUserListening:   listening(),
+		mtproto.Predicate_plumaMusicTransfer: mtproto.MakeTLPlumaMusicTransfer(&mtproto.PlumaMusicTransfer{
+			Done: true, Id: 51, Title: "Mine", Listed: 5, Total: 4, Moved: 3, Missing: 1, Playlist: playlist(),
+		}).To_PlumaMusicTransfer(),
 
 		mtproto.Predicate_plumaMusic_home: mtproto.MakeTLPlumaMusicHome(&mtproto.PlumaMusic_Home{
 			Hash: 1, Sections: []*mtproto.PlumaMusicSection{section()},

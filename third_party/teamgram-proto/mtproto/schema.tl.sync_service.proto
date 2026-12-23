@@ -7550,6 +7550,10 @@ service RPCPlumaMusic {
   rpc plumaMusic_getPlayer(TL_plumaMusic_getPlayer) returns (plumaMusic_Player) {}
   rpc plumaMusic_savePlayer(TL_plumaMusic_savePlayer) returns (Bool) {}
   rpc plumaMusic_setPlaylistCover(TL_plumaMusic_setPlaylistCover) returns (PlumaMusicPlaylist) {}
+  rpc plumaMusic_startTransfer(TL_plumaMusic_startTransfer) returns (Vector_PlumaMusicTransfer) {}
+  rpc plumaMusic_getTransfers(TL_plumaMusic_getTransfers) returns (Vector_PlumaMusicTransfer) {}
+  rpc plumaMusic_getTransferMissing(TL_plumaMusic_getTransferMissing) returns (Vector_String) {}
+  rpc plumaMusic_deleteTransfer(TL_plumaMusic_deleteTransfer) returns (Bool) {}
 }
 
 service RPCPolls {
@@ -8881,4 +8885,28 @@ message TL_plumaMusic_setPlaylistCover {
   TLConstructor constructor = 1;
   InputPlumaMusicPlaylist playlist = 3;
   InputFile file = 4;
+}
+
+message TL_plumaMusic_startTransfer {
+  TLConstructor constructor = 1;
+  google.protobuf.StringValue link = 3;
+  InputFile file = 4;
+}
+
+message Vector_PlumaMusicTransfer {
+  repeated PlumaMusicTransfer datas = 1;
+}
+
+message TL_plumaMusic_getTransfers {
+  TLConstructor constructor = 1;
+}
+
+message TL_plumaMusic_getTransferMissing {
+  TLConstructor constructor = 1;
+  int64 id = 3;
+}
+
+message TL_plumaMusic_deleteTransfer {
+  TLConstructor constructor = 1;
+  int64 id = 3;
 }

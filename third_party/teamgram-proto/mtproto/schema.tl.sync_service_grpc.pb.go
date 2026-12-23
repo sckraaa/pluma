@@ -27486,32 +27486,36 @@ var RPCPayments_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	RPCPlumaMusic_PlumaMusicGetHome_FullMethodName          = "/mtproto.RPCPlumaMusic/plumaMusic_getHome"
-	RPCPlumaMusic_PlumaMusicSearch_FullMethodName           = "/mtproto.RPCPlumaMusic/plumaMusic_search"
-	RPCPlumaMusic_PlumaMusicGetSuggestions_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_getSuggestions"
-	RPCPlumaMusic_PlumaMusicGetTracks_FullMethodName        = "/mtproto.RPCPlumaMusic/plumaMusic_getTracks"
-	RPCPlumaMusic_PlumaMusicGetAlbum_FullMethodName         = "/mtproto.RPCPlumaMusic/plumaMusic_getAlbum"
-	RPCPlumaMusic_PlumaMusicGetArtist_FullMethodName        = "/mtproto.RPCPlumaMusic/plumaMusic_getArtist"
-	RPCPlumaMusic_PlumaMusicGetChart_FullMethodName         = "/mtproto.RPCPlumaMusic/plumaMusic_getChart"
-	RPCPlumaMusic_PlumaMusicGetRadio_FullMethodName         = "/mtproto.RPCPlumaMusic/plumaMusic_getRadio"
-	RPCPlumaMusic_PlumaMusicGetLyrics_FullMethodName        = "/mtproto.RPCPlumaMusic/plumaMusic_getLyrics"
-	RPCPlumaMusic_PlumaMusicGetLibrary_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getLibrary"
-	RPCPlumaMusic_PlumaMusicGetLibraryIds_FullMethodName    = "/mtproto.RPCPlumaMusic/plumaMusic_getLibraryIds"
-	RPCPlumaMusic_PlumaMusicSaveToLibrary_FullMethodName    = "/mtproto.RPCPlumaMusic/plumaMusic_saveToLibrary"
-	RPCPlumaMusic_PlumaMusicCreatePlaylist_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_createPlaylist"
-	RPCPlumaMusic_PlumaMusicEditPlaylist_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_editPlaylist"
-	RPCPlumaMusic_PlumaMusicDeletePlaylist_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_deletePlaylist"
-	RPCPlumaMusic_PlumaMusicGetPlaylist_FullMethodName      = "/mtproto.RPCPlumaMusic/plumaMusic_getPlaylist"
-	RPCPlumaMusic_PlumaMusicGetHistory_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getHistory"
-	RPCPlumaMusic_PlumaMusicClearHistory_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_clearHistory"
-	RPCPlumaMusic_PlumaMusicGetTrackFile_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_getTrackFile"
-	RPCPlumaMusic_PlumaMusicGetTrackClip_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_getTrackClip"
-	RPCPlumaMusic_PlumaMusicReportPlayback_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_reportPlayback"
-	RPCPlumaMusic_PlumaMusicGetListening_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_getListening"
-	RPCPlumaMusic_PlumaMusicGetHints_FullMethodName         = "/mtproto.RPCPlumaMusic/plumaMusic_getHints"
-	RPCPlumaMusic_PlumaMusicGetPlayer_FullMethodName        = "/mtproto.RPCPlumaMusic/plumaMusic_getPlayer"
-	RPCPlumaMusic_PlumaMusicSavePlayer_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_savePlayer"
-	RPCPlumaMusic_PlumaMusicSetPlaylistCover_FullMethodName = "/mtproto.RPCPlumaMusic/plumaMusic_setPlaylistCover"
+	RPCPlumaMusic_PlumaMusicGetHome_FullMethodName            = "/mtproto.RPCPlumaMusic/plumaMusic_getHome"
+	RPCPlumaMusic_PlumaMusicSearch_FullMethodName             = "/mtproto.RPCPlumaMusic/plumaMusic_search"
+	RPCPlumaMusic_PlumaMusicGetSuggestions_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_getSuggestions"
+	RPCPlumaMusic_PlumaMusicGetTracks_FullMethodName          = "/mtproto.RPCPlumaMusic/plumaMusic_getTracks"
+	RPCPlumaMusic_PlumaMusicGetAlbum_FullMethodName           = "/mtproto.RPCPlumaMusic/plumaMusic_getAlbum"
+	RPCPlumaMusic_PlumaMusicGetArtist_FullMethodName          = "/mtproto.RPCPlumaMusic/plumaMusic_getArtist"
+	RPCPlumaMusic_PlumaMusicGetChart_FullMethodName           = "/mtproto.RPCPlumaMusic/plumaMusic_getChart"
+	RPCPlumaMusic_PlumaMusicGetRadio_FullMethodName           = "/mtproto.RPCPlumaMusic/plumaMusic_getRadio"
+	RPCPlumaMusic_PlumaMusicGetLyrics_FullMethodName          = "/mtproto.RPCPlumaMusic/plumaMusic_getLyrics"
+	RPCPlumaMusic_PlumaMusicGetLibrary_FullMethodName         = "/mtproto.RPCPlumaMusic/plumaMusic_getLibrary"
+	RPCPlumaMusic_PlumaMusicGetLibraryIds_FullMethodName      = "/mtproto.RPCPlumaMusic/plumaMusic_getLibraryIds"
+	RPCPlumaMusic_PlumaMusicSaveToLibrary_FullMethodName      = "/mtproto.RPCPlumaMusic/plumaMusic_saveToLibrary"
+	RPCPlumaMusic_PlumaMusicCreatePlaylist_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_createPlaylist"
+	RPCPlumaMusic_PlumaMusicEditPlaylist_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_editPlaylist"
+	RPCPlumaMusic_PlumaMusicDeletePlaylist_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_deletePlaylist"
+	RPCPlumaMusic_PlumaMusicGetPlaylist_FullMethodName        = "/mtproto.RPCPlumaMusic/plumaMusic_getPlaylist"
+	RPCPlumaMusic_PlumaMusicGetHistory_FullMethodName         = "/mtproto.RPCPlumaMusic/plumaMusic_getHistory"
+	RPCPlumaMusic_PlumaMusicClearHistory_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_clearHistory"
+	RPCPlumaMusic_PlumaMusicGetTrackFile_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getTrackFile"
+	RPCPlumaMusic_PlumaMusicGetTrackClip_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getTrackClip"
+	RPCPlumaMusic_PlumaMusicReportPlayback_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_reportPlayback"
+	RPCPlumaMusic_PlumaMusicGetListening_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getListening"
+	RPCPlumaMusic_PlumaMusicGetHints_FullMethodName           = "/mtproto.RPCPlumaMusic/plumaMusic_getHints"
+	RPCPlumaMusic_PlumaMusicGetPlayer_FullMethodName          = "/mtproto.RPCPlumaMusic/plumaMusic_getPlayer"
+	RPCPlumaMusic_PlumaMusicSavePlayer_FullMethodName         = "/mtproto.RPCPlumaMusic/plumaMusic_savePlayer"
+	RPCPlumaMusic_PlumaMusicSetPlaylistCover_FullMethodName   = "/mtproto.RPCPlumaMusic/plumaMusic_setPlaylistCover"
+	RPCPlumaMusic_PlumaMusicStartTransfer_FullMethodName      = "/mtproto.RPCPlumaMusic/plumaMusic_startTransfer"
+	RPCPlumaMusic_PlumaMusicGetTransfers_FullMethodName       = "/mtproto.RPCPlumaMusic/plumaMusic_getTransfers"
+	RPCPlumaMusic_PlumaMusicGetTransferMissing_FullMethodName = "/mtproto.RPCPlumaMusic/plumaMusic_getTransferMissing"
+	RPCPlumaMusic_PlumaMusicDeleteTransfer_FullMethodName     = "/mtproto.RPCPlumaMusic/plumaMusic_deleteTransfer"
 )
 
 // RPCPlumaMusicClient is the client API for RPCPlumaMusic service.
@@ -27547,6 +27551,10 @@ type RPCPlumaMusicClient interface {
 	PlumaMusicGetPlayer(ctx context.Context, in *TLPlumaMusicGetPlayer, opts ...grpc.CallOption) (*PlumaMusic_Player, error)
 	PlumaMusicSavePlayer(ctx context.Context, in *TLPlumaMusicSavePlayer, opts ...grpc.CallOption) (*Bool, error)
 	PlumaMusicSetPlaylistCover(ctx context.Context, in *TLPlumaMusicSetPlaylistCover, opts ...grpc.CallOption) (*PlumaMusicPlaylist, error)
+	PlumaMusicStartTransfer(ctx context.Context, in *TLPlumaMusicStartTransfer, opts ...grpc.CallOption) (*Vector_PlumaMusicTransfer, error)
+	PlumaMusicGetTransfers(ctx context.Context, in *TLPlumaMusicGetTransfers, opts ...grpc.CallOption) (*Vector_PlumaMusicTransfer, error)
+	PlumaMusicGetTransferMissing(ctx context.Context, in *TLPlumaMusicGetTransferMissing, opts ...grpc.CallOption) (*Vector_String, error)
+	PlumaMusicDeleteTransfer(ctx context.Context, in *TLPlumaMusicDeleteTransfer, opts ...grpc.CallOption) (*Bool, error)
 }
 
 type rPCPlumaMusicClient struct {
@@ -27817,6 +27825,46 @@ func (c *rPCPlumaMusicClient) PlumaMusicSetPlaylistCover(ctx context.Context, in
 	return out, nil
 }
 
+func (c *rPCPlumaMusicClient) PlumaMusicStartTransfer(ctx context.Context, in *TLPlumaMusicStartTransfer, opts ...grpc.CallOption) (*Vector_PlumaMusicTransfer, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_PlumaMusicTransfer)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicStartTransfer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetTransfers(ctx context.Context, in *TLPlumaMusicGetTransfers, opts ...grpc.CallOption) (*Vector_PlumaMusicTransfer, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_PlumaMusicTransfer)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetTransfers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicGetTransferMissing(ctx context.Context, in *TLPlumaMusicGetTransferMissing, opts ...grpc.CallOption) (*Vector_String, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Vector_String)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicGetTransferMissing_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rPCPlumaMusicClient) PlumaMusicDeleteTransfer(ctx context.Context, in *TLPlumaMusicDeleteTransfer, opts ...grpc.CallOption) (*Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Bool)
+	err := c.cc.Invoke(ctx, RPCPlumaMusic_PlumaMusicDeleteTransfer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RPCPlumaMusicServer is the server API for RPCPlumaMusic service.
 // All implementations should embed UnimplementedRPCPlumaMusicServer
 // for forward compatibility.
@@ -27850,6 +27898,10 @@ type RPCPlumaMusicServer interface {
 	PlumaMusicGetPlayer(context.Context, *TLPlumaMusicGetPlayer) (*PlumaMusic_Player, error)
 	PlumaMusicSavePlayer(context.Context, *TLPlumaMusicSavePlayer) (*Bool, error)
 	PlumaMusicSetPlaylistCover(context.Context, *TLPlumaMusicSetPlaylistCover) (*PlumaMusicPlaylist, error)
+	PlumaMusicStartTransfer(context.Context, *TLPlumaMusicStartTransfer) (*Vector_PlumaMusicTransfer, error)
+	PlumaMusicGetTransfers(context.Context, *TLPlumaMusicGetTransfers) (*Vector_PlumaMusicTransfer, error)
+	PlumaMusicGetTransferMissing(context.Context, *TLPlumaMusicGetTransferMissing) (*Vector_String, error)
+	PlumaMusicDeleteTransfer(context.Context, *TLPlumaMusicDeleteTransfer) (*Bool, error)
 }
 
 // UnimplementedRPCPlumaMusicServer should be embedded to have
@@ -27936,6 +27988,18 @@ func (UnimplementedRPCPlumaMusicServer) PlumaMusicSavePlayer(context.Context, *T
 }
 func (UnimplementedRPCPlumaMusicServer) PlumaMusicSetPlaylistCover(context.Context, *TLPlumaMusicSetPlaylistCover) (*PlumaMusicPlaylist, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicSetPlaylistCover not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicStartTransfer(context.Context, *TLPlumaMusicStartTransfer) (*Vector_PlumaMusicTransfer, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicStartTransfer not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetTransfers(context.Context, *TLPlumaMusicGetTransfers) (*Vector_PlumaMusicTransfer, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetTransfers not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicGetTransferMissing(context.Context, *TLPlumaMusicGetTransferMissing) (*Vector_String, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicGetTransferMissing not implemented")
+}
+func (UnimplementedRPCPlumaMusicServer) PlumaMusicDeleteTransfer(context.Context, *TLPlumaMusicDeleteTransfer) (*Bool, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PlumaMusicDeleteTransfer not implemented")
 }
 func (UnimplementedRPCPlumaMusicServer) testEmbeddedByValue() {}
 
@@ -28425,6 +28489,78 @@ func _RPCPlumaMusic_PlumaMusicSetPlaylistCover_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RPCPlumaMusic_PlumaMusicStartTransfer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicStartTransfer)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicStartTransfer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicStartTransfer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicStartTransfer(ctx, req.(*TLPlumaMusicStartTransfer))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetTransfers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetTransfers)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTransfers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetTransfers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTransfers(ctx, req.(*TLPlumaMusicGetTransfers))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicGetTransferMissing_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicGetTransferMissing)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTransferMissing(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicGetTransferMissing_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicGetTransferMissing(ctx, req.(*TLPlumaMusicGetTransferMissing))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RPCPlumaMusic_PlumaMusicDeleteTransfer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TLPlumaMusicDeleteTransfer)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RPCPlumaMusicServer).PlumaMusicDeleteTransfer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RPCPlumaMusic_PlumaMusicDeleteTransfer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RPCPlumaMusicServer).PlumaMusicDeleteTransfer(ctx, req.(*TLPlumaMusicDeleteTransfer))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RPCPlumaMusic_ServiceDesc is the grpc.ServiceDesc for RPCPlumaMusic service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -28535,6 +28671,22 @@ var RPCPlumaMusic_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "plumaMusic_setPlaylistCover",
 			Handler:    _RPCPlumaMusic_PlumaMusicSetPlaylistCover_Handler,
+		},
+		{
+			MethodName: "plumaMusic_startTransfer",
+			Handler:    _RPCPlumaMusic_PlumaMusicStartTransfer_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getTransfers",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetTransfers_Handler,
+		},
+		{
+			MethodName: "plumaMusic_getTransferMissing",
+			Handler:    _RPCPlumaMusic_PlumaMusicGetTransferMissing_Handler,
+		},
+		{
+			MethodName: "plumaMusic_deleteTransfer",
+			Handler:    _RPCPlumaMusic_PlumaMusicDeleteTransfer_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

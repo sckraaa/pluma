@@ -46,6 +46,7 @@ type service struct {
 	cfg      config
 	youtube  *youtube
 	catalogs *catalogs
+	lists    *lists
 	slots    chan struct{}
 	cooldown *cooldown
 	running  sync.WaitGroup
@@ -55,13 +56,15 @@ func newService(cfg config) (*service, error) {
 	if err := clearWork(cfg.work); err != nil {
 		return nil, err
 	}
-	return &service{
+	s := &service{
 		cfg:      cfg,
 		youtube:  newYouTube(cfg),
-		catalogs: newCatalogs(),
+		catalogs: newCatalogs(cfg.account),
 		slots:    make(chan struct{}, cfg.parallel),
 		cooldown: newCooldown(time.Now),
-	}, nil
+	}
+	s.lists = newLists(s.youtube, s.asking)
+	return s, nil
 }
 
 // wait returns once no request runs.
