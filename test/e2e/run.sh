@@ -511,7 +511,32 @@ gen_releases() {
 	(umask 077 && secret 32 >"$RELEASES_SECRETS/upload-token") || return
 }
 
+# drop_orphans removes the stack of a run that was cut off (a cancelled job)
+# and whose secrets are gone with its work directory: new secrets open none of
+# its data, e.g. the backup repository.
+drop_orphans() {
+	local filter=label=com.docker.compose.project=$E2E_PROJECT ids
+	[[ ! -f $ENV_FILE ]] || return 0
+	ids=$(docker ps --all --quiet --filter "$filter") || return
+	# shellcheck disable=SC2086 # one id per word
+	if [[ -n $ids ]]; then
+		log "removing the stack of an earlier run"
+		docker rm --force --volumes $ids >/dev/null || return
+	fi
+	ids=$(docker volume ls --quiet --filter "$filter") || return
+	# shellcheck disable=SC2086
+	if [[ -n $ids ]]; then
+		docker volume rm $ids >/dev/null || return
+	fi
+	ids=$(docker network ls --quiet --filter "$filter") || return
+	# shellcheck disable=SC2086
+	if [[ -n $ids ]]; then
+		docker network rm $ids >/dev/null || return
+	fi
+}
+
 cmd_up() {
+	drop_orphans || return
 	gen_secrets || return
 	gen_push || return
 	gen_bff || return
