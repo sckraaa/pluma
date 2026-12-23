@@ -33,7 +33,10 @@ func OfService(l *clips.List) List {
 		most = MaxFavorites
 	}
 	for _, t := range l.Tracks[:min(len(l.Tracks), most)] {
-		out.Add(t.Title, t.Artist, int(t.Seconds))
+		n := len(out.Tracks)
+		if out.Add(t.Title, t.Artist, int(t.Seconds)); len(out.Tracks) > n {
+			out.Tracks[n].Video = t.Video
+		}
 	}
 	return out
 }
@@ -44,7 +47,7 @@ func Waiting(lists []List) []musiclibrary.NewTransfer {
 	for i, l := range lists {
 		n := musiclibrary.NewTransfer{Title: title(l.Title), Favorites: l.Favorites, Listed: l.Listed, Source: l.Source, Names: make([]musiclibrary.TransferName, len(l.Tracks))}
 		for j, t := range l.Tracks {
-			n.Names[j] = musiclibrary.TransferName{Title: t.Title, Artist: t.Artist, Seconds: t.Seconds}
+			n.Names[j] = musiclibrary.TransferName{Title: t.Title, Artist: t.Artist, Seconds: t.Seconds, Video: t.Video}
 		}
 		out[i] = n
 	}

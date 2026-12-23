@@ -16,8 +16,12 @@
 package transfer
 
 import (
+	"context"
+	"errors"
+	"reflect"
 	"testing"
 
+	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 )
 
@@ -64,5 +68,54 @@ func TestUpload(t *testing.T) {
 	}
 	if got, ok := upload(Track{Title: "Sparks", Artist: "Coldplay"}); ok {
 		t.Errorf("%+v", got)
+	}
+}
+
+// nowhere is a catalog and a registry that know nothing but uploads.
+type nowhere struct{ uploads []clips.Video }
+
+func (n *nowhere) Known(context.Context, string) ([]int64, error)             { return nil, nil }
+func (n *nowhere) Tracks(context.Context, []int64) ([]*registry.Track, error) { return nil, nil }
+
+func (n *nowhere) RegisterListed(context.Context, clips.Track) (int64, error) {
+	return 0, errors.New("nothing was found")
+}
+
+func (n *nowhere) RegisterUpload(_ context.Context, v clips.Video) (int64, error) {
+	n.uploads = append(n.uploads, v)
+	return 7, nil
+}
+
+type noCatalog struct{ err error }
+
+func (c noCatalog) Tracks(context.Context, string) ([]clips.Track, error) { return nil, c.err }
+
+// What the catalog does not have is taken by its video, unless the catalog
+// did not answer: then it may have it.
+func TestFindByVideo(t *testing.T) {
+	away := errors.New("away")
+	song := Track{Title: "XXX - Save Me (LXRY Remix)", Artist: "Saint Beatz", Seconds: 137, Video: "abcdefghijk"}
+	bare := song
+	bare.Video = ""
+	for name, tt := range map[string]struct {
+		ask  Track
+		err  error
+		want int64
+	}{
+		"by its video":     {ask: song, want: 7},
+		"without a video":  {ask: bare},
+		"the catalog away": {ask: song, err: away},
+	} {
+		reg := &nowhere{}
+		id, err := New(nil, reg, noCatalog{tt.err}, reg, 0).find(context.Background(), tt.ask)
+		if id != tt.want || !errors.Is(err, tt.err) {
+			t.Errorf("%s: %d, %v", name, id, err)
+		}
+		if tt.want == 0 && len(reg.uploads) > 0 {
+			t.Errorf("%s: registered %+v", name, reg.uploads)
+		}
+		if want := []clips.Video{{ID: "abcdefghijk", Title: song.Title, Artists: []string{"Saint Beatz"}, Seconds: 137}}; tt.want != 0 && !reflect.DeepEqual(reg.uploads, want) {
+			t.Errorf("%s: %+v", name, reg.uploads)
+		}
 	}
 }

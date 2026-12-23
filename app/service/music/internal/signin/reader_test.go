@@ -101,7 +101,8 @@ func list(title, source string, favorites bool, tracks ...string) clips.List {
 			Title   string `json:"title"`
 			Artist  string `json:"artist"`
 			Seconds int32  `json:"seconds"`
-		}{Title: name, Artist: "Band"})
+			Video   string `json:"video"`
+		}{Title: name, Artist: "Band", Video: "v" + name})
 	}
 	return l
 }
@@ -137,7 +138,7 @@ func TestReader(t *testing.T) {
 			if len(to.lists) != c.lists || (*woken == 1) != c.done {
 				t.Fatalf("%d lists, woken %d times", len(to.lists), *woken)
 			}
-			if c.lists > 0 && (!to.lists[0].Favorites || to.lists[0].Source != "youtube:LM" || len(to.lists[0].Names) != 2 || to.lists[1].Title != "Road") {
+			if c.lists > 0 && (!to.lists[0].Favorites || to.lists[0].Source != "youtube:LM" || len(to.lists[0].Names) != 2 || to.lists[0].Names[1].Video != "vTwo" || to.lists[1].Title != "Road") {
 				t.Errorf("the lists: %+v", to.lists)
 			}
 		})

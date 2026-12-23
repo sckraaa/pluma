@@ -63,6 +63,9 @@ type TransferName struct {
 	Position      int32
 	Title, Artist string
 	Seconds       int32
+	// Video is the id of its video in YouTube, empty for the lists of other
+	// services.
+	Video string
 }
 
 // NewTransfer is a list to be moved.
@@ -144,13 +147,13 @@ func (s *Store) AddTransfers(ctx context.Context, userID int64, lists []NewTrans
 			}
 			position := 0
 			for chunk := range slices.Chunk(names, batch) {
-				args := make([]any, 0, 5*len(chunk))
+				args := make([]any, 0, 6*len(chunk))
 				for _, n := range chunk {
-					args = append(args, id, position, n.Title, n.Artist, n.Seconds)
+					args = append(args, id, position, n.Title, n.Artist, n.Seconds, n.Video)
 					position++
 				}
-				if _, err := tx.ExecContext(ctx, "INSERT INTO music_transfer_tracks (transfer_id, position, title, artist, seconds) VALUES "+ //nolint:gosec // only placeholders are joined into the query
-					strings.TrimSuffix(strings.Repeat("(?,?,?,?,?),", len(chunk)), ","), args...); err != nil {
+				if _, err := tx.ExecContext(ctx, "INSERT INTO music_transfer_tracks (transfer_id, position, title, artist, seconds, video) VALUES "+ //nolint:gosec // only placeholders are joined into the query
+					strings.TrimSuffix(strings.Repeat("(?,?,?,?,?,?),", len(chunk)), ","), args...); err != nil {
 					return err
 				}
 			}
@@ -214,7 +217,7 @@ func (s *Store) MissingNames(ctx context.Context, userID, id int64, limit int) (
 }
 
 func (s *Store) names(ctx context.Context, id int64, state, limit int) ([]TransferName, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT position, title, artist, seconds FROM music_transfer_tracks WHERE transfer_id = ? AND state = ? ORDER BY position LIMIT ?", id, state, limit)
+	rows, err := s.db.QueryContext(ctx, "SELECT position, title, artist, seconds, video FROM music_transfer_tracks WHERE transfer_id = ? AND state = ? ORDER BY position LIMIT ?", id, state, limit)
 	if err != nil {
 		return nil, fmt.Errorf("music library: names of a transfer: %w", err)
 	}
@@ -222,7 +225,7 @@ func (s *Store) names(ctx context.Context, id int64, state, limit int) ([]Transf
 	var out []TransferName
 	for rows.Next() {
 		var n TransferName
-		if err := rows.Scan(&n.Position, &n.Title, &n.Artist, &n.Seconds); err != nil {
+		if err := rows.Scan(&n.Position, &n.Title, &n.Artist, &n.Seconds, &n.Video); err != nil {
 			return nil, fmt.Errorf("music library: names of a transfer: %w", err)
 		}
 		out = append(out, n)

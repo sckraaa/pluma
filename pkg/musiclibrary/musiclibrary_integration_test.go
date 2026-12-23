@@ -479,3 +479,18 @@ func TestDeleteUser(t *testing.T) {
 	}
 	f.wantTracks("bob's playlist", his.ID, 3)
 }
+
+// The names of a list wait with all that is known of them.
+func TestTransferNames(t *testing.T) {
+	f := setup(t)
+	ctx := context.Background()
+	want := []TransferName{{Position: 0, Title: "One", Artist: "Band", Seconds: 185, Video: "abc-_1234XY"}, {Position: 1, Title: "Two", Artist: "Band"}}
+	f.must(f.AddTransfers(ctx, alice, []NewTransfer{{Title: "Road", Names: want}}))
+	waiting, err := f.WaitingTransfers(ctx)
+	if err != nil || len(waiting) != 1 {
+		t.Fatal(waiting, err)
+	}
+	if got, err := f.NextNames(ctx, waiting[0].ID, 10); err != nil || !slices.Equal(got, want) {
+		t.Errorf("%+v, %v", got, err)
+	}
+}

@@ -82,6 +82,7 @@ type Catalog interface {
 type Registry interface {
 	Tracks(ctx context.Context, ids []int64) ([]*registry.Track, error)
 	RegisterListed(ctx context.Context, t clips.Track) (int64, error)
+	RegisterUpload(ctx context.Context, v clips.Video) (int64, error)
 }
 
 // Mover moves the lists.
@@ -172,7 +173,7 @@ func (m *Mover) serve(ctx context.Context, t *musiclibrary.Transfer) error {
 	var failed error
 	answered := 0
 	for i, n := range names {
-		id, err := m.find(ctx, Track{Title: n.Title, Artist: n.Artist, Seconds: n.Seconds})
+		id, err := m.find(ctx, Track{Title: n.Title, Artist: n.Artist, Seconds: n.Seconds, Video: n.Video})
 		if ctx.Err() != nil {
 			return ctx.Err() // of a stop, nothing is written
 		}
@@ -220,9 +221,17 @@ func (m *Mover) find(ctx context.Context, t Track) (int64, error) {
 		return id, err
 	}
 	if v, ok := upload(t); ok {
-		return m.findNamed(ctx, v)
+		if id, err := m.findNamed(ctx, v); id != 0 || err != nil {
+			return id, err
+		}
 	}
-	return 0, nil
+	if t.Video == "" {
+		return 0, nil
+	}
+	// The catalog does not have it, or not under this name: a remix somebody
+	// made, a song whose names YouTube tells in other letters. Its video is
+	// the very recording the person chose.
+	return m.registry.RegisterUpload(ctx, clips.Video{ID: t.Video, Title: t.Title, Artists: []string{t.Artist}, Seconds: t.Seconds})
 }
 
 // upload is the track an upload of a video names in its title: "Artist -

@@ -469,7 +469,10 @@ func (l *libraries) youtubeList(ctx context.Context, token, id string, musicOnly
 				continue
 			}
 			title, artist := youtubeNames(i.Snippet.Title, i.Snippet.Channel, i.Snippet.Description)
-			out.add(title, artist, v.seconds)
+			n := len(out.Tracks)
+			if out.add(title, artist, v.seconds); len(out.Tracks) > n {
+				out.Tracks[n].Video = i.Content.Video
+			}
 		}
 		out.Total = max(len(out.Tracks), page.Info.Total-skipped)
 		// A list YouTube makes up can go round for ever.

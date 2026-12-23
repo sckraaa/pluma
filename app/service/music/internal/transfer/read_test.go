@@ -64,8 +64,8 @@ func TestReadFile(t *testing.T) {
 				"Группа крови,Кино,,Любимые треки,Playlist,,\r\nPanama,Van Halen,1984,,Favorite,,\r\n" +
 				",Van Halen,,,Artist,,\r\n1984,Van Halen,1984,,Album,,\r\nJump,Van Halen,1984,Road,Playlist,,\r\n"),
 			[]List{
-				{Title: "Road", Tracks: []Track{{"Hello, Goodbye", "The Beatles", 0}, {"Jump", "Van Halen", 0}}},
-				{Title: "Любимые треки", Favorites: true, Tracks: []Track{{"Группа крови", "Кино", 0}, {"Panama", "Van Halen", 0}}},
+				{Title: "Road", Tracks: []Track{{"Hello, Goodbye", "The Beatles", 0, ""}, {"Jump", "Van Halen", 0, ""}}},
+				{Title: "Любимые треки", Favorites: true, Tracks: []Track{{"Группа крови", "Кино", 0, ""}, {"Panama", "Van Halen", 0, ""}}},
 			},
 		},
 		"library.csv": { // of an iPhone: two playlists of one name, a loved song twice
@@ -73,26 +73,26 @@ func TestReadFile(t *testing.T) {
 				"\"One\",\"A\",1000,Favorite,\"\",songs\n\"Two\",\"A\",2000,Favorite,\"\",songs\n\"Three\",\"B\",3000,Playlist,\"Road\",1\n" +
 				"\"One\",\"A\",1000,Playlist,\"Road\",2\n\"Two\",\"A\",2000,Playlist,\"Favorite Songs\",3\n"),
 			[]List{
-				{Favorites: true, Source: "songs", Tracks: []Track{{"One", "A", 1}, {"Two", "A", 2}}},
-				{Title: "Road", Source: "1", Tracks: []Track{{"Three", "B", 3}}},
-				{Title: "Road", Source: "2", Tracks: []Track{{"One", "A", 1}}},
+				{Favorites: true, Source: "songs", Tracks: []Track{{"One", "A", 1, ""}, {"Two", "A", 2, ""}}},
+				{Title: "Road", Source: "1", Tracks: []Track{{"Three", "B", 3, ""}}},
+				{Title: "Road", Source: "2", Tracks: []Track{{"One", "A", 1, ""}}},
 			},
 		},
 		"summer_2026.csv": {
 			[]byte("\"Track URI\",\"Track Name\",\"Album Name\",\"Artist Name(s)\",\"Release Date\",\"Duration (ms)\"\n\"spotify:track:1\",\"Like That\",\"WE\",\"Future;Metro Boomin\",\"2024\",\"267706\"\n"),
-			[]List{{Title: "summer_2026", Tracks: []Track{{"Like That", "Future;Metro Boomin", 267}}}},
+			[]List{{Title: "summer_2026", Tracks: []Track{{"Like That", "Future;Metro Boomin", 267, ""}}}},
 		},
 		"soundiiz.csv": {
 			[]byte("title;artist;album;isrc\nAlors on danse;Stromae;Cheese;\n"),
-			[]List{{Title: "soundiiz", Tracks: []Track{{"Alors on danse", "Stromae", 0}}}},
+			[]List{{Title: "soundiiz", Tracks: []Track{{"Alors on danse", "Stromae", 0, ""}}}},
 		},
 		"music library songs.csv": {
 			[]byte("Video ID,Song Title,Album Title,Artist Name 1,Artist Name 2\nabc,Halo,I Am,Beyoncé,\n"),
-			[]List{{Title: "music library songs", Favorites: true, Tracks: []Track{{"Halo", "Beyoncé", 0}}}},
+			[]List{{Title: "music library songs", Favorites: true, Tracks: []Track{{"Halo", "Beyoncé", 0, ""}}}},
 		},
 		"Дорога.txt": {
 			wide("Название\tАртист\tКомпозитор\tВремя\nКукушка\tКино\tЦой\t401\n"),
-			[]List{{Title: "Дорога", Tracks: []Track{{"Кукушка", "Кино", 401}}}},
+			[]List{{Title: "Дорога", Tracks: []Track{{"Кукушка", "Кино", 401, ""}}}},
 		},
 		"my_spotify_data.zip": {
 			archive(t, map[string]string{
@@ -100,15 +100,15 @@ func TestReadFile(t *testing.T) {
 				"Spotify Account Data/StreamingHistory_music.json": `[{"trackName":"Secret"}]`,
 				"Spotify Account Data/Userdata.json":               `{"tracks":[{"artist":"No","track":"No"}]}`,
 			}),
-			[]List{{Favorites: true, Tracks: []Track{{"Panama", "Van Halen", 0}}}},
+			[]List{{Favorites: true, Tracks: []Track{{"Panama", "Van Halen", 0, ""}}}},
 		},
 		"Playlist1.json": {
 			[]byte(`{"playlists":[{"name":"Road trip","items":[{"track":{"trackName":"One","artistName":"A"},"episode":null},{"track":null,"episode":{"episodeName":"E"}}]},{"name":"Empty","items":[]}]}`),
-			[]List{{Title: "Road trip", Tracks: []Track{{"One", "A", 0}}}},
+			[]List{{Title: "Road trip", Tracks: []Track{{"One", "A", 0, ""}}}},
 		},
 		"party.txt": {
 			[]byte("ABBA - Mamma Mia\n\nКино — Перемен\n"),
-			[]List{{Title: "party", Tracks: []Track{{"Mamma Mia", "ABBA", 0}, {"Перемен", "Кино", 0}}}},
+			[]List{{Title: "party", Tracks: []Track{{"Mamma Mia", "ABBA", 0, ""}, {"Перемен", "Кино", 0, ""}}}},
 		},
 	} {
 		got, err := ReadFile(name, tt.data)

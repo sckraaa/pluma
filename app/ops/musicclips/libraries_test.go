@@ -134,8 +134,8 @@ func TestLibraryOfYouTube(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := &Library{Error: "partial", Lists: []*List{
-		{Source: "youtube:LM", Favorites: true, Total: 3, Tracks: []ListTrack{{"Die With A Smile", "Lady Gaga, Bruno Mars", 185}, {"Queen - Innuendo", "Queen Official", 185}, {"Alive", "Sia", 185}}},
-		{Title: "Road", Source: "youtube:PL1", Total: 1, Tracks: []ListTrack{{"One", "Band", 185}}},
+		{Source: "youtube:LM", Favorites: true, Total: 3, Tracks: []ListTrack{{"Die With A Smile", "Lady Gaga, Bruno Mars", 185, "a"}, {"Queen - Innuendo", "Queen Official", 185, "talk1"}, {"Alive", "Sia", 185, "c"}}},
+		{Title: "Road", Source: "youtube:PL1", Total: 1, Tracks: []ListTrack{{"One", "Band", 185, "d"}}},
 	}}
 	if !reflect.DeepEqual(got, want) {
 		a, _ := json.Marshal(got)
@@ -157,7 +157,7 @@ func TestLibraryOfYouTubeAllLikes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got.Error != "" || len(got.Lists) != 1 || got.Lists[0].Total != 1 || !reflect.DeepEqual(got.Lists[0].Tracks, []ListTrack{{"One", "Band", 185}}) {
+	if got.Error != "" || len(got.Lists) != 1 || got.Lists[0].Total != 1 || !reflect.DeepEqual(got.Lists[0].Tracks, []ListTrack{{"One", "Band", 185, "a"}}) {
 		b, _ := json.Marshal(got)
 		t.Errorf("the library: %s", b)
 	}
@@ -304,10 +304,10 @@ func TestLibraryOfSpotify(t *testing.T) {
 	if len(got.Lists) != 2 || got.Error != "partial" {
 		t.Fatalf("%d lists, %q", len(got.Lists), got.Error)
 	}
-	if f := got.Lists[0]; !f.Favorites || f.Source != "spotify:liked" || f.Total != 120 || len(f.Tracks) != 120 || f.Tracks[119] != (ListTrack{"Song 119", "A, B", 200}) {
+	if f := got.Lists[0]; !f.Favorites || f.Source != "spotify:liked" || f.Total != 120 || len(f.Tracks) != 120 || f.Tracks[119] != (ListTrack{"Song 119", "A, B", 200, ""}) {
 		t.Errorf("the liked tracks: %d of %d", len(f.Tracks), f.Total)
 	}
-	if p := got.Lists[1]; p.Source != "spotify:playlist:p1" || p.Title != "Mine" || p.Total != 1 || !reflect.DeepEqual(p.Tracks, []ListTrack{{"One", "Band", 200}}) {
+	if p := got.Lists[1]; p.Source != "spotify:playlist:p1" || p.Title != "Mine" || p.Total != 1 || !reflect.DeepEqual(p.Tracks, []ListTrack{{"One", "Band", 200, ""}}) {
 		t.Errorf("the playlist: %+v", p)
 	}
 }

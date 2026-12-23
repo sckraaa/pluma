@@ -82,10 +82,10 @@ func TestListsOfOtherServices(t *testing.T) {
 		total, tracks int
 		first, last   ListTrack
 	}{
-		"https://open.spotify.com/intl-de/playlist/" + spotifyList + "?si=1":       {"500 songs", 500, 100, ListTrack{"Respect", "Aretha Franklin", 147}, ListTrack{"Respect", "Aretha Franklin", 147}},
-		"spotify:playlist:" + spotifyList:                                          {"500 songs", 500, 100, ListTrack{"Respect", "Aretha Franklin", 147}, ListTrack{"Respect", "Aretha Franklin", 147}},
-		" music.apple.com/us/album/abbey-road-remastered/1441164426?i=1441164430 ": {"Abbey Road", 17, 2, ListTrack{"Come Together", "The Beatles", 258}, ListTrack{"Something", "The Beatles", 182}},
-		"https://music.youtube.com/playlist?list=PLMC9KNkIncKtPzgY&si=1":           {"On the road", 1203, 2, ListTrack{"Die With A Smile", "Lady Gaga & Bruno Mars", 253}, ListTrack{"The last", "Lady Gaga & Bruno Mars", 253}},
+		"https://open.spotify.com/intl-de/playlist/" + spotifyList + "?si=1":       {"500 songs", 500, 100, ListTrack{"Respect", "Aretha Franklin", 147, ""}, ListTrack{"Respect", "Aretha Franklin", 147, ""}},
+		"spotify:playlist:" + spotifyList:                                          {"500 songs", 500, 100, ListTrack{"Respect", "Aretha Franklin", 147, ""}, ListTrack{"Respect", "Aretha Franklin", 147, ""}},
+		" music.apple.com/us/album/abbey-road-remastered/1441164426?i=1441164430 ": {"Abbey Road", 17, 2, ListTrack{"Come Together", "The Beatles", 258, ""}, ListTrack{"Something", "The Beatles", 182, ""}},
+		"https://music.youtube.com/playlist?list=PLMC9KNkIncKtPzgY&si=1":           {"On the road", 1203, 2, ListTrack{"Die With A Smile", "Lady Gaga & Bruno Mars", 253, ""}, ListTrack{"The last", "Lady Gaga & Bruno Mars", 253, ""}},
 	} {
 		got, err := l.read(t.Context(), link)
 		if err != nil {

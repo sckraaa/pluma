@@ -64,6 +64,8 @@ type ListTrack struct {
 	Title   string `json:"title"`
 	Artist  string `json:"artist"`
 	Seconds int    `json:"seconds,omitempty"`
+	// Video is the id of the track's video, of a list of YouTube alone.
+	Video string `json:"video,omitempty"`
 }
 
 // lists are the pages of the lists; the addresses are fields for the tests.
