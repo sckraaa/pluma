@@ -15,9 +15,9 @@
 Не делаем: внутренние API Spotify и YouTube, вход внутри своего веб-окна, чужие cookie — запрещено условиями и опасно для аккаунтов людей.
 
 ## YouTube Music: устройство
-1. Приложение просит у сервера ссылку начала. Сервер хранит в Redis одноразовый `state`, привязанный к человеку, на 10 минут.
+1. Приложение начинает вход (`plumaMusic.startSignIn`) и открывает `/music/start/<id>` нашего хоста. Вход живёт в Redis 15 минут и привязан к человеку.
 2. Системный браузер: Custom Tabs на Android, `ASWebAuthenticationSession` на iOS. Свои веб-окна Google не пускает.
-3. Возврат на `https://oauth.sckra.dev/music/callback` (открывается и из России) или `https://oauth.pluma.chat/music/callback`; страница открывает приложение.
+3. Возврат на `https://oauth.sckra.dev/music/callback` (открывается и из России) или `https://oauth.pluma.chat/music/callback`; страница возвращает в приложение (`plm://musicsignin`) с билетом, и читать начинаем, только когда его покажет начавший (`finishSignIn`).
 4. Чтение — фоновой работой: запрос ограничен 20 с. Постоянный доступ (`offline`) не просим, токен только в памяти, после чтения отзывается.
 5. Имена идут в обычный перенос с источником `youtube:LM` и `youtube:<плейлист>`: повтор дополняет.
 6. Чтение списков: `maxResults=50`; остановка без `nextPageToken`, на странице без нового и на пределе; число сверяется с `totalResults`, о нехватке говорим.
@@ -31,4 +31,7 @@
 - Открывается ли страница входа Google из России без VPN.
 
 ## От владельца
-Проект Google Cloud (YouTube Data API v3, Audience External, Testing, `youtube.readonly`, клиент Web application с двумя адресами выше). Идентификатор и секрет он кладёт в `.env` сервера сам: `MUSIC_GOOGLE_CLIENT_ID`, `MUSIC_GOOGLE_CLIENT_SECRET`. Позже — ключ MusicKit; Spotify — после ответа, сколько людей им пользуется.
+Проект Google Cloud (YouTube Data API v3, Audience External, Testing, `youtube.readonly`, клиент Web application с двумя адресами выше). Идентификатор и секрет он кладёт в `.env` сервера сам: `MUSIC_GOOGLE_CLIENT_ID`, `MUSIC_GOOGLE_CLIENT_SECRET`. Позже — ключ MusicKit. Spotify — до 6 человек (ответ 2026-12-23): приложение в Dashboard с теми же двумя адресами, `MUSIC_SPOTIFY_CLIENT_ID`, `MUSIC_SPOTIFY_CLIENT_SECRET`.
+
+## Состояние
+- 2026-12-23: сервер — вход, страница, чтение YouTube Music и Spotify, тесты. Дальше: кнопки на Android и iPhone, независимая проверка, выкладка, проба на аккаунте владельца; потом ссылки Spotify целиком.

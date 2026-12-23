@@ -69,7 +69,9 @@ var (
 	// Transfer is the limit of plumaMusic.startTransfer: a person gives a
 	// link after a link.
 	Transfer = Limit{Name: "transfer", Every: 10 * time.Second, Burst: 20}
-	Lyrics   = Limit{Name: "lyrics", Every: time.Second, Burst: 60}
+	// SignIn is that of beginning and ending a sign-in to another service.
+	SignIn = Limit{Name: "signin", Every: 10 * time.Second, Burst: 20}
+	Lyrics = Limit{Name: "lyrics", Every: time.Second, Burst: 60}
 )
 
 // Taker counts a call.

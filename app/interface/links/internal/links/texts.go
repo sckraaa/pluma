@@ -129,6 +129,15 @@ var texts = map[string]map[string]string{
 		"oauth_error_busy":        "Too many login attempts. Try again in a minute.",
 		"oauth_error_server":      "Something went wrong. Try again later.",
 
+		// The sign-in to another music service, whose library moves here
+		// (task 166).
+		"music_title":   "Pluma: Music",
+		"music_heading": "Your music library",
+		"music_done":    "You are signed in. Return to Pluma: your library is moved there.",
+		"music_refused": "You did not sign in, so nothing is moved.",
+		"music_expired": "This sign-in is over. Begin it again in Pluma.",
+		"music_back":    "Return to Pluma",
+
 		"preview_title":     "{0} – Pluma",
 		"preview_join":      "Join",
 		"preview_search":    "Search",
@@ -244,6 +253,13 @@ var texts = map[string]map[string]string{
 		"oauth_error_unavailable": "Вход на этот сайт через Pluma сейчас недоступен.",
 		"oauth_error_busy":        "Слишком много попыток входа. Попробуйте через минуту.",
 		"oauth_error_server":      "Что-то пошло не так. Попробуйте позже.",
+
+		"music_title":   "Pluma: Музыка",
+		"music_heading": "Ваша медиатека",
+		"music_done":    "Вход выполнен. Вернитесь в Pluma: медиатека переносится туда.",
+		"music_refused": "Вход не выполнен, поэтому ничего не переносится.",
+		"music_expired": "Этот вход уже недействителен. Начните его заново в Pluma.",
+		"music_back":    "Вернуться в Pluma",
 
 		"preview_title":     "{0} – Pluma",
 		"preview_join":      "Вступить",

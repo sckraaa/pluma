@@ -18,7 +18,6 @@ package core
 import (
 	"context"
 	"errors"
-	"strings"
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/dfs/dfs"
@@ -26,9 +25,6 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/transfer"
 	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
 )
-
-// untitled is the name of a list that has none in its file.
-const untitled = "Playlist"
 
 // PlumaMusicStartTransfer moves the list a link leads to, or those of a file,
 // into the library of the caller: the lists are kept and their tracks looked
@@ -56,32 +52,13 @@ func (c *MusicCore) PlumaMusicStartTransfer(in *mtproto.TLPlumaMusicStartTransfe
 	if err != nil {
 		return nil, err
 	}
-	fresh := make([]musiclibrary.NewTransfer, len(lists))
-	for i, l := range lists {
-		n := musiclibrary.NewTransfer{Title: title(l.Title), Favorites: l.Favorites, Listed: l.Listed, Source: l.Source, Names: make([]musiclibrary.TransferName, len(l.Tracks))}
-		for j, t := range l.Tracks {
-			n.Names[j] = musiclibrary.TransferName{Title: t.Title, Artist: t.Artist, Seconds: t.Seconds}
-		}
-		fresh[i] = n
-	}
-	if err := c.svcCtx.Library.AddTransfers(c.ctx, me, fresh); errors.Is(err, musiclibrary.ErrTooMany) {
+	if err := c.svcCtx.Library.AddTransfers(c.ctx, me, transfer.Waiting(lists)); errors.Is(err, musiclibrary.ErrTooMany) {
 		return nil, mtproto.ErrMusicTransfersTooMuch
 	} else if err != nil {
 		return nil, c.failLibrary("plumaMusic.startTransfer", err)
 	}
 	c.svcCtx.Transfers.Wake()
 	return c.transfers("plumaMusic.startTransfer", me)
-}
-
-// title is a name a playlist may have.
-func title(s string) string {
-	if s = strings.TrimSpace(s); s == "" {
-		return untitled
-	}
-	if r := []rune(s); len(r) > musiclibrary.MaxTitle {
-		return strings.TrimSpace(string(r[:musiclibrary.MaxTitle]))
-	}
-	return s
 }
 
 func (c *MusicCore) listOfLink(link string) ([]transfer.List, error) {
@@ -101,11 +78,7 @@ func (c *MusicCore) listOfLink(link string) ([]transfer.List, error) {
 	case len(l.Tracks) == 0:
 		return nil, mtproto.ErrMusicLinkInvalid
 	}
-	out := transfer.List{Title: l.Title, Listed: l.Total, Source: l.Source}
-	for _, t := range l.Tracks[:min(len(l.Tracks), transfer.MaxTracks)] {
-		out.Add(t.Title, t.Artist, int(t.Seconds))
-	}
-	return []transfer.List{out}, nil
+	return []transfer.List{transfer.OfService(l)}, nil
 }
 
 // filePart is how much of a file is read at a time.

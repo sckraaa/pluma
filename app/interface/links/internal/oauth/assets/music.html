@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{.Title}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131513" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/_l/page.css">
+<link rel="stylesheet" href="/_o/oauth.css">
+</head>
+<body>
+<header class="top">
+<a class="brand" href="{{.Site}}/" aria-label="Pluma">{{.Wordmark}}</a>
+</header>
+<main>
+<div class="card oauth">
+<div class="name">{{.Heading}}</div>
+<div class="desc">{{.Text}}</div>
+{{if .AppLink}}<div class="action"><a class="btn" id="music-back" href="{{.AppLink}}">{{.Button}}</a></div>
+{{end}}</div>
+</main>
+{{if .AppLink}}<script src="/_o/back.js"></script>
+{{end}}</body>
+</html>

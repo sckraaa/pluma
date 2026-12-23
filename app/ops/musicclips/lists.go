@@ -52,9 +52,11 @@ type List struct {
 	Title string `json:"title"`
 	// Source tells the list among those of all services, whatever link leads
 	// to it.
-	Source string      `json:"source"`
-	Total  int         `json:"total"`
-	Tracks []ListTrack `json:"tracks"`
+	Source string `json:"source"`
+	// Favorites is the list of the liked tracks of a library.
+	Favorites bool        `json:"favorites,omitempty"`
+	Total     int         `json:"total"`
+	Tracks    []ListTrack `json:"tracks"`
 }
 
 // ListTrack is a track of a list.
@@ -374,9 +376,17 @@ func (o *List) take(raw json.RawMessage) (string, error) {
 	return c.Token, err
 }
 
+// most is how many tracks the list may have.
+func (o *List) most() int {
+	if o.Favorites {
+		return maxLiked
+	}
+	return maxListTracks
+}
+
 func (o *List) add(title, artist string, length int) {
 	title, artist = strings.TrimSpace(title), strings.TrimSpace(strings.ReplaceAll(artist, "\u00a0", " "))
-	if title != "" && len(o.Tracks) < maxListTracks {
+	if title != "" && len(o.Tracks) < o.most() {
 		o.Tracks = append(o.Tracks, ListTrack{Title: title, Artist: artist, Seconds: length})
 	}
 }

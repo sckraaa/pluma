@@ -108,21 +108,29 @@ type Provider struct {
 	Texts    Texts
 	// Wordmark is the logo of the site's header, an SVG.
 	Wordmark template.HTML
+	// Music is the sign-in to other music services (task 166), nil without
+	// one.
+	Music *MusicSignIn
 
 	// Timeout bounds the work of one request.
 	Timeout time.Duration
 	now     func() time.Time
 	limits  *limits
 	tmpl    *template.Template
+	// musicTmpl is the page of a sign-in to a music service.
+	musicTmpl *template.Template
 }
 
 // Init checks p and parses its page; call it once before serving.
 func (p *Provider) Init() error {
-	t, err := parsePage()
+	t, err := parsePage("oauth.html")
 	if err != nil {
 		return err
 	}
 	p.tmpl = t
+	if p.musicTmpl, err = parsePage("music.html"); err != nil {
+		return err
+	}
 	p.limits = newLimits()
 	if p.now == nil {
 		p.now = time.Now
@@ -151,6 +159,10 @@ func (p *Provider) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), p.Timeout)
 	defer cancel()
 	r = r.WithContext(ctx)
+	if strings.HasPrefix(r.URL.Path, "/music/") {
+		p.music(w, r)
+		return
+	}
 	switch r.URL.Path {
 	case "/auth":
 		if getOnly(w, r) {
@@ -174,7 +186,7 @@ func (p *Provider) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if allowGet(w, r) {
 			p.jwks(w)
 		}
-	case "/_o/oauth.css", "/_o/poll.js":
+	case "/_o/oauth.css", "/_o/poll.js", "/_o/back.js":
 		if allowGet(w, r) {
 			serveAsset(w, r, strings.TrimPrefix(r.URL.Path, "/_o/"))
 		}

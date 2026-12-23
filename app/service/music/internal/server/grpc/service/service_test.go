@@ -56,6 +56,10 @@ func TestNotServed(t *testing.T) {
 		"PlumaMusicGetTransfers":       true,
 		"PlumaMusicGetTransferMissing": true,
 		"PlumaMusicDeleteTransfer":     true,
+		"PlumaMusicGetSignIn":          true,
+		"PlumaMusicFinishSignIn":       true,
+		"PlumaMusicStartSignIn":        true,
+		"PlumaMusicGetSignInServices":  true,
 	}
 	s := New(nil)
 	v := reflect.ValueOf(s)

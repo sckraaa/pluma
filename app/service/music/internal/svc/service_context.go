@@ -30,9 +30,11 @@ import (
 	"github.com/teamgram/teamgram-server/app/service/music/internal/registry"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/renditions"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/search"
+	"github.com/teamgram/teamgram-server/app/service/music/internal/signin"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/transfer"
 	"github.com/teamgram/teamgram-server/app/service/music/internal/watch"
 	"github.com/teamgram/teamgram-server/pkg/musiclibrary"
+	"github.com/teamgram/teamgram-server/pkg/musicsignin"
 	"github.com/teamgram/teamgram-server/pkg/webfetch"
 
 	"github.com/zeromicro/go-zero/core/stores/kv"
@@ -62,6 +64,9 @@ type ServiceContext struct {
 	// of the videos; Transfers moves them here (task 157).
 	Lists     Lists
 	Transfers *transfer.Mover
+	// SignIns reads the libraries of those who signed in to another
+	// service (task 166), nil without the service of the videos.
+	SignIns *signin.Reader
 	// Dfs reads the files with lists people upload.
 	Dfs dfs_client.DfsClient
 	// Home makes the charts, the home screen and the radio (task 138).
@@ -108,11 +113,13 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		return nil, err
 	}
 	backends := map[string]watch.Backend{"engine": e}
-	find := search.New(e, reg, kv.NewStore(c.KV), c.SearchWait)
+	store := kv.NewStore(c.KV)
+	find := search.New(e, reg, store, c.SearchWait)
 	library := musiclibrary.New(db)
 	var videos *renditions.Clips
 	var outer Lists
 	var mover *transfer.Mover
+	var signIns *signin.Reader
 	if c.Clips.On() {
 		source, err := clips.NewClient(c.Clips.URL)
 		if err != nil {
@@ -124,6 +131,7 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		find.UseOutside(source)
 		outer = source
 		mover = transfer.New(library, find, source, reg, transfer.Gap)
+		signIns = signin.New(musicsignin.Services(c.SignIn.GoogleClientID, c.SignIn.SpotifyClientID), musicsignin.NewStore(store), source, library, mover.Wake)
 		if videos, err = renditions.NewClips(c.Clips, c.Renditions, db, e, source, photos, &ids); err != nil {
 			return nil, err
 		}
@@ -144,6 +152,7 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		Home:      lists,
 		Lists:     outer,
 		Transfers: mover,
+		SignIns:   signIns,
 		Dfs:       dfsClient,
 		Photos:    photos,
 		Media:     mediaClient,

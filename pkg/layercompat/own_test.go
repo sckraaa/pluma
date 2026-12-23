@@ -42,7 +42,7 @@ const oldLayer = 228
 // layer (api_232.tl to api_237.tl).
 const unsupportedMediaID = 0x9f84f49e
 
-var music = Caps{Music: 3}
+var music = Caps{Music: 4}
 
 type ownConstructor struct {
 	id     uint32

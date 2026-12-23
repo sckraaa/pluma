@@ -48,7 +48,19 @@ type Config struct {
 	OAuth             OAuthConf
 	KV                kv.KvConf
 	AuthsessionClient zrpc.RpcClientConf
-	BotSecrets        botkeys.Config `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Music is the sign-in to other music services on the same host.
+	Music      MusicConf
+	BotSecrets botkeys.Config `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+}
+
+// MusicConf are the applications people sign in to other music services by
+// (task 166, docs/ops/music.md): their public ids, empty for none. Their
+// secrets are with the reader alone (music-clips).
+type MusicConf struct {
+	GoogleClientID  string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	SpotifyClientID string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// Mirror is another name of the provider's host (PLUMA_RU_OAUTH_DOMAIN).
+	Mirror string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }
 
 // OAuthConf is the provider of oauth.pluma.chat.
