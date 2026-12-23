@@ -35,6 +35,7 @@ func TestArrange(t *testing.T) {
 		"again: one the person took out":            {[]int64{1, 4, 5, 2}, []int64{1, -2, 3, 4, 5}, []int64{1, 2, 4, 5}},
 		"twice in the list":                         {[]int64{1, 3, 2}, []int64{1, -2, 3, 2}, []int64{1, 2, 3}},
 		"added and taken out meanwhile":             {[]int64{1, 3}, []int64{1, -2, 3}, []int64{1, 3}},
+		"again: more than half was missing":         {[]int64{3, 5, 1, 2, 4, 6}, []int64{-1, -2, 3, -4, 5, -6}, []int64{1, 2, 3, 4, 5, 6}},
 		"nothing":                                   {nil, []int64{-1}, nil},
 	} {
 		var list []movedTrack
