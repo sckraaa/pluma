@@ -544,6 +544,7 @@ services:
       PLUMA_OAUTH_DOMAIN: ${PLUMA_OAUTH_DOMAIN:-oauth.pluma.chat}
       # The sign-in to other music services (task 166, docs/ops/music.md).
       PLUMA_RU_OAUTH_DOMAIN: ${PLUMA_RU_OAUTH_DOMAIN:-}
+      PLUMA_RU_EDGE_DOMAIN: ${PLUMA_RU_EDGE_DOMAIN:-}
       MUSIC_GOOGLE_CLIENT_ID: ${MUSIC_GOOGLE_CLIENT_ID:-}
       MUSIC_SPOTIFY_CLIENT_ID: ${MUSIC_SPOTIFY_CLIENT_ID:-}
     secrets:

@@ -58,3 +58,5 @@ Music:
   GoogleClientID: "${MUSIC_GOOGLE_CLIENT_ID}"
   SpotifyClientID: "${MUSIC_SPOTIFY_CLIENT_ID}"
   Mirror: "${PLUMA_RU_OAUTH_DOMAIN}"
+  # The other name of the web client: a sign-in begun there goes back there.
+  WebMirror: "${PLUMA_RU_EDGE_DOMAIN}"

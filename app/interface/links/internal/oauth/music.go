@@ -45,6 +45,12 @@ const (
 	musicCookie = "__Host-pluma_music"
 	// musicBack opens the app at the end; the clients read it.
 	musicBack = "plm://musicsignin"
+	// musicWebCookie, with the id of a sign-in, holds the address of the web
+	// client it was begun in; without one it was begun in an app.
+	musicWebCookie = "__Host-pluma_music_web_"
+	// musicWebBack is the fragment the web client reads: a browser sends it
+	// to no server.
+	musicWebBack = "/#musicsignin"
 	// maxMusicCode bounds the code of a service: Google's are under 256
 	// bytes, Spotify's a few hundred.
 	maxMusicCode = 2048
@@ -57,13 +63,16 @@ type MusicSignIn struct {
 	// Mirrors are other names of this host, by which the browser may have
 	// come; each has its own address registered with the services.
 	Mirrors []string
+	// Webs are the hosts of the web client, the first the main one.
+	Webs []string
 }
 
 type musicPage struct {
 	Lang, Title, Site     string
 	Wordmark              template.HTML
 	Heading, Text, Button string
-	// AppLink opens the app: of a scheme of our own, made here.
+	// AppLink opens the app, of a scheme of our own, or the web client:
+	// made here.
 	AppLink template.URL
 }
 
@@ -106,41 +115,63 @@ func (p *Provider) musicRedirect(r *http.Request) string {
 	return p.Issuer + musicCallback
 }
 
+// musicBackOf is where the sign-in goes back to: the app, or the web client
+// it was begun in, by the host it named. Only a host of ours is taken; for
+// any other, and so for a client on a developer's machine, it is the main one.
+func (p *Provider) musicBackOf(web string) string {
+	if web == "" || len(p.Music.Webs) == 0 {
+		return musicBack
+	}
+	host := p.Music.Webs[0]
+	for _, h := range p.Music.Webs[1:] {
+		if h != "" && strings.EqualFold(web, h) {
+			host = h
+		}
+	}
+	return "https://" + host + musicWebBack
+}
+
 func (p *Provider) musicStart(w http.ResponseWriter, r *http.Request, id string) {
 	// A browser with a sign-in under way keeps its secret: the first of two
 	// is not over when the second begins.
-	browser := musicBrowser(r)
+	web := r.URL.Query().Get("web")
+	back := p.musicBackOf(web)
+	browser := cookieValue(r, musicCookie)
 	if !musicsignin.Valid(browser) {
 		var err error
 		if browser, err = musicsignin.Secret(); err != nil {
-			p.musicFailed(w, r, err)
+			p.musicFailed(w, r, back, err)
 			return
 		}
 	}
 	redirect := p.musicRedirect(r)
 	name, err := p.Music.Store.Open(r.Context(), id, browser, redirect)
 	if err != nil {
-		p.musicFailed(w, r, err)
+		p.musicFailed(w, r, back, err)
 		return
 	}
 	service, ok := musicsignin.Find(p.Music.Services, name)
 	if !ok {
-		p.musicFailed(w, r, musicsignin.ErrInvalid)
+		p.musicFailed(w, r, back, musicsignin.ErrInvalid)
 		return
 	}
-	http.SetCookie(w, musicCookieOf(browser))
+	http.SetCookie(w, musicCookieOf(musicCookie, browser))
+	if web != "" {
+		// The id is one the store knows: fit for the name of a cookie.
+		http.SetCookie(w, musicCookieOf(musicWebCookie+id, strings.TrimSuffix(strings.TrimPrefix(back, "https://"), musicWebBack)))
+	}
 	w.Header().Set("Cache-Control", "no-store")
 	http.Redirect(w, r, service.AuthorizeURL(redirect, id), http.StatusFound) //nolint:gosec // G710: to the constant page of the service, the values escaped
 }
 
 // musicCookieOf is Lax: the service sends the browser here by a navigation
 // from its own site. It ends by itself: another sign-in may need it.
-func musicCookieOf(value string) *http.Cookie {
-	return &http.Cookie{Name: musicCookie, Value: value, Path: "/", MaxAge: int(musicsignin.TTL / time.Second), Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode}
+func musicCookieOf(name, value string) *http.Cookie {
+	return &http.Cookie{Name: name, Value: value, Path: "/", MaxAge: int(musicsignin.TTL / time.Second), Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode}
 }
 
-func musicBrowser(r *http.Request) string {
-	c, err := r.Cookie(musicCookie)
+func cookieValue(r *http.Request, name string) string {
+	c, err := r.Cookie(name)
 	if err != nil {
 		return ""
 	}
@@ -150,37 +181,42 @@ func musicBrowser(r *http.Request) string {
 func (p *Provider) musicReturn(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	id, code := q.Get("state"), q.Get("code")
+	back := p.musicBackOf(cookieValue(r, musicWebCookie+id))
 	if code == "" || len(code) > maxMusicCode {
 		// The person refused, or the service did.
-		p.musicPage(w, r, http.StatusOK, "music_refused", musicBack)
+		if back != musicBack {
+			// The tab that waits for it hears that it is over.
+			back += "?" + url.Values{"id": {id}}.Encode()
+		}
+		p.musicPage(w, r, http.StatusOK, "music_refused", back)
 		return
 	}
-	ticket, err := p.Music.Store.Return(r.Context(), id, musicBrowser(r), code)
+	ticket, err := p.Music.Store.Return(r.Context(), id, cookieValue(r, musicCookie), code)
 	if err != nil {
-		p.musicFailed(w, r, err)
+		p.musicFailed(w, r, back, err)
 		return
 	}
-	p.musicPage(w, r, http.StatusOK, "music_done", musicBack+"?"+url.Values{"id": {id}, "ticket": {ticket}}.Encode())
+	p.musicPage(w, r, http.StatusOK, "music_done", back+"?"+url.Values{"id": {id}, "ticket": {ticket}}.Encode())
 }
 
 // musicFailed shows why the sign-in does not go on. The errors of the store
 // hold neither ids nor codes.
-func (p *Provider) musicFailed(w http.ResponseWriter, r *http.Request, err error) {
+func (p *Provider) musicFailed(w http.ResponseWriter, r *http.Request, back string, err error) {
 	if errors.Is(err, musicsignin.ErrInvalid) {
-		p.musicPage(w, r, http.StatusBadRequest, "music_expired", musicBack)
+		p.musicPage(w, r, http.StatusBadRequest, "music_expired", back)
 		return
 	}
 	logx.WithContext(r.Context()).Errorf("oauth: the sign-in to a music service: %v", err)
-	p.musicPage(w, r, http.StatusServiceUnavailable, "oauth_error_server", musicBack)
+	p.musicPage(w, r, http.StatusServiceUnavailable, "oauth_error_server", back)
 }
 
-// musicPage shows the text of key and, with link, goes back to the app.
+// musicPage shows the text of key and, with link, goes back to the app or the web client.
 func (p *Provider) musicPage(w http.ResponseWriter, r *http.Request, status int, key, link string) {
 	lang := p.Texts.Lang(r)
 	p.renderMusic(r.Context(), w, status, &musicPage{
 		Lang: lang, Site: p.Site, Wordmark: p.Wordmark,
 		Title: p.Texts.Text(lang, "music_title"), Heading: p.Texts.Text(lang, "music_heading"), Text: p.Texts.Text(lang, key), Button: p.Texts.Text(lang, "music_back"),
-		AppLink: template.URL(link), //nolint:gosec // our own scheme with escaped values
+		AppLink: template.URL(link), //nolint:gosec // our own scheme or host with escaped values
 	})
 }
 
