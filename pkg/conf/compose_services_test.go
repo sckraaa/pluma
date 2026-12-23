@@ -321,6 +321,7 @@ var optionalVars = map[string]bool{
 	"MUSIC_GOOGLE_CLIENT_ID":  true,
 	"MUSIC_SPOTIFY_CLIENT_ID": true,
 	"PLUMA_RU_OAUTH_DOMAIN":   true,
+	"PLUMA_RU_EDGE_DOMAIN":    true,
 	// The service of login codes (task 073): none when empty.
 	"LOGIN_CODES_SENDER_URL":   true,
 	"LOGIN_CODES_SENDER_TOKEN": true,
