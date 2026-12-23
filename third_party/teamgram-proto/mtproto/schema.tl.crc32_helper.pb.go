@@ -3699,4 +3699,9 @@ const (
 	CRC32_plumaMusic_getPlayer                                        TLConstructor = -1091481176 // 0xbef151a8
 	CRC32_plumaMusic_savePlayer                                       TLConstructor = -1644957694 // 0x9df3f002
 	CRC32_plumaMusic_setPlaylistCover                                 TLConstructor = -888478980  // 0xcb0ae2fc
+	CRC32_plumaMusicTransfer                                          TLConstructor = 30040802    // 0x1ca62e2
+	CRC32_plumaMusic_startTransfer                                    TLConstructor = -1529797159 // 0xa4d125d9
+	CRC32_plumaMusic_getTransfers                                     TLConstructor = 2135576402  // 0x7f4a4f52
+	CRC32_plumaMusic_getTransferMissing                               TLConstructor = 1786071087  // 0x6a75482f
+	CRC32_plumaMusic_deleteTransfer                                   TLConstructor = 1102387391  // 0x41b518bf
 )

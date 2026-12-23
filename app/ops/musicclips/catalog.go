@@ -21,11 +21,14 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
 	"time"
+
+	"golang.org/x/time/rate"
 )
 
 // What the engine of the section does not tell (task 158): the words of a
@@ -42,7 +45,17 @@ const (
 	maxRows = 20
 	// maxWords bounds the versions of the words of a song.
 	maxWords = 10
+	// The catalog of tracks takes 50 calls in 5 seconds from an address and
+	// answers those over them with an error (quotaCode): songsBurst and
+	// songsRate keep under that, quotaTries is how many times a refused
+	// call is made in all, quotaPause how long it waits before.
+	songsBurst = 10
+	songsRate  = 8
+	quotaCode  = 4
+	quotaTries = 3
 )
+
+const quotaPause = 2 * time.Second
 
 // Line is a line of the words of a song; MS is when it is sung, -1 when that
 // is not known.
@@ -75,6 +88,8 @@ type Track struct {
 	Artist   string `json:"artist"`
 	ArtistID int64  `json:"artist_id"`
 	Seconds  int    `json:"seconds"`
+	Album    string `json:"album,omitempty"`
+	Explicit bool   `json:"explicit,omitempty"`
 }
 
 // catalogs are the open catalogs; their addresses are fields for the tests.
@@ -83,14 +98,23 @@ type catalogs struct {
 	songs string // the catalog of tracks and artists
 	words string // the words people wrote down
 	web   string // the search of YouTube
+	// account answers the search of YouTube signed in, empty without one.
+	account string
+	// pace is that of the calls to songs, pause that before one is made
+	// again.
+	pace  *rate.Limiter
+	pause time.Duration
 }
 
-func newCatalogs() *catalogs {
+func newCatalogs(account string) *catalogs {
 	return &catalogs{
-		http:  &http.Client{Timeout: 15 * time.Second},
-		songs: "https://api.deezer.com",
-		words: "https://lrclib.net",
-		web:   "https://www.youtube.com",
+		account: account,
+		http:    &http.Client{Timeout: 15 * time.Second},
+		songs:   "https://api.deezer.com",
+		words:   "https://lrclib.net",
+		web:     "https://www.youtube.com",
+		pace:    rate.NewLimiter(songsRate, songsBurst),
+		pause:   quotaPause,
 	}
 }
 
@@ -120,12 +144,24 @@ func (s *service) catalogRoutes(mux *http.ServeMux) {
 		}
 		answer(w, http.StatusOK, map[string]any{"lines": lines})
 	})
+	mux.HandleFunc("GET /lists", s.list("a list of another service", func(ctx context.Context, q string) (any, error) {
+		return s.lists.read(ctx, q)
+	}))
 	mux.HandleFunc("GET /uploads", s.list("a search of uploads", func(ctx context.Context, q string) (any, error) {
 		var list []Video
 		err := s.asking(func() (err error) {
 			list, err = s.catalogs.uploads(ctx, q)
 			return err
 		})
+		if errors.Is(err, errLimited) && s.catalogs.account != "" {
+			// Somebody waits for this answer. Everything else that asks
+			// YouTube keeps to the pause: the account is not for bulk.
+			found, aerr := s.catalogs.signedIn(ctx, q)
+			if aerr == nil {
+				return map[string]any{"videos": found}, nil
+			}
+			log.Printf("musicclips: a search by the account: %v", aerr)
+		}
 		return map[string]any{"videos": list}, err
 	}))
 	mux.HandleFunc("GET /words", s.list("a search of words", func(ctx context.Context, q string) (any, error) {
@@ -214,23 +250,56 @@ func (c *catalogs) get(ctx context.Context, address string, v any) error {
 	return c.read(ctx, req, v)
 }
 
+// song asks the catalog of tracks into v, in its turn, and again when the
+// catalog says that it was asked too often.
+func (c *catalogs) song(ctx context.Context, path string, v interface{ failure() *failure }) error {
+	for try := 1; ; try++ {
+		if err := c.pace.Wait(ctx); err != nil {
+			return err
+		}
+		if err := c.get(ctx, c.songs+path, v); err != nil {
+			return err
+		}
+		f := v.failure()
+		if f == nil {
+			return nil
+		}
+		if f.Code != quotaCode || try == quotaTries {
+			return f.err()
+		}
+		*f = failure{}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(c.pause):
+		}
+	}
+}
+
 // catalogError is how the catalog of tracks tells of a failure, under HTTP
 // 200.
 type catalogError struct {
-	Error *struct {
-		Code int    `json:"code"`
-		Type string `json:"type"`
-	} `json:"error"`
+	Error failure `json:"error"`
 }
 
-func (e catalogError) err() error {
-	switch {
-	case e.Error == nil:
+type failure struct {
+	Code int    `json:"code"`
+	Type string `json:"type"`
+}
+
+// failure is what went wrong, nil when nothing did.
+func (e *catalogError) failure() *failure {
+	if e.Error.Code == 0 && e.Error.Type == "" {
 		return nil
-	case e.Error.Code == 800: // DataException, "no data"
+	}
+	return &e.Error
+}
+
+func (f *failure) err() error {
+	if f.Code == 800 { // DataException, "no data"
 		return errGone
 	}
-	return fmt.Errorf("the catalog: error %d %s", e.Error.Code, e.Error.Type)
+	return fmt.Errorf("the catalog: error %d %s", f.Code, f.Type)
 }
 
 type catalogArtist struct {
@@ -254,14 +323,14 @@ func (c *catalogs) artists(ctx context.Context, q string) ([]Artist, error) {
 		catalogError
 		Data []catalogArtist `json:"data"`
 	}
-	if err := c.get(ctx, c.songs+"/search/artist?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
+	if err := c.song(ctx, "/search/artist?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
 		return nil, err
 	}
 	list := []Artist{}
 	for _, a := range out.Data {
 		list = append(list, Artist{ID: a.ID, Name: a.Name, Fans: a.Fans, Picture: a.own() != ""})
 	}
-	return list, out.err()
+	return list, nil
 }
 
 func (c *catalogs) tracks(ctx context.Context, q string) ([]Track, error) {
@@ -272,16 +341,20 @@ func (c *catalogs) tracks(ctx context.Context, q string) ([]Track, error) {
 			Title    string        `json:"title"`
 			Duration int           `json:"duration"`
 			Artist   catalogArtist `json:"artist"`
+			Explicit bool          `json:"explicit_lyrics"`
+			Album    struct {
+				Title string `json:"title"`
+			} `json:"album"`
 		} `json:"data"`
 	}
-	if err := c.get(ctx, c.songs+"/search?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
+	if err := c.song(ctx, "/search?"+url.Values{"q": {q}, "limit": {strconv.Itoa(maxRows)}}.Encode(), &out); err != nil {
 		return nil, err
 	}
 	list := []Track{}
 	for _, t := range out.Data {
-		list = append(list, Track{ID: t.ID, Title: t.Title, Artist: t.Artist.Name, ArtistID: t.Artist.ID, Seconds: t.Duration})
+		list = append(list, Track{ID: t.ID, Title: t.Title, Artist: t.Artist.Name, ArtistID: t.Artist.ID, Seconds: t.Duration, Album: t.Album.Title, Explicit: t.Explicit})
 	}
-	return list, out.err()
+	return list, nil
 }
 
 // performers returns everybody a track is by, the main artist first.
@@ -292,14 +365,14 @@ func (c *catalogs) performers(ctx context.Context, id int64) ([]string, error) {
 			Name string `json:"name"`
 		} `json:"contributors"`
 	}
-	if err := c.get(ctx, c.songs+"/track/"+strconv.FormatInt(id, 10), &out); err != nil {
+	if err := c.song(ctx, "/track/"+strconv.FormatInt(id, 10), &out); err != nil {
 		return nil, err
 	}
 	names := []string{}
 	for _, a := range out.Contributors {
 		names = append(names, a.Name)
 	}
-	return names, out.err()
+	return names, nil
 }
 
 // picture returns the artist's own picture, errGone without one.
@@ -308,10 +381,7 @@ func (c *catalogs) picture(ctx context.Context, id int64) ([]byte, error) {
 		catalogError
 		catalogArtist
 	}
-	if err := c.get(ctx, c.songs+"/artist/"+strconv.FormatInt(id, 10), &a); err != nil {
-		return nil, err
-	}
-	if err := a.err(); err != nil {
+	if err := c.song(ctx, "/artist/"+strconv.FormatInt(id, 10), &a); err != nil {
 		return nil, err
 	}
 	return c.fetch(ctx, a.own())
@@ -325,10 +395,7 @@ func (c *catalogs) cover(ctx context.Context, id int64) ([]byte, error) {
 			Cover string `json:"cover_xl"`
 		} `json:"album"`
 	}
-	if err := c.get(ctx, c.songs+"/track/"+strconv.FormatInt(id, 10), &t); err != nil {
-		return nil, err
-	}
-	if err := t.err(); err != nil {
+	if err := c.song(ctx, "/track/"+strconv.FormatInt(id, 10), &t); err != nil {
 		return nil, err
 	}
 	if strings.Contains(t.Album.Cover, "/cover//") { // the grey one, as of artists
@@ -438,7 +505,8 @@ func post(ctx context.Context, client *http.Client, base, method, name, version 
 	switch {
 	case err != nil:
 		return nil, fmt.Errorf("%s: %w", method, err)
-	case status == http.StatusTooManyRequests:
+	case status == http.StatusTooManyRequests, status == http.StatusForbidden:
+		// 403 is the page "Sorry..." an address gets that asked too much.
 		return nil, errLimited
 	case status == http.StatusNotFound:
 		return nil, errGone
@@ -519,6 +587,34 @@ func parseWords(b []byte) ([]Line, error) {
 		}
 	}
 	return nil, errGone
+}
+
+// signedIn is uploads asked through the helper of the engine (its
+// GET /candidates), whose requests are of an account of YouTube.
+func (c *catalogs) signedIn(ctx context.Context, q string) ([]Video, error) {
+	var in struct {
+		Candidates []struct {
+			ID       string  `json:"video_id"`
+			Title    string  `json:"title"`
+			Channel  string  `json:"channel"`
+			Duration float64 `json:"duration"`
+		} `json:"candidates"`
+	}
+	err := c.get(ctx, c.account+"/candidates?"+url.Values{"q": {q}, "limit": {strconv.Itoa(min(maxRows, 20))}}.Encode(), &in)
+	if errors.Is(err, errGone) {
+		return []Video{}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	out := []Video{}
+	for _, v := range in.Candidates {
+		if !validID(v.ID) {
+			continue
+		}
+		out = append(out, Video{ID: v.ID, Title: v.Title, Artists: []string{v.Channel}, Seconds: int(v.Duration)})
+	}
+	return out, nil
 }
 
 // uploads returns what the search of YouTube itself finds for q: it knows a

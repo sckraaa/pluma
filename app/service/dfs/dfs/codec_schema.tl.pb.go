@@ -101,6 +101,11 @@ var clazzIdRegisters2 = map[int32]func() mtproto.TLObject{
 			Constructor: -137863533,
 		}
 	},
+	-2005066713: func() mtproto.TLObject { // 0x887d1c27 pluma: task 157
+		return &TLDfsReadUploadedFile{
+			Constructor: -2005066713,
+		}
+	},
 }
 
 func NewTLObjectByClassID(classId int32) mtproto.TLObject {
@@ -905,6 +910,55 @@ func (m *TLDfsDownloadMusicFile) Decode(dBuf *mtproto.DecodeBuf) error {
 
 		m.Path = dBuf.String()
 		m.Size = dBuf.Long()
+		m.Offset = dBuf.Long()
+		m.Limit = dBuf.Int()
+		return dBuf.GetError()
+
+	default:
+		// log.Errorf("")
+	}
+	return dBuf.GetError()
+}
+
+// TLDfsReadUploadedFile (pluma: task 157)
+///////////////////////////////////////////////////////////////////////////////
+
+func (m *TLDfsReadUploadedFile) Encode(x *mtproto.EncodeBuf, layer int32) error {
+	switch uint32(m.Constructor) {
+	case 0x887d1c27:
+		x.UInt(0x887d1c27)
+
+		// no flags
+
+		x.Long(m.GetCreator())
+		if err := m.GetFile().Encode(x, layer); err != nil {
+			return err
+		}
+		x.Long(m.GetOffset())
+		x.Int(m.GetLimit())
+
+	default:
+		// log.Errorf("")
+	}
+
+	return nil
+}
+
+func (m *TLDfsReadUploadedFile) CalcByteSize(layer int32) int {
+	return 0
+}
+
+func (m *TLDfsReadUploadedFile) Decode(dBuf *mtproto.DecodeBuf) error {
+	switch uint32(m.Constructor) {
+	case 0x887d1c27:
+
+		// not has flags
+
+		m.Creator = dBuf.Long()
+		m.File = &mtproto.InputFile{}
+		if err := m.File.Decode(dBuf); err != nil {
+			return err
+		}
 		m.Offset = dBuf.Long()
 		m.Limit = dBuf.Int()
 		return dBuf.GetError()

@@ -45,17 +45,19 @@ const (
 	CoverSize = 1000
 	// coverRetry is when a failed cover is tried again, coverRecheck when
 	// an item the engine had no cover for is asked again.
-	coverRetry   = 5 * time.Minute
+	coverRetry   = time.Minute
 	coverRecheck = 7 * 24 * time.Hour
 	// coverTimeout bounds the fetch and the storing of one cover.
 	coverTimeout = 30 * time.Second
 	// coverFetches is how many covers are fetched at once; those of an
 	// answer beyond them wait for their turn, the first ones first.
-	coverFetches = 6
-	// coverBusy is how long a cover waits when the engine had no slot, and
-	// coverTries how many times.
-	coverBusy  = 2 * time.Second
-	coverTries = 5
+	coverFetches = 8
+	// coverBusy is how long a cover waits when the engine had no slot or a
+	// source did not answer; it is asked for at most coverTries times in
+	// the first case and coverFaults in the second.
+	coverBusy   = 2 * time.Second
+	coverTries  = 5
+	coverFaults = 2
 )
 
 // due reports whether the cover is to be fetched now.
@@ -118,15 +120,24 @@ func (r *Registry) EnsureCovers(ctx context.Context, covers []*Cover, wait time.
 	}
 }
 
-// fetchTurn fetches a cover in its turn, again while the engine is busy.
+// fetchTurn fetches a cover in its turn, again while the engine is busy and
+// once more when a source did not answer: who looks at the list now would
+// not see the cover otherwise, however short the failure was.
 func (r *Registry) fetchTurn(ctx context.Context, c *Cover) (photo []byte, err error) {
+	faults := 0
 	for range coverTries {
 		r.fetching <- struct{}{}
 		fctx, cancel := context.WithTimeout(ctx, coverTimeout)
 		photo, err = r.fetchCover(fctx, c)
 		cancel()
 		<-r.fetching
-		if !errors.Is(err, engine.ErrNoSlot) {
+		switch {
+		case errors.Is(err, engine.ErrNoSlot):
+		case errors.Is(err, engine.ErrUnavailable), errors.Is(err, clips.ErrUnavailable):
+			if faults++; faults == coverFaults {
+				return photo, err
+			}
+		default:
 			return photo, err
 		}
 		time.Sleep(coverBusy)

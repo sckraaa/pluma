@@ -60,6 +60,7 @@ func (c *MusicCore) failLibrary(method string, err error) error {
 		{musiclibrary.ErrTitle, mtproto.ErrTitleInvalid},
 		{musiclibrary.ErrAbout, mtproto.ErrAboutTooLong},
 		{musiclibrary.ErrTooMany, mtproto.ErrLimitInvalid},
+		{musiclibrary.ErrTransfer, mtproto.ErrInputRequestInvalid},
 	} {
 		if errors.Is(err, e.is) {
 			return e.answer
@@ -152,6 +153,12 @@ func (c *MusicCore) itemsWaiting(viewer int64, entries []musiclibrary.Entry, cou
 // those their owners set or those drawn of their tracks (covers.go).
 func (c *MusicCore) playlists(viewer int64, list []*musiclibrary.PlaylistInfo) ([]*mtproto.PlumaMusicPlaylist, error) {
 	c.drawCovers(list)
+	return c.asTheyAre(viewer, list), nil
+}
+
+// asTheyAre are the playlists with the covers they have now, drawn of the
+// tracks they had once.
+func (c *MusicCore) asTheyAre(viewer int64, list []*musiclibrary.PlaylistInfo) []*mtproto.PlumaMusicPlaylist {
 	out := make([]*mtproto.PlumaMusicPlaylist, 0, len(list))
 	for _, p := range list {
 		m := &mtproto.PlumaMusicPlaylist{
@@ -171,7 +178,7 @@ func (c *MusicCore) playlists(viewer int64, list []*musiclibrary.PlaylistInfo) (
 		}
 		out = append(out, mtproto.MakeTLPlumaMusicPlaylist(m).To_PlumaMusicPlaylist())
 	}
-	return out, nil
+	return out
 }
 
 // playlist answers the playlist of id, which was just written.

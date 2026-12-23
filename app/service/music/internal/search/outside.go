@@ -17,9 +17,11 @@ package search
 
 import (
 	"context"
+	"errors"
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
@@ -59,6 +61,9 @@ const (
 	// many.
 	minRemix = 60
 	maxRemix = 12 * 60
+	// titledWait is how long an answer that is a song called just like the
+	// query waits for another that has the query for a line.
+	titledWait = 4 * time.Second
 	// outsideTimeout bounds all that is asked outside for one query.
 	outsideTimeout = 12 * time.Second
 )
@@ -95,13 +100,19 @@ func wantsRemix(query string) bool { return hasAny(query, remixWords) }
 // video: YouTube Music finds music alone, and of that those are taken that
 // their makers call a remix and that have every word of the query in the
 // title.
-func (s *Searcher) remixes(ctx context.Context, query string) []clips.Video {
+func (s *Searcher) remixes(ctx context.Context, query string, refused *atomic.Bool) []clips.Video {
 	text := query
 	if !wantsRemix(query) {
 		text += " slowed reverb remix"
 	}
 	list, err := s.outside.Videos(ctx, text)
+	if errors.Is(err, clips.ErrLimited) {
+		// The search of all uploads has another way when YouTube refuses
+		// this address.
+		list, err = s.outside.Uploads(ctx, text)
+	}
 	if err != nil {
+		refused.Store(true)
 		logx.WithContext(ctx).Infof("search: uploads: %v", err)
 		return nil
 	}
@@ -164,21 +175,30 @@ func guesses(list []clips.Video) []guess {
 	return out[:min(len(out), lineSongs)]
 }
 
+// sung is a track found by a line. proved is a line that is in the words
+// written down for it, not only in the uploads.
+type sung struct {
+	row    Row
+	proved bool
+}
+
 // byLine returns the tracks query is a line of. YouTube knows songs by their
 // words; which song an upload is of is proved by the words written down for
 // it, or by several uploads being of one song.
-func (s *Searcher) byLine(ctx context.Context, query string) []Row {
+func (s *Searcher) byLine(ctx context.Context, query string, refused *atomic.Bool) []sung {
 	list, err := s.outside.Uploads(ctx, query+" текст песни")
 	if err != nil {
+		refused.Store(true)
 		logx.WithContext(ctx).Infof("search: by a line: %v", err)
 		return nil
 	}
 	songs := guesses(list)
-	found := make([]Row, len(songs))
+	found := make([]sung, len(songs))
 	var wg sync.WaitGroup
 	for i, g := range songs {
 		wg.Go(func() {
-			if g.votes < lineAgree && !s.sings(ctx, g.text, query) {
+			proved := s.sings(ctx, g.text, query)
+			if g.votes < lineAgree && !proved {
 				return
 			}
 			src := newSource(s, 0, known)
@@ -195,12 +215,12 @@ func (s *Searcher) byLine(ctx context.Context, query string) []Row {
 				return
 			}
 			if len(a.Tracks) > 0 {
-				found[i] = a.Tracks[0]
+				found[i] = sung{row: a.Tracks[0], proved: proved}
 			}
 		})
 	}
 	wg.Wait()
-	return slices.DeleteFunc(found, func(r Row) bool { return r.ID == 0 })
+	return slices.DeleteFunc(found, func(f sung) bool { return f.row.ID == 0 })
 }
 
 // sings reports whether the words written down for the song have the line.
@@ -227,8 +247,28 @@ type extra struct {
 	remixes []Row
 }
 
-func none() <-chan []Row {
-	ch := make(chan []Row)
+// titled reports whether the best answer is a song whose title alone has
+// every word of the query: somebody may have called an upload by the best
+// known line of another song.
+func titled(query string, ranked musicquery.Answer) bool {
+	return ranked.Top == musicquery.KindSong && len(ranked.Songs) > 0 &&
+		musicquery.Named(musicquery.SearchKey(ranked.Songs[0].Title), musicquery.KeyWords(query))
+}
+
+// tracks returns the rows of songs; with proved only those whose words have
+// the line.
+func tracks(songs []sung, proved bool) []Row {
+	var out []Row
+	for _, s := range songs {
+		if s.proved || !proved {
+			out = append(out, s.row)
+		}
+	}
+	return out
+}
+
+func none[T any]() <-chan []T {
+	ch := make(chan []T)
 	close(ch)
 	return ch
 }
@@ -242,28 +282,31 @@ func remixWait(query string) time.Duration {
 	return 2 * time.Second
 }
 
+// beside runs fn beside the search that asked for it.
+func beside[T any](ctx context.Context, fn func(context.Context) []T) <-chan []T {
+	ch := make(chan []T, 1)
+	go func() {
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), outsideTimeout)
+		defer cancel()
+		ch <- fn(ctx)
+	}()
+	return ch
+}
+
 // lookOutside starts to look for query outside the catalog; the answer waits
-// for what it needs of it.
-func (s *Searcher) lookOutside(ctx context.Context, query string) (line, remixes <-chan []Row) {
+// for what it needs of it. refused is set, before the channels answer, when
+// what is outside could not be asked: nothing found is not the answer then.
+func (s *Searcher) lookOutside(ctx context.Context, query string, refused *atomic.Bool) (line <-chan []sung, remixes <-chan []Row) {
 	if s.outside == nil {
-		return none(), none()
+		return none[sung](), none[Row]()
 	}
-	start := func(fn func(context.Context) []Row) <-chan []Row {
-		ch := make(chan []Row, 1)
-		go func() {
-			ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), outsideTimeout)
-			defer cancel()
-			ch <- fn(ctx)
-		}()
-		return ch
-	}
-	line = none()
+	line = none[sung]()
 	if len(musicquery.Tokens(query)) >= lineWords {
-		line = start(func(ctx context.Context) []Row { return s.byLine(ctx, query) })
+		line = beside(ctx, func(ctx context.Context) []sung { return s.byLine(ctx, query, refused) })
 	}
-	remixes = start(func(ctx context.Context) []Row {
+	remixes = beside(ctx, func(ctx context.Context) []Row {
 		var out []Row
-		for _, v := range s.remixes(ctx, query) {
+		for _, v := range s.remixes(ctx, query, refused) {
 			id, err := s.catalog.RegisterUpload(ctx, v)
 			if err != nil {
 				logx.WithContext(ctx).Errorf("search: an upload: %v", err)

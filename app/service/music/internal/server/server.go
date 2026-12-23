@@ -83,6 +83,9 @@ func (s *Server) startBackground() {
 	s.background.RunSafe(func() { s.svcCtx.Watch.Run(ctx) })
 	s.background.RunSafe(func() { core.MeasureLibraries(ctx, s.svcCtx.Library) })
 	s.background.RunSafe(func() { s.svcCtx.Home.Run(ctx) })
+	if s.svcCtx.Transfers != nil {
+		s.background.RunSafe(func() { s.svcCtx.Transfers.Run(ctx) })
+	}
 	s.background.RunSafe(func() { s.svcCtx.Registry.KeepDroppingPlaceholders(ctx) })
 	s.background.RunSafe(func() {
 		n, err := s.svcCtx.Registry.UpdateSearchKeys(ctx)

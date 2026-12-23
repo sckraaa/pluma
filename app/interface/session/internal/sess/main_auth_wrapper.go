@@ -907,7 +907,7 @@ func runsAside(req mtproto.TLObject) bool {
 	case *mtproto.TLMessagesGetBotCallbackAnswer, *mtproto.TLMessagesGetInlineBotResults, *mtproto.TLUploadGetWebFile,
 		*mtproto.TLMessagesGetBotWidgetQueryAnswer,
 		*mtproto.TLPlumaMusicGetAlbum, *mtproto.TLPlumaMusicGetArtist, *mtproto.TLPlumaMusicGetTrackFile, *mtproto.TLPlumaMusicGetTrackClip, *mtproto.TLPlumaMusicSearch,
-		*mtproto.TLPlumaMusicGetRadio, *mtproto.TLPlumaMusicGetLyrics:
+		*mtproto.TLPlumaMusicGetRadio, *mtproto.TLPlumaMusicGetLyrics, *mtproto.TLPlumaMusicStartTransfer:
 		return true
 	}
 	return false

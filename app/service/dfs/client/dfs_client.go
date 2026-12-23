@@ -37,6 +37,7 @@ type DfsClient interface {
 	DfsUploadedProfilePhoto(ctx context.Context, in *dfs.TLDfsUploadedProfilePhoto) (*mtproto.Photo, error)
 	DfsImportDocument(ctx context.Context, in *dfs.TLDfsImportDocument) (*mtproto.Document, error)
 	DfsDownloadMusicFile(ctx context.Context, in *dfs.TLDfsDownloadMusicFile) (*mtproto.Upload_File, error)
+	DfsReadUploadedFile(ctx context.Context, in *dfs.TLDfsReadUploadedFile) (*mtproto.Upload_File, error)
 }
 
 type defaultDfsClient struct {
@@ -201,4 +202,15 @@ func (m *defaultDfsClient) DfsDownloadMusicFile(ctx context.Context, in *dfs.TLD
 	}
 	client := dfs.NewRPCDfsClient(m.cli.Conn())
 	return client.DfsDownloadMusicFile(ctx, in)
+}
+
+// DfsReadUploadedFile
+// pluma: dfs.readUploadedFile creator:long file:InputFile offset:long limit:int = upload.File;
+func (m *defaultDfsClient) DfsReadUploadedFile(ctx context.Context, in *dfs.TLDfsReadUploadedFile) (*mtproto.Upload_File, error) {
+	md := metadata.RpcMetadataFromIncoming(ctx)
+	if md != nil {
+		ctx, _ = metadata.RpcMetadataToOutgoing(ctx, md)
+	}
+	client := dfs.NewRPCDfsClient(m.cli.Conn())
+	return client.DfsReadUploadedFile(ctx, in)
 }

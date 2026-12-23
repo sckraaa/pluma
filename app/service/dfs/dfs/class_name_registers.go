@@ -25,6 +25,7 @@ const (
 	Predicate_dfs_uploadedProfilePhoto     = "dfs_uploadedProfilePhoto"
 	Predicate_dfs_importDocument           = "dfs_importDocument"
 	Predicate_dfs_downloadMusicFile        = "dfs_downloadMusicFile"
+	Predicate_dfs_readUploadedFile         = "dfs_readUploadedFile"
 )
 
 var clazzNameRegisters2 = map[string]map[int]int32{
@@ -84,6 +85,10 @@ var clazzNameRegisters2 = map[string]map[int]int32{
 		0: -137863533, // 0xf7c85e93
 
 	},
+	Predicate_dfs_readUploadedFile: { // pluma: task 157
+		0: -2005066713, // 0x887d1c27
+
+	},
 }
 
 var clazzIdNameRegisters2 = map[int32]string{
@@ -101,6 +106,7 @@ var clazzIdNameRegisters2 = map[int32]string{
 	-1549129612: Predicate_dfs_uploadedProfilePhoto,     // 0xa3aa2874
 	-912818358:  Predicate_dfs_importDocument,           // 0xc9977f4a pluma: task 024
 	-137863533:  Predicate_dfs_downloadMusicFile,        // 0xf7c85e93 pluma: task 135
+	-2005066713: Predicate_dfs_readUploadedFile,         // 0x887d1c27 pluma: task 157
 
 }
 

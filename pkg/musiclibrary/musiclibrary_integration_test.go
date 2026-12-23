@@ -458,6 +458,9 @@ func TestDeleteUser(t *testing.T) {
 			t.Fatal(ok, err)
 		}
 	}
+	for _, u := range []int64{alice, bob} {
+		f.must(f.AddTransfers(ctx, u, []NewTransfer{{Title: "Liked", Favorites: true, Names: []TransferName{{Title: "t", Artist: "p"}}}}))
+	}
 	for range 2 {
 		f.must(f.DeleteUser(ctx, alice))
 	}
@@ -467,6 +470,8 @@ func TestDeleteUser(t *testing.T) {
 		"SELECT COUNT(*) FROM music_library":         2, // bob's playlist and track
 		"SELECT COUNT(*) FROM music_plays":           1,
 		"SELECT COUNT(*) FROM music_history_clears":  1,
+		"SELECT COUNT(*) FROM music_transfers":       1,
+		"SELECT COUNT(*) FROM music_transfer_tracks": 1,
 	} {
 		if n := f.count(query); n != want {
 			t.Errorf("%s: %d, want %d", query, n, want)

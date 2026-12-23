@@ -62,9 +62,11 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"strconv"
+	"strings"
 	"syscall"
 	"time"
 )
@@ -92,6 +94,9 @@ type config struct {
 	work     string
 	maxBytes int64
 	parallel int
+	// account is the helper of the engine, which is signed in to YouTube;
+	// empty without one.
+	account string
 }
 
 func configFromEnv(getenv func(string) string) (config, error) {
@@ -111,6 +116,11 @@ func configFromEnv(getenv func(string) string) (config, error) {
 	if v := getenv("CLIPS_PARALLEL"); v != "" {
 		if c.parallel, err = strconv.Atoi(v); err != nil || c.parallel < 1 || c.parallel > 16 {
 			return c, errors.New("CLIPS_PARALLEL must be a number from 1 to 16")
+		}
+	}
+	if c.account = strings.TrimSuffix(getenv("CLIPS_ACCOUNT_URL"), "/"); c.account != "" {
+		if u, err := url.Parse(c.account); err != nil || u.Scheme != "http" || u.Host == "" || u.Path != "" {
+			return c, errors.New("CLIPS_ACCOUNT_URL must be http://host:port")
 		}
 	}
 	return c, nil

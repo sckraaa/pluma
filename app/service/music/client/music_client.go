@@ -52,6 +52,10 @@ type MusicClient interface {
 	PlumaMusicGetPlayer(ctx context.Context, in *mtproto.TLPlumaMusicGetPlayer) (*mtproto.PlumaMusic_Player, error)
 	PlumaMusicSavePlayer(ctx context.Context, in *mtproto.TLPlumaMusicSavePlayer) (*mtproto.Bool, error)
 	PlumaMusicSetPlaylistCover(ctx context.Context, in *mtproto.TLPlumaMusicSetPlaylistCover) (*mtproto.PlumaMusicPlaylist, error)
+	PlumaMusicStartTransfer(ctx context.Context, in *mtproto.TLPlumaMusicStartTransfer) (*mtproto.Vector_PlumaMusicTransfer, error)
+	PlumaMusicGetTransfers(ctx context.Context, in *mtproto.TLPlumaMusicGetTransfers) (*mtproto.Vector_PlumaMusicTransfer, error)
+	PlumaMusicGetTransferMissing(ctx context.Context, in *mtproto.TLPlumaMusicGetTransferMissing) (*mtproto.Vector_String, error)
+	PlumaMusicDeleteTransfer(ctx context.Context, in *mtproto.TLPlumaMusicDeleteTransfer) (*mtproto.Bool, error)
 }
 
 type defaultMusicClient struct {
@@ -204,4 +208,24 @@ func (m *defaultMusicClient) PlumaMusicSavePlayer(ctx context.Context, in *mtpro
 // PlumaMusicSetPlaylistCover is plumaMusic.setPlaylistCover flags:# playlist:InputPlumaMusicPlaylist file:flags.0?InputFile = PlumaMusicPlaylist;
 func (m *defaultMusicClient) PlumaMusicSetPlaylistCover(ctx context.Context, in *mtproto.TLPlumaMusicSetPlaylistCover) (*mtproto.PlumaMusicPlaylist, error) {
 	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicSetPlaylistCover(outgoing(ctx), in)
+}
+
+// PlumaMusicStartTransfer is plumaMusic.startTransfer flags:# link:flags.0?string file:flags.1?InputFile = Vector<PlumaMusicTransfer>;
+func (m *defaultMusicClient) PlumaMusicStartTransfer(ctx context.Context, in *mtproto.TLPlumaMusicStartTransfer) (*mtproto.Vector_PlumaMusicTransfer, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicStartTransfer(outgoing(ctx), in)
+}
+
+// PlumaMusicGetTransfers is plumaMusic.getTransfers = Vector<PlumaMusicTransfer>;
+func (m *defaultMusicClient) PlumaMusicGetTransfers(ctx context.Context, in *mtproto.TLPlumaMusicGetTransfers) (*mtproto.Vector_PlumaMusicTransfer, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetTransfers(outgoing(ctx), in)
+}
+
+// PlumaMusicGetTransferMissing is plumaMusic.getTransferMissing id:long = Vector<string>;
+func (m *defaultMusicClient) PlumaMusicGetTransferMissing(ctx context.Context, in *mtproto.TLPlumaMusicGetTransferMissing) (*mtproto.Vector_String, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicGetTransferMissing(outgoing(ctx), in)
+}
+
+// PlumaMusicDeleteTransfer is plumaMusic.deleteTransfer id:long = Bool;
+func (m *defaultMusicClient) PlumaMusicDeleteTransfer(ctx context.Context, in *mtproto.TLPlumaMusicDeleteTransfer) (*mtproto.Bool, error) {
+	return mtproto.NewRPCPlumaMusicClient(m.cli.Conn()).PlumaMusicDeleteTransfer(outgoing(ctx), in)
 }

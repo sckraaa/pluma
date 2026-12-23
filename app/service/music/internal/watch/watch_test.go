@@ -67,7 +67,7 @@ func TestCanary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e.Search["the song"] = engine.SearchResult{Songs: []engine.Song{{ID: "s1", Title: "Song"}, {ID: "s2"}}}
+	e.Search["the song"] = engine.SearchResult{Songs: []engine.Song{{ID: "s1", Title: "Song", Duration: 4}, {ID: "s2"}}}
 	w := New(Canary{Query: "the song", Every: time.Hour}, client, nil)
 	sound := enginetest.M4A(100, 4000, 1)
 	for _, tc := range []struct {
@@ -100,6 +100,9 @@ func TestCanary(t *testing.T) {
 		if ok := value(t, "music_canary_ok", ""); (ok == 1) != (tc.result == "ok") {
 			t.Errorf("%s: music_canary_ok %v", tc.result, ok)
 		}
+	}
+	if got, want := value(t, "music_canary_kbps", ""), float64(len(sound))*8/1000/4; got != want {
+		t.Errorf("music_canary_kbps %v, want %v", got, want)
 	}
 	w.canary.Query = "nothing found"
 	if w.run(t.Context()) {

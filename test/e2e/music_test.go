@@ -29,11 +29,14 @@ import (
 
 // musicParams are the params of initConnection of a client with the Music
 // section: {"pluma_music": 1} (ADR 0077 §6).
-func musicParams() *mtproto.JSONValue {
+func musicParams() *mtproto.JSONValue { return musicParamsOf(1) }
+
+// musicParamsOf declares a version of the capability.
+func musicParamsOf(version float64) *mtproto.JSONValue {
 	return mtproto.MakeTLJsonObject(&mtproto.JSONValue{Value_VECTORJSONOBJECTVALUE: []*mtproto.JSONObjectValue{
 		mtproto.MakeTLJsonObjectValue(&mtproto.JSONObjectValue{
 			Key:   "pluma_music",
-			Value: mtproto.MakeTLJsonNumber(&mtproto.JSONValue{Value_FLOAT64: 1}).To_JSONValue(),
+			Value: mtproto.MakeTLJsonNumber(&mtproto.JSONValue{Value_FLOAT64: version}).To_JSONValue(),
 		}).To_JSONObjectValue(),
 	}}).To_JSONValue()
 }

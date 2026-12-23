@@ -417,6 +417,9 @@ func (f *Files) inspect(r io.ReaderAt, size int64) (*media, error) { return insp
 // The track is then marked and ErrGone returned.
 func (f *Files) open(ctx context.Context, trackID int64, alive func()) (*incoming, error) {
 	ids, err := f.reg.TrackEngineIDs(ctx, trackID)
+	if errors.Is(err, registry.ErrUnavailable) {
+		return nil, fmt.Errorf("%w: %w", ErrUnavailable, err)
+	}
 	if err != nil {
 		return nil, err
 	}

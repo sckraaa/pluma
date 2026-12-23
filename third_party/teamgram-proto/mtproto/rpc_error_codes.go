@@ -2771,6 +2771,15 @@ var (
 	// ErrMusicPlaylistInvalid
 	// | 400 | MUSIC_PLAYLIST_INVALID | No playlist has this id and access hash, or it is not the caller's to change. |
 	ErrMusicPlaylistInvalid = status.Error(ErrBadRequest, "MUSIC_PLAYLIST_INVALID")
+	// ErrMusicLinkInvalid
+	// | 400 | MUSIC_LINK_INVALID | The link leads to no list of another music service, or to a private one. |
+	ErrMusicLinkInvalid = status.Error(ErrBadRequest, "MUSIC_LINK_INVALID")
+	// ErrMusicFileInvalid
+	// | 400 | MUSIC_FILE_INVALID | The file has no list of tracks. |
+	ErrMusicFileInvalid = status.Error(ErrBadRequest, "MUSIC_FILE_INVALID")
+	// ErrMusicTransfersTooMuch
+	// | 400 | MUSIC_TRANSFERS_TOO_MUCH | Too many lists of the user wait to be moved. |
+	ErrMusicTransfersTooMuch = status.Error(ErrBadRequest, "MUSIC_TRANSFERS_TOO_MUCH")
 )
 
 // NewErrRedirectToX
