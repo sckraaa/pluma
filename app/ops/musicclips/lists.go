@@ -35,7 +35,7 @@ import (
 
 const (
 	// maxListTracks bounds the tracks of a list, as those of a playlist.
-	maxListTracks = 5000
+	maxListTracks = 10000
 	maxListPage   = 16 << 20
 	// browserAgent: the pages of lists are made for browsers, others get an
 	// empty one.
@@ -49,7 +49,10 @@ var errNoList = fmt.Errorf("the link leads to no list: %w", errGone)
 // List is a list of another service. Total is how many tracks it has there,
 // more than Tracks when its page does not show them all.
 type List struct {
-	Title  string      `json:"title"`
+	Title string `json:"title"`
+	// Source tells the list among those of all services, whatever link leads
+	// to it.
+	Source string      `json:"source"`
 	Total  int         `json:"total"`
 	Tracks []ListTrack `json:"tracks"`
 }
@@ -182,7 +185,7 @@ func (l *lists) ofSpotify(ctx context.Context, kind, id string) (*List, error) {
 	if entity == nil {
 		return nil, errGone // a private one, or none
 	}
-	out := &List{Title: entity.Name}
+	out := &List{Title: entity.Name, Source: "spotify:" + kind + ":" + id}
 	for _, t := range entity.Tracks {
 		if t.Type == "" || t.Type == "track" {
 			out.add(t.Title, t.Subtitle, t.Duration/1000)
@@ -249,7 +252,7 @@ func (l *lists) ofApple(ctx context.Context, country, kind, id string) (*List, e
 	if err := json.Unmarshal(m[1], &page); err != nil || len(page.Data) == 0 {
 		return nil, fmt.Errorf("the page of Apple Music: %w", errors.Join(err, errors.New("no list")))
 	}
-	out := &List{}
+	out := &List{Source: "apple:" + kind + ":" + id}
 	for _, s := range page.Data[0].Data.Sections {
 		switch s.Kind {
 		case "containerDetailHeaderLockup":
@@ -284,7 +287,7 @@ func (l *lists) ofYouTube(ctx context.Context, id string) (*List, error) {
 	if err != nil {
 		return nil, fmt.Errorf("the list: %w", err)
 	}
-	out := &List{}
+	out := &List{Source: "youtube:" + id}
 	var head struct {
 		Title  text `json:"title"`
 		Second text `json:"secondSubtitle"`

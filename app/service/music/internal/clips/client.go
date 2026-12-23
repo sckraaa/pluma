@@ -111,6 +111,8 @@ func (c *Client) Videos(ctx context.Context, query string) ([]Video, error) {
 // List is a list of another music service.
 type List struct {
 	Title string `json:"title"`
+	// Source tells the list among those of all services.
+	Source string `json:"source"`
 	// Total is how many tracks the list has there.
 	Total  int `json:"total"`
 	Tracks []struct {

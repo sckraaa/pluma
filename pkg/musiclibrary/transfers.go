@@ -27,13 +27,13 @@ import (
 
 const (
 	// MaxTransfers bounds the lists of a user that wait to be moved.
-	MaxTransfers = 200
+	MaxTransfers = 500
 	// TransfersKept is how long a finished transfer is told of.
 	TransfersKept = 30 * 24 * time.Hour
 	// transferTries is after how many failed searches a name is given up.
 	transferTries = 5
 	// transfersShown bounds the transfers of a user that are answered.
-	transfersShown = 200
+	transfersShown = 500
 )
 
 // ErrTransfer is a transfer that is not there or is another user's.
@@ -70,13 +70,25 @@ type NewTransfer struct {
 	Title     string
 	Favorites bool
 	Listed    int
-	Names     []TransferName // Position is not read
+	// Source tells the list in the other service, empty when nothing does.
+	// Moved again, the list takes the place of its earlier transfer and adds
+	// to the playlist that one made.
+	Source string
+	Names  []TransferName // Position is not read
 }
 
 // AddTransfers keeps lists to be moved for userID, all or none, each with a
 // playlist its tracks come into, empty at first; those liked need none.
 func (s *Store) AddTransfers(ctx context.Context, userID int64, lists []NewTransfer) error {
 	return s.inTx(ctx, "add transfers", func(tx *sql.Tx) error {
+		for _, l := range lists {
+			if l.Source == "" {
+				continue
+			}
+			if _, err := tx.ExecContext(ctx, "DELETE t, n FROM music_transfers t LEFT JOIN music_transfer_tracks n ON n.transfer_id = t.id WHERE t.user_id = ? AND t.source = ?", userID, l.Source); err != nil {
+				return err
+			}
+		}
 		var waiting int
 		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM music_transfers WHERE user_id = ? AND done_at = 0 FOR UPDATE", userID).Scan(&waiting); err != nil {
 			return err
@@ -87,14 +99,23 @@ func (s *Store) AddTransfers(ctx context.Context, userID int64, lists []NewTrans
 		now := s.now().UnixMilli()
 		for _, l := range lists {
 			var playlist int64
-			if !l.Favorites {
+			if !l.Favorites && l.Source != "" {
+				made, err := queryIDs(ctx, tx, "SELECT id FROM music_playlists WHERE owner_id = ? AND source = ? ORDER BY id LIMIT 1", userID, l.Source)
+				if err != nil {
+					return err
+				}
+				if len(made) > 0 {
+					playlist = made[0]
+				}
+			}
+			if !l.Favorites && playlist == 0 {
 				title, err := checkTitle(l.Title)
 				if err != nil {
 					return err
 				}
 				res, err := tx.ExecContext(ctx,
-					"INSERT INTO music_playlists (access_hash, owner_id, title, about, created_at, updated_at) VALUES (?, ?, ?, '', ?, ?)",
-					newAccessHash(), userID, title, now, now)
+					"INSERT INTO music_playlists (access_hash, owner_id, title, about, source, created_at, updated_at) VALUES (?, ?, ?, '', ?, ?, ?)",
+					newAccessHash(), userID, title, l.Source, now, now)
 				if err != nil {
 					return err
 				}
@@ -105,8 +126,8 @@ func (s *Store) AddTransfers(ctx context.Context, userID int64, lists []NewTrans
 					return err
 				}
 			}
-			res, err := tx.ExecContext(ctx, "INSERT INTO music_transfers (user_id, title, favorites, listed, playlist_id, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-				userID, l.Title, l.Favorites, max(l.Listed, len(l.Names)), playlist, now)
+			res, err := tx.ExecContext(ctx, "INSERT INTO music_transfers (user_id, title, favorites, listed, playlist_id, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+				userID, l.Title, l.Favorites, max(l.Listed, len(l.Names)), playlist, l.Source, now)
 			if err != nil {
 				return err
 			}

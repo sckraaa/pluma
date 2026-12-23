@@ -58,7 +58,7 @@ func (c *MusicCore) PlumaMusicStartTransfer(in *mtproto.TLPlumaMusicStartTransfe
 	}
 	fresh := make([]musiclibrary.NewTransfer, len(lists))
 	for i, l := range lists {
-		n := musiclibrary.NewTransfer{Title: title(l.Title), Favorites: l.Favorites, Listed: l.Listed, Names: make([]musiclibrary.TransferName, len(l.Tracks))}
+		n := musiclibrary.NewTransfer{Title: title(l.Title), Favorites: l.Favorites, Listed: l.Listed, Source: l.Source, Names: make([]musiclibrary.TransferName, len(l.Tracks))}
 		for j, t := range l.Tracks {
 			n.Names[j] = musiclibrary.TransferName{Title: t.Title, Artist: t.Artist, Seconds: t.Seconds}
 		}
@@ -101,7 +101,7 @@ func (c *MusicCore) listOfLink(link string) ([]transfer.List, error) {
 	case len(l.Tracks) == 0:
 		return nil, mtproto.ErrMusicLinkInvalid
 	}
-	out := transfer.List{Title: l.Title, Listed: l.Total}
+	out := transfer.List{Title: l.Title, Listed: l.Total, Source: l.Source}
 	for _, t := range l.Tracks[:min(len(l.Tracks), transfer.MaxTracks)] {
 		out.Add(t.Title, t.Artist, int(t.Seconds))
 	}
@@ -131,8 +131,17 @@ func (c *MusicCore) listsOfFile(file *mtproto.InputFile) ([]transfer.List, error
 		}
 	}
 	lists, err := transfer.ReadFile(file.GetName(), data)
+	if errors.Is(err, transfer.ErrMany) {
+		return nil, mtproto.ErrMusicTransfersTooMuch
+	}
 	if err != nil {
 		return nil, mtproto.ErrMusicFileInvalid
+	}
+	for i := range lists {
+		if lists[i].Source != "" {
+			// What a file says does not pass for a list read by a link.
+			lists[i].Source = "file:" + lists[i].Source
+		}
 	}
 	return lists, nil
 }

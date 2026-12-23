@@ -68,6 +68,16 @@ func TestReadFile(t *testing.T) {
 				{Title: "Любимые треки", Favorites: true, Tracks: []Track{{"Группа крови", "Кино", 0}, {"Panama", "Van Halen", 0}}},
 			},
 		},
+		"library.csv": { // of an iPhone: two playlists of one name, a loved song twice
+			[]byte("Track name,Artist name,Duration (ms),Type,Playlist name,Playlist id\n" +
+				"\"One\",\"A\",1000,Favorite,\"\",songs\n\"Two\",\"A\",2000,Favorite,\"\",songs\n\"Three\",\"B\",3000,Playlist,\"Road\",1\n" +
+				"\"One\",\"A\",1000,Playlist,\"Road\",2\n\"Two\",\"A\",2000,Playlist,\"Favorite Songs\",3\n"),
+			[]List{
+				{Favorites: true, Source: "songs", Tracks: []Track{{"One", "A", 1}, {"Two", "A", 2}}},
+				{Title: "Road", Source: "1", Tracks: []Track{{"Three", "B", 3}}},
+				{Title: "Road", Source: "2", Tracks: []Track{{"One", "A", 1}}},
+			},
+		},
 		"summer_2026.csv": {
 			[]byte("\"Track URI\",\"Track Name\",\"Album Name\",\"Artist Name(s)\",\"Release Date\",\"Duration (ms)\"\n\"spotify:track:1\",\"Like That\",\"WE\",\"Future;Metro Boomin\",\"2024\",\"267706\"\n"),
 			[]List{{Title: "summer_2026", Tracks: []Track{{"Like That", "Future;Metro Boomin", 267}}}},
@@ -118,6 +128,17 @@ func TestReadFileWithoutList(t *testing.T) {
 		if got, err := ReadFile(name, data); !errors.Is(err, ErrFile) {
 			t.Errorf("%s: %+v, %v", name, got, err)
 		}
+	}
+}
+
+func TestReadFileRefusesTooManyLists(t *testing.T) {
+	var b strings.Builder
+	b.WriteString("Track name,Artist name,Playlist name\n")
+	for i := range MaxLists + 1 {
+		fmt.Fprintf(&b, "Song,Somebody,List %d\n", i)
+	}
+	if got, err := ReadFile("many.csv", []byte(b.String())); !errors.Is(err, ErrMany) {
+		t.Fatalf("%d lists, %v", len(got), err)
 	}
 }
 
