@@ -33,6 +33,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"sync/atomic"
 	"time"
 
 	"github.com/teamgram/teamgram-server/app/service/music/internal/clips"
@@ -185,9 +186,10 @@ func (s *Searcher) start(ctx context.Context, key, query string) <-chan singlefl
 func (s *Searcher) ask(ctx context.Context, query string, engineErr error) (*Answer, error) {
 	src := newSource(s, 0, known)
 	src.engineErr = engineErr
+	var refused atomic.Bool
 	line, remixes := none[sung](), none[Row]()
 	if engineErr == nil {
-		line, remixes = s.lookOutside(ctx, query)
+		line, remixes = s.lookOutside(ctx, query, &refused)
 		// The second spelling is asked for beside the first: most queries
 		// that need one need just it.
 		if v := musicquery.Variants(query); len(v) > 1 {
@@ -222,6 +224,9 @@ func (s *Searcher) ask(ctx context.Context, query string, engineErr error) (*Ans
 			}
 		}
 		out.join(query, found)
+		if refused.Load() {
+			at = 0
+		}
 		out.At = at
 	}
 	switch {

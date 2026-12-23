@@ -4161,6 +4161,15 @@ TLPlumaMusicTrackFile.BetterPending
 TLPlumaMusicTrackFile.Document
 TLPlumaMusicTrackFile.Quality
 TLPlumaMusicTrackFile.Track
+TLPlumaMusicTransfer.Done
+TLPlumaMusicTransfer.Favorites
+TLPlumaMusicTransfer.Id
+TLPlumaMusicTransfer.Listed
+TLPlumaMusicTransfer.Missing
+TLPlumaMusicTransfer.Moved
+TLPlumaMusicTransfer.Playlist
+TLPlumaMusicTransfer.Title
+TLPlumaMusicTransfer.Total
 TLPlumaUserListening.Expires
 TLPlumaUserListening.Track
 TLPlumaUserListening.UserId
