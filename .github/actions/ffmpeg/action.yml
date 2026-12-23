@@ -8,24 +8,28 @@ description: Installs ffmpeg from the packages kept in the cache
 runs:
   using: composite
   steps:
+    # The build machine has it installed.
     - name: Runner image
       id: image
+      if: runner.environment == 'github-hosted'
       shell: bash
       run: echo "version=${ImageOS:?}-${ImageVersion:?}" >>"$GITHUB_OUTPUT"
 
     - name: Restore ffmpeg packages
       id: ffmpeg-debs
+      if: runner.environment == 'github-hosted'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/ffmpeg-debs
         key: ffmpeg-debs-${{ runner.arch }}-${{ steps.image.outputs.version }}
 
     - name: Install ffmpeg
+      if: runner.environment == 'github-hosted'
       shell: bash
       run: '"$GITHUB_ACTION_PATH/install.sh"'
 
     - name: Save ffmpeg packages
-      if: steps.ffmpeg-debs.outputs.cache-hit != 'true'
+      if: runner.environment == 'github-hosted' && steps.ffmpeg-debs.outputs.cache-hit != 'true'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/ffmpeg-debs
