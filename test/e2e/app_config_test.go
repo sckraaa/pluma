@@ -134,9 +134,11 @@ func TestAppConfig(t *testing.T) {
 	}
 	delete(got.(map[string]any), "pluma_music")
 	// Whose data the radio of the Music section stands on (task 138).
+	// Empty is no line, and no key.
 	credit := radioCredit(t)
-	if m, _ := got.(map[string]any); credit == "" || m["pluma_music_radio_credit"] != credit {
-		t.Errorf("pluma_music_radio_credit %q, want MusicRadioCredit of bff.yaml %q", m["pluma_music_radio_credit"], credit)
+	m, _ := got.(map[string]any)
+	if value, ok := m["pluma_music_radio_credit"]; ok != (credit != "") || ok && value != credit {
+		t.Errorf("pluma_music_radio_credit %q (there: %v), want MusicRadioCredit of bff.yaml %q", value, ok, credit)
 	}
 	delete(got.(map[string]any), "pluma_music_radio_credit")
 	if !reflect.DeepEqual(got, any(want)) {

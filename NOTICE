@@ -20,3 +20,8 @@ The server finds the place of a session (city and country) in MaxMind's
 GeoLite City database, which it downloads and does not distribute. This
 product includes GeoLite Data created by MaxMind, available from
 https://www.maxmind.com.
+
+The radio of the Music section stands on the Octo Music Graph by the Octo
+project (https://github.com/winters27/octo), used unchanged and for
+noncommercial purposes under CC BY-NC 4.0
+(https://creativecommons.org/licenses/by-nc/4.0).

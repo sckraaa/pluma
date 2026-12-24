@@ -267,12 +267,11 @@ MusicFileKey: "${MUSIC_FILE_KEY}"
 # and playlists be sent to chats; off or empty is off (docs/ops/music.md).
 MusicEnabled: "${MUSIC_ENABLED}"
 
-# Whose data the radio of the Music section stands on and its licence, which
-# asks for this line (CC BY-NC 4.0, docs/ops/music.md): the clients show it in
-# their About (pluma_music_radio_credit of the app config). The licence wants
-# the creator, the data and the licence named, both with their addresses
-# (section 3(a)(1)). Empty: no line.
-MusicRadioCredit: "Octo Music Graph by the Octo project (github.com/winters27/octo), CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0)"
+# Whose data the radio of the Music section stands on and its licence: a line
+# the clients show at the end of the section's home (pluma_music_radio_credit
+# of the app config). Empty: no line; the credit the licence (CC BY-NC 4.0)
+# asks for is in NOTICE then (docs/ops/music.md).
+MusicRadioCredit: ""
 
 # Pushes are rows of mq_outbox in the database of Mysql (ADR 0012).
 SyncClient:
