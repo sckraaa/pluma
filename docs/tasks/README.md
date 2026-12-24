@@ -133,7 +133,7 @@
 | [158](158-music-feedback.md) | Музыка: замечания владельца после выпуска; реестр — [158-music-checklist.md](158-music-checklist.md) | сервер и Android готовы, остальные клиенты впереди |
 | [162](162-file-access.md) | Доступ к файлам: `access_hash` в `upload.getFile` — сначала считаем несовпадения, потом отказываем | открыта, первый шаг готов |
 | [163](163-message-order.md) | Порядок сообщений: пакеты соединения по порядку, ожидание в `invokeAfterMsg(s)`, файлы не держат сообщения; `top_msg_id = 0` — «темы нет» | готово, в `batch/music-3` |
-| [164](164-music-feedback-clients.md) | Музыка: замечания задачи 158 на iOS, Web, Desktop и macOS | in-progress |
+| [164](164-music-feedback-clients.md) | Музыка: замечания задачи 158 на iOS, Web, Desktop и macOS | done |
 | [165](165-own-build-machine.md) | Быстрые сборки: своя машина, без повторов | in-progress |
 | [166](166-library-sign-in.md) | Музыка: вся медиатека входом в YouTube Music или Spotify | in-progress |
 
