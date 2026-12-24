@@ -310,8 +310,9 @@ func (c *AppConfig) WithMusic() *AppConfig {
 
 // plumaMusicRadioCreditKey names whose data the radio of the Music section
 // stands on and its licence (task 138), read by the patched clients: they
-// show it in their About, in the text of their key PlumaMusicRadioSource,
-// as the licence, CC BY-NC, asks.
+// show it at the end of the section's home, in the text of their key
+// PlumaMusicRadioSource. Without it the credit the licence, CC BY-NC, asks
+// for is in NOTICE.
 const plumaMusicRadioCreditKey = "pluma_music_radio_credit" //nolint:gosec // a key of the app config, no credential
 
 // WithMusicRadioCredit returns the config with pluma_music_radio_credit set
