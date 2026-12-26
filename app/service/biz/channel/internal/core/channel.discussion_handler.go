@@ -16,6 +16,8 @@
 package core
 
 import (
+	"slices"
+
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/app/service/biz/channel/channel"
 	"github.com/teamgram/teamgram-server/app/service/biz/channel/internal/dao"
@@ -61,7 +63,8 @@ func (c *ChannelCore) ChannelGetGroupsForDiscussion(in *channel.TLChannelGetGrou
 // channel.getDiscussionMessage self_id:long channel_id:long msg_id:int = messages.DiscussionMessage;
 //
 // The thread of a post (its copy in the discussion group) or of a message
-// of a supergroup, as self_id sees it: the message the thread starts from,
+// of a supergroup, as self_id sees it: the message the thread starts from
+// (all of them for an album),
 // the newest reply, how far self_id read it and how many replies it has
 // not read (core.telegram.org/method/messages.getDiscussionMessage). The
 // clients then load the replies by the group and that message
@@ -87,7 +90,11 @@ func (c *ChannelCore) ChannelGetDiscussionMessage(in *channel.TLChannelGetDiscus
 	if err != nil {
 		return nil, err
 	}
-	top, err := d.Messages(c.ctx, in.SelfId, t.GroupId, []int32{t.TopId})
+	// The whole album, newest first: the clients take the last message as
+	// the one the thread starts from (discussion.AlbumCopies).
+	ids := slices.Clone(t.Album)
+	slices.Reverse(ids)
+	top, err := d.Messages(c.ctx, in.SelfId, t.GroupId, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -101,6 +108,11 @@ func (c *ChannelCore) ChannelGetDiscussionMessage(in *channel.TLChannelGetDiscus
 	outbox, err := d.ThreadOutboxRead(c.ctx, in.SelfId, t)
 	if err != nil {
 		return nil, err
+	}
+	if len(top) > 0 {
+		if top[len(top)-1].Replies, err = d.ThreadReplies(c.ctx, t, readMax); err != nil {
+			return nil, err
+		}
 	}
 	out := &mtproto.Messages_DiscussionMessage{
 		Messages:    top,

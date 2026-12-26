@@ -377,3 +377,90 @@ func TestChannelDiscussionBasicGroup(t *testing.T) {
 		t.Errorf("linking a group that hides its history: %v, want MEGAGROUP_PREHISTORY_HIDDEN", err)
 	}
 }
+
+// TestChannelAlbumComments: the comments of an album start from the whole
+// album, the first photo last (the clients take the last message as the one
+// the thread starts from), whichever of its posts they are opened by, and a
+// reply to any of its photos is a comment of the same thread.
+func TestChannelAlbumComments(t *testing.T) {
+	t.Parallel()
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	f := newCommentsFixture(ctx, t)
+
+	media := make([]*mtproto.InputSingleMedia, 3)
+	for i := range media {
+		media[i] = mtproto.MakeTLInputSingleMedia(&mtproto.InputSingleMedia{Media: uploadPhoto(ctx, t, f.alice), RandomId: randomID()}).To_InputSingleMedia()
+	}
+	o, err := f.alice.c.Invoke(ctx, &mtproto.TLMessagesSendMultiMedia{
+		Constructor: f.alice.c.Constructor(mtproto.Predicate_messages_sendMultiMedia),
+		Peer:        f.peer(f.alice, f.ch), MultiMedia: media,
+	})
+	if err != nil {
+		t.Fatalf("the album: %v", err)
+	}
+	var posts []int32
+	for _, u := range o.(interface{ To_Updates() *mtproto.Updates }).To_Updates().GetUpdates() {
+		if u.GetPredicateName() == mtproto.Predicate_updateMessageID {
+			posts = append(posts, u.GetId_INT32())
+		}
+	}
+	slices.Sort(posts)
+	if len(posts) != 3 {
+		t.Fatalf("the posts of the album: %v", posts)
+	}
+	single, _ := f.post("another post")
+
+	album := func(u *user, c *mtproto.Chat, id int32) []*mtproto.Message {
+		t.Helper()
+		dm, err := f.discussion(u, c, id)
+		if err != nil {
+			t.Fatalf("messages.getDiscussionMessage of %d: %v", id, err)
+		}
+		got := dm.GetMessages()
+		if len(got) != 3 {
+			t.Fatalf("the thread of %d starts from %d messages, want the 3 of the album", id, len(got))
+		}
+		return got
+	}
+	copies := album(f.bob, f.ch, posts[0])
+	root := copies[2].GetId()
+	for i, m := range copies {
+		if want := posts[2-i]; m.GetFwdFrom().GetChannelPost().GetValue() != want {
+			t.Errorf("copy %d is of post %d, want %d: newest first", i, m.GetFwdFrom().GetChannelPost().GetValue(), want)
+		}
+		if g := m.GetGroupedId().GetValue(); g == 0 || g != copies[0].GetGroupedId().GetValue() {
+			t.Errorf("copy %d has grouped_id %d, want that of the others", i, g)
+		}
+		if (m.GetReplies() != nil) != (i == 2) {
+			t.Errorf("copy %d has replies %v, want them on the first photo alone", i, m.GetReplies())
+		}
+	}
+	if h, err := f.discussion(f.alice, f.ch, single); err != nil || len(h.GetMessages()) != 1 {
+		t.Errorf("the thread of a single post: %v, %v", h.GetMessages(), err)
+	}
+
+	comment := f.comment(f.bob, copies[1].GetId(), "about the second photo")
+	for _, id := range posts {
+		if got := album(f.alice, f.ch, id); got[2].GetId() != root || got[2].GetReplies().GetReplies() != 1 {
+			t.Errorf("the thread of post %d starts from %d with %d replies, want %d with 1", id, got[2].GetId(), got[2].GetReplies().GetReplies(), root)
+		}
+	}
+	album(f.alice, f.gr, copies[0].GetId())
+	o, err = f.alice.c.Invoke(ctx, &mtproto.TLMessagesGetReplies{
+		Constructor: f.alice.c.Constructor(mtproto.Predicate_messages_getReplies),
+		Peer:        f.peer(f.alice, f.gr), MsgId: root, Limit: 10,
+	})
+	if err != nil {
+		t.Fatalf("messages.getReplies: %v", err)
+	}
+	replies := o.(interface {
+		To_Messages_Messages() *mtproto.Messages_Messages
+	}).To_Messages_Messages().GetMessages()
+	if len(replies) != 1 || replies[0].GetId() != comment {
+		t.Fatalf("the comments of the album: %v, want %d", replies, comment)
+	}
+	if r := replies[0].GetReplyTo(); r.GetReplyToMsgId_FLAGINT32().GetValue() != copies[1].GetId() || r.GetReplyToTopId().GetValue() != root {
+		t.Errorf("the comment replies to %d in %d, want %d in %d", r.GetReplyToMsgId_FLAGINT32().GetValue(), r.GetReplyToTopId().GetValue(), copies[1].GetId(), root)
+	}
+}

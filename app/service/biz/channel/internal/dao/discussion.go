@@ -26,6 +26,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/adminlog"
 	"github.com/teamgram/teamgram-server/pkg/channelbox"
 	"github.com/teamgram/teamgram-server/pkg/channelperm"
+	"github.com/teamgram/teamgram-server/pkg/discussion"
 	"github.com/teamgram/teamgram-server/pkg/ghost"
 	"github.com/teamgram/teamgram-server/pkg/sendas"
 	"github.com/teamgram/teamgram-server/pkg/userbox"
@@ -370,6 +371,9 @@ func (d *Dao) GroupsForDiscussion(ctx context.Context, userId int64) ([]int64, e
 type Thread struct {
 	GroupId int64
 	TopId   int32
+	// Album are the messages the thread starts from, oldest first: TopId
+	// alone, or the copies of an album.
+	Album []int32
 	// The post the thread comments on, when it is a post's copy.
 	ChannelId int64
 	PostId    int32
@@ -394,7 +398,8 @@ const RepliersMax = 3
 // copy (comments off, Android answers it with ChannelPostDeleted,
 // ChatActivity.java:35593) or a message that never was, and for any message
 // of a monoforum (task 084): its messages start no threads here, and a
-// thread would be read across the sublists.
+// thread would be read across the sublists. The posts of an album have one
+// thread, that of its first copy (discussion.AlbumCopies).
 func (d *Dao) ThreadOf(ctx context.Context, channelId int64, msgId int32) (*Thread, error) {
 	var posts []struct {
 		GroupId        int64 `db:"group_id"`
@@ -406,7 +411,7 @@ func (d *Dao) ThreadOf(ctx context.Context, channelId int64, msgId int32) (*Thre
 	}
 	t := &Thread{}
 	if len(posts) > 0 {
-		t.GroupId, t.TopId, t.ChannelId, t.PostId = posts[0].GroupId, posts[0].GroupMessageId, channelId, msgId
+		t.GroupId, t.TopId = posts[0].GroupId, posts[0].GroupMessageId
 	} else {
 		var tops []struct {
 			TopId     int32 `db:"top_id"`
@@ -422,19 +427,34 @@ func (d *Dao) ThreadOf(ctx context.Context, channelId int64, msgId int32) (*Thre
 			return nil, mtproto.ErrMsgIdInvalid
 		}
 		t.GroupId, t.TopId = channelId, tops[0].TopId
-		var post []struct {
-			ChannelId int64 `db:"channel_id"`
-			PostId    int32 `db:"post_id"`
-		}
-		if err := d.Mysql.QueryRowsPartial(ctx, &post,
-			"SELECT channel_id, post_id FROM channel_discussion_posts WHERE group_id = ? AND group_message_id = ?", t.GroupId, t.TopId); err != nil {
-			return nil, err
-		}
-		if len(post) > 0 {
-			t.ChannelId, t.PostId = post[0].ChannelId, post[0].PostId
-		}
+	}
+	album, err := discussion.AlbumCopies(inDB{ctx, d}, t.GroupId, t.TopId)
+	if err != nil {
+		return nil, err
+	}
+	t.TopId, t.Album = album[0], album
+	var post []struct {
+		ChannelId int64 `db:"channel_id"`
+		PostId    int32 `db:"post_id"`
+	}
+	if err := d.Mysql.QueryRowsPartial(ctx, &post,
+		"SELECT channel_id, post_id FROM channel_discussion_posts WHERE group_id = ? AND group_message_id = ?", t.GroupId, t.TopId); err != nil {
+		return nil, err
+	}
+	if len(post) > 0 {
+		t.ChannelId, t.PostId = post[0].ChannelId, post[0].PostId
 	}
 	return t, d.threadCounts(ctx, t)
+}
+
+// inDB reads rows of the database outside a transaction.
+type inDB struct {
+	ctx context.Context
+	d   *Dao
+}
+
+func (q inDB) QueryRowsPartial(v any, query string, args ...any) error {
+	return q.d.Mysql.QueryRowsPartial(q.ctx, v, query, args...)
 }
 
 func (d *Dao) threadCounts(ctx context.Context, t *Thread) error {
@@ -592,17 +612,28 @@ func (d *Dao) withReplies(ctx context.Context, selfId, channelId int64, broadcas
 	if err := d.Mysql.QueryRowsPartial(ctx, &pts, "SELECT pts FROM channels WHERE id = ?", channelId); err != nil {
 		return err
 	}
+	albums := map[int32]bool{}
+	for _, m := range messages {
+		albums[m.GetId()] = m.GetGroupedId() != nil
+	}
 	byPost := map[int32]*Thread{}
 	readMax := map[int32]int32{}
 	for _, p := range posts {
 		t := &Thread{GroupId: p.GroupId, TopId: p.GroupMessageId, ChannelId: channelId, PostId: p.PostId}
+		if albums[p.PostId] {
+			album, err := discussion.AlbumCopies(inDB{ctx, d}, t.GroupId, t.TopId)
+			if err != nil {
+				return err
+			}
+			t.TopId = album[0]
+		}
 		if err := d.threadCounts(ctx, t); err != nil {
 			return err
 		}
 		byPost[p.PostId] = t
 		var reads []int32
 		if err := d.Mysql.QueryRowsPartial(ctx, &reads,
-			"SELECT read_max_id FROM channel_thread_reads WHERE user_id = ? AND channel_id = ? AND top_id = ?", selfId, p.GroupId, p.GroupMessageId); err != nil {
+			"SELECT read_max_id FROM channel_thread_reads WHERE user_id = ? AND channel_id = ? AND top_id = ?", selfId, t.GroupId, t.TopId); err != nil {
 			return err
 		}
 		readMax[p.PostId] = first(reads)
@@ -636,4 +667,18 @@ func MessageReplies(t *Thread, readMax int32) *mtproto.MessageReplies {
 		r.ReadMaxId = mtproto.MakeFlagsInt32(readMax)
 	}
 	return mtproto.MakeTLMessageReplies(r).To_MessageReplies()
+}
+
+// ThreadReplies is the messageReplies of the message a thread of a
+// supergroup starts from, not a post's: the clients read its count from
+// messages.discussionMessage, and Web opens no thread without it (tweb
+// appMessagesManager.getDiscussionMessage).
+func (d *Dao) ThreadReplies(ctx context.Context, t *Thread, readMax int32) (*mtproto.MessageReplies, error) {
+	var pts []int32
+	if err := d.Mysql.QueryRowsPartial(ctx, &pts, "SELECT pts FROM channels WHERE id = ?", t.GroupId); err != nil {
+		return nil, err
+	}
+	r := MessageReplies(t, readMax)
+	r.Comments, r.ChannelId, r.RepliesPts = false, nil, first(pts)
+	return r, nil
 }
