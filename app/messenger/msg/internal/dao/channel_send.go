@@ -1152,7 +1152,7 @@ func postCopy(b *userbox.Box, group *channelbox.Channel, channelId int64, post *
 	m.Pinned = false
 	if album := post.GetGroupedId().GetValue(); album != 0 {
 		if albums[album] == 0 {
-			albums[album] = rand.Int64N(math.MaxInt64) + 1
+			albums[album] = rand.Int64N(math.MaxInt64) + 1 //nolint:gosec // an id, not a secret
 		}
 		m.GroupedId = mtproto.MakeFlagsInt64(albums[album])
 	}
