@@ -135,7 +135,7 @@ func TestPartsReader(t *testing.T) {
 }
 
 // TestOpenFileChecksParts: a missing part, a part of another size or a
-// count other than the big file's is refused as Telegram refuses it.
+// count less than the big file's is refused as Telegram refuses it.
 func TestOpenFileChecksParts(t *testing.T) {
 	d, _ := newTestDao(t)
 	ctx := context.Background()
@@ -162,7 +162,7 @@ func TestOpenFileChecksParts(t *testing.T) {
 	}
 	upload(t, d, 1, 4, true, 1024, 1024, 10)
 	if _, err := d.OpenFile(ctx, 1, 4, 2); rpcMessage(err) != "FILE_PARTS_INVALID" {
-		t.Errorf("parts other than the big file's: %v", err)
+		t.Errorf("fewer parts than the big file's: %v", err)
 	}
 	if r, err := d.OpenFile(ctx, 1, 4, 3); err != nil || r.Size() != 2058 {
 		t.Errorf("the big file: %v", err)
@@ -172,6 +172,42 @@ func TestOpenFileChecksParts(t *testing.T) {
 	upload(t, d, 1, 5, false, 1024, 1024, 7)
 	if r, err := d.OpenFile(ctx, 1, 5, 0); err != nil || r.Size() != 2055 {
 		t.Errorf("counted parts: %v", err)
+	}
+}
+
+// TestOpenFileStartedAgain: iOS uploads a video while it is recorded in
+// parts of 128 KB, starts again in parts of 512 KB once it is past 10 MB,
+// under the same id and with the first part last, and names in the message
+// the parts of both. The file is the parts of the total sent with them.
+func TestOpenFileStartedAgain(t *testing.T) {
+	d, _ := newTestDao(t)
+	ctx := context.Background()
+	put := func(n int32, size int, fill byte) []byte {
+		b := bytes.Repeat([]byte{fill}, size)
+		if err := d.WriteFilePartData(ctx, 1, 8, n, b); err != nil {
+			t.Fatal(err)
+		}
+		return b
+	}
+	for n := int32(1); n < 12; n++ {
+		put(n, 1024, 's')
+	}
+	rest := append(put(1, 4096, 'b'), put(2, 4096, 'c')...)
+	rest = append(rest, put(3, 100, 'd')...)
+	want := append(put(0, 4096, 'a'), rest...)
+	if err := d.SetFileInfo(ctx, &model.DfsFileInfo{Creator: 1, FileId: 8, Big: true, FileTotalParts: 4, FirstFilePartSize: 4096, Mtime: time.Now().Unix()}); err != nil {
+		t.Fatal(err)
+	}
+	r, err := d.OpenFile(ctx, 1, 8, 7)
+	if err != nil {
+		t.Fatalf("more parts named than the upload has: %v", err)
+	}
+	got, err := io.ReadAll(r)
+	if err != nil || !bytes.Equal(got, want) {
+		t.Errorf("the file has %d bytes (%v), want the %d of the four parts", len(got), err, len(want))
+	}
+	if _, err := d.OpenFile(ctx, 1, 8, 3); rpcMessage(err) != "FILE_PARTS_INVALID" {
+		t.Errorf("fewer parts named than the upload has: %v", err)
 	}
 }
 
