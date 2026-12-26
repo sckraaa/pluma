@@ -460,7 +460,7 @@ func TestChannelAlbumComments(t *testing.T) {
 	if len(replies) != 1 || replies[0].GetId() != comment {
 		t.Fatalf("the comments of the album: %v, want %d", replies, comment)
 	}
-	if r := replies[0].GetReplyTo(); r.GetReplyToMsgId() != copies[1].GetId() || r.GetReplyToTopId().GetValue() != root {
-		t.Errorf("the comment replies to %d in %d, want %d in %d", r.GetReplyToMsgId(), r.GetReplyToTopId().GetValue(), copies[1].GetId(), root)
+	if r := replies[0].GetReplyTo(); r.GetReplyToMsgId_FLAGINT32().GetValue() != copies[1].GetId() || r.GetReplyToTopId().GetValue() != root {
+		t.Errorf("the comment replies to %d in %d, want %d in %d", r.GetReplyToMsgId_FLAGINT32().GetValue(), r.GetReplyToTopId().GetValue(), copies[1].GetId(), root)
 	}
 }
