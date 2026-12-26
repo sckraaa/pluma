@@ -314,3 +314,51 @@ func TestReadDiscussionUpdates(t *testing.T) {
 		t.Errorf("read_outbox_max_id %d, want %d", dm.GetReadOutboxMaxId().GetValue(), p.comment)
 	}
 }
+
+// TestDiscussionOfAlbum: the thread of an album starts from its copies,
+// newest first, and is the first one's whichever post it is asked by; the
+// first photo gone, it is the next one's.
+func TestDiscussionOfAlbum(t *testing.T) {
+	f := newDiffFixture(t)
+	creator, bob := f.user("Creator"), f.user("Bob")
+	p := f.newDiscussionPost(creator, bob)
+	posts, copies := []int32{p.post}, []int32{p.copyId}
+	for range 2 {
+		f.send(p.channelId, creator, 1)
+		f.send(p.groupId, creator, 1)
+		posts, copies = append(posts, f.top(p.channelId)), append(copies, f.top(p.groupId))
+		f.exec("INSERT INTO channel_discussion_posts (channel_id, post_id, group_id, group_message_id) VALUES (?, ?, ?, ?)", p.channelId, posts[len(posts)-1], p.groupId, copies[len(copies)-1])
+	}
+	for _, id := range copies {
+		m := f.stored(p.groupId, id)
+		m.GroupedId = mtproto.MakeFlagsInt64(77)
+		data, err := jsonx.MarshalToString(m)
+		if err != nil {
+			t.Fatal(err)
+		}
+		f.exec("UPDATE channel_messages SET message_data = ? WHERE channel_id = ? AND id = ?", data, p.groupId, id)
+	}
+	check := func(post int32, replies int32, want ...int32) {
+		t.Helper()
+		r, err := f.discussionMessage(creator, p.channelId, post)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []int32
+		for _, m := range r.GetMessages() {
+			got = append(got, m.GetId())
+		}
+		if !slices.Equal(got, want) {
+			t.Errorf("the thread of post %d starts from %v, want %v", post, got, want)
+			return
+		}
+		if n := r.GetMessages()[len(want)-1].GetReplies(); n.GetReplies() != replies || n.GetComments() {
+			t.Errorf("the replies of post %d: %v, want %d", post, n, replies)
+		}
+	}
+	for _, id := range posts {
+		check(id, 1, copies[2], copies[1], copies[0])
+	}
+	f.exec("UPDATE channel_messages SET deleted = 1 WHERE channel_id = ? AND id = ?", p.groupId, copies[0])
+	check(posts[2], 0, copies[2], copies[1])
+}

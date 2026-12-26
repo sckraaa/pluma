@@ -76,10 +76,19 @@ func (d *Dao) OpenFile(ctx context.Context, ownerId, fileId int64, parts int32) 
 		return newPartsReader(d.parts, fileInfo), nil
 	}
 	if parts > 0 {
-		if fileInfo.Big && fileInfo.FileTotalParts > 0 && fileInfo.FileTotalParts != int(parts) {
+		// The total a big upload gave with its parts is the file's
+		// (upload.saveBigFilePart, file_total_parts). iOS names more in the
+		// message when a video grew past 10 MB while being uploaded: it
+		// starts the file again in parts of 512 KB under the same id, and
+		// counts the small ones sent before too (MultipartUpload.swift,
+		// checkState and MultipartUploadState.effectiveSize). Refused, the
+		// message stays failed. The parts of the total are checked below.
+		switch total := fileInfo.FileTotalParts; {
+		case !fileInfo.Big || total <= 0:
+			fileInfo.FileTotalParts = int(parts)
+		case int(parts) < total:
 			return nil, mtproto.ErrFilePartsInvalid
 		}
-		fileInfo.FileTotalParts = int(parts)
 	}
 	r, err := d.parts.openParts(fileInfo)
 	if err != nil {
