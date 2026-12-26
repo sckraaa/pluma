@@ -18,6 +18,8 @@ package dao
 import (
 	"context"
 	"errors"
+	"math"
+	"math/rand/v2"
 	"slices"
 	"strings"
 	"time"
@@ -29,6 +31,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/channelbox"
 	"github.com/teamgram/teamgram-server/pkg/channelperm"
 	"github.com/teamgram/teamgram-server/pkg/channelstats"
+	"github.com/teamgram/teamgram-server/pkg/discussion"
 	"github.com/teamgram/teamgram-server/pkg/ghost"
 	"github.com/teamgram/teamgram-server/pkg/mentionall"
 	"github.com/teamgram/teamgram-server/pkg/monoforum"
@@ -613,6 +616,7 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 	}
 	var lastTopic int32
 	var sublists []int64
+	copyAlbums := map[int64]int64{}
 	for _, o := range outgoing {
 		var sendAs int64
 		m := proto.Clone(o.Message).(*mtproto.Message)
@@ -773,6 +777,17 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 				if replied[0].ReplyTopId != 0 {
 					top = replied[0].ReplyTopId
 					m.ReplyTo.ReplyToTopId = wrapperspb.Int32(top)
+				} else if alive {
+					// Any message of a post's album is commented in the one
+					// thread of the album.
+					album, err := discussion.AlbumCopies(b.Tx(), channelId, r)
+					if err != nil {
+						return nil, nil, nil, nil, err
+					}
+					if album[0] != r {
+						top = album[0]
+						m.ReplyTo.ReplyToTopId = wrapperspb.Int32(top)
+					}
 				}
 			}
 		}
@@ -838,7 +853,7 @@ func (d *Dao) SendChannel(b *userbox.Box, channelId int64, outgoing []Outgoing, 
 		sent = append(sent, ChannelSent{RandomId: o.RandomId, Message: m, Pts: ch.Pts()})
 		lastTopic = topicId
 		if group != nil {
-			c, err := postCopy(b, group, channelId, m)
+			c, err := postCopy(b, group, channelId, m, copyAlbums)
 			if err != nil {
 				return nil, nil, nil, nil, err
 			}
@@ -1120,8 +1135,11 @@ func recordPublicForward(b *userbox.Box, channelId int64, m *mtproto.Message) er
 // group, locked: from the channel and forwarded from it
 // (core.telegram.org/api/discussion: the thread of the "automatically
 // forwarded channel message"), with the post's text and media. Its thread
-// is the post's comments.
-func postCopy(b *userbox.Box, group *channelbox.Channel, channelId int64, post *mtproto.Message) (ChannelSent, error) {
+// is the post's comments. The copies of an album are an album of their own,
+// as forwarded ones are: albums maps the posts' grouped_id to the copies',
+// since Web keeps the messages of a grouped_id together whatever the chat
+// (tweb appMessagesManager.groupedMessagesStorage).
+func postCopy(b *userbox.Box, group *channelbox.Channel, channelId int64, post *mtproto.Message, albums map[int64]int64) (ChannelSent, error) {
 	m := proto.Clone(post).(*mtproto.Message)
 	from := mtproto.MakePeerChannel(channelId)
 	m.Id = group.NextMessageId()
@@ -1132,6 +1150,12 @@ func postCopy(b *userbox.Box, group *channelbox.Channel, channelId int64, post *
 	m.Replies = nil
 	m.Views, m.Forwards = nil, nil
 	m.Pinned = false
+	if album := post.GetGroupedId().GetValue(); album != 0 {
+		if albums[album] == 0 {
+			albums[album] = rand.Int64N(math.MaxInt64) + 1
+		}
+		m.GroupedId = mtproto.MakeFlagsInt64(albums[album])
+	}
 	if err := group.ApplyTTL(m); err != nil {
 		return ChannelSent{}, err
 	}
