@@ -26,6 +26,7 @@ import (
 
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/teamgram-server/pkg/inlinebots"
+	"github.com/teamgram/teamgram-server/pkg/servicebots"
 )
 
 // Every bot of the registry has a photo: a square JPEG of 640 px, as the
@@ -38,17 +39,17 @@ func TestInlineBotPhotoImages(t *testing.T) {
 		// JPEG moves the flat background by a step and rings faintly at edges.
 		return d >= -24 && d <= 24
 	}
-	for _, b := range inlinebots.All() {
-		data, name, ok := inlineBotPhoto(b)
+	for _, b := range photoBots() {
+		data, name, ok := inlineBotPhoto(b.id)
 		if !ok || !strings.HasSuffix(name, ".jpg") {
-			t.Fatalf("@%s: photo %q, %v", b.Username, name, ok)
+			t.Fatalf("@%s: photo %q, %v", b.username, name, ok)
 		}
 		img, format, err := image.Decode(bytes.NewReader(data))
 		if err != nil || format != "jpeg" {
-			t.Fatalf("@%s: %s, %v", b.Username, format, err)
+			t.Fatalf("@%s: %s, %v", b.username, format, err)
 		}
 		if r := img.Bounds(); r != image.Rect(0, 0, 640, 640) {
-			t.Fatalf("@%s: %v, want 640x640", b.Username, r)
+			t.Fatalf("@%s: %v, want 640x640", b.username, r)
 		}
 		var glyph int
 		for y := 0; y < 640; y++ {
@@ -61,12 +62,12 @@ func TestInlineBotPhotoImages(t *testing.T) {
 				}
 				// 290 px: a margin of a tenth of the radius inside the crop.
 				if dx*dx+dy*dy > 290*290 && !background {
-					t.Fatalf("@%s: pixel %d,%d of the picture is outside the round crop", b.Username, x, y)
+					t.Fatalf("@%s: pixel %d,%d of the picture is outside the round crop", b.username, x, y)
 				}
 			}
 		}
 		if glyph < 640*640/10 {
-			t.Errorf("@%s: the picture covers %d pixels only", b.Username, glyph)
+			t.Errorf("@%s: the picture covers %d pixels only", b.username, glyph)
 		}
 	}
 	if bytes.Equal(inlineGifPhoto, inlinePicPhoto) {
@@ -121,8 +122,9 @@ func newFakeInlinePhotos() *fakeInlinePhotos {
 	return &fakeInlinePhotos{
 		fakePhotoServices: fakePhotoServices{photo: madePhoto(500)},
 		accounts: map[int64]*mtproto.ImmutableUser{
-			inlinebots.Gif.Id: botAccount(inlinebots.Gif.Id, 0),
-			inlinebots.Pic.Id: botAccount(inlinebots.Pic.Id, 0),
+			inlinebots.Gif.Id:    botAccount(inlinebots.Gif.Id, 0),
+			inlinebots.Pic.Id:    botAccount(inlinebots.Pic.Id, 0),
+			servicebots.Round.Id: botAccount(servicebots.Round.Id, 43),
 		},
 	}
 }
@@ -156,7 +158,7 @@ func TestSetInlineBotPhotos(t *testing.T) {
 	if !strings.Contains(out.String(), "has photo 41, kept") || !strings.Contains(out.String(), "has photo 42, kept") {
 		t.Errorf("output %q", out.String())
 	}
-	if err := setInlineBotPhotos(ctx, f, true, &out); err != nil || len(f.set) != 2 {
+	if err := setInlineBotPhotos(ctx, f, true, &out); err != nil || len(f.set) != 3 {
 		t.Fatalf("-replace: %v, set %v", err, f.set)
 	}
 
