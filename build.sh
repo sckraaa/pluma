@@ -76,3 +76,7 @@ go build "${BUILD_FLAGS[@]}" -o ${INSTALL}/bin/gnetway
 echo "build pluma-admin ..."
 cd ${TEAMGRAMAPP}/../tools/pluma-admin
 go build "${BUILD_FLAGS[@]}" -o ${INSTALL}/bin/pluma-admin
+
+echo "build roundbot ..."
+cd ${TEAMGRAMAPP}/ops/roundbot
+go build "${BUILD_FLAGS[@]}" -o ${INSTALL}/bin/roundbot
