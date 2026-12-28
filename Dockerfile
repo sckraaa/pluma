@@ -2,7 +2,7 @@
 # version must match the toolchain directive in go.mod (the image sets
 # GOTOOLCHAIN=local, so a mismatch fails the build instead of downloading).
 # The runtime glibc must not be older than the builder's: dfs links webp via cgo.
-FROM golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001 AS builder
+FROM golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS builder
 # The generated github.com/teamgram/proto/mtproto package is huge: with the
 # default backend concurrency its compile peaks at ~5.3 GB RSS (Go 1.27.3),
 # with -c=1 at ~4.3 GB, which keeps the image build within a 6 GB build VM.
