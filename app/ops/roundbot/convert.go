@@ -43,7 +43,7 @@ var errNoVideo = errors.New("no video in the file")
 // probe reads the duration of the video in a file and whether it has a
 // picture that moves.
 func probe(ctx context.Context, file string) (time.Duration, error) {
-	out, err := exec.CommandContext(ctx, "ffprobe", "-v", "error", "-select_streams", "v:0", //nolint:gosec // our own temporary file
+	out, err := exec.CommandContext(ctx, "ffprobe", "-v", "error", "-select_streams", "v:0",
 		"-show_entries", "stream=codec_type,duration:stream_disposition=attached_pic:format=duration", "-of", "json", file).Output()
 	if err != nil {
 		return 0, errNoVideo

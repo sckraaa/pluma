@@ -228,7 +228,7 @@ func (b *bot) catchUp(ctx context.Context, c *mtclient.Client) error {
 	for {
 		o, err := c.Invoke(ctx, &mtproto.TLUpdatesGetDifference{
 			Constructor: c.Constructor(mtproto.Predicate_updates_getDifference),
-			Pts:         pts, Date: int32(time.Now().Unix()), //nolint:gosec // a unix time
+			Pts:         pts, Date: int32(time.Now().Unix()),
 		})
 		if err != nil {
 			return fmt.Errorf("updates.getDifference: %w", err)
@@ -461,7 +461,7 @@ func inputReply(id int32) *mtproto.InputReplyTo {
 }
 
 func download(ctx context.Context, c *mtclient.Client, d *mtproto.Document, file string) error {
-	f, err := os.OpenFile(file, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0o600) //nolint:gosec // our own temporary file
+	f, err := os.OpenFile(file, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err
 	}
@@ -491,7 +491,7 @@ func download(ctx context.Context, c *mtclient.Client, d *mtproto.Document, file
 }
 
 func upload(ctx context.Context, c *mtclient.Client, file string) (*mtproto.InputFile, error) {
-	f, err := os.Open(file) //nolint:gosec // our own temporary file
+	f, err := os.Open(file)
 	if err != nil {
 		return nil, err
 	}
@@ -502,7 +502,7 @@ func upload(ctx context.Context, c *mtclient.Client, file string) (*mtproto.Inpu
 	}
 	var (
 		id    = randomId()
-		parts = int32((info.Size() + part - 1) / part) //nolint:gosec // at most 8000
+		parts = int32((info.Size() + part - 1) / part) // at most 8000
 		big   = info.Size() > bigFile
 		sum   = md5.New() //nolint:gosec // inputFile.md5_checksum of the API
 		buf   = make([]byte, part)
