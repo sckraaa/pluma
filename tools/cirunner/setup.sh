@@ -40,6 +40,30 @@ sudo install -d -m 0755 /etc/pluma-ci
 echo "$REPO" | sudo tee /etc/pluma-ci/repository >/dev/null
 sudo install -m 0755 "$HERE/guard.sh" /etc/pluma-ci/guard.sh
 sudo install -m 0755 "$HERE/tidy.sh" /etc/pluma-ci/tidy.sh
+# What is deleted inside goes back to the Mac only by a trim: without one the
+# file of the disk grows to its limit and stays there (89 GB of empty space on
+# 2026-12-28). The system's weekly fstrim.timer reads /etc/fstab, where the
+# data disk is not.
+sudo tee /etc/systemd/system/pluma-trim.service >/dev/null <<EOF
+[Unit]
+Description=Give the freed space of the data disk back to the Mac
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/fstrim -v $DATA
+Nice=19
+IOSchedulingClass=idle
+EOF
+sudo tee /etc/systemd/system/pluma-trim.timer >/dev/null <<'EOF'
+[Unit]
+Description=Trim the data disk soon after a start, then every three hours
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=3h
+[Install]
+WantedBy=timers.target
+EOF
+sudo systemctl daemon-reload
+sudo systemctl enable --now pluma-trim.timer
 
 archive=$DATA/actions-runner-$VERSION.tar.gz
 if ! echo "$SHA256  $archive" | sudo sha256sum -c --status 2>/dev/null; then

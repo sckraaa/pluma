@@ -691,6 +691,22 @@ cmd_logs() {
 	log "service logs saved to $LOG_DIR"
 }
 
+# Every build of the server's image leaves its layers in Docker's build cache,
+# four gigabytes a time, of use only to the very same sources: 109 GB in five
+# days on 2026-12-28. The caches of Go (cache mounts) and the base images stay.
+# On the build machine tools/cirunner/tidy.sh keeps the order, for all jobs.
+drop_server_layers() {
+	if [[ -n ${CI:-} ]] || ! docker buildx version >/dev/null 2>&1; then
+		return 0
+	fi
+	# A layer goes after those above it.
+	for _ in 1 2; do
+		docker buildx prune --force --filter type=regular --filter \
+			'description~="^(mount / from exec /bin/sh -c ./build.sh|.stage-1 [0-9/]+. COPY --from=builder /app/teamgramd/.*|.stage-1 [0-9/]+. WORKDIR /app/bin|.builder [0-9/]+. COPY . .)$"' \
+			>/dev/null 2>&1 || true
+	done
+}
+
 cmd_down() {
 	if [[ -f $ENV_FILE ]]; then
 		compose down --volumes --remove-orphans --timeout 60 || true
@@ -698,6 +714,7 @@ cmd_down() {
 	if [[ ${E2E_KEEP_IMAGE:-} != 1 ]]; then
 		docker image rm "$TEAMGRAM_IMAGE" "$PLUMA_BACKUP_IMAGE" "$E2E_FAKEPUSH_IMAGE" "$E2E_FAKECODES_IMAGE" "$E2E_FAKESTT_IMAGE" "$E2E_FAKETRANSLATE_IMAGE" "$E2E_FAKEMAIL_IMAGE" "$E2E_FAKEMAPS_IMAGE" "$E2E_FAKEINLINE_IMAGE" "$E2E_FAKECDN_IMAGE" "$E2E_RUFILES_IMAGE" "$PLUMA_MUSIC_CLIPS_IMAGE" "$PLUMA_SFU_IMAGE" >/dev/null 2>&1 || true
 	fi
+	drop_server_layers
 	rm -f "$ENV_FILE" "$KEY_FILE" "$OAUTH_KEY_FILE" "$APNS_KEY_FILE" "$FCM_CREDENTIALS_FILE" "$PUSH_CONFIG" "$BFF_CONFIG"
 	rm -rf "$SFU_CERTS" "$GROUPCALLS_CERTS" "$RUFILES_TLS" "$RUFILES_CA" "$RELEASES_SECRETS"
 	rmdir "$E2E_DIR" 2>/dev/null || true # kept while it holds logs
