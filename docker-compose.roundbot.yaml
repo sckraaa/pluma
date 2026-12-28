@@ -1,0 +1,36 @@
+# The round video bot @round (task 172, docs/ops/round-video-bot.md): a
+# client of the server over MTProto that turns the videos sent to it into
+# round ones. It runs from the image of the services, which has ffmpeg; its
+# token and the server's public key are mounted from their own directory on
+# the host. Added to the services command:
+#
+#   docker compose -f docker-compose.yaml -f docker-compose.public-ip.yaml -f docker-compose.roundbot.yaml ...
+services:
+  roundbot:
+    mem_limit: 1g
+    memswap_limit: 1g
+    # Conversion takes what processor it is given: the messenger goes first.
+    cpus: 4
+    cpu_shares: 256
+    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    image: ${TEAMGRAM_IMAGE:-pluma-teamgram:local}
+    pull_policy: never
+    restart: unless-stopped
+    working_dir: /app/bin
+    command: ["./roundbot"]
+    environment:
+      ROUNDBOT_ADDR: gnetway:10443
+      ROUNDBOT_ETCD: etcd:2379
+      ROUNDBOT_KEY_FILE: /run/secrets/roundbot/server.pub
+      ROUNDBOT_TOKEN_FILE: /run/secrets/roundbot/token
+      ROUNDBOT_DATA: /data
+    volumes:
+      # token: one line of pluma-admin bot token round; server.pub: PEM.
+      - ${PLUMA_ROUNDBOT_SECRETS:-/opt/pluma/roundbot}:/run/secrets/roundbot:ro
+      - roundbot_data:/data
+    networks:
+      - teamgram_net
+    stop_grace_period: 10s
+
+volumes:
+  roundbot_data:

@@ -27,6 +27,7 @@ import (
 	"github.com/teamgram/proto/mtproto"
 	userpb "github.com/teamgram/teamgram-server/app/service/biz/user/user"
 	"github.com/teamgram/teamgram-server/pkg/inlinebots"
+	"github.com/teamgram/teamgram-server/pkg/servicebots"
 )
 
 // The photos of the built-in inline bots (task 111): a magnifier over "GIF"
@@ -41,14 +42,37 @@ var inlineGifPhoto []byte
 //go:embed inline-pic-photo.jpg
 var inlinePicPhoto []byte
 
-// inlineBotPhoto returns the photo of a bot of the registry and the name of
+// roundPhoto is the photo of the round video bot (task 172), in the same
+// style: a round video being played.
+//
+//go:embed round-photo.jpg
+var roundPhoto []byte
+
+// photoBot is a bot whose photo inline-bots photos sets.
+type photoBot struct {
+	id       int64
+	username string
+}
+
+// photoBots are the built-in inline bots and the round video bot.
+func photoBots() []photoBot {
+	var out []photoBot
+	for _, b := range inlinebots.All() {
+		out = append(out, photoBot{b.Id, b.Username})
+	}
+	return append(out, photoBot{servicebots.Round.Id, servicebots.Round.Username})
+}
+
+// inlineBotPhoto returns the photo of one of photoBots and the name of
 // its file.
-func inlineBotPhoto(b inlinebots.Bot) ([]byte, string, bool) {
-	switch b.Id {
+func inlineBotPhoto(id int64) ([]byte, string, bool) {
+	switch id {
 	case inlinebots.Gif.Id:
 		return inlineGifPhoto, "gif.jpg", true
 	case inlinebots.Pic.Id:
 		return inlinePicPhoto, "pic.jpg", true
+	case servicebots.Round.Id:
+		return roundPhoto, "round.jpg", true
 	}
 	return nil, "", false
 }
@@ -65,7 +89,7 @@ func (s *rpcPhotoServices) Account(ctx context.Context, id int64) (*mtproto.Immu
 }
 
 // inlineBotsCommand: inline-bots photos [-replace] gives the built-in inline
-// bots their photos, the way service-photo does for the service account:
+// bots and the round video bot their photos, the way service-photo does for the service account:
 // the photo becomes the main one, biz drops the cached user and sends
 // updateUser to everyone who has the bot among their chats, and the clients
 // load the bot again, its name with it. A bot that has a photo keeps it, so
@@ -91,38 +115,38 @@ func inlineBotsCommand(args []string, configFile string, stdout io.Writer) error
 	return setInlineBotPhotos(ctx, services, *replace, stdout)
 }
 
-// setInlineBotPhotos sets the photo of every bot of the registry that has
+// setInlineBotPhotos sets the photo of every one of photoBots that has
 // none, or of every bot with replace. A bot that fails does not stop the
 // others; the errors of all are returned.
 func setInlineBotPhotos(ctx context.Context, s inlinePhotoServices, replace bool, stdout io.Writer) error {
 	var errs []error
-	for _, b := range inlinebots.All() {
-		image, name, ok := inlineBotPhoto(b)
+	for _, b := range photoBots() {
+		image, name, ok := inlineBotPhoto(b.id)
 		if !ok {
-			errs = append(errs, fmt.Errorf("@%s: no built-in photo", b.Username))
+			errs = append(errs, fmt.Errorf("@%s: no built-in photo", b.username))
 			continue
 		}
-		u, err := s.Account(ctx, b.Id)
+		u, err := s.Account(ctx, b.id)
 		if err != nil {
-			errs = append(errs, fmt.Errorf("@%s: biz: %w", b.Username, err))
+			errs = append(errs, fmt.Errorf("@%s: biz: %w", b.username, err))
 			continue
 		}
 		switch acc := u.GetUser(); {
 		case acc == nil || acc.GetBot() == nil || acc.GetDeleted():
 			// The account is not made (its username was taken) or was
 			// changed by hand: docs/ops/inline-bots.md, «Если имя бота занято».
-			errs = append(errs, fmt.Errorf("@%s: account %d is not a bot in order; see docs/ops/inline-bots.md", b.Username, b.Id))
+			errs = append(errs, fmt.Errorf("@%s: account %d is not a bot in order; see docs/ops/inline-bots.md", b.username, b.id))
 			continue
 		case acc.GetProfilePhoto().GetId() != 0 && !replace:
-			fmt.Fprintf(stdout, "@%s (%d) has photo %d, kept.\n", b.Username, b.Id, acc.GetProfilePhoto().GetId())
+			fmt.Fprintf(stdout, "@%s (%d) has photo %d, kept.\n", b.username, b.id, acc.GetProfilePhoto().GetId())
 			continue
 		}
-		photoId, err := setProfilePhoto(ctx, s, b.Id, image, name)
+		photoId, err := setProfilePhoto(ctx, s, b.id, image, name)
 		if err != nil {
-			errs = append(errs, fmt.Errorf("@%s: %w", b.Username, err))
+			errs = append(errs, fmt.Errorf("@%s: %w", b.username, err))
 			continue
 		}
-		fmt.Fprintf(stdout, "@%s (%d) has photo %d now.\n", b.Username, b.Id, photoId)
+		fmt.Fprintf(stdout, "@%s (%d) has photo %d now.\n", b.username, b.id, photoId)
 	}
 	return errors.Join(errs...)
 }

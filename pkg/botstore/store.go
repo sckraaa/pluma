@@ -37,6 +37,7 @@ import (
 	"github.com/teamgram/teamgram-server/pkg/botkeys"
 	"github.com/teamgram/teamgram-server/pkg/inlinebots"
 	"github.com/teamgram/teamgram-server/pkg/langpack"
+	"github.com/teamgram/teamgram-server/pkg/servicebots"
 
 	"google.golang.org/grpc/status"
 )
@@ -472,8 +473,8 @@ func httpsURL(u string) bool {
 }
 
 // builtinDescription is the description viewer sees: the texts of viewer's
-// language first, then, for a built-in inline bot (pkg/inlinebots), its
-// description in viewer's language from the server's own texts, then the
+// language first, then, for a built-in inline bot (pkg/inlinebots) or a bot of the
+// service (pkg/servicebots), its description in viewer's language from the server's own texts, then the
 // default language's description.
 func builtinDescription(botId int64, description string, texts Texts, lang string) string {
 	if texts.Description != nil {
@@ -481,6 +482,9 @@ func builtinDescription(botId int64, description string, texts Texts, lang strin
 	}
 	if b, ok := inlinebots.ByID(botId); ok {
 		return langpack.InlineBotText(b.About, lang)
+	}
+	if botId == servicebots.Round.Id {
+		return langpack.RoundBotText(langpack.RoundBotHelp, lang)
 	}
 	return description
 }
