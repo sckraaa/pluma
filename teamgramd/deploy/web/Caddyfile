@@ -171,6 +171,12 @@
 }
 
 {$PLUMA_WEB_DOMAIN} {
+	# The address the asker comes from, for the server to know the one of its
+	# own network (docker-compose.lan.yaml, task 173).
+	handle /my-address {
+		header Cache-Control "no-store"
+		respond {http.request.remote.host}
+	}
 	handle /apiws {
 		reverse_proxy gnetway:11444 {
 			transport http {

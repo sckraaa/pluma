@@ -21,6 +21,7 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"net/netip"
 	"net/url"
 	"slices"
 	"strconv"
@@ -40,6 +41,10 @@ import (
 // A client takes the last value it accepted and keeps the list built into
 // it otherwise.
 const plumaEdgeKey = "pluma_edge"
+
+// plumaLANKey is pluma_edge for the clients in the server's own network
+// (WithLAN).
+const plumaLANKey = "pluma_lan"
 
 // The bounds the clients accept in pluma_edge (the contract, p. 6); a value
 // outside them would be dropped by every client, so it stops the start.
@@ -68,14 +73,16 @@ type Edges struct {
 	routes    []edgeRoute
 	byCountry map[string]int // the index in routes of a country's record
 	all       int            // the index of the record "*"
+	lan       []edgeRoute    // pluma_lan for each of routes, none without WithLAN
 
 	mu   sync.Mutex
 	base *AppConfig   // the config the configs below were made of
-	with []*AppConfig // base with the pluma_edge of each record
+	with []*AppConfig // base with the pluma_edge of each record, then with its pluma_lan too
 }
 
 // edgeRoute is a record of EDGE_ROUTES with its value of pluma_edge.
 type edgeRoute struct {
+	edge  edgeValue
 	value *mtproto.JSONValue
 	text  string // the value as compact JSON, which the hash covers
 }
@@ -223,7 +230,54 @@ func newEdgeRoute(v edgeValue) (edgeRoute, error) {
 	if err != nil {
 		return edgeRoute{}, fmt.Errorf("edge: %w", err)
 	}
-	return edgeRoute{value: jv, text: string(text)}, nil
+	return edgeRoute{edge: v, value: jv, text: string(text)}, nil
+}
+
+// WithLAN adds the server's own entry on its local address, EDGE_LAN_URL
+// (task 173, docs/ops/lan-path.md), for the clients in the server's own
+// network (package homenet): they get pluma_lan beside pluma_edge, of the
+// same form, with that entry before the edges of their country and the edges
+// first, so that a client tries it at once and keeps to it while it answers.
+// It is a key of its own because the clients that do not know it drop a
+// pluma_edge with an address of another kind. Empty: nothing changes. It is
+// called before the first Config.
+func (e *Edges) WithLAN(lanURL string) (*Edges, error) {
+	lanURL = strings.TrimSpace(lanURL)
+	if lanURL == "" {
+		return e, nil
+	}
+	if err := checkLANURL(lanURL); err != nil {
+		return nil, fmt.Errorf("edge: EDGE_LAN_URL: %w", err)
+	}
+	if e == nil {
+		return nil, errors.New("edge: EDGE_LAN_URL without EDGE_WS_URLS")
+	}
+	for _, r := range e.routes {
+		v := r.edge
+		v.WS = append([]string{lanURL}, v.WS[:min(len(v.WS), maxEdgesPerRoute-1)]...)
+		v.Order = []string{edgeOrderEdge, edgeOrderDirect}
+		lan, err := newEdgeRoute(v)
+		if err != nil {
+			return nil, err
+		}
+		e.lan = append(e.lan, lan)
+	}
+	return e, nil
+}
+
+// checkLANURL accepts ws://<private IPv4 address>:<port>/apiws, as the
+// clients do. Without TLS: MTProto is encrypted and knows the server by its
+// key, as at the direct address.
+func checkLANURL(s string) error {
+	u, err := url.Parse(s)
+	if err != nil {
+		return fmt.Errorf("%q is not a URL", s)
+	}
+	a, err := netip.ParseAddrPort(u.Host)
+	if err != nil || !a.Addr().Is4() || !a.Addr().IsPrivate() || a.Port() == 0 || s != "ws://"+a.String()+edgeWebSocketPath {
+		return fmt.Errorf("%q is not ws://<private IPv4 address>:<port>%s", s, edgeWebSocketPath)
+	}
+	return nil
 }
 
 // ByCountry is whether the config depends on the country of the client:
@@ -235,9 +289,10 @@ func (e *Edges) ByCountry() bool {
 // Config returns base with the pluma_edge of the record of country, or of
 // the record "*" when no record names it ("" is an unknown country), and
 // a hash of its own: a client that comes from another country takes the
-// other value with its next help.getAppConfig. base itself for nil Edges.
+// other value with its next help.getAppConfig. lan is whether the client is
+// in the server's own network (WithLAN). base itself for nil Edges.
 // The configs of the records are made once for each new base.
-func (e *Edges) Config(base *AppConfig, country string) *AppConfig {
+func (e *Edges) Config(base *AppConfig, country string, lan bool) *AppConfig {
 	if e == nil {
 		return base
 	}
@@ -245,16 +300,25 @@ func (e *Edges) Config(base *AppConfig, country string) *AppConfig {
 	if !ok {
 		i = e.all
 	}
+	lan = lan && e.lan != nil
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	if e.base != base {
-		e.base, e.with = base, make([]*AppConfig, len(e.routes))
+		e.base, e.with = base, make([]*AppConfig, 2*len(e.routes))
 	}
-	if e.with[i] == nil {
+	at := i
+	if lan {
+		at += len(e.routes)
+	}
+	if e.with[at] == nil {
 		r := e.routes[i]
-		e.with[i] = base.withValues([]keyValue{{key: plumaEdgeKey, value: r.value, text: r.text}})
+		set := []keyValue{{key: plumaEdgeKey, value: r.value, text: r.text}}
+		if lan {
+			set = append(set, keyValue{key: plumaLANKey, value: e.lan[i].value, text: e.lan[i].text})
+		}
+		e.with[at] = base.withValues(set)
 	}
-	return e.with[i]
+	return e.with[at]
 }
 
 // checkEdgeURL returns the address of an edge the clients accept,
