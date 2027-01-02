@@ -8,6 +8,16 @@ secrets/
 .tools/
 **/server_pkcs1.key
 data/
+# What a server keeps in the checkout: the images built there (the panel, the
+# maps) took all of it into Docker's cache, gigabytes at every deploy.
+langpacks/
+client-models/
+# The secrets of single services, each in a directory of its own.
+releases/
+roundbot/
+groupcalls/
+iosinstall/
+sfu/
 teamgramd/logs/
 # The GeoIP database: mounted into authsession at runtime, never in the image.
 geoip/
