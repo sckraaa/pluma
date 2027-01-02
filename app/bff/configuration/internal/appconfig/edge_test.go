@@ -96,7 +96,7 @@ func TestEdgesOff(t *testing.T) {
 		t.Fatalf("edges %v without EDGE_WS_URLS", e)
 	}
 	base := mustParse(t, `{"a": 1}`)
-	if got := e.Config(base, "RU"); got != base {
+	if got := e.Config(base, "RU", false); got != base {
 		t.Error("no edges changed the config")
 	}
 	if e.ByCountry() {
@@ -113,7 +113,7 @@ func TestEdgesDefaultRoute(t *testing.T) {
 		t.Error("a single record * looks the country up")
 	}
 	base := mustParse(t, `{"a": 1}`)
-	got := e.Config(base, "")
+	got := e.Config(base, "", false)
 	if k := keyList(got); k != "a,pluma_edge" {
 		t.Errorf("keys %s", k)
 	}
@@ -124,7 +124,7 @@ func TestEdgesDefaultRoute(t *testing.T) {
 	if got.Hash == base.Hash || got.Hash == 0 {
 		t.Errorf("hash %d, the file's %d: the clients would keep the config without the edges", got.Hash, base.Hash)
 	}
-	if again := e.Config(base, "RU"); again != got {
+	if again := e.Config(base, "RU", false); again != got {
 		t.Error("another country got another config with a single record *")
 	}
 	if field(t, base, "a") == nil || len(base.Config.GetValue_VECTORJSONOBJECTVALUE()) != 1 {
@@ -159,7 +159,7 @@ func TestEdgesByCountry(t *testing.T) {
 		t.Error("records of countries do not look the country up")
 	}
 	base := mustParse(t, `{"a": 1, "pluma_edge": null, "b": 2}`)
-	ru, by, de, unknown := e.Config(base, "RU"), e.Config(base, "BY"), e.Config(base, "DE"), e.Config(base, "")
+	ru, by, de, unknown := e.Config(base, "RU", false), e.Config(base, "BY", false), e.Config(base, "DE", false), e.Config(base, "", false)
 
 	wantRu := wantEdge([]string{testRuEdge, testGcoreEdge}, []string{"edge", "direct"}, 1200)
 	wantAll := wantEdge([]string{testGcoreEdge, testRuEdge}, []string{"direct", "edge"}, 1200)
@@ -196,14 +196,14 @@ func TestEdgesNewBase(t *testing.T) {
 	e := mustParseEdges(t, testEdgeURLs, "RU:edge,direct:ru;*:direct,edge:gcore", "")
 	base := mustParse(t, `{"a": 1, "url_auth_domains": []}`)
 	one, two := base.WithURLAuthDomains([]string{"one.example"}), base.WithURLAuthDomains([]string{"two.example"})
-	ruOne, ruTwo := e.Config(one, "RU"), e.Config(two, "RU")
+	ruOne, ruTwo := e.Config(one, "RU", false), e.Config(two, "RU", false)
 	if ruOne.Hash == ruTwo.Hash {
 		t.Errorf("hash %d for both sets of login domains: the clients would keep the old domains", ruOne.Hash)
 	}
 	if d := stringsOf(field(t, ruTwo, "url_auth_domains")); len(d) != 1 || d[0] != "two.example" {
 		t.Errorf("url_auth_domains %v", d)
 	}
-	if again := e.Config(one, "RU"); again.Hash != ruOne.Hash {
+	if again := e.Config(one, "RU", false); again.Hash != ruOne.Hash {
 		t.Errorf("the same base gives hash %d, then %d", ruOne.Hash, again.Hash)
 	}
 }
@@ -218,7 +218,7 @@ func TestEdgesConcurrent(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			hashes[i] = e.Config(base, []string{"RU", "DE"}[i%2]).Hash
+			hashes[i] = e.Config(base, []string{"RU", "DE"}[i%2], false).Hash
 		}()
 	}
 	wg.Wait()
@@ -284,13 +284,52 @@ func TestParseEdgesBounds(t *testing.T) {
 	four := "a=wss://a.example/apiws,b=wss://b.example:443/apiws,c=wss://c.example/apiws,d=wss://d.example/apiws"
 	for _, sticky := range []string{"60", "86400"} {
 		e := mustParseEdges(t, four, "", sticky)
-		ws := edgeOf(t, e.Config(mustParse(t, `{}`), ""))["ws"].([]any)
+		ws := edgeOf(t, e.Config(mustParse(t, `{}`), "", false))["ws"].([]any)
 		if len(ws) != 4 {
 			t.Errorf("%d edges, want 4", len(ws))
 		}
 		// The clients get each address in one form, without the port.
 		if len(ws) > 1 && ws[1] != "wss://b.example/apiws" {
 			t.Errorf("the edge written with :443 is handed out as %v", ws[1])
+		}
+	}
+}
+
+// The clients in the server's own network get pluma_lan, its local entry and
+// then the edges of their country, beside the pluma_edge everybody gets.
+func TestEdgesWithLAN(t *testing.T) {
+	const lan = "ws://192.168.0.2:11446/apiws"
+	const routes = "RU:edge,direct:ru,gcore;*:direct,edge:gcore"
+	e, err := mustParseEdges(t, testEdgeURLs, routes, "").WithLAN(lan)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plain := mustParseEdges(t, testEdgeURLs, routes, "")
+	base := mustParse(t, `{"a": 1}`)
+	value := func(c *AppConfig, key string) any {
+		m, _ := plainJSON(t, c.Config).(map[string]any)
+		return m[key]
+	}
+	for _, country := range []string{"RU", "CZ", ""} {
+		was, out, home := plain.Config(base, country, true), e.Config(base, country, false), e.Config(base, country, true)
+		if was.Hash != out.Hash || value(out, plumaLANKey) != nil || home.Hash == out.Hash {
+			t.Errorf("%q: outside the network it is not as before", country)
+		}
+		edge := edgeOf(t, home)
+		if !reflect.DeepEqual(edge, edgeOf(t, out)) {
+			t.Errorf("%q: pluma_edge differs in the network", country)
+		}
+		got, _ := value(home, plumaLANKey).(map[string]any)
+		if want := append([]any{lan}, edge["ws"].([]any)...); !reflect.DeepEqual(got["ws"], want) || !reflect.DeepEqual(got["order"], []any{"edge", "direct"}) {
+			t.Errorf("%q: pluma_lan %v", country, got)
+		}
+	}
+	if _, err := (*Edges)(nil).WithLAN(lan); err == nil {
+		t.Error("a local entry without edges is taken")
+	}
+	for _, u := range []string{"wss://lan.example.com/apiws", "ws://203.0.113.7:11446/apiws", "ws://192.168.0.2/apiws", "ws://192.168.0.2:11446/", "ws://[fd00::1]:11446/apiws", "ws://u@192.168.0.2:11446/apiws", "ws://127.0.0.1:11446/apiws"} {
+		if _, err := plain.WithLAN(u); err == nil {
+			t.Errorf("%s is taken", u)
 		}
 	}
 }

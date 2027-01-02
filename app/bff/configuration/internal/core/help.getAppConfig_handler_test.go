@@ -18,6 +18,9 @@ package core
 import (
 	"context"
 	"errors"
+	"os"
+	"path/filepath"
+	"slices"
 	"sync"
 	"testing"
 	"time"
@@ -25,6 +28,7 @@ import (
 	"github.com/teamgram/proto/mtproto"
 	"github.com/teamgram/proto/mtproto/rpc/metadata"
 	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/appconfig"
+	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/homenet"
 	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/svc"
 	"github.com/teamgram/teamgram-server/app/service/authsession/authsession"
 	"github.com/teamgram/teamgram-server/pkg/ipcountry"
@@ -206,5 +210,33 @@ func TestHelpGetAppConfigProbeByCountry(t *testing.T) {
 	}
 	if len(hashes) != 3 {
 		t.Errorf("%d hashes for three countries (RU, DE, none)", len(hashes))
+	}
+}
+
+// A client of the server's own network, known by the public address of that
+// network, gets pluma_lan; one of another address does not.
+func TestHelpGetAppConfigLAN(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "address")
+	if err := os.WriteFile(file, []byte("203.0.113.7"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	edges, err := appconfig.ParseEdges("gcore=wss://e2x.gcorecdn.com/apiws", "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if edges, err = edges.WithLAN("ws://192.168.0.2:11446/apiws"); err != nil {
+		t.Fatal(err)
+	}
+	for addr, want := range map[string]bool{"203.0.113.7": true, "203.0.113.8": false, "": false} {
+		c := newAppConfigCore(t, edges, &fakeCountries{}, addr)
+		c.svcCtx.HomeNet = homenet.New(file)
+		r, err := c.HelpGetAppConfig61E3F854(&mtproto.TLHelpGetAppConfig61E3F854{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := slices.ContainsFunc(r.GetConfig().GetValue_VECTORJSONOBJECTVALUE(), func(kv *mtproto.JSONObjectValue) bool { return kv.GetKey() == "pluma_lan" })
+		if got != want || edgeWS(t, r.GetConfig()) != "wss://e2x.gcorecdn.com/apiws" {
+			t.Errorf("%q: pluma_lan %v, want %v", addr, got, want)
+		}
 	}
 }

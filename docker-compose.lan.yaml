@@ -1,0 +1,58 @@
+# The entry for the clients in the server's own network (task 173,
+# docs/ops/lan-path.md): they send and take files over the local network
+# instead of through the edge and back. bff names it to them alone, and they
+# keep to it while it answers. Added to
+# the services command, bff with it:
+#
+#   docker compose -f docker-compose.yaml -f docker-compose.public-ip.yaml -f docker-compose.lan.yaml ...
+services:
+  bff:
+    environment:
+      EDGE_LAN_URL: ws://${PLUMA_LAN_IPV4:?set PLUMA_LAN_IPV4 in .env, the address of the server in its local network}:11446/apiws
+      EDGE_LAN_ADDRESS_FILE: /run/pluma-lan/address
+    volumes:
+      - lan_address:/run/pluma-lan:ro
+
+  # The public address the provider gives the network, as our own site sees
+  # it: of the host, past the tunnel the containers go out through.
+  home-address:
+    mem_limit: 32m
+    memswap_limit: 32m
+    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    image: &caddy caddy:2.11.6-alpine@sha256:d44355d3c2149dc580ce2cac735955d1c08d3d00882c30489c241aa51a5c10d9
+    restart: unless-stopped
+    network_mode: host
+    cap_drop: [ALL]
+    environment:
+      URL: https://${PLUMA_WEB_DOMAIN:?set PLUMA_WEB_DOMAIN in .env, the name of the web client}/my-address
+    volumes:
+      - lan_address:/run/pluma-lan
+      - ./teamgramd/deploy/lan/address.sh:/address.sh:ro
+    command: ["/bin/sh", "/address.sh"]
+    stop_grace_period: 1s
+
+  # Its WebSocket is without TLS: MTProto is encrypted and knows the server by
+  # its key, as at the direct address.
+  lan:
+    mem_limit: 256m
+    memswap_limit: 256m
+    cgroup_parent: ${PLUMA_CGROUP_PARENT:-}
+    image: *caddy
+    restart: unless-stopped
+    environment:
+      PLUMA_LAN_NETWORK: ${PLUMA_LAN_NETWORK:-192.168.0.0/16}
+    volumes:
+      - lan_address:/run/pluma-lan:ro
+      - ./teamgramd/deploy/lan/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - teamgram_net
+    ports:
+      # The local address alone: the entry trusts who reaches it there.
+      - "${PLUMA_LAN_IPV4:?set PLUMA_LAN_IPV4 in .env, the address of the server in its local network}:11446:11446"
+    depends_on:
+      gnetway:
+        condition: service_healthy
+    stop_grace_period: 15s
+
+volumes:
+  lan_address:

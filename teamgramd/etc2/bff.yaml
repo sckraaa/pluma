@@ -164,6 +164,10 @@ Edge:
   WSURLs: "${EDGE_WS_URLS}"
   Routes: "${EDGE_ROUTES}"
   StickyS: "${EDGE_STICKY_S}"
+  # The entry on the local address for the clients in the server's own
+  # network (task 173, docs/ops/lan-path.md), set by docker-compose.lan.yaml.
+  LANURL: "${EDGE_LAN_URL}"
+  LANAddressFile: "${EDGE_LAN_ADDRESS_FILE}"
 
 # The path probes of the patched clients (task 113, ADR 0073,
 # docs/ops/edge.md): bff hands them pluma_probe in help.getAppConfig, the

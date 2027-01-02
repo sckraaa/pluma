@@ -393,7 +393,7 @@ var optionalVars = map[string]bool{
 	// rest take their defaults.
 	"EDGE_WS_URLS":  true,
 	"EDGE_ROUTES":   true,
-	"EDGE_STICKY_S": true,
+	"EDGE_STICKY_S": true, "EDGE_LAN_URL": true, "EDGE_LAN_ADDRESS_FILE": true,
 	// The settings of the path probes of the patched clients (task 113):
 	// each takes the default of the brief when empty.
 	"PATH_PROBE_GATE_DOWN":               true,

@@ -95,6 +95,12 @@ type EdgeConfig struct {
 	// StickyS is EDGE_STICKY_S, how many seconds a client keeps to an edge
 	// it switched to ("1800").
 	StickyS string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	// LANURL is EDGE_LAN_URL, the entry on the server's local address for
+	// the clients in its own network, "ws://192.168.0.2:11446/apiws" (task
+	// 173, docs/ops/lan-path.md), and LANAddressFile the file with the
+	// public address of that network.
+	LANURL         string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
+	LANAddressFile string `json:",optional"` //nolint:staticcheck // a go-zero conf option, not encoding/json's
 }
 
 // ProbeConfig is the Probe block of bff.yaml, the PATH_PROBE_* variables,
