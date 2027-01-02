@@ -51,8 +51,8 @@ func TestDeployConfigs(t *testing.T) {
 			if c.Gnetway.EdgePingInterval != 20*time.Second {
 				t.Fatalf("EdgePingInterval = %s, want the default 20s", c.Gnetway.EdgePingInterval)
 			}
-			if got := strings.Join(c.Gnetway.EdgeViaNames(), ","); got != "gcore,ru" {
-				t.Fatalf("EdgeVias = %s, want the default gcore,ru", got)
+			if got := strings.Join(c.Gnetway.EdgeViaNames(), ","); got != "gcore,ru,lan" {
+				t.Fatalf("EdgeVias = %s, want the default gcore,ru,lan", got)
 			}
 		})
 	}

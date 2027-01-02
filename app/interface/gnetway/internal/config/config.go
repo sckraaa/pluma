@@ -81,7 +81,7 @@ const (
 // EdgeVias.
 const EdgeViaOther = "other"
 
-var defaultEdgeVias = []string{"gcore", "ru"}
+var defaultEdgeVias = []string{"gcore", "ru", "lan"}
 
 var edgeViaRe = regexp.MustCompile(`^[a-z0-9]{1,16}$`)
 

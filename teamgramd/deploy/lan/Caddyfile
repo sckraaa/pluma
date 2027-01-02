@@ -1,0 +1,30 @@
+# The entry on the local address (docker-compose.lan.yaml, task 173,
+# docs/ops/lan-path.md): /apiws carries the clients' MTProto to the gateway's
+# Edge entry, as the edges of teamgramd/deploy/web do.
+#
+# - Only the local network comes in.
+# - The client's address is the public one of the network, from the file of
+#   home-address, as when it comes through the internet: its country, its
+#   sessions and the limits stay the same, and bff knows it again. Without
+#   the file the gateway refuses the connection, and the client takes
+#   another path.
+# - No log directive, so no access log.
+{
+	auto_https off
+	admin off
+}
+
+http://:11446 {
+	@outside not remote_ip {$PLUMA_LAN_NETWORK}
+	route {
+		abort @outside
+		handle /apiws {
+			reverse_proxy gnetway:11445 {
+				header_up X-Pluma-Client-Addr {file./run/pluma-lan/address}
+				header_up X-Pluma-Edge-Via lan
+			}
+		}
+		respond 404
+	}
+	header -Server
+}

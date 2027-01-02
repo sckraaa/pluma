@@ -34,7 +34,8 @@ func (c *ConfigurationCore) HelpGetAppConfig61E3F854(in *mtproto.TLHelpGetAppCon
 // and pluma_probe of that country (task 113, ADR 0073 §7). The country is
 // looked up only when one of them depends on it; an unknown one (no
 // address, no GeoIP answer) gets the record "*" of EDGE_ROUTES and an
-// empty country in pluma_probe.
+// empty country in pluma_probe. A client in the server's own network gets
+// its local address too (task 173).
 func (c *ConfigurationCore) appConfig() *appconfig.AppConfig {
 	cfg := c.svcCtx.AppConfig.Current(c.ctx)
 	edges, probe := c.svcCtx.Edges, c.svcCtx.Probe
@@ -42,5 +43,5 @@ func (c *ConfigurationCore) appConfig() *appconfig.AppConfig {
 	if edges.ByCountry() || probe != nil {
 		country = c.svcCtx.Countries.Country(c.ctx, c.MD.GetClientAddr())
 	}
-	return probe.Config(edges.Config(cfg, country), country)
+	return probe.Config(edges.Config(cfg, country, c.svcCtx.HomeNet.Has(c.MD.GetClientAddr())), country)
 }

@@ -27,6 +27,7 @@ import (
 	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/appconfig"
 	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/config"
 	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/dao"
+	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/homenet"
 	"github.com/teamgram/teamgram-server/app/bff/configuration/internal/releasesite"
 	"github.com/teamgram/teamgram-server/pkg/botstore"
 	"github.com/teamgram/teamgram-server/pkg/inlinebots"
@@ -63,6 +64,9 @@ type ServiceContext struct {
 	// Edges is pluma_edge of the app config by the country of the client
 	// (task 109, ADR 0072); nil without edges.
 	Edges *appconfig.Edges
+	// HomeNet is the server's own network, whose clients Edges gives its
+	// local address too (task 173); nil when that is off.
+	HomeNet *homenet.Network
 	// Probe is pluma_probe of the app config by the country of the client
 	// (task 113, ADR 0073 §7).
 	Probe *appconfig.Probe
@@ -120,6 +124,12 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	// start instead of handing the clients a pluma_edge they drop.
 	edges, err := appconfig.ParseEdges(c.Edge.WSURLs, c.Edge.Routes, c.Edge.StickyS)
 	logx.Must(err)
+	edges, err = edges.WithLAN(c.Edge.LANURL)
+	logx.Must(err)
+	var homeNet *homenet.Network
+	if c.Edge.LANURL != "" {
+		homeNet = homenet.New(c.Edge.LANAddressFile)
+	}
 	// The settings of the path probes (task 113) and the mirrors of the
 	// releases' site: a wrong value stops the start, as above.
 	probe, err := appconfig.ParseProbe(c.Probe.Variables())
@@ -139,6 +149,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		ClientConfig: clientConfig,
 		AppConfig:    appconfig.NewLive(appConfig, botstore.New(d.DB()).LoginDomains, loginDomainsEvery),
 		Edges:        edges,
+		HomeNet:      homeNet,
 		Probe:        probe,
 		ReleaseSites: releaseSites,
 		ReleaseFiles: releaseFiles,
