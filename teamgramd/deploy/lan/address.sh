@@ -10,8 +10,10 @@ while :; do
 		# No new line: Caddy puts the file into a header as it is.
 		printf '%s' "$address" >$dir/address.new
 		mv $dir/address.new $dir/address
+		sleep 300
 	else
 		echo "home-address: no address from $URL" >&2
+		# The site may be starting, as in a deploy.
+		sleep 15
 	fi
-	sleep 300
 done
